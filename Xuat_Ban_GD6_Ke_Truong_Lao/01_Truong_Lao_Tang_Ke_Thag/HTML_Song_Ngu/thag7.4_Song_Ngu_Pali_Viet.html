@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thag 7.4 — Kệ Trưởng Lão Sopāka (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Thag 7.4 · Kệ Trưởng Lão Sopāka</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THAG_TRUONG_LAO_TANG_KE.html">Mục lục</a> · <a class="nav-link" href="thag7.3_Song_Ngu_Pali_Viet.html">&larr; Thag 7.3</a> · <a class="nav-link" href="thag7.5_Song_Ngu_Pali_Viet.html">Thag 7.5 &rarr;</a></div>
+    <h1 class="doc-title">Thag 7.4 — Kệ Trưởng Lão Sopāka</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Sopākattheragāthā</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Trưởng Lão Tăng Kệ (Theragāthā) — Chương Bảy Kệ (Sattakanipāta) — Phẩm Thứ Nhất (Paṭhamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 35 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-thag7.4:0.1"><div class="vi-line"><span class="seg-id">thag7.4:0.1</span> Trưởng Lão Tăng Kệ 7.4</div><div class="pali-line">Theragāthā 7.4</div></div><div class="seg seg-para" id="seg-thag7.4:0.2"><div class="vi-line"><span class="seg-id">thag7.4:0.2</span> Chương Bảy Kệ</div><div class="pali-line">Sattakanipāta</div></div><div class="seg seg-para" id="seg-thag7.4:0.3"><div class="vi-line"><span class="seg-id">thag7.4:0.3</span> Phẩm Thứ Nhất</div><div class="pali-line">Paṭhamavagga</div></div><div class="seg seg-h1" id="seg-thag7.4:0.4"><div class="vi-line"><span class="seg-id">thag7.4:0.4</span> Kệ Trưởng Lão Sopāka</div><div class="pali-line">Sopākattheragāthā</div><div class="diff-note"><strong>Đối chiếu (thag7.4:0.4):</strong> Ghi chú đối chiếu: Dùng đúng &#x27;Kệ Trưởng Lão Sopāka&#x27;, bỏ nhãn phụ &#x27;(2nd)&#x27; của Sujato vì không có trong MS và trái quy chuẩn không ngoặc đơn.</div></div><div class="seg seg-verse" id="seg-thag7.4:1.1"><div class="vi-line"><span class="seg-id">thag7.4:1.1</span> “Thấy nơi bóng râm của lâu đài,</div><div class="pali-line">“Disvā pāsādachāyāyaṁ,</div></div><div class="seg seg-verse" id="seg-thag7.4:1.2"><div class="vi-line"><span class="seg-id">thag7.4:1.2</span> bậc Tối Thượng Nhân đang kinh hành;</div><div class="pali-line">caṅkamantaṁ naruttamaṁ;</div></div><div class="seg seg-verse" id="seg-thag7.4:1.3"><div class="vi-line"><span class="seg-id">thag7.4:1.3</span> tại nơi ấy tiến đến bên Ngài,</div><div class="pali-line">Tattha naṁ upasaṅkamma,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag7.4:1.4"><div class="vi-line"><span class="seg-id">thag7.4:1.4</span> đảnh lễ bậc Tối Thắng loài người.</div><div class="pali-line">vandissaṁ purisuttamaṁ.</div></div><div class="seg seg-verse" id="seg-thag7.4:2.1"><div class="vi-line"><span class="seg-id">thag7.4:2.1</span> Đắp y choàng qua một bên vai,</div><div class="pali-line">Ekaṁsaṁ cīvaraṁ katvā,</div></div><div class="seg seg-verse" id="seg-thag7.4:2.2"><div class="vi-line"><span class="seg-id">thag7.4:2.2</span> chắp hai bàn tay lại với nhau;</div><div class="pali-line">saṁharitvāna pāṇayo;</div></div><div class="seg seg-verse" id="seg-thag7.4:2.3"><div class="vi-line"><span class="seg-id">thag7.4:2.3</span> tôi đi kinh hành theo bậc Vô Nhiễm,</div><div class="pali-line">Anucaṅkamissaṁ virajaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag7.4:2.4"><div class="vi-line"><span class="seg-id">thag7.4:2.4</span> bậc Tối Thượng của mọi chúng sinh.</div><div class="pali-line">sabbasattānamuttamaṁ.</div></div><div class="seg seg-verse" id="seg-thag7.4:3.1"><div class="vi-line"><span class="seg-id">thag7.4:3.1</span> Rồi Ngài hỏi tôi những câu hỏi,</div><div class="pali-line">Tato pañhe apucchi maṁ,</div></div><div class="seg seg-verse" id="seg-thag7.4:3.2"><div class="vi-line"><span class="seg-id">thag7.4:3.2</span> bậc Minh Triết, tinh thông câu hỏi;</div><div class="pali-line">pañhānaṁ kovido vidū;</div></div><div class="seg seg-verse" id="seg-thag7.4:3.3"><div class="vi-line"><span class="seg-id">thag7.4:3.3</span> không nao núng và chẳng sợ hãi,</div><div class="pali-line">Acchambhī ca abhīto ca,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag7.4:3.4"><div class="vi-line"><span class="seg-id">thag7.4:3.4</span> tôi đáp lại cho bậc Đạo Sư.</div><div class="pali-line">byākāsiṁ satthuno ahaṁ.</div></div><div class="seg seg-verse" id="seg-thag7.4:4.1"><div class="vi-line"><span class="seg-id">thag7.4:4.1</span> Khi các câu hỏi được đáp xong,</div><div class="pali-line">Vissajjitesu pañhesu,</div></div><div class="seg seg-verse" id="seg-thag7.4:4.2"><div class="vi-line"><span class="seg-id">thag7.4:4.2</span> Đức Như Lai tỏ lời tùy hỷ;</div><div class="pali-line">anumodi tathāgato;</div></div><div class="seg seg-verse" id="seg-thag7.4:4.3"><div class="vi-line"><span class="seg-id">thag7.4:4.3</span> nhìn khắp hội chúng các Tỷ-kheo,</div><div class="pali-line">Bhikkhusaṅghaṁ viloketvā,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag7.4:4.4"><div class="vi-line"><span class="seg-id">thag7.4:4.4</span> Ngài đã thuyết lên ý nghĩa này:</div><div class="pali-line">imamatthaṁ abhāsatha.</div><div class="diff-note"><strong>Đối chiếu (thag7.4:4.4):</strong> Ghi chú đối chiếu: Bác bỏ bản TM khớp nhầm (&#x27;nhà vua bèn thốt lên lời này:&#x27;) vì chủ ngữ trong MS là &#x27;tathāgato&#x27; (Đức Như Lai, dòng 4.2); dịch chuẩn &#x27;Ngài đã thuyết lên ý nghĩa này:&#x27;.</div></div><div class="seg seg-verse" id="seg-thag7.4:5.1"><div class="vi-line"><span class="seg-id">thag7.4:5.1</span> ‘Thật lợi ích cho dân Aṅga và Ma-kiệt-đà,</div><div class="pali-line">‘Lābhā aṅgānaṁ magadhānaṁ,</div></div><div class="seg seg-verse" id="seg-thag7.4:5.2"><div class="vi-line"><span class="seg-id">thag7.4:5.2</span> mà vị này thọ dụng của họ:</div><div class="pali-line">Yesāyaṁ paribhuñjati;</div></div><div class="seg seg-verse" id="seg-thag7.4:5.3"><div class="vi-line"><span class="seg-id">thag7.4:5.3</span> y phục cùng với đồ khất thực,</div><div class="pali-line">Cīvaraṁ piṇḍapātañca,</div></div><div class="seg seg-verse" id="seg-thag7.4:5.4"><div class="vi-line"><span class="seg-id">thag7.4:5.4</span> thuốc men cùng với chỗ nằm ngồi;</div><div class="pali-line">Paccayaṁ sayanāsanaṁ;</div></div><div class="seg seg-verse" id="seg-thag7.4:5.5"><div class="vi-line"><span class="seg-id">thag7.4:5.5</span> sự đứng dậy chào cùng cung kính,</div><div class="pali-line">Paccuṭṭhānañca sāmīciṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag7.4:5.6"><div class="vi-line"><span class="seg-id">thag7.4:5.6</span> thật lợi ích cho họ’, Ngài dạy.</div><div class="pali-line">Tesaṁ lābhāti cābravi.</div></div><div class="seg seg-verse" id="seg-thag7.4:6.1"><div class="vi-line"><span class="seg-id">thag7.4:6.1</span> ‘Này Sopāka, từ hôm nay trở đi,</div><div class="pali-line">Ajjatagge maṁ sopāka,</div></div><div class="seg seg-verse" id="seg-thag7.4:6.2"><div class="vi-line"><span class="seg-id">thag7.4:6.2</span> con hãy đến để ra mắt Ta;</div><div class="pali-line">dassanāyopasaṅkama;</div></div><div class="seg seg-verse" id="seg-thag7.4:6.3"><div class="vi-line"><span class="seg-id">thag7.4:6.3</span> và chính điều ấy, này Sopāka,</div><div class="pali-line">Esā ceva te sopāka,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag7.4:6.4"><div class="vi-line"><span class="seg-id">thag7.4:6.4</span> hãy là cụ túc giới của con’.</div><div class="pali-line">bhavatu upasampadā’.</div></div><div class="seg seg-verse" id="seg-thag7.4:7.1"><div class="vi-line"><span class="seg-id">thag7.4:7.1</span> Mới vừa bảy tuổi từ khi sinh,</div><div class="pali-line">Jātiyā sattavassohaṁ,</div></div><div class="seg seg-verse" id="seg-thag7.4:7.2"><div class="vi-line"><span class="seg-id">thag7.4:7.2</span> sau khi thọ nhận cụ túc giới;</div><div class="pali-line">laddhāna upasampadaṁ;</div></div><div class="seg seg-verse" id="seg-thag7.4:7.3"><div class="vi-line"><span class="seg-id">thag7.4:7.3</span> tôi mang lấy tấm thân cuối cùng,</div><div class="pali-line">Dhāremi antimaṁ dehaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag7.4:7.4"><div class="vi-line"><span class="seg-id">thag7.4:7.4</span> ôi, sự tốt đẹp của Pháp thay.”</div><div class="pali-line">aho dhammasudhammatā”ti.</div></div><div class="seg seg-para" id="seg-thag7.4:7.5"><div class="vi-line"><span class="seg-id">thag7.4:7.5</span> … Trưởng lão Sopāka ….</div><div class="pali-line">… Sopāko thero ….</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THAG_TRUONG_LAO_TANG_KE.html">Mục lục</a> · <a class="nav-link" href="thag7.3_Song_Ngu_Pali_Viet.html">&larr; Thag 7.3</a> · <a class="nav-link" href="thag7.5_Song_Ngu_Pali_Viet.html">Thag 7.5 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>7.4. Sopāka</h2><p>- **Mã kinh:** `THAG 7.4` (*Sopākattheragāthā*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Trưởng Lão Tăng Kệ (Theragāthā)<br>- **Phẩm / Chương:** NHÓM BẢY<br>- **Dịch giả:** Bhikkhu Indacanda<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [THAG 7.4 — *Sopākattheragāthā*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/08_Truong_Lao_Tang_Ke_thag/thag7.4_Sopakattheragatha.md)<br>- **Nguồn gốc:** [https://suttacentral.net/thag7.4/vi/indacanda](https://suttacentral.net/thag7.4/vi/indacanda)</p><p>---</p><p>`[BJT 480]` “Sau khi nhìn thấy bậc Tối Thượng Nhân đang đi kinh hành ở bóng râm của tòa lâu đài, sau khi đi đến gặp Ngài ở tại nơi ấy, tôi đã đảnh lễ bậc Tối Thượng Nhân.</p><p>`[BJT 481]` Sau khi đắp y một bên vai, sau khi chắp hai tay lại với nhau, tôi đã đi kinh hành theo sau bậc Vô Nhiễm, đấng Tối Thượng của tất cả chúng sanh.</p><p>`[BJT 482]` Sau đó, đấng Hiểu Biết, bậc rành rẽ về các câu hỏi, đã hỏi tôi những câu hỏi. Không khiếp đảm, và không sợ hãi, tôi đã trả lời bậc Đạo Sư.</p><p>`[BJT 483]` Đức Như Lai đã tùy hỷ với những câu hỏi đã được đáp lại. Sau khi nhìn xem hội chúng tỳ khưu, Ngài đã nói lên ý nghĩa này:</p><p>`[BJT 484]` ‘Thật là lợi ích cho những người xứ Aṅga và Magadha nào có được y phục, vật thực, thuốc chữa bệnh, chỗ nằm ngồi, việc đứng dậy, và (hành động) thích hợp mà vị này thọ dụng, thật là lợi ích cho những người ấy,’ và Ngài đã nói rằng:</p><p>`[BJT 485]` ‘Này Sopāka, kể từ hôm nay trở đi, ngươi hãy đi đến gặp Ta. Và này Sopāka, chính việc này hãy là sự tu lên bậc trên của ngươi.’</p><p>`[BJT 486]` Được bảy tuổi kể từ lúc sanh, sau khi đạt được việc tu lên bậc trên, tôi duy trì thân mạng cuối cùng, ôi bản chất tốt đẹp của Giáo Pháp!”</p><p>Đại đức trưởng lão Sopāka đã nói những lời kệ như thế.</p><p>**Kệ ngôn của trưởng lão Sopāka.**</p><p>---</p><p>&gt; Translated by Bhikkhu Indacanda, 2011. Based on the Buddha Jayanthi edition of the Pali canon, as corrected by Bhikkhu Indacanda. Full text, translation, and notes are available at the translator’s website: http://tamtangpaliviet.net/.</p><p>&gt; Used by kind permission of the translator.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN 5.149 — Kinh Giải Thoát Tạm Thời Thứ Nhất (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>AN 5.149 · Kinh Giải Thoát Tạm Thời Thứ Nhất</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP3_CHUONG_5.html">Mục lục</a> · <a class="nav-link" href="an5.148_Song_Ngu_Pali_Viet.html">&larr; AN 5.148</a> · <a class="nav-link" href="an5.150_Song_Ngu_Pali_Viet.html">AN 5.150 &rarr;</a></div>
+    <h1 class="doc-title">AN 5.149 — Kinh Giải Thoát Tạm Thời Thứ Nhất</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Paṭhamasamayavimuttasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 5 (Pañcakanipāta) — Chương Năm Pháp (Pañcakanipāta) — Phẩm 15: Phẩm Tikaṇḍakī (Tikaṇḍakīvagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 12 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-an5.149:0.1"><div class="vi-line"><span class="seg-id">an5.149:0.1</span> Tăng Chi Bộ 5</div><div class="pali-line">Aṅguttara Nikāya 5.149</div></div><div class="seg seg-para" id="seg-an5.149:0.2"><div class="vi-line"><span class="seg-id">an5.149:0.2</span> 15. Phẩm Tikaṇḍakī</div><div class="pali-line">15. Tikaṇḍakīvagga</div></div><div class="seg seg-h1" id="seg-an5.149:0.3"><div class="vi-line"><span class="seg-id">an5.149:0.3</span> Kinh Giải Thoát Tạm Thời Thứ Nhất</div><div class="pali-line">Paṭhamasamayavimuttasutta</div><div class="diff-note"><strong>Đối chiếu (an5.149:0.3):</strong> Đối chiếu HT. Thích Minh Châu: Thời Giải Thoát / Ưa thích làm việc (về thân) / sự thối đọa — Làm rõ `samayavimutta` = `giải thoát tạm thời` và phân biệt rõ Thứ Nhất / Thứ Hai theo MS; loại bỏ chú thích `(về thân)` do HTMC tự chèn không có trong Pāli; dùng `sự thoái giảm` / `sự không thoái giảm` sát nghĩa `parihāni` / `aparihāni` đối với thiền định/giải thoát tạm thời.</div></div><div class="seg seg-para" id="seg-an5.149:1.1"><div class="vi-line"><span class="seg-id">an5.149:1.1</span> “Này các Tỷ-kheo, có năm pháp này đưa đến sự thoái giảm cho vị Tỷ-kheo giải thoát tạm thời.</div><div class="pali-line">“Pañcime, bhikkhave, dhammā samayavimuttassa bhikkhuno parihānāya saṁvattanti.</div></div><div class="seg seg-para" id="seg-an5.149:1.2"><div class="vi-line"><span class="seg-id">an5.149:1.2</span> Thế nào là năm?</div><div class="pali-line">Katame pañca?</div></div><div class="seg seg-para" id="seg-an5.149:1.3"><div class="vi-line"><span class="seg-id">an5.149:1.3</span> Ưa thích công việc, ưa thích nói chuyện, ưa thích ngủ nghỉ, ưa thích hội họp giao du, và không quán sát tâm như đã được giải thoát.</div><div class="pali-line">Kammārāmatā, bhassārāmatā, niddārāmatā, saṅgaṇikārāmatā, yathāvimuttaṁ cittaṁ na paccavekkhati.</div></div><div class="seg seg-para" id="seg-an5.149:1.4"><div class="vi-line"><span class="seg-id">an5.149:1.4</span> Này các Tỷ-kheo, năm pháp này đưa đến sự thoái giảm cho vị Tỷ-kheo giải thoát tạm thời.</div><div class="pali-line">Ime kho, bhikkhave, pañca dhammā samayavimuttassa bhikkhuno parihānāya saṁvattanti.</div></div><div class="seg seg-para" id="seg-an5.149:2.1"><div class="vi-line"><span class="seg-id">an5.149:2.1</span> Này các Tỷ-kheo, có năm pháp này đưa đến sự không thoái giảm cho vị Tỷ-kheo giải thoát tạm thời.</div><div class="pali-line">Pañcime, bhikkhave, dhammā samayavimuttassa bhikkhuno aparihānāya saṁvattanti.</div></div><div class="seg seg-para" id="seg-an5.149:2.2"><div class="vi-line"><span class="seg-id">an5.149:2.2</span> Thế nào là năm?</div><div class="pali-line">Katame pañca?</div></div><div class="seg seg-para" id="seg-an5.149:2.3"><div class="vi-line"><span class="seg-id">an5.149:2.3</span> Không ưa thích công việc, không ưa thích nói chuyện, không ưa thích ngủ nghỉ, không ưa thích hội họp giao du, và quán sát tâm như đã được giải thoát.</div><div class="pali-line">Na kammārāmatā, na bhassārāmatā, na niddārāmatā, na saṅgaṇikārāmatā, yathāvimuttaṁ cittaṁ paccavekkhati.</div></div><div class="seg seg-para" id="seg-an5.149:2.4"><div class="vi-line"><span class="seg-id">an5.149:2.4</span> Này các Tỷ-kheo, năm pháp này đưa đến sự không thoái giảm cho vị Tỷ-kheo giải thoát tạm thời.”</div><div class="pali-line">Ime kho, bhikkhave, pañca dhammā samayavimuttassa bhikkhuno aparihānāya saṁvattantī”ti.</div></div><div class="seg seg-para" id="seg-an5.149:2.5"><div class="vi-line"><span class="seg-id">an5.149:2.5</span> Thứ chín.</div><div class="pali-line">Navamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP3_CHUONG_5.html">Mục lục</a> · <a class="nav-link" href="an5.148_Song_Ngu_Pali_Viet.html">&larr; AN 5.148</a> · <a class="nav-link" href="an5.150_Song_Ngu_Pali_Viet.html">AN 5.150 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>5.149. Thời Giải Thoát</h2><p>- **Mã kinh:** `AN 5.149` (*Paṭhamasamayavimuttasutta*)<br>- **Bộ kinh:** Tăng Chi Bộ Kinh (*Aṅguttaranikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** AN 5 — Pañcakanipāta<br>- **Phẩm / Chương:** XV. Phẩm Tikandaki<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [AN 5.149 — *Paṭhamasamayavimuttasutta*](../../../Pali_Goc/Markdown_AI/04_Tang_Chi_Bo_AN/AN05/an5.149_Pathamasamayavimuttasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/an5.149/vi/minh_chau](https://suttacentral.net/an5.149/vi/minh_chau)</p><p>---</p><p>`[TTC 1]` —Có năm pháp này, này các Tỷ-kheo, đưa đến sự thối đọa cho Tỷ-kheo đã chứng được thời giải thoát. Thế nào là năm?</p><p>`[TTC 2]` Ưa thích làm việc (về thân), ưa thích nói chuyện, ưa thích ngủ, ưa thích hội chúng, không quan sát tâm như đã được giải thoát.</p><p>Năm pháp này, này các Tỷ-kheo, đưa đến sự thối đọa cho Tỷ-kheo đã chứng thời giải thoát.</p><p>`[TTC 3]` Năm pháp này, này các Tỷ-kheo, không đưa đến sự thối đọa cho vị Tỷ-kheo đã chứng được thời giải thoát. Thế nào là năm?</p><p>`[TTC 4]` Không ưa thích làm việc (về thân), không ưa thích nói chuyện, không ưa thích ngủ, không ưa thích hội chúng, có quan sát tâm như đã được giải thoát.</p><p>Năm pháp này, này các Tỷ-kheo, không đưa đến sự thối đọa cho Tỷ-kheo đã chứng thời giải thoát.</p><p>---</p><p>&gt; Bộ kinh nầy được Hòa thượng Thích Minh Châu dịch từ tạng Pali sang Việt ngữ năm 1976–1977, và được Viện Phật Học Vạn Hạnh, Sài Gòn, ấn hành năm 1980–1981. Trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được hiệu đính thành 4 tập và tái bản năm 1996, qua số thứ tự 21, 22, 23, và 24.</p><p>&gt; These texts have been used with the kind permission of the webmaster of [http://www.budsas.net/](http://www.budsas.net/)</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+---
+uid: "an3.7"
+code: "AN 3.7"
+title_pali: "Sāvajjasutta"
+title_vi: "Kinh Có Lỗi"
+collection: "Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 1–3 (Ekaka–Tika Nipāta) — Chương Ba Pháp (Tikanipāta) — Phẩm 1: Phẩm Kẻ Ngu (Bālavagga)"
+edition: "Bản Dịch Chuẩn Pāli–Việt (GĐ 5 — Tăng Chi Bộ Kinh, Hiến pháp v1.1.0-LOCKED, đối chiếu Mahāsaṅgīti Bilara 1-1)"
+segments: 7
+---
+
+# AN 3.7 — Kinh Có Lỗi (*Sāvajjasutta*)
+
+> **Bộ kinh:** Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 1–3 (Ekaka–Tika Nipāta) — Chương Ba Pháp (Tikanipāta) — Phẩm 1: Phẩm Kẻ Ngu (Bālavagga) · **Số mã đoạn Bilara:** `7` (khóa cứng 1–1)
+
+---
+
+Tăng Chi Bộ 3.7
+
+1. Phẩm Kẻ Ngu (Bālavagga)
+
+## Kinh Có Lỗi (Sāvajjasutta)
+
+“Này các Tỷ-kheo, người thành tựu ba pháp cần được biết là kẻ ngu.
+
+Thế nào là ba?
+
+Thân nghiệp có lỗi, khẩu nghiệp có lỗi, ý nghiệp có lỗi …(lược)… thân nghiệp không có lỗi, khẩu nghiệp không có lỗi, ý nghiệp không có lỗi …(lược)….”
+
+Kinh thứ bảy.

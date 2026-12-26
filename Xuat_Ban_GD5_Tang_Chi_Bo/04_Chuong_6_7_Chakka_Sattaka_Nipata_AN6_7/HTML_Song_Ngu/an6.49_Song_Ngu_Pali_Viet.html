@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN 6.49 — Kinh Khema (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>AN 6.49 · Kinh Khema</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP4_CHUONG_6_7.html">Mục lục</a> · <a class="nav-link" href="an6.48_Song_Ngu_Pali_Viet.html">&larr; AN 6.48</a> · <a class="nav-link" href="an6.50_Song_Ngu_Pali_Viet.html">AN 6.50 &rarr;</a></div>
+    <h1 class="doc-title">AN 6.49 — Kinh Khema</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Khemasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 6–7 (Chakka–Sattaka Nipāta) — Chương Sáu Pháp (Chakkanipāta) — Phẩm 5: Phẩm Dhammika (Dhammikavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 27 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-an6.49:0.1"><div class="vi-line"><span class="seg-id">an6.49:0.1</span> Tăng Chi Bộ 6</div><div class="pali-line">Aṅguttara Nikāya 6.49</div></div><div class="seg seg-para" id="seg-an6.49:0.2"><div class="vi-line"><span class="seg-id">an6.49:0.2</span> 5. Phẩm Dhammika</div><div class="pali-line">5. Dhammikavagga</div></div><div class="seg seg-h1" id="seg-an6.49:0.3"><div class="vi-line"><span class="seg-id">an6.49:0.3</span> Kinh Khema</div><div class="pali-line">Khemasutta</div></div><div class="seg seg-para" id="seg-an6.49:1.1"><div class="vi-line"><span class="seg-id">an6.49:1.1</span> Một thời, Thế Tôn trú tại Xá-vệ, ở Kỳ Viên, khu vườn của ông Anāthapiṇḍika.</div><div class="pali-line">Ekaṁ samayaṁ bhagavā sāvatthiyaṁ viharati jetavane anāthapiṇḍikassa ārāme.</div><div class="diff-note"><strong>Đối chiếu (an6.49:1.1):</strong> Đối chiếu HT. Thích Minh Châu: Sàvavatthì, Jetavana, tại khu vườn ông Anàthapindika — Sửa lỗi đánh máy &#x27;Sàvavatthì&#x27;, áp dụng quy tắc địa danh quen thuộc Xá-vệ/Kỳ Viên và khôi phục dấu phụ chuẩn Anāthapiṇḍika theo TM.</div></div><div class="seg seg-para" id="seg-an6.49:1.2"><div class="vi-line"><span class="seg-id">an6.49:1.2</span> Lúc bấy giờ, Tôn giả Khema và Tôn giả Sumana trú tại Xá-vệ, ở rừng Andha.</div><div class="pali-line">Tena kho pana samayena āyasmā ca khemo āyasmā ca sumano sāvatthiyaṁ viharanti andhavanasmiṁ.</div><div class="diff-note"><strong>Đối chiếu (an6.49:1.2):</strong> Đối chiếu HT. Thích Minh Châu: Tôn giả Sumana trú ở Sàvavatthì, tại rừng Andha — Khôi phục nhân vật āyasmā ca khemo bị lược sót hoàn toàn trong bản tham khảo Minh Châu.</div></div><div class="seg seg-para" id="seg-an6.49:1.3"><div class="vi-line"><span class="seg-id">an6.49:1.3</span> Rồi Tôn giả Khema và Tôn giả Sumana đi đến chỗ Thế Tôn; sau khi đến, đảnh lễ Thế Tôn rồi ngồi xuống một bên. Ngồi xuống một bên, Tôn giả Khema bạch Thế Tôn:</div><div class="pali-line">Atha kho āyasmā ca khemo āyasmā ca sumano yena bhagavā tenupasaṅkamiṁsu; upasaṅkamitvā bhagavantaṁ abhivādetvā ekamantaṁ nisīdiṁsu. Ekamantaṁ nisinno kho āyasmā khemo bhagavantaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-an6.49:2.1"><div class="vi-line"><span class="seg-id">an6.49:2.1</span> “Bạch Thế Tôn, vị Tỷ-kheo nào là bậc A-la-hán, đã đoạn tận các lậu hoặc, đã sống trọn đời Phạm hạnh, đã làm xong những việc cần làm, đã đặt gánh nặng xuống, đã đạt được mục đích chân chánh, đã đoạn tận hoàn toàn hữu kiết sử, giải thoát nhờ chánh trí, vị ấy không khởi ý nghĩ như sau:</div><div class="pali-line">“Yo so, bhante, bhikkhu arahaṁ khīṇāsavo vusitavā katakaraṇīyo ohitabhāro anuppattasadattho parikkhīṇabhavasaṁyojano sammadaññāvimutto tassa na evaṁ hoti:</div></div><div class="seg seg-para" id="seg-an6.49:2.2"><div class="vi-line"><span class="seg-id">an6.49:2.2</span> ‘Có người hơn ta’, hay ‘Có người ngang bằng ta’, hay ‘Có người kém hơn ta’.”</div><div class="pali-line">‘atthi me seyyoti vā atthi me sadisoti vā atthi me hīnoti vā’”ti.</div></div><div class="seg seg-para" id="seg-an6.49:2.3"><div class="vi-line"><span class="seg-id">an6.49:2.3</span> Tôn giả Khema đã nói như vậy.</div><div class="pali-line">Idamavocāyasmā khemo.</div></div><div class="seg seg-para" id="seg-an6.49:2.4"><div class="vi-line"><span class="seg-id">an6.49:2.4</span> Bậc Đạo Sư tán thành.</div><div class="pali-line">Samanuñño satthā ahosi.</div></div><div class="seg seg-para" id="seg-an6.49:2.5"><div class="vi-line"><span class="seg-id">an6.49:2.5</span> Rồi Tôn giả Khema nghĩ rằng: “Bậc Đạo Sư tán thành với ta”, bèn từ chỗ ngồi đứng dậy, đảnh lễ Thế Tôn, đi nhiễu phía hữu rồi ra đi.</div><div class="pali-line">Atha kho āyasmā khemo “samanuñño me satthā”ti uṭṭhāyāsanā bhagavantaṁ abhivādetvā padakkhiṇaṁ katvā pakkāmi.</div></div><div class="seg seg-para" id="seg-an6.49:3.1"><div class="vi-line"><span class="seg-id">an6.49:3.1</span> Rồi khi Tôn giả Khema ra đi chưa lâu, Tôn giả Sumana bạch Thế Tôn:</div><div class="pali-line">Atha kho āyasmā sumano acirapakkante āyasmante kheme bhagavantaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-an6.49:3.2"><div class="vi-line"><span class="seg-id">an6.49:3.2</span> “Bạch Thế Tôn, vị Tỷ-kheo nào là bậc A-la-hán, đã đoạn tận các lậu hoặc, đã sống trọn đời Phạm hạnh, đã làm xong những việc cần làm, đã đặt gánh nặng xuống, đã đạt được mục đích chân chánh, đã đoạn tận hoàn toàn hữu kiết sử, giải thoát nhờ chánh trí, vị ấy không khởi ý nghĩ như sau:</div><div class="pali-line">“yo so, bhante, bhikkhu arahaṁ khīṇāsavo vusitavā katakaraṇīyo ohitabhāro anuppattasadattho parikkhīṇabhavasaṁyojano sammadaññāvimutto tassa na evaṁ hoti:</div></div><div class="seg seg-para" id="seg-an6.49:3.3"><div class="vi-line"><span class="seg-id">an6.49:3.3</span> ‘Không có người hơn ta’, hay ‘Không có người ngang bằng ta’, hay ‘Không có người kém hơn ta’.”</div><div class="pali-line">‘natthi me seyyoti vā natthi me sadisoti vā natthi me hīnoti vā’”ti.</div><div class="diff-note"><strong>Đối chiếu (an6.49:3.3):</strong> Đối chiếu HT. Thích Minh Châu: “Có người tốt hơn ta”, hay “Có người giống như ta”, hay “Có người hạ liệt hơn ta”. — Sửa lỗi trọng yếu về nghĩa: bản Pāli dùng phủ định natthi (không có), đối lập với khẳng định atthi ở lời Tôn giả Khema (an6.49:2.2).</div></div><div class="seg seg-para" id="seg-an6.49:3.4"><div class="vi-line"><span class="seg-id">an6.49:3.4</span> Tôn giả Sumana đã nói như vậy.</div><div class="pali-line">Idamavocāyasmā sumano.</div></div><div class="seg seg-para" id="seg-an6.49:3.5"><div class="vi-line"><span class="seg-id">an6.49:3.5</span> Bậc Đạo Sư tán thành.</div><div class="pali-line">Samanuñño satthā ahosi.</div></div><div class="seg seg-para" id="seg-an6.49:3.6"><div class="vi-line"><span class="seg-id">an6.49:3.6</span> Rồi Tôn giả Sumana nghĩ rằng: “Bậc Đạo Sư tán thành với ta”, bèn từ chỗ ngồi đứng dậy, đảnh lễ Thế Tôn, đi nhiễu phía hữu rồi ra đi.</div><div class="pali-line">Atha kho āyasmā sumano “samanuñño me satthā”ti uṭṭhāyāsanā bhagavantaṁ abhivādetvā padakkhiṇaṁ katvā pakkāmi.</div></div><div class="seg seg-para" id="seg-an6.49:4.1"><div class="vi-line"><span class="seg-id">an6.49:4.1</span> Rồi khi Tôn giả Khema và Tôn giả Sumana ra đi chưa lâu, Thế Tôn gọi các Tỷ-kheo:</div><div class="pali-line">Atha kho bhagavā acirapakkantesu āyasmante ca kheme āyasmante ca sumane bhikkhū āmantesi:</div></div><div class="seg seg-para" id="seg-an6.49:4.2"><div class="vi-line"><span class="seg-id">an6.49:4.2</span> “Này các Tỷ-kheo, những người con nhà thiện tộc tuyên bố chánh trí như vậy.</div><div class="pali-line">“evaṁ kho, bhikkhave, kulaputtā aññaṁ byākaronti.</div></div><div class="seg seg-para" id="seg-an6.49:4.3"><div class="vi-line"><span class="seg-id">an6.49:4.3</span> Mục đích được nói đến, mà tự ngã không bị lôi vào.</div><div class="pali-line">Attho ca vutto attā ca anupanīto.</div></div><div class="seg seg-para" id="seg-an6.49:4.4"><div class="vi-line"><span class="seg-id">an6.49:4.4</span> Vậy mà ở đây, một số kẻ ngu si dường như cười đùa mà tuyên bố chánh trí.</div><div class="pali-line">Atha ca pana idhekacce moghapurisā hasamānakā maññe aññaṁ byākaronti.</div><div class="diff-note"><strong>Đối chiếu (an6.49:4.4):</strong> Đối chiếu HT. Thích Minh Châu: một cách ngạo mạn đắc chí — Bám sát nguyên văn hasamānakā maññe (từ gốc hasati: cười, đùa cợt) thay vì diễn dịch thành &#x27;ngạo mạn đắc chí&#x27;.</div></div><div class="seg seg-para" id="seg-an6.49:4.5"><div class="vi-line"><span class="seg-id">an6.49:4.5</span> Về sau, họ sẽ rơi vào khốn khổ.</div><div class="pali-line">Te pacchā vighātaṁ āpajjantīti.</div></div><div class="seg seg-verse" id="seg-an6.49:5.1"><div class="vi-line"><span class="seg-id">an6.49:5.1</span> Không nơi kẻ hơn, không nơi kẻ kém,</div><div class="pali-line">Na ussesu na omesu,</div></div><div class="seg seg-verse" id="seg-an6.49:5.2"><div class="vi-line"><span class="seg-id">an6.49:5.2</span> Nơi hạng ngang bằng cũng chẳng đưa mình vào;</div><div class="pali-line">Samatte nopanīyare;</div></div><div class="seg seg-verse" id="seg-an6.49:5.3"><div class="vi-line"><span class="seg-id">an6.49:5.3</span> Sinh đã tận, Phạm hạnh đã thành,</div><div class="pali-line">Khīṇā jāti vusitaṁ brahmacariyaṁ,</div><div class="diff-note"><strong>Đối chiếu (an6.49:5.3):</strong> Đối chiếu HT. Thích Minh Châu: Sinh khởi đã chấm dứt — Thống nhất chính tả toàn dân &#x27;sinh&#x27; (bỏ phương ngữ dạng cũ của &#x27;sinh&#x27;) và dịch sát vusitaṁ brahmacariyaṁ cùng Khīṇā jāti.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-an6.49:5.4"><div class="vi-line"><span class="seg-id">an6.49:5.4</span> Họ sống giải thoát khỏi mọi kiết sử.”</div><div class="pali-line">Caranti saṁyojanavippamuttā”ti.</div></div><div class="seg seg-para" id="seg-an6.49:5.5"><div class="vi-line"><span class="seg-id">an6.49:5.5</span> Kinh thứ bảy.</div><div class="pali-line">Sattamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP4_CHUONG_6_7.html">Mục lục</a> · <a class="nav-link" href="an6.48_Song_Ngu_Pali_Viet.html">&larr; AN 6.48</a> · <a class="nav-link" href="an6.50_Song_Ngu_Pali_Viet.html">AN 6.50 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>6.49. Khema</h2><p>- **Mã kinh:** `AN 6.49` (*Khemasutta*)<br>- **Bộ kinh:** Tăng Chi Bộ Kinh (*Aṅguttaranikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** AN 6 — Chakkanipāta<br>- **Phẩm / Chương:** V. Phẩm Dhammika<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [AN 6.49 — *Khemasutta*](../../../Pali_Goc/Markdown_AI/04_Tang_Chi_Bo_AN/AN06/an6.49_Khemasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/an6.49/vi/minh_chau](https://suttacentral.net/an6.49/vi/minh_chau)</p><p>---</p><p>`[TTC 1]` Một thời, Thế Tôn trú ở Sàvavatthì, Jetavana, tại khu vườn ông Anàthapindika. Lúc bấy giờ, Tôn giả Sumana trú ở Sàvavatthì, tại rừng Andha. Rồi Tôn giả Khema và Tôn giả Sumana đi đến Thế Tôn; sau khi đến, đảnh lễ Thế Tôn rồi ngồi xuống một bên. Ngồi xuống một bên, Tôn giả Khema bạch Thế Tôn:</p><p>—Bạch Thế Tôn, Tỷ-kheo là bậc A-la-hán, đã đoạn tận các lậu hoặc, Phạm hạnh đã thành, đã làm những việc phải làm, đã đặt gánh nặng xuống, đã đạt được mục đích, hữu kiết sử đã đoạn tận, chánh trí giải thoát. Vị ấy không nghĩ rằng: “Có người tốt hơn ta” hay “Có người giống như ta” hay “Có người hạ liệt hơn ta”.</p><p>Tôn giả Khema nói như vậy, Bậc Ðạo Sư chấp nhận. Rồi Tôn giả Khema nghĩ rằng: “Thế Tôn đã chấp nhận ta”. Tôn giả từ chỗ ngồi đứng dậy, đảnh lễ Thế Tôn, thân bên hữu hướng về Ngài rồi ra đi. Tôn giả Sumana, khi Tôn giả Khema ra đi không bao lâu, liền bạch Thế Tôn:</p><p>—Bạch Thế Tôn, Tỷ-kheo là bậc A-la-hán, đã đoạn tận các lậu hoặc, Phạm hạnh đã thành, đã làm những việc phải làm, đã đặt gánh nặng xuống, đã đạt được mục đích, hữu kiết sử đã đoạn tận, chánh trí giải thoát. Vị ấy không nghĩ rằng: “Có người tốt hơn ta”, hay “Có người giống như ta”, hay “Có người hạ liệt hơn ta”.</p><p>Tôn giả Sumana nói như vậy, bậc Ðạo Sư chấp nhận. Rồi Tôn giả Sumana nghĩ rằng: “Thế Tôn đã chấp nhận ta”. Tôn giả từ chỗ ngồi đứng dậy, đảnh lễ Thế Tôn, thân phía hữu hướng về Ngài rồi ra đi.</p><p>`[TTC 2]` Rồi Thế Tôn, sau khi Tôn giả Khema và Tôn giả Sumana ra đi không bao lâu, liền bảo các Tỷ-kheo:</p><p>—Như vậy, này các Tỷ-kheo, các thiện nam tử nói lên chánh trí, có nói đến mục đích, nhưng không đề cập đến tự ngã. Tuy vậy, ở đây một số kẻ ngu nói lên chánh trí một cách ngạo mạn đắc chí. Họ về sau rơi vào nguy hại.</p><p>&gt; Không thắng, không hạ liệt,<br>&gt; Không ai đồng đẳng Ta,<br>&gt; Những tư tưởng như vậy<br>&gt; Không chi phối các vị.<br>&gt; Sanh khởi đã chấm dứt,<br>&gt; Phạm hạnh được viên thành,<br>&gt; Họ lìa bỏ kiết sử,<br>&gt; Hoàn toàn được giải thoát.</p><p>---</p><p>&gt; Bộ kinh nầy được Hòa thượng Thích Minh Châu dịch từ tạng Pali sang Việt ngữ năm 1976–1977, và được Viện Phật Học Vạn Hạnh, Sài Gòn, ấn hành năm 1980–1981. Trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được hiệu đính thành 4 tập và tái bản năm 1996, qua số thứ tự 21, 22, 23, và 24.</p><p>&gt; These texts have been used with the kind permission of the webmaster of [http://www.budsas.net/](http://www.budsas.net/)</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

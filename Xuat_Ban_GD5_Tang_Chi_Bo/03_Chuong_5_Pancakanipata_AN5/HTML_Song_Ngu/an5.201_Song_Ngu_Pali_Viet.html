@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN 5.201 — Kinh Kimila (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>AN 5.201 · Kinh Kimila</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP3_CHUONG_5.html">Mục lục</a> · <a class="nav-link" href="an5.200_Song_Ngu_Pali_Viet.html">&larr; AN 5.200</a> · <a class="nav-link" href="an5.202_Song_Ngu_Pali_Viet.html">AN 5.202 &rarr;</a></div>
+    <h1 class="doc-title">AN 5.201 — Kinh Kimila</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Kimilasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 5 (Pañcakanipāta) — Chương Năm Pháp (Pañcakanipāta) — Phẩm 21: Phẩm Kimila (Kimilavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 12 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-an5.201:0.1"><div class="vi-line"><span class="seg-id">an5.201:0.1</span> Tăng Chi Bộ 5</div><div class="pali-line">Aṅguttara Nikāya 5.201</div></div><div class="seg seg-para" id="seg-an5.201:0.2"><div class="vi-line"><span class="seg-id">an5.201:0.2</span> 21. Phẩm Kimila</div><div class="pali-line">21. Kimilavagga</div><div class="diff-note"><strong>Đối chiếu (an5.201:0.2):</strong> Đối chiếu HT. Thích Minh Châu: XXI. Phẩm Kimbila — Bám sát chính tả nguyên bản Mahāsaṅgīti &#x27;Kimilavagga&#x27; (không dùng &#x27;Kimbila&#x27; của bản cũ); áp dụng đồng bộ cho toàn bộ 10 bài kinh trong phẩm.</div></div><div class="seg seg-h1" id="seg-an5.201:0.3"><div class="vi-line"><span class="seg-id">an5.201:0.3</span> Kinh Kimila</div><div class="pali-line">Kimilasutta</div><div class="diff-note"><strong>Đối chiếu (an5.201:0.3):</strong> Đối chiếu HT. Thích Minh Châu: 5.201. Kimbila — Bám sát MS &#x27;Kimilasutta&#x27; (Kimila, không dùng Kimbila) và chuẩn tiêu đề thuần Việt sạch không hậu tố Pāli.</div></div><div class="seg seg-para" id="seg-an5.201:1.1"><div class="vi-line"><span class="seg-id">an5.201:1.1</span> Một thời, Thế Tôn trú ở Kimilā, tại Rừng Trúc.</div><div class="pali-line">Ekaṁ samayaṁ bhagavā kimilāyaṁ viharati veḷuvane.</div><div class="diff-note"><strong>Đối chiếu (an5.201:1.1):</strong> Đối chiếu HT. Thích Minh Châu: Một thời, Thế Tôn trú ở Kimbila, tại Veluvana. — Sửa địa danh &#x27;Kimbila&#x27; thành &#x27;Kimilā&#x27; theo cách biến cách vị cách &#x27;kimilāyaṁ&#x27; của MS (nhân danh ở :1.2 giữ &#x27;Kimila&#x27;); dịch nghĩa &#x27;veḷuvane&#x27; là &#x27;tại Rừng Trúc&#x27; thay vì để phiên âm thiếu dấu phụ &#x27;Veluvana&#x27; hay theo chú giải dị bản &#x27;Freshwater Mangrove Wood&#x27; của bản Sujato.</div></div><div class="seg seg-para" id="seg-an5.201:1.2"><div class="vi-line"><span class="seg-id">an5.201:1.2</span> Rồi Tôn giả Kimila đi đến chỗ Thế Tôn; sau khi đến, đảnh lễ Thế Tôn rồi ngồi xuống một bên. Ngồi xuống một bên, Tôn giả Kimila bạch Thế Tôn:</div><div class="pali-line">Atha kho āyasmā kimilo yena bhagavā tenupasaṅkami; upasaṅkamitvā bhagavantaṁ abhivādetvā ekamantaṁ nisīdi. Ekamantaṁ nisinno kho āyasmā kimilo bhagavantaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-an5.201:1.3"><div class="vi-line"><span class="seg-id">an5.201:1.3</span> “Bạch Thế Tôn, do nhân gì, do duyên gì mà sau khi Như Lai nhập Niết-bàn, Chánh pháp không tồn tại lâu dài?”</div><div class="pali-line">“ko nu kho, bhante, hetu ko paccayo, yena tathāgate parinibbute saddhammo na ciraṭṭhitiko hotī”ti?</div><div class="diff-note"><strong>Đối chiếu (an5.201:1.3):</strong> Đối chiếu HT. Thích Minh Châu: —Do nhân gì, do duyên gì, bạch Thế Tôn, sau khi Như Lai nhập diệt, Chánh pháp không được an trú lâu ngày? — Chuẩn hóa &#x27;parinibbute&#x27; thành &#x27;nhập Niết-bàn&#x27; (thay vì &#x27;nhập diệt&#x27;), thống nhất &#x27;Chánh pháp&#x27; và &#x27;tồn tại lâu dài&#x27; xuyên suốt :1.3, :1.5, :2.1, :2.3 (bản HTMC lẫn &#x27;Chánh pháp&#x27;/&#x27;diệu pháp&#x27; và &#x27;an trú lâu ngày&#x27;/&#x27;tồn tại lâu dài&#x27;), đồng thời chuẩn ngoặc kép cong.</div></div><div class="seg seg-para" id="seg-an5.201:1.4"><div class="vi-line"><span class="seg-id">an5.201:1.4</span> “Ở đây, này Kimila, sau khi Như Lai nhập Niết-bàn, các Tỷ-kheo, Tỷ-kheo-ni, nam cư sĩ và nữ cư sĩ sống không tôn trọng, không cung thuận đối với bậc Đạo Sư; sống không tôn trọng, không cung thuận đối với Pháp; sống không tôn trọng, không cung thuận đối với Tăng; sống không tôn trọng, không cung thuận đối với học pháp; sống không tôn trọng, không cung thuận lẫn nhau.</div><div class="pali-line">“Idha, kimila, tathāgate parinibbute bhikkhū bhikkhuniyo upāsakā upāsikāyo satthari agāravā viharanti appatissā, dhamme agāravā viharanti appatissā, saṅghe agāravā viharanti appatissā, sikkhāya agāravā viharanti appatissā, aññamaññaṁ agāravā viharanti appatissā.</div><div class="diff-note"><strong>Đối chiếu (an5.201:1.4):</strong> Đối chiếu HT. Thích Minh Châu: các Tỷ-kheo, Tỷ-kheo-ni, nam cư sĩ, nữ cư sĩ sống không tôn trọng, không vâng lời bậc Đạo sư; ... chúng Tăng; ... học pháp; ... lẫn nhau. — Hiệu đính &#x27;appatissā&#x27; thành &#x27;không cung thuận&#x27; (tự nhiên và chính xác cho cả Tam bảo, học pháp lẫn &#x27;lẫn nhau&#x27; thay vì &#x27;vâng lời lẫn nhau&#x27;), sửa ký tự &#x27;Đ&#x27; (U+00D0) thành &#x27;Đ&#x27; (U+0110), thống nhất &#x27;bậc Đạo Sư&#x27; với TM an5.205:1.3 và &#x27;Tăng&#x27; với an5.205:2.2.</div></div><div class="seg seg-para" id="seg-an5.201:1.5"><div class="vi-line"><span class="seg-id">an5.201:1.5</span> Đây là nhân, đây là duyên, này Kimila, khiến cho sau khi Như Lai nhập Niết-bàn, Chánh pháp không tồn tại lâu dài.”</div><div class="pali-line">Ayaṁ kho, kimila, hetu ayaṁ paccayo, yena tathāgate parinibbute saddhammo na ciraṭṭhitiko hotī”ti.</div></div><div class="seg seg-para" id="seg-an5.201:2.1"><div class="vi-line"><span class="seg-id">an5.201:2.1</span> “Còn do nhân gì, do duyên gì, bạch Thế Tôn, mà sau khi Như Lai nhập Niết-bàn, Chánh pháp tồn tại lâu dài?”</div><div class="pali-line">“Ko pana, bhante, hetu ko paccayo, yena tathāgate parinibbute saddhammo ciraṭṭhitiko hotī”ti?</div><div class="diff-note"><strong>Đối chiếu (an5.201:2.1):</strong> Đối chiếu HT. Thích Minh Châu: Do nhân gì, do duyên gì, bạch Thế Tôn, sau khi Như Lai nhập diệt, Chánh pháp được an trú lâu ngày? — Khôi phục tiểu từ tương phản &#x27;pana&#x27; (&#x27;Còn do nhân gì&#x27;) bị HTMC lược mất và đồng bộ &#x27;nhập Niết-bàn&#x27;, &#x27;tồn tại lâu dài&#x27;.</div></div><div class="seg seg-para" id="seg-an5.201:2.2"><div class="vi-line"><span class="seg-id">an5.201:2.2</span> “Ở đây, này Kimila, sau khi Như Lai nhập Niết-bàn, các Tỷ-kheo, Tỷ-kheo-ni, nam cư sĩ và nữ cư sĩ sống tôn trọng, cung thuận đối với bậc Đạo Sư; sống tôn trọng, cung thuận đối với Pháp; sống tôn trọng, cung thuận đối với Tăng; sống tôn trọng, cung thuận đối với học pháp; sống tôn trọng, cung thuận lẫn nhau.</div><div class="pali-line">“Idha, kimila, tathāgate parinibbute bhikkhū bhikkhuniyo upāsakā upāsikāyo satthari sagāravā viharanti sappatissā, dhamme sagāravā viharanti sappatissā, saṅghe sagāravā viharanti sappatissā, sikkhāya sagāravā viharanti sappatissā, aññamaññaṁ sagāravā viharanti sappatissā.</div></div><div class="seg seg-para" id="seg-an5.201:2.3"><div class="vi-line"><span class="seg-id">an5.201:2.3</span> Đây là nhân, đây là duyên, này Kimila, khiến cho sau khi Như Lai nhập Niết-bàn, Chánh pháp tồn tại lâu dài.”</div><div class="pali-line">Ayaṁ kho, kimila, hetu ayaṁ paccayo, yena tathāgate parinibbute saddhammo ciraṭṭhitiko hotī”ti.</div></div><div class="seg seg-para" id="seg-an5.201:2.4"><div class="vi-line"><span class="seg-id">an5.201:2.4</span> Kinh thứ nhất.</div><div class="pali-line">Paṭhamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP3_CHUONG_5.html">Mục lục</a> · <a class="nav-link" href="an5.200_Song_Ngu_Pali_Viet.html">&larr; AN 5.200</a> · <a class="nav-link" href="an5.202_Song_Ngu_Pali_Viet.html">AN 5.202 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>5.201. Kimbila</h2><p>- **Mã kinh:** `AN 5.201` (*Kimilasutta*)<br>- **Bộ kinh:** Tăng Chi Bộ Kinh (*Aṅguttaranikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** AN 5 — Pañcakanipāta<br>- **Phẩm / Chương:** XXI. Phẩm Kimbila<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [AN 5.201 — *Kimilasutta*](../../../Pali_Goc/Markdown_AI/04_Tang_Chi_Bo_AN/AN05/an5.201_Kimilasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/an5.201/vi/minh_chau](https://suttacentral.net/an5.201/vi/minh_chau)</p><p>---</p><p>`[TTC 1]` Một thời, Thế Tôn trú ở Kimbila, tại Veluvana. Rồi Tôn giả Kimbila đi đến Thế Tôn; sau khi đến, đảnh lễ Thế Tôn rồi ngồi xuống một bên. Ngồi xuống một bên, Tôn giả Kimbila bạch Thế Tôn:</p><p>`[TTC 2]` —Do nhân gì, do duyên gì, bạch Thế Tôn, sau khi Như Lai nhập diệt, Chánh pháp không được an trú lâu ngày?</p><p>—Ở đây, này Kimbila, khi Như Lai nhập diệt, các Tỷ-kheo, Tỷ-kheo-ni, nam cư sĩ, nữ cư sĩ sống không tôn trọng, không vâng lời bậc Ðạo sư; sống không tôn trọng, không vâng lời Pháp; sống không tôn trọng, không vâng lời chúng Tăng; sống không tôn trọng, không vâng lời học pháp; sống không tôn trọng, không vâng lời lẫn nhau. Do nhân này, do duyên này, này Kimbila, khi Như Lai nhập diệt, diệu pháp không được an trú lâu ngày.</p><p>`[TTC 3]` Do nhân gì, do duyên gì, bạch Thế Tôn, sau khi Như Lai nhập diệt, Chánh pháp được an trú lâu ngày?</p><p>—Ở đây, này Kimbila, khi Như Lai nhập diệt, các Tỷ-kheo, Tỷ-kheo-ni, nam cư sĩ, nữ cư sĩ sống tôn trọng và vâng lời bậc Ðạo sư; sống tôn trọng và vâng lời Pháp; sống tôn trọng và vâng lời chúng Tăng; sống tôn trọng và vâng lời học pháp; sống tôn trọng và vâng lời lẫn nhau. Ðây là nhân, đây là duyên, này Kimbila, khi Như Lai nhập diệt, diệu pháp được tồn tại lâu dài.</p><p>---</p><p>&gt; Bộ kinh nầy được Hòa thượng Thích Minh Châu dịch từ tạng Pali sang Việt ngữ năm 1976–1977, và được Viện Phật Học Vạn Hạnh, Sài Gòn, ấn hành năm 1980–1981. Trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được hiệu đính thành 4 tập và tái bản năm 1996, qua số thứ tự 21, 22, 23, và 24.</p><p>&gt; These texts have been used with the kind permission of the webmaster of [http://www.budsas.net/](http://www.budsas.net/)</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

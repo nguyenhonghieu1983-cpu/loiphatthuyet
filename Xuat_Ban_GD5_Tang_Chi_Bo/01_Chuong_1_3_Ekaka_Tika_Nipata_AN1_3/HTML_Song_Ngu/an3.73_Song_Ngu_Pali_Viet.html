@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN 3.73 — Kinh Mahānāma Họ Thích (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>AN 3.73 · Kinh Mahānāma Họ Thích</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP1_CHUONG_1_3.html">Mục lục</a> · <a class="nav-link" href="an3.72_Song_Ngu_Pali_Viet.html">&larr; AN 3.72</a> · <a class="nav-link" href="an3.74_Song_Ngu_Pali_Viet.html">AN 3.74 &rarr;</a></div>
+    <h1 class="doc-title">AN 3.73 — Kinh Mahānāma Họ Thích</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Mahānāmasakkasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 1–3 (Ekaka–Tika Nipāta) — Chương Ba Pháp (Tikanipāta) — Phẩm 8: Phẩm Ānanda (Ānandavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 29 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-an3.73:0.1"><div class="vi-line"><span class="seg-id">an3.73:0.1</span> Tăng Chi Bộ 3.73</div><div class="pali-line">Aṅguttara Nikāya 3.73</div></div><div class="seg seg-para" id="seg-an3.73:0.2"><div class="vi-line"><span class="seg-id">an3.73:0.2</span> 8. Phẩm Ānanda (Ānandavagga)</div><div class="pali-line">8. Ānandavagga</div></div><div class="seg seg-h1" id="seg-an3.73:0.3"><div class="vi-line"><span class="seg-id">an3.73:0.3</span> Kinh Mahānāma Họ Sakka (Mahānāmasakkasutta)</div><div class="pali-line">Mahānāmasakkasutta</div><div class="phil-note"><strong>Ngữ văn học (an3.73:0.3):</strong> Đồng bộ tiêu đề ‘Kinh Mahānāma Họ Sakka (Mahānāmasakkasutta)’ với toàn bộ chính văn an3.73 (xứ Sakka, dòng họ Sakka), tránh pha trộn với dạng Hán-Việt ‘Họ Thích’ (từ Phạn Śākya) và tách biệt ngữ cảnh với mục từ ‘Sakka’ = ‘Thiên chủ Đế-thích’ trong bảng từ điển chuẩn.</div><div class="diff-note"><strong>Đối chiếu (an3.73:0.3):</strong> Ghi chú đối chiếu: Đồng bộ tộc danh tiêu đề ‘Kinh Mahānāma Họ Sakka (Mahānāmasakkasutta)’ khớp với ‘xứ Sakka / dòng họ Sakka’ trong chính văn.</div></div><div class="seg seg-para" id="seg-an3.73:1.1"><div class="vi-line"><span class="seg-id">an3.73:1.1</span> Tôi đã nghe như vầy:</div><div class="pali-line">Evaṁ me sutaṁ—</div></div><div class="seg seg-para" id="seg-an3.73:1.2"><div class="vi-line"><span class="seg-id">an3.73:1.2</span> Một thời, Thế Tôn trú trong xứ Sakka, tại Ca-tỳ-la-vệ, ở vườn Nigrodhārāma.</div><div class="pali-line">ekaṁ samayaṁ bhagavā sakkesu viharati kapilavatthusmiṁ nigrodhārāme.</div></div><div class="seg seg-para" id="seg-an3.73:1.3"><div class="vi-line"><span class="seg-id">an3.73:1.3</span> Lúc bấy giờ, Thế Tôn vừa mới khỏi bệnh, hồi phục sau cơn bệnh chưa được bao lâu.</div><div class="pali-line">Tena kho pana samayena bhagavā gilānā vuṭṭhito hoti aciravuṭṭhito gelaññā.</div></div><div class="seg seg-para" id="seg-an3.73:1.4"><div class="vi-line"><span class="seg-id">an3.73:1.4</span> Rồi Mahānāma thuộc dòng họ Sakka đi đến chỗ Thế Tôn; sau khi đến, ông đảnh lễ Thế Tôn rồi ngồi xuống một bên. Ngồi xuống một bên rồi, Mahānāma thuộc dòng họ Sakka bạch Thế Tôn:</div><div class="pali-line">Atha kho mahānāmo sakko yena bhagavā tenupasaṅkami; upasaṅkamitvā bhagavantaṁ abhivādetvā ekamantaṁ nisīdi. Ekamantaṁ nisinno kho mahānāmo sakko bhagavantaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-an3.73:1.5"><div class="vi-line"><span class="seg-id">an3.73:1.5</span> “Bạch Thế Tôn, từ lâu con hiểu Pháp được Thế Tôn thuyết giảng như sau:</div><div class="pali-line">“dīgharattāhaṁ, bhante, bhagavatā evaṁ dhammaṁ desitaṁ ājānāmi:</div></div><div class="seg seg-para" id="seg-an3.73:1.6"><div class="vi-line"><span class="seg-id">an3.73:1.6</span> ‘Trí có nơi người có định, không có nơi người không có định.’</div><div class="pali-line">‘samāhitassa ñāṇaṁ, no asamāhitassā’ti.</div></div><div class="seg seg-para" id="seg-an3.73:1.7"><div class="vi-line"><span class="seg-id">an3.73:1.7</span> Bạch Thế Tôn, phải chăng định có trước, trí có sau;</div><div class="pali-line">Samādhi nu kho, bhante, pubbe, pacchā ñāṇaṁ;</div></div><div class="seg seg-para" id="seg-an3.73:1.8"><div class="vi-line"><span class="seg-id">an3.73:1.8</span> hay là trí có trước, định có sau?”</div><div class="pali-line">udāhu ñāṇaṁ pubbe, pacchā samādhī”ti?</div></div><div class="seg seg-para" id="seg-an3.73:1.9"><div class="vi-line"><span class="seg-id">an3.73:1.9</span> Rồi Tôn giả Ānanda suy nghĩ:</div><div class="pali-line">Atha kho āyasmato ānandassa etadahosi:</div></div><div class="seg seg-para" id="seg-an3.73:1.10"><div class="vi-line"><span class="seg-id">an3.73:1.10</span> “Thế Tôn vừa mới khỏi bệnh, hồi phục sau cơn bệnh chưa được bao lâu.</div><div class="pali-line">“bhagavā kho gilānavuṭṭhito aciravuṭṭhito gelaññā.</div></div><div class="seg seg-para" id="seg-an3.73:1.11"><div class="vi-line"><span class="seg-id">an3.73:1.11</span> Mà vị Mahānāma thuộc dòng họ Sakka này lại hỏi Thế Tôn một câu hỏi quá thâm sâu.</div><div class="pali-line">Ayañca mahānāmo sakko bhagavantaṁ atigambhīraṁ pañhaṁ pucchati.</div></div><div class="seg seg-para" id="seg-an3.73:1.12"><div class="vi-line"><span class="seg-id">an3.73:1.12</span> Vậy hay là ta dẫn Mahānāma thuộc dòng họ Sakka qua một bên rồi thuyết Pháp cho ông ấy.”</div><div class="pali-line">Yannūnāhaṁ mahānāmaṁ sakkaṁ ekamantaṁ apanetvā dhammaṁ deseyyan”ti.</div></div><div class="seg seg-para" id="seg-an3.73:2.1"><div class="vi-line"><span class="seg-id">an3.73:2.1</span> Rồi Tôn giả Ānanda nắm cánh tay Mahānāma thuộc dòng họ Sakka, dẫn qua một bên rồi nói với Mahānāma thuộc dòng họ Sakka:</div><div class="pali-line">Atha kho āyasmā ānando mahānāmaṁ sakkaṁ bāhāyaṁ gahetvā ekamantaṁ apanetvā mahānāmaṁ sakkaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-an3.73:2.2"><div class="vi-line"><span class="seg-id">an3.73:2.2</span> “Này Mahānāma, Thế Tôn có nói đến giới của bậc Hữu học và giới của bậc Vô học; Thế Tôn có nói đến định của bậc Hữu học và định của bậc Vô học; Thế Tôn có nói đến tuệ của bậc Hữu học và tuệ của bậc Vô học.</div><div class="pali-line">“sekhampi kho, mahānāma, sīlaṁ vuttaṁ bhagavatā, asekhampi sīlaṁ vuttaṁ bhagavatā; sekhopi samādhi vutto bhagavatā, asekhopi samādhi vutto bhagavatā; sekhāpi paññā vuttā bhagavatā, asekhāpi paññā vuttā bhagavatā.</div></div><div class="seg seg-para" id="seg-an3.73:2.3"><div class="vi-line"><span class="seg-id">an3.73:2.3</span> Và này Mahānāma, thế nào là giới của bậc Hữu học?</div><div class="pali-line">Katamañca, mahānāma, sekhaṁ sīlaṁ?</div><div class="diff-note"><strong>Đối chiếu (an3.73:2.3):</strong> Đối chiếu HT. Thích Minh Châu: Này Mahànàma, thế nào là bậc hữu học? — Bản HT. Thích Minh Châu đánh máy sót danh từ &#x27;giới&#x27; (sīlaṁ).</div></div><div class="seg seg-para" id="seg-an3.73:2.4"><div class="vi-line"><span class="seg-id">an3.73:2.4</span> Ở đây, này Mahānāma, vị Tỷ-kheo có giới hạnh, sống thu thúc với sự thu thúc của giới bổn Pātimokkha … thọ trì và học tập trong các học giới.</div><div class="pali-line">Idha, mahānāma, bhikkhu sīlavā hoti pātimokkhasaṁvarasaṁvuto viharati …pe… samādāya sikkhati sikkhāpadesu.</div></div><div class="seg seg-para" id="seg-an3.73:2.5"><div class="vi-line"><span class="seg-id">an3.73:2.5</span> Này Mahānāma, đây gọi là giới của bậc Hữu học.</div><div class="pali-line">Idaṁ vuccati, mahānāma, sekhaṁ sīlaṁ.</div></div><div class="seg seg-para" id="seg-an3.73:3.1"><div class="vi-line"><span class="seg-id">an3.73:3.1</span> Và này Mahānāma, thế nào là định của bậc Hữu học?</div><div class="pali-line">Katamo ca, mahānāma, sekho samādhi?</div></div><div class="seg seg-para" id="seg-an3.73:3.2"><div class="vi-line"><span class="seg-id">an3.73:3.2</span> Ở đây, này Mahānāma, vị Tỷ-kheo ly dục … chứng đạt và an trú tầng thiền thứ tư.</div><div class="pali-line">Idha, mahānāma, bhikkhu vivicceva kāmehi …pe… catutthaṁ jhānaṁ upasampajja viharati.</div></div><div class="seg seg-para" id="seg-an3.73:3.3"><div class="vi-line"><span class="seg-id">an3.73:3.3</span> Này Mahānāma, đây gọi là định của bậc Hữu học.</div><div class="pali-line">Ayaṁ vuccati, mahānāma, sekho samādhi.</div></div><div class="seg seg-para" id="seg-an3.73:4.1"><div class="vi-line"><span class="seg-id">an3.73:4.1</span> Và này Mahānāma, thế nào là tuệ của bậc Hữu học?</div><div class="pali-line">Katamā ca, mahānāma, sekhā paññā?</div></div><div class="seg seg-para" id="seg-an3.73:4.2"><div class="vi-line"><span class="seg-id">an3.73:4.2</span> Ở đây, này Mahānāma, vị Tỷ-kheo như thật rõ biết ‘Đây là khổ’ … như thật rõ biết ‘Đây là con đường đưa đến khổ diệt’.</div><div class="pali-line">Idha, mahānāma, bhikkhu ‘idaṁ dukkhan’ti yathābhūtaṁ pajānāti …pe… ‘ayaṁ dukkhanirodhagāminī paṭipadā’ti yathābhūtaṁ pajānāti.</div></div><div class="seg seg-para" id="seg-an3.73:4.3"><div class="vi-line"><span class="seg-id">an3.73:4.3</span> Này Mahānāma, đây gọi là tuệ của bậc Hữu học.</div><div class="pali-line">Ayaṁ vuccati, mahānāma, sekhā paññā.</div></div><div class="seg seg-para" id="seg-an3.73:5.1"><div class="vi-line"><span class="seg-id">an3.73:5.1</span> Này Mahānāma, vị Thánh đệ tử ấy đầy đủ giới như vậy, đầy đủ định như vậy, đầy đủ tuệ như vậy, do đoạn tận các lậu hoặc, tự mình với thắng trí, ngay trong hiện tại chứng ngộ, chứng đạt và an trú tâm giải thoát, tuệ giải thoát không lậu hoặc.</div><div class="pali-line">Sa kho so, mahānāma, ariyasāvako evaṁ sīlasampanno evaṁ samādhisampanno evaṁ paññāsampanno āsavānaṁ khayā anāsavaṁ cetovimuttiṁ paññāvimuttiṁ diṭṭheva dhamme sayaṁ abhiññā sacchikatvā upasampajja viharati.</div></div><div class="seg seg-para" id="seg-an3.73:5.2"><div class="vi-line"><span class="seg-id">an3.73:5.2</span> Như vậy, này Mahānāma, Thế Tôn có nói đến giới của bậc Hữu học và giới của bậc Vô học; Thế Tôn có nói đến định của bậc Hữu học và định của bậc Vô học; Thế Tôn có nói đến tuệ của bậc Hữu học và tuệ của bậc Vô học.”</div><div class="pali-line">Evaṁ kho, mahānāma, sekhampi sīlaṁ vuttaṁ bhagavatā, asekhampi sīlaṁ vuttaṁ bhagavatā; sekhopi samādhi vutto bhagavatā, asekhopi samādhi vutto bhagavatā; sekhāpi paññā vuttā bhagavatā, asekhāpi paññā vuttā bhagavatā”ti.</div></div><div class="seg seg-para" id="seg-an3.73:5.3"><div class="vi-line"><span class="seg-id">an3.73:5.3</span> Thứ ba.</div><div class="pali-line">Tatiyaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP1_CHUONG_1_3.html">Mục lục</a> · <a class="nav-link" href="an3.72_Song_Ngu_Pali_Viet.html">&larr; AN 3.72</a> · <a class="nav-link" href="an3.74_Song_Ngu_Pali_Viet.html">AN 3.74 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>3.73. Người Họ Thích</h2><p>- **Mã kinh:** `AN 3.73` (*Mahānāmasakkasutta*)<br>- **Bộ kinh:** Tăng Chi Bộ Kinh (*Aṅguttaranikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** AN 3 — Tikanipāta<br>- **Phẩm / Chương:** VIII. Phẩm Ananda<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [AN 3.73 — *Mahānāmasakkasutta*](../../../Pali_Goc/Markdown_AI/04_Tang_Chi_Bo_AN/AN03/an3.73_Mahanamasakkasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/an3.73/vi/minh_chau](https://suttacentral.net/an3.73/vi/minh_chau)</p><p>---</p><p>`[TTC 1]` Một thời, Thế Tôn trú giữa dân chúng Thích tử, tại Kapilavatthu, ở khu vườn Nigrodha.</p><p>Lúc bấy giờ, Thế Tôn khỏi bệnh, được khỏi bệnh không bao lâu. Rồi họ Thích Mahànàma đi đến Thế Tôn, sau khi đến, đảnh lễ Thế Tôn, rồi ngồi xuống một bên. Ngồi xuống một bên, họ Thích (Sakka) bạch Thế Tôn:</p><p>—Ðã lâu ngày, bạch Thế Tôn, con biết pháp đã được dạy như sau: “Trí đến với người định tĩnh, không đến với người không định tĩnh”. Bạch Thế Tôn, định đến trước rồi trí đến sau? Hay trí đến trước rồi định đến sau?</p><p>`[TTC 2]` —Rồi Tôn giả Ananda suy nghĩ như sau: “Thế Tôn mới khỏi bệnh, khỏi bệnh không bao lâu. Họ Thích Mahànàma này hỏi một câu rất thâm sâu. Vậy ta hãy đưa họ Thích Mahànàma qua một bên và thuyết pháp cho họ Thích”.</p><p>Rồi Tôn giả Ananda cầm tay họ Thích Mahànàma, kéo qua một bên rồi nói với họ Thích Mahànàma:</p><p>`[TTC 3]` —Giới của bậc hữu học, này Mahànàma, được Thế Tôn nói đến. Và giới của bậc vô học cũng được Thế Tôn nói đến. Ðịnh bậc hữu học được Thế Tôn nói đến. Ðịnh bậc vô học cũng được Thế Tôn nói đến. Tuệ bậc hữu học được Thế Tôn nói đến. Tuệ bậc vô học cũng được Thế Tôn nói đến.</p><p>`[TTC 4]` —Này Mahànàma, thế nào là bậc hữu học?</p><p>Ở đây, này Mahànàma, vị Tỷ-kheo giữ giới, sống hộ trì với sự hộ trì của giới bổn, đầy đủ quy nghi chánh hạnh, thấy sợ hãi trong những lỗi nhỏ nhặt, cấp nhận và học tập các học giới. Này Mahànàma, đây là giới bậc hữu học.</p><p>`[TTC 5]` —Và này Mahànàma, thế nào là định bậc hữu học?</p><p>Ở đây, này Mahànàma, ly dục, ly bất thiện pháp, vị Tỷ-kheo chứng đạt và an trú sơ Thiền …Thiền thứ hai .. Thiền thứ ba … chứng đạt và an trú Thiền thứ tư. Này Mahànàma, đây là định của bậc hữu học.</p><p>Và này Mahànàma, thế nào là trí tuệ của bậc hữu học?</p><p>Ở đây, này Mahànàma, vị Tỷ-kheo như thật quán tri: “Ðây là khổ” … “Ðây là khổ tập” … “Ðây là khổ diệt” … như thật quán tri: “Ðây là con đường đưa đến Khổ diệt”. Này Mahànàma, đây gọi là trí tuệ của bậc Hữu học. Vị Thánh đệ tử như vậy đầy đủ giới, như vậy đầy đủ định, như vậy đầy đủ tuệ, do đoạn tận các lậu hoặc, ngay trong hiện tại, tự mình với thắng trí, chứng ngộ, chứng đạt và an trú vô lậu tâm giải thoát, tuệ giải thoát. Như vậy, này Mahànàma, là giới bậc Hữu học được Thế Tôn thuyết, là giới bậc Vô học được Thế Tôn thuyết, là định bậc Hữu học được Thế Tôn thuyết, là định bậc Vô học được Thế Tôn thuyết, là tuệ bậc Hữu học được Thế Tôn thuyết, là tuệ bậc Vô học được Thế Tôn thuyết.</p><p>---</p><p>&gt; Bộ kinh nầy được Hòa thượng Thích Minh Châu dịch từ tạng Pali sang Việt ngữ năm 1976–1977, và được Viện Phật Học Vạn Hạnh, Sài Gòn, ấn hành năm 1980–1981. Trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được hiệu đính thành 4 tập và tái bản năm 1996, qua số thứ tự 21, 22, 23, và 24.</p><p>&gt; These texts have been used with the kind permission of the webmaster of [http://www.budsas.net/](http://www.budsas.net/)</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

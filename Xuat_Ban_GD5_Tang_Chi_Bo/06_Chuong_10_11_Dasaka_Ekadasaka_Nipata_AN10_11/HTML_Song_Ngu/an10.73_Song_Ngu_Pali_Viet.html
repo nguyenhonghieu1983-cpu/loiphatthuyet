@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN 10.73 — Kinh Các Pháp Khả Lạc (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>AN 10.73 · Kinh Các Pháp Khả Lạc</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP6_CHUONG_10_11.html">Mục lục</a> · <a class="nav-link" href="an10.72_Song_Ngu_Pali_Viet.html">&larr; AN 10.72</a> · <a class="nav-link" href="an10.74_Song_Ngu_Pali_Viet.html">AN 10.74 &rarr;</a></div>
+    <h1 class="doc-title">AN 10.73 — Kinh Các Pháp Khả Lạc</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Iṭṭhadhammasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 10–11 (Dasaka–Ekādasaka Nipāta) — Chương Mười Pháp (Dasakanipāta) — Phẩm 8: Phẩm Ước Nguyện (Ākaṅkhavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 22 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-an10.73:0.1"><div class="vi-line"><span class="seg-id">an10.73:0.1</span> Tăng Chi Bộ 10</div><div class="pali-line">Aṅguttara Nikāya 10.73</div></div><div class="seg seg-para" id="seg-an10.73:0.2"><div class="vi-line"><span class="seg-id">an10.73:0.2</span> 8. Phẩm Ước Nguyện</div><div class="pali-line">8. Ākaṅkhavagga</div></div><div class="seg seg-h1" id="seg-an10.73:0.3"><div class="vi-line"><span class="seg-id">an10.73:0.3</span> Kinh Các Pháp Khả Lạc</div><div class="pali-line">Iṭṭhadhammasutta</div></div><div class="seg seg-para" id="seg-an10.73:1.1"><div class="vi-line"><span class="seg-id">an10.73:1.1</span> “Này các Tỷ-kheo, có mười pháp này khả lạc, khả ái, khả ý, khó tìm được ở đời.</div><div class="pali-line">“Dasayime, bhikkhave, dhammā iṭṭhā kantā manāpā dullabhā lokasmiṁ.</div></div><div class="seg seg-para" id="seg-an10.73:1.2"><div class="vi-line"><span class="seg-id">an10.73:1.2</span> Thế nào là mười?</div><div class="pali-line">Katame dasa?</div></div><div class="seg seg-para" id="seg-an10.73:1.3"><div class="vi-line"><span class="seg-id">an10.73:1.3</span> Tài sản khả lạc, khả ái, khả ý, khó tìm được ở đời;</div><div class="pali-line">Bhogā iṭṭhā kantā manāpā dullabhā lokasmiṁ;</div></div><div class="seg seg-para" id="seg-an10.73:1.4"><div class="vi-line"><span class="seg-id">an10.73:1.4</span> dung sắc khả lạc, khả ái, khả ý, khó tìm được ở đời;</div><div class="pali-line">vaṇṇo iṭṭho kanto manāpo dullabho lokasmiṁ;</div></div><div class="seg seg-para" id="seg-an10.73:1.5"><div class="vi-line"><span class="seg-id">an10.73:1.5</span> sự không bệnh tật khả lạc, khả ái, khả ý, khó tìm được ở đời;</div><div class="pali-line">ārogyaṁ iṭṭhaṁ kantaṁ manāpaṁ dullabhaṁ lokasmiṁ;</div></div><div class="seg seg-para" id="seg-an10.73:1.6"><div class="vi-line"><span class="seg-id">an10.73:1.6</span> giới hạnh khả lạc, khả ái, khả ý, khó tìm được ở đời;</div><div class="pali-line">sīlaṁ iṭṭhaṁ kantaṁ manāpaṁ dullabhaṁ lokasmiṁ;</div></div><div class="seg seg-para" id="seg-an10.73:1.7"><div class="vi-line"><span class="seg-id">an10.73:1.7</span> phạm hạnh khả lạc, khả ái, khả ý, khó tìm được ở đời;</div><div class="pali-line">brahmacariyaṁ iṭṭhaṁ kantaṁ manāpaṁ dullabhaṁ lokasmiṁ;</div></div><div class="seg seg-para" id="seg-an10.73:1.8"><div class="vi-line"><span class="seg-id">an10.73:1.8</span> bạn bè khả lạc, khả ái, khả ý, khó tìm được ở đời;</div><div class="pali-line">mittā iṭṭhā kantā manāpā dullabhā lokasmiṁ;</div></div><div class="seg seg-para" id="seg-an10.73:1.9"><div class="vi-line"><span class="seg-id">an10.73:1.9</span> sự nghe nhiều khả lạc, khả ái, khả ý, khó tìm được ở đời;</div><div class="pali-line">bāhusaccaṁ iṭṭhaṁ kantaṁ manāpaṁ dullabhaṁ lokasmiṁ;</div></div><div class="seg seg-para" id="seg-an10.73:1.10"><div class="vi-line"><span class="seg-id">an10.73:1.10</span> trí tuệ khả lạc, khả ái, khả ý, khó tìm được ở đời;</div><div class="pali-line">paññā iṭṭhā kantā manāpā dullabhā lokasmiṁ;</div></div><div class="seg seg-para" id="seg-an10.73:1.11"><div class="vi-line"><span class="seg-id">an10.73:1.11</span> các pháp khả lạc, khả ái, khả ý, khó tìm được ở đời;</div><div class="pali-line">dhammā iṭṭhā kantā manāpā dullabhā lokasmiṁ;</div></div><div class="seg seg-para" id="seg-an10.73:1.12"><div class="vi-line"><span class="seg-id">an10.73:1.12</span> các cõi trời khả lạc, khả ái, khả ý, khó tìm được ở đời.</div><div class="pali-line">saggā iṭṭhā kantā manāpā dullabhā lokasmiṁ.</div></div><div class="seg seg-para" id="seg-an10.73:2.1"><div class="vi-line"><span class="seg-id">an10.73:2.1</span> Này các Tỷ-kheo, đối với mười pháp này, khả lạc, khả ái, khả ý, khó tìm được ở đời, có mười pháp là chướng ngại —</div><div class="pali-line">Imesaṁ kho, bhikkhave, dasannaṁ dhammānaṁ iṭṭhānaṁ kantānaṁ manāpānaṁ dullabhānaṁ lokasmiṁ dasa dhammā paripanthā—</div></div><div class="seg seg-para" id="seg-an10.73:2.2"><div class="vi-line"><span class="seg-id">an10.73:2.2</span> sự biếng nhác và không chịu nỗ lực là chướng ngại cho tài sản; sự không chăm chút, không trang điểm là chướng ngại cho dung sắc; việc làm không thích hợp là chướng ngại cho sự không bệnh tật; tình bạn với kẻ ác là chướng ngại cho giới hạnh; sự không thu thúc các căn là chướng ngại cho phạm hạnh; sự lừa dối là chướng ngại cho bạn bè; việc không ôn tập, tụng đọc là chướng ngại cho sự nghe nhiều; sự không muốn lắng nghe và không hỏi han là chướng ngại cho trí tuệ; sự không chuyên tâm thực hành và không quán xét là chướng ngại cho các pháp; tà hạnh là chướng ngại cho các cõi trời.</div><div class="pali-line">ālasyaṁ anuṭṭhānaṁ bhogānaṁ paripantho, amaṇḍanā avibhūsanā vaṇṇassa paripantho, asappāyakiriyā ārogyassa paripantho, pāpamittatā sīlānaṁ paripantho, indriyaasaṁvaro brahmacariyassa paripantho, visaṁvādanā mittānaṁ paripantho, asajjhāyakiriyā bāhusaccassa paripantho, asussūsā aparipucchā paññāya paripantho, ananuyogo apaccavekkhaṇā dhammānaṁ paripantho, micchāpaṭipatti saggānaṁ paripantho.</div></div><div class="seg seg-para" id="seg-an10.73:2.3"><div class="vi-line"><span class="seg-id">an10.73:2.3</span> Này các Tỷ-kheo, đối với mười pháp này, khả lạc, khả ái, khả ý, khó tìm được ở đời, mười pháp này là chướng ngại.</div><div class="pali-line">Imesaṁ kho, bhikkhave, dasannaṁ iṭṭhānaṁ kantānaṁ manāpānaṁ dullabhānaṁ lokasmiṁ ime dasa dhammā paripanthā.</div></div><div class="seg seg-para" id="seg-an10.73:3.1"><div class="vi-line"><span class="seg-id">an10.73:3.1</span> Này các Tỷ-kheo, đối với mười pháp này, khả lạc, khả ái, khả ý, khó tìm được ở đời, có mười pháp là thức ăn —</div><div class="pali-line">Imesaṁ kho, bhikkhave, dasannaṁ dhammānaṁ iṭṭhānaṁ kantānaṁ manāpānaṁ dullabhānaṁ lokasmiṁ dasa dhammā āhārā—</div></div><div class="seg seg-para" id="seg-an10.73:3.2"><div class="vi-line"><span class="seg-id">an10.73:3.2</span> sự nỗ lực và không biếng nhác là thức ăn cho tài sản; sự chăm chút, trang điểm là thức ăn cho dung sắc; việc làm thích hợp là thức ăn cho sự không bệnh tật; tình bạn với người thiện là thức ăn cho giới hạnh; sự thu thúc các căn là thức ăn cho phạm hạnh; sự không lừa dối là thức ăn cho bạn bè; việc ôn tập, tụng đọc là thức ăn cho sự nghe nhiều; sự muốn lắng nghe và hỏi han là thức ăn cho trí tuệ; sự chuyên tâm thực hành và quán xét là thức ăn cho các pháp; chánh hạnh là thức ăn cho các cõi trời.</div><div class="pali-line">uṭṭhānaṁ anālasyaṁ bhogānaṁ āhāro, maṇḍanā vibhūsanā vaṇṇassa āhāro, sappāyakiriyā ārogyassa āhāro, kalyāṇamittatā sīlānaṁ āhāro, indriyasaṁvaro brahmacariyassa āhāro, avisaṁvādanā mittānaṁ āhāro, sajjhāyakiriyā bāhusaccassa āhāro, sussūsā paripucchā paññāya āhāro, anuyogo paccavekkhaṇā dhammānaṁ āhāro, sammāpaṭipatti saggānaṁ āhāro.</div></div><div class="seg seg-para" id="seg-an10.73:3.3"><div class="vi-line"><span class="seg-id">an10.73:3.3</span> Này các Tỷ-kheo, đối với mười pháp này, khả lạc, khả ái, khả ý, khó tìm được ở đời, mười pháp này là thức ăn.”</div><div class="pali-line">Imesaṁ kho, bhikkhave, dasannaṁ dhammānaṁ iṭṭhānaṁ kantānaṁ manāpānaṁ dullabhānaṁ lokasmiṁ ime dasa dhammā āhārā”ti.</div></div><div class="seg seg-para" id="seg-an10.73:3.4"><div class="vi-line"><span class="seg-id">an10.73:3.4</span> Thứ ba.</div><div class="pali-line">Tatiyaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP6_CHUONG_10_11.html">Mục lục</a> · <a class="nav-link" href="an10.72_Song_Ngu_Pali_Viet.html">&larr; AN 10.72</a> · <a class="nav-link" href="an10.74_Song_Ngu_Pali_Viet.html">AN 10.74 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>10.73. Khả Lạc</h2><p>- **Mã kinh:** `AN 10.73` (*Iṭṭhadhammasutta*)<br>- **Bộ kinh:** Tăng Chi Bộ Kinh (*Aṅguttaranikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** AN 10 — Dasakanipāta<br>- **Phẩm / Chương:** VIII. Phẩm Ước Nguyện<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [AN 10.73 — *Iṭṭhadhammasutta*](../../../Pali_Goc/Markdown_AI/04_Tang_Chi_Bo_AN/AN10/an10.73_Itthadhammasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/an10.73/vi/minh_chau](https://suttacentral.net/an10.73/vi/minh_chau)</p><p>---</p><p>`[TTC 1]` —Có mười pháp này khả lạc, khả hỷ, khả ý, khó tìm được ở đời. Thế nào là mười?</p><p>`[TTC 2]` Tài sản khả lạc, khả hỷ, khả ý, khó tìm được ở đời, dung sắc… không bệnh… các giới đức… Phạm hạnh… các bạn bè… nhiều trí…. các pháp… thiên giới, khả lạc, khả hỷ, khả ý khó tìm được ở đời.</p><p>Này các Tỷ-kheo, mười pháp khả lạc, khả lạc, khả hỷ, khả này khó tìm được ở đời.</p><p>`[TTC 3]` Này các Tỷ-kheo, đối với mười pháp khả lạc, khả hỷ, khả ý khó tìm được ở đời này, mười pháp là những chướng ngại. Thế nào là mười?</p><p>`[TTC 4]` Thụ động và không hăng hái là chướng ngại cho tài sản. Không trang sức, không tô điểm là chướng ngại cho dung sắc. Hành động không thích ứng là chướng ngại cho không bệnh. Ác bằng hữu là chướng ngại cho giới đức. Không chế ngự các căn là chướng ngại cho Phạm hạnh. Lừa dối là chướng ngại cho các bạn bè. Không học tập là chướng ngại cho nhiều trí. Không nghe, không hỏi là chướng ngại cho trí tuệ. Không có chú tâm, không có quán sát là chướng ngại cho các pháp. Tà hạnh là chướng ngại cho Thiên giới.</p><p>Này các Tỷ-kheo, đối với mười khả lạc, khả hỷ, khả ý khó tìm được ở đời này, mười pháp này là những chướng ngại.</p><p>`[TTC 5]` Này các Tỷ-kheo, đối với mười pháp khả lạc, khả hỷ, khả ý khó tìm được ở đời này, mười pháp là những thức ăn. Thế nào là mười?</p><p>`[TTC 6]` Không thụ động, hăng hái là món ăn cho các tài sản. Trang sức, tô điểm là món ăn cho dung sắc. Hành động thích ứng là món ăn cho không bệnh. Bạn bè với thiện bằng hữu là thức ăn cho các giới đức. Chế ngự các căn là thức ăn cho Phạm hạnh. Không có lừa dối là thức ăn cho bạn bè. Học tập là thức ăn cho trí tuệ. Chú tâm quán sát là thức ăn cho các pháp. Chánh hạnh là thức ăn cho Thiên giới.</p><p>Này các Tỷ-kheo, đối với mười pháp khả lạc, khả hỷ, khả ý khó tìm được ở đời này, mười pháp này là những thức ăn.</p><p>---</p><p>&gt; Bộ kinh nầy được Hòa thượng Thích Minh Châu dịch từ tạng Pali sang Việt ngữ năm 1976–1977, và được Viện Phật Học Vạn Hạnh, Sài Gòn, ấn hành năm 1980–1981. Trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được hiệu đính thành 4 tập và tái bản năm 1996, qua số thứ tự 21, 22, 23, và 24.</p><p>&gt; These texts have been used with the kind permission of the webmaster of [http://www.budsas.net/](http://www.budsas.net/)</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thag 5.2 — Kệ Trưởng Lão Subhūta (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Thag 5.2 · Kệ Trưởng Lão Subhūta</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THAG_TRUONG_LAO_TANG_KE.html">Mục lục</a> · <a class="nav-link" href="thag5.1_Song_Ngu_Pali_Viet.html">&larr; Thag 5.1</a> · <a class="nav-link" href="thag5.3_Song_Ngu_Pali_Viet.html">Thag 5.3 &rarr;</a></div>
+    <h1 class="doc-title">Thag 5.2 — Kệ Trưởng Lão Subhūta</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Subhūtattheragāthā</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Trưởng Lão Tăng Kệ (Theragāthā) — Chương Năm Kệ (Pañcakanipāta) — Phẩm Thứ Nhất (Paṭhamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 25 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-thag5.2:0.1"><div class="vi-line"><span class="seg-id">thag5.2:0.1</span> Trưởng Lão Tăng Kệ 5.2</div><div class="pali-line">Theragāthā 5.2</div></div><div class="seg seg-para" id="seg-thag5.2:0.2"><div class="vi-line"><span class="seg-id">thag5.2:0.2</span> Chương Năm Kệ</div><div class="pali-line">Pañcakanipāta</div></div><div class="seg seg-para" id="seg-thag5.2:0.3"><div class="vi-line"><span class="seg-id">thag5.2:0.3</span> Phẩm Thứ Nhất</div><div class="pali-line">Paṭhamavagga</div></div><div class="seg seg-h1" id="seg-thag5.2:0.4"><div class="vi-line"><span class="seg-id">thag5.2:0.4</span> Kệ Trưởng Lão Subhūta</div><div class="pali-line">Subhūtattheragāthā</div><div class="diff-note"><strong>Đối chiếu (thag5.2:0.4):</strong> Ghi chú đối chiếu: Giữ tuyệt đối chính tả Mahāsaṅgīti là &#x27;Subhūta&#x27; (không nhầm sang vị Đại đệ tử &#x27;Subhūti&#x27; ở thag1.1).</div></div><div class="seg seg-verse" id="seg-thag5.2:1.1"><div class="vi-line"><span class="seg-id">thag5.2:1.1</span> “Dốc sức vào chỗ không thích đáng,</div><div class="pali-line">“Ayoge yuñjamattānaṁ,</div><div class="diff-note"><strong>Đối chiếu (thag5.2:1.1):</strong> Ghi chú đối chiếu: Lược bỏ chú giải &#x27;(sự hành xác)&#x27; vốn chỉ có trong Chú giải chứ không nằm trong nguyên bản MS; ayoge mang nghĩa chung là điều/chỗ không thích đáng.</div></div><div class="seg seg-verse" id="seg-thag5.2:1.2"><div class="vi-line"><span class="seg-id">thag5.2:1.2</span> người mong đạt được việc cần làm;</div><div class="pali-line">puriso kiccamicchako;</div></div><div class="seg seg-verse" id="seg-thag5.2:1.3"><div class="vi-line"><span class="seg-id">thag5.2:1.3</span> nếu thực hành mà chẳng đạt được,</div><div class="pali-line">Carañce nādhigaccheyya,</div><div class="diff-note"><strong>Đối chiếu (thag5.2:1.3):</strong> Ghi chú đối chiếu: Không áp dụng TM theo nghĩa đen &#x27;du hành chẳng gặp&#x27; vì văn cảnh ayoge/kiccamicchako nói về sự dấn thân thực hành không đạt kết quả.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag5.2:1.4"><div class="vi-line"><span class="seg-id">thag5.2:1.4</span> ‘đó là điềm vận rủi của tôi’.</div><div class="pali-line">‘taṁ me dubbhagalakkhaṇaṁ’.</div></div><div class="seg seg-verse" id="seg-thag5.2:2.1"><div class="vi-line"><span class="seg-id">thag5.2:2.1</span> Đã rút bỏ, đã sa khốn khổ, đã chế ngự,</div><div class="pali-line">Abbūḷhaṁ aghagataṁ vijitaṁ,</div><div class="diff-note"><strong>Đối chiếu (thag5.2:2.1):</strong> Ghi chú đối chiếu: Cập nhật từ T1: dịch đủ yếu tố -gata trong aghagataṁ và tách 3 phân từ độc lập &#x27;Đã rút bỏ, đã sa khốn khổ, đã chế ngự,&#x27; thay vì đóng khung &#x27;Điều khốn khổ&#x27; gây phi logic với 2.2–2.3.</div></div><div class="seg seg-verse" id="seg-thag5.2:2.2"><div class="vi-line"><span class="seg-id">thag5.2:2.2</span> nếu buông bỏ một điều, tựa kẻ gặp vận rủi;</div><div class="pali-line">Ekañce ossajeyya kalīva siyā;</div><div class="diff-note"><strong>Đối chiếu (thag5.2:2.2):</strong> Ghi chú đối chiếu: Cập nhật từ T1: bổ sung liên từ điều kiện ce (&#x27;nếu&#x27;), đổi &#x27;một phần&#x27; thành &#x27;một điều&#x27; (ekaṁ), thống nhất &#x27;buông bỏ&#x27; (ossajeyya) cho cả 2.2 và 2.3.</div></div><div class="seg seg-verse" id="seg-thag5.2:2.3"><div class="vi-line"><span class="seg-id">thag5.2:2.3</span> nếu buông bỏ tất cả, tựa kẻ mù lòa,</div><div class="pali-line">Sabbānipi ce ossajeyya andhova siyā,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag5.2:2.4"><div class="vi-line"><span class="seg-id">thag5.2:2.4</span> bởi chẳng thấy chỗ bằng phẳng, gồ ghề.</div><div class="pali-line">Samavisamassa adassanato.</div></div><div class="seg seg-verse" id="seg-thag5.2:3.1"><div class="vi-line"><span class="seg-id">thag5.2:3.1</span> Làm điều gì thì hãy nói điều ấy,</div><div class="pali-line">Yañhi kayirā tañhi vade,</div></div><div class="seg seg-verse" id="seg-thag5.2:3.2"><div class="vi-line"><span class="seg-id">thag5.2:3.2</span> điều gì không làm thì chớ nói ra;</div><div class="pali-line">yaṁ na kayirā na taṁ vade;</div></div><div class="seg seg-verse" id="seg-thag5.2:3.3"><div class="vi-line"><span class="seg-id">thag5.2:3.3</span> kẻ chỉ nói mà không làm,</div><div class="pali-line">Akarontaṁ bhāsamānaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag5.2:3.4"><div class="vi-line"><span class="seg-id">thag5.2:3.4</span> bậc trí đều biết rõ.</div><div class="pali-line">parijānanti paṇḍitā.</div></div><div class="seg seg-verse" id="seg-thag5.2:4.1"><div class="vi-line"><span class="seg-id">thag5.2:4.1</span> Như đóa hoa tươi đẹp,</div><div class="pali-line">Yathāpi ruciraṁ pupphaṁ,</div></div><div class="seg seg-verse" id="seg-thag5.2:4.2"><div class="vi-line"><span class="seg-id">thag5.2:4.2</span> có sắc mà không hương;</div><div class="pali-line">vaṇṇavantaṁ agandhakaṁ;</div></div><div class="seg seg-verse" id="seg-thag5.2:4.3"><div class="vi-line"><span class="seg-id">thag5.2:4.3</span> cũng vậy, lời khéo nói,</div><div class="pali-line">Evaṁ subhāsitā vācā,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag5.2:4.4"><div class="vi-line"><span class="seg-id">thag5.2:4.4</span> không hành, chẳng kết quả.</div><div class="pali-line">aphalā hoti akubbato.</div></div><div class="seg seg-verse" id="seg-thag5.2:5.1"><div class="vi-line"><span class="seg-id">thag5.2:5.1</span> Như đóa hoa tươi đẹp,</div><div class="pali-line">Yathāpi ruciraṁ pupphaṁ,</div></div><div class="seg seg-verse" id="seg-thag5.2:5.2"><div class="vi-line"><span class="seg-id">thag5.2:5.2</span> có sắc và có hương;</div><div class="pali-line">Vaṇṇavantaṁ sugandhakaṁ;</div></div><div class="seg seg-verse" id="seg-thag5.2:5.3"><div class="vi-line"><span class="seg-id">thag5.2:5.3</span> cũng vậy, lời khéo nói,</div><div class="pali-line">Evaṁ subhāsitā vācā,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag5.2:5.4"><div class="vi-line"><span class="seg-id">thag5.2:5.4</span> có hành, được kết quả.”</div><div class="pali-line">Saphalā hoti kubbato”ti.</div></div><div class="seg seg-para" id="seg-thag5.2:5.5"><div class="vi-line"><span class="seg-id">thag5.2:5.5</span> … Trưởng lão Subhūta ….</div><div class="pali-line">… Subhūto thero ….</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THAG_TRUONG_LAO_TANG_KE.html">Mục lục</a> · <a class="nav-link" href="thag5.1_Song_Ngu_Pali_Viet.html">&larr; Thag 5.1</a> · <a class="nav-link" href="thag5.3_Song_Ngu_Pali_Viet.html">Thag 5.3 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>5.2. Subhūta</h2><p>- **Mã kinh:** `THAG 5.2` (*Subhūtattheragāthā*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Trưởng Lão Tăng Kệ (Theragāthā)<br>- **Phẩm / Chương:** NHÓM NĂM<br>- **Dịch giả:** Bhikkhu Indacanda<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [THAG 5.2 — *Subhūtattheragāthā*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/08_Truong_Lao_Tang_Ke_thag/thag5.2_Subhutattheragatha.md)<br>- **Nguồn gốc:** [https://suttacentral.net/thag5.2/vi/indacanda](https://suttacentral.net/thag5.2/vi/indacanda)</p><p>---</p><p>`[BJT 320]` “Người đàn ông, trong khi gắn bó bản thân ở sự luyện tập sai trái (sự hành xác), trong khi ước muốn việc nên làm, nếu trong khi thực hành mà không thể chứng đắc, điều ấy là biểu hiện về số phần xui xẻo của tôi.</p><p>`[BJT 321]` Nếu buông lơi một việc (hành xác), là việc đem lại sầu khổ đã được rũ bỏ đã được chế ngự, thì có thể xem như người có vận rủi. Nhưng nếu buông lơi tất cả (không tu tập), thì có thể xem như kẻ mù, do không nhận thức được sự bằng phẳng và gồ ghề.</p><p>`[BJT 322]` Nếu làm điều nào thì nên nói chính điều ấy; nếu không làm điều nào thì không nên nói điều ấy. Các bậc sáng suốt biết rõ người không làm mà nói.</p><p>`[BJT 323]` Cũng giống như bông hoa xinh đẹp có sắc không hương, tương tự như thế lời nói được khéo nói của kẻ không thực hành thì không có kết quả.</p><p>`[BJT 324]` Cũng giống như bông hoa xinh đẹp có sắc có hương, tương tự như thể lời nói được khéo nói của người có thực hành là có kết quả.”</p><p>Đại đức trưởng lão Subhūta đã nói những lời kệ như thế.</p><p>**Kệ ngôn của trưởng lão Subhūta.**</p><p>---</p><p>&gt; Translated by Bhikkhu Indacanda, 2011. Based on the Buddha Jayanthi edition of the Pali canon, as corrected by Bhikkhu Indacanda. Full text, translation, and notes are available at the translator’s website: http://tamtangpaliviet.net/.</p><p>&gt; Used by kind permission of the translator.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

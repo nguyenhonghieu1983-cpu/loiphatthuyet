@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN 4.241 — Kinh Sa-môn (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>AN 4.241 · Kinh Sa-môn</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP2_CHUONG_4.html">Mục lục</a> · <a class="nav-link" href="an4.240_Song_Ngu_Pali_Viet.html">&larr; AN 4.240</a> · <a class="nav-link" href="an4.242_Song_Ngu_Pali_Viet.html">AN 4.242 &rarr;</a></div>
+    <h1 class="doc-title">AN 4.241 — Kinh Sa-môn</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Samaṇasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 4 (Catukkanipāta) — Chương Bốn Pháp (Catukkanipāta) — Phẩm 24: Phẩm Nghiệp (Kammavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 22 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-an4.241:0.1"><div class="vi-line"><span class="seg-id">an4.241:0.1</span> Tăng Chi Bộ 4.241</div><div class="pali-line">Aṅguttara Nikāya 4.241</div></div><div class="seg seg-para" id="seg-an4.241:0.2"><div class="vi-line"><span class="seg-id">an4.241:0.2</span> 24. Phẩm Nghiệp</div><div class="pali-line">24. Kammavagga</div></div><div class="seg seg-h1" id="seg-an4.241:0.3"><div class="vi-line"><span class="seg-id">an4.241:0.3</span> Kinh Sa-môn</div><div class="pali-line">Samaṇasutta</div></div><div class="seg seg-para" id="seg-an4.241:1.1"><div class="vi-line"><span class="seg-id">an4.241:1.1</span> “‘Chỉ ở đây, này các Tỷ-kheo, có Sa-môn thứ nhất, ở đây có Sa-môn thứ hai, ở đây có Sa-môn thứ ba, ở đây có Sa-môn thứ tư;</div><div class="pali-line">“‘Idheva, bhikkhave, paṭhamo samaṇo, idha dutiyo samaṇo, idha tatiyo samaṇo, idha catuttho samaṇo;</div></div><div class="seg seg-para" id="seg-an4.241:1.2"><div class="vi-line"><span class="seg-id">an4.241:1.2</span> các luận thuyết khác đều vắng bóng những vị Sa-môn khác’ —</div><div class="pali-line">suññā parappavādā samaṇehi aññehī’ti—</div><div class="diff-note"><strong>Đối chiếu (an4.241:1.2):</strong> Đối chiếu HT. Thích Minh Châu: còn ngoại đạo khác không có Sa-môn. — Sửa lỗi ngữ pháp &#x27;trống không những vị Sa-môn khác&#x27; (T1) sang &#x27;vắng bóng những vị Sa-môn khác&#x27; theo công cụ cách ly tách đi kèm &#x27;suññā&#x27;, đồng bộ dn16:5.27.14 và mn11:2.2, 3.4, giữ &#x27;luận thuyết&#x27; và đủ &#x27;khác&#x27; (R1-02 MODIFIED).</div></div><div class="seg seg-para" id="seg-an4.241:1.3"><div class="vi-line"><span class="seg-id">an4.241:1.3</span> như vậy, này các Tỷ-kheo, các thầy hãy rống lên tiếng rống sư tử một cách chân chánh.</div><div class="pali-line">evametaṁ, bhikkhave, sammā sīhanādaṁ nadatha.</div></div><div class="seg seg-para" id="seg-an4.241:2.1"><div class="vi-line"><span class="seg-id">an4.241:2.1</span> Và này các Tỷ-kheo, thế nào là Sa-môn thứ nhất?</div><div class="pali-line">Katamo ca, bhikkhave, paṭhamo samaṇo?</div></div><div class="seg seg-para" id="seg-an4.241:2.2"><div class="vi-line"><span class="seg-id">an4.241:2.2</span> Ở đây, này các Tỷ-kheo, vị Tỷ-kheo do đoạn tận ba kiết sử, là bậc Dự lưu, không còn chịu đọa lạc, quyết chắc hướng đến giác ngộ.</div><div class="pali-line">Idha, bhikkhave, bhikkhu tiṇṇaṁ saṁyojanānaṁ parikkhayā sotāpanno hoti avinipātadhammo niyato sambodhiparāyaṇo.</div></div><div class="seg seg-para" id="seg-an4.241:2.3"><div class="vi-line"><span class="seg-id">an4.241:2.3</span> Này các Tỷ-kheo, đây là Sa-môn thứ nhất.</div><div class="pali-line">Ayaṁ, bhikkhave, paṭhamo samaṇo.</div></div><div class="seg seg-para" id="seg-an4.241:3.1"><div class="vi-line"><span class="seg-id">an4.241:3.1</span> Và này các Tỷ-kheo, thế nào là Sa-môn thứ hai?</div><div class="pali-line">Katamo ca, bhikkhave, dutiyo samaṇo?</div></div><div class="seg seg-para" id="seg-an4.241:3.2"><div class="vi-line"><span class="seg-id">an4.241:3.2</span> Ở đây, này các Tỷ-kheo, vị Tỷ-kheo do đoạn tận ba kiết sử, do tham, sân và si trở nên mỏng nhẹ, là bậc Nhất lai, chỉ trở lại thế giới này một lần nữa rồi chấm dứt khổ đau.</div><div class="pali-line">Idha, bhikkhave, bhikkhu tiṇṇaṁ saṁyojanānaṁ parikkhayā rāgadosamohānaṁ tanuttā sakadāgāmī hoti, sakideva imaṁ lokaṁ āgantvā dukkhassantaṁ karoti.</div><div class="diff-note"><strong>Đối chiếu (an4.241:3.2):</strong> Đối chiếu HT. Thích Minh Châu: Các Tỷ-kheo do đoạn diệt ba kiết sử, do làm cho nhẹ bớt tham và sân, là bậc Nhất Lai — Khôi phục thành tố &#x27;si&#x27; (moha) bị bản HTMC đánh rơi nghiêm trọng trong cụm rāgadosamohānaṁ tanuttā, và sửa lỗi số nhiều/viết hoa &#x27;Các Tỷ-kheo&#x27; về số ít bhikkhu (&#x27;vị Tỷ-kheo&#x27;).</div></div><div class="seg seg-para" id="seg-an4.241:3.3"><div class="vi-line"><span class="seg-id">an4.241:3.3</span> Này các Tỷ-kheo, đây là Sa-môn thứ hai.</div><div class="pali-line">Ayaṁ, bhikkhave, dutiyo samaṇo.</div></div><div class="seg seg-para" id="seg-an4.241:4.1"><div class="vi-line"><span class="seg-id">an4.241:4.1</span> Và này các Tỷ-kheo, thế nào là Sa-môn thứ ba?</div><div class="pali-line">Katamo ca, bhikkhave, tatiyo samaṇo?</div></div><div class="seg seg-para" id="seg-an4.241:4.2"><div class="vi-line"><span class="seg-id">an4.241:4.2</span> Ở đây, này các Tỷ-kheo, vị Tỷ-kheo do đoạn tận năm hạ phần kiết sử, được hóa sinh, tại đó nhập Niết-bàn, không còn phải trở lại từ thế giới ấy.</div><div class="pali-line">Idha, bhikkhave, bhikkhu pañcannaṁ orambhāgiyānaṁ saṁyojanānaṁ parikkhayā opapātiko hoti tattha parinibbāyī anāvattidhammo tasmā lokā.</div><div class="diff-note"><strong>Đối chiếu (an4.241:4.2):</strong> Đối chiếu HT. Thích Minh Châu: được hóa sinh tại đấy, chứng Niết-bàn — Chuẩn hóa chính tả toàn dân &#x27;hóa sinh&#x27; (cấm dạng cũ của &#x27;sinh&#x27;) và kế thừa chuẩn TM cho parinibbāyī (&#x27;nhập Niết-bàn&#x27;).</div></div><div class="seg seg-para" id="seg-an4.241:4.3"><div class="vi-line"><span class="seg-id">an4.241:4.3</span> Này các Tỷ-kheo, đây là Sa-môn thứ ba.</div><div class="pali-line">Ayaṁ, bhikkhave, tatiyo samaṇo.</div></div><div class="seg seg-para" id="seg-an4.241:5.1"><div class="vi-line"><span class="seg-id">an4.241:5.1</span> Và này các Tỷ-kheo, thế nào là Sa-môn thứ tư?</div><div class="pali-line">Katamo ca, bhikkhave, catuttho samaṇo?</div></div><div class="seg seg-para" id="seg-an4.241:5.2"><div class="vi-line"><span class="seg-id">an4.241:5.2</span> Ở đây, này các Tỷ-kheo, vị Tỷ-kheo do sự đoạn tận các lậu hoặc, tự mình với thắng trí chứng ngộ, chứng đạt và an trú vô lậu tâm giải thoát, tuệ giải thoát ngay trong hiện tại.</div><div class="pali-line">Idha, bhikkhave, bhikkhu āsavānaṁ khayā anāsavaṁ cetovimuttiṁ paññāvimuttiṁ diṭṭheva dhamme sayaṁ abhiññā sacchikatvā upasampajja viharati.</div><div class="diff-note"><strong>Đối chiếu (an4.241:5.2):</strong> Đối chiếu HT. Thích Minh Châu: chứng ngộ, chứng đạt và an trú tâm giải thoát, tuệ giải thoát. — Khôi phục tính từ anāsavaṁ (&#x27;vô lậu&#x27;) bị bản HTMC đánh rơi và đặt đúng vị trí trạng ngữ diṭṭheva dhamme (&#x27;ngay trong hiện tại&#x27;) theo TM.</div></div><div class="seg seg-para" id="seg-an4.241:5.3"><div class="vi-line"><span class="seg-id">an4.241:5.3</span> Này các Tỷ-kheo, đây là Sa-môn thứ tư.</div><div class="pali-line">Ayaṁ, bhikkhave, catuttho samaṇo.</div></div><div class="seg seg-para" id="seg-an4.241:6.1"><div class="vi-line"><span class="seg-id">an4.241:6.1</span> ‘Chỉ ở đây, này các Tỷ-kheo, có Sa-môn thứ nhất, ở đây có Sa-môn thứ hai, ở đây có Sa-môn thứ ba, ở đây có Sa-môn thứ tư;</div><div class="pali-line">‘Idheva, bhikkhave, paṭhamo samaṇo, idha dutiyo samaṇo, idha tatiyo samaṇo, idha catuttho samaṇo;</div></div><div class="seg seg-para" id="seg-an4.241:6.2"><div class="vi-line"><span class="seg-id">an4.241:6.2</span> các luận thuyết khác đều vắng bóng những vị Sa-môn khác’ —</div><div class="pali-line">suññā parappavādā samaṇebhi aññehī’ti—</div><div class="diff-note"><strong>Đối chiếu (an4.241:6.2):</strong> Đối chiếu HT. Thích Minh Châu: còn ngoại đạo khác không có Sa-môn. — Đồng bộ tuyệt đối với an4.241:1.2 cho dạng công cụ cách số nhiều cổ &#x27;samaṇebhi aññehī&#x27; của MS (R1-03 MODIFIED).</div></div><div class="seg seg-para" id="seg-an4.241:6.3"><div class="vi-line"><span class="seg-id">an4.241:6.3</span> như vậy, này các Tỷ-kheo, các thầy hãy rống lên tiếng rống sư tử một cách chân chánh.”</div><div class="pali-line">evametaṁ, bhikkhave, sammā sīhanādaṁ nadathā”ti.</div></div><div class="seg seg-para" id="seg-an4.241:6.4"><div class="vi-line"><span class="seg-id">an4.241:6.4</span> Thứ mười.</div><div class="pali-line">Dasamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP2_CHUONG_4.html">Mục lục</a> · <a class="nav-link" href="an4.240_Song_Ngu_Pali_Viet.html">&larr; AN 4.240</a> · <a class="nav-link" href="an4.242_Song_Ngu_Pali_Viet.html">AN 4.242 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>4.241. Vị Sa Môn</h2><p>- **Mã kinh:** `AN 4.241` (*Samaṇasutta*)<br>- **Bộ kinh:** Tăng Chi Bộ Kinh (*Aṅguttaranikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** AN 4 — Catukkanipāta<br>- **Phẩm / Chương:** XXIV. Phẩm Nghiệp<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [AN 4.241 — *Samaṇasutta*](../../../Pali_Goc/Markdown_AI/04_Tang_Chi_Bo_AN/AN04/an4.241_Samanasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/an4.241/vi/minh_chau](https://suttacentral.net/an4.241/vi/minh_chau)</p><p>---</p><p>`[TTC 1]` —Chỉ ở đây, này các Tỷ-kheo, có Sa-môn thứ nhất, có Sa-môn thứ hai, có Sa-môn thứ ba, có Sa-môn thứ tư, còn ngoại đạo khác không có Sa-môn. Như vậy, này các Tỷ kheo, các Thầy chơn chánh rống tiếng rống con sư tử.</p><p>`[TTC 2]` Và này các Tỷ-kheo, thế nào là Sa-môn thứ nhất?</p><p>Ở đây, này các Tỷ-kheo, Tỷ-kheo do đoạn diệt ba kiết sử, là bậc Dự lưu, không bị rơi vào đọa xứ, chắc chắn hướng đến giác ngộ. Này các Tỷ-kheo, người này là Sa-môn thứ nhất.</p><p>`[TTC 3]` Và này các Tỷ-kheo, thế nào là Sa-môn thứ hai?</p><p>Ở đây, này các Tỷ-kheo, Các Tỷ-kheo do đoạn diệt ba kiết sử, do làm cho nhẹ bớt tham và sân, là bậc Nhất Lai, còn đi lại thế giới này một lần nữa, rồi đoạn tận khổ đau. Này các Tỷ-kheo, đây là Sa-môn thứ hai.</p><p>`[TTC 4]` Và này các Tỷ-kheo, thế nào là Sa-môn thứ ba?</p><p>Ở đây, này các Tỷ-kheo, Tỷ-kheo do đoạn diệt năm hạ phần kiết sử, được hóa sanh tại đấy, chứng Niết-bàn, không phải trở lui từ thế giới ấy. Này các Tỷ-kheo, đây là Sa-môn thứ ba.</p><p>`[TTC 5]` Và này các Tỷ-kheo, thế nào là Sa-môn thứ tư?</p><p>Ở đây, này các Tỷ-kheo, Tỷ-kheo do đoạn diệt các lậu hoặc, tự mình với thắng trí ngay trong hiện tại, chứng ngộ, chứng đạt và an trú tâm giải thoát, tuệ giải thoát. Này các Tỷ-kheo, đây là Sa-môn thứ tư.</p><p>Chỉ ở đây, này các Tỷ-kheo, có Sa-môn thứ nhất, ở đây có Sa-môn thứ hai, ở đây có Sa-môn thứ ba, ở đây có Sa-môn thứ tư, còn ngoại đạo khác không có Sa-môn. Như vậy, này các Tỷ kheo là chơn chánh rống tiếng rống con sư tử này.</p><p>---</p><p>&gt; Bộ kinh nầy được Hòa thượng Thích Minh Châu dịch từ tạng Pali sang Việt ngữ năm 1976–1977, và được Viện Phật Học Vạn Hạnh, Sài Gòn, ấn hành năm 1980–1981. Trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được hiệu đính thành 4 tập và tái bản năm 1996, qua số thứ tự 21, 22, 23, và 24.</p><p>&gt; These texts have been used with the kind permission of the webmaster of [http://www.budsas.net/](http://www.budsas.net/)</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

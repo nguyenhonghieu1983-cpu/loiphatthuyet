@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thag 4.11 — Kệ Trưởng Lão Sappaka (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Thag 4.11 · Kệ Trưởng Lão Sappaka</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THAG_TRUONG_LAO_TANG_KE.html">Mục lục</a> · <a class="nav-link" href="thag4.10_Song_Ngu_Pali_Viet.html">&larr; Thag 4.10</a> · <a class="nav-link" href="thag4.12_Song_Ngu_Pali_Viet.html">Thag 4.12 &rarr;</a></div>
+    <h1 class="doc-title">Thag 4.11 — Kệ Trưởng Lão Sappaka</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Sappakattheragāthā</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Trưởng Lão Tăng Kệ (Theragāthā) — Chương Bốn Kệ (Catukkanipāta) — Phẩm Thứ Nhất (Paṭhamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 21 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-thag4.11:0.1"><div class="vi-line"><span class="seg-id">thag4.11:0.1</span> Trưởng Lão Tăng Kệ 4.11</div><div class="pali-line">Theragāthā 4.11</div></div><div class="seg seg-para" id="seg-thag4.11:0.2"><div class="vi-line"><span class="seg-id">thag4.11:0.2</span> Chương Bốn Kệ</div><div class="pali-line">Catukkanipāta</div></div><div class="seg seg-para" id="seg-thag4.11:0.3"><div class="vi-line"><span class="seg-id">thag4.11:0.3</span> Phẩm Thứ Nhất</div><div class="pali-line">Paṭhamavagga</div></div><div class="seg seg-h1" id="seg-thag4.11:0.4"><div class="vi-line"><span class="seg-id">thag4.11:0.4</span> Kệ Trưởng Lão Sappaka</div><div class="pali-line">Sappakattheragāthā</div></div><div class="seg seg-verse" id="seg-thag4.11:1.1"><div class="vi-line"><span class="seg-id">thag4.11:1.1</span> “Khi con hạc mang đôi cánh trắng tinh khôi,</div><div class="pali-line">“Yadā balākā sucipaṇḍaracchadā,</div></div><div class="seg seg-verse" id="seg-thag4.11:1.2"><div class="vi-line"><span class="seg-id">thag4.11:1.2</span> hoảng hốt giật mình vì nỗi sợ mây đen;</div><div class="pali-line">Kāḷassa meghassa bhayena tajjitā;</div></div><div class="seg seg-verse" id="seg-thag4.11:1.3"><div class="vi-line"><span class="seg-id">thag4.11:1.3</span> vội bay trốn đi, kiếm tìm nơi trú ẩn,</div><div class="pali-line">Palehiti ālayamālayesinī,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag4.11:1.4"><div class="vi-line"><span class="seg-id">thag4.11:1.4</span> lúc ấy sông Ajakaraṇī khiến tôi vui thích.</div><div class="pali-line">Tadā nadī ajakaraṇī rameti maṁ.</div></div><div class="seg seg-verse" id="seg-thag4.11:2.1"><div class="vi-line"><span class="seg-id">thag4.11:2.1</span> Khi con hạc kia vô cùng trắng tinh khiết,</div><div class="pali-line">Yadā balākā suvisuddhapaṇḍarā,</div></div><div class="seg seg-verse" id="seg-thag4.11:2.2"><div class="vi-line"><span class="seg-id">thag4.11:2.2</span> hoảng hốt giật mình vì nỗi sợ mây đen;</div><div class="pali-line">Kāḷassa meghassa bhayena tajjitā;</div><div class="diff-note"><strong>Đối chiếu (thag4.11:2.2):</strong> Ghi chú đối chiếu: Sujato EN có lỗi gõ chữ &#x27;rcloud&#x27;; bản dịch giữ nguyên điệp khúc chuẩn theo MS giống hệt 4.11:1.2.</div></div><div class="seg seg-verse" id="seg-thag4.11:2.3"><div class="vi-line"><span class="seg-id">thag4.11:2.3</span> tìm nơi ẩn náu mà chẳng thấy chỗ nào,</div><div class="pali-line">Pariyesati leṇamaleṇadassinī,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag4.11:2.4"><div class="vi-line"><span class="seg-id">thag4.11:2.4</span> lúc ấy sông Ajakaraṇī khiến tôi vui thích.</div><div class="pali-line">Tadā nadī ajakaraṇī rameti maṁ.</div></div><div class="seg seg-verse" id="seg-thag4.11:3.1"><div class="vi-line"><span class="seg-id">thag4.11:3.1</span> Nơi ấy ai mà chẳng vui thích,</div><div class="pali-line">Kaṁ nu tattha na ramenti,</div></div><div class="seg seg-verse" id="seg-thag4.11:3.2"><div class="vi-line"><span class="seg-id">thag4.11:3.2</span> những cây trâm ở cả hai bên;</div><div class="pali-line">jambuyo ubhato tahiṁ;</div><div class="diff-note"><strong>Đối chiếu (thag4.11:3.2):</strong> Ghi chú đối chiếu: Jambu (Syzygium cumini) tương ứng chính xác với cây trâm trong tiếng Việt, không thêm tính từ màu &#x27;đỏ&#x27; ngoài MS.</div></div><div class="seg seg-verse" id="seg-thag4.11:3.3"><div class="vi-line"><span class="seg-id">thag4.11:3.3</span> điểm tô bờ dòng sông nơi đó,</div><div class="pali-line">Sobhenti āpagākūlaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag4.11:3.4"><div class="vi-line"><span class="seg-id">thag4.11:3.4</span> ở phía sau hang đá của tôi?</div><div class="pali-line">mama leṇassa pacchato.</div></div><div class="seg seg-verse" id="seg-thag4.11:4.1"><div class="vi-line"><span class="seg-id">thag4.11:4.1</span> Hoàn toàn thoát khỏi những loài say mùi xác chết,</div><div class="pali-line">Tāmatamadasaṅghasuppahīnā,</div><div class="diff-note"><strong>Đối chiếu (thag4.11:4.1):</strong> Ghi chú đối chiếu: Khác biệt lớn giữa MS (tā-mata-mada-saṅgha-suppahīnā = lìa bỏ hẳn bầy say/cuồng xác chết) với bản dịch Indacanda (&#x27;bầy rắn&#x27;, theo dị bản/chú giải) và Sujato (&#x27;pack of jackals&#x27;). Giữ sát nghĩa hình vị MS, không suy diễn thêm danh từ loài vật không có mặt trong văn bản.</div></div><div class="seg seg-verse" id="seg-thag4.11:4.2"><div class="vi-line"><span class="seg-id">thag4.11:4.2</span> đàn ếch cất tiếng kêu thật khoan thai:</div><div class="pali-line">Bhekā mandavatī panādayanti;</div><div class="diff-note"><strong>Đối chiếu (thag4.11:4.2):</strong> Ghi chú đối chiếu: Mandavatī có hai hướng giải nghĩa (giọng êm dịu/khoan thai hoặc chậm rãi/lười biếng); chọn &#x27;khoan thai&#x27; vừa trung dung sát gốc manda vừa giữ nhịp thơ tự nhiên.</div></div><div class="seg seg-verse" id="seg-thag4.11:4.3"><div class="vi-line"><span class="seg-id">thag4.11:4.3</span> ‘Hôm nay chẳng phải lúc xa các dòng suối núi,</div><div class="pali-line">‘Nājja girinadīhi vippavāsasamayo,</div><div class="diff-note"><strong>Đối chiếu (thag4.11:4.3):</strong> Ghi chú đối chiếu: Bảo toàn cặp ngoặc đơn cong ‘…’ lồng trong ngoặc kép cong “…” (4.11:1.1–4.4) theo đúng MS.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag4.11:4.4"><div class="vi-line"><span class="seg-id">thag4.11:4.4</span> Ajakaraṇī an toàn, an lành, thật vui thích.’”</div><div class="pali-line">Khemā ajakaraṇī sivā surammā’”ti.</div></div><div class="seg seg-para" id="seg-thag4.11:4.5"><div class="vi-line"><span class="seg-id">thag4.11:4.5</span> … Trưởng lão Sappaka ….</div><div class="pali-line">… Sappako thero ….</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THAG_TRUONG_LAO_TANG_KE.html">Mục lục</a> · <a class="nav-link" href="thag4.10_Song_Ngu_Pali_Viet.html">&larr; Thag 4.10</a> · <a class="nav-link" href="thag4.12_Song_Ngu_Pali_Viet.html">Thag 4.12 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>4.11. Sappaka</h2><p>- **Mã kinh:** `THAG 4.11` (*Sappakattheragāthā*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Trưởng Lão Tăng Kệ (Theragāthā)<br>- **Phẩm / Chương:** NHÓM BỐN<br>- **Dịch giả:** Bhikkhu Indacanda<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [THAG 4.11 — *Sappakattheragāthā*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/08_Truong_Lao_Tang_Ke_thag/thag4.11_Sappakattheragatha.md)<br>- **Nguồn gốc:** [https://suttacentral.net/thag4.11/vi/indacanda](https://suttacentral.net/thag4.11/vi/indacanda)</p><p>---</p><p>`[BJT 307]` “Vào lúc con hạc có cặp cánh trắng trong sạch, bị hoảng hốt vì nỗi sợ hãi đối với đám mây đen, bay về tổ, có sự mong mỏi chỗ trú ngụ, khi ấy con sông Ajakaraṇī khiến tôi thích thú.</p><p>`[BJT 308]` Vào lúc con hạc màu trắng vô cùng sạch sẽ, bị hoảng hốt vì nỗi sợ hãi đối với đám mây đen, tìm kiếm chỗ ẩn náu, không nhìn thấy chỗ ẩn náu, khi ấy con sông Ajakaraṇī khiến tôi thích thú.</p><p>`[BJT 309]` Ở nơi ấy, những cây mận đỏ hai bên bờ sông khiến cho người nào mà không thích thú? Chúng làm rạng rỡ bờ sông ở phía sau chỗ ngụ của tôi.</p><p>`[BJT 310]` Khéo bỏ rơi được bầy rắn, những con ếch có giọng tốt kêu inh ỏi rằng: ‘Hôm nay, không phải là lúc sống xa các dòng sông của những ngọn núi. Sông Ajakaraṇī là an toàn, yên lành, vô cùng thích thú.’”</p><p>Đại đức trưởng lão Sappaka đã nói những lời kệ như thế.</p><p>**Kệ ngôn của trưởng lão Sappaka.**</p><p>---</p><p>&gt; Translated by Bhikkhu Indacanda, 2011. Based on the Buddha Jayanthi edition of the Pali canon, as corrected by Bhikkhu Indacanda. Full text, translation, and notes are available at the translator’s website: http://tamtangpaliviet.net/.</p><p>&gt; Used by kind permission of the translator.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN 5.272 — Kinh Người Phân Phối Thực Phẩm (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>AN 5.272 · Kinh Người Phân Phối Thực Phẩm</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP3_CHUONG_5.html">Mục lục</a> · <a class="nav-link" href="an5.265-271_Song_Ngu_Pali_Viet.html">&larr; AN 5.265–271</a> · <a class="nav-link" href="an5.273-285_Song_Ngu_Pali_Viet.html">AN 5.273–285 &rarr;</a></div>
+    <h1 class="doc-title">AN 5.272 — Kinh Người Phân Phối Thực Phẩm</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Bhattuddesakasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 5 (Pañcakanipāta) — Chương Năm Pháp (Pañcakanipāta) — Phẩm 27: Phẩm Lược Đồ Chỉ Định (Sammutipeyyāla) ·
+      <strong>Số đoạn khóa cứng:</strong> 16 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-an5.272:0.1"><div class="vi-line"><span class="seg-id">an5.272:0.1</span> Tăng Chi Bộ 5</div><div class="pali-line">Aṅguttara Nikāya 5.272</div><div class="diff-note"><strong>Đối chiếu (an5.272:0.1):</strong> Đối chiếu HT. Thích Minh Châu: (không có dòng tiêu đề bộ riêng; đánh số 5.272..5.308–1152 theo bản cũ) — Chuẩn hóa dòng tiêu đề bộ `:0.1` thống nhất theo quy ước dự án dù Bilara Pāli tách dạng có/không kèm số kinh.</div></div><div class="seg seg-para" id="seg-an5.272:0.2"><div class="vi-line"><span class="seg-id">an5.272:0.2</span> 27. Phẩm Lược Đồ Chỉ Định</div><div class="pali-line">27. Sammutipeyyāla</div><div class="diff-note"><strong>Đối chiếu (an5.272:0.2):</strong> Đối chiếu HT. Thích Minh Châu: XXVI. Phẩm Cụ Túc Giới (bản tham chiếu SuttaCentral gộp sai cả Phẩm 27–29 vào Phẩm 26) — Khôi phục chính xác cấu trúc 3 phẩm lược đồ cuối của Chương Năm Pháp theo nguyên bản Mahāsaṅgīti Bilara và chữ số Ả-rập.</div></div><div class="seg seg-h1" id="seg-an5.272:0.3"><div class="vi-line"><span class="seg-id">an5.272:0.3</span> Kinh Người Phân Phối Thực Phẩm</div><div class="pali-line">Bhattuddesakasutta</div><div class="diff-note"><strong>Đối chiếu (an5.272:0.3):</strong> Đối chiếu HT. Thích Minh Châu: 5.272. Người Tri Phạn (Coi bữa ăn) — Dịch sáng nghĩa từ nguyên Pāli Bhattuddesakasutta theo tiếng Việt hiện đại trong sáng, bỏ từ cổ khó hiểu &#x27;tri phạn&#x27;.</div></div><div class="seg seg-para" id="seg-an5.272:1.1"><div class="vi-line"><span class="seg-id">an5.272:1.1</span> “Này các Tỷ-kheo, người thành tựu năm pháp không nên được chỉ định làm người phân phối thực phẩm.</div><div class="pali-line">“Pañcahi, bhikkhave, dhammehi samannāgato bhattuddesako na sammannitabbo.</div></div><div class="seg seg-para" id="seg-an5.272:1.2"><div class="vi-line"><span class="seg-id">an5.272:1.2</span> Thế nào là năm?</div><div class="pali-line">Katamehi pañcahi?</div></div><div class="seg seg-para" id="seg-an5.272:1.3"><div class="vi-line"><span class="seg-id">an5.272:1.3</span> Đi vào nẻo thiên vị vì dục, đi vào nẻo thiên vị vì sân, đi vào nẻo thiên vị vì si, đi vào nẻo thiên vị vì sợ hãi, và không biết phần đã chỉ định và chưa chỉ định.</div><div class="pali-line">Chandāgatiṁ gacchati, dosāgatiṁ gacchati, mohāgatiṁ gacchati, bhayāgatiṁ gacchati, uddiṭṭhānuddiṭṭhaṁ na jānāti.</div><div class="diff-note"><strong>Đối chiếu (an5.272:1.3):</strong> Đối chiếu HT. Thích Minh Châu: Đi đến dục, đi đến sân, đi đến si, đi đến sợ hãi, không biết chỉ định và không chỉ định. — Hiệu đính nghĩa agatiṁ gacchati (nẻo thiên vị) khớp tiền lệ an2.46, phân biệt đúng uddiṭṭha/anuddiṭṭha (đã/chưa chỉ định), tẩy ký tự cổ U+00D0 &#x27;Đ&#x27;.</div></div><div class="seg seg-para" id="seg-an5.272:1.4"><div class="vi-line"><span class="seg-id">an5.272:1.4</span> Này các Tỷ-kheo, người thành tựu năm pháp này không nên được chỉ định làm người phân phối thực phẩm.</div><div class="pali-line">Imehi kho, bhikkhave, pañcahi dhammehi samannāgato bhattuddesako na sammannitabbo.</div></div><div class="seg seg-para" id="seg-an5.272:2.1"><div class="vi-line"><span class="seg-id">an5.272:2.1</span> Này các Tỷ-kheo, người thành tựu năm pháp nên được chỉ định làm người phân phối thực phẩm.</div><div class="pali-line">Pañcahi, bhikkhave, dhammehi samannāgato bhattuddesako sammannitabbo.</div></div><div class="seg seg-para" id="seg-an5.272:2.2"><div class="vi-line"><span class="seg-id">an5.272:2.2</span> Thế nào là năm?</div><div class="pali-line">Katamehi pañcahi?</div></div><div class="seg seg-para" id="seg-an5.272:2.3"><div class="vi-line"><span class="seg-id">an5.272:2.3</span> Không đi vào nẻo thiên vị vì dục, không đi vào nẻo thiên vị vì sân, không đi vào nẻo thiên vị vì si, không đi vào nẻo thiên vị vì sợ hãi, và biết phần đã chỉ định và chưa chỉ định.</div><div class="pali-line">Na chandāgatiṁ gacchati, na dosāgatiṁ gacchati, na mohāgatiṁ gacchati, na bhayāgatiṁ gacchati, uddiṭṭhānuddiṭṭhaṁ jānāti.</div></div><div class="seg seg-para" id="seg-an5.272:2.4"><div class="vi-line"><span class="seg-id">an5.272:2.4</span> Này các Tỷ-kheo, người thành tựu năm pháp này nên được chỉ định làm người phân phối thực phẩm.</div><div class="pali-line">Imehi kho, bhikkhave, pañcahi dhammehi samannāgato bhattuddesako sammannitabboti.</div></div><div class="seg seg-para" id="seg-an5.272:3.1"><div class="vi-line"><span class="seg-id">an5.272:3.1</span> Này các Tỷ-kheo, người phân phối thực phẩm thành tựu năm pháp, đã được chỉ định thì không nên sai cử …pe… đã được chỉ định thì nên sai cử … phải được biết là kẻ ngu … phải được biết là bậc trí … tự giữ mình bị thương tích và tổn hại … tự giữ mình không bị thương tích và không bị tổn hại … như thể bị mang đến đặt xuống địa ngục … như thể được mang đến đặt vào cõi trời.</div><div class="pali-line">Pañcahi, bhikkhave, dhammehi samannāgato bhattuddesako sammato na pesetabbo …pe… sammato pesetabbo … bālo veditabbo … paṇḍito veditabbo … khataṁ upahataṁ attānaṁ pariharati … akkhataṁ anupahataṁ attānaṁ pariharati … yathābhataṁ nikkhitto evaṁ niraye … yathābhataṁ nikkhitto evaṁ sagge.</div><div class="diff-note"><strong>Đối chiếu (an5.272:3.1):</strong> Đối chiếu HT. Thích Minh Châu: không nên gửi đi… được lựa chọn, nên gửi đi… tự mình xử sự như kẻ bị mất gốc, bị thương tích… tương xứng được sinh lên Thiên giới… — Bỏ sắc thái nhượng bộ thêm: `dù đã được chỉ định cũng không nên sai cử` → `đã được chỉ định thì không nên sai cử` (L5), khớp `an5.273-285:13.2`.</div></div><div class="seg seg-para" id="seg-an5.272:3.2"><div class="vi-line"><span class="seg-id">an5.272:3.2</span> Thế nào là năm?</div><div class="pali-line">Katamehi pañcahi?</div></div><div class="seg seg-para" id="seg-an5.272:3.3"><div class="vi-line"><span class="seg-id">an5.272:3.3</span> Không đi vào nẻo thiên vị vì dục, không đi vào nẻo thiên vị vì sân, không đi vào nẻo thiên vị vì si, không đi vào nẻo thiên vị vì sợ hãi, và biết phần đã chỉ định và chưa chỉ định.</div><div class="pali-line">Na chandāgatiṁ gacchati, na dosāgatiṁ gacchati, na mohāgatiṁ gacchati, na bhayāgatiṁ gacchati, uddiṭṭhānuddiṭṭhaṁ jānāti.</div></div><div class="seg seg-para" id="seg-an5.272:3.4"><div class="vi-line"><span class="seg-id">an5.272:3.4</span> Này các Tỷ-kheo, người phân phối thực phẩm thành tựu năm pháp này thì như thể được mang đến đặt vào cõi trời.”</div><div class="pali-line">Imehi kho, bhikkhave, pañcahi dhammehi samannāgato bhattuddesako yathābhataṁ nikkhitto evaṁ sagge”ti.</div></div><div class="seg seg-para" id="seg-an5.272:3.5"><div class="vi-line"><span class="seg-id">an5.272:3.5</span> Thứ nhất.</div><div class="pali-line">Paṭhamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP3_CHUONG_5.html">Mục lục</a> · <a class="nav-link" href="an5.265-271_Song_Ngu_Pali_Viet.html">&larr; AN 5.265–271</a> · <a class="nav-link" href="an5.273-285_Song_Ngu_Pali_Viet.html">AN 5.273–285 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>5.272. Người Tri Phạn (Coi bữa ăn)</h2><p>- **Mã kinh:** `AN 5.272` (*Bhattuddesakasutta*)<br>- **Bộ kinh:** Tăng Chi Bộ Kinh (*Aṅguttaranikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** AN 5 — Pañcakanipāta<br>- **Phẩm / Chương:** XXVI. Phẩm Cụ Túc Giới<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [AN 5.272 — *Bhattuddesakasutta*](../../../Pali_Goc/Markdown_AI/04_Tang_Chi_Bo_AN/AN05/an5.272_Bhattuddesakasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/an5.272/vi/minh_chau](https://suttacentral.net/an5.272/vi/minh_chau)</p><p>---</p><p>`[TTC 1]` —Thành tựu năm pháp này, này các Tỷ-kheo, Tỷ-kheo không được lựa chọn là người tri phạn. Thế nào là năm?</p><p>`[TTC 2]` Ði đến dục, đi đến sân, đi đến si, đi đến sợ hãi, không biết chỉ định và không chỉ định.</p><p>Thành tựu năm pháp này, này các Tỷ-kheo, Tỷ-kheo không được lựa chọn là người tri phạn.</p><p>`[TTC 3]` Thành tựu năm pháp này, này các Tỷ-kheo, Tỷ-kheo được lựa chọn là người tri phạn. Thế nào là năm?</p><p>`[TTC 4]` Không đi đến dục, không đi đến sân, không đi đến si, không đi đến sợ hãi, biết chỉ định và không chỉ định.</p><p>Thành tựu năm pháp này, này các Tỷ-kheo, Tỷ-kheo được lựa chọn là người tri phạn.</p><p>---</p><p>&gt; Bộ kinh nầy được Hòa thượng Thích Minh Châu dịch từ tạng Pali sang Việt ngữ năm 1976–1977, và được Viện Phật Học Vạn Hạnh, Sài Gòn, ấn hành năm 1980–1981. Trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được hiệu đính thành 4 tập và tái bản năm 1996, qua số thứ tự 21, 22, 23, và 24.</p><p>&gt; These texts have been used with the kind permission of the webmaster of [http://www.budsas.net/](http://www.budsas.net/)</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thag 5.12 — Kệ Trưởng Lão Kosiya (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Thag 5.12 · Kệ Trưởng Lão Kosiya</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THAG_TRUONG_LAO_TANG_KE.html">Mục lục</a> · <a class="nav-link" href="thag5.11_Song_Ngu_Pali_Viet.html">&larr; Thag 5.11</a> · <a class="nav-link" href="thag6.1_Song_Ngu_Pali_Viet.html">Thag 6.1 &rarr;</a></div>
+    <h1 class="doc-title">Thag 5.12 — Kệ Trưởng Lão Kosiya</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Kosiyattheragāthā</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Trưởng Lão Tăng Kệ (Theragāthā) — Chương Năm Kệ (Pañcakanipāta) — Phẩm Thứ Nhất (Paṭhamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 35 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-thag5.12:0.1"><div class="vi-line"><span class="seg-id">thag5.12:0.1</span> Trưởng Lão Tăng Kệ 5.12</div><div class="pali-line">Theragāthā 5.12</div></div><div class="seg seg-para" id="seg-thag5.12:0.2"><div class="vi-line"><span class="seg-id">thag5.12:0.2</span> Chương Năm Kệ</div><div class="pali-line">Pañcakanipāta</div></div><div class="seg seg-para" id="seg-thag5.12:0.3"><div class="vi-line"><span class="seg-id">thag5.12:0.3</span> Phẩm Thứ Nhất</div><div class="pali-line">Paṭhamavagga</div></div><div class="seg seg-h1" id="seg-thag5.12:0.4"><div class="vi-line"><span class="seg-id">thag5.12:0.4</span> Kệ Trưởng Lão Kosiya</div><div class="pali-line">Kosiyattheragāthā</div><div class="diff-note"><strong>Đối chiếu (thag5.12:0.4):</strong> Ghi chú đối chiếu: Tệp tham khảo Indacanda trên SuttaCentral ghi tiêu đề 5.12 sai là &#x27;# 5.12. Dứt&#x27;; T1 bám MS &#x27;Kosiyattheragāthā&#x27; -&gt; &#x27;Kệ Trưởng Lão Kosiya&#x27;.</div></div><div class="seg seg-verse" id="seg-thag5.12:1.1"><div class="vi-line"><span class="seg-id">thag5.12:1.1</span> “Thật vậy, người bền trí hiểu lời các bậc thầy,</div><div class="pali-line">“Yo ve garūnaṁ vacanaññu dhīro,</div></div><div class="seg seg-verse" id="seg-thag5.12:1.2"><div class="vi-line"><span class="seg-id">thag5.12:1.2</span> chung sống cùng vị ấy và sinh lòng quý mến;</div><div class="pali-line">Vase ca tamhi janayetha pemaṁ;</div><div class="phil-note"><strong>Ngữ văn học (thag5.12:1.2):</strong> MS chuyển trực tiếp từ sở hữu cách số nhiều garūnaṁ (&#x27;các bậc thầy&#x27;, 1.1) sang định vị cách số ít tamhi (&#x27;vị ấy&#x27;, 1.2) — hiện tượng chuyển quy chiếu cá nhân điển hình trong kệ Pāli; giữ nguyên không cưỡng ép đồng số.</div><div class="diff-note"><strong>Đối chiếu (thag5.12:1.2):</strong> Ghi chú đối chiếu: MS &#x27;Vase ca tamhi janayetha pemaṁ&#x27; chỉ việc sống gần bậc thầy (&#x27;garūnaṁ&#x27; ở 1.1) và sinh lòng quý mến (dùng &#x27;sinh&#x27; thay dạng cũ của &#x27;sinh&#x27;); hiệu đính cách dịch lệch &#x27;sống theo lời dạy ấy&#x27; của Indacanda.</div></div><div class="seg seg-verse" id="seg-thag5.12:1.3"><div class="vi-line"><span class="seg-id">thag5.12:1.3</span> bậc trí ấy gọi là người biết tôn kính,</div><div class="pali-line">So bhattimā nāma ca hoti paṇḍito,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag5.12:1.4"><div class="vi-line"><span class="seg-id">thag5.12:1.4</span> biết rồi, giữa các pháp sẽ thù thắng.</div><div class="pali-line">Ñatvā ca dhammesu visesi assa.</div></div><div class="seg seg-verse" id="seg-thag5.12:2.1"><div class="vi-line"><span class="seg-id">thag5.12:2.1</span> Khi tai họa lớn lao vừa ập đến,</div><div class="pali-line">Yaṁ āpadā uppatitā uḷārā,</div></div><div class="seg seg-verse" id="seg-thag5.12:2.2"><div class="vi-line"><span class="seg-id">thag5.12:2.2</span> chẳng làm bậc quán xét nao núng;</div><div class="pali-line">Nakkhambhayante paṭisaṅkhayantaṁ;</div></div><div class="seg seg-verse" id="seg-thag5.12:2.3"><div class="vi-line"><span class="seg-id">thag5.12:2.3</span> bậc trí ấy gọi là người kiên cường,</div><div class="pali-line">So thāmavā nāma ca hoti paṇḍito,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag5.12:2.4"><div class="vi-line"><span class="seg-id">thag5.12:2.4</span> biết rồi, giữa các pháp sẽ thù thắng.</div><div class="pali-line">Ñatvā ca dhammesu visesi assa.</div></div><div class="seg seg-verse" id="seg-thag5.12:3.1"><div class="vi-line"><span class="seg-id">thag5.12:3.1</span> Thật vậy, người vững vàng, bất động tựa đại dương,</div><div class="pali-line">Yo ve samuddova ṭhito anejo,</div><div class="diff-note"><strong>Đối chiếu (thag5.12:3.1):</strong> Ghi chú đối chiếu: Tính từ &#x27;anejo&#x27; trong ngữ cảnh ví dụ biển cả vững vàng (&#x27;samuddova ṭhito&#x27;) mang nghĩa chính &#x27;bất động/không dao động&#x27; (Sujato &#x27;imperturbable&#x27;, NCPED &#x27;unmoved, imperturbable&#x27;), ưu tiên hơn nghĩa phụ &#x27;không còn dục vọng&#x27; của Indacanda.</div></div><div class="seg seg-verse" id="seg-thag5.12:3.2"><div class="vi-line"><span class="seg-id">thag5.12:3.2</span> có trí tuệ thâm sâu, thấy rõ nghĩa vi tế;</div><div class="pali-line">Gambhīrapañño nipuṇatthadassī;</div></div><div class="seg seg-verse" id="seg-thag5.12:3.3"><div class="vi-line"><span class="seg-id">thag5.12:3.3</span> bậc trí ấy gọi là người chẳng lay chuyển,</div><div class="pali-line">Asaṁhāriyo nāma ca hoti paṇḍito,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag5.12:3.4"><div class="vi-line"><span class="seg-id">thag5.12:3.4</span> biết rồi, giữa các pháp sẽ thù thắng.</div><div class="pali-line">Ñatvā ca dhammesu visesi assa.</div></div><div class="seg seg-verse" id="seg-thag5.12:4.1"><div class="vi-line"><span class="seg-id">thag5.12:4.1</span> Vị ấy bậc đa văn, trì giữ Pháp,</div><div class="pali-line">Bahussuto dhammadharo ca hoti,</div></div><div class="seg seg-verse" id="seg-thag5.12:4.2"><div class="vi-line"><span class="seg-id">thag5.12:4.2</span> và là người sống tùy thuận theo Pháp;</div><div class="pali-line">Dhammassa hoti anudhammacārī;</div></div><div class="seg seg-verse" id="seg-thag5.12:4.3"><div class="vi-line"><span class="seg-id">thag5.12:4.3</span> bậc trí ấy gọi là người như vậy,</div><div class="pali-line">So tādiso nāma ca hoti paṇḍito,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag5.12:4.4"><div class="vi-line"><span class="seg-id">thag5.12:4.4</span> biết rồi, giữa các pháp sẽ thù thắng.</div><div class="pali-line">Ñatvā ca dhammesu visesi assa.</div></div><div class="seg seg-verse" id="seg-thag5.12:5.1"><div class="vi-line"><span class="seg-id">thag5.12:5.1</span> Người nào hiểu ý nghĩa của lời đã thuyết ra,</div><div class="pali-line">Atthañca yo jānāti bhāsitassa,</div></div><div class="seg seg-verse" id="seg-thag5.12:5.2"><div class="vi-line"><span class="seg-id">thag5.12:5.2</span> và hiểu ý nghĩa rồi thì thực hành như thế;</div><div class="pali-line">Atthañca ñatvāna tathā karoti;</div></div><div class="seg seg-verse" id="seg-thag5.12:5.3"><div class="vi-line"><span class="seg-id">thag5.12:5.3</span> bậc trí ấy gọi là người thấm nhuần nghĩa,</div><div class="pali-line">Atthantaro nāma sa hoti paṇḍito,</div><div class="diff-note"><strong>Đối chiếu (thag5.12:5.3):</strong> Ghi chú đối chiếu: Từ &#x27;atthantaro&#x27; (NCPED: &#x27;taking the goal or meaning to heart&#x27;) được dịch &#x27;người thấm nhuần nghĩa&#x27;, tránh cách dịch bám mặt chữ cứng nhắc &#x27;ở bên trong ý nghĩa&#x27; của Indacanda.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag5.12:5.4"><div class="vi-line"><span class="seg-id">thag5.12:5.4</span> biết rồi, giữa các pháp sẽ thù thắng.”</div><div class="pali-line">Ñatvā ca dhammesu visesi assā”ti.</div></div><div class="seg seg-para" id="seg-thag5.12:5.5"><div class="vi-line"><span class="seg-id">thag5.12:5.5</span> … Trưởng lão Kosiya ….</div><div class="pali-line">… Kosiyo thero ….</div></div><div class="seg seg-para" id="seg-thag5.12:5.6"><div class="vi-line"><span class="seg-id">thag5.12:5.6</span> Chương Năm Kệ đến đây hoàn tất.</div><div class="pali-line">Pañcakanipāto niṭṭhito.</div><div class="diff-note"><strong>Đối chiếu (thag5.12:5.6):</strong> Ghi chú đối chiếu: Đồng bộ với tiêu đề :0.2 &#x27;Chương Năm Kệ&#x27; -&gt; &#x27;Chương Năm Kệ đến đây hoàn tất.&#x27; (thay cho TM cũ &#x27;Chương Năm Pháp đến đây hoàn tất.&#x27;).</div></div><div class="seg seg-para" id="seg-thag5.12:6.0"><div class="vi-line"><span class="seg-id">thag5.12:6.0</span> Kệ tóm tắt chương này:</div><div class="pali-line">Tatruddānaṁ</div></div><div class="seg seg-verse" id="seg-thag5.12:6.1"><div class="vi-line"><span class="seg-id">thag5.12:6.1</span> Rājadatta và Subhūta,</div><div class="pali-line">Rājadatto subhūto ca,</div></div><div class="seg seg-verse" id="seg-thag5.12:6.2"><div class="vi-line"><span class="seg-id">thag5.12:6.2</span> Girimānanda, Sumana;</div><div class="pali-line">girimānandasumanā;</div><div class="diff-note"><strong>Đối chiếu (thag5.12:6.2):</strong> Ghi chú đối chiếu: MS ghi hợp từ dvandva số nhiều &#x27;girimānandasumanā;&#x27; chỉ hai vị Trưởng lão nam Girimānanda và Sumana (thag5.4:0.4 &#x27;Sumanattheragāthā&#x27;, 5.5 &#x27;Sumano thero&#x27;). Quy tắc &#x27;sumanā_an5&#x27; tại audit_gate.py:4651 hiện mới miễn trừ &#x27;\bsuman(?:o|aṁ|ena|assa|e)\b&#x27; nên báo nhầm &#x27;Sumana&#x27; thành công chúa &#x27;Sumanā&#x27; (AN 5.31). T1 giữ nguyên chính xác &#x27;Sumana&#x27; và đề nghị điều phối viên bổ sung miễn trừ &#x27;girimānandasumanā&#x27; trong audit_gate.py (T1 không tự sửa mã kiểm định chung).</div></div><div class="seg seg-verse" id="seg-thag5.12:6.3"><div class="vi-line"><span class="seg-id">thag5.12:6.3</span> Vaḍḍha và Trưởng lão Kassapa,</div><div class="pali-line">Vaḍḍho ca kassapo thero,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag5.12:6.4"><div class="vi-line"><span class="seg-id">thag5.12:6.4</span> Gayākassapa, Vakkali.</div><div class="pali-line">gayākassapavakkalī.</div></div><div class="seg seg-verse" id="seg-thag5.12:7.1"><div class="vi-line"><span class="seg-id">thag5.12:7.1</span> Vijita và Yasadatta,</div><div class="pali-line">Vijito yasadatto ca,</div></div><div class="seg seg-verse" id="seg-thag5.12:7.2"><div class="vi-line"><span class="seg-id">thag5.12:7.2</span> Soṇa, vị mang tên Kosiya;</div><div class="pali-line">soṇo kosiyasavhayo;</div></div><div class="seg seg-verse" id="seg-thag5.12:7.3"><div class="vi-line"><span class="seg-id">thag5.12:7.3</span> tất cả sáu mươi lăm bài kệ,</div><div class="pali-line">Saṭṭhi ca pañca gāthāyo,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag5.12:7.4"><div class="vi-line"><span class="seg-id">thag5.12:7.4</span> và ở đây mười hai vị Trưởng lão.</div><div class="pali-line">therā ca ettha dvādasāti.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THAG_TRUONG_LAO_TANG_KE.html">Mục lục</a> · <a class="nav-link" href="thag5.11_Song_Ngu_Pali_Viet.html">&larr; Thag 5.11</a> · <a class="nav-link" href="thag6.1_Song_Ngu_Pali_Viet.html">Thag 6.1 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>5.12. Dứt</h2><p>- **Mã kinh:** `THAG 5.12` (*Kosiyattheragāthā*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Trưởng Lão Tăng Kệ (Theragāthā)<br>- **Phẩm / Chương:** NHÓM NĂM<br>- **Dịch giả:** Bhikkhu Indacanda<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [THAG 5.12 — *Kosiyattheragāthā*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/08_Truong_Lao_Tang_Ke_thag/thag5.12_Kosiyattheragatha.md)<br>- **Nguồn gốc:** [https://suttacentral.net/thag5.12/vi/indacanda](https://suttacentral.net/thag5.12/vi/indacanda)</p><p>---</p><p>`[BJT 370]` “Thật vậy, vị nào thông minh, hiểu được lời nói của các bậc thầy, có thể sống theo lời dạy ấy và còn có thể làm sanh khởi lòng yêu mến, vị ấy được gọi là có sự tôn sùng và là vị sáng suốt, sau khi hiểu biết về các pháp, vị ấy có thể có sự chứng đắc.</p><p>`[BJT 371]` Vị nào không bị các nỗi bất hạnh lớn lao đã sanh khởi làm cho dao động trong khi quán xét, vị ấy được gọi là có sự dõng mãnh và là vị sáng suốt, sau khi hiểu biết về các pháp, vị ấy có thể có sự chứng đắc.</p><p>`[BJT 372]` Thật vậy, vị nào vững vàng, tựa như biển cả, không còn dục vọng, có trí tuệ thâm sâu, có sự nhìn thấy ý nghĩa vi tế, vị ấy được gọi là không thể dời đổi và là vị sáng suốt, sau khi hiểu biết về các pháp, vị ấy có thể có sự chứng đắc.</p><p>saṭṭhī ca pañca gāthāyo therā ca ettha dvādasā ”ti.</p><p>`[BJT 374]` Vị nào hiểu biết ý nghĩa của lời đã được thuyết giảng, và sau khi hiểu được ý nghĩa thì thực hành theo như thế, vị ấy được gọi là ở bên trong ý nghĩa và là vị sáng suốt, sau khi hiểu biết về các pháp, vị ấy có thể có sự chứng đắc.”</p><p>Đại đức trưởng lão Kosiya đã nói những lời kệ như thế.</p><p>Kệ ngôn của trưởng lão Kosiya.</p><p>**TÓM LƯỢC NHÓM NÀY  <br>“Vị Rājadatta, và vị Subhūta, vị Girimānanda, và vị Sumana, vị Vaḍḍha và trưởng lão Kassapa, vị Gayākassapa, và vị Vakkali.  <br>Vị Vijita, và vị Yasadatta, vị Soṇa, vị có tên Kosiyasa. Có sáu mươi lăm câu kệ và ở đây là mười hai vị trưởng lão.”**</p><p>**Nhóm Năm được chấm dứt.**</p><p>---</p><p>&gt; Translated by Bhikkhu Indacanda, 2011. Based on the Buddha Jayanthi edition of the Pali canon, as corrected by Bhikkhu Indacanda. Full text, translation, and notes are available at the translator’s website: http://tamtangpaliviet.net/.</p><p>&gt; Used by kind permission of the translator.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

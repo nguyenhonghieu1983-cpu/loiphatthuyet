@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN 8.52 — Kinh Giáo Giới (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>AN 8.52 · Kinh Giáo Giới</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP5_CHUONG_8_9.html">Mục lục</a> · <a class="nav-link" href="an8.51_Song_Ngu_Pali_Viet.html">&larr; AN 8.51</a> · <a class="nav-link" href="an8.53_Song_Ngu_Pali_Viet.html">AN 8.53 &rarr;</a></div>
+    <h1 class="doc-title">AN 8.52 — Kinh Giáo Giới</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Ovādasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 8–9 (Aṭṭhaka–Navaka Nipāta) — Chương Tám Pháp (Aṭṭhakanipāta) — Phẩm 6: Phẩm Gotamī (Gotamīvagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 18 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-an8.52:0.1"><div class="vi-line"><span class="seg-id">an8.52:0.1</span> Tăng Chi Bộ 8</div><div class="pali-line">Aṅguttara Nikāya 8.52</div></div><div class="seg seg-para" id="seg-an8.52:0.2"><div class="vi-line"><span class="seg-id">an8.52:0.2</span> 6. Phẩm Gotamī</div><div class="pali-line">6. Gotamīvagga</div></div><div class="seg seg-h1" id="seg-an8.52:0.3"><div class="vi-line"><span class="seg-id">an8.52:0.3</span> Kinh Giáo Giới</div><div class="pali-line">Ovādasutta</div><div class="diff-note"><strong>Đối chiếu (an8.52:0.3):</strong> Đối chiếu HT. Thích Minh Châu: 8.52. Ai Giáo Giới? — Sát nhan đề MS Pāli Ovādasutta (không có đại từ nghi vấn &#x27;Ai&#x27;).</div></div><div class="seg seg-para" id="seg-an8.52:1.1"><div class="vi-line"><span class="seg-id">an8.52:1.1</span> Một thời, Thế Tôn trú tại Tỳ-xá-ly, trong Đại Lâm, tại giảng đường có nóc nhọn.</div><div class="pali-line">Ekaṁ samayaṁ bhagavā vesāliyaṁ viharati mahāvane kūṭāgārasālāyaṁ.</div></div><div class="seg seg-para" id="seg-an8.52:1.2"><div class="vi-line"><span class="seg-id">an8.52:1.2</span> Rồi Tôn giả Ānanda đi đến chỗ Thế Tôn; đến nơi, đảnh lễ Thế Tôn rồi ngồi xuống một bên. Ngồi xuống một bên rồi, Tôn giả Ānanda bạch Thế Tôn:</div><div class="pali-line">Atha kho āyasmā ānando yena bhagavā tenupasaṅkami; upasaṅkamitvā bhagavantaṁ abhivādetvā ekamantaṁ nisīdi. Ekamantaṁ nisinno kho āyasmā ānando bhagavantaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-an8.52:1.3"><div class="vi-line"><span class="seg-id">an8.52:1.3</span> “Bạch Thế Tôn, thành tựu bao nhiêu pháp thì một Tỷ-kheo nên được cử làm vị giáo giới cho các Tỷ-kheo-ni?”</div><div class="pali-line">“katihi nu kho, bhante, dhammehi samannāgato bhikkhu bhikkhunovādako sammannitabbo”ti?</div></div><div class="seg seg-para" id="seg-an8.52:2.1"><div class="vi-line"><span class="seg-id">an8.52:2.1</span> “Này Ānanda, thành tựu tám pháp thì một Tỷ-kheo nên được cử làm vị giáo giới cho các Tỷ-kheo-ni.</div><div class="pali-line">“Aṭṭhahi kho, ānanda, dhammehi samannāgato bhikkhu bhikkhunovādako sammannitabbo.</div></div><div class="seg seg-para" id="seg-an8.52:2.2"><div class="vi-line"><span class="seg-id">an8.52:2.2</span> Thế nào là tám?</div><div class="pali-line">Katamehi aṭṭhahi?</div></div><div class="seg seg-para" id="seg-an8.52:2.3"><div class="vi-line"><span class="seg-id">an8.52:2.3</span> Ở đây, này Ānanda, vị Tỷ-kheo là người có giới …pe… thọ trì và học tập trong các học giới;</div><div class="pali-line">Idhānanda, bhikkhu sīlavā hoti …pe… samādāya sikkhati sikkhāpadesu;</div><div class="diff-note"><strong>Đối chiếu (an8.52:2.3):</strong> Đối chiếu HT. Thích Minh Châu: (triển khai đủ giới bổn) ... chấp nhận và học tập trong các pháp. — Giữ nguyên …pe… khớp MS Pāli và sửa &#x27;các pháp&#x27; thành &#x27;các học giới&#x27; (sikkhāpadesu).</div></div><div class="seg seg-para" id="seg-an8.52:2.4"><div class="vi-line"><span class="seg-id">an8.52:2.4</span> nghe nhiều …pe… khéo thông suốt bằng chánh kiến;</div><div class="pali-line">bahussuto hoti …pe… diṭṭhiyā suppaṭividdhā;</div></div><div class="seg seg-para" id="seg-an8.52:2.5"><div class="vi-line"><span class="seg-id">an8.52:2.5</span> cả hai giới bổn Pātimokkha đã được vị ấy nắm vững tường tận, khéo phân tích, khéo thông thạo, khéo phân định từng điều luật và từng văn cú;</div><div class="pali-line">ubhayāni kho panassa pātimokkhāni vitthārena svāgatāni honti suvibhattāni suppavattīni suvinicchitāni suttaso anubyañjanaso;</div><div class="diff-note"><strong>Đối chiếu (an8.52:2.5):</strong> Đối chiếu HT. Thích Minh Châu: ...khéo quyết định thành sutta (ngôn ngữ) và thành âm vận. — Sửa cách dịch sai &#x27;thành sutta (ngôn ngữ) và thành âm vận&#x27;; suttaso anubyañjanaso nghĩa là &#x27;theo từng điều luật/văn bản và từng văn cú/chi tiết&#x27; (dạng phó từ hóa đuôi -so).</div></div><div class="seg seg-para" id="seg-an8.52:2.6"><div class="vi-line"><span class="seg-id">an8.52:2.6</span> vị ấy có lời nói tốt đẹp, giọng nói thanh thoát, thành tựu lời nói tao nhã, rõ ràng, không ngọng nghịu, làm hiểu rõ được ý nghĩa;</div><div class="pali-line">kalyāṇavāco hoti kalyāṇavākkaraṇo, poriyā vācāya samannāgato vissaṭṭhāya anelagaḷāya atthassa viññāpaniyā;</div></div><div class="seg seg-para" id="seg-an8.52:2.7"><div class="vi-line"><span class="seg-id">an8.52:2.7</span> vị ấy có khả năng dùng pháp thoại để khai thị, khích lệ, làm phấn khởi và làm hoan hỷ chúng Tỷ-kheo-ni;</div><div class="pali-line">paṭibalo hoti bhikkhunisaṅghassa dhammiyā kathāya sandassetuṁ samādapetuṁ samuttejetuṁ sampahaṁsetuṁ;</div><div class="diff-note"><strong>Đối chiếu (an8.52:2.7):</strong> Đối chiếu HT. Thích Minh Châu: Vị ấy có khả năng thuyết giảng pháp thoại cho chúng Tỷ-kheo-ni, khích lệ, làm cho phấn khởi, làm cho hoan hỷ, — Phục hồi động từ sandassetuṁ (&#x27;khai thị / chỉ rõ&#x27;) bị lược trong bản HT. Minh Châu (nguyên bản đủ 4 động từ).</div></div><div class="seg seg-para" id="seg-an8.52:2.8"><div class="vi-line"><span class="seg-id">an8.52:2.8</span> phần lớn các Tỷ-kheo-ni yêu mến, ưa thích vị ấy;</div><div class="pali-line">yebhuyyena bhikkhunīnaṁ piyo hoti manāpo;</div></div><div class="seg seg-para" id="seg-an8.52:2.9"><div class="vi-line"><span class="seg-id">an8.52:2.9</span> vị ấy chưa từng phạm trọng tội đối với một nữ nhân mặc áo cà-sa đã xuất gia vì Thế Tôn;</div><div class="pali-line">na kho panetaṁ bhagavantaṁ uddissa pabbajitāya kāsāyavatthavasanāya garudhammaṁ ajjhāpannapubbo hoti;</div><div class="diff-note"><strong>Đối chiếu (an8.52:2.9):</strong> Đối chiếu HT. Thích Minh Châu: Trước khi y chỉ Thế Tôn, xuất gia, đắp áo cà-sa, vị ấy không có phạm trọng tội nào, — Bản HT. Minh Châu đọc nhầm phân từ giống cái pabbajitāya kāsāyavatthavasanāya (đối tượng chịu hành vi, chỉ Tỷ-kheo-ni) thành mệnh đề thời gian của vị Tỷ-kheo (&#x27;Trước khi...&#x27;). Hiệu đính đúng ngữ pháp Pāli (khớp Sujato EN).</div></div><div class="seg seg-para" id="seg-an8.52:2.10"><div class="vi-line"><span class="seg-id">an8.52:2.10</span> vị ấy đã được hai mươi tuổi hạ hoặc hơn hai mươi tuổi hạ.</div><div class="pali-line">vīsativasso vā hoti atirekavīsativasso vā.</div></div><div class="seg seg-para" id="seg-an8.52:2.11"><div class="vi-line"><span class="seg-id">an8.52:2.11</span> Này Ānanda, thành tựu tám pháp này thì một Tỷ-kheo nên được cử làm vị giáo giới cho các Tỷ-kheo-ni.”</div><div class="pali-line">Imehi kho, ānanda, aṭṭhahi dhammehi samannāgato bhikkhu bhikkhunovādako sammannitabbo”ti.</div></div><div class="seg seg-para" id="seg-an8.52:2.12"><div class="vi-line"><span class="seg-id">an8.52:2.12</span> Thứ hai.</div><div class="pali-line">Dutiyaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP5_CHUONG_8_9.html">Mục lục</a> · <a class="nav-link" href="an8.51_Song_Ngu_Pali_Viet.html">&larr; AN 8.51</a> · <a class="nav-link" href="an8.53_Song_Ngu_Pali_Viet.html">AN 8.53 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>8.52. Ai Giáo Giới?</h2><p>- **Mã kinh:** `AN 8.52` (*Ovādasutta*)<br>- **Bộ kinh:** Tăng Chi Bộ Kinh (*Aṅguttaranikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** AN 8 — Aṭṭhakanipāta<br>- **Phẩm / Chương:** VI. Phẩm Gotamì<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [AN 8.52 — *Ovādasutta*](../../../Pali_Goc/Markdown_AI/04_Tang_Chi_Bo_AN/AN08/an8.52_Ovadasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/an8.52/vi/minh_chau](https://suttacentral.net/an8.52/vi/minh_chau)</p><p>---</p><p>`[TTC 1]` Một thời, Thế Tôn trú ở Vesàli, tại Ðại Lâm, ở ngôi nhà có nóc nhọn. Rồi Tôn giả Ananda đi đến Thế Tôn; sau khi đến, đảnh lễ Thế Tôn rồi ngồi xuống một bên.. Ngồi xuống một bên, Tôn giả Ananda bạch Thế Tôn:</p><p>—Thành tựu bao nhiêu pháp, bạch Thế Tôn, Tỷ-kheo nên được chấp nhận là vị giáo giới cho các Tỷ-kheo-ni?</p><p>—Này Ananda, thành tựu tám pháp, Tỷ-kheo nên được chấp nhận là vị giáo giới cho các Tỷ-kheo-ni. Thế nào là tám?</p><p>`[TTC 2]` Ở đây, này Ananda, Tỷ-kheo có giới đức, sống được chế ngự với sự chế ngự của giới bổn, đầy đủ uy nghi chánh hạnh, thấy sợ hãi trong những lỗi nhỏ nhặt, chấp nhận và học tập trong các pháp. Vị ấy nghe nhiều, thọ trì điều đã được nghe, chất chứa điều đã được nghe; những pháp ấy, sơ thiện, trung thiện, hậu thiện, nghĩa lý văn cú cụ túc, đề cao đời sống Phạm hạnh hoàn toàn đầy đủ thanh tịnh; những pháp ấy, vị ấy đã được nghe nhiều, đã nắm giữ, đã ghi nhớ tụng đọc nhiều lần, chuyên ý quan sát, khéo thể nhập chánh kiến. Ðối với vị ấy, hai giới bổn Pàtimokkha được khéo trao truyền lại một cách rộng rãi, khéo phân tích, khéo thông hiểu, khéo quyết định thành sutta (ngôn ngữ) và thành âm vận. Vị ấy có một giọng nói dễ nghe, phát âm tốt, lời nói tao nhã, phát ngôn không bập bẹ, giải thích nghĩa lý minh xác. Vị ấy có khả năng thuyết giảng pháp thoại cho chúng Tỷ-kheo-ni, khích lệ, làm cho phấn khởi, làm cho hoan hỷ, được phần lớn các Tỷ-kheo-ni ái mộ, thích ý. Trước khi y chỉ Thế Tôn, xuất gia, đắp áo cà-sa, vị ấy không có phạm trọng tội nào, được hai mươi tuổi an cư hay hơn hai mươi tuổi an cư.</p><p>Thành tựu tám pháp này, này Ananda, vị Tỷ-kheo được chấp nhận là vị giáo giới cho các Tỷ-kheo-ni.</p><p>---</p><p>&gt; Bộ kinh nầy được Hòa thượng Thích Minh Châu dịch từ tạng Pali sang Việt ngữ năm 1976–1977, và được Viện Phật Học Vạn Hạnh, Sài Gòn, ấn hành năm 1980–1981. Trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được hiệu đính thành 4 tập và tái bản năm 1996, qua số thứ tự 21, 22, 23, và 24.</p><p>&gt; These texts have been used with the kind permission of the webmaster of [http://www.budsas.net/](http://www.budsas.net/)</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

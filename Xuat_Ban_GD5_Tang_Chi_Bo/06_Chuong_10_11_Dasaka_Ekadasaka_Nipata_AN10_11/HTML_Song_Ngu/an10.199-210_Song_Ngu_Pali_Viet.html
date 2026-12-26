@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN 10.199–210 — Kinh Không Nên Thân Cận Và Các Kinh Tiếp Theo (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>AN 10.199–210 · Kinh Không Nên Thân Cận Và Các Kinh Tiếp Theo</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP6_CHUONG_10_11.html">Mục lục</a> · <a class="nav-link" href="an10.198_Song_Ngu_Pali_Viet.html">&larr; AN 10.198</a> · <a class="nav-link" href="an10.211_Song_Ngu_Pali_Viet.html">AN 10.211 &rarr;</a></div>
+    <h1 class="doc-title">AN 10.199–210 — Kinh Không Nên Thân Cận Và Các Kinh Tiếp Theo</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Nasevitabbādisutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 10–11 (Dasaka–Ekādasaka Nipāta) — Chương Mười Pháp (Dasakanipāta) — Phẩm 20: Phẩm Hạng Người Khác (Aparapuggalavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 38 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-an10.199-210:0.1"><div class="vi-line"><span class="seg-id">an10.199-210:0.1</span> Tăng Chi Bộ 10</div><div class="pali-line">Aṅguttara Nikāya 10.199–210</div></div><div class="seg seg-para" id="seg-an10.199-210:0.2"><div class="vi-line"><span class="seg-id">an10.199-210:0.2</span> 20. Phẩm Hạng Người Khác</div><div class="pali-line">20. Aparapuggalavagga</div><div class="diff-note"><strong>Đối chiếu (an10.199-210:0.2):</strong> Ghi chú đối chiếu: Bảo toàn chữ apara- (&#x27;khác&#x27;) trong Pāli MS; bản tham chiếu HTMC lược thành &#x27;XX. Phẩm Các Hạng Người&#x27;.</div></div><div class="seg seg-h1" id="seg-an10.199-210:0.3"><div class="vi-line"><span class="seg-id">an10.199-210:0.3</span> Kinh Không Nên Thân Cận Và Các Kinh Tiếp Theo</div><div class="pali-line">Nasevitabbādisutta</div><div class="diff-note"><strong>Đối chiếu (an10.199-210:0.3):</strong> Ghi chú đối chiếu: Dịch rõ yếu tố &#x27;ādi&#x27; (thuần Việt, không ngoặc đơn, không viết tắt &#x27;v.v.&#x27;). HTMC gộp tắt toàn bài bằng một dòng tham chiếu ngược về Phẩm XVI.</div></div><div class="seg seg-para" id="seg-an10.199-210:1.1"><div class="vi-line"><span class="seg-id">an10.199-210:1.1</span> “Này các Tỷ-kheo, người thành tựu mười pháp là người không nên thân cận.</div><div class="pali-line">“Dasahi, bhikkhave, dhammehi samannāgato puggalo na sevitabbo.</div></div><div class="seg seg-para" id="seg-an10.199-210:1.2"><div class="vi-line"><span class="seg-id">an10.199-210:1.2</span> Mười pháp nào?</div><div class="pali-line">Katamehi dasahi?</div></div><div class="seg seg-para" id="seg-an10.199-210:1.3"><div class="vi-line"><span class="seg-id">an10.199-210:1.3</span> Là người sát sinh, lấy của không cho, tà hạnh trong các dục, nói dối, nói lời chia rẽ, nói lời thô ác, nói lời phù phiếm, tham lam, có tâm sân hận, có tà kiến —</div><div class="pali-line">Pāṇātipātī hoti, adinnādāyī hoti, kāmesumicchācārī hoti, musāvādī hoti, pisuṇavāco hoti, pharusavāco hoti, samphappalāpī hoti, abhijjhālu hoti, byāpannacitto hoti, micchādiṭṭhiko hoti—</div></div><div class="seg seg-para" id="seg-an10.199-210:1.4"><div class="vi-line"><span class="seg-id">an10.199-210:1.4</span> này các Tỷ-kheo, người thành tựu mười pháp này là người không nên thân cận.</div><div class="pali-line">imehi kho, bhikkhave, dasahi dhammehi samannāgato puggalo na sevitabbo.</div></div><div class="seg seg-para" id="seg-an10.199-210:2.1"><div class="vi-line"><span class="seg-id">an10.199-210:2.1</span> Này các Tỷ-kheo, người thành tựu mười pháp là người nên thân cận.</div><div class="pali-line">Dasahi, bhikkhave, dhammehi samannāgato puggalo sevitabbo.</div></div><div class="seg seg-para" id="seg-an10.199-210:2.2"><div class="vi-line"><span class="seg-id">an10.199-210:2.2</span> Mười pháp nào?</div><div class="pali-line">Katamehi dasahi?</div></div><div class="seg seg-para" id="seg-an10.199-210:2.3"><div class="vi-line"><span class="seg-id">an10.199-210:2.3</span> Là người từ bỏ sát sinh, từ bỏ lấy của không cho, từ bỏ tà hạnh trong các dục, từ bỏ nói dối, từ bỏ nói lời chia rẽ, từ bỏ nói lời thô ác, từ bỏ nói lời phù phiếm, không tham lam, có tâm không sân hận, có chánh kiến —</div><div class="pali-line">Pāṇātipātā paṭivirato hoti, adinnādānā paṭivirato hoti, kāmesumicchācārā paṭivirato hoti, musāvādā paṭivirato hoti, pisuṇāya vācāya paṭivirato hoti, pharusāya vācāya paṭivirato hoti, samphappalāpā paṭivirato hoti, anabhijjhālu hoti, abyāpannacitto hoti, sammādiṭṭhiko hoti—</div></div><div class="seg seg-para" id="seg-an10.199-210:2.4"><div class="vi-line"><span class="seg-id">an10.199-210:2.4</span> này các Tỷ-kheo, người thành tựu mười pháp này là người nên thân cận.</div><div class="pali-line">imehi kho, bhikkhave, dasahi dhammehi samannāgato puggalo sevitabbo.</div><div class="diff-note"><strong>Đối chiếu (an10.199-210:2.4):</strong> Ghi chú đối chiếu: Theo dấu ngoặc trích dẫn Pāli MS (mở tại 1.1, đóng tại 4.5), KHÔNG đóng ngoặc kép tại 2.4 như bản dịch EN Sujato.</div></div><div class="seg seg-para" id="seg-an10.199-210:3.1"><div class="vi-line"><span class="seg-id">an10.199-210:3.1</span> Này các Tỷ-kheo, người thành tựu mười pháp là người không nên giao du …</div><div class="pali-line">Dasahi, bhikkhave, dhammehi samannāgato puggalo na bhajitabbo …pe…</div></div><div class="seg seg-para" id="seg-an10.199-210:3.2"><div class="vi-line"><span class="seg-id">an10.199-210:3.2</span> nên giao du …</div><div class="pali-line">bhajitabbo …</div></div><div class="seg seg-para" id="seg-an10.199-210:3.3"><div class="vi-line"><span class="seg-id">an10.199-210:3.3</span> không nên hầu cận …</div><div class="pali-line">na payirupāsitabbo …</div></div><div class="seg seg-para" id="seg-an10.199-210:3.4"><div class="vi-line"><span class="seg-id">an10.199-210:3.4</span> nên hầu cận …</div><div class="pali-line">payirupāsitabbo …</div></div><div class="seg seg-para" id="seg-an10.199-210:3.5"><div class="vi-line"><span class="seg-id">an10.199-210:3.5</span> không đáng tôn kính …</div><div class="pali-line">na pujjo hoti …</div></div><div class="seg seg-para" id="seg-an10.199-210:3.6"><div class="vi-line"><span class="seg-id">an10.199-210:3.6</span> đáng tôn kính …</div><div class="pali-line">pujjo hoti …</div></div><div class="seg seg-para" id="seg-an10.199-210:3.7"><div class="vi-line"><span class="seg-id">an10.199-210:3.7</span> không đáng tán thán …</div><div class="pali-line">na pāsaṁso hoti …</div></div><div class="seg seg-para" id="seg-an10.199-210:3.8"><div class="vi-line"><span class="seg-id">an10.199-210:3.8</span> đáng tán thán …</div><div class="pali-line">pāsaṁso hoti …</div></div><div class="seg seg-para" id="seg-an10.199-210:3.9"><div class="vi-line"><span class="seg-id">an10.199-210:3.9</span> không cung kính …</div><div class="pali-line">agāravo hoti …</div></div><div class="seg seg-para" id="seg-an10.199-210:3.10"><div class="vi-line"><span class="seg-id">an10.199-210:3.10</span> cung kính …</div><div class="pali-line">gāravo hoti …</div></div><div class="seg seg-para" id="seg-an10.199-210:3.11"><div class="vi-line"><span class="seg-id">an10.199-210:3.11</span> không kính thuận …</div><div class="pali-line">appatisso hoti …</div></div><div class="seg seg-para" id="seg-an10.199-210:3.12"><div class="vi-line"><span class="seg-id">an10.199-210:3.12</span> kính thuận …</div><div class="pali-line">sappatisso hoti …</div></div><div class="seg seg-para" id="seg-an10.199-210:3.13"><div class="vi-line"><span class="seg-id">an10.199-210:3.13</span> không thành đạt …</div><div class="pali-line">na ārādhako hoti …</div></div><div class="seg seg-para" id="seg-an10.199-210:3.14"><div class="vi-line"><span class="seg-id">an10.199-210:3.14</span> thành đạt …</div><div class="pali-line">ārādhako hoti …</div></div><div class="seg seg-para" id="seg-an10.199-210:3.15"><div class="vi-line"><span class="seg-id">an10.199-210:3.15</span> không trở nên thanh tịnh …</div><div class="pali-line">na visujjhati …</div></div><div class="seg seg-para" id="seg-an10.199-210:3.16"><div class="vi-line"><span class="seg-id">an10.199-210:3.16</span> trở nên thanh tịnh …</div><div class="pali-line">visujjhati …</div></div><div class="seg seg-para" id="seg-an10.199-210:3.17"><div class="vi-line"><span class="seg-id">an10.199-210:3.17</span> không nhiếp phục ngã mạn …</div><div class="pali-line">mānaṁ nādhibhoti …</div></div><div class="seg seg-para" id="seg-an10.199-210:3.18"><div class="vi-line"><span class="seg-id">an10.199-210:3.18</span> nhiếp phục ngã mạn …</div><div class="pali-line">mānaṁ adhibhoti …</div></div><div class="seg seg-para" id="seg-an10.199-210:3.19"><div class="vi-line"><span class="seg-id">an10.199-210:3.19</span> không tăng trưởng về trí tuệ …</div><div class="pali-line">paññāya na vaḍḍhati …</div></div><div class="seg seg-para" id="seg-an10.199-210:3.20"><div class="vi-line"><span class="seg-id">an10.199-210:3.20</span> tăng trưởng về trí tuệ …</div><div class="pali-line">paññāya vaḍḍhati …pe….</div></div><div class="seg seg-para" id="seg-an10.199-210:4.1"><div class="vi-line"><span class="seg-id">an10.199-210:4.1</span> Này các Tỷ-kheo, người thành tựu mười pháp tạo nhiều phi công đức …</div><div class="pali-line">Dasahi, bhikkhave, dhammehi samannāgato puggalo bahuṁ apuññaṁ pasavati …</div></div><div class="seg seg-para" id="seg-an10.199-210:4.2"><div class="vi-line"><span class="seg-id">an10.199-210:4.2</span> tạo nhiều công đức.</div><div class="pali-line">bahuṁ puññaṁ pasavati.</div></div><div class="seg seg-para" id="seg-an10.199-210:4.3"><div class="vi-line"><span class="seg-id">an10.199-210:4.3</span> Mười pháp nào?</div><div class="pali-line">Katamehi dasahi?</div></div><div class="seg seg-para" id="seg-an10.199-210:4.4"><div class="vi-line"><span class="seg-id">an10.199-210:4.4</span> Là người từ bỏ sát sinh, từ bỏ lấy của không cho, từ bỏ tà hạnh trong các dục, từ bỏ nói dối, từ bỏ nói lời chia rẽ, từ bỏ nói lời thô ác, từ bỏ nói lời phù phiếm, không tham lam, có tâm không sân hận, có chánh kiến —</div><div class="pali-line">Pāṇātipātā paṭivirato hoti, adinnādānā paṭivirato hoti, kāmesumicchācārā paṭivirato hoti, musāvādā paṭivirato hoti, pisuṇāya vācāya paṭivirato hoti, pharusāya vācāya paṭivirato hoti, samphappalāpā paṭivirato hoti, anabhijjhālu hoti, abyāpannacitto hoti, sammādiṭṭhiko hoti—</div></div><div class="seg seg-para" id="seg-an10.199-210:4.5"><div class="vi-line"><span class="seg-id">an10.199-210:4.5</span> này các Tỷ-kheo, người thành tựu mười pháp này tạo nhiều công đức.”</div><div class="pali-line">imehi kho, bhikkhave, dasahi dhammehi samannāgato puggalo bahuṁ puññaṁ pasavatī”ti.</div></div><div class="seg seg-para" id="seg-an10.199-210:4.6"><div class="vi-line"><span class="seg-id">an10.199-210:4.6</span> Phẩm Hạng Người Khác là phẩm thứ năm.</div><div class="pali-line">Aparapuggalavaggo pañcamo.</div><div class="diff-note"><strong>Đối chiếu (an10.199-210:4.6):</strong> Ghi chú đối chiếu: Thứ tự thứ năm trong Nhóm năm mươi kinh thứ tư (catuttho paṇṇāsako), tức Phẩm 20 của toàn bộ Tăng Chi Bộ 10.</div></div><div class="seg seg-para" id="seg-an10.199-210:4.7"><div class="vi-line"><span class="seg-id">an10.199-210:4.7</span> Nhóm năm mươi kinh thứ tư kết thúc.</div><div class="pali-line">Catuttho paṇṇāsako samatto.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP6_CHUONG_10_11.html">Mục lục</a> · <a class="nav-link" href="an10.198_Song_Ngu_Pali_Viet.html">&larr; AN 10.198</a> · <a class="nav-link" href="an10.211_Song_Ngu_Pali_Viet.html">AN 10.211 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>10.199 Không Nên Thân Cận</h2><p>- **Mã kinh:** `AN 10.199-210` (*Nasevitabbādisutta*)<br>- **Bộ kinh:** Tăng Chi Bộ Kinh (*Aṅguttaranikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** AN 10 — Dasakanipāta<br>- **Phẩm / Chương:** XX. Phẩm Các Hạng Người<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [AN 10.199-210 — *Nasevitabbādisutta*](../../../Pali_Goc/Markdown_AI/04_Tang_Chi_Bo_AN/AN10/an10.199-210_Nasevitabbadisutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/an10.199-210/vi/minh_chau](https://suttacentral.net/an10.199-210/vi/minh_chau)</p><p>---</p><p>&gt; (Giống như phẩm XVI, kinh 155, 156–166 không nên thân cận…).</p><p>---</p><p>&gt; Bộ kinh nầy được Hòa thượng Thích Minh Châu dịch từ tạng Pali sang Việt ngữ năm 1976–1977, và được Viện Phật Học Vạn Hạnh, Sài Gòn, ấn hành năm 1980–1981. Trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được hiệu đính thành 4 tập và tái bản năm 1996, qua số thứ tự 21, 22, 23, và 24.</p><p>&gt; These texts have been used with the kind permission of the webmaster of [http://www.budsas.net/](http://www.budsas.net/)</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

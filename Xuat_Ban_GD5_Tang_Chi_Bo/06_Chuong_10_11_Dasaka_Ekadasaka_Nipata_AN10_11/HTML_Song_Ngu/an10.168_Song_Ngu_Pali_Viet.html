@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN 10.168 — Kinh Lễ Bước Xuống Của Bậc Thánh (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>AN 10.168 · Kinh Lễ Bước Xuống Của Bậc Thánh</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP6_CHUONG_10_11.html">Mục lục</a> · <a class="nav-link" href="an10.167_Song_Ngu_Pali_Viet.html">&larr; AN 10.167</a> · <a class="nav-link" href="an10.169_Song_Ngu_Pali_Viet.html">AN 10.169 &rarr;</a></div>
+    <h1 class="doc-title">AN 10.168 — Kinh Lễ Bước Xuống Của Bậc Thánh</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Ariyapaccorohaṇīsutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 10–11 (Dasaka–Ekādasaka Nipāta) — Chương Mười Pháp (Dasakanipāta) — Phẩm 17: Phẩm Jāṇussoṇi (Jāṇussoṇivagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 36 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-an10.168:0.1"><div class="vi-line"><span class="seg-id">an10.168:0.1</span> Tăng Chi Bộ 10</div><div class="pali-line">Aṅguttara Nikāya 10.168</div></div><div class="seg seg-para" id="seg-an10.168:0.2"><div class="vi-line"><span class="seg-id">an10.168:0.2</span> 17. Phẩm Jāṇussoṇi</div><div class="pali-line">17. Jāṇussoṇivagga</div></div><div class="seg seg-h1" id="seg-an10.168:0.3"><div class="vi-line"><span class="seg-id">an10.168:0.3</span> Kinh Lễ Bước Xuống Của Bậc Thánh</div><div class="pali-line">Ariyapaccorohaṇīsutta</div></div><div class="seg seg-para" id="seg-an10.168:1.1"><div class="vi-line"><span class="seg-id">an10.168:1.1</span> “Này các Tỷ-kheo, Ta sẽ thuyết cho các ông về lễ bước xuống của bậc Thánh.</div><div class="pali-line">“Ariyaṁ vo, bhikkhave, paccorohaṇiṁ desessāmi.</div></div><div class="seg seg-para" id="seg-an10.168:1.2"><div class="vi-line"><span class="seg-id">an10.168:1.2</span> Hãy lắng nghe điều ấy, khéo tác ý, Ta sẽ giảng.”</div><div class="pali-line">Taṁ suṇātha, sādhukaṁ manasi karotha, bhāsissāmī”ti.</div></div><div class="seg seg-para" id="seg-an10.168:1.3"><div class="vi-line"><span class="seg-id">an10.168:1.3</span> “Thưa vâng, bạch Thế Tôn,” các vị Tỷ-kheo ấy vâng đáp Thế Tôn.</div><div class="pali-line">“Evaṁ, bhante”ti kho te bhikkhū bhagavato paccassosuṁ.</div></div><div class="seg seg-para" id="seg-an10.168:1.4"><div class="vi-line"><span class="seg-id">an10.168:1.4</span> Thế Tôn thuyết giảng như sau:</div><div class="pali-line">Bhagavā etadavoca:</div></div><div class="seg seg-para" id="seg-an10.168:2.1"><div class="vi-line"><span class="seg-id">an10.168:2.1</span> “Và này các Tỷ-kheo, thế nào là lễ bước xuống của bậc Thánh?</div><div class="pali-line">“Katamā ca, bhikkhave, ariyā paccorohaṇī?</div></div><div class="seg seg-para" id="seg-an10.168:2.2"><div class="vi-line"><span class="seg-id">an10.168:2.2</span> Ở đây, này các Tỷ-kheo, vị Thánh đệ tử suy xét như sau:</div><div class="pali-line">Idha, bhikkhave, ariyasāvako iti paṭisañcikkhati:</div></div><div class="seg seg-para" id="seg-an10.168:2.3"><div class="vi-line"><span class="seg-id">an10.168:2.3</span> ‘Sát sinh có quả báo xấu ác</div><div class="pali-line">‘pāṇātipātassa kho pāpako vipāko—</div></div><div class="seg seg-para" id="seg-an10.168:2.4"><div class="vi-line"><span class="seg-id">an10.168:2.4</span> ngay trong hiện tại và cả trong đời sau.’</div><div class="pali-line">diṭṭhe ceva dhamme abhisamparāyañcā’ti.</div></div><div class="seg seg-para" id="seg-an10.168:2.5"><div class="vi-line"><span class="seg-id">an10.168:2.5</span> Sau khi suy xét như vậy, vị ấy từ bỏ sát sinh;</div><div class="pali-line">So iti paṭisaṅkhāya pāṇātipātaṁ pajahati;</div></div><div class="seg seg-para" id="seg-an10.168:2.6"><div class="vi-line"><span class="seg-id">an10.168:2.6</span> vị ấy bước xuống khỏi sát sinh.</div><div class="pali-line">pāṇātipātā paccorohati.</div></div><div class="seg seg-para" id="seg-an10.168:3.1"><div class="vi-line"><span class="seg-id">an10.168:3.1</span> … ‘Lấy của không cho có quả báo xấu ác</div><div class="pali-line">… ‘Adinnādānassa kho pāpako vipāko—</div></div><div class="seg seg-para" id="seg-an10.168:3.2"><div class="vi-line"><span class="seg-id">an10.168:3.2</span> ngay trong hiện tại và cả trong đời sau.’</div><div class="pali-line">diṭṭhe ceva dhamme abhisamparāyañcā’ti.</div></div><div class="seg seg-para" id="seg-an10.168:3.3"><div class="vi-line"><span class="seg-id">an10.168:3.3</span> Sau khi suy xét như vậy, vị ấy từ bỏ lấy của không cho;</div><div class="pali-line">So iti paṭisaṅkhāya adinnādānaṁ pajahati;</div></div><div class="seg seg-para" id="seg-an10.168:3.4"><div class="vi-line"><span class="seg-id">an10.168:3.4</span> vị ấy bước xuống khỏi lấy của không cho.</div><div class="pali-line">adinnādānā paccorohati.</div></div><div class="seg seg-para" id="seg-an10.168:4.1"><div class="vi-line"><span class="seg-id">an10.168:4.1</span> … ‘Tà hạnh trong các dục có quả báo xấu ác …’ …</div><div class="pali-line">… ‘Kāmesumicchācārassa kho pāpako vipāko …pe…</div></div><div class="seg seg-para" id="seg-an10.168:4.2"><div class="vi-line"><span class="seg-id">an10.168:4.2</span> vị ấy bước xuống khỏi tà hạnh trong các dục.</div><div class="pali-line">kāmesumicchācārā paccorohati.</div></div><div class="seg seg-para" id="seg-an10.168:5.1"><div class="vi-line"><span class="seg-id">an10.168:5.1</span> … ‘Nói dối có quả báo xấu ác …’ …</div><div class="pali-line">… ‘Musāvādassa kho pāpako vipāko …pe…</div></div><div class="seg seg-para" id="seg-an10.168:5.2"><div class="vi-line"><span class="seg-id">an10.168:5.2</span> vị ấy bước xuống khỏi nói dối.</div><div class="pali-line">musāvādā paccorohati.</div></div><div class="seg seg-para" id="seg-an10.168:6.1"><div class="vi-line"><span class="seg-id">an10.168:6.1</span> … ‘Lời nói hai lưỡi có quả báo xấu ác …’ …</div><div class="pali-line">… ‘Pisuṇāya vācāya kho pāpako vipāko …pe…</div></div><div class="seg seg-para" id="seg-an10.168:6.2"><div class="vi-line"><span class="seg-id">an10.168:6.2</span> vị ấy bước xuống khỏi lời nói hai lưỡi.</div><div class="pali-line">pisuṇāya vācāya paccorohati.</div></div><div class="seg seg-para" id="seg-an10.168:7.1"><div class="vi-line"><span class="seg-id">an10.168:7.1</span> … ‘Lời nói thô ác có quả báo xấu ác …’ …</div><div class="pali-line">… ‘Pharusāya vācāya kho pāpako vipāko …pe…</div></div><div class="seg seg-para" id="seg-an10.168:7.2"><div class="vi-line"><span class="seg-id">an10.168:7.2</span> vị ấy bước xuống khỏi lời nói thô ác.</div><div class="pali-line">pharusāya vācāya paccorohati.</div></div><div class="seg seg-para" id="seg-an10.168:8.1"><div class="vi-line"><span class="seg-id">an10.168:8.1</span> … ‘Lời nói phù phiếm có quả báo xấu ác …’ …</div><div class="pali-line">… ‘Samphappalāpassa kho pāpako vipāko …pe…</div></div><div class="seg seg-para" id="seg-an10.168:8.2"><div class="vi-line"><span class="seg-id">an10.168:8.2</span> vị ấy bước xuống khỏi lời nói phù phiếm.</div><div class="pali-line">samphappalāpā paccorohati.</div></div><div class="seg seg-para" id="seg-an10.168:9.1"><div class="vi-line"><span class="seg-id">an10.168:9.1</span> … ‘Tham lam có quả báo xấu ác …’ …</div><div class="pali-line">… ‘Abhijjhāya kho pāpako vipāko …pe…</div></div><div class="seg seg-para" id="seg-an10.168:9.2"><div class="vi-line"><span class="seg-id">an10.168:9.2</span> vị ấy bước xuống khỏi tham lam.</div><div class="pali-line">abhijjhāya paccorohati.</div></div><div class="seg seg-para" id="seg-an10.168:10.1"><div class="vi-line"><span class="seg-id">an10.168:10.1</span> … ‘Sân hận có quả báo xấu ác …’ …</div><div class="pali-line">… ‘Byāpādassa kho pāpako vipāko …pe…</div></div><div class="seg seg-para" id="seg-an10.168:10.2"><div class="vi-line"><span class="seg-id">an10.168:10.2</span> vị ấy bước xuống khỏi sân hận.</div><div class="pali-line">byāpādā paccorohati.</div></div><div class="seg seg-para" id="seg-an10.168:11.1"><div class="vi-line"><span class="seg-id">an10.168:11.1</span> … ‘Tà kiến có quả báo xấu ác ngay trong hiện tại và cả trong đời sau.’</div><div class="pali-line">… ‘Micchādiṭṭhiyā kho pāpako vipāko diṭṭhe ceva dhamme abhisamparāyañcā’ti.</div></div><div class="seg seg-para" id="seg-an10.168:11.2"><div class="vi-line"><span class="seg-id">an10.168:11.2</span> Sau khi suy xét như vậy, vị ấy từ bỏ tà kiến;</div><div class="pali-line">So iti paṭisaṅkhāya micchādiṭṭhiṁ pajahati;</div></div><div class="seg seg-para" id="seg-an10.168:11.3"><div class="vi-line"><span class="seg-id">an10.168:11.3</span> vị ấy bước xuống khỏi tà kiến.</div><div class="pali-line">micchādiṭṭhiyā paccorohati.</div></div><div class="seg seg-para" id="seg-an10.168:11.4"><div class="vi-line"><span class="seg-id">an10.168:11.4</span> Này các Tỷ-kheo, đây gọi là lễ bước xuống của bậc Thánh.”</div><div class="pali-line">Ayaṁ vuccati, bhikkhave, ariyā paccorohaṇī”ti.</div></div><div class="seg seg-para" id="seg-an10.168:11.5"><div class="vi-line"><span class="seg-id">an10.168:11.5</span> Thứ hai.</div><div class="pali-line">Dutiyaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP6_CHUONG_10_11.html">Mục lục</a> · <a class="nav-link" href="an10.167_Song_Ngu_Pali_Viet.html">&larr; AN 10.167</a> · <a class="nav-link" href="an10.169_Song_Ngu_Pali_Viet.html">AN 10.169 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>10.168. Sự Xuất Ly Của Bậc Thánh (2)</h2><p>- **Mã kinh:** `AN 10.168` (*Ariyapaccorohaṇīsutta*)<br>- **Bộ kinh:** Tăng Chi Bộ Kinh (*Aṅguttaranikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** AN 10 — Dasakanipāta<br>- **Phẩm / Chương:** XVII. Phẩm Jànussoni<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [AN 10.168 — *Ariyapaccorohaṇīsutta*](../../../Pali_Goc/Markdown_AI/04_Tang_Chi_Bo_AN/AN10/an10.168_Ariyapaccorohanisutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/an10.168/vi/minh_chau](https://suttacentral.net/an10.168/vi/minh_chau)</p><p>---</p><p>`[TTC 1]` Này các Tỷ-kheo, Ta sẽ giảng về sự xuất ly của bậc Thánh…</p><p>Thế Tôn nói như sau:</p><p>—Và này các Tỷ-kheo, thế nào là sự xuất ly của bậc Thánh?</p><p>`[TTC 2]` Ở đây, này các Tỷ-kheo, vị Thánh đệ tử suy xét như sau: “Sát sanh đưa đến ác dị thục ngay trong hiện tại và trong tương lai”. Sau khi suy xét như vậy, vị ấy từ bỏ sát sanh, ra khỏi sát sanh… “Tà kiến đưa đến ác dị thục ngay trong hiện tại và trong tương lai”. Sau khi suy xét như vậy, vị ấy từ bỏ tà kiến, ra khỏi tà kiến.</p><p>Này các Tỷ-kheo, đây là sự xuất ly của bậc Thánh.</p><p>---</p><p>&gt; Bộ kinh nầy được Hòa thượng Thích Minh Châu dịch từ tạng Pali sang Việt ngữ năm 1976–1977, và được Viện Phật Học Vạn Hạnh, Sài Gòn, ấn hành năm 1980–1981. Trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được hiệu đính thành 4 tập và tái bản năm 1996, qua số thứ tự 21, 22, 23, và 24.</p><p>&gt; These texts have been used with the kind permission of the webmaster of [http://www.budsas.net/](http://www.budsas.net/)</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

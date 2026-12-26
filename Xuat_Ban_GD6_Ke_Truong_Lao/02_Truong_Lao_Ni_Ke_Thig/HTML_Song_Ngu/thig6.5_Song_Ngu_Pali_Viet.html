@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thig 6.5 — Kệ Trưởng Lão Ni Anopamā (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Thig 6.5 · Kệ Trưởng Lão Ni Anopamā</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THIG_TRUONG_LAO_NI_KE.html">Mục lục</a> · <a class="nav-link" href="thig6.4_Song_Ngu_Pali_Viet.html">&larr; Thig 6.4</a> · <a class="nav-link" href="thig6.6_Song_Ngu_Pali_Viet.html">Thig 6.6 &rarr;</a></div>
+    <h1 class="doc-title">Thig 6.5 — Kệ Trưởng Lão Ni Anopamā</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Anopamātherīgāthā</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Trưởng Lão Ni Kệ (Therīgāthā) — Chương Sáu Kệ (Chakkanipāta) — Phẩm Thứ Nhất (Paṭhamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 28 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-thig6.5:0.1"><div class="vi-line"><span class="seg-id">thig6.5:0.1</span> Trưởng Lão Ni Kệ 6.5</div><div class="pali-line">Therīgāthā 6.5</div></div><div class="seg seg-para" id="seg-thig6.5:0.2"><div class="vi-line"><span class="seg-id">thig6.5:0.2</span> Chương Sáu Kệ</div><div class="pali-line">Chakkanipāta</div></div><div class="seg seg-h1" id="seg-thig6.5:0.3"><div class="vi-line"><span class="seg-id">thig6.5:0.3</span> Kệ Trưởng Lão Ni Anopamā</div><div class="pali-line">Anopamātherīgāthā</div></div><div class="seg seg-verse" id="seg-thig6.5:1.1"><div class="vi-line"><span class="seg-id">thig6.5:1.1</span> “Tôi được sinh ra trong gia đình cao quý,</div><div class="pali-line">“Ucce kule ahaṁ jātā,</div></div><div class="seg seg-verse" id="seg-thig6.5:1.2"><div class="vi-line"><span class="seg-id">thig6.5:1.2</span> lắm của cải, tài sản dồi dào;</div><div class="pali-line">bahuvitte mahaddhane;</div></div><div class="seg seg-verse" id="seg-thig6.5:1.3"><div class="vi-line"><span class="seg-id">thig6.5:1.3</span> đầy đủ sắc diện lẫn vóc dáng,</div><div class="pali-line">Vaṇṇarūpena sampannā,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thig6.5:1.4"><div class="vi-line"><span class="seg-id">thig6.5:1.4</span> là con gái ruột của ông Majjha.</div><div class="pali-line">dhītā majjhassa atrajā.</div><div class="diff-note"><strong>Đối chiếu (thig6.5:1.4):</strong> Ghi chú đối chiếu: Dị bản tên riêng: bản Mahāsaṅgīti ghi Majjha (khớp bản Anh Sujato), khác bản BJT/Indacanda ghi Megha. Giữ nguyên nhân danh theo MS.</div></div><div class="seg seg-verse" id="seg-thig6.5:2.1"><div class="vi-line"><span class="seg-id">thig6.5:2.1</span> Được các vương tử cầu mong,</div><div class="pali-line">Patthitā rājaputtehi,</div></div><div class="seg seg-verse" id="seg-thig6.5:2.2"><div class="vi-line"><span class="seg-id">thig6.5:2.2</span> được con trai các trưởng giả khao khát;</div><div class="pali-line">seṭṭhiputtehi gijjhitā;</div></div><div class="seg seg-verse" id="seg-thig6.5:2.3"><div class="vi-line"><span class="seg-id">thig6.5:2.3</span> có người sai sứ giả đến gặp cha tôi:</div><div class="pali-line">Pitu me pesayī dūtaṁ,</div><div class="diff-note"><strong>Đối chiếu (thig6.5:2.3):</strong> Ghi chú đối chiếu: pesayī là quá khứ ngôi 3 số ít (&#x27;một người đã sai sứ giả&#x27;), khớp ngôi 1 số ít dassaṁ (&#x27;tôi sẽ trao&#x27;) ở 3.3.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thig6.5:2.4"><div class="vi-line"><span class="seg-id">thig6.5:2.4</span> ‘Xin gả nàng Anopamā cho tôi.</div><div class="pali-line">detha mayhaṁ anopamaṁ.</div></div><div class="seg seg-verse" id="seg-thig6.5:3.1"><div class="vi-line"><span class="seg-id">thig6.5:3.1</span> Cô ấy cân nặng được bao nhiêu,</div><div class="pali-line">Yattakaṁ tulitā esā,</div></div><div class="seg seg-verse" id="seg-thig6.5:3.2"><div class="vi-line"><span class="seg-id">thig6.5:3.2</span> người con gái Anopamā của ngài,</div><div class="pali-line">tuyhaṁ dhītā anopamā;</div></div><div class="seg seg-verse" id="seg-thig6.5:3.3"><div class="vi-line"><span class="seg-id">thig6.5:3.3</span> tôi sẽ trao gấp tám lần số ấy</div><div class="pali-line">Tato aṭṭhaguṇaṁ dassaṁ,</div><div class="diff-note"><strong>Đối chiếu (thig6.5:3.3):</strong> Ghi chú đối chiếu: Dịch chuẩn aṭṭhaguṇaṁ = &#x27;gấp tám lần&#x27;. Ghi chú nhiễu dict_lookup: dassaṁ ở đây là tương lai ngôi 1 số ít (&#x27;tôi sẽ cho&#x27;), không phải ngôi 1 số nhiều.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thig6.5:3.4"><div class="vi-line"><span class="seg-id">thig6.5:3.4</span> bằng vàng cùng với các châu báu.’</div><div class="pali-line">hiraññaṁ ratanāni ca.</div></div><div class="seg seg-verse" id="seg-thig6.5:4.1"><div class="vi-line"><span class="seg-id">thig6.5:4.1</span> Nhưng tôi, sau khi trông thấy bậc Chánh Giác,</div><div class="pali-line">Sāhaṁ disvāna sambuddhaṁ,</div><div class="diff-note"><strong>Đối chiếu (thig6.5:4.1):</strong> Ghi chú đối chiếu: MS ghi disvāna (&#x27;sau khi trông thấy&#x27;), khác bản tham khảo dịch &#x27;lắng nghe&#x27; (theo dị bản khác).</div></div><div class="seg seg-verse" id="seg-thig6.5:4.2"><div class="vi-line"><span class="seg-id">thig6.5:4.2</span> bậc Trưởng Thượng của thế gian, đấng Vô Thượng,</div><div class="pali-line">lokajeṭṭhaṁ anuttaraṁ;</div></div><div class="seg seg-verse" id="seg-thig6.5:4.3"><div class="vi-line"><span class="seg-id">thig6.5:4.3</span> đảnh lễ dưới hai bàn chân của Ngài,</div><div class="pali-line">Tassa pādāni vanditvā,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thig6.5:4.4"><div class="vi-line"><span class="seg-id">thig6.5:4.4</span> tôi lui sang ngồi xuống một bên.</div><div class="pali-line">ekamantaṁ upāvisiṁ.</div></div><div class="seg seg-verse" id="seg-thig6.5:5.1"><div class="vi-line"><span class="seg-id">thig6.5:5.1</span> Ngài đã thuyết Pháp cho tôi,</div><div class="pali-line">So me dhammamadesesi,</div><div class="diff-note"><strong>Đối chiếu (thig6.5:5.1):</strong> Ghi chú đối chiếu: TM 5.1 dùng &#x27;ta&#x27; lệch với TM 6.2-6.3 (&#x27;tôi&#x27;); thống nhất đại từ &#x27;tôi&#x27; xuyên suốt bài thig6.5.</div></div><div class="seg seg-verse" id="seg-thig6.5:5.2"><div class="vi-line"><span class="seg-id">thig6.5:5.2</span> bậc Gotama, vì lòng thương xót;</div><div class="pali-line">anukampāya gotamo;</div></div><div class="seg seg-verse" id="seg-thig6.5:5.3"><div class="vi-line"><span class="seg-id">thig6.5:5.3</span> ngay khi đang ngồi trên chỗ ngồi ấy,</div><div class="pali-line">Nisinnā āsane tasmiṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thig6.5:5.4"><div class="vi-line"><span class="seg-id">thig6.5:5.4</span> tôi đã chạm đến quả vị thứ ba.</div><div class="pali-line">phusayiṁ tatiyaṁ phalaṁ.</div></div><div class="seg seg-verse" id="seg-thig6.5:6.1"><div class="vi-line"><span class="seg-id">thig6.5:6.1</span> Rồi sau khi cắt bỏ mái tóc,</div><div class="pali-line">Tato kesāni chetvāna,</div></div><div class="seg seg-verse" id="seg-thig6.5:6.2"><div class="vi-line"><span class="seg-id">thig6.5:6.2</span> tôi đã xuất gia sống không nhà;</div><div class="pali-line">pabbajiṁ anagāriyaṁ;</div></div><div class="seg seg-verse" id="seg-thig6.5:6.3"><div class="vi-line"><span class="seg-id">thig6.5:6.3</span> hôm nay là đêm thứ bảy của tôi,</div><div class="pali-line">Ajja me sattamī ratti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thig6.5:6.4"><div class="vi-line"><span class="seg-id">thig6.5:6.4</span> kể từ khi khát ái đã khô cạn.”</div><div class="pali-line">yato taṇhā visositā”ti.</div></div><div class="seg seg-para" id="seg-thig6.5:7.1"><div class="vi-line"><span class="seg-id">thig6.5:7.1</span> … Trưởng lão Ni Anopamā ….</div><div class="pali-line">… Anopamā therī ….</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THIG_TRUONG_LAO_NI_KE.html">Mục lục</a> · <a class="nav-link" href="thig6.4_Song_Ngu_Pali_Viet.html">&larr; Thig 6.4</a> · <a class="nav-link" href="thig6.6_Song_Ngu_Pali_Viet.html">Thig 6.6 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>6.5. Anopamā</h2><p>- **Mã kinh:** `THIG 6.5` (*Anopamātherīgāthā*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Trưởng Lão Ni Kệ (Therīgāthā)<br>- **Phẩm / Chương:** NHÓM SÁU<br>- **Dịch giả:** Bhikkhu Indacanda<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [THIG 6.5 — *Anopamātherīgāthā*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/09_Truong_Lao_Ni_Ke_thig/thig6.5_Anopamatherigatha.md)<br>- **Nguồn gốc:** [https://suttacentral.net/thig6.5/vi/indacanda](https://suttacentral.net/thig6.5/vi/indacanda)</p><p>---</p><p>`[BJT 151]` “Tôi đã được sanh ra trong gia đình cao quý, có nhiều của cải, có tài sản đồ sộ, được thành tựu về màu da và dáng vóc, con gái ruột của Megha.</p><p>`[BJT 152]` Được những người con trai của các vị vua ao ước, được những người con trai của các nhà triệu phú khao khát, họ đã gởi sứ giả đến gặp cha tôi: ‘Hãy gả Anopamā cho chúng tôi.</p><p>`[BJT 153]` Cô con gái Anopamā ấy của ông được cân nặng chừng nào, tôi sẽ trao vàng và ngọc tám lần so với chừng ấy.’</p><p>`[BJT 154]` Tôi đây, sau khi lắng nghe đấng Toàn Giác, bậc Trưởng Thượng của thế gian, đấng Vô Thượng, tôi đã đảnh lễ hai bàn chân của Ngài rồi đã ngồi xuống một bên.</p><p>`[BJT 155]` Ngài Gotama ấy, vì lòng bi mẫn, đã thuyết giảng Giáo Pháp cho tôi. Ngồi ở tại chỗ ấy, tôi đã chạm đến quả vị thứ ba.</p><p>`[BJT 156]` Sau đó, tôi đã cắt tóc, tôi đã xuất gia sống đời không nhà. Hôm nay, đối với tôi là đêm thứ bảy, kể từ lúc ấy tham ái đã được làm khô héo.”</p><p>Trưởng lão ni Anopamā đã nói những lời kệ như thế.</p><p>**Kệ ngôn của trưởng lão ni Anopamā.**</p><p>---</p><p>&gt; Translated by Bhikkhu Indacanda, 2011. Based on the Buddha Jayanthi edition of the Pali canon, as corrected by Bhikkhu Indacanda. Full text, translation, and notes are available at the translator’s website: http://tamtangpaliviet.net/.</p><p>&gt; Used by kind permission of the translator.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thag 3.16 — Kệ Trưởng Lão Vimala (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Thag 3.16 · Kệ Trưởng Lão Vimala</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THAG_TRUONG_LAO_TANG_KE.html">Mục lục</a> · <a class="nav-link" href="thag3.15_Song_Ngu_Pali_Viet.html">&larr; Thag 3.15</a> · <a class="nav-link" href="thag4.1_Song_Ngu_Pali_Viet.html">Thag 4.1 &rarr;</a></div>
+    <h1 class="doc-title">Thag 3.16 — Kệ Trưởng Lão Vimala</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Vimalattheragāthā</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Trưởng Lão Tăng Kệ (Theragāthā) — Chương Ba Kệ (Tikanipāta) — Phẩm Thứ Nhất (Paṭhamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 33 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-thag3.16:0.1"><div class="vi-line"><span class="seg-id">thag3.16:0.1</span> Trưởng Lão Tăng Kệ 3.16</div><div class="pali-line">Theragāthā 3.16</div></div><div class="seg seg-para" id="seg-thag3.16:0.2"><div class="vi-line"><span class="seg-id">thag3.16:0.2</span> Chương Ba Kệ</div><div class="pali-line">Tikanipāta</div></div><div class="seg seg-para" id="seg-thag3.16:0.3"><div class="vi-line"><span class="seg-id">thag3.16:0.3</span> Phẩm Thứ Nhất</div><div class="pali-line">Paṭhamavagga</div></div><div class="seg seg-h1" id="seg-thag3.16:0.4"><div class="vi-line"><span class="seg-id">thag3.16:0.4</span> Kệ Trưởng Lão Vimala</div><div class="pali-line">Vimalattheragāthā</div><div class="diff-note"><strong>Đối chiếu (thag3.16:0.4):</strong> Ghi chú đối chiếu: Bám đúng tiêu đề MS không ngoặc đơn (Kệ Trưởng Lão Vimala); bản EN Sujato thêm &#x27;(2nd)&#x27; để phân biệt với Thag 1.50.</div></div><div class="seg seg-verse" id="seg-thag3.16:1.1"><div class="vi-line"><span class="seg-id">thag3.16:1.1</span> “Xa lánh những người bạn xấu,</div><div class="pali-line">“Pāpamitte vivajjetvā,</div></div><div class="seg seg-verse" id="seg-thag3.16:1.2"><div class="vi-line"><span class="seg-id">thag3.16:1.2</span> nên thân cận bậc tối thượng;</div><div class="pali-line">bhajeyyuttamapuggalaṁ;</div></div><div class="seg seg-verse" id="seg-thag3.16:1.3"><div class="vi-line"><span class="seg-id">thag3.16:1.3</span> và vững trú nơi lời khuyên ngài,</div><div class="pali-line">Ovāde cassa tiṭṭheyya,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag3.16:1.4"><div class="vi-line"><span class="seg-id">thag3.16:1.4</span> mong cầu an lạc không lay động.</div><div class="pali-line">patthento acalaṁ sukhaṁ.</div></div><div class="seg seg-verse" id="seg-thag3.16:2.1"><div class="vi-line"><span class="seg-id">thag3.16:2.1</span> Ví như leo lên khúc gỗ nhỏ,</div><div class="pali-line">Parittaṁ dārumāruyha,</div></div><div class="seg seg-verse" id="seg-thag3.16:2.2"><div class="vi-line"><span class="seg-id">thag3.16:2.2</span> ắt sẽ chìm giữa biển lớn;</div><div class="pali-line">yathā sīde mahaṇṇave;</div></div><div class="seg seg-verse" id="seg-thag3.16:2.3"><div class="vi-line"><span class="seg-id">thag3.16:2.3</span> cũng vậy, nương theo kẻ biếng nhác,</div><div class="pali-line">Evaṁ kusītamāgamma,</div></div><div class="seg seg-verse" id="seg-thag3.16:2.4"><div class="vi-line"><span class="seg-id">thag3.16:2.4</span> người sống tốt lành cũng bị chìm;</div><div class="pali-line">sādhujīvīpi sīdati;</div></div><div class="seg seg-verse" id="seg-thag3.16:2.5"><div class="vi-line"><span class="seg-id">thag3.16:2.5</span> vì vậy, hãy tránh xa kẻ ấy,</div><div class="pali-line">Tasmā taṁ parivajjeyya,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag3.16:2.6"><div class="vi-line"><span class="seg-id">thag3.16:2.6</span> kẻ biếng nhác, tinh tấn yếu kém.</div><div class="pali-line">kusītaṁ hīnavīriyaṁ.</div></div><div class="seg seg-verse" id="seg-thag3.16:3.1"><div class="vi-line"><span class="seg-id">thag3.16:3.1</span> Hãy sống cùng bậc Thánh viễn ly,</div><div class="pali-line">Pavivittehi ariyehi,</div></div><div class="seg seg-verse" id="seg-thag3.16:3.2"><div class="vi-line"><span class="seg-id">thag3.16:3.2</span> cùng bậc quyết chí, tu thiền định;</div><div class="pali-line">pahitattehi jhāyibhi;</div></div><div class="seg seg-verse" id="seg-thag3.16:3.3"><div class="vi-line"><span class="seg-id">thag3.16:3.3</span> cùng bậc thường xuyên khởi tinh tấn,</div><div class="pali-line">Niccaṁ āraddhavīriyehi,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag3.16:3.4"><div class="vi-line"><span class="seg-id">thag3.16:3.4</span> và cùng với các bậc hiền trí.”</div><div class="pali-line">paṇḍitehi sahāvase”ti.</div></div><div class="seg seg-para" id="seg-thag3.16:3.5"><div class="vi-line"><span class="seg-id">thag3.16:3.5</span> … Trưởng lão Vimala …</div><div class="pali-line">… Vimalo thero …</div><div class="diff-note"><strong>Đối chiếu (thag3.16:3.5):</strong> Ghi chú đối chiếu: Câu kết lược giữ đúng ba dấu chấm kết thúc của MS (không có dấu chấm thứ tư như nhóm thag4.1–4.6).</div></div><div class="seg seg-para" id="seg-thag3.16:3.6"><div class="vi-line"><span class="seg-id">thag3.16:3.6</span> Chương Ba Kệ kết thúc.</div><div class="pali-line">Tikanipāto niṭṭhito.</div><div class="diff-note"><strong>Đối chiếu (thag3.16:3.6):</strong> Ghi chú đối chiếu: Dịch &#x27;Chương Ba Kệ kết thúc.&#x27; thống nhất với thag2.49:3.7 (&#x27;Chương Hai Kệ kết thúc.&#x27;), khác TM (&#x27;Hết Chương Ba Pháp.&#x27; thuộc AN 3) và Indacanda (&#x27;Nhóm Ba được chấm dứt.&#x27;).</div></div><div class="seg seg-para" id="seg-thag3.16:4.0"><div class="vi-line"><span class="seg-id">thag3.16:4.0</span> Kệ tóm tắt chương này:</div><div class="pali-line">Tatruddānaṁ</div></div><div class="seg seg-verse" id="seg-thag3.16:4.1"><div class="vi-line"><span class="seg-id">thag3.16:4.1</span> Aṅgaṇikabhāradvāja,</div><div class="pali-line">Aṅgaṇiko bhāradvājo,</div></div><div class="seg seg-verse" id="seg-thag3.16:4.2"><div class="vi-line"><span class="seg-id">thag3.16:4.2</span> Paccaya, ẩn sĩ Bākula;</div><div class="pali-line">paccayo bākulo isi;</div><div class="diff-note"><strong>Đối chiếu (thag3.16:4.2):</strong> Ghi chú đối chiếu: MS đọc &#x27;bākulo&#x27; (khớp thag3.3:0.4 &#x27;Bākula&#x27;), trong khi bản BJT/Indacanda đọc &#x27;Bakkula&#x27;.</div></div><div class="seg seg-verse" id="seg-thag3.16:4.3"><div class="vi-line"><span class="seg-id">thag3.16:4.3</span> Dhaniya, Mātaṅgaputta,</div><div class="pali-line">Dhaniyo mātaṅgaputto,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag3.16:4.4"><div class="vi-line"><span class="seg-id">thag3.16:4.4</span> Sobhita, ẩn sĩ Vāraṇa.</div><div class="pali-line">sobhito vāraṇo isi.</div><div class="diff-note"><strong>Đối chiếu (thag3.16:4.4):</strong> Ghi chú đối chiếu: Uddāna MS đọc rút gọn &#x27;sobhito&#x27; nên giữ &#x27;Sobhita&#x27;, trong khi tiêu đề thag3.6:0.4 ghi đầy đủ &#x27;Khujjasobhita&#x27;.</div></div><div class="seg seg-verse" id="seg-thag3.16:5.1"><div class="vi-line"><span class="seg-id">thag3.16:5.1</span> Vassika và Yasoja,</div><div class="pali-line">Vassiko ca yasojo ca,</div><div class="diff-note"><strong>Đối chiếu (thag3.16:5.1):</strong> Ghi chú đối chiếu: MS đọc &#x27;Vassiko&#x27; (khớp thag3.8:0.4 &#x27;Vassika&#x27;), trong khi bản BJT/Indacanda đọc &#x27;Passika&#x27;.</div></div><div class="seg seg-verse" id="seg-thag3.16:5.2"><div class="vi-line"><span class="seg-id">thag3.16:5.2</span> Sāṭimattiya và Upāli;</div><div class="pali-line">sāṭimattiyupāli ca;</div></div><div class="seg seg-verse" id="seg-thag3.16:5.3"><div class="vi-line"><span class="seg-id">thag3.16:5.3</span> Uttarapāla, Abhibhūta,</div><div class="pali-line">Uttarapālo abhibhūto,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag3.16:5.4"><div class="vi-line"><span class="seg-id">thag3.16:5.4</span> Gotama và cả Hārita.</div><div class="pali-line">gotamo hāritopi ca.</div></div><div class="seg seg-verse" id="seg-thag3.16:6.1"><div class="vi-line"><span class="seg-id">thag3.16:6.1</span> Vị Trưởng lão trong Chương Ba Kệ,</div><div class="pali-line">Thero tikanipātamhi,</div></div><div class="seg seg-verse" id="seg-thag3.16:6.2"><div class="vi-line"><span class="seg-id">thag3.16:6.2</span> Vimala vô cấu nơi Niết-bàn;</div><div class="pali-line">nibbāne vimalo kato;</div><div class="diff-note"><strong>Đối chiếu (thag3.16:6.2):</strong> Ghi chú đối chiếu: Nguyên bản chơi chữ tên Trưởng lão Vimala (vimala = không vết nhơ, thanh tịnh) kết hợp nibbāne kato; dịch giữ tên riêng &#x27;Vimala thành tựu nơi Niết-bàn;&#x27; phù hợp bối cảnh uddāna.</div></div><div class="seg seg-verse" id="seg-thag3.16:6.3"><div class="vi-line"><span class="seg-id">thag3.16:6.3</span> gồm có bốn mươi tám bài kệ,</div><div class="pali-line">Aṭṭhatālīsa gāthāyo,</div><div class="diff-note"><strong>Đối chiếu (thag3.16:6.3):</strong> Ghi chú đối chiếu: Xác nhận số học chính xác: 16 vị Trưởng lão × 3 kệ = 48 bài kệ (bốn mươi tám bài kệ; mười sáu Trưởng lão).</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag3.16:6.4"><div class="vi-line"><span class="seg-id">thag3.16:6.4</span> mười sáu Trưởng lão được xưng danh.</div><div class="pali-line">therā soḷasa kittitāti.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THAG_TRUONG_LAO_TANG_KE.html">Mục lục</a> · <a class="nav-link" href="thag3.15_Song_Ngu_Pali_Viet.html">&larr; Thag 3.15</a> · <a class="nav-link" href="thag4.1_Song_Ngu_Pali_Viet.html">Thag 4.1 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>3.16. Vimala</h2><p>- **Mã kinh:** `THAG 3.16` (*Vimalattheragāthā*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Trưởng Lão Tăng Kệ (Theragāthā)<br>- **Phẩm / Chương:** NHÓM BA<br>- **Dịch giả:** Bhikkhu Indacanda<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [THAG 3.16 — *Vimalattheragāthā*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/08_Truong_Lao_Tang_Ke_thag/thag3.16_Vimalattheragatha.md)<br>- **Nguồn gốc:** [https://suttacentral.net/thag3.16/vi/indacanda](https://suttacentral.net/thag3.16/vi/indacanda)</p><p>---</p><p>`[BJT 264]` “Sau khi lánh xa các bạn bè ác xấu, nên giao thiệp các nhân vật tối thượng, và nên đứng vững trong sự giáo huấn của vị ấy trong khi mong mỏi sự an lạc không bị lay động.</p><p>`[BJT 265]` Giống như người sau khi leo lên khúc gỗ nhỏ thì có thể đắm chìm ở đại dương, tương tự như thế sau khi đi đến với kẻ biếng nhác, người có cuộc sống tốt đẹp cũng đắm chìm; vì thế nên tránh xa kẻ biếng nhác có sự tinh tấn thấp kém ấy.</p><p>`[BJT 266]` Nên sống với các bậc sáng suốt, sống tách ly, thánh thiện, có bản tính cương quyết, chứng thiền, thường xuyên có sự nỗ lực tinh tấn.”</p><p>Đại đức trưởng lão Vimala đã nói những lời kệ như thế.</p><p>**Kệ ngôn của trưởng lão Vimala.**</p><p>**TÓM LƯỢC NHÓM NÀY  <br>“Vị Aṅgāṇikabhāradvāja, vị Paccaya, vị ẩn sĩ Bakkula, vị Dhaniya, vị Mātaṅgaputta, vị Sobhita, vị ẩn sĩ Vāraṇa.**</p><p>Vị Passika, và vị Yasoja, vị Sāṭimattiya và vị Upāli, vị Uttarapāla, vị Abhibhūta, vị Gotama, và vị Hārita nữa.</p><p>Ở nhóm ba, vị trưởng lão Vimala đã thành tựu ở Niết Bàn. Mười sáu vị trưởng lão đã thuật lại bốn mươi tám câu kệ.”</p><p>**Nhóm Ba được chấm dứt.**</p><p>---</p><p>&gt; Translated by Bhikkhu Indacanda, 2011. Based on the Buddha Jayanthi edition of the Pali canon, as corrected by Bhikkhu Indacanda. Full text, translation, and notes are available at the translator’s website: http://tamtangpaliviet.net/.</p><p>&gt; Used by kind permission of the translator.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

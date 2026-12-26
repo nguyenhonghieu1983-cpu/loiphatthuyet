@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN 10.48 — Kinh Người Xuất Gia Nên Thường Quán (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>AN 10.48 · Kinh Người Xuất Gia Nên Thường Quán</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP6_CHUONG_10_11.html">Mục lục</a> · <a class="nav-link" href="an10.47_Song_Ngu_Pali_Viet.html">&larr; AN 10.47</a> · <a class="nav-link" href="an10.49_Song_Ngu_Pali_Viet.html">AN 10.49 &rarr;</a></div>
+    <h1 class="doc-title">AN 10.48 — Kinh Người Xuất Gia Nên Thường Quán</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Pabbajitaabhiṇhasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 10–11 (Dasaka–Ekādasaka Nipāta) — Chương Mười Pháp (Dasakanipāta) — Phẩm 5: Phẩm Mắng Nhiếc (Akkosavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 18 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-an10.48:0.1"><div class="vi-line"><span class="seg-id">an10.48:0.1</span> Tăng Chi Bộ 10</div><div class="pali-line">Aṅguttara Nikāya 10.48</div></div><div class="seg seg-para" id="seg-an10.48:0.2"><div class="vi-line"><span class="seg-id">an10.48:0.2</span> 5. Phẩm Mắng Nhiếc</div><div class="pali-line">5. Akkosavagga</div></div><div class="seg seg-h1" id="seg-an10.48:0.3"><div class="vi-line"><span class="seg-id">an10.48:0.3</span> Kinh Người Xuất Gia Nên Thường Quán</div><div class="pali-line">Pabbajitaabhiṇhasutta</div></div><div class="seg seg-para" id="seg-an10.48:1.1"><div class="vi-line"><span class="seg-id">an10.48:1.1</span> “Này các Tỷ-kheo, có mười pháp này người xuất gia nên thường xuyên quán sát.</div><div class="pali-line">“Dasayime, bhikkhave, dhammā pabbajitena abhiṇhaṁ paccavekkhitabbā.</div></div><div class="seg seg-para" id="seg-an10.48:1.2"><div class="vi-line"><span class="seg-id">an10.48:1.2</span> Thế nào là mười?</div><div class="pali-line">Katame dasa?</div></div><div class="seg seg-para" id="seg-an10.48:2.1"><div class="vi-line"><span class="seg-id">an10.48:2.1</span> ‘Ta đã bước vào tình trạng không còn giai cấp’, người xuất gia nên thường xuyên quán sát như vậy.</div><div class="pali-line">‘Vevaṇṇiyamhi ajjhupagato’ti pabbajitena abhiṇhaṁ paccavekkhitabbaṁ.</div></div><div class="seg seg-para" id="seg-an10.48:3.1"><div class="vi-line"><span class="seg-id">an10.48:3.1</span> ‘Đời sống của ta tùy thuộc vào người khác’, người xuất gia nên thường xuyên quán sát như vậy.</div><div class="pali-line">‘Parapaṭibaddhā me jīvikā’ti pabbajitena abhiṇhaṁ paccavekkhitabbaṁ.</div></div><div class="seg seg-para" id="seg-an10.48:4.1"><div class="vi-line"><span class="seg-id">an10.48:4.1</span> ‘Oai nghi cử chỉ của ta phải khác đi’, người xuất gia nên thường xuyên quán sát như vậy.</div><div class="pali-line">‘Añño me ākappo karaṇīyo’ti pabbajitena abhiṇhaṁ paccavekkhitabbaṁ.</div></div><div class="seg seg-para" id="seg-an10.48:5.1"><div class="vi-line"><span class="seg-id">an10.48:5.1</span> ‘Chẳng biết tự thân ta có chê trách ta về giới hạnh không?’ người xuất gia nên thường xuyên quán sát như vậy.</div><div class="pali-line">‘Kacci nu kho me attā sīlato na upavadatī’ti pabbajitena abhiṇhaṁ paccavekkhitabbaṁ.</div></div><div class="seg seg-para" id="seg-an10.48:6.1"><div class="vi-line"><span class="seg-id">an10.48:6.1</span> ‘Chẳng biết các bậc đồng Phạm hạnh có trí, sau khi xem xét, có chê trách ta về giới hạnh không?’ người xuất gia nên thường xuyên quán sát như vậy.</div><div class="pali-line">‘Kacci nu kho maṁ anuvicca viññū sabrahmacārī sīlato na upavadantī’ti pabbajitena abhiṇhaṁ paccavekkhitabbaṁ.</div></div><div class="seg seg-para" id="seg-an10.48:7.1"><div class="vi-line"><span class="seg-id">an10.48:7.1</span> ‘Tất cả những gì ta yêu mến, vừa ý đều phải chia lìa, xa cách’, người xuất gia nên thường xuyên quán sát như vậy.</div><div class="pali-line">‘Sabbehi me piyehi manāpehi nānābhāvo vinābhāvo’ti pabbajitena abhiṇhaṁ paccavekkhitabbaṁ.</div><div class="diff-note"><strong>Đối chiếu (an10.48:7.1):</strong> Ghi chú đối chiếu: Hiệu đính bản tham khảo Minh Châu: &#x27;nānābhāvo vinābhāvo&#x27; là &#x27;phải chia lìa, xa cách&#x27;, không phải &#x27;bị đổi khác, bị biến hoại&#x27; (đó là diễn ý của aññathābhāva).</div></div><div class="seg seg-para" id="seg-an10.48:8.1"><div class="vi-line"><span class="seg-id">an10.48:8.1</span> ‘Ta là chủ nhân của nghiệp, là kẻ thừa tự của nghiệp, lấy nghiệp làm thai tạng, lấy nghiệp làm quyến thuộc, lấy nghiệp làm chỗ nương tựa;</div><div class="pali-line">‘Kammassakomhi kammadāyādo kammayoni kammabandhu kammapaṭisaraṇo,</div></div><div class="seg seg-para" id="seg-an10.48:9.1"><div class="vi-line"><span class="seg-id">an10.48:9.1</span> bất cứ nghiệp nào ta sẽ làm, dù thiện hay ác, ta sẽ là kẻ thừa tự nghiệp ấy’, người xuất gia nên thường xuyên quán sát như vậy.</div><div class="pali-line">yaṁ kammaṁ karissāmi kalyāṇaṁ vā pāpakaṁ vā tassa dāyādo bhavissāmī’ti pabbajitena abhiṇhaṁ paccavekkhitabbaṁ.</div></div><div class="seg seg-para" id="seg-an10.48:10.1"><div class="vi-line"><span class="seg-id">an10.48:10.1</span> ‘Đêm ngày đang trôi qua đối với ta trong tình trạng như thế nào?’ người xuất gia nên thường xuyên quán sát như vậy.</div><div class="pali-line">‘Kathaṁbhūtassa me rattindivā vītivattantī’ti pabbajitena abhiṇhaṁ paccavekkhitabbaṁ.</div></div><div class="seg seg-para" id="seg-an10.48:11.1"><div class="vi-line"><span class="seg-id">an10.48:11.1</span> ‘Chẳng biết ta có hoan hỷ nơi nhà trống không?’ người xuất gia nên thường xuyên quán sát như vậy.</div><div class="pali-line">‘Kacci nu kho ahaṁ suññāgāre abhiramāmī’ti pabbajitena abhiṇhaṁ paccavekkhitabbaṁ.</div></div><div class="seg seg-para" id="seg-an10.48:12.1"><div class="vi-line"><span class="seg-id">an10.48:12.1</span> ‘Ta đã chứng đắc pháp thượng nhân nào, sự thù thắng về tri kiến xứng đáng bậc Thánh chưa, để đến lúc cuối đời, khi các vị đồng Phạm hạnh hỏi, ta sẽ không phải hổ thẹn?’ người xuất gia nên thường xuyên quán sát như vậy.</div><div class="pali-line">‘Atthi nu kho me uttari manussadhammo alamariyañāṇadassanaviseso adhigato, yenāhaṁ pacchime kāle sabrahmacārīhi puṭṭho na maṅku bhavissāmī’ti pabbajitena abhiṇhaṁ paccavekkhitabbaṁ.</div></div><div class="seg seg-para" id="seg-an10.48:13.1"><div class="vi-line"><span class="seg-id">an10.48:13.1</span> Này các Tỷ-kheo, chính mười pháp này người xuất gia nên thường xuyên quán sát.”</div><div class="pali-line">Ime kho, bhikkhave, dasa dhammā pabbajitena abhiṇhaṁ paccavekkhitabbā”ti.</div></div><div class="seg seg-para" id="seg-an10.48:13.2"><div class="vi-line"><span class="seg-id">an10.48:13.2</span> Thứ tám.</div><div class="pali-line">Aṭṭhamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP6_CHUONG_10_11.html">Mục lục</a> · <a class="nav-link" href="an10.47_Song_Ngu_Pali_Viet.html">&larr; AN 10.47</a> · <a class="nav-link" href="an10.49_Song_Ngu_Pali_Viet.html">AN 10.49 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>10.48. Các Pháp</h2><p>- **Mã kinh:** `AN 10.48` (*Pabbajitaabhiṇhasutta*)<br>- **Bộ kinh:** Tăng Chi Bộ Kinh (*Aṅguttaranikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** AN 10 — Dasakanipāta<br>- **Phẩm / Chương:** V. Phẩm Mắng Nhiếc<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [AN 10.48 — *Pabbajitaabhiṇhasutta*](../../../Pali_Goc/Markdown_AI/04_Tang_Chi_Bo_AN/AN10/an10.48_Pabbajitaabhinhasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/an10.48/vi/minh_chau](https://suttacentral.net/an10.48/vi/minh_chau)</p><p>---</p><p>`[TTC 1]` —Này các Tỷ-kheo, có mười pháp này, vị xuất gia phải luôn luôn quán sát. Thế nào là mười?</p><p>`[TTC 2]` Người xuất gia phải luôn luôn quán sát: “Ta nay đi đến tình trạng là người không có giai cấp” (mất hết giai cấp). Người xuất gia phải luôn luôn quán sát: “Ðời sống của ta tùy thuộc vào người khác.” Vị xuất gia cần phải luôn luôn quán sát: “Nay cử chỉ uy nghi của ta cần phải thay đổi!” Vị xuất gia cần phải luôn luôn quán sát: “Không biết tự ngã có chỉ trích ta về giới hạnh không?” Vị xuất gia cần luôn luôn quán sát: “Không biết các đồng Phạm hạnh có trí, sau khi tìm hiểu, có chỉ trích ta về giới hạnh không?” Vị xuất gia cần phải luôn luôn quán sát: “Mọi sự vật khả ái, khả ý của ta bị đổi khác, bị biến hoại”. Vị xuất gia cần phải luôn luôn quán sát: “Ta là chủ của nghiệp, là thừa tự của nghiệp, là thai tạng của nghiệp, là bà con của nghiệp, là chỗ quy hướng của nghiệp; phàm nghiệp gì ta sẽ làm, thiện hay ác ta sẽ thừa tự nghiệp ấy”. Vị xuất gia cần phải luôn quán sát: “Ðêm ngày trôi qua bên ta và nay ta đã thành người như thế nào?” Vị xuất gia cần phải luôn luôn quán sát: “Ta có cố gắng hoan hỷ trong ngôi nhà trống không hay không?” Vị xuất gia cần phải luôn luôn quán sát: “Ta có chứng được pháp Thượng nhân, tri kiến thù thắng xứng đáng bậc Thánh không, để đến những ngày cuối cùng, các đồng Phạm hạnh có hỏi, ta sẽ không có xấu hổ?”</p><p>Này các Tỷ-kheo, mười pháp này, vị xuất gia cần phải luôn luôn quán sát.</p><p>---</p><p>&gt; Bộ kinh nầy được Hòa thượng Thích Minh Châu dịch từ tạng Pali sang Việt ngữ năm 1976–1977, và được Viện Phật Học Vạn Hạnh, Sài Gòn, ấn hành năm 1980–1981. Trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được hiệu đính thành 4 tập và tái bản năm 1996, qua số thứ tự 21, 22, 23, và 24.</p><p>&gt; These texts have been used with the kind permission of the webmaster of [http://www.budsas.net/](http://www.budsas.net/)</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN 10.59 — Kinh Xuất Gia (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>AN 10.59 · Kinh Xuất Gia</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP6_CHUONG_10_11.html">Mục lục</a> · <a class="nav-link" href="an10.58_Song_Ngu_Pali_Viet.html">&larr; AN 10.58</a> · <a class="nav-link" href="an10.60_Song_Ngu_Pali_Viet.html">AN 10.60 &rarr;</a></div>
+    <h1 class="doc-title">AN 10.59 — Kinh Xuất Gia</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Pabbajjāsutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 10–11 (Dasaka–Ekādasaka Nipāta) — Chương Mười Pháp (Dasakanipāta) — Phẩm 6: Phẩm Tự Tâm (Sacittavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 10 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-an10.59:0.1"><div class="vi-line"><span class="seg-id">an10.59:0.1</span> Tăng Chi Bộ 10</div><div class="pali-line">Aṅguttara Nikāya 10.59</div></div><div class="seg seg-para" id="seg-an10.59:0.2"><div class="vi-line"><span class="seg-id">an10.59:0.2</span> 6. Phẩm Tự Tâm</div><div class="pali-line">6. Sacittavagga</div></div><div class="seg seg-h1" id="seg-an10.59:0.3"><div class="vi-line"><span class="seg-id">an10.59:0.3</span> Kinh Xuất Gia</div><div class="pali-line">Pabbajjāsutta</div></div><div class="seg seg-para" id="seg-an10.59:1.1"><div class="vi-line"><span class="seg-id">an10.59:1.1</span> “Do vậy, này các Tỷ-kheo, các vị cần phải học tập như sau:</div><div class="pali-line">“Tasmātiha, bhikkhave, evaṁ sikkhitabbaṁ:</div></div><div class="seg seg-para" id="seg-an10.59:1.2"><div class="vi-line"><span class="seg-id">an10.59:1.2</span> ‘Tâm của chúng ta sẽ được huân tập như khi xuất gia, và các ác bất thiện pháp đã sinh khởi sẽ không xâm chiếm, chế ngự tâm;</div><div class="pali-line">‘yathāpabbajjāparicitañca no cittaṁ bhavissati, na cuppannā pāpakā akusalā dhammā cittaṁ pariyādāya ṭhassanti;</div></div><div class="seg seg-para" id="seg-an10.59:1.3"><div class="vi-line"><span class="seg-id">an10.59:1.3</span> tâm của chúng ta sẽ được huân tập với tưởng vô thường, tâm của chúng ta sẽ được huân tập với tưởng vô ngã, tâm của chúng ta sẽ được huân tập với tưởng bất tịnh, tâm của chúng ta sẽ được huân tập với tưởng nguy hại, sau khi biết điều ngay thẳng và lệch lạc của thế giới thì tâm của chúng ta sẽ được huân tập với tưởng ấy, sau khi biết sự hiện hữu và phi hiện hữu của thế giới thì tâm của chúng ta sẽ được huân tập với tưởng ấy, sau khi biết sự tập khởi và chấm dứt của thế giới thì tâm của chúng ta sẽ được huân tập với tưởng ấy, tâm của chúng ta sẽ được huân tập với tưởng đoạn tận, tâm của chúng ta sẽ được huân tập với tưởng ly tham, và tâm của chúng ta sẽ được huân tập với tưởng đoạn diệt’ —</div><div class="pali-line">aniccasaññāparicitañca no cittaṁ bhavissati, anattasaññāparicitañca no cittaṁ bhavissati, asubhasaññāparicitañca no cittaṁ bhavissati, ādīnavasaññāparicitañca no cittaṁ bhavissati, lokassa samañca visamañca ñatvā taṁsaññāparicitañca no cittaṁ bhavissati, lokassa bhavañca vibhavañca ñatvā taṁsaññāparicitañca no cittaṁ bhavissati, lokassa samudayañca atthaṅgamañca ñatvā taṁsaññāparicitañca no cittaṁ bhavissati, pahānasaññāparicitañca no cittaṁ bhavissati, virāgasaññāparicitañca no cittaṁ bhavissati, nirodhasaññāparicitañca no cittaṁ bhavissatī’ti—</div><div class="diff-note"><strong>Đối chiếu (an10.59:1.3):</strong> Ghi chú đối chiếu: Phân biệt rạch ròi &#x27;bhavañca vibhavañca&#x27; (sự hiện hữu và phi hiện hữu) với &#x27;samudayañca atthaṅgamañca&#x27; (sự tập khởi và chấm dứt); bản cũ dịch trùng &#x27;sinh khởi và đoạn diệt&#x27;.</div></div><div class="seg seg-para" id="seg-an10.59:1.4"><div class="vi-line"><span class="seg-id">an10.59:1.4</span> như vậy, này các Tỷ-kheo, các vị cần phải học tập.</div><div class="pali-line">evañhi vo, bhikkhave, sikkhitabbaṁ.</div></div><div class="seg seg-para" id="seg-an10.59:2.1"><div class="vi-line"><span class="seg-id">an10.59:2.1</span> Khi nào, này các Tỷ-kheo, tâm của vị Tỷ-kheo được huân tập như khi xuất gia và các ác bất thiện pháp đã sinh khởi không xâm chiếm, chế ngự tâm, tâm được huân tập với tưởng vô thường, tâm được huân tập với tưởng vô ngã, tâm được huân tập với tưởng bất tịnh, tâm được huân tập với tưởng nguy hại, sau khi biết điều ngay thẳng và lệch lạc của thế giới thì tâm được huân tập với tưởng ấy, sau khi biết sự hiện hữu và phi hiện hữu của thế giới thì tâm được huân tập với tưởng ấy, sau khi biết sự tập khởi và chấm dứt của thế giới thì tâm được huân tập với tưởng ấy, tâm được huân tập với tưởng đoạn tận, tâm được huân tập với tưởng ly tham, tâm được huân tập với tưởng đoạn diệt, thì đối với vị ấy có thể trông đợi một trong hai quả —</div><div class="pali-line">Yato kho, bhikkhave, bhikkhuno yathāpabbajjāparicitañca cittaṁ hoti na cuppannā pāpakā akusalā dhammā cittaṁ pariyādāya tiṭṭhanti, aniccasaññāparicitañca cittaṁ hoti, anattasaññāparicitañca cittaṁ hoti, asubhasaññāparicitañca cittaṁ hoti, ādīnavasaññāparicitañca cittaṁ hoti, lokassa samañca visamañca ñatvā taṁsaññāparicitañca cittaṁ hoti, lokassa bhavañca vibhavañca ñatvā taṁsaññāparicitañca cittaṁ hoti, lokassa samudayañca atthaṅgamañca ñatvā taṁsaññāparicitañca cittaṁ hoti, pahānasaññāparicitañca cittaṁ hoti, virāgasaññāparicitañca cittaṁ hoti, nirodhasaññāparicitañca cittaṁ hoti, tassa dvinnaṁ phalānaṁ aññataraṁ phalaṁ pāṭikaṅkhaṁ—</div><div class="diff-note"><strong>Đối chiếu (an10.59:2.1):</strong> Ghi chú đối chiếu: Khôi phục trọn vẹn vế &#x27;asubhasaññāparicitañca cittaṁ hoti&#x27; (tâm được huân tập với tưởng bất tịnh) có mặt trong Pāli MS nhưng bị bản HT. Thích Minh Châu lược sót.</div></div><div class="seg seg-para" id="seg-an10.59:2.2"><div class="vi-line"><span class="seg-id">an10.59:2.2</span> chánh trí ngay trong hiện tại, hoặc nếu còn dư y thì chứng quả Bất Lai.”</div><div class="pali-line">diṭṭheva dhamme aññā, sati vā upādisese anāgāmitā”ti.</div></div><div class="seg seg-para" id="seg-an10.59:2.3"><div class="vi-line"><span class="seg-id">an10.59:2.3</span> Bài kinh thứ chín.</div><div class="pali-line">Navamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP6_CHUONG_10_11.html">Mục lục</a> · <a class="nav-link" href="an10.58_Song_Ngu_Pali_Viet.html">&larr; AN 10.58</a> · <a class="nav-link" href="an10.60_Song_Ngu_Pali_Viet.html">AN 10.60 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>10.59. Xuất Gia</h2><p>- **Mã kinh:** `AN 10.59` (*Pabbajjāsutta*)<br>- **Bộ kinh:** Tăng Chi Bộ Kinh (*Aṅguttaranikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** AN 10 — Dasakanipāta<br>- **Phẩm / Chương:** VI. Phẩm Tâm Của Mình<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [AN 10.59 — *Pabbajjāsutta*](../../../Pali_Goc/Markdown_AI/04_Tang_Chi_Bo_AN/AN10/an10.59_Pabbajjasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/an10.59/vi/minh_chau](https://suttacentral.net/an10.59/vi/minh_chau)</p><p>---</p><p>`[TTC 1]` —Do vậy, này các Tỷ-kheo, các Thầy cần phải học tập như sau:</p><p>`[TTC 2]` “Tâm chúng ta sẽ được thực hành tích tập như khi xuất gia; các pháp bất thiện được sanh không có chinh phục tâm và không tồn tại; tâm chúng ta sẽ được thực hành tích tập với tưởng vô thường; tâm chúng ta sẽ được thực hành tích tập với tưởng vô ngã; tâm chúng ta sẽ được thực hành tích tập với tưởng bất tịnh; tâm chúng ta sẽ được thực hành tích tập với tưởng nguy hại; sau khi biết được thế giới thăng bằng và không thăng bằng, tâm chúng ta sẽ được thực hành tích tập với tưởng ấy. Sau khi biết được thế giới sanh khởi và đoạn diệt, tâm chúng ta sẽ được thực hành tích tập với tưởng ấy. Sau khi biết được thế giới tập khởi và chấm dứt, tâm chúng ta sẽ được thực hành tích tập với tưởng ấy; tâm chúng ta sẽ được thực hành tích tập với tưởng đoạn tận; tâm chúng ta sẽ được thực hành tích tập với tưởng ly tham, và tâm chúng ta sẽ được thực hành tích tập với tưởng đoạn diệt.”</p><p>Như vậy, này các Tỷ-kheo, các Thầy cần phải học tập.</p><p>`[TTC 3]` Khi nào, này các Tỷ-kheo, Tỷ-kheo được tâm thực hành tích tập như khi xuất gia, và các pháp bất thiện sanh khởi không chinh phục tâm và không tồn tại, và tâm được thực hành tích tập với tưởng vô thường, và tâm được thực hành tích tập với tưởng vô ngã, và tâm được thực hành tích tập với tưởng nguy hại; sau khi biết thế giới thăng bằng và không thăng bằng, tâm được thực hành tích tập với tưởng ấy. Sau khi biết thế giới sanh khởi và đoạn diệt, tâm được thực hành tích tập với tưởng ấy. Sau khi biết thế giới tập khởi và chấm dứt, tâm được thực hành tích tập với tưởng ấy; tâm được thực hành tích tập với tưởng đoạn tận; tâm được thực hành tích tập với tưởng ly tham; tâm được thực hành tích tập với tưởng đoạn diệt.</p><p>Ðối với vị ấy, một trong hai quả này được chờ đợi, chánh trí ngay trong hiện tại hay nếu có dư y, chứng được Bất hoàn.</p><p>---</p><p>&gt; Bộ kinh nầy được Hòa thượng Thích Minh Châu dịch từ tạng Pali sang Việt ngữ năm 1976–1977, và được Viện Phật Học Vạn Hạnh, Sài Gòn, ấn hành năm 1980–1981. Trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được hiệu đính thành 4 tập và tái bản năm 1996, qua số thứ tự 21, 22, 23, và 24.</p><p>&gt; These texts have been used with the kind permission of the webmaster of [http://www.budsas.net/](http://www.budsas.net/)</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

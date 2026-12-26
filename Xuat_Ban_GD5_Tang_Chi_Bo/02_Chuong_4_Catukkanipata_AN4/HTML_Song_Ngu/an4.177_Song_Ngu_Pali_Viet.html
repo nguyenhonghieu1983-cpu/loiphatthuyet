@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN 4.177 — Kinh Rāhula (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>AN 4.177 · Kinh Rāhula</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP2_CHUONG_4.html">Mục lục</a> · <a class="nav-link" href="an4.176_Song_Ngu_Pali_Viet.html">&larr; AN 4.176</a> · <a class="nav-link" href="an4.178_Song_Ngu_Pali_Viet.html">AN 4.178 &rarr;</a></div>
+    <h1 class="doc-title">AN 4.177 — Kinh Rāhula</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Rāhulasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 4 (Catukkanipāta) — Chương Bốn Pháp (Catukkanipāta) — Phẩm 18: Phẩm Tư Tâm Sở (Sañcetaniyavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 18 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-an4.177:0.1"><div class="vi-line"><span class="seg-id">an4.177:0.1</span> Tăng Chi Bộ 4.177</div><div class="pali-line">Aṅguttara Nikāya 4.177</div></div><div class="seg seg-para" id="seg-an4.177:0.2"><div class="vi-line"><span class="seg-id">an4.177:0.2</span> 18. Phẩm Tư Tâm Sở</div><div class="pali-line">18. Sañcetaniyavagga</div></div><div class="seg seg-h1" id="seg-an4.177:0.3"><div class="vi-line"><span class="seg-id">an4.177:0.3</span> Kinh Rāhula</div><div class="pali-line">Rāhulasutta</div></div><div class="seg seg-para" id="seg-an4.177:1.1"><div class="vi-line"><span class="seg-id">an4.177:1.1</span> Khi ấy, Tôn giả Rāhula đi đến chỗ Thế Tôn; sau khi đến, đảnh lễ Thế Tôn rồi ngồi xuống một bên. Thế Tôn nói với Tôn giả Rāhula đang ngồi một bên:</div><div class="pali-line">Atha kho āyasmā rāhulo yena bhagavā tenupasaṅkami; upasaṅkamitvā bhagavantaṁ abhivādetvā ekamantaṁ nisīdi. Ekamantaṁ nisinnaṁ kho āyasmantaṁ rāhulaṁ bhagavā etadavoca:</div></div><div class="seg seg-para" id="seg-an4.177:2.1"><div class="vi-line"><span class="seg-id">an4.177:2.1</span> “Này Rāhula, phàm có nội địa giới nào và ngoại địa giới nào, tất cả đều chỉ là địa giới.</div><div class="pali-line">“Yā ca, rāhula, ajjhattikā pathavīdhātu yā ca bāhirā pathavīdhātu, pathavīdhāturevesā.</div></div><div class="seg seg-para" id="seg-an4.177:2.2"><div class="vi-line"><span class="seg-id">an4.177:2.2</span> ‘Cái này không phải của tôi, tôi không phải là cái này, cái này không phải là tự ngã của tôi’, cần phải thấy như thật bằng chánh trí tuệ như vậy.</div><div class="pali-line">‘Taṁ netaṁ mama, nesohamasmi, na meso attā’ti, evametaṁ yathābhūtaṁ sammappaññāya daṭṭhabbaṁ.</div></div><div class="seg seg-para" id="seg-an4.177:2.3"><div class="vi-line"><span class="seg-id">an4.177:2.3</span> Sau khi thấy như thật bằng chánh trí tuệ như vậy, vị ấy nhàm chán địa giới, làm cho tâm ly tham đối với địa giới.</div><div class="pali-line">Evametaṁ yathābhūtaṁ sammappaññāya disvā pathavīdhātuyā nibbindati, pathavīdhātuyā cittaṁ virājeti.</div><div class="diff-note"><strong>Đối chiếu (an4.177:2.3):</strong> Đối chiếu HT. Thích Minh Châu: Với trí tuệ, vị ấy tẩy sạch tâm. (đồng thời gộp tắt thủy giới, hỏa giới ở TTC 2–4) — Sửa lỗi dịch nhầm virājeti (vi + √rañj = làm cho ly tham) thành ‘tẩy sạch’ và sửa từ thêm ‘Với trí tuệ’ trong HTMC; kế thừa nguyên văn TM cho 1.1, 2.3, 3.3, 4.3, 5.3; khôi phục đầy đủ nội/ngoại thủy giới và hỏa giới (3.1–4.3). Ở 6.1 giữ khóa cứng taṇhā = ‘ái’, attā = ‘tự ngã’, sửa ‘chơn chánh minh quán kiêu mạn’ → ‘chân chánh thấu triệt ngã mạn’ (mānābhisamayā) và khôi phục ‘Thứ bảy.’.</div></div><div class="seg seg-para" id="seg-an4.177:3.1"><div class="vi-line"><span class="seg-id">an4.177:3.1</span> Này Rāhula, phàm có nội thủy giới nào và ngoại thủy giới nào, tất cả đều chỉ là thủy giới.</div><div class="pali-line">Yā ca, rāhula, ajjhattikā āpodhātu yā ca bāhirā āpodhātu, āpodhāturevesā.</div></div><div class="seg seg-para" id="seg-an4.177:3.2"><div class="vi-line"><span class="seg-id">an4.177:3.2</span> ‘Cái này không phải của tôi, tôi không phải là cái này, cái này không phải là tự ngã của tôi’, cần phải thấy như thật bằng chánh trí tuệ như vậy.</div><div class="pali-line">‘Taṁ netaṁ mama, nesohamasmi, na meso attā’ti, evametaṁ yathābhūtaṁ sammappaññāya daṭṭhabbaṁ.</div></div><div class="seg seg-para" id="seg-an4.177:3.3"><div class="vi-line"><span class="seg-id">an4.177:3.3</span> Sau khi thấy như thật bằng chánh trí tuệ như vậy, vị ấy nhàm chán thủy giới, làm cho tâm ly tham đối với thủy giới.</div><div class="pali-line">Evametaṁ yathābhūtaṁ sammappaññāya disvā āpodhātuyā nibbindati, āpodhātuyā cittaṁ virājeti.</div></div><div class="seg seg-para" id="seg-an4.177:4.1"><div class="vi-line"><span class="seg-id">an4.177:4.1</span> Này Rāhula, phàm có nội hỏa giới nào và ngoại hỏa giới nào, tất cả đều chỉ là hỏa giới.</div><div class="pali-line">Yā ca, rāhula, ajjhattikā tejodhātu yā ca bāhirā tejodhātu, tejodhāturevesā.</div></div><div class="seg seg-para" id="seg-an4.177:4.2"><div class="vi-line"><span class="seg-id">an4.177:4.2</span> ‘Cái này không phải của tôi, tôi không phải là cái này, cái này không phải là tự ngã của tôi’, cần phải thấy như thật bằng chánh trí tuệ như vậy.</div><div class="pali-line">‘Taṁ netaṁ mama, nesohamasmi, na meso attā’ti, evametaṁ yathābhūtaṁ sammappaññāya daṭṭhabbaṁ.</div></div><div class="seg seg-para" id="seg-an4.177:4.3"><div class="vi-line"><span class="seg-id">an4.177:4.3</span> Sau khi thấy như thật bằng chánh trí tuệ như vậy, vị ấy nhàm chán hỏa giới, làm cho tâm ly tham đối với hỏa giới.</div><div class="pali-line">Evametaṁ yathābhūtaṁ sammappaññāya disvā tejodhātuyā nibbindati, tejodhātuyā cittaṁ virājeti.</div></div><div class="seg seg-para" id="seg-an4.177:5.1"><div class="vi-line"><span class="seg-id">an4.177:5.1</span> Này Rāhula, phàm có nội phong giới nào và ngoại phong giới nào, tất cả đều chỉ là phong giới.</div><div class="pali-line">Yā ca, rāhula, ajjhattikā vāyodhātu yā ca bāhirā vāyodhātu, vāyodhāturevesā.</div></div><div class="seg seg-para" id="seg-an4.177:5.2"><div class="vi-line"><span class="seg-id">an4.177:5.2</span> ‘Cái này không phải của tôi, tôi không phải là cái này, cái này không phải là tự ngã của tôi’, cần phải thấy như thật bằng chánh trí tuệ như vậy.</div><div class="pali-line">‘Taṁ netaṁ mama, nesohamasmi, na meso attā’ti, evametaṁ yathābhūtaṁ sammappaññāya daṭṭhabbaṁ.</div></div><div class="seg seg-para" id="seg-an4.177:5.3"><div class="vi-line"><span class="seg-id">an4.177:5.3</span> Sau khi thấy như thật bằng chánh trí tuệ như vậy, vị ấy nhàm chán phong giới, làm cho tâm ly tham đối với phong giới.</div><div class="pali-line">Evametaṁ yathābhūtaṁ sammappaññāya disvā vāyodhātuyā nibbindati, vāyodhātuyā cittaṁ virājeti.</div></div><div class="seg seg-para" id="seg-an4.177:6.1"><div class="vi-line"><span class="seg-id">an4.177:6.1</span> Này Rāhula, khi nào vị Tỷ-kheo không quán thấy tự ngã hay cái thuộc về tự ngã trong bốn giới này, này Rāhula, vị Tỷ-kheo ấy được gọi là đã cắt đứt ái, đã tháo gỡ kiết sử, và nhờ chân chánh thấu triệt ngã mạn, đã chấm dứt khổ đau.”</div><div class="pali-line">Yato kho, rāhula, bhikkhu imāsu catūsu dhātūsu nevattānaṁ na attaniyaṁ samanupassati, ayaṁ vuccati, rāhula, bhikkhu acchecchi taṇhaṁ, vivattayi saṁyojanaṁ, sammā mānābhisamayā antamakāsi dukkhassā”ti.</div></div><div class="seg seg-para" id="seg-an4.177:6.2"><div class="vi-line"><span class="seg-id">an4.177:6.2</span> Thứ bảy.</div><div class="pali-line">Sattamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP2_CHUONG_4.html">Mục lục</a> · <a class="nav-link" href="an4.176_Song_Ngu_Pali_Viet.html">&larr; AN 4.176</a> · <a class="nav-link" href="an4.178_Song_Ngu_Pali_Viet.html">AN 4.178 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>4.177. Rahula</h2><p>- **Mã kinh:** `AN 4.177` (*Rāhulasutta*)<br>- **Bộ kinh:** Tăng Chi Bộ Kinh (*Aṅguttaranikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** AN 4 — Catukkanipāta<br>- **Phẩm / Chương:** XVIII. Phẩm Tư Tâm Sở<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [AN 4.177 — *Rāhulasutta*](../../../Pali_Goc/Markdown_AI/04_Tang_Chi_Bo_AN/AN04/an4.177_Rahulasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/an4.177/vi/minh_chau](https://suttacentral.net/an4.177/vi/minh_chau)</p><p>---</p><p>`[TTC 1]` Rồi Tôn giả Ràhula đi đến Thế Tôn; sau khi đến, đảnh lễ Thế Tôn rồi ngồi xuống một bên. Thế Tôn nói với Tôn giả Ràhula đang ngồi xuống một bên:</p><p>—Này Ràhula, phàm có nội địa giới gì, phàm có ngoại địa giới gì, đều là địa giới này. Cần phải như thật thấy địa giới ấy với chánh trí tuệ rằng: “Cái này không phải của tôi, cái này không phải là tôi, cái này không phải là tự ngã của tôi”. Do thấy như thật (địa giới) này với chánh trí tuệ, vị ấy nhàm chán địa giới. Với trí tuệ, vị ấy tẩy sạch tâm.</p><p>`[TTC 2-4]` Này Ràhula, phàm có nội thủy giới gì, phàm có ngoại thủy giới gì, đều là thủy giới này…., phàm có nội hỏa giới gì, phàm có ngoại hỏa giới gì, đều là hỏa giới này…., phàm có nội phong giới gì, phàm có ngoại phong giới gì, đều là phong giới này. Cần phải như thật thấy phong giới ấy với chánh trí tuệ rằng: “Cái này không phải của tôi, cái này không phải là tôi, cái này không phải là tự ngã của tôi”. Do thấy như thật (phong giới) này với chánh trí tuệ, vị ấy nhàm chán phong giới. Với trí tuệ, vị ấy tẩy sạch tâm.</p><p>`[TTC 5]` Khi nào, này Ràhula, Tỷ-kheo đối với bốn giới này, không có tùy quán là tự ngã hay thuộc ngã sở, này Ràhula, vị này được gọi là Tỷ-kheo đã cắt dứt ái, đã giải tỏa các kiết sử, đã chơn chánh minh quán kiêu mạn, đã chấm dứt khổ đau.</p><p>---</p><p>&gt; Bộ kinh nầy được Hòa thượng Thích Minh Châu dịch từ tạng Pali sang Việt ngữ năm 1976–1977, và được Viện Phật Học Vạn Hạnh, Sài Gòn, ấn hành năm 1980–1981. Trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được hiệu đính thành 4 tập và tái bản năm 1996, qua số thứ tự 21, 22, 23, và 24.</p><p>&gt; These texts have been used with the kind permission of the webmaster of [http://www.budsas.net/](http://www.budsas.net/)</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

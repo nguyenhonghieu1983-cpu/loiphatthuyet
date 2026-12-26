@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN 4.246 — Kinh Cách Nằm (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>AN 4.246 · Kinh Cách Nằm</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP2_CHUONG_4.html">Mục lục</a> · <a class="nav-link" href="an4.245_Song_Ngu_Pali_Viet.html">&larr; AN 4.245</a> · <a class="nav-link" href="an4.247_Song_Ngu_Pali_Viet.html">AN 4.247 &rarr;</a></div>
+    <h1 class="doc-title">AN 4.246 — Kinh Cách Nằm</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Seyyāsutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 4 (Catukkanipāta) — Chương Bốn Pháp (Catukkanipāta) — Phẩm 25: Phẩm Sợ Hãi Phạm Tội (Āpattibhayavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 23 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-an4.246:0.1"><div class="vi-line"><span class="seg-id">an4.246:0.1</span> Tăng Chi Bộ 4.246</div><div class="pali-line">Aṅguttara Nikāya 4.246</div></div><div class="seg seg-para" id="seg-an4.246:0.2"><div class="vi-line"><span class="seg-id">an4.246:0.2</span> 25. Phẩm Sợ Hãi Phạm Tội</div><div class="pali-line">25. Āpattibhayavagga</div></div><div class="seg seg-h1" id="seg-an4.246:0.3"><div class="vi-line"><span class="seg-id">an4.246:0.3</span> Kinh Cách Nằm</div><div class="pali-line">Seyyāsutta</div></div><div class="seg seg-para" id="seg-an4.246:1.1"><div class="vi-line"><span class="seg-id">an4.246:1.1</span> “Này các Tỷ-kheo, có bốn cách nằm này.</div><div class="pali-line">“Catasso imā, bhikkhave, seyyā.</div></div><div class="seg seg-para" id="seg-an4.246:1.2"><div class="vi-line"><span class="seg-id">an4.246:1.2</span> Thế nào là bốn?</div><div class="pali-line">Katamā catasso?</div></div><div class="seg seg-para" id="seg-an4.246:1.3"><div class="vi-line"><span class="seg-id">an4.246:1.3</span> Cách nằm của ngạ quỷ, cách nằm của người hưởng thụ các dục, cách nằm của sư tử, cách nằm của Như Lai.</div><div class="pali-line">Petaseyyā, kāmabhogiseyyā, sīhaseyyā, tathāgataseyyā.</div></div><div class="seg seg-para" id="seg-an4.246:1.4"><div class="vi-line"><span class="seg-id">an4.246:1.4</span> Và này các Tỷ-kheo, thế nào là cách nằm của ngạ quỷ?</div><div class="pali-line">Katamā ca, bhikkhave, petaseyyā?</div></div><div class="seg seg-para" id="seg-an4.246:1.5"><div class="vi-line"><span class="seg-id">an4.246:1.5</span> Này các Tỷ-kheo, phần lớn các ngạ quỷ nằm ngửa;</div><div class="pali-line">Yebhuyyena, bhikkhave, petā uttānā senti;</div></div><div class="seg seg-para" id="seg-an4.246:1.6"><div class="vi-line"><span class="seg-id">an4.246:1.6</span> này các Tỷ-kheo, đây gọi là cách nằm của ngạ quỷ.</div><div class="pali-line">ayaṁ vuccati, bhikkhave, petaseyyā.</div></div><div class="seg seg-para" id="seg-an4.246:2.1"><div class="vi-line"><span class="seg-id">an4.246:2.1</span> Và này các Tỷ-kheo, thế nào là cách nằm của người hưởng thụ các dục?</div><div class="pali-line">Katamā ca, bhikkhave, kāmabhogiseyyā?</div></div><div class="seg seg-para" id="seg-an4.246:2.2"><div class="vi-line"><span class="seg-id">an4.246:2.2</span> Này các Tỷ-kheo, phần lớn những người hưởng thụ các dục nằm nghiêng về bên trái;</div><div class="pali-line">Yebhuyyena, bhikkhave, kāmabhogī vāmena passena senti;</div></div><div class="seg seg-para" id="seg-an4.246:2.3"><div class="vi-line"><span class="seg-id">an4.246:2.3</span> này các Tỷ-kheo, đây gọi là cách nằm của người hưởng thụ các dục.</div><div class="pali-line">ayaṁ vuccati, bhikkhave, kāmabhogiseyyā.</div></div><div class="seg seg-para" id="seg-an4.246:3.1"><div class="vi-line"><span class="seg-id">an4.246:3.1</span> Và này các Tỷ-kheo, thế nào là cách nằm của sư tử?</div><div class="pali-line">Katamā ca, bhikkhave, sīhaseyyā?</div></div><div class="seg seg-para" id="seg-an4.246:3.2"><div class="vi-line"><span class="seg-id">an4.246:3.2</span> Này các Tỷ-kheo, sư tử, vua các loài thú, nằm nghiêng về bên phải, chân này gác lên chân kia, thu đuôi vào giữa hai đùi.</div><div class="pali-line">Sīho, bhikkhave, migarājā dakkhiṇena passena seyyaṁ kappeti, pāde pādaṁ accādhāya, antarasatthimhi naṅguṭṭhaṁ anupakkhipitvā.</div></div><div class="seg seg-para" id="seg-an4.246:3.3"><div class="vi-line"><span class="seg-id">an4.246:3.3</span> Khi thức dậy, nó nâng phần thân trước lên rồi quan sát phần thân sau.</div><div class="pali-line">So paṭibujjhitvā purimaṁ kāyaṁ abbhunnāmetvā pacchimaṁ kāyaṁ anuviloketi.</div><div class="diff-note"><strong>Đối chiếu (an4.246:3.3):</strong> Đối chiếu HT. Thích Minh Châu: khi thức dậy, nó duỗi ra phía thân trước, rồi nó ngó lui ra phía thân sau. — Hiệu đính động từ &#x27;abbhunnāmetvā&#x27; (nâng lên/nhổm lên), không phải &#x27;duỗi ra&#x27;.</div></div><div class="seg seg-para" id="seg-an4.246:3.4"><div class="vi-line"><span class="seg-id">an4.246:3.4</span> Nếu, này các Tỷ-kheo, sư tử, vua các loài thú, thấy có phần nào của thân bị xô lệch hay xê dịch, thì này các Tỷ-kheo, sư tử, vua các loài thú, không hài lòng.</div><div class="pali-line">Sace, bhikkhave, sīho migarājā kiñci passati kāyassa vikkhittaṁ vā visaṭaṁ vā, tena, bhikkhave, sīho migarājā anattamano hoti.</div><div class="diff-note"><strong>Đối chiếu (an4.246:3.4):</strong> Đối chiếu HT. Thích Minh Châu: Này các Tỷ-kheo, nếu con sư tử, vua các loài thú, thấy thân phần nào đặt sai chỗ hay lộn xộn, thời này các Tỷ-kheo, con sư tử, vua các loài thú, không được hoan hỷ. — R1-18 MODIFIED: thay từ hơi khẩu ngữ &#x27;xộc xệch&#x27; bằng &#x27;xê dịch&#x27; trang trọng và sát &#x27;visaṭaṁ&#x27; hơn.</div></div><div class="seg seg-para" id="seg-an4.246:3.5"><div class="vi-line"><span class="seg-id">an4.246:3.5</span> Còn nếu, này các Tỷ-kheo, sư tử, vua các loài thú, không thấy có phần nào của thân bị xô lệch hay xê dịch, thì này các Tỷ-kheo, sư tử, vua các loài thú, hài lòng.</div><div class="pali-line">Sace pana, bhikkhave, sīho migarājā na kiñci passati kāyassa vikkhittaṁ vā visaṭaṁ vā, tena, bhikkhave, sīho migarājā attamano hoti.</div><div class="diff-note"><strong>Đối chiếu (an4.246:3.5):</strong> Đối chiếu HT. Thích Minh Châu: Nhưng này các Tỷ-kheo, nếu con sư tử, vua các loài thú, thấy thân phần nào không đặt sai chỗ hay lộn xộn, thời này các Tỷ-kheo, con sư tử, vua các loài thú, được hoan hỷ. — R1-18 MODIFIED: thay &#x27;xộc xệch&#x27; bằng &#x27;xê dịch&#x27; đồng bộ với an4.246:3.4.</div></div><div class="seg seg-para" id="seg-an4.246:3.6"><div class="vi-line"><span class="seg-id">an4.246:3.6</span> Này các Tỷ-kheo, đây gọi là cách nằm của sư tử.</div><div class="pali-line">Ayaṁ vuccati, bhikkhave, sīhaseyyā.</div></div><div class="seg seg-para" id="seg-an4.246:4.1"><div class="vi-line"><span class="seg-id">an4.246:4.1</span> Và này các Tỷ-kheo, thế nào là cách nằm của Như Lai?</div><div class="pali-line">Katamā ca, bhikkhave, tathāgataseyyā?</div></div><div class="seg seg-para" id="seg-an4.246:4.2"><div class="vi-line"><span class="seg-id">an4.246:4.2</span> Ở đây, này các Tỷ-kheo, Như Lai ly hẳn các dục… chứng đạt và an trú thiền thứ tư.</div><div class="pali-line">Idha, bhikkhave, tathāgato vivicceva kāmehi …pe… catutthaṁ jhānaṁ upasampajja viharati.</div><div class="diff-note"><strong>Đối chiếu (an4.246:4.2):</strong> Đối chiếu HT. Thích Minh Châu: Ở đây, này các Tỷ-kheo, vị Tỷ-kheo ly dục … chứng đạt và an trú Thiền thứ tư. — Lỗi sai chủ ngữ nghiêm trọng ở HTMC: nguyên bản Pāli ghi rõ &#x27;tathāgato&#x27; (Như Lai), không phải &#x27;bhikkhu&#x27; (vị Tỷ-kheo).</div></div><div class="seg seg-para" id="seg-an4.246:4.3"><div class="vi-line"><span class="seg-id">an4.246:4.3</span> Này các Tỷ-kheo, đây gọi là cách nằm của Như Lai.</div><div class="pali-line">Ayaṁ vuccati, bhikkhave, tathāgataseyyā.</div></div><div class="seg seg-para" id="seg-an4.246:4.4"><div class="vi-line"><span class="seg-id">an4.246:4.4</span> Này các Tỷ-kheo, đây là bốn cách nằm.”</div><div class="pali-line">Imā kho, bhikkhave, catasso seyyā”ti.</div></div><div class="seg seg-para" id="seg-an4.246:4.5"><div class="vi-line"><span class="seg-id">an4.246:4.5</span> Thứ tư.</div><div class="pali-line">Catutthaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP2_CHUONG_4.html">Mục lục</a> · <a class="nav-link" href="an4.245_Song_Ngu_Pali_Viet.html">&larr; AN 4.245</a> · <a class="nav-link" href="an4.247_Song_Ngu_Pali_Viet.html">AN 4.247 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>4.246. Cách Nằm</h2><p>- **Mã kinh:** `AN 4.246` (*Seyyāsutta*)<br>- **Bộ kinh:** Tăng Chi Bộ Kinh (*Aṅguttaranikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** AN 4 — Catukkanipāta<br>- **Phẩm / Chương:** XXV. Phẩm Sợ Hãi Phạm Tội<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [AN 4.246 — *Seyyāsutta*](../../../Pali_Goc/Markdown_AI/04_Tang_Chi_Bo_AN/AN04/an4.246_Seyyasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/an4.246/vi/minh_chau](https://suttacentral.net/an4.246/vi/minh_chau)</p><p>---</p><p>—Này các Tỷ-kheo, có bốn cách nằm này. Thế nào là bốn?</p><p>Cách nằm của ngạ quỷ, cách nằm của kẻ hưởng thọ dục vọng, cách nằm của con sư tử, cách nằm của Như Lai. Và này các Tỷ-kheo, thế nào là cách nằm của ngạ quỷ?</p><p>Này các Tỷ-kheo, phần lớn các ngạ quỷ nằm ngửa. Này các Tỷ-kheo, đây gọi là cách nằm của ngạ quỷ.</p><p>Và này các Tỷ-kheo, thế nào là cách nằm của người hưởng thọ các dục vọng?</p><p>Và này các Tỷ-kheo, phần lớn người hưởng thọ các dục vọng nằm phía bên trái. Này các Tỷ-kheo, đây gọi là cách nằm của kẻ hưởng thọ các dục vọng.</p><p>Và này các Tỷ-kheo, thế nào là cách nằm của con sư tử?</p><p>Này các Tỷ-kheo, con sư tử, vua các loài thú, nằm về phía hông bên mặt, hai chân gác lên nhau và cuộn cái đuôi vào giữa hai bắp vế; khi thức dậy, nó duỗi ra phía thân trước, rồi nó ngó lui ra phía thân sau. Này các Tỷ-kheo, nếu con sư tử, vua các loài thú, thấy thân phần nào đặt sai chỗ hay lộn xộn, thời này các Tỷ-kheo, con sư tử, vua các loài thú, không được hoan hỷ. Nhưng này các Tỷ-kheo, nếu con sư tử, vua các loài thú, thấy thân phần nào không đặt sai chỗ hay lộn xộn, thời này các Tỷ-kheo, con sư tử, vua các loài thú, được hoan hỷ. Này các Tỷ-kheo, đây là cách nằm con sư tử.</p><p>Và này các Tỷ-kheo, thế nào là cách nằm của Như Lai?</p><p>Ở đây, này các Tỷ-kheo, vị Tỷ-kheo ly dục … chứng đạt và an trú Thiền thứ tư. Này các Tỷ-kheo, đây là cách nằm của Như Lai. Này các Tỷ-kheo, có bốn cách nằm này.</p><p>---</p><p>&gt; Bộ kinh nầy được Hòa thượng Thích Minh Châu dịch từ tạng Pali sang Việt ngữ năm 1976–1977, và được Viện Phật Học Vạn Hạnh, Sài Gòn, ấn hành năm 1980–1981. Trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được hiệu đính thành 4 tập và tái bản năm 1996, qua số thứ tự 21, 22, 23, và 24.</p><p>&gt; These texts have been used with the kind permission of the webmaster of [http://www.budsas.net/](http://www.budsas.net/)</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

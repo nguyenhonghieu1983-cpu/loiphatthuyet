@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN 5.235 — Kinh Lòng Thương Tưởng (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>AN 5.235 · Kinh Lòng Thương Tưởng</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP3_CHUONG_5.html">Mục lục</a> · <a class="nav-link" href="an5.234_Song_Ngu_Pali_Viet.html">&larr; AN 5.234</a> · <a class="nav-link" href="an5.236_Song_Ngu_Pali_Viet.html">AN 5.236 &rarr;</a></div>
+    <h1 class="doc-title">AN 5.235 — Kinh Lòng Thương Tưởng</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Anukampasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 5 (Pañcakanipāta) — Chương Năm Pháp (Pañcakanipāta) — Phẩm 24: Phẩm Trú Xứ (Āvāsikavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 14 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-an5.235:0.1"><div class="vi-line"><span class="seg-id">an5.235:0.1</span> Tăng Chi Bộ 5</div><div class="pali-line">Aṅguttara Nikāya 5.235</div></div><div class="seg seg-para" id="seg-an5.235:0.2"><div class="vi-line"><span class="seg-id">an5.235:0.2</span> 24. Phẩm Trú Xứ</div><div class="pali-line">24. Āvāsikavagga</div></div><div class="seg seg-h1" id="seg-an5.235:0.3"><div class="vi-line"><span class="seg-id">an5.235:0.3</span> Kinh Lòng Thương Tưởng</div><div class="pali-line">Anukampasutta</div><div class="diff-note"><strong>Đối chiếu (an5.235:0.3):</strong> Đối chiếu HT. Thích Minh Châu: 5.235. Có Lòng Từ Mẫn — Đồng bộ &#x27;anukampā / anukampati&#x27; thành &#x27;lòng thương tưởng&#x27; theo chuẩn AN 5 (an5.7, an5.33, an5.38, an5.44, an5.58), phân biệt rõ với từ (mettā) và bi (karuṇā); áp dụng cho :1.1 và :1.10.</div></div><div class="seg seg-para" id="seg-an5.235:1.1"><div class="vi-line"><span class="seg-id">an5.235:1.1</span> “Này các Tỷ-kheo, thành tựu năm pháp, vị Tỷ-kheo trú xứ có lòng thương tưởng đối với các gia chủ.</div><div class="pali-line">“Pañcahi, bhikkhave, dhammehi samannāgato āvāsiko bhikkhu gihīnaṁ anukampati.</div></div><div class="seg seg-para" id="seg-an5.235:1.2"><div class="vi-line"><span class="seg-id">an5.235:1.2</span> Thế nào là năm?</div><div class="pali-line">Katamehi pañcahi?</div></div><div class="seg seg-para" id="seg-an5.235:1.3"><div class="vi-line"><span class="seg-id">an5.235:1.3</span> Khích lệ họ trong tăng thượng giới;</div><div class="pali-line">Adhisīle samādapeti;</div></div><div class="seg seg-para" id="seg-an5.235:1.4"><div class="vi-line"><span class="seg-id">an5.235:1.4</span> an lập họ trong sự thấy Pháp;</div><div class="pali-line">dhammadassane niveseti;</div><div class="diff-note"><strong>Đối chiếu (an5.235:1.4):</strong> Đối chiếu HT. Thích Minh Châu: khiến chúng sống theo gương pháp; — Dịch sát nghĩa &#x27;dhammadassane niveseti&#x27; (dhammadassana = sự thấy Pháp, niveseti = an lập vào), khắc phục cách diễn đạt mơ hồ &#x27;sống theo gương pháp&#x27; của bản HTMC.</div></div><div class="seg seg-para" id="seg-an5.235:1.5"><div class="vi-line"><span class="seg-id">an5.235:1.5</span> khi có người bệnh, vị ấy đi đến thăm và khơi dậy niệm nơi họ:</div><div class="pali-line">gilānake upasaṅkamitvā satiṁ uppādeti:</div></div><div class="seg seg-para" id="seg-an5.235:1.6"><div class="vi-line"><span class="seg-id">an5.235:1.6</span> ‘Thưa chư vị, hãy an trú niệm hướng đến bậc A-la-hán’;</div><div class="pali-line">‘arahaggataṁ āyasmanto satiṁ upaṭṭhāpethā’ti;</div><div class="diff-note"><strong>Đối chiếu (an5.235:1.6):</strong> Đối chiếu HT. Thích Minh Châu: “Các vị hãy an trú niệm vào hướng đến quả A-la-hán”; — Khôi phục hô cách kính trọng &#x27;āyasmanto&#x27; (&#x27;Thưa chư vị&#x27;), dịch sát &#x27;satiṁ&#x27; ở :1.5 là &#x27;niệm&#x27; (không tự thêm &#x27;chánh&#x27;), và dùng &#x27;hướng đến bậc A-la-hán&#x27; cho &#x27;arahaggataṁ&#x27; (phạm trù nghĩa gốc &#x27;araha/arahanta + gata&#x27;: hướng đến bậc A-la-hán/điều xứng đáng); dùng ngoặc đơn cong lồng trong lời thoại chính.</div></div><div class="seg seg-para" id="seg-an5.235:1.7"><div class="vi-line"><span class="seg-id">an5.235:1.7</span> khi có đại chúng Tỷ-kheo, gồm các vị Tỷ-kheo từ nhiều xứ sở khác nhau, vừa đi đến, thì vị ấy đi đến gặp các gia chủ và báo tin:</div><div class="pali-line">mahā kho pana bhikkhusaṅgho abhikkanto nānāverajjakā bhikkhū gihīnaṁ upasaṅkamitvā āroceti:</div></div><div class="seg seg-para" id="seg-an5.235:1.8"><div class="vi-line"><span class="seg-id">an5.235:1.8</span> ‘Này chư Hiền, có đại chúng Tỷ-kheo, gồm các vị Tỷ-kheo từ nhiều xứ sở khác nhau, vừa đi đến. Hãy làm các phước đức đi, nay là lúc để làm các phước đức’;</div><div class="pali-line">‘mahā kho, āvuso, bhikkhusaṅgho abhikkanto nānāverajjakā bhikkhū, karotha puññāni, samayo puññāni kātun’ti;</div></div><div class="seg seg-para" id="seg-an5.235:1.9"><div class="vi-line"><span class="seg-id">an5.235:1.9</span> và bất cứ món ăn nào họ cúng dường vị ấy, thô hay tinh hảo, vị ấy đều tự mình thọ dụng, không làm phung phí lễ vật tín thí.</div><div class="pali-line">yaṁ kho panassa bhojanaṁ denti lūkhaṁ vā paṇītaṁ vā taṁ attanā paribhuñjati, saddhādeyyaṁ na vinipāteti.</div><div class="diff-note"><strong>Đối chiếu (an5.235:1.9):</strong> Đối chiếu HT. Thích Minh Châu: họ có cúng dường các món ăn gì, hoặc thô hoặc tế, tự mình thọ dụng, không làm cho của tín thí rơi rớt. — Đổi &#x27;thô hay tinh tế&#x27; → &#x27;thô hay tinh hảo&#x27; cho &#x27;lūkhaṁ vā paṇītaṁ vā&#x27; đi với &#x27;bhojanaṁ&#x27;, đồng bộ dn33/dn34 (F12).</div></div><div class="seg seg-para" id="seg-an5.235:1.10"><div class="vi-line"><span class="seg-id">an5.235:1.10</span> Này các Tỷ-kheo, thành tựu năm pháp này, vị Tỷ-kheo trú xứ có lòng thương tưởng đối với các gia chủ.”</div><div class="pali-line">Imehi kho, bhikkhave, pañcahi dhammehi samannāgato āvāsiko bhikkhu gihīnaṁ anukampatī”ti.</div></div><div class="seg seg-para" id="seg-an5.235:1.11"><div class="vi-line"><span class="seg-id">an5.235:1.11</span> Kinh thứ năm.</div><div class="pali-line">Pañcamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP3_CHUONG_5.html">Mục lục</a> · <a class="nav-link" href="an5.234_Song_Ngu_Pali_Viet.html">&larr; AN 5.234</a> · <a class="nav-link" href="an5.236_Song_Ngu_Pali_Viet.html">AN 5.236 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>5.235. Có Lòng Từ Mẫn</h2><p>- **Mã kinh:** `AN 5.235` (*Anukampasutta*)<br>- **Bộ kinh:** Tăng Chi Bộ Kinh (*Aṅguttaranikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** AN 5 — Pañcakanipāta<br>- **Phẩm / Chương:** XXIV. Phẩm Trú Tại Chỗ<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [AN 5.235 — *Anukampasutta*](../../../Pali_Goc/Markdown_AI/04_Tang_Chi_Bo_AN/AN05/an5.235_Anukampasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/an5.235/vi/minh_chau](https://suttacentral.net/an5.235/vi/minh_chau)</p><p>---</p><p>`[TTC 1]` —Thành tựu năm pháp này, này các Tỷ-kheo, vị Tỷ-kheo trú tại chỗ có lòng từ mẫn đối với các gia chủ. Thế nào là năm?</p><p>`[TTC 2]` Khích lệ tăng thượng giới; khiến chúng sống theo gương pháp; khi đến thăm người bệnh, an trú niệm cho người bệnh như sau: “Các vị hãy an trú niệm vào hướng đến quả A-la-hán”; khi đại chúng Tỷ-kheo đi đến từ nhiều địa phương khác nhau, vị ấy nói với các gia chủ đi đến như sau: “Nay đại chúng Tỷ-kheo đã đến từ nhiều địa phương khác nhau. Các vị hãy làm các phước đức. Nay là thời làm các phước đức”; họ có cúng dường các món ăn gì, hoặc thô hoặc tế, tự mình thọ dụng, không làm cho của tín thí rơi rớt.</p><p>Thành tựu năm pháp này, này các Tỷ-kheo, vị Tỷ-kheo trú tại chỗ có lòng từ mẫn đối với các gia chủ.</p><p>---</p><p>&gt; Bộ kinh nầy được Hòa thượng Thích Minh Châu dịch từ tạng Pali sang Việt ngữ năm 1976–1977, và được Viện Phật Học Vạn Hạnh, Sài Gòn, ấn hành năm 1980–1981. Trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được hiệu đính thành 4 tập và tái bản năm 1996, qua số thứ tự 21, 22, 23, và 24.</p><p>&gt; These texts have been used with the kind permission of the webmaster of [http://www.budsas.net/](http://www.budsas.net/)</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

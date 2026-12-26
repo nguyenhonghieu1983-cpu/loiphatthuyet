@@ -1,0 +1,39 @@
+---
+uid: "an3.9"
+code: "AN 3.9"
+title_pali: "Khatasutta"
+title_vi: "Kinh Tổn Hại"
+collection: "Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 1–3 (Ekaka–Tika Nipāta) — Chương Ba Pháp (Tikanipāta) — Phẩm 1: Phẩm Kẻ Ngu (Bālavagga)"
+edition: "Bản Dịch Chuẩn Pāli–Việt (GĐ 5 — Tăng Chi Bộ Kinh, Hiến pháp v1.1.0-LOCKED, đối chiếu Mahāsaṅgīti Bilara 1-1)"
+segments: 12
+---
+
+# AN 3.9 — Kinh Tổn Hại (*Khatasutta*)
+
+> **Bộ kinh:** Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 1–3 (Ekaka–Tika Nipāta) — Chương Ba Pháp (Tikanipāta) — Phẩm 1: Phẩm Kẻ Ngu (Bālavagga) · **Số mã đoạn Bilara:** `12` (khóa cứng 1–1)
+
+---
+
+Tăng Chi Bộ 3.9
+
+1. Phẩm Kẻ Ngu (Bālavagga)
+
+## Kinh Tổn Hại (Khatasutta)
+
+“Này các Tỷ-kheo, thành tựu ba pháp, kẻ ngu, thiếu thông đạt, không phải bậc chân nhân, giữ mình trong tình trạng bị tổn hại, bị hư hoại, là kẻ có lỗi và đáng bị các bậc trí quở trách, lại tạo nhiều phi phước.
+
+Thế nào là ba?
+
+Thân ác hạnh, khẩu ác hạnh, ý ác hạnh.
+
+Này các Tỷ-kheo, chính do thành tựu ba pháp này, kẻ ngu, thiếu thông đạt, không phải bậc chân nhân, giữ mình trong tình trạng bị tổn hại, bị hư hoại, là kẻ có lỗi và đáng bị các bậc trí quở trách, lại tạo nhiều phi phước.
+
+Này các Tỷ-kheo, thành tựu ba pháp, bậc hiền trí, thông đạt, là bậc chân nhân, giữ mình trong tình trạng không bị tổn hại, không bị hư hoại, là người không có lỗi và không đáng bị các bậc trí quở trách, lại tạo nhiều phước đức.
+
+Thế nào là ba?
+
+Thân thiện hạnh, khẩu thiện hạnh, ý thiện hạnh.
+
+Này các Tỷ-kheo, chính do thành tựu ba pháp này, bậc hiền trí, thông đạt, là bậc chân nhân, giữ mình trong tình trạng không bị tổn hại, không bị hư hoại, là người không có lỗi và không đáng bị các bậc trí quở trách, lại tạo nhiều phước đức.”
+
+Kinh thứ chín.

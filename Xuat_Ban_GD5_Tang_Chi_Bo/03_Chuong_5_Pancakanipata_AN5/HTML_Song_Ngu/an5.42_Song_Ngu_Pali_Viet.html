@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN 5.42 — Kinh Bậc Chân Nhân (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>AN 5.42 · Kinh Bậc Chân Nhân</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP3_CHUONG_5.html">Mục lục</a> · <a class="nav-link" href="an5.41_Song_Ngu_Pali_Viet.html">&larr; AN 5.41</a> · <a class="nav-link" href="an5.43_Song_Ngu_Pali_Viet.html">AN 5.43 &rarr;</a></div>
+    <h1 class="doc-title">AN 5.42 — Kinh Bậc Chân Nhân</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Sappurisasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 5 (Pañcakanipāta) — Chương Năm Pháp (Pañcakanipāta) — Phẩm 5: Phẩm Vua Muṇḍa (Muṇḍarājavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 27 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-an5.42:0.1"><div class="vi-line"><span class="seg-id">an5.42:0.1</span> Tăng Chi Bộ Kinh 5.42</div><div class="pali-line">Aṅguttara Nikāya 5.42</div></div><div class="seg seg-para" id="seg-an5.42:0.2"><div class="vi-line"><span class="seg-id">an5.42:0.2</span> 5. Phẩm Vua Muṇḍa (Muṇḍarājavagga)</div><div class="pali-line">5. Muṇḍarājavagga</div></div><div class="seg seg-h1" id="seg-an5.42:0.3"><div class="vi-line"><span class="seg-id">an5.42:0.3</span> Kinh Bậc Chân Nhân</div><div class="pali-line">Sappurisasutta</div></div><div class="seg seg-para" id="seg-an5.42:1.1"><div class="vi-line"><span class="seg-id">an5.42:1.1</span> “Này các Tỷ-kheo, bậc chân nhân sinh ra trong một gia đình thì đem lại lợi ích, phúc lợi và an lạc cho nhiều người;</div><div class="pali-line">“Sappuriso, bhikkhave, kule jāyamāno bahuno janassa atthāya hitāya sukhāya hoti;</div><div class="diff-note"><strong>Đối chiếu (an5.42:1.1):</strong> Đối chiếu HT. Thích Minh Châu: bậc Chân nhân sinh ra trong gia đình (đoạn TTC 2) — Chuẩn hóa chính tả toàn dân &#x27;sinh&#x27; (cấm dạng cũ của &#x27;sinh&#x27;) theo Hiến pháp v1.1.0-LOCKED, giữ đúng thứ tự atthāya hitāya sukhāya (&#x27;lợi ích, phúc lợi và an lạc&#x27;) và khôi phục đủ porisa ở các đoạn 1.4 và 2.5.</div></div><div class="seg seg-para" id="seg-an5.42:1.2"><div class="vi-line"><span class="seg-id">an5.42:1.2</span> đem lại lợi ích, phúc lợi và an lạc cho cha mẹ;</div><div class="pali-line">mātāpitūnaṁ atthāya hitāya sukhāya hoti;</div></div><div class="seg seg-para" id="seg-an5.42:1.3"><div class="vi-line"><span class="seg-id">an5.42:1.3</span> đem lại lợi ích, phúc lợi và an lạc cho con cái và vợ;</div><div class="pali-line">puttadārassa atthāya hitāya sukhāya hoti;</div></div><div class="seg seg-para" id="seg-an5.42:1.4"><div class="vi-line"><span class="seg-id">an5.42:1.4</span> đem lại lợi ích, phúc lợi và an lạc cho tôi tớ, người làm công và kẻ giúp việc;</div><div class="pali-line">dāsakammakaraporisassa atthāya hitāya sukhāya hoti;</div></div><div class="seg seg-para" id="seg-an5.42:1.5"><div class="vi-line"><span class="seg-id">an5.42:1.5</span> đem lại lợi ích, phúc lợi và an lạc cho bạn bè và thân hữu;</div><div class="pali-line">mittāmaccānaṁ atthāya hitāya sukhāya hoti;</div></div><div class="seg seg-para" id="seg-an5.42:1.6"><div class="vi-line"><span class="seg-id">an5.42:1.6</span> đem lại lợi ích, phúc lợi và an lạc cho các Sa-môn và Bà-la-môn.</div><div class="pali-line">samaṇabrāhmaṇānaṁ atthāya hitāya sukhāya hoti.</div></div><div class="seg seg-para" id="seg-an5.42:2.1"><div class="vi-line"><span class="seg-id">an5.42:2.1</span> Ví như, này các Tỷ-kheo, một đám mây mưa lớn làm cho mọi mùa màng thành tựu, đem lại lợi ích, phúc lợi và an lạc cho nhiều người;</div><div class="pali-line">Seyyathāpi, bhikkhave, mahāmegho sabbasassāni sampādento bahuno janassa atthāya hitāya sukhāya hoti;</div></div><div class="seg seg-para" id="seg-an5.42:2.2"><div class="vi-line"><span class="seg-id">an5.42:2.2</span> cũng vậy, này các Tỷ-kheo, bậc chân nhân sinh ra trong một gia đình thì đem lại lợi ích, phúc lợi và an lạc cho nhiều người;</div><div class="pali-line">evamevaṁ kho, bhikkhave, sappuriso kule jāyamāno bahuno janassa atthāya hitāya sukhāya hoti;</div></div><div class="seg seg-para" id="seg-an5.42:2.3"><div class="vi-line"><span class="seg-id">an5.42:2.3</span> đem lại lợi ích, phúc lợi và an lạc cho cha mẹ;</div><div class="pali-line">mātāpitūnaṁ atthāya hitāya sukhāya hoti;</div></div><div class="seg seg-para" id="seg-an5.42:2.4"><div class="vi-line"><span class="seg-id">an5.42:2.4</span> đem lại lợi ích, phúc lợi và an lạc cho con cái và vợ;</div><div class="pali-line">puttadārassa atthāya hitāya sukhāya hoti;</div></div><div class="seg seg-para" id="seg-an5.42:2.5"><div class="vi-line"><span class="seg-id">an5.42:2.5</span> đem lại lợi ích, phúc lợi và an lạc cho tôi tớ, người làm công và kẻ giúp việc;</div><div class="pali-line">dāsakammakaraporisassa atthāya hitāya sukhāya hoti;</div></div><div class="seg seg-para" id="seg-an5.42:2.6"><div class="vi-line"><span class="seg-id">an5.42:2.6</span> đem lại lợi ích, phúc lợi và an lạc cho bạn bè và thân hữu;</div><div class="pali-line">mittāmaccānaṁ atthāya hitāya sukhāya hoti;</div></div><div class="seg seg-para" id="seg-an5.42:2.7"><div class="vi-line"><span class="seg-id">an5.42:2.7</span> đem lại lợi ích, phúc lợi và an lạc cho các Sa-môn và Bà-la-môn.</div><div class="pali-line">samaṇabrāhmaṇānaṁ atthāya hitāya sukhāya hotīti.</div></div><div class="seg seg-verse" id="seg-an5.42:3.1"><div class="vi-line"><span class="seg-id">an5.42:3.1</span> Người đạt được tài sản vì phúc lợi của nhiều người,</div><div class="pali-line">Hito bahunnaṁ paṭipajja bhoge,</div></div><div class="seg seg-verse" id="seg-an5.42:3.2"><div class="vi-line"><span class="seg-id">an5.42:3.2</span> Vị Thiên hộ trì người ấy, bậc được Pháp bảo vệ.</div><div class="pali-line">Taṁ devatā rakkhati dhammaguttaṁ;</div><div class="diff-note"><strong>Đối chiếu (an5.42:3.2):</strong> Đối chiếu HT. Thích Minh Châu: Chư Thiên bảo vệ người Biết bảo vệ đúng pháp, — R1-08 ACCEPTED &amp; R1-12 MODIFIED: bỏ dấu `—` ngoài MS, dịch `devatā rakkhati` (số ít) là `Vị Thiên hộ trì người ấy, bậc được Pháp bảo vệ.` và viết hoa đầu dòng.</div></div><div class="seg seg-verse" id="seg-an5.42:3.3"><div class="vi-line"><span class="seg-id">an5.42:3.3</span> Người nghe nhiều, thành tựu giới hạnh và phép tu,</div><div class="pali-line">Bahussutaṁ sīlavatūpapannaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-an5.42:3.4"><div class="vi-line"><span class="seg-id">an5.42:3.4</span> An trú trong Pháp thì danh tiếng chẳng rời xa.</div><div class="pali-line">Dhamme ṭhitaṁ na vijahati kitti.</div><div class="diff-note"><strong>Đối chiếu (an5.42:3.4):</strong> Đối chiếu HT. Thích Minh Châu: An trú trên Chánh pháp. — R1-12 MODIFIED: viết hoa đầu dòng kệ.</div></div><div class="seg seg-verse" id="seg-an5.42:4.1"><div class="vi-line"><span class="seg-id">an5.42:4.1</span> Người an trú trong Pháp, thành tựu giới hạnh,</div><div class="pali-line">Dhammaṭṭhaṁ sīlasampannaṁ,</div></div><div class="seg seg-verse" id="seg-an5.42:4.2"><div class="vi-line"><span class="seg-id">an5.42:4.2</span> Nói lời chân thật, có tâm hổ thẹn,</div><div class="pali-line">saccavādiṁ hirīmanaṁ;</div><div class="diff-note"><strong>Đối chiếu (an5.42:4.2):</strong> Đối chiếu HT. Thích Minh Châu: Bậc nói thật, tàm quý, — R1-12 MODIFIED: viết hoa đầu dòng kệ.</div></div><div class="seg seg-verse" id="seg-an5.42:4.3"><div class="vi-line"><span class="seg-id">an5.42:4.3</span> Như nén vàng Diêm-phù,</div><div class="pali-line">Nekkhaṁ jambonadasseva,</div></div><div class="seg seg-verse" id="seg-an5.42:4.4"><div class="vi-line"><span class="seg-id">an5.42:4.4</span> Ai xứng chê vị ấy?</div><div class="pali-line">ko taṁ ninditumarahati;</div></div><div class="seg seg-verse" id="seg-an5.42:4.5"><div class="vi-line"><span class="seg-id">an5.42:4.5</span> Chư Thiên cũng tán thán,</div><div class="pali-line">Devāpi naṁ pasaṁsanti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-an5.42:4.6"><div class="vi-line"><span class="seg-id">an5.42:4.6</span> Phạm thiên cũng ngợi khen.”</div><div class="pali-line">brahmunāpi pasaṁsito”ti.</div></div><div class="seg seg-para" id="seg-an5.42:4.7"><div class="vi-line"><span class="seg-id">an5.42:4.7</span> Thứ hai.</div><div class="pali-line">Dutiyaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP3_CHUONG_5.html">Mục lục</a> · <a class="nav-link" href="an5.41_Song_Ngu_Pali_Viet.html">&larr; AN 5.41</a> · <a class="nav-link" href="an5.43_Song_Ngu_Pali_Viet.html">AN 5.43 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>5.42. Bậc Chân Nhân</h2><p>- **Mã kinh:** `AN 5.42` (*Sappurisasutta*)<br>- **Bộ kinh:** Tăng Chi Bộ Kinh (*Aṅguttaranikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** AN 5 — Pañcakanipāta<br>- **Phẩm / Chương:** V. Phẩm Vua Munda<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [AN 5.42 — *Sappurisasutta*](../../../Pali_Goc/Markdown_AI/04_Tang_Chi_Bo_AN/AN05/an5.42_Sappurisasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/an5.42/vi/minh_chau](https://suttacentral.net/an5.42/vi/minh_chau)</p><p>---</p><p>`[TTC 1]` —Bậc Chân nhân, này các Tỷ-kheo, sinh ra trong gia đình, đưa lại lợi ích, hạnh phúc và an lạc cho nhiều người; đưa lại lợi ích, hạnh phúc và an lạc cho mẹ cha; đưa lại lợi ích, hạnh phúc và an lạc cho vợ con; đưa lại lợi ích, hạnh phúc và an lạc cho các người hầu hạ, làm công; đưa lại lợi ích, hạnh phúc và an lạc cho các bạn bè, thân hữu; đưa lại lợi ích, hạnh phúc và an lạc cho các Sa-môn, Bà-la-môn.</p><p>`[TTC 2]` Này các Tỷ-kheo, ví như trận mưa lớn đem lại các mùa gặt được nhiều chín muồi, đưa lại lợi ích, hạnh phúc và an lạc cho nhiều người. Cũng vậy, này các Tỷ-kheo, bậc Chân nhân sanh ra trong gia đình, đưa lại lợi ích, hạnh phúc và an lạc cho nhiều người; đưa lại lợi ích, hạnh phúc và an lạc cho mẹ cha; đưa lại lợi ích, hạnh phúc và an lạc cho vợ con; đưa lại lợi ích, hạnh phúc và an lạc cho các người hầu hạ, làm công; đưa lại lợi ích, hạnh phúc và an lạc cho bạn bè, thân hữu; đưa lại lợi ích, hạnh phúc và an lạc cho các Sa-môn, Bà-la-môn.</p><p>&gt; Vì hạnh phúc nhiều người,<br>&gt; Hãy gầy dựng tài sản,<br>&gt; Chư Thiên bảo vệ người<br>&gt; Biết bảo vệ đúng pháp,<br>&gt; Tiếng tốt không từ bỏ,<br>&gt; Người được học, nghe nhiều,<br>&gt; Ðầy đủ các cấm giới,<br>&gt; An trú trên Chánh pháp.<br>&gt; Ai có thể chỉ trích,<br>&gt; Bậc trú pháp, trì giới,<br>&gt; Bậc nói thật, tàm quý,<br>&gt; Như trang sức vàng ròng?<br>&gt; Chư Thiên khen người ấy,<br>&gt; Phạm Thiên cũng tán thán.</p><p>---</p><p>&gt; Bộ kinh nầy được Hòa thượng Thích Minh Châu dịch từ tạng Pali sang Việt ngữ năm 1976–1977, và được Viện Phật Học Vạn Hạnh, Sài Gòn, ấn hành năm 1980–1981. Trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được hiệu đính thành 4 tập và tái bản năm 1996, qua số thứ tự 21, 22, 23, và 24.</p><p>&gt; These texts have been used with the kind permission of the webmaster of [http://www.budsas.net/](http://www.budsas.net/)</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

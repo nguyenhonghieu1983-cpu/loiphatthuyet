@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thag 1.60 — Kệ Trưởng Lão Sīvali (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Thag 1.60 · Kệ Trưởng Lão Sīvali</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THAG_TRUONG_LAO_TANG_KE.html">Mục lục</a> · <a class="nav-link" href="thag1.59_Song_Ngu_Pali_Viet.html">&larr; Thag 1.59</a> · <a class="nav-link" href="thag1.61_Song_Ngu_Pali_Viet.html">Thag 1.61 &rarr;</a></div>
+    <h1 class="doc-title">Thag 1.60 — Kệ Trưởng Lão Sīvali</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Sīvalittheragāthā</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Trưởng Lão Tăng Kệ (Theragāthā) — Chương Một Kệ (Ekakanipāta) — Phẩm Thứ Sáu (Chaṭṭhavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 17 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-thag1.60:0.1"><div class="vi-line"><span class="seg-id">thag1.60:0.1</span> Trưởng Lão Tăng Kệ 1.60</div><div class="pali-line">Theragāthā 1.60</div></div><div class="seg seg-para" id="seg-thag1.60:0.2"><div class="vi-line"><span class="seg-id">thag1.60:0.2</span> Chương Một Kệ</div><div class="pali-line">Ekakanipāta</div></div><div class="seg seg-para" id="seg-thag1.60:0.3"><div class="vi-line"><span class="seg-id">thag1.60:0.3</span> Phẩm Thứ Sáu</div><div class="pali-line">Chaṭṭhavagga</div></div><div class="seg seg-h1" id="seg-thag1.60:0.4"><div class="vi-line"><span class="seg-id">thag1.60:0.4</span> Kệ Trưởng Lão Sīvali</div><div class="pali-line">Sīvalittheragāthā</div></div><div class="seg seg-verse" id="seg-thag1.60:1.1"><div class="vi-line"><span class="seg-id">thag1.60:1.1</span> “Những ý nguyện ấy của tôi đã thành,</div><div class="pali-line">“Te me ijjhiṁsu saṅkappā,</div><div class="diff-note"><strong>Đối chiếu (thag1.60:1.1):</strong> Ghi chú đối chiếu: Đuôi &#x27;-iṁsu&#x27; là động từ quá khứ bất định ngôi 3 số nhiều (không phải số ít như ghi chú lỗi trong dict_lookup.json), phù hợp chủ ngữ số nhiều &#x27;te ... saṅkappā&#x27; (những ý nguyện ấy).</div></div><div class="seg seg-verse" id="seg-thag1.60:1.2"><div class="vi-line"><span class="seg-id">thag1.60:1.2</span> vì mục đích đó tôi đã vào cốc;</div><div class="pali-line">yadattho pāvisiṁ kuṭiṁ;</div></div><div class="seg seg-verse" id="seg-thag1.60:1.3"><div class="vi-line"><span class="seg-id">thag1.60:1.3</span> tôi đã đạt minh và giải thoát,</div><div class="pali-line">Vijjāvimuttiṁ paccesaṁ,</div><div class="diff-note"><strong>Đối chiếu (thag1.60:1.3):</strong> Ghi chú đối chiếu: Bảo toàn đúng trật tự dòng 1.3–1.4 (bản Indacanda đảo ngược). Căn cứ mục từ NCPED (&#x27;paccesi: aorist came on to; realized&#x27;) và ngữ cảnh quá khứ &#x27;ijjhiṁsu&#x27; ở dòng 1.1, dịch &#x27;paccesaṁ&#x27; là &#x27;đạt đến&#x27; thay vì thì tương lai &#x27;sẽ đi đến&#x27; của Indacanda hay phân từ &#x27;seeking&#x27; của EN.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag1.60:1.4"><div class="vi-line"><span class="seg-id">thag1.60:1.4</span> đã từ bỏ tùy miên ngã mạn.”</div><div class="pali-line">mānānusayamujjahan”ti.</div><div class="diff-note"><strong>Đối chiếu (thag1.60:1.4):</strong> Ghi chú đối chiếu: Dùng thuật ngữ chuẩn Nikāya tiếng Việt &#x27;tùy miên ngã mạn&#x27; cho &#x27;mānānusaya&#x27; thay cho diễn giải chung &#x27;ngã mạn tiềm ẩn&#x27;.</div></div><div class="seg seg-para" id="seg-thag1.60:1.5"><div class="vi-line"><span class="seg-id">thag1.60:1.5</span> … Trưởng lão Sīvali …</div><div class="pali-line">… Sīvalitthero …</div></div><div class="seg seg-para" id="seg-thag1.60:1.6"><div class="vi-line"><span class="seg-id">thag1.60:1.6</span> Phẩm thứ sáu.</div><div class="pali-line">vaggo chaṭṭho.</div></div><div class="seg seg-para" id="seg-thag1.60:2.0"><div class="vi-line"><span class="seg-id">thag1.60:2.0</span> Kệ tóm tắt phẩm này:</div><div class="pali-line">Tassuddānaṁ</div></div><div class="seg seg-verse" id="seg-thag1.60:2.1"><div class="vi-line"><span class="seg-id">thag1.60:2.1</span> Godhika và Subāhu,</div><div class="pali-line">Godhiko ca subāhu ca,</div></div><div class="seg seg-verse" id="seg-thag1.60:2.2"><div class="vi-line"><span class="seg-id">thag1.60:2.2</span> Valliya, ẩn sĩ Uttiya;</div><div class="pali-line">valliyo uttiyo isi;</div></div><div class="seg seg-verse" id="seg-thag1.60:2.3"><div class="vi-line"><span class="seg-id">thag1.60:2.3</span> Trưởng lão Añjanavaniya,</div><div class="pali-line">Añjanavaniyo thero,</div></div><div class="seg seg-verse" id="seg-thag1.60:2.4"><div class="vi-line"><span class="seg-id">thag1.60:2.4</span> hai vị Kuṭivihāri;</div><div class="pali-line">duve kuṭivihārino;</div></div><div class="seg seg-verse" id="seg-thag1.60:2.5"><div class="vi-line"><span class="seg-id">thag1.60:2.5</span> và vị Ramaṇīyakuṭika,</div><div class="pali-line">Ramaṇīyakuṭiko ca,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag1.60:2.6"><div class="vi-line"><span class="seg-id">thag1.60:2.6</span> vị tên Kosala và Sīvali.</div><div class="pali-line">kosalavhayasīvalīti.</div><div class="diff-note"><strong>Đối chiếu (thag1.60:2.6):</strong> Ghi chú đối chiếu: Chuẩn hóa chính tả &#x27;sīvalī&#x27; (nguyên âm ī dài metri causa cuối dòng kệ tóm tắt) thành &#x27;Sīvali&#x27; để nhất quán với thag1.60:0.4, thag1.60:1.5 và quy tắc &#x27;sīvali_thag&#x27; trong audit_gate.py.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THAG_TRUONG_LAO_TANG_KE.html">Mục lục</a> · <a class="nav-link" href="thag1.59_Song_Ngu_Pali_Viet.html">&larr; Thag 1.59</a> · <a class="nav-link" href="thag1.61_Song_Ngu_Pali_Viet.html">Thag 1.61 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>1.60. Sīvali</h2><p>- **Mã kinh:** `THAG 1.60` (*Sīvalittheragāthā*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Trưởng Lão Tăng Kệ (Theragāthā)<br>- **Phẩm / Chương:** NHÓM MỘT<br>- **Dịch giả:** Bhikkhu Indacanda<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [THAG 1.60 — *Sīvalittheragāthā*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/08_Truong_Lao_Tang_Ke_thag/thag1.60_Sivalittheragatha.md)<br>- **Nguồn gốc:** [https://suttacentral.net/thag1.60/vi/indacanda](https://suttacentral.net/thag1.60/vi/indacanda)</p><p>---</p><p>`[BJT 60]` “Những ý định ấy đã thành tựu cho tôi, với mục đích ấy tôi đã đi vào cái cốc. Tôi đã bỏ ngã mạn tiềm ẩn, tôi sẽ đi đến minh và giải thoát.”</p><p>Đại đức trưởng lão Sīvali đã nói lời kệ như thế.</p><p>**Kệ ngôn của trưởng lão Sīvali.**</p><p>**Phẩm thứ sáu.**</p><p>**TÓM LƯỢC PHẨM NÀY  <br>“Vị Godhika, và vị Subāhu, vị Valliya, vị ẩn sĩ Uttiya, trưởng lão Añjanavaniya, hai vị Kuṭivihārī, và vị Ramaṇīyakuṭika, vị tên Kosala, và vị Sīvali.”**</p><p>---</p><p>&gt; Translated by Bhikkhu Indacanda, 2011. Based on the Buddha Jayanthi edition of the Pali canon, as corrected by Bhikkhu Indacanda. Full text, translation, and notes are available at the translator’s website: http://tamtangpaliviet.net/.</p><p>&gt; Used by kind permission of the translator.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thag 7.1 — Kệ Trưởng Lão Sundarasamudda (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Thag 7.1 · Kệ Trưởng Lão Sundarasamudda</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THAG_TRUONG_LAO_TANG_KE.html">Mục lục</a> · <a class="nav-link" href="thag6.14_Song_Ngu_Pali_Viet.html">&larr; Thag 6.14</a> · <a class="nav-link" href="thag7.2_Song_Ngu_Pali_Viet.html">Thag 7.2 &rarr;</a></div>
+    <h1 class="doc-title">Thag 7.1 — Kệ Trưởng Lão Sundarasamudda</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Sundarasamuddattheragāthā</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Trưởng Lão Tăng Kệ (Theragāthā) — Chương Bảy Kệ (Sattakanipāta) — Phẩm Thứ Nhất (Paṭhamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 35 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-thag7.1:0.1"><div class="vi-line"><span class="seg-id">thag7.1:0.1</span> Trưởng Lão Tăng Kệ 7.1</div><div class="pali-line">Theragāthā 7.1</div></div><div class="seg seg-para" id="seg-thag7.1:0.2"><div class="vi-line"><span class="seg-id">thag7.1:0.2</span> Chương Bảy Kệ</div><div class="pali-line">Sattakanipāta</div></div><div class="seg seg-para" id="seg-thag7.1:0.3"><div class="vi-line"><span class="seg-id">thag7.1:0.3</span> Phẩm Thứ Nhất</div><div class="pali-line">Paṭhamavagga</div></div><div class="seg seg-h1" id="seg-thag7.1:0.4"><div class="vi-line"><span class="seg-id">thag7.1:0.4</span> Kệ Trưởng Lão Sundarasamudda</div><div class="pali-line">Sundarasamuddattheragāthā</div></div><div class="seg seg-verse" id="seg-thag7.1:1.1"><div class="vi-line"><span class="seg-id">thag7.1:1.1</span> “Trang điểm, khoác y phục đẹp xinh,</div><div class="pali-line">“Alaṅkatā suvasanā,</div></div><div class="seg seg-verse" id="seg-thag7.1:1.2"><div class="vi-line"><span class="seg-id">thag7.1:1.2</span> mang vòng hoa, trang sức mỹ miều;</div><div class="pali-line">māladhārī vibhūsitā;</div></div><div class="seg seg-verse" id="seg-thag7.1:1.3"><div class="vi-line"><span class="seg-id">thag7.1:1.3</span> đôi bàn chân nhuộm sắc đỏ tươi,</div><div class="pali-line">Alattakakatāpādā,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag7.1:1.4"><div class="vi-line"><span class="seg-id">thag7.1:1.4</span> nàng kỹ nữ bước trên đôi dép.</div><div class="pali-line">pādukāruyha vesikā.</div></div><div class="seg seg-verse" id="seg-thag7.1:2.1"><div class="vi-line"><span class="seg-id">thag7.1:2.1</span> Bước xuống khỏi đôi dép đang mang,</div><div class="pali-line">Pādukā oruhitvāna,</div></div><div class="seg seg-verse" id="seg-thag7.1:2.2"><div class="vi-line"><span class="seg-id">thag7.1:2.2</span> đứng trước mặt, chắp hai tay lại;</div><div class="pali-line">purato pañjalīkatā;</div></div><div class="seg seg-verse" id="seg-thag7.1:2.3"><div class="vi-line"><span class="seg-id">thag7.1:2.3</span> nàng êm dịu, mềm mỏng với tôi,</div><div class="pali-line">Sā maṁ saṇhena mudunā,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag7.1:2.4"><div class="vi-line"><span class="seg-id">thag7.1:2.4</span> mỉm cười trước, cất tiếng nói rằng:</div><div class="pali-line">mhitapubbaṁ abhāsatha.</div></div><div class="seg seg-verse" id="seg-thag7.1:3.1"><div class="vi-line"><span class="seg-id">thag7.1:3.1</span> ‘Chàng còn trẻ đã xuất gia rồi,</div><div class="pali-line">Yuvāsi tvaṁ pabbajito,</div></div><div class="seg seg-verse" id="seg-thag7.1:3.2"><div class="vi-line"><span class="seg-id">thag7.1:3.2</span> hãy ở lại trong lời dạy thiếp;</div><div class="pali-line">tiṭṭhāhi mama sāsane;</div></div><div class="seg seg-verse" id="seg-thag7.1:3.3"><div class="vi-line"><span class="seg-id">thag7.1:3.3</span> hãy hưởng thụ dục lạc nhân gian,</div><div class="pali-line">Bhuñja mānusake kāme,</div></div><div class="seg seg-verse" id="seg-thag7.1:3.4"><div class="vi-line"><span class="seg-id">thag7.1:3.4</span> thiếp xin trao của cải cho chàng;</div><div class="pali-line">ahaṁ vittaṁ dadāmi te;</div></div><div class="seg seg-verse" id="seg-thag7.1:3.5"><div class="vi-line"><span class="seg-id">thag7.1:3.5</span> thiếp xin hứa lời này chân thật,</div><div class="pali-line">Saccaṁ te paṭijānāmi,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag7.1:3.6"><div class="vi-line"><span class="seg-id">thag7.1:3.6</span> hay mang ngọn lửa thề cho chàng.</div><div class="pali-line">aggiṁ vā te harāmahaṁ.</div><div class="diff-note"><strong>Đối chiếu (thag7.1:3.6):</strong> Ghi chú đối chiếu: MS &#x27;aggiṁ vā te harāmahaṁ&#x27; mang nghĩa thề nguyện/rước lửa tế lễ (không dùng ngoặc đơn chú thích nội tuyến như Indacanda &#x27;ngọn lửa (thề)&#x27;); dịch cô đọng &#x27;hay mang ngọn lửa thề cho chàng.&#x27; giữ nguyên động từ &#x27;harāmi&#x27; (mang) và ngữ cảnh lễ thề.</div></div><div class="seg seg-verse" id="seg-thag7.1:4.1"><div class="vi-line"><span class="seg-id">thag7.1:4.1</span> Khi nào cả hai đều già yếu,</div><div class="pali-line">Yadā jiṇṇā bhavissāma,</div></div><div class="seg seg-verse" id="seg-thag7.1:4.2"><div class="vi-line"><span class="seg-id">thag7.1:4.2</span> phải cùng nương tựa vào cây gậy;</div><div class="pali-line">ubho daṇḍaparāyanā;</div></div><div class="seg seg-verse" id="seg-thag7.1:4.3"><div class="vi-line"><span class="seg-id">thag7.1:4.3</span> cả hai cũng sẽ cùng xuất gia,</div><div class="pali-line">Ubhopi pabbajissāma,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag7.1:4.4"><div class="vi-line"><span class="seg-id">thag7.1:4.4</span> đôi bề đều nắm phần thắng lợi.’</div><div class="pali-line">ubhayattha kaṭaggaho.</div></div><div class="seg seg-verse" id="seg-thag7.1:5.1"><div class="vi-line"><span class="seg-id">thag7.1:5.1</span> Thấy nàng đang van nài tha thiết,</div><div class="pali-line">Tañca disvāna yācantiṁ,</div><div class="diff-note"><strong>Đối chiếu (thag7.1:5.1):</strong> Ghi chú đối chiếu: MS &#x27;yācantiṁ&#x27; nghĩa là đang van nài/cầu khẩn (Indacanda &#x27;đang nài nỉ&#x27;), không phải &#x27;seducing&#x27; (dụ dỗ) như cách phóng tác của Sujato.</div></div><div class="seg seg-verse" id="seg-thag7.1:5.2"><div class="vi-line"><span class="seg-id">thag7.1:5.2</span> người kỹ nữ chắp hai tay lại;</div><div class="pali-line">vesikaṁ pañjalīkataṁ;</div></div><div class="seg seg-verse" id="seg-thag7.1:5.3"><div class="vi-line"><span class="seg-id">thag7.1:5.3</span> trang điểm, khoác y phục đẹp xinh,</div><div class="pali-line">Alaṅkataṁ suvasanaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag7.1:5.4"><div class="vi-line"><span class="seg-id">thag7.1:5.4</span> tựa cạm bẫy Thần Chết giăng ra.</div><div class="pali-line">maccupāsaṁva oḍḍitaṁ.</div></div><div class="seg seg-verse" id="seg-thag7.1:6.1"><div class="vi-line"><span class="seg-id">thag7.1:6.1</span> Khi ấy, sự tác ý nơi tôi,</div><div class="pali-line">Tato me manasīkāro,</div></div><div class="seg seg-verse" id="seg-thag7.1:6.2"><div class="vi-line"><span class="seg-id">thag7.1:6.2</span> … (lược)</div><div class="pali-line">… pe</div></div><div class="seg seg-verse" id="seg-thag7.1:6.3"><div class="vi-line"><span class="seg-id">thag7.1:6.3</span> …</div><div class="pali-line">…</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag7.1:6.4"><div class="vi-line"><span class="seg-id">thag7.1:6.4</span> sự nhàm chán an trú vững vàng.</div><div class="pali-line">nibbidā samatiṭṭhatha.</div></div><div class="seg seg-verse" id="seg-thag7.1:7.1"><div class="vi-line"><span class="seg-id">thag7.1:7.1</span> Nhờ đó, tâm tôi được giải thoát,</div><div class="pali-line">Tato cittaṁ vimucci me,</div></div><div class="seg seg-verse" id="seg-thag7.1:7.2"><div class="vi-line"><span class="seg-id">thag7.1:7.2</span> … (lược)</div><div class="pali-line">… pe</div></div><div class="seg seg-verse" id="seg-thag7.1:7.3"><div class="vi-line"><span class="seg-id">thag7.1:7.3</span> …</div><div class="pali-line">…</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag7.1:7.4"><div class="vi-line"><span class="seg-id">thag7.1:7.4</span> giáo pháp Đức Phật đã viên thành.”</div><div class="pali-line">kataṁ buddhassa sāsanan”ti.</div></div><div class="seg seg-para" id="seg-thag7.1:7.5"><div class="vi-line"><span class="seg-id">thag7.1:7.5</span> … Trưởng lão Sundarasamudda ….</div><div class="pali-line">… Sundarasamuddo thero ….</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THAG_TRUONG_LAO_TANG_KE.html">Mục lục</a> · <a class="nav-link" href="thag6.14_Song_Ngu_Pali_Viet.html">&larr; Thag 6.14</a> · <a class="nav-link" href="thag7.2_Song_Ngu_Pali_Viet.html">Thag 7.2 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>7.1. Sundarasamudda</h2><p>- **Mã kinh:** `THAG 7.1` (*Sundarasamuddattheragāthā*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Trưởng Lão Tăng Kệ (Theragāthā)<br>- **Phẩm / Chương:** NHÓM BẢY<br>- **Dịch giả:** Bhikkhu Indacanda<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [THAG 7.1 — *Sundarasamuddattheragāthā*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/08_Truong_Lao_Tang_Ke_thag/thag7.1_Sundarasamuddattheragatha.md)<br>- **Nguồn gốc:** [https://suttacentral.net/thag7.1/vi/indacanda](https://suttacentral.net/thag7.1/vi/indacanda)</p><p>---</p><p>`[BJT 459]` “Đã được trang sức, có y phục đẹp, có mang vòng hoa, đã được tô điểm, có hai bàn chân đã được làm đỏ, cô kỹ nữ mang đôi dép vào.</p><p>`[BJT 460]` Sau khi tháo đôi dép ra, (đứng) ở phía trước, chắp hai tay lại, nàng ấy đã nở nụ cười rồi nói với tôi một cách mềm mỏng, êm dịu rằng:</p><p>`[BJT 461]` ‘Chàng còn trẻ mà đã xuất gia. Chàng hãy tồn tại theo sự chỉ dẫn của thiếp, hãy thọ hưởng các dục của con người. Thiếp trao cho chàng của cải.</p><p>`[BJT 462]` Thiếp hứa với chàng sự chân thật, hay là thiếp mang lại cho chàng ngọn lửa (thề). Khi nào cả hai chúng ta sẽ trở nên già cả, có sự nương tựa vào cây gậy, cả hai cũng sẽ xuất gia, trong cả hai trường hợp đều có vận may.’</p><p>`[BJT 463]` Và sau khi nhìn thấy nàng kỹ nữ ấy, đã được trang sức, có y phục đẹp, chắp hai tay lại, đang nài nỉ, tựa như cái bẫy sập của Thần Chết đã được giăng lên.</p><p>`[BJT 464]` Do đó, sự tác ý theo đúng đường lối đã khởi lên ở tôi, điều bất lợi đã hiện rõ, sự nhàm chán đã được thiết lập.</p><p>`[BJT 465]` Do đó, tâm của tôi đã được giải thoát; hãy nhìn xem bản chất tốt đẹp của Giáo Pháp. Ba Minh đã được thành tựu, lời dạy của đức Phật đã được thực hành.”</p><p>Đại đức trưởng lão Sundarasamudda đã nói những lời kệ như thế.</p><p>**Kệ ngôn của trưởng lão Sundarasamudda.**</p><p>---</p><p>&gt; Translated by Bhikkhu Indacanda, 2011. Based on the Buddha Jayanthi edition of the Pali canon, as corrected by Bhikkhu Indacanda. Full text, translation, and notes are available at the translator’s website: http://tamtangpaliviet.net/.</p><p>&gt; Used by kind permission of the translator.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

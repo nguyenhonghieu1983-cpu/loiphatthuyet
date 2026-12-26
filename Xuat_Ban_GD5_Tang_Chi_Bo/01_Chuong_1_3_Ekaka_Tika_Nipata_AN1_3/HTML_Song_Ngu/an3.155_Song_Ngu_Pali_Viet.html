@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN 3.155 — Kinh Buổi Sáng Tốt Đẹp (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>AN 3.155 · Kinh Buổi Sáng Tốt Đẹp</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP1_CHUONG_1_3.html">Mục lục</a> · <a class="nav-link" href="an3.154_Song_Ngu_Pali_Viet.html">&larr; AN 3.154</a> · <a class="nav-link" href="an3.156-162_Song_Ngu_Pali_Viet.html">AN 3.156–162 &rarr;</a></div>
+    <h1 class="doc-title">AN 3.155 — Kinh Buổi Sáng Tốt Đẹp</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Pubbaṇhasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 1–3 (Ekaka–Tika Nipāta) — Chương Ba Pháp (Tikanipāta) — Phẩm 15: Phẩm Kiết Tường (Maṅgalavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 28 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-an3.155:0.1"><div class="vi-line"><span class="seg-id">an3.155:0.1</span> Tăng Chi Bộ 3.155</div><div class="pali-line">Aṅguttara Nikāya 3.155</div></div><div class="seg seg-para" id="seg-an3.155:0.2"><div class="vi-line"><span class="seg-id">an3.155:0.2</span> 15. Phẩm Cát Tường (Maṅgalavagga)</div><div class="pali-line">15. Maṅgalavagga</div></div><div class="seg seg-h1" id="seg-an3.155:0.3"><div class="vi-line"><span class="seg-id">an3.155:0.3</span> Kinh Buổi Sáng Tốt Lành (Pubbaṇhasutta)</div><div class="pali-line">Pubbaṇhasutta</div></div><div class="seg seg-para" id="seg-an3.155:1.1"><div class="vi-line"><span class="seg-id">an3.155:1.1</span> “Này các Tỷ-kheo, những chúng sinh nào vào buổi sáng thực hành thiện hạnh về thân, thực hành thiện hạnh về lời nói, thực hành thiện hạnh về ý, thì này các Tỷ-kheo, các chúng sinh ấy có một buổi sáng tốt lành.</div><div class="pali-line">“Ye, bhikkhave, sattā pubbaṇhasamayaṁ kāyena sucaritaṁ caranti, vācāya sucaritaṁ caranti, manasā sucaritaṁ caranti, supubbaṇho, bhikkhave, tesaṁ sattānaṁ.</div><div class="diff-note"><strong>Đối chiếu (an3.155:1.1):</strong> Ghi chú đối chiếu: Dịch &#x27;sattā&#x27; là &#x27;chúng sinh&#x27; (chuẩn chính tả &#x27;sinh&#x27;), &#x27;sucaritaṁ&#x27; là &#x27;thiện hạnh&#x27;, &#x27;supubbaṇho&#x27; là &#x27;buổi sáng tốt lành&#x27; (loại &#x27;Đ&#x27; U+00D0 của HTMC).</div></div><div class="seg seg-para" id="seg-an3.155:2.1"><div class="vi-line"><span class="seg-id">an3.155:2.1</span> Này các Tỷ-kheo, những chúng sinh nào vào buổi trưa thực hành thiện hạnh về thân, thực hành thiện hạnh về lời nói, thực hành thiện hạnh về ý, thì này các Tỷ-kheo, các chúng sinh ấy có một buổi trưa tốt lành.</div><div class="pali-line">Ye, bhikkhave, sattā majjhanhikasamayaṁ kāyena sucaritaṁ caranti, vācāya sucaritaṁ caranti, manasā sucaritaṁ caranti, sumajjhanhiko, bhikkhave, tesaṁ sattānaṁ.</div></div><div class="seg seg-para" id="seg-an3.155:3.1"><div class="vi-line"><span class="seg-id">an3.155:3.1</span> Này các Tỷ-kheo, những chúng sinh nào vào buổi chiều thực hành thiện hạnh về thân, thực hành thiện hạnh về lời nói, thực hành thiện hạnh về ý, thì này các Tỷ-kheo, các chúng sinh ấy có một buổi chiều tốt lành.</div><div class="pali-line">Ye, bhikkhave, sattā sāyanhasamayaṁ kāyena sucaritaṁ caranti, vācāya sucaritaṁ caranti, manasā sucaritaṁ caranti, susāyanho, bhikkhave, tesaṁ sattānanti.</div></div><div class="seg seg-verse" id="seg-an3.155:4.1"><div class="vi-line"><span class="seg-id">an3.155:4.1</span> Ngôi sao lành, điềm cát tường,</div><div class="pali-line">Sunakkhattaṁ sumaṅgalaṁ,</div></div><div class="seg seg-verse" id="seg-an3.155:4.2"><div class="vi-line"><span class="seg-id">an3.155:4.2</span> rạng đông lành, thức dậy lành;</div><div class="pali-line">suppabhātaṁ suhuṭṭhitaṁ;</div></div><div class="seg seg-verse" id="seg-an3.155:4.3"><div class="vi-line"><span class="seg-id">an3.155:4.3</span> Sát-na lành, giờ khắc lành,</div><div class="pali-line">Sukhaṇo sumuhutto ca,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-an3.155:4.4"><div class="vi-line"><span class="seg-id">an3.155:4.4</span> khéo cúng dường các bậc Phạm hạnh.</div><div class="pali-line">suyiṭṭhaṁ brahmacārisu.</div><div class="diff-note"><strong>Đối chiếu (an3.155:4.4):</strong> Ghi chú đối chiếu: Phục hồi tiền tố &#x27;su-&#x27; trong &#x27;suyiṭṭhaṁ&#x27; (&#x27;khéo cúng dường&#x27;); thống nhất &#x27;padakkhiṇa&#x27; là &#x27;thuận lành&#x27; xuyên suốt 6 lần (5.1–5.6) thay vì &#x27;chánh / chơn chánh&#x27;; dịch &#x27;paṇīdhi te padakkhiṇe&#x27; là &#x27;ước nguyện họ thuận lành&#x27;; giữ &#x27;giáo pháp Đức Phật&#x27; đúng gốc &#x27;buddhasāsane&#x27;.</div></div><div class="seg seg-verse" id="seg-an3.155:5.1"><div class="vi-line"><span class="seg-id">an3.155:5.1</span> Thân nghiệp thật thuận lành,</div><div class="pali-line">Padakkhiṇaṁ kāyakammaṁ,</div></div><div class="seg seg-verse" id="seg-an3.155:5.2"><div class="vi-line"><span class="seg-id">an3.155:5.2</span> khẩu nghiệp cũng thuận lành;</div><div class="pali-line">vācākammaṁ padakkhiṇaṁ;</div></div><div class="seg seg-verse" id="seg-an3.155:5.3"><div class="vi-line"><span class="seg-id">an3.155:5.3</span> Ý nghiệp thật thuận lành,</div><div class="pali-line">Padakkhiṇaṁ manokammaṁ,</div></div><div class="seg seg-verse" id="seg-an3.155:5.4"><div class="vi-line"><span class="seg-id">an3.155:5.4</span> ước nguyện họ thuận lành;</div><div class="pali-line">paṇīdhi te padakkhiṇe;</div><div class="phil-note"><strong>Ngữ văn học (an3.155:5.4):</strong> Trong kệ kiết tường an3.155:4.1–6.4, &#x27;te&#x27; (5.4) là sở hữu cách số nhiều (= tesaṁ), &#x27;padakkhiṇa&#x27; thống nhất &#x27;thuận lành&#x27; ×6, &#x27;buddhasāsane&#x27; (6.2) giữ &#x27;giáo pháp Đức Phật&#x27; (v1.1.0-LOCKED), và T2 gọt dòng 5.6 còn 5 tiếng (&#x27;đạt lợi ích thuận lành.&#x27;) để đồng đều nhịp 5 tiếng cả khổ 5. Ranh giới &#x27;ti&#x27; trong &#x27;sattānanti.&#x27; (3.1) được giữ mở ngoặc kép tới 6.4 đúng cách đặt dấu Bilara. Câu kết an3.155:7.5 &#x27;Phần năm mươi thứ ba (Tatiyo paṇṇāsako) hoàn tất.&#x27; hài hòa chính xác với an3.102:5.5 (an3_b25_final.json) và an2.117:1.6.</div></div><div class="seg seg-verse" id="seg-an3.155:5.5"><div class="vi-line"><span class="seg-id">an3.155:5.5</span> Làm những điều thuận lành,</div><div class="pali-line">Padakkhiṇāni katvāna,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-an3.155:5.6"><div class="vi-line"><span class="seg-id">an3.155:5.6</span> đạt lợi ích thuận lành.</div><div class="pali-line">labhantatthe padakkhiṇe.</div></div><div class="seg seg-verse" id="seg-an3.155:6.1"><div class="vi-line"><span class="seg-id">an3.155:6.1</span> Họ đạt lợi ích, an lạc,</div><div class="pali-line">Te atthaladdhā sukhitā,</div></div><div class="seg seg-verse" id="seg-an3.155:6.2"><div class="vi-line"><span class="seg-id">an3.155:6.2</span> tăng trưởng trong giáo pháp Đức Phật;</div><div class="pali-line">viruḷhā buddhasāsane;</div></div><div class="seg seg-verse" id="seg-an3.155:6.3"><div class="vi-line"><span class="seg-id">an3.155:6.3</span> Mong chư vị không bệnh, an lạc,</div><div class="pali-line">Arogā sukhitā hotha,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-an3.155:6.4"><div class="vi-line"><span class="seg-id">an3.155:6.4</span> cùng với tất cả quyến thuộc.”</div><div class="pali-line">saha sabbehi ñātibhī”ti.</div></div><div class="seg seg-para" id="seg-an3.155:6.5"><div class="vi-line"><span class="seg-id">an3.155:6.5</span> Thứ mười.</div><div class="pali-line">Dasamaṁ.</div></div><div class="seg seg-para" id="seg-an3.155:6.6"><div class="vi-line"><span class="seg-id">an3.155:6.6</span> Phẩm Cát Tường (Maṅgalavagga) là phẩm thứ năm.</div><div class="pali-line">Maṅgalavaggo pañcamo.</div></div><div class="seg seg-para" id="seg-an3.155:7.0"><div class="vi-line"><span class="seg-id">an3.155:7.0</span> Kệ tóm tắt phẩm này:</div><div class="pali-line">Tassuddānaṁ</div></div><div class="seg seg-verse" id="seg-an3.155:7.1"><div class="vi-line"><span class="seg-id">an3.155:7.1</span> Bất Thiện cùng với Có Lỗi,</div><div class="pali-line">Akusalañca sāvajjaṁ,</div></div><div class="seg seg-verse" id="seg-an3.155:7.2"><div class="vi-line"><span class="seg-id">an3.155:7.2</span> Bất Chính với Bất Tịnh;</div><div class="pali-line">visamāsucinā saha;</div></div><div class="seg seg-verse" id="seg-an3.155:7.3"><div class="vi-line"><span class="seg-id">an3.155:7.3</span> bốn kinh Tổn Hại, Kính Lễ,</div><div class="pali-line">Caturo khatā vandanā,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-an3.155:7.4"><div class="vi-line"><span class="seg-id">an3.155:7.4</span> và Buổi Sáng, gồm mười kinh ấy.</div><div class="pali-line">pubbaṇhena ca te dasāti.</div></div><div class="seg seg-para" id="seg-an3.155:7.5"><div class="vi-line"><span class="seg-id">an3.155:7.5</span> Phần năm mươi thứ ba (Tatiyo paṇṇāsako) hoàn tất.</div><div class="pali-line">Tatiyo paṇṇāsako samatto.</div><div class="diff-note"><strong>Đối chiếu (an3.155:7.5):</strong> Ghi chú đối chiếu: Phục hồi dòng kết phẩm &#x27;Maṅgalavaggo pañcamo.&#x27; (6.6), trọn bài kệ tóm tắt &#x27;Tassuddānaṁ&#x27; (7.0–7.4) bị HTMC lược bỏ, và hài hòa câu kết &#x27;Tatiyo paṇṇāsako samatto.&#x27; thành &#x27;Phần năm mươi thứ ba (Tatiyo paṇṇāsako) hoàn tất.&#x27; theo đúng chuẩn an3.102:5.5.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP1_CHUONG_1_3.html">Mục lục</a> · <a class="nav-link" href="an3.154_Song_Ngu_Pali_Viet.html">&larr; AN 3.154</a> · <a class="nav-link" href="an3.156-162_Song_Ngu_Pali_Viet.html">AN 3.156–162 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>3.155. Buổi Sáng Tốt Ðẹp</h2><p>- **Mã kinh:** `AN 3.155` (*Pubbaṇhasutta*)<br>- **Bộ kinh:** Tăng Chi Bộ Kinh (*Aṅguttaranikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** AN 3 — Tikanipāta<br>- **Phẩm / Chương:** XV. Phẩm Cát Tường<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [AN 3.155 — *Pubbaṇhasutta*](../../../Pali_Goc/Markdown_AI/04_Tang_Chi_Bo_AN/AN03/an3.155_Pubbanhasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/an3.155/vi/minh_chau](https://suttacentral.net/an3.155/vi/minh_chau)</p><p>---</p><p>—Các loại hữu tình nào, này các Tỷ-kheo, vào buổi sáng, thân làm việc thiện, nói lời nói thiện, ý nghĩ điều thiện, các loài hữu tình ấy, này các Tỷ-kheo, có một buổi sáng tốt đẹp. Các loại hữu tình nào, này các Tỷ-kheo, vào buổi trưa, thân làm việc thiện, nói lời nói thiện, ý nghĩ điều thiện, các loài hữu tình ấy, này các Tỷ-kheo, có một buổi trưa tốt đẹp. Các loại hữu tình nào, này các Tỷ-kheo, vào buổi chiều, thân làm việc thiện, nói lời nói thiện, ý nghĩ điều thiện, các loài hữu tình ấy, này các Tỷ-kheo, có một buổi chiều tốt đẹp.</p><p>&gt; Vầng sao lành, điều lành<br>&gt; Rạng đông lành, dậy lành<br>&gt; Sát-na lành, thời lành<br>&gt; Cúng dường bậc Phạm hạnh<br>&gt; Thân nghiệp chánh, lời chánh<br>&gt; Ý nghiệp chánh, nguyện chánh<br>&gt; Làm các điều chơn chánh<br>&gt; Thì được lợi an lạc<br>&gt; Lớn mạnh trong Phật giáo<br>&gt; Hãy không bệnh an lạc<br>&gt; Cùng tất cả bà con.</p><p>---</p><p>&gt; Bộ kinh nầy được Hòa thượng Thích Minh Châu dịch từ tạng Pali sang Việt ngữ năm 1976–1977, và được Viện Phật Học Vạn Hạnh, Sài Gòn, ấn hành năm 1980–1981. Trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được hiệu đính thành 4 tập và tái bản năm 1996, qua số thứ tự 21, 22, 23, và 24.</p><p>&gt; These texts have been used with the kind permission of the webmaster of [http://www.budsas.net/](http://www.budsas.net/)</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

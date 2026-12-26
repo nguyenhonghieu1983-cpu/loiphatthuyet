@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN 3.130 — Kinh Anuruddha Thứ Hai (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>AN 3.130 · Kinh Anuruddha Thứ Hai</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP1_CHUONG_1_3.html">Mục lục</a> · <a class="nav-link" href="an3.129_Song_Ngu_Pali_Viet.html">&larr; AN 3.129</a> · <a class="nav-link" href="an3.131_Song_Ngu_Pali_Viet.html">AN 3.131 &rarr;</a></div>
+    <h1 class="doc-title">AN 3.130 — Kinh Anuruddha Thứ Hai</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Dutiyaanuruddhasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 1–3 (Ekaka–Tika Nipāta) — Chương Ba Pháp (Tikanipāta) — Phẩm 13: Phẩm Kusinārā (Kusināravagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 20 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-an3.130:0.1"><div class="vi-line"><span class="seg-id">an3.130:0.1</span> Tăng Chi Bộ Kinh 3.130</div><div class="pali-line">Aṅguttara Nikāya 3.130</div></div><div class="seg seg-para" id="seg-an3.130:0.2"><div class="vi-line"><span class="seg-id">an3.130:0.2</span> 13. Phẩm Kusinārā</div><div class="pali-line">13. Kusināravagga</div></div><div class="seg seg-h1" id="seg-an3.130:0.3"><div class="vi-line"><span class="seg-id">an3.130:0.3</span> Kinh Anuruddha Thứ Hai</div><div class="pali-line">Dutiyaanuruddhasutta</div><div class="diff-note"><strong>Đối chiếu (an3.130:0.3):</strong> Ghi chú đối chiếu: Giữ nguyên dấu phụ &#x27;Dutiyaanuruddhasutta&#x27; / &#x27;Anuruddha&#x27;; chuẩn hóa &#x27;Sāriputta&#x27; thành &#x27;Xá-lợi-phất&#x27; (HTMC ghi &#x27;Sàriputta&#x27;) và &#x27;āvuso sāriputta&#x27; thành &#x27;Này Hiền giả Xá-lợi-phất&#x27;.</div></div><div class="seg seg-para" id="seg-an3.130:1.1"><div class="vi-line"><span class="seg-id">an3.130:1.1</span> Rồi Tôn giả Anuruddha đi đến chỗ Tôn giả Xá-lợi-phất ở; sau khi đến, nói lên lời chào hỏi thân hữu với Tôn giả Xá-lợi-phất.</div><div class="pali-line">Atha kho āyasmā anuruddho yenāyasmā sāriputto tenupasaṅkami; upasaṅkamitvā āyasmatā sāriputtena saddhiṁ sammodi.</div></div><div class="seg seg-para" id="seg-an3.130:1.2"><div class="vi-line"><span class="seg-id">an3.130:1.2</span> Sau khi trao đổi những lời chào hỏi thân hữu, đáng ghi nhớ, vị ấy ngồi xuống một bên. Ngồi xuống một bên, Tôn giả Anuruddha nói với Tôn giả Xá-lợi-phất:</div><div class="pali-line">Sammodanīyaṁ kathaṁ sāraṇīyaṁ vītisāretvā ekamantaṁ nisīdi. Ekamantaṁ nisinno kho āyasmā anuruddho āyasmantaṁ sāriputtaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-an3.130:1.3"><div class="vi-line"><span class="seg-id">an3.130:1.3</span> “Này Hiền giả Xá-lợi-phất, ở đây với thiên nhãn thanh tịnh siêu nhân, tôi quan sát một ngàn thế giới.</div><div class="pali-line">“idhāhaṁ, āvuso sāriputta, dibbena cakkhunā visuddhena atikkantamānusakena sahassaṁ lokaṁ olokemi.</div><div class="phil-note"><strong>Ngữ văn học (an3.130:1.3):</strong> Khóa chính xác sahassaṁ lokaṁ = &#x27;một ngàn thế giới&#x27; (1.000, không có tiền tố dasa-, khác dasasahassī 10.000). Ghi nhận biến thể MS &#x27;volokemī&#x27; tại 2.2 (dạng của olokemi). Sửa lỗi nghiêm trọng của HTMC ở 1.4 và 2.4 (&#x27;tâm&#x27;) về đúng &#x27;thân được khinh an&#x27; (passaddho kāyo); tinh chỉnh asallīnaṁ (&#x27;không thối nhụt&#x27;) và asammuṭṭhā (&#x27;không quên lãng&#x27;, khớp mn100_b02).</div><div class="diff-note"><strong>Đối chiếu (an3.130:1.3):</strong> Ghi chú đối chiếu: Khóa chính xác &#x27;sahassaṁ lokaṁ&#x27; = &#x27;một ngàn thế giới&#x27; (1.000, không nhầm 10.000). Sửa lỗi đánh máy &#x27;siêu nhiên&#x27; ở HTMC 1.3 thành &#x27;siêu nhân&#x27; (atikkantamānusakena).</div></div><div class="seg seg-para" id="seg-an3.130:1.4"><div class="vi-line"><span class="seg-id">an3.130:1.4</span> Tinh tấn của tôi được khơi dậy, không thối nhụt; niệm được thiết lập, không quên lãng; thân được khinh an, không bị kích động; tâm được định tĩnh, nhất tâm.</div><div class="pali-line">Āraddhaṁ kho pana me vīriyaṁ asallīnaṁ, upaṭṭhitā sati asammuṭṭhā, passaddho kāyo asāraddho, samāhitaṁ cittaṁ ekaggaṁ.</div><div class="diff-note"><strong>Đối chiếu (an3.130:1.4):</strong> Ghi chú đối chiếu: Sửa lỗi nghiêm trọng của HTMC ở an3.130:1.4 và 2.4: MS ghi &#x27;passaddho kāyo asāraddho&#x27; (&#x27;thân được khinh an, không bị kích động&#x27;), HTMC dịch nhầm &#x27;kāyo&#x27; thành &#x27;tâm&#x27;.</div></div><div class="seg seg-para" id="seg-an3.130:1.5"><div class="vi-line"><span class="seg-id">an3.130:1.5</span> Thế nhưng tâm của tôi vẫn chưa nhờ không chấp thủ mà được giải thoát khỏi các lậu hoặc.”</div><div class="pali-line">Atha ca pana me nānupādāya āsavehi cittaṁ vimuccatī”ti.</div><div class="phil-note"><strong>Ngữ văn học (an3.130:1.5):</strong> Đưa &#x27;nhờ không chấp thủ&#x27; lên ngay sau &#x27;chưa&#x27; tại 1.5 và 2.6 để khóa phạm vi phủ định na. Chuẩn hóa &#x27;ngã mạn&#x27; cho māna (2.2, 15/8 toàn kho) và dấu phẩy ngoài ngoặc đơn đóng &#x27;’,&#x27; (2.2, 2.4, 2.6; đa số 2.639/261 toàn kho, 65/13 AN 3). Khóa chặt amanasikaritvā = &#x27;không tác ý đến&#x27; (tránh lẫn tùy niệm) và amatāya dhātuyā = &#x27;giới bất tử&#x27; (2.7, 3.1).</div></div><div class="seg seg-para" id="seg-an3.130:2.1"><div class="vi-line"><span class="seg-id">an3.130:2.1</span> “Này Hiền giả Anuruddha, điều mà Hiền giả nghĩ như sau:</div><div class="pali-line">“Yaṁ kho te, āvuso anuruddha, evaṁ hoti:</div></div><div class="seg seg-para" id="seg-an3.130:2.2"><div class="vi-line"><span class="seg-id">an3.130:2.2</span> ‘Với thiên nhãn thanh tịnh siêu nhân, tôi quan sát một ngàn thế giới’, điều này thuộc về ngã mạn nơi Hiền giả.</div><div class="pali-line">‘ahaṁ dibbena cakkhunā visuddhena atikkantamānusakena sahassaṁ lokaṁ volokemī’ti, idaṁ te mānasmiṁ.</div><div class="diff-note"><strong>Đối chiếu (an3.130:2.2):</strong> Ghi chú đối chiếu: MS ghi &#x27;volokemī&#x27; (dạng khác của &#x27;olokemi&#x27; = quan sát). Tại an3.130:2.7 và 3.1 khóa chặt &#x27;amanasikaritvā&#x27; = &#x27;không tác ý đến&#x27; (tránh lẫn tùy niệm) và &#x27;amatāya dhātuyā&#x27; = &#x27;giới bất tử&#x27;; an3.130:3.2 giữ cấu trúc gạch ngang dài MS, dùng &#x27;chân chánh&#x27; (thay &#x27;chơn chánh&#x27;), sửa lỗi &#x27;môt&#x27; của HTMC; 3.4 dùng &#x27;A-la-hán&#x27; có gạch nối.</div></div><div class="seg seg-para" id="seg-an3.130:2.3"><div class="vi-line"><span class="seg-id">an3.130:2.3</span> Và này Hiền giả Anuruddha, điều mà Hiền giả nghĩ như sau:</div><div class="pali-line">Yampi te, āvuso anuruddha, evaṁ hoti:</div></div><div class="seg seg-para" id="seg-an3.130:2.4"><div class="vi-line"><span class="seg-id">an3.130:2.4</span> ‘Tinh tấn của tôi được khơi dậy, không thối nhụt; niệm được thiết lập, không quên lãng; thân được khinh an, không bị kích động; tâm được định tĩnh, nhất tâm’, điều này thuộc về trạo cử nơi Hiền giả.</div><div class="pali-line">‘āraddhaṁ kho pana me vīriyaṁ asallīnaṁ, upaṭṭhitā sati asammuṭṭhā, passaddho kāyo asāraddho, samāhitaṁ cittaṁ ekaggan’ti, idaṁ te uddhaccasmiṁ.</div></div><div class="seg seg-para" id="seg-an3.130:2.5"><div class="vi-line"><span class="seg-id">an3.130:2.5</span> Và này Hiền giả Anuruddha, điều mà Hiền giả nghĩ như sau:</div><div class="pali-line">Yampi te, āvuso anuruddha, evaṁ hoti:</div></div><div class="seg seg-para" id="seg-an3.130:2.6"><div class="vi-line"><span class="seg-id">an3.130:2.6</span> ‘Thế nhưng tâm của tôi vẫn chưa nhờ không chấp thủ mà được giải thoát khỏi các lậu hoặc’, điều này thuộc về hối quá nơi Hiền giả.</div><div class="pali-line">‘atha ca pana me nānupādāya āsavehi cittaṁ vimuccatī’ti, idaṁ te kukkuccasmiṁ.</div></div><div class="seg seg-para" id="seg-an3.130:2.7"><div class="vi-line"><span class="seg-id">an3.130:2.7</span> Lành thay nếu Tôn giả Anuruddha từ bỏ ba pháp này, không tác ý đến ba pháp này, và hướng tâm đến giới bất tử.”</div><div class="pali-line">Sādhu vatāyasmā anuruddho ime tayo dhamme pahāya, ime tayo dhamme amanasikaritvā amatāya dhātuyā cittaṁ upasaṁharatū”ti.</div></div><div class="seg seg-para" id="seg-an3.130:3.1"><div class="vi-line"><span class="seg-id">an3.130:3.1</span> Rồi một thời gian sau, Tôn giả Anuruddha từ bỏ ba pháp này, không tác ý đến ba pháp này, và hướng tâm đến giới bất tử.</div><div class="pali-line">Atha kho āyasmā anuruddho aparena samayena ime tayo dhamme pahāya, ime tayo dhamme amanasikaritvā amatāya dhātuyā cittaṁ upasaṁhari.</div></div><div class="seg seg-para" id="seg-an3.130:3.2"><div class="vi-line"><span class="seg-id">an3.130:3.2</span> Rồi Tôn giả Anuruddha sống độc cư, viễn ly, không phóng dật, nhiệt tâm, tinh cần, chẳng bao lâu—điều vô thượng mà vì đó các thiện nam tử chân chánh xuất gia, từ bỏ gia đình, sống không gia đình—đã tự mình với thắng trí chứng ngộ, chứng đạt và an trú cứu cánh của Phạm hạnh ngay trong hiện tại.</div><div class="pali-line">Atha kho āyasmā anuruddho eko vūpakaṭṭho appamatto ātāpī pahitatto viharanto nacirasseva—yassatthāya kulaputtā sammadeva agārasmā anagāriyaṁ pabbajanti, tadanuttaraṁ—brahmacariyapariyosānaṁ diṭṭheva dhamme sayaṁ abhiññā sacchikatvā upasampajja vihāsi.</div><div class="phil-note"><strong>Ngữ văn học (an3.130:3.2):</strong> Bảo toàn cặp dấu gạch ngang dài theo đúng nguyên bản MS (1 cặp), sắp xếp lại mệnh đề phụ (&#x27;điều vô thượng mà vì đó...&#x27;) để hiển lộ yassatthāya và tadanuttaraṁ, đặt &#x27;ngay trong hiện tại&#x27; (diṭṭheva dhamme) sau tân ngữ &#x27;cứu cánh của Phạm hạnh&#x27;. Giữ &#x27;chân chánh&#x27; (sammadeva) và &#x27;A-la-hán&#x27; có gạch nối ở 3.4.</div></div><div class="seg seg-para" id="seg-an3.130:3.3"><div class="vi-line"><span class="seg-id">an3.130:3.3</span> Vị ấy thắng tri: “Sinh đã tận, Phạm hạnh đã thành, việc nên làm đã làm, không còn trở lại trạng thái này nữa.”</div><div class="pali-line">“Khīṇā jāti, vusitaṁ brahmacariyaṁ, kataṁ karaṇīyaṁ, nāparaṁ itthattāyā”ti abbhaññāsi.</div></div><div class="seg seg-para" id="seg-an3.130:3.4"><div class="vi-line"><span class="seg-id">an3.130:3.4</span> Và Tôn giả Anuruddha đã trở thành một trong các bậc A-la-hán.</div><div class="pali-line">Aññataro ca panāyasmā anuruddho arahataṁ ahosīti.</div></div><div class="seg seg-para" id="seg-an3.130:3.5"><div class="vi-line"><span class="seg-id">an3.130:3.5</span> Thứ tám.</div><div class="pali-line">Aṭṭhamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP1_CHUONG_1_3.html">Mục lục</a> · <a class="nav-link" href="an3.129_Song_Ngu_Pali_Viet.html">&larr; AN 3.129</a> · <a class="nav-link" href="an3.131_Song_Ngu_Pali_Viet.html">AN 3.131 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>3.130. Anuruddha (2)</h2><p>- **Mã kinh:** `AN 3.130` (*Dutiyaanuruddhasutta*)<br>- **Bộ kinh:** Tăng Chi Bộ Kinh (*Aṅguttaranikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** AN 3 — Tikanipāta<br>- **Phẩm / Chương:** XIII. Phẩm Kusinàra<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [AN 3.130 — *Dutiyaanuruddhasutta*](../../../Pali_Goc/Markdown_AI/04_Tang_Chi_Bo_AN/AN03/an3.130_Dutiyaanuruddhasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/an3.130/vi/minh_chau](https://suttacentral.net/an3.130/vi/minh_chau)</p><p>---</p><p>`[TTC 1]` Rồi Tôn giả Anuruddha đi đến Tôn giả Sàriputta, sau khi đến, nói lên với Tôn giả Sàriputta những lời chào đón hỏi thăm thân hữu rồi ngồi xuống một bên. Ngồi xuống một bên, Tôn giả Anuruddha nói với Tôn giả Sàriputta:</p><p>—Thưa Tôn giả Sàriputta, với thiên nhãn thanh tịnh siêu nhiên, tôi có thể nhìn một ngàn thế giới. Phấn chấn là tinh tấn của tôi; không có thụ động, niệm được an trú, không có thất niệm; tâm được khinh an, không có cuồng nhiệt; tâm được định tĩnh nhất tâm. Tuy vậy, tâm của tôi chưa được giải thoát khỏi các lậu hoặc, không có không chấp thủ.</p><p>`[TTC 2]` Này Hiền giả Anuruddha, Hiền giả suy nghĩ như sau: “Với thiên nhãn thanh tịnh siêu nhân, tôi có thể nhìn một ngàn thế giới”. Ðây là kiêu mạn của Hiền giả. Này Hiền giả Anuruddha, nếu Hiền giả suy nghĩ như sau: “Phấn chấn là tinh tấn của tôi; không có thụ động, niệm được an trú, không có thất niệm; tâm được khinh an, không có cuồng nhiệt; tâm được định tĩnh nhất tâm”, đây là trạo cử của Hiền giả. Này Hiền giả Anuruddha, Hiền giả suy nghĩ như sau: “Tuy vậy, tâm của tôi chưa được giải thoát khỏi các lậu hoặc, không có không chấp thủ”; đây là hối quá của Hiền giả. Lành thay, nếu Tôn giả Anuruddha đoạn trừ ba pháp này, không tác ý ba pháp này, hãy chú tâm vào giới bất tử.</p><p>`[TTC 3]` Rồi Tôn giả Anuruddha, sau môt thời gian, sau khi đoạn trừ ba pháp này, sau khi không tác ý ba pháp này, chú tâm vào giới bất tử. Rồi Tôn giả Anuruddha sống một mình, an tịnh, không phóng dật, nhiệt tâm, tinh cần, không bao lâu đạt được mục đích mà một thiện nam tử chơn chánh xuất gia, từ bỏ gia đình, sống không gia đình. Chính là vô thượng cứu cánh Phạm hạnh, ngay trong hiện tại, tự mình với thắng trí, sau khi chứng ngộ, chứng đạt, vị ấy an trú. Vị ấy chứng tri: “Sanh đã tận, Phạm hạnh đã thành, các việc nên làm đã làm, không còn trở lui trạng thái này nữa. Tôn giả Anuruddha trở thành một vị A-la-hán nữa.</p><p>---</p><p>&gt; Bộ kinh nầy được Hòa thượng Thích Minh Châu dịch từ tạng Pali sang Việt ngữ năm 1976–1977, và được Viện Phật Học Vạn Hạnh, Sài Gòn, ấn hành năm 1980–1981. Trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được hiệu đính thành 4 tập và tái bản năm 1996, qua số thứ tự 21, 22, 23, và 24.</p><p>&gt; These texts have been used with the kind permission of the webmaster of [http://www.budsas.net/](http://www.budsas.net/)</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

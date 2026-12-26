@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thag 10.5 — Kệ Trưởng Lão Kappa (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Thag 10.5 · Kệ Trưởng Lão Kappa</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THAG_TRUONG_LAO_TANG_KE.html">Mục lục</a> · <a class="nav-link" href="thag10.4_Song_Ngu_Pali_Viet.html">&larr; Thag 10.4</a> · <a class="nav-link" href="thag10.6_Song_Ngu_Pali_Viet.html">Thag 10.6 &rarr;</a></div>
+    <h1 class="doc-title">Thag 10.5 — Kệ Trưởng Lão Kappa</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Kappattheragāthā</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Trưởng Lão Tăng Kệ (Theragāthā) — Chương Mười Kệ (Dasakanipāta) — Phẩm Thứ Nhất (Paṭhamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 45 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-thag10.5:0.1"><div class="vi-line"><span class="seg-id">thag10.5:0.1</span> Trưởng Lão Tăng Kệ 10.5</div><div class="pali-line">Theragāthā 10.5</div></div><div class="seg seg-para" id="seg-thag10.5:0.2"><div class="vi-line"><span class="seg-id">thag10.5:0.2</span> Chương Mười Kệ</div><div class="pali-line">Dasakanipāta</div></div><div class="seg seg-para" id="seg-thag10.5:0.3"><div class="vi-line"><span class="seg-id">thag10.5:0.3</span> Phẩm Thứ Nhất</div><div class="pali-line">Paṭhamavagga</div></div><div class="seg seg-h1" id="seg-thag10.5:0.4"><div class="vi-line"><span class="seg-id">thag10.5:0.4</span> Kệ Trưởng Lão Kappa</div><div class="pali-line">Kappattheragāthā</div></div><div class="seg seg-verse" id="seg-thag10.5:1.1"><div class="vi-line"><span class="seg-id">thag10.5:1.1</span> “Đầy ắp đủ loại chất dơ bẩn,</div><div class="pali-line">“Nānākulamalasampuṇṇo,</div></div><div class="seg seg-verse" id="seg-thag10.5:1.2"><div class="vi-line"><span class="seg-id">thag10.5:1.2</span> là nguồn sinh khối phân to lớn;</div><div class="pali-line">mahāukkārasambhavo;</div></div><div class="seg seg-verse" id="seg-thag10.5:1.3"><div class="vi-line"><span class="seg-id">thag10.5:1.3</span> tựa như hố nước thải thối rữa,</div><div class="pali-line">Candanikaṁva paripakkaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag10.5:1.4"><div class="vi-line"><span class="seg-id">thag10.5:1.4</span> mụt nhọt lớn lao, vết thương lớn.</div><div class="pali-line">mahāgaṇḍo mahāvaṇo.</div></div><div class="seg seg-verse" id="seg-thag10.5:2.1"><div class="vi-line"><span class="seg-id">thag10.5:2.1</span> Chứa đầy những chất mủ và máu,</div><div class="pali-line">Pubbaruhirasampuṇṇo,</div></div><div class="seg seg-verse" id="seg-thag10.5:2.2"><div class="vi-line"><span class="seg-id">thag10.5:2.2</span> bị thấm đẫm bởi một hố phân;</div><div class="pali-line">gūthakūpena gāḷhito;</div></div><div class="seg seg-verse" id="seg-thag10.5:2.3"><div class="vi-line"><span class="seg-id">thag10.5:2.3</span> thân thể này rỉ chảy nước dịch,</div><div class="pali-line">Āpopaggharaṇo kāyo,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag10.5:2.4"><div class="vi-line"><span class="seg-id">thag10.5:2.4</span> luôn luôn tuôn trào chất hôi thối.</div><div class="pali-line">sadā sandati pūtikaṁ.</div></div><div class="seg seg-verse" id="seg-thag10.5:3.1"><div class="vi-line"><span class="seg-id">thag10.5:3.1</span> Kết buộc bằng sáu mươi gân lớn,</div><div class="pali-line">Saṭṭhikaṇḍarasambandho,</div><div class="diff-note"><strong>Đối chiếu (thag10.5:3.1):</strong> Ghi chú đối chiếu: Giữ đúng số học ‘sáu mươi’ (60) dây gân lớn.</div></div><div class="seg seg-verse" id="seg-thag10.5:3.2"><div class="vi-line"><span class="seg-id">thag10.5:3.2</span> tô trét bởi lớp vữa bằng thịt;</div><div class="pali-line">maṁsalepanalepito;</div></div><div class="seg seg-verse" id="seg-thag10.5:3.3"><div class="vi-line"><span class="seg-id">thag10.5:3.3</span> bọc kín trong chiếc áo bằng da,</div><div class="pali-line">Cammakañcukasannaddho,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag10.5:3.4"><div class="vi-line"><span class="seg-id">thag10.5:3.4</span> thân hôi thối này thật vô ích.</div><div class="pali-line">pūtikāyo niratthako.</div></div><div class="seg seg-verse" id="seg-thag10.5:4.1"><div class="vi-line"><span class="seg-id">thag10.5:4.1</span> Ghép nối từ tập hợp các xương,</div><div class="pali-line">Aṭṭhisaṅghātaghaṭito,</div></div><div class="seg seg-verse" id="seg-thag10.5:4.2"><div class="vi-line"><span class="seg-id">thag10.5:4.2</span> chằng buộc bằng những sợi dây gân;</div><div class="pali-line">nhārusuttanibandhano;</div></div><div class="seg seg-verse" id="seg-thag10.5:4.3"><div class="vi-line"><span class="seg-id">thag10.5:4.3</span> nhờ sự tụ hội của nhiều thứ,</div><div class="pali-line">Nekesaṁ saṅgatībhāvā,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag10.5:4.4"><div class="vi-line"><span class="seg-id">thag10.5:4.4</span> mà tạo nên đủ các oai nghi.</div><div class="pali-line">kappeti iriyāpathaṁ.</div></div><div class="seg seg-verse" id="seg-thag10.5:5.1"><div class="vi-line"><span class="seg-id">thag10.5:5.1</span> Chắc chắn tiến thẳng về cõi chết,</div><div class="pali-line">Dhuvappayāto maraṇāya,</div></div><div class="seg seg-verse" id="seg-thag10.5:5.2"><div class="vi-line"><span class="seg-id">thag10.5:5.2</span> gần ngay bên cạnh vị Tử Vương;</div><div class="pali-line">maccurājassa santike;</div></div><div class="seg seg-verse" id="seg-thag10.5:5.3"><div class="vi-line"><span class="seg-id">thag10.5:5.3</span> bỏ lại thân xác ngay chốn này,</div><div class="pali-line">Idheva chaḍḍayitvāna,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag10.5:5.4"><div class="vi-line"><span class="seg-id">thag10.5:5.4</span> con người đi theo chỗ mình muốn.</div><div class="pali-line">yenakāmaṅgamo naro.</div></div><div class="seg seg-verse" id="seg-thag10.5:6.1"><div class="vi-line"><span class="seg-id">thag10.5:6.1</span> Thân này bị vô minh che lấp,</div><div class="pali-line">Avijjāya nivuto kāyo,</div></div><div class="seg seg-verse" id="seg-thag10.5:6.2"><div class="vi-line"><span class="seg-id">thag10.5:6.2</span> bị trói chặt bởi bốn mối buộc;</div><div class="pali-line">catuganthena ganthito;</div><div class="diff-note"><strong>Đối chiếu (thag10.5:6.2):</strong> Ghi chú đối chiếu: Bản Indacanda lược số từ ‘bốn’ (chỉ ghi ‘các mối buộc thắt’). Bám MS dịch đủ ‘bốn mối buộc’ (catuganthena).</div></div><div class="seg seg-verse" id="seg-thag10.5:6.3"><div class="vi-line"><span class="seg-id">thag10.5:6.3</span> thân này chìm đắm trong dòng lũ,</div><div class="pali-line">Oghasaṁsīdano kāyo,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag10.5:6.4"><div class="vi-line"><span class="seg-id">thag10.5:6.4</span> bị phủ trùm trong lưới tùy miên.</div><div class="pali-line">anusayajālamotthato.</div></div><div class="seg seg-verse" id="seg-thag10.5:7.1"><div class="vi-line"><span class="seg-id">thag10.5:7.1</span> Bị buộc liền với năm triền cái,</div><div class="pali-line">Pañcanīvaraṇe yutto,</div></div><div class="seg seg-verse" id="seg-thag10.5:7.2"><div class="vi-line"><span class="seg-id">thag10.5:7.2</span> bị khốn đốn bởi những suy tầm;</div><div class="pali-line">vitakkena samappito;</div></div><div class="seg seg-verse" id="seg-thag10.5:7.3"><div class="vi-line"><span class="seg-id">thag10.5:7.3</span> bị cội rễ khát ái bám theo,</div><div class="pali-line">Taṇhāmūlenānugato,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag10.5:7.4"><div class="vi-line"><span class="seg-id">thag10.5:7.4</span> bị tấm màn si mê che phủ:</div><div class="pali-line">mohacchādanachādito.</div></div><div class="seg seg-verse" id="seg-thag10.5:8.1"><div class="vi-line"><span class="seg-id">thag10.5:8.1</span> thân này vận hành như thế đó,</div><div class="pali-line">Evāyaṁ vattate kāyo,</div></div><div class="seg seg-verse" id="seg-thag10.5:8.2"><div class="vi-line"><span class="seg-id">thag10.5:8.2</span> bị guồng máy của nghiệp thúc đẩy;</div><div class="pali-line">kammayantena yantito;</div><div class="diff-note"><strong>Đối chiếu (thag10.5:8.2):</strong> Ghi chú đối chiếu: Dịch ‘guồng máy của nghiệp’ để giữ trọn ẩn dụ cơ khí ‘yanta’ trong văn phong trang nghiêm cổ điển.</div></div><div class="seg seg-verse" id="seg-thag10.5:8.3"><div class="vi-line"><span class="seg-id">thag10.5:8.3</span> thành tựu cuối cùng hóa tiêu hoại,</div><div class="pali-line">Sampatti ca vipatyantā,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag10.5:8.4"><div class="vi-line"><span class="seg-id">thag10.5:8.4</span> phân lìa tan rã rồi hủy diệt.</div><div class="pali-line">nānābhāvo vipajjati.</div><div class="diff-note"><strong>Đối chiếu (thag10.5:8.4):</strong> Ghi chú đối chiếu: Bám nghĩa gốc MS/NCPED/Sujato (‘separation/disintegration’): ‘phân lìa tan rã rồi hủy diệt’, khác bản Indacanda hiểu là ‘(dầu) có bản thể khác biệt’.</div></div><div class="seg seg-verse" id="seg-thag10.5:9.1"><div class="vi-line"><span class="seg-id">thag10.5:9.1</span> Những ai chấp thân này là của mình,</div><div class="pali-line">Yemaṁ kāyaṁ mamāyanti,</div></div><div class="seg seg-verse" id="seg-thag10.5:9.2"><div class="vi-line"><span class="seg-id">thag10.5:9.2</span> kẻ phàm phu mù quáng, ngu si;</div><div class="pali-line">andhabālā puthujjanā;</div></div><div class="seg seg-verse" id="seg-thag10.5:9.3"><div class="vi-line"><span class="seg-id">thag10.5:9.3</span> làm tăng bãi tha ma kinh hoàng,</div><div class="pali-line">Vaḍḍhenti kaṭasiṁ ghoraṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag10.5:9.4"><div class="vi-line"><span class="seg-id">thag10.5:9.4</span> và nắm lấy cảnh giới tái sinh.</div><div class="pali-line">ādiyanti punabbhavaṁ.</div></div><div class="seg seg-verse" id="seg-thag10.5:10.1"><div class="vi-line"><span class="seg-id">thag10.5:10.1</span> Những ai xa lánh thân xác này,</div><div class="pali-line">Yemaṁ kāyaṁ vivajjenti,</div></div><div class="seg seg-verse" id="seg-thag10.5:10.2"><div class="vi-line"><span class="seg-id">thag10.5:10.2</span> như tránh con rắn dính đầy phân;</div><div class="pali-line">Gūthalittaṁva pannagaṁ;</div></div><div class="seg seg-verse" id="seg-thag10.5:10.3"><div class="vi-line"><span class="seg-id">thag10.5:10.3</span> tống xuất sạch gốc rễ hiện hữu,</div><div class="pali-line">Bhavamūlaṁ vamitvāna,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag10.5:10.4"><div class="vi-line"><span class="seg-id">thag10.5:10.4</span> không lậu hoặc, sẽ nhập Niết-bàn.”</div><div class="pali-line">Parinibbissantināsavā”ti.</div><div class="diff-note"><strong>Đối chiếu (thag10.5:10.4):</strong> Ghi chú đối chiếu: Giữ thì tương lai ‘sẽ nhập Niết-bàn’ và gạch nối chuẩn ‘Niết-bàn’ (Indacanda viết ‘Niết Bàn’ không gạch nối).</div></div><div class="seg seg-para" id="seg-thag10.5:10.5"><div class="vi-line"><span class="seg-id">thag10.5:10.5</span> … Trưởng lão Kappa ….</div><div class="pali-line">… Kappo thero ….</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THAG_TRUONG_LAO_TANG_KE.html">Mục lục</a> · <a class="nav-link" href="thag10.4_Song_Ngu_Pali_Viet.html">&larr; Thag 10.4</a> · <a class="nav-link" href="thag10.6_Song_Ngu_Pali_Viet.html">Thag 10.6 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>10.5. Kappa</h2><p>- **Mã kinh:** `THAG 10.5` (*Kappattheragāthā*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Trưởng Lão Tăng Kệ (Theragāthā)<br>- **Phẩm / Chương:** NHÓM MƯỜI<br>- **Dịch giả:** Bhikkhu Indacanda<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [THAG 10.5 — *Kappattheragāthā*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/08_Truong_Lao_Tang_Ke_thag/thag10.5_Kappattheragatha.md)<br>- **Nguồn gốc:** [https://suttacentral.net/thag10.5/vi/indacanda](https://suttacentral.net/thag10.5/vi/indacanda)</p><p>---</p><p>`[BJT 567]` “(Thân xác) được chứa đầy các vật ghê tởm khác loại, có nguồn xuất xứ là hầm phân lớn, tựa như ao nước bị tù đọng, mụt nhọt to, vết thương lớn.</p><p>`[BJT 568]` (Thân xác) được chứa đầy mủ và máu, được cưu mang bởi hố phẩn, có sự rò rỉ nước, thân xác luôn luôn tuôn trào chất hôi thối.</p><p>`[BJT 569]` (Thân xác) được buộc lại bằng sáu mươi dây chằng, được tô trét với sự tô trét bằng thịt, được buộc chặt với lớp áo bằng da, thân xác hôi thối là không có lợi ích.</p><p>`[BJT 570]` (Thân xác) được nối lại bằng sự nối nhau của những khúc xương, được buộc lại bằng những sợi chỉ gân, do sự tập hợp của nhiều thứ mà thân xác tạo ra sự cử động.</p><p>`[BJT 571]` (Thân xác) chắc chắn tiến đến sự chết, ở gần bên Thần Chết, sau khi từ bỏ (thân xác) ngay tại nơi ấy, con người ra đi theo ý muốn.</p><p>`[BJT 572]` Thân xác bị che lấp bởi vô minh, bị buộc lại bởi các mối buộc thắt, thân xác có sự chìm đắm trong cơn lũ, bị trùm lên bởi màng lưới ngủ ngầm.</p><p>`[BJT 573]` (Thân xác) bị gắn liền với năm sự che lấp, bị bận rộn với sự suy tầm, bị đeo đuổi bởi cội rễ tham ái, bị che đậy bởi sự che đậy của si mê.</p><p>`[BJT 574]` Thân xác này vận hành như vậy, bị thúc đẩy bởi động lực của nghiệp, và sự thành tựu có sự tiêu hoại là điểm kết thúc, (dầu) có bản thể khác biệt (nhưng) đều bị tiêu hoại.</p><p>`[BJT 575]` Những kẻ phàm phu nào, mù quáng, ngu dốt, cho rằng thân xác này là của tôi, (những kẻ ấy) làm phát triển cái nghĩa địa ghê rợn; chúng nắm lấy việc tái sanh.</p><p>`[BJT 576]` Những người nào tránh né thân xác này, tựa như tránh né con rắn bị lấm lem bởi phẩn, (những người ấy) sau khi ói mửa ra gốc rễ của hữu, thành tựu Niết Bàn, không còn lậu hoặc.”</p><p>Đại đức trưởng lão Kappa đã nói những lời kệ như thế.</p><p>**Kệ ngôn của trưởng lão Kappa.**</p><p>---</p><p>&gt; Translated by Bhikkhu Indacanda, 2011. Based on the Buddha Jayanthi edition of the Pali canon, as corrected by Bhikkhu Indacanda. Full text, translation, and notes are available at the translator’s website: http://tamtangpaliviet.net/.</p><p>&gt; Used by kind permission of the translator.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

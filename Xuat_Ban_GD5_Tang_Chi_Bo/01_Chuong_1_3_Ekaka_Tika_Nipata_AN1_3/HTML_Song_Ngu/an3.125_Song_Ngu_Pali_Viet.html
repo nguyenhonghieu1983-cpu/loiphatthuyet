@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN 3.125 — Kinh Điện Thờ Gotamaka (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>AN 3.125 · Kinh Điện Thờ Gotamaka</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP1_CHUONG_1_3.html">Mục lục</a> · <a class="nav-link" href="an3.124_Song_Ngu_Pali_Viet.html">&larr; AN 3.124</a> · <a class="nav-link" href="an3.126_Song_Ngu_Pali_Viet.html">AN 3.126 &rarr;</a></div>
+    <h1 class="doc-title">AN 3.125 — Kinh Điện Thờ Gotamaka</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Gotamakacetiyasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 1–3 (Ekaka–Tika Nipāta) — Chương Ba Pháp (Tikanipāta) — Phẩm 13: Phẩm Kusinārā (Kusināravagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 18 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-an3.125:0.1"><div class="vi-line"><span class="seg-id">an3.125:0.1</span> Tăng Chi Bộ Kinh 3.125</div><div class="pali-line">Aṅguttara Nikāya 3.125</div></div><div class="seg seg-para" id="seg-an3.125:0.2"><div class="vi-line"><span class="seg-id">an3.125:0.2</span> 13. Phẩm Kusinārā</div><div class="pali-line">13. Kusināravagga</div></div><div class="seg seg-h1" id="seg-an3.125:0.3"><div class="vi-line"><span class="seg-id">an3.125:0.3</span> Kinh Điện Thờ Gotamaka</div><div class="pali-line">Gotamakacetiyasutta</div><div class="diff-note"><strong>Đối chiếu (an3.125:0.3):</strong> Ghi chú đối chiếu: Hiệu đính &#x27;Kinh Điện Thờ Gotamaka&#x27; (HTMC rớt âm &#x27;-ka&#x27; thành &#x27;Gotama&#x27; và dính ký tự &#x27;Đ&#x27; U+00D0); an3.125:1.1 dùng &#x27;Tỳ-xá-ly&#x27; và &#x27;Gotamaka&#x27;.</div></div><div class="seg seg-para" id="seg-an3.125:1.1"><div class="vi-line"><span class="seg-id">an3.125:1.1</span> Một thời, Thế Tôn trú tại Tỳ-xá-ly, ở điện thờ Gotamaka.</div><div class="pali-line">Ekaṁ samayaṁ bhagavā vesāliyaṁ viharati gotamake cetiye.</div></div><div class="seg seg-para" id="seg-an3.125:1.2"><div class="vi-line"><span class="seg-id">an3.125:1.2</span> Tại đó, Thế Tôn gọi các Tỷ-kheo:</div><div class="pali-line">Tatra kho bhagavā bhikkhū āmantesi:</div></div><div class="seg seg-para" id="seg-an3.125:1.3"><div class="vi-line"><span class="seg-id">an3.125:1.3</span> “Này các Tỷ-kheo.”</div><div class="pali-line">“bhikkhavo”ti.</div></div><div class="seg seg-para" id="seg-an3.125:1.4"><div class="vi-line"><span class="seg-id">an3.125:1.4</span> “Bạch Thế Tôn,” các Tỷ-kheo ấy vâng đáp Thế Tôn.</div><div class="pali-line">“Bhadante”ti te bhikkhū bhagavato paccassosuṁ.</div></div><div class="seg seg-para" id="seg-an3.125:1.5"><div class="vi-line"><span class="seg-id">an3.125:1.5</span> Thế Tôn thuyết giảng như sau:</div><div class="pali-line">Bhagavā etadavoca:</div></div><div class="seg seg-para" id="seg-an3.125:2.1"><div class="vi-line"><span class="seg-id">an3.125:2.1</span> “Này các Tỷ-kheo, Ta thuyết Pháp với thắng trí, không phải không có thắng trí.</div><div class="pali-line">“Abhiññāyāhaṁ, bhikkhave, dhammaṁ desemi, no anabhiññāya.</div></div><div class="seg seg-para" id="seg-an3.125:2.2"><div class="vi-line"><span class="seg-id">an3.125:2.2</span> Này các Tỷ-kheo, Ta thuyết Pháp có nhân duyên, không phải không có nhân duyên.</div><div class="pali-line">Sanidānāhaṁ, bhikkhave, dhammaṁ desemi, no anidānaṁ.</div></div><div class="seg seg-para" id="seg-an3.125:2.3"><div class="vi-line"><span class="seg-id">an3.125:2.3</span> Này các Tỷ-kheo, Ta thuyết Pháp có sự hiển nghiệm, không phải không có sự hiển nghiệm.</div><div class="pali-line">Sappāṭihāriyāhaṁ, bhikkhave, dhammaṁ desemi, no appāṭihāriyaṁ.</div><div class="diff-note"><strong>Đối chiếu (an3.125:2.3):</strong> Ghi chú đối chiếu: Dịch &#x27;sappāṭihāriya&#x27; là &#x27;có sự hiển nghiệm&#x27; thay vì &#x27;thần thông&#x27; (iddhi) của HTMC; phục hồi đầy đủ các mệnh đề lặp tại an3.125:2.4.</div></div><div class="seg seg-para" id="seg-an3.125:2.4"><div class="vi-line"><span class="seg-id">an3.125:2.4</span> Vì vậy, này các Tỷ-kheo, khi Ta thuyết Pháp với thắng trí, không phải không có thắng trí; thuyết Pháp có nhân duyên, không phải không có nhân duyên; thuyết Pháp có sự hiển nghiệm, không phải không có sự hiển nghiệm, thì lời giáo giới của Ta cần phải được vâng theo, lời huấn dạy cần phải được thực hành.</div><div class="pali-line">Tassa mayhaṁ, bhikkhave, abhiññāya dhammaṁ desayato no anabhiññāya, sanidānaṁ dhammaṁ desayato no anidānaṁ, sappāṭihāriyaṁ dhammaṁ desayato no appāṭihāriyaṁ, karaṇīyo ovādo, karaṇīyā anusāsanī.</div><div class="phil-note"><strong>Ngữ văn học (an3.125:2.4):</strong> Giữ &#x27;thắng trí&#x27;, &#x27;nhân duyên&#x27; và &#x27;có sự hiển nghiệm&#x27; (tránh nhầm sappāṭihāriya sang iddhi = thần thông); ở 2.5 đổi &#x27;các Thầy&#x27; → &#x27;các ông&#x27; (679 lượt toàn kho, 29 lượt AN) để chuẩn xác ngôi Thế Tôn giáo giới đệ tử; ở 2.6 giữ đúng &#x27;Pháp được khéo thuyết&#x27; (bỏ chữ &#x27;được Thế Tôn&#x27; chêm thêm ngoài gốc).</div></div><div class="seg seg-para" id="seg-an3.125:2.5"><div class="vi-line"><span class="seg-id">an3.125:2.5</span> Và điều này thật vừa đủ cho các ông, này các Tỷ-kheo, để bằng lòng, vừa đủ để hoan hỷ, vừa đủ để hân hoan:</div><div class="pali-line">Alañca pana vo, bhikkhave, tuṭṭhiyā, alaṁ attamanatāya, alaṁ somanassāya:</div></div><div class="seg seg-para" id="seg-an3.125:2.6"><div class="vi-line"><span class="seg-id">an3.125:2.6</span> ‘Thế Tôn là bậc Chánh Đẳng Giác, Pháp được khéo thuyết, chúng Tăng khéo thực hành.’”</div><div class="pali-line">‘sammāsambuddho bhagavā, svākkhāto dhammo, suppaṭipanno saṅgho’”ti.</div><div class="diff-note"><strong>Đối chiếu (an3.125:2.6):</strong> Ghi chú đối chiếu: Giữ đúng &#x27;Pháp được khéo thuyết&#x27; (svākkhāto dhammo), bỏ chữ &#x27;được Thế Tôn&#x27; do HTMC tự chêm từ công thức lục niệm.</div></div><div class="seg seg-para" id="seg-an3.125:3.1"><div class="vi-line"><span class="seg-id">an3.125:3.1</span> Thế Tôn đã thuyết như vậy.</div><div class="pali-line">Idamavoca bhagavā.</div></div><div class="seg seg-para" id="seg-an3.125:3.2"><div class="vi-line"><span class="seg-id">an3.125:3.2</span> Các Tỷ-kheo ấy hoan hỷ, tín thọ lời Thế Tôn thuyết.</div><div class="pali-line">Attamanā te bhikkhū bhagavato bhāsitaṁ abhinandunti.</div></div><div class="seg seg-para" id="seg-an3.125:3.3"><div class="vi-line"><span class="seg-id">an3.125:3.3</span> Và khi lời giải thuyết này đang được nói lên, một ngàn thế giới đều rung động.</div><div class="pali-line">Imasmiñca pana veyyākaraṇasmiṁ bhaññamāne sahassī lokadhātu akampitthāti.</div><div class="phil-note"><strong>Ngữ văn học (an3.125:3.3):</strong> Nguyên bản Mahāsaṅgīti dùng sahassī (1.000, không có tiền tố dasa-), khác với dasasahassī lokadhātu (10.000) trong Từ điển chuẩn. Khóa cứng &#x27;một ngàn thế giới&#x27;.</div><div class="diff-note"><strong>Đối chiếu (an3.125:3.3):</strong> Ghi chú đối chiếu: Khóa chính xác &#x27;sahassī lokadhātu&#x27; = &#x27;một ngàn thế giới&#x27; (không nhầm với &#x27;dasasahassī&#x27; mười ngàn).</div></div><div class="seg seg-para" id="seg-an3.125:3.4"><div class="vi-line"><span class="seg-id">an3.125:3.4</span> Thứ ba.</div><div class="pali-line">Tatiyaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP1_CHUONG_1_3.html">Mục lục</a> · <a class="nav-link" href="an3.124_Song_Ngu_Pali_Viet.html">&larr; AN 3.124</a> · <a class="nav-link" href="an3.126_Song_Ngu_Pali_Viet.html">AN 3.126 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>3.125. Ðiện Thờ Gotama</h2><p>- **Mã kinh:** `AN 3.125` (*Gotamakacetiyasutta*)<br>- **Bộ kinh:** Tăng Chi Bộ Kinh (*Aṅguttaranikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** AN 3 — Tikanipāta<br>- **Phẩm / Chương:** XIII. Phẩm Kusinàra<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [AN 3.125 — *Gotamakacetiyasutta*](../../../Pali_Goc/Markdown_AI/04_Tang_Chi_Bo_AN/AN03/an3.125_Gotamakacetiyasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/an3.125/vi/minh_chau](https://suttacentral.net/an3.125/vi/minh_chau)</p><p>---</p><p>Một thời, Thế Tôn trú ở Vesàli, tại điện thờ Gotama. Tại đấy, Thế Tôn gọi các Tỷ-kheo:</p><p>—Này các Tỷ-kheo.</p><p>—Thưa vâng, bạch Thế Tôn.</p><p>Các Tỷ-kheo ấy vâng đáp Thế Tôn, Thế Tôn nói như sau:</p><p>—Này các Tỷ-kheo, Ta thuyết pháp với thắng trí, không phải với không thắng trí. Này các Tỷ-kheo, Ta thuyết pháp với nhân duyên, không phải với không nhân duyên. Này các Tỷ-kheo, Ta thuyết pháp với thần thông, không phải với không thần thông. Này các Tỷ-kheo, do vì Ta thuyết pháp có thắng trí, không phải với không thắng trí; do vì Ta thuyết pháp có nhân duyên, không phải không có nhân duyên; do vì Ta thuyết pháp có thần thông, không phải không có thần thông, nên giáo giới cần phải làm, giảng dạy cần phải làm.</p><p>Thật là vừa đủ, này các Tỷ-kheo, để các Thầy bằng lòng. Thật là vừa đủ để các Thầy hân hoan. Thật là vừa đủ để các Thầy hoan hỷ, Chánh Ðẳng Giác là Thế Tôn! Pháp được Thế Tôn khéo thuyết, khéo hành trì là chúng Tăng!</p><p>Thế Tôn thuyết giảng như vậy. Các Tỷ-kheo ấy hoan hỷ lời Thế Tôn giảng. Trong khi lời thuyết giảng này được nói lên, một ngàn thế giới đều rung động.</p><p>---</p><p>&gt; Bộ kinh nầy được Hòa thượng Thích Minh Châu dịch từ tạng Pali sang Việt ngữ năm 1976–1977, và được Viện Phật Học Vạn Hạnh, Sài Gòn, ấn hành năm 1980–1981. Trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được hiệu đính thành 4 tập và tái bản năm 1996, qua số thứ tự 21, 22, 23, và 24.</p><p>&gt; These texts have been used with the kind permission of the webmaster of [http://www.budsas.net/](http://www.budsas.net/)</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

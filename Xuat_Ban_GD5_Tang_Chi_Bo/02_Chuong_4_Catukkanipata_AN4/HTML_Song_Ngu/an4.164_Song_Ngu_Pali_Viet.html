@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN 4.164 — Kinh Kham Nhẫn Thứ Nhất (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>AN 4.164 · Kinh Kham Nhẫn Thứ Nhất</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP2_CHUONG_4.html">Mục lục</a> · <a class="nav-link" href="an4.163_Song_Ngu_Pali_Viet.html">&larr; AN 4.163</a> · <a class="nav-link" href="an4.165_Song_Ngu_Pali_Viet.html">AN 4.165 &rarr;</a></div>
+    <h1 class="doc-title">AN 4.164 — Kinh Kham Nhẫn Thứ Nhất</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Paṭhamakhamasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 4 (Catukkanipāta) — Chương Bốn Pháp (Catukkanipāta) — Phẩm 17: Phẩm Con Đường Thực Hành (Paṭipadāvagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 27 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-an4.164:0.1"><div class="vi-line"><span class="seg-id">an4.164:0.1</span> Tăng Chi Bộ 4.164</div><div class="pali-line">Aṅguttara Nikāya 4.164</div></div><div class="seg seg-para" id="seg-an4.164:0.2"><div class="vi-line"><span class="seg-id">an4.164:0.2</span> 17. Phẩm Con Đường Thực Hành</div><div class="pali-line">17. Paṭipadāvagga</div></div><div class="seg seg-h1" id="seg-an4.164:0.3"><div class="vi-line"><span class="seg-id">an4.164:0.3</span> Kinh Kham Nhẫn Thứ Nhất</div><div class="pali-line">Paṭhamakhamasutta</div></div><div class="seg seg-para" id="seg-an4.164:1.1"><div class="vi-line"><span class="seg-id">an4.164:1.1</span> “Này các Tỷ-kheo, có bốn con đường thực hành này.</div><div class="pali-line">“Catasso imā, bhikkhave, paṭipadā.</div></div><div class="seg seg-para" id="seg-an4.164:1.2"><div class="vi-line"><span class="seg-id">an4.164:1.2</span> Thế nào là bốn?</div><div class="pali-line">Katamā catasso?</div></div><div class="seg seg-para" id="seg-an4.164:1.3"><div class="vi-line"><span class="seg-id">an4.164:1.3</span> Con đường thực hành không kham nhẫn, con đường thực hành kham nhẫn, con đường thực hành điều phục, con đường thực hành an tịnh.</div><div class="pali-line">Akkhamā paṭipadā, khamā paṭipadā, damā paṭipadā, samā paṭipadā.</div><div class="diff-note"><strong>Đối chiếu (an4.164:1.3):</strong> Đối chiếu HT. Thích Minh Châu: Đạo hành không kham nhẫn, đạo hành kham nhẫn, đạo hành nhiếp phục, đạo hành an tịnh. — Dùng &#x27;điều phục&#x27; cho damā paṭipadā khớp canonical_tm (√dam = điều phục/taming) và &#x27;an tịnh&#x27; cho samā paṭipadā (đồng điệu với động từ sameti = &#x27;làm an tịnh&#x27; ở 4.2 và 165:5.2; canonical_tm ở chỗ khác dùng &#x27;tịch tịnh&#x27;).</div></div><div class="seg seg-para" id="seg-an4.164:1.4"><div class="vi-line"><span class="seg-id">an4.164:1.4</span> Và này các Tỷ-kheo, thế nào là con đường thực hành không kham nhẫn?</div><div class="pali-line">Katamā ca, bhikkhave, akkhamā paṭipadā?</div></div><div class="seg seg-para" id="seg-an4.164:1.5"><div class="vi-line"><span class="seg-id">an4.164:1.5</span> Ở đây, này các Tỷ-kheo, có người mắng nhiếc lại người mắng nhiếc, nổi giận lại người nổi giận, gây gổ lại người gây gổ.</div><div class="pali-line">Idha, bhikkhave, ekacco akkosantaṁ paccakkosati, rosantaṁ paṭirosati, bhaṇḍantaṁ paṭibhaṇḍati.</div><div class="diff-note"><strong>Đối chiếu (an4.164:1.5):</strong> Đối chiếu HT. Thích Minh Châu: chưởi mắng lại kẻ đã chưởi mắng, sân hận lại với kẻ đã sân hận, gây lộn lại với kẻ đã gây lộn (mục 3 đổi sang &#x27;nhiếc mắng&#x27;). — Tẩy từ phương ngữ &#x27;chưởi&#x27; của HTMC; đồng nhất từ vựng giữa 1.5 và 2.2 (HTMC đổi chưởi mắng → nhiếc mắng); dịch đúng nghĩa khởi động/trả đũa của rosantaṁ paṭirosati (&#x27;chọc giận&#x27;, EN Sujato: annoys) và bhaṇḍantaṁ paṭibhaṇḍati (&#x27;gây gổ&#x27;) theo canonical_tm.</div></div><div class="seg seg-para" id="seg-an4.164:1.6"><div class="vi-line"><span class="seg-id">an4.164:1.6</span> Này các Tỷ-kheo, đây gọi là con đường thực hành không kham nhẫn.</div><div class="pali-line">Ayaṁ vuccati, bhikkhave, akkhamā paṭipadā.</div></div><div class="seg seg-para" id="seg-an4.164:2.1"><div class="vi-line"><span class="seg-id">an4.164:2.1</span> Và này các Tỷ-kheo, thế nào là con đường thực hành kham nhẫn?</div><div class="pali-line">Katamā ca, bhikkhave, khamā paṭipadā?</div></div><div class="seg seg-para" id="seg-an4.164:2.2"><div class="vi-line"><span class="seg-id">an4.164:2.2</span> Ở đây, này các Tỷ-kheo, có người không mắng nhiếc lại người mắng nhiếc, không nổi giận lại người nổi giận, không gây gổ lại người gây gổ.</div><div class="pali-line">Idha, bhikkhave, ekacco akkosantaṁ na paccakkosati, rosantaṁ na paṭirosati, bhaṇḍantaṁ na paṭibhaṇḍati.</div></div><div class="seg seg-para" id="seg-an4.164:2.3"><div class="vi-line"><span class="seg-id">an4.164:2.3</span> Này các Tỷ-kheo, đây gọi là con đường thực hành kham nhẫn.</div><div class="pali-line">Ayaṁ vuccati, bhikkhave, khamā paṭipadā.</div></div><div class="seg seg-para" id="seg-an4.164:3.1"><div class="vi-line"><span class="seg-id">an4.164:3.1</span> Và này các Tỷ-kheo, thế nào là con đường thực hành điều phục?</div><div class="pali-line">Katamā ca, bhikkhave, damā paṭipadā?</div></div><div class="seg seg-para" id="seg-an4.164:3.2"><div class="vi-line"><span class="seg-id">an4.164:3.2</span> Ở đây, này các Tỷ-kheo, khi mắt thấy sắc, vị Tỷ-kheo không nắm giữ tướng chung, không nắm giữ tướng riêng;</div><div class="pali-line">Idha, bhikkhave, bhikkhu cakkhunā rūpaṁ disvā na nimittaggāhī hoti nānubyañjanaggāhī;</div></div><div class="seg seg-para" id="seg-an4.164:3.3"><div class="vi-line"><span class="seg-id">an4.164:3.3</span> do nguyên nhân nào mà nếu sống không thu thúc nhãn căn thì tham và ưu, các ác bất thiện pháp có thể tràn ngập vị ấy, vị ấy thực hành để thu thúc điều ấy; hộ trì nhãn căn; đạt đến sự thu thúc nơi nhãn căn.</div><div class="pali-line">yatvādhikaraṇamenaṁ cakkhundriyaṁ asaṁvutaṁ viharantaṁ abhijjhādomanassā pāpakā akusalā dhammā anvāssaveyyuṁ, tassa saṁvarāya paṭipajjati; rakkhati cakkhundriyaṁ; cakkhundriye saṁvaraṁ āpajjati.</div></div><div class="seg seg-para" id="seg-an4.164:3.4"><div class="vi-line"><span class="seg-id">an4.164:3.4</span> Khi tai nghe tiếng …</div><div class="pali-line">Sotena saddaṁ sutvā …</div></div><div class="seg seg-para" id="seg-an4.164:3.5"><div class="vi-line"><span class="seg-id">an4.164:3.5</span> khi mũi ngửi hương …</div><div class="pali-line">ghānena gandhaṁ ghāyitvā …</div></div><div class="seg seg-para" id="seg-an4.164:3.6"><div class="vi-line"><span class="seg-id">an4.164:3.6</span> khi lưỡi nếm vị …</div><div class="pali-line">jivhāya rasaṁ sāyitvā …</div></div><div class="seg seg-para" id="seg-an4.164:3.7"><div class="vi-line"><span class="seg-id">an4.164:3.7</span> khi thân xúc chạm xúc trần …</div><div class="pali-line">kāyena phoṭṭhabbaṁ phusitvā …</div></div><div class="seg seg-para" id="seg-an4.164:3.8"><div class="vi-line"><span class="seg-id">an4.164:3.8</span> khi ý nhận thức pháp, vị ấy không nắm giữ tướng chung, không nắm giữ tướng riêng;</div><div class="pali-line">manasā dhammaṁ viññāya na nimittaggāhī hoti nānubyañjanaggāhī;</div></div><div class="seg seg-para" id="seg-an4.164:3.9"><div class="vi-line"><span class="seg-id">an4.164:3.9</span> do nguyên nhân nào mà nếu sống không thu thúc ý căn thì tham và ưu, các ác bất thiện pháp có thể tràn ngập vị ấy, vị ấy thực hành để thu thúc điều ấy; hộ trì ý căn; đạt đến sự thu thúc nơi ý căn.</div><div class="pali-line">yatvādhikaraṇamenaṁ manindriyaṁ asaṁvutaṁ viharantaṁ abhijjhādomanassā pāpakā akusalā dhammā anvāssaveyyuṁ, tassa saṁvarāya paṭipajjati; rakkhati manindriyaṁ; manindriye saṁvaraṁ āpajjati.</div><div class="diff-note"><strong>Đối chiếu (an4.164:3.9):</strong> Đối chiếu HT. Thích Minh Châu: thọ trì ý căn, sống với sự chế ngự ý căn. — Sửa lỗi đánh máy &#x27;thọ trì ý căn&#x27; (đúng ra là &#x27;hộ trì&#x27; như câu nhãn căn ngay trước) trong HTMC an4.164:TTC4; dùng đúng cụm &#x27;tham và ưu&#x27; (abhijjhādomanassā, thay vì &#x27;tham ái, ưu bi&#x27; ở HTMC) và giữ nhất quán dấu chấm phẩy cuối 3.8 / chữ thường đầu 3.9 khớp Pāli và tm_matches.json.</div></div><div class="seg seg-para" id="seg-an4.164:3.10"><div class="vi-line"><span class="seg-id">an4.164:3.10</span> Này các Tỷ-kheo, đây gọi là con đường thực hành điều phục.</div><div class="pali-line">Ayaṁ vuccati, bhikkhave, damā paṭipadā.</div></div><div class="seg seg-para" id="seg-an4.164:4.1"><div class="vi-line"><span class="seg-id">an4.164:4.1</span> Và này các Tỷ-kheo, thế nào là con đường thực hành an tịnh?</div><div class="pali-line">Katamā ca, bhikkhave, samā paṭipadā?</div></div><div class="seg seg-para" id="seg-an4.164:4.2"><div class="vi-line"><span class="seg-id">an4.164:4.2</span> Ở đây, này các Tỷ-kheo, vị Tỷ-kheo không chấp nhận dục tầm đã sinh mà từ bỏ, trừ khử, làm an tịnh, chấm dứt, làm cho không còn hiện hữu; sân tầm đã sinh … hại tầm đã sinh … mỗi khi các ác bất thiện pháp sinh khởi, vị ấy đều không chấp nhận mà từ bỏ, trừ khử, làm an tịnh, chấm dứt, làm cho không còn hiện hữu.</div><div class="pali-line">Idha, bhikkhave, bhikkhu uppannaṁ kāmavitakkaṁ nādhivāseti pajahati vinodeti sameti byantīkaroti anabhāvaṁ gameti; uppannaṁ byāpādavitakkaṁ …pe… uppannaṁ vihiṁsāvitakkaṁ … uppannuppanne pāpake akusale dhamme nādhivāseti pajahati vinodeti sameti byantīkaroti anabhāvaṁ gameti.</div><div class="diff-note"><strong>Đối chiếu (an4.164:4.2):</strong> Đối chiếu HT. Thích Minh Châu: không có chấp nhận các pháp ác bất thiện tầm khởi lên, từ bỏ, tẩy sạch, làm cho an tịnh, chấm dứt, khiến đi đến không sinh hữu. — Ghi nhận biến thể hiếm có động từ thứ 5 &#x27;sameti&#x27; (&#x27;làm an tịnh&#x27;) trong chuỗi công thức ở AN 4.164–4.165 (phù hợp tên samā paṭipadā); bỏ chữ &#x27;tầm&#x27; HTMC thêm thừa ở mệnh đề cuối (MS chỉ có pāpake akusale dhamme); dịch rõ thể lặp distributive uppannuppanne (&#x27;mỗi khi ... sinh khởi&#x27;); chuẩn hóa &#x27;sinh hữu&#x27; → &#x27;làm cho không còn hiện hữu&#x27;.</div></div><div class="seg seg-para" id="seg-an4.164:4.3"><div class="vi-line"><span class="seg-id">an4.164:4.3</span> Này các Tỷ-kheo, đây gọi là con đường thực hành an tịnh.</div><div class="pali-line">Ayaṁ vuccati, bhikkhave, samā paṭipadā.</div></div><div class="seg seg-para" id="seg-an4.164:4.4"><div class="vi-line"><span class="seg-id">an4.164:4.4</span> Này các Tỷ-kheo, đây chính là bốn con đường thực hành.”</div><div class="pali-line">Imā kho, bhikkhave, catasso paṭipadā”ti.</div></div><div class="seg seg-para" id="seg-an4.164:4.5"><div class="vi-line"><span class="seg-id">an4.164:4.5</span> Thứ tư.</div><div class="pali-line">Catutthaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP2_CHUONG_4.html">Mục lục</a> · <a class="nav-link" href="an4.163_Song_Ngu_Pali_Viet.html">&larr; AN 4.163</a> · <a class="nav-link" href="an4.165_Song_Ngu_Pali_Viet.html">AN 4.165 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>4.164. Kham Nhẫn (1)</h2><p>- **Mã kinh:** `AN 4.164` (*Paṭhamakhamasutta*)<br>- **Bộ kinh:** Tăng Chi Bộ Kinh (*Aṅguttaranikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** AN 4 — Catukkanipāta<br>- **Phẩm / Chương:** XVII. Phẩm Ðạo Hành<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [AN 4.164 — *Paṭhamakhamasutta*](../../../Pali_Goc/Markdown_AI/04_Tang_Chi_Bo_AN/AN04/an4.164_Pathamakhamasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/an4.164/vi/minh_chau](https://suttacentral.net/an4.164/vi/minh_chau)</p><p>---</p><p>`[TTC 1]` —Này các Tỷ-kheo, có bốn đạo hành này. Thế nào là bốn?</p><p>Ðạo hành không kham nhẫn, đạo hành kham nhẫn, đạo hành nhiếp phục, đạo hành an tịnh.</p><p>`[TTC 2]` Và này các Tỷ-kheo, thế nào là đạo hành không kham nhẫn?</p><p>Ở đây, này các Tỷ-kheo, có hạng người chưởi mắng lại kẻ đã chưởi mắng, sân hận lại với kẻ đã sân hận, gây lộn lại với kẻ đã gây lộn. Này các Tỷ-kheo, đây gọi là đạo hành không kham nhẫn.</p><p>`[TTC 3]` Và này các Tỷ-kheo, thế nào là đạo hành kham nhẫn?</p><p>Ở đây, này các Tỷ-kheo, có hạng người không nhiếc mắng lại kẻ đã nhiếc mắng, không sân hận lại kẻ đã sân hận, không gây lộn lại với kẻ đã gây lộn. Này các Tỷ-kheo, đây gọi là đạo hành kham nhẫn.</p><p>`[TTC 4]` Và này các Tỷ-kheo, thế nào là đạo hành nhiếp phục?</p><p>Ở đây, này các Tỷ-kheo, Tỷ-kheo khi mắt thấy sắc, không nắm giữ tướng chung, không nắm giữ tướng riêng. Phàm do nhân duyên gì với nhãn căn này không được chế ngự, khiến cho tham ái, ưu bi, các ác bất thiện khởi lên, vị ấy chế ngự nguyên nhân ấy, hộ trì nhãn căn, sống với sự chế ngự nhãn căn. Khi tai nghe tiếng … khi mũi ngửi hương … khi lưỡi nếm vị … khi thân cảm xúc … khi ý biết pháp, không nắm giữ tướng chung, không nắm giữ tướng riêng. Phàm do nhân duyên gì ý căn này không được chế ngự, khiến cho tham ái, ưu bi, các ác bất thiện khởi lên, vị ấy chế ngự nguyên nhân ấy, thọ trì ý căn, sống với sự chế ngự ý căn. Này các Tỷ-kheo, đây gọi là đạo hành nhiếp phục.</p><p>`[TTC 5]` Và này các Tỷ-kheo, thế nào gọi là đạo hành an tịnh?</p><p>Ở đây, này các Tỷ-kheo, Tỷ-kheo không có chấp nhận dục tầm khởi lên, từ bỏ, tẩy sạch, làm cho an tịnh, chấm dứt, khiến đi đến không sanh hữu, không có chấp nhận sân tầm khởi lên … không có chấp nhận hại tầm khởi lên … không có chấp nhận các pháp ác bất thiện tầm khởi lên, từ bỏ, tẩy sạch, làm cho an tịnh, chấm dứt, khiến đi đến không sanh hữu. Này các Tỷ-kheo, đây gọi là đạo hành an tịnh.</p><p>Này các Tỷ-kheo, có bốn đạo hành này.</p><p>---</p><p>&gt; Bộ kinh nầy được Hòa thượng Thích Minh Châu dịch từ tạng Pali sang Việt ngữ năm 1976–1977, và được Viện Phật Học Vạn Hạnh, Sài Gòn, ấn hành năm 1980–1981. Trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được hiệu đính thành 4 tập và tái bản năm 1996, qua số thứ tự 21, 22, 23, và 24.</p><p>&gt; These texts have been used with the kind permission of the webmaster of [http://www.budsas.net/](http://www.budsas.net/)</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

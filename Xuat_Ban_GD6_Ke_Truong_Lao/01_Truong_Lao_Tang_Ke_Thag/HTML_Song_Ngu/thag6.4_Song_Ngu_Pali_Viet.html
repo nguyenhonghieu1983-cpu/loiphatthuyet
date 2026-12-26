@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thag 6.4 — Kệ Trưởng Lão Kulla (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Thag 6.4 · Kệ Trưởng Lão Kulla</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THAG_TRUONG_LAO_TANG_KE.html">Mục lục</a> · <a class="nav-link" href="thag6.3_Song_Ngu_Pali_Viet.html">&larr; Thag 6.3</a> · <a class="nav-link" href="thag6.5_Song_Ngu_Pali_Viet.html">Thag 6.5 &rarr;</a></div>
+    <h1 class="doc-title">Thag 6.4 — Kệ Trưởng Lão Kulla</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Kullattheragāthā</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Trưởng Lão Tăng Kệ (Theragāthā) — Chương Sáu Kệ (Chakkanipāta) — Phẩm Thứ Nhất (Paṭhamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 29 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-thag6.4:0.1"><div class="vi-line"><span class="seg-id">thag6.4:0.1</span> Trưởng Lão Tăng Kệ 6.4</div><div class="pali-line">Theragāthā 6.4</div></div><div class="seg seg-para" id="seg-thag6.4:0.2"><div class="vi-line"><span class="seg-id">thag6.4:0.2</span> Chương Sáu Kệ</div><div class="pali-line">Chakkanipāta</div></div><div class="seg seg-para" id="seg-thag6.4:0.3"><div class="vi-line"><span class="seg-id">thag6.4:0.3</span> Phẩm Thứ Nhất</div><div class="pali-line">Paṭhamavagga</div></div><div class="seg seg-h1" id="seg-thag6.4:0.4"><div class="vi-line"><span class="seg-id">thag6.4:0.4</span> Kệ Trưởng Lão Kulla</div><div class="pali-line">Kullattheragāthā</div></div><div class="seg seg-verse" id="seg-thag6.4:1.1"><div class="vi-line"><span class="seg-id">thag6.4:1.1</span> “Kulla đi đến bãi tha ma,</div><div class="pali-line">“Kullo sivathikaṁ gantvā,</div><div class="diff-note"><strong>Đối chiếu (thag6.4:1.1):</strong> Ghi chú đối chiếu: Khử đồng âm sai của dict_lookup: Kullo là danh từ riêng của Trưởng lão Kulla, không phải &#x27;chiếc bè&#x27;.</div></div><div class="seg seg-verse" id="seg-thag6.4:1.2"><div class="vi-line"><span class="seg-id">thag6.4:1.2</span> thấy xác người nữ bị bỏ rơi;</div><div class="pali-line">addasa itthimujjhitaṁ;</div></div><div class="seg seg-verse" id="seg-thag6.4:1.3"><div class="vi-line"><span class="seg-id">thag6.4:1.3</span> bị quăng bỏ ở nơi nghĩa địa,</div><div class="pali-line">Apaviddhaṁ susānasmiṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag6.4:1.4"><div class="vi-line"><span class="seg-id">thag6.4:1.4</span> đầy những giòi bọ đang gặm nhấm.</div><div class="pali-line">khajjantiṁ kimihī phuṭaṁ.</div></div><div class="seg seg-verse" id="seg-thag6.4:2.1"><div class="vi-line"><span class="seg-id">thag6.4:2.1</span> Bệnh hoạn, bất tịnh và hôi thối,</div><div class="pali-line">Āturaṁ asuciṁ pūtiṁ,</div></div><div class="seg seg-verse" id="seg-thag6.4:2.2"><div class="vi-line"><span class="seg-id">thag6.4:2.2</span> Kulla ơi, hãy xem xác thân này;</div><div class="pali-line">passa kulla samussayaṁ;</div><div class="diff-note"><strong>Đối chiếu (thag6.4:2.2):</strong> Ghi chú đối chiếu: Khử đồng âm sai của dict_lookup: passa là thức mệnh lệnh ngôi 2 số ít của √dis/passati (hãy xem). Dịch samussaya là &#x27;xác thân&#x27; bám sát MS, không thi vị hóa thành &#x27;bag of bones&#x27;. Giữ nguyên cấu trúc ngoặc kép MS (mở 1.1, đóng 6.4, không chèn ngoặc kép lồng trong khổ 2 như Sujato).</div></div><div class="seg seg-verse" id="seg-thag6.4:2.3"><div class="vi-line"><span class="seg-id">thag6.4:2.3</span> đang ứa ra, đang rỉ chảy,</div><div class="pali-line">Uggharantaṁ paggharantaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag6.4:2.4"><div class="vi-line"><span class="seg-id">thag6.4:2.4</span> được những kẻ ngu si ưa thích.</div><div class="pali-line">bālānaṁ abhinanditaṁ.</div></div><div class="seg seg-verse" id="seg-thag6.4:3.1"><div class="vi-line"><span class="seg-id">thag6.4:3.1</span> Cầm lấy tấm gương soi của Pháp,</div><div class="pali-line">Dhammādāsaṁ gahetvāna,</div><div class="diff-note"><strong>Đối chiếu (thag6.4:3.1):</strong> Ghi chú đối chiếu: MS dùng dhamma (không phải saddhamma); tinh chỉnh &#x27;Chánh pháp&#x27; thành &#x27;Pháp&#x27; để phân biệt nhất quán với saddhamma (thag6.3).</div></div><div class="seg seg-verse" id="seg-thag6.4:3.2"><div class="vi-line"><span class="seg-id">thag6.4:3.2</span> để chứng đạt được tri kiến;</div><div class="pali-line">ñāṇadassanapattiyā;</div></div><div class="seg seg-verse" id="seg-thag6.4:3.3"><div class="vi-line"><span class="seg-id">thag6.4:3.3</span> tôi đã quán xét cái thân này,</div><div class="pali-line">Paccavekkhiṁ imaṁ kāyaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag6.4:3.4"><div class="vi-line"><span class="seg-id">thag6.4:3.4</span> trống rỗng cả bên trong lẫn ngoài.</div><div class="pali-line">tucchaṁ santarabāhiraṁ.</div></div><div class="seg seg-verse" id="seg-thag6.4:4.1"><div class="vi-line"><span class="seg-id">thag6.4:4.1</span> Đây thế nào, kia cũng thế ấy,</div><div class="pali-line">Yathā idaṁ tathā etaṁ,</div><div class="diff-note"><strong>Đối chiếu (thag6.4:4.1):</strong> Ghi chú đối chiếu: Bổ sung &#x27;cũng&#x27; ở 4.1 và thống nhất chữ thường sau dấu phẩy/chấm phẩy cho cả tám dòng 4.1–5.4 để tạo nhịp đối xứng 7 âm tiết tuyệt đối.</div></div><div class="seg seg-verse" id="seg-thag6.4:4.2"><div class="vi-line"><span class="seg-id">thag6.4:4.2</span> kia thế nào, đây cũng thế ấy;</div><div class="pali-line">yathā etaṁ tathā idaṁ;</div></div><div class="seg seg-verse" id="seg-thag6.4:4.3"><div class="vi-line"><span class="seg-id">thag6.4:4.3</span> dưới thế nào, trên cũng thế ấy,</div><div class="pali-line">Yathā adho tathā uddhaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag6.4:4.4"><div class="vi-line"><span class="seg-id">thag6.4:4.4</span> trên thế nào, dưới cũng thế ấy.</div><div class="pali-line">yathā uddhaṁ tathā adho.</div></div><div class="seg seg-verse" id="seg-thag6.4:5.1"><div class="vi-line"><span class="seg-id">thag6.4:5.1</span> Ngày thế nào, đêm cũng thế ấy,</div><div class="pali-line">Yathā divā tathā rattiṁ,</div></div><div class="seg seg-verse" id="seg-thag6.4:5.2"><div class="vi-line"><span class="seg-id">thag6.4:5.2</span> đêm thế nào, ngày cũng thế ấy;</div><div class="pali-line">yathā rattiṁ tathā divā;</div></div><div class="seg seg-verse" id="seg-thag6.4:5.3"><div class="vi-line"><span class="seg-id">thag6.4:5.3</span> trước thế nào, sau cũng thế ấy,</div><div class="pali-line">Yathā pure tathā pacchā,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag6.4:5.4"><div class="vi-line"><span class="seg-id">thag6.4:5.4</span> sau thế nào, trước cũng thế ấy.</div><div class="pali-line">yathā pacchā tathā pure.</div></div><div class="seg seg-verse" id="seg-thag6.4:6.1"><div class="vi-line"><span class="seg-id">thag6.4:6.1</span> Với dàn nhạc năm bộ,</div><div class="pali-line">Pañcaṅgikena turiyena,</div></div><div class="seg seg-verse" id="seg-thag6.4:6.2"><div class="vi-line"><span class="seg-id">thag6.4:6.2</span> không có niềm vui thích như thế;</div><div class="pali-line">Na ratī hoti tādisī;</div></div><div class="seg seg-verse" id="seg-thag6.4:6.3"><div class="vi-line"><span class="seg-id">thag6.4:6.3</span> như người có tâm thật chuyên nhất,</div><div class="pali-line">Yathā ekaggacittassa,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag6.4:6.4"><div class="vi-line"><span class="seg-id">thag6.4:6.4</span> thấy rõ Pháp bằng chánh minh sát.”</div><div class="pali-line">Sammā dhammaṁ vipassato”ti.</div></div><div class="seg seg-para" id="seg-thag6.4:6.5"><div class="vi-line"><span class="seg-id">thag6.4:6.5</span> … Trưởng lão Kulla ….</div><div class="pali-line">… Kullo thero ….</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THAG_TRUONG_LAO_TANG_KE.html">Mục lục</a> · <a class="nav-link" href="thag6.3_Song_Ngu_Pali_Viet.html">&larr; Thag 6.3</a> · <a class="nav-link" href="thag6.5_Song_Ngu_Pali_Viet.html">Thag 6.5 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>6.4. Kulla</h2><p>- **Mã kinh:** `THAG 6.4` (*Kullattheragāthā*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Trưởng Lão Tăng Kệ (Theragāthā)<br>- **Phẩm / Chương:** NHÓM SÁU<br>- **Dịch giả:** Bhikkhu Indacanda<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [THAG 6.4 — *Kullattheragāthā*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/08_Truong_Lao_Tang_Ke_thag/thag6.4_Kullattheragatha.md)<br>- **Nguồn gốc:** [https://suttacentral.net/thag6.4/vi/indacanda](https://suttacentral.net/thag6.4/vi/indacanda)</p><p>---</p><p>`[BJT 393]` “Sau khi đi đến bãi tha ma, Kulla tôi đã nhìn thấy (thây) người phụ nữ bị liệng bỏ, bị quăng ở nghĩa địa, đang bị gặm nhấm, lúc nhúc những dòi.</p><p>`[BJT 394]` Này Kulla, ngươi hãy nhìn thấy xác thân là bệnh hoạn, không trong sạch, hôi thối, đang tiết ra, đang rò rỉ, được những kẻ ngu thích thú.</p><p>`[BJT 395]` Sau khi cầm lấy cái gương soi Giáo Pháp, nhằm đạt được trí tuệ và sự hiểu biết, tôi đã quán xét thân này là rỗng không bên trong lẫn bên ngoài.</p><p>`[BJT 396]` Thân này thế nào, thân kia thế ấy; thân kia thế nào, thân này thế ấy. Phần dưới thế nào, phần trên thế ấy; phần trên thế nào, phần dưới thế ấy.</p><p>`[BJT 397]` Ban ngày thế nào, ban đêm thế ấy; ban đêm thế nào, ban ngày thế ấy. Trước đây thế nào, sau này thế ấy; sau này thế nào, trước đây thế ấy.</p><p>`[BJT 398]` Sự thích thú đối với nhạc cụ gồm năm loại là không được giống như (sự thích thú) của vị có tâm chuyên nhất đang nhìn thấy rõ Giáo Pháp một cách đúng đắn.”</p><p>Đại đức trưởng lão Kulla đã nói những lời kệ như thế.</p><p>**Kệ ngôn của trưởng lão Kulla.**</p><p>---</p><p>&gt; Translated by Bhikkhu Indacanda, 2011. Based on the Buddha Jayanthi edition of the Pali canon, as corrected by Bhikkhu Indacanda. Full text, translation, and notes are available at the translator’s website: http://tamtangpaliviet.net/.</p><p>&gt; Used by kind permission of the translator.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

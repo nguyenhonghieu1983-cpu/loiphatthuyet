@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thag 6.8 — Kệ Trưởng Lão Migajāla (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Thag 6.8 · Kệ Trưởng Lão Migajāla</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THAG_TRUONG_LAO_TANG_KE.html">Mục lục</a> · <a class="nav-link" href="thag6.7_Song_Ngu_Pali_Viet.html">&larr; Thag 6.7</a> · <a class="nav-link" href="thag6.9_Song_Ngu_Pali_Viet.html">Thag 6.9 &rarr;</a></div>
+    <h1 class="doc-title">Thag 6.8 — Kệ Trưởng Lão Migajāla</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Migajālattheragāthā</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Trưởng Lão Tăng Kệ (Theragāthā) — Chương Sáu Kệ (Chakkanipāta) — Phẩm Thứ Nhất (Paṭhamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 31 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-thag6.8:0.1"><div class="vi-line"><span class="seg-id">thag6.8:0.1</span> Trưởng Lão Tăng Kệ 6.8</div><div class="pali-line">Theragāthā 6.8</div></div><div class="seg seg-para" id="seg-thag6.8:0.2"><div class="vi-line"><span class="seg-id">thag6.8:0.2</span> Chương Sáu Kệ</div><div class="pali-line">Chakkanipāta</div></div><div class="seg seg-para" id="seg-thag6.8:0.3"><div class="vi-line"><span class="seg-id">thag6.8:0.3</span> Phẩm Thứ Nhất</div><div class="pali-line">Paṭhamavagga</div></div><div class="seg seg-h1" id="seg-thag6.8:0.4"><div class="vi-line"><span class="seg-id">thag6.8:0.4</span> Kệ Trưởng Lão Migajāla</div><div class="pali-line">Migajālattheragāthā</div></div><div class="seg seg-verse" id="seg-thag6.8:1.1"><div class="vi-line"><span class="seg-id">thag6.8:1.1</span> “Được khéo thuyết giảng bởi bậc Hữu Nhãn,</div><div class="pali-line">“Sudesito cakkhumatā,</div></div><div class="seg seg-verse" id="seg-thag6.8:1.2"><div class="vi-line"><span class="seg-id">thag6.8:1.2</span> Đức Phật, thân tộc của Mặt Trời;</div><div class="pali-line">buddhenādiccabandhunā;</div></div><div class="seg seg-verse" id="seg-thag6.8:1.3"><div class="vi-line"><span class="seg-id">thag6.8:1.3</span> vượt qua tất cả các kiết sử,</div><div class="pali-line">Sabbasaṁyojanātīto,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag6.8:1.4"><div class="vi-line"><span class="seg-id">thag6.8:1.4</span> tiêu diệt hết mọi vòng luân hồi.</div><div class="pali-line">sabbavaṭṭavināsano.</div></div><div class="seg seg-verse" id="seg-thag6.8:2.1"><div class="vi-line"><span class="seg-id">thag6.8:2.1</span> Dẫn thoát ra, giúp vượt qua dòng,</div><div class="pali-line">Niyyāniko uttaraṇo,</div></div><div class="seg seg-verse" id="seg-thag6.8:2.2"><div class="vi-line"><span class="seg-id">thag6.8:2.2</span> làm khô cạn cội rễ khát ái;</div><div class="pali-line">taṇhāmūlavisosano;</div></div><div class="seg seg-verse" id="seg-thag6.8:2.3"><div class="vi-line"><span class="seg-id">thag6.8:2.3</span> gốc rễ độc, nơi chốn hành quyết,</div><div class="pali-line">Visamūlaṁ āghātanaṁ,</div><div class="diff-note"><strong>Đối chiếu (thag6.8:2.3):</strong> Ghi chú đối chiếu: Khôi phục hình ảnh gốc của āghātanaṁ (nơi hành quyết / lò sát sinh / pháp trường) thay vì làm mờ nghĩa thành &#x27;sự hủy hoại&#x27;.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag6.8:2.4"><div class="vi-line"><span class="seg-id">thag6.8:2.4</span> chặt đứt rồi, đưa đến tịch diệt.</div><div class="pali-line">chetvā pāpeti nibbutiṁ.</div></div><div class="seg seg-verse" id="seg-thag6.8:3.1"><div class="vi-line"><span class="seg-id">thag6.8:3.1</span> Để đập vỡ cội rễ vô trí,</div><div class="pali-line">Aññāṇamūlabhedāya,</div></div><div class="seg seg-verse" id="seg-thag6.8:3.2"><div class="vi-line"><span class="seg-id">thag6.8:3.2</span> phá tan cỗ máy của các nghiệp;</div><div class="pali-line">kammayantavighāṭano;</div></div><div class="seg seg-verse" id="seg-thag6.8:3.3"><div class="vi-line"><span class="seg-id">thag6.8:3.3</span> trên sự chấp giữ các thức,</div><div class="pali-line">Viññāṇānaṁ pariggahe,</div><div class="diff-note"><strong>Đối chiếu (thag6.8:3.3):</strong> Ghi chú đối chiếu: Dùng chuẩn khóa cứng &#x27;thức&#x27; cho viññāṇa theo Hiến pháp v1.1.0-LOCKED, tránh lẫn với &#x27;nhận thức&#x27; (saññā).</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag6.8:3.4"><div class="vi-line"><span class="seg-id">thag6.8:3.4</span> giáng xuống tia sét của trí tuệ.</div><div class="pali-line">ñāṇavajiranipātano.</div></div><div class="seg seg-verse" id="seg-thag6.8:4.1"><div class="vi-line"><span class="seg-id">thag6.8:4.1</span> Làm cho biết rõ các cảm thọ,</div><div class="pali-line">Vedanānaṁ viññāpano,</div></div><div class="seg seg-verse" id="seg-thag6.8:4.2"><div class="vi-line"><span class="seg-id">thag6.8:4.2</span> giải thoát khỏi mọi sự chấp thủ;</div><div class="pali-line">upādānappamocano;</div></div><div class="seg seg-verse" id="seg-thag6.8:4.3"><div class="vi-line"><span class="seg-id">thag6.8:4.3</span> hữu tựa như hố than hồng,</div><div class="pali-line">Bhavaṁ aṅgārakāsuṁva,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag6.8:4.4"><div class="vi-line"><span class="seg-id">thag6.8:4.4</span> hằng quán sát bằng trí tuệ.</div><div class="pali-line">ñāṇena anupassano.</div></div><div class="seg seg-verse" id="seg-thag6.8:5.1"><div class="vi-line"><span class="seg-id">thag6.8:5.1</span> Vị lớn lao, vô cùng sâu thẳm,</div><div class="pali-line">Mahāraso sugambhīro,</div></div><div class="seg seg-verse" id="seg-thag6.8:5.2"><div class="vi-line"><span class="seg-id">thag6.8:5.2</span> ngăn chặn cả già và cái chết;</div><div class="pali-line">jarāmaccunivāraṇo;</div><div class="diff-note"><strong>Đối chiếu (thag6.8:5.2):</strong> Ghi chú đối chiếu: Hiệu đính lỗi dịch của bản EN Sujato (&#x27;birth&#x27; thay vì &#x27;old age&#x27;): nguyên bản MS ghi rõ jarā-maccu-nivāraṇo (già và chết), đồng thuận với Indacanda.</div></div><div class="seg seg-verse" id="seg-thag6.8:5.3"><div class="vi-line"><span class="seg-id">thag6.8:5.3</span> chính là Thánh đạo Tám ngành ấy,</div><div class="pali-line">Ariyo aṭṭhaṅgiko maggo,</div><div class="diff-note"><strong>Đối chiếu (thag6.8:5.3):</strong> Ghi chú đối chiếu: Khóa cứng thuật ngữ &#x27;Thánh đạo Tám ngành&#x27; theo Hiến pháp v1.1.0-LOCKED.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag6.8:5.4"><div class="vi-line"><span class="seg-id">thag6.8:5.4</span> làm lắng dịu khổ đau, an lành.</div><div class="pali-line">dukkhūpasamano sivo.</div></div><div class="seg seg-verse" id="seg-thag6.8:6.1"><div class="vi-line"><span class="seg-id">thag6.8:6.1</span> Biết rõ nghiệp đúng thật là nghiệp,</div><div class="pali-line">Kammaṁ kammanti ñatvāna,</div></div><div class="seg seg-verse" id="seg-thag6.8:6.2"><div class="vi-line"><span class="seg-id">thag6.8:6.2</span> và biết quả đúng thật là quả;</div><div class="pali-line">vipākañca vipākato;</div></div><div class="seg seg-verse" id="seg-thag6.8:6.3"><div class="vi-line"><span class="seg-id">thag6.8:6.3</span> các pháp do duyên mà sinh khởi,</div><div class="pali-line">Paṭiccuppannadhammānaṁ,</div></div><div class="seg seg-verse" id="seg-thag6.8:6.4"><div class="vi-line"><span class="seg-id">thag6.8:6.4</span> thấy rõ trong ánh sáng như thật;</div><div class="pali-line">yathāvālokadassano;</div></div><div class="seg seg-verse" id="seg-thag6.8:6.5"><div class="vi-line"><span class="seg-id">thag6.8:6.5</span> đi tới đại an ổn, tịch tĩnh,</div><div class="pali-line">Mahākhemaṅgamo santo,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag6.8:6.6"><div class="vi-line"><span class="seg-id">thag6.8:6.6</span> thật tốt đẹp ở nơi rốt ráo.”</div><div class="pali-line">pariyosānabhaddako”ti.</div><div class="diff-note"><strong>Đối chiếu (thag6.8:6.6):</strong> Ghi chú đối chiếu: Bỏ phần chú thích trong ngoặc &#x27;(Niết Bàn)&#x27; không có trong nguyên bản MS.</div></div><div class="seg seg-para" id="seg-thag6.8:6.7"><div class="vi-line"><span class="seg-id">thag6.8:6.7</span> … Trưởng lão Migajāla ….</div><div class="pali-line">… Migajālo thero ….</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THAG_TRUONG_LAO_TANG_KE.html">Mục lục</a> · <a class="nav-link" href="thag6.7_Song_Ngu_Pali_Viet.html">&larr; Thag 6.7</a> · <a class="nav-link" href="thag6.9_Song_Ngu_Pali_Viet.html">Thag 6.9 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>6.8. Migajāla</h2><p>- **Mã kinh:** `THAG 6.8` (*Migajālattheragāthā*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Trưởng Lão Tăng Kệ (Theragāthā)<br>- **Phẩm / Chương:** NHÓM SÁU<br>- **Dịch giả:** Bhikkhu Indacanda<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [THAG 6.8 — *Migajālattheragāthā*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/08_Truong_Lao_Tang_Ke_thag/thag6.8_Migajalattheragatha.md)<br>- **Nguồn gốc:** [https://suttacentral.net/thag6.8/vi/indacanda](https://suttacentral.net/thag6.8/vi/indacanda)</p><p>---</p><p>`[BJT 417]` “(Con đường Thánh tám chi phần) đã khéo được thuyết giảng bởi đức Phật, bậc Hữu Nhãn, vị thân quyến của mặt trời, người đã vượt qua tất cả các điều ràng buộc, có sự tiêu diệt tất cả các sự xoay vần.</p><p>`[BJT 418]` (Con đường Thánh tám chi phần) là sự dẫn dắt ra khỏi, có sự vượt lên trên, có sự làm khô héo gốc rễ của tham ái, sau khi cắt đứt gốc rễ của chất độc có sự hủy hoại, rồi giúp cho đạt được sự tịch diệt.</p><p>`[BJT 419]` Do việc phá vỡ gốc rễ của trạng thái vô trí, có sự phá tung tình trạng khống chế của nghiệp, có sự làm giáng xuống tia sét trí tuệ ở sự nắm giữ của các nhận thức.</p><p>`[BJT 420]` Có sự giúp cho việc nhận thức các thọ, có sự giải thoát khỏi các chấp thủ, có sự quán xét bằng trí tuệ về sự hiện hữu tựa như hố than hừng.</p><p>`[BJT 421]` Con đường Thánh tám chi phần, tốt đẹp, có phẩm chất vĩ đại, vô cùng sâu thẳm, có sự cản ngăn trạng thái già và chết, có sự làm an tịnh các khổ đau.</p><p>`[BJT 422]` Sau khi biết nghiệp là ‘nghiệp’ và quả thành tựu là quả thành tựu, có sự nhìn thấy bằng ánh sáng chân thật đối với các pháp tùy thuận sanh khởi, (con đường Thánh tám chi phần) là an tịnh, có sự dẫn đến chốn an toàn vĩ đại, có sự tốt đẹp ở phần cuối (Niết Bàn).”</p><p>Đại đức trưởng lão Migajāla đã nói những lời kệ như thế.</p><p>**Kệ ngôn của trưởng lão Migajāla.**</p><p>---</p><p>&gt; Translated by Bhikkhu Indacanda, 2011. Based on the Buddha Jayanthi edition of the Pali canon, as corrected by Bhikkhu Indacanda. Full text, translation, and notes are available at the translator’s website: http://tamtangpaliviet.net/.</p><p>&gt; Used by kind permission of the translator.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

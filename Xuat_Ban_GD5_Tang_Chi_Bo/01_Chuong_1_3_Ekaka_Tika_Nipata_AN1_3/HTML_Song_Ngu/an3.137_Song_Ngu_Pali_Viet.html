@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN 3.137 — Kinh Tấm Chăn Tóc (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>AN 3.137 · Kinh Tấm Chăn Tóc</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP1_CHUONG_1_3.html">Mục lục</a> · <a class="nav-link" href="an3.136_Song_Ngu_Pali_Viet.html">&larr; AN 3.136</a> · <a class="nav-link" href="an3.138_Song_Ngu_Pali_Viet.html">AN 3.138 &rarr;</a></div>
+    <h1 class="doc-title">AN 3.137 — Kinh Tấm Chăn Tóc</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Kesakambalasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 1–3 (Ekaka–Tika Nipāta) — Chương Ba Pháp (Tikanipāta) — Phẩm 14: Phẩm Chiến Sĩ (Yodhājīvavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 20 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-an3.137:0.1"><div class="vi-line"><span class="seg-id">an3.137:0.1</span> Tăng Chi Bộ Kinh 3.137</div><div class="pali-line">Aṅguttara Nikāya 3.137</div></div><div class="seg seg-para" id="seg-an3.137:0.2"><div class="vi-line"><span class="seg-id">an3.137:0.2</span> 14. Phẩm Chiến Sĩ (Yodhājīvavagga)</div><div class="pali-line">14. Yodhājīvavagga</div></div><div class="seg seg-h1" id="seg-an3.137:0.3"><div class="vi-line"><span class="seg-id">an3.137:0.3</span> Kinh Tấm Chăn Tóc (Kesakambalasutta)</div><div class="pali-line">Kesakambalasutta</div></div><div class="seg seg-para" id="seg-an3.137:1.1"><div class="vi-line"><span class="seg-id">an3.137:1.1</span> “Ví như, này các Tỷ-kheo, trong tất cả các loại vải được dệt, tấm chăn bằng tóc được gọi là hạ liệt nhất.</div><div class="pali-line">“Seyyathāpi, bhikkhave, yāni kānici tantāvutānaṁ vatthānaṁ, kesakambalo tesaṁ paṭikiṭṭho akkhāyati.</div></div><div class="seg seg-para" id="seg-an3.137:1.2"><div class="vi-line"><span class="seg-id">an3.137:1.2</span> Tấm chăn bằng tóc, này các Tỷ-kheo, khi lạnh thì lạnh, khi nóng thì nóng, màu sắc xấu xí, có mùi hôi, và xúc chạm khó chịu.</div><div class="pali-line">Kesakambalo, bhikkhave, sīte sīto, uṇhe uṇho, dubbaṇṇo, duggandho, dukkhasamphasso.</div></div><div class="seg seg-para" id="seg-an3.137:1.3"><div class="vi-line"><span class="seg-id">an3.137:1.3</span> Cũng vậy, này các Tỷ-kheo, trong tất cả các chủ thuyết của các Sa-môn và Bà-la-môn khác nhau, chủ thuyết của Makkhali được gọi là hạ liệt nhất.</div><div class="pali-line">Evamevaṁ kho, bhikkhave, yāni kānici puthusamaṇabrāhmaṇavādānaṁ makkhalivādo tesaṁ paṭikiṭṭho akkhāyati.</div><div class="diff-note"><strong>Đối chiếu (an3.137:1.3):</strong> Ghi chú đối chiếu: Phục hồi từ khóa cứng &#x27;các Sa-môn và Bà-la-môn&#x27; (puthusamaṇabrāhmaṇavādānaṁ) bị HTMC lược mất &#x27;Bà-la-môn&#x27; và thay bằng &#x27;Sa-môn ngoại đạo&#x27;; giữ dấu phụ &#x27;Kesakambalasutta&#x27; (0.3) và chuẩn tên &#x27;Makkhali&#x27;.</div></div><div class="seg seg-para" id="seg-an3.137:2.1"><div class="vi-line"><span class="seg-id">an3.137:2.1</span> Này các Tỷ-kheo, kẻ vô dụng Makkhali có chủ thuyết như vậy, có kiến chấp như vậy:</div><div class="pali-line">Makkhali, bhikkhave, moghapuriso evaṁvādī evaṁdiṭṭhi:</div></div><div class="seg seg-para" id="seg-an3.137:2.2"><div class="vi-line"><span class="seg-id">an3.137:2.2</span> ‘Không có nghiệp, không có hành động, không có tinh tấn.’</div><div class="pali-line">‘natthi kammaṁ, natthi kiriyaṁ, natthi vīriyan’ti.</div><div class="phil-note"><strong>Ngữ văn học (an3.137:2.2):</strong> Dịch chuẩn &#x27;kiriyaṁ/kiriyavādā&#x27; là &#x27;hành động&#x27; (không phải &#x27;nghiệp quả&#x27; như HTMC); giữ &#x27;kẻ vô dụng Makkhali&#x27; (5/5); khóa đúng bẫy đồng âm &#x27;khippaṁ&#x27; (&#x27;cái bẫy cá&#x27;, 3.1–3.2) và &#x27;sattānaṁ&#x27; (&#x27;chúng sinh&#x27;). Riêng chuỗi &#x27;bất hạnh, đau khổ, tai họa và diệt vong&#x27; (3.1–3.2) giữ nguyên theo tm_matches.json (&#x27;an1_b06:an1.319:1.2–1.3&#x27;); lưu ý từ nguyên &#x27;ahitāya&#x27; = &#x27;bất lợi/tổn hại&#x27; (cf. AN 2.19) nếu sau này rà đồng bộ toàn kho.</div><div class="diff-note"><strong>Đối chiếu (an3.137:2.2):</strong> Ghi chú đối chiếu: Sửa lỗi thuật ngữ ở 2.2/2.3/2.5/2.6/2.8/2.9/2.11: &#x27;kiriyaṁ&#x27; / &#x27;kiriyavādā&#x27; là &#x27;hành động&#x27; (hành tác có hiệu quả đạo đức), không phải &#x27;nghiệp quả&#x27; (vipāka) như HTMC; đồng thời thống nhất &#x27;kẻ vô dụng Makkhali&#x27; (moghapuriso) theo TM an3.137:3.2.</div></div><div class="seg seg-para" id="seg-an3.137:2.3"><div class="vi-line"><span class="seg-id">an3.137:2.3</span> Này các Tỷ-kheo, những vị nào trong thời quá khứ đã là bậc A-la-hán, bậc Chánh Đẳng Giác, những bậc Thế Tôn ấy cũng đều chủ trương có nghiệp, chủ trương có hành động, và chủ trương có tinh tấn.</div><div class="pali-line">Yepi te, bhikkhave, ahesuṁ atītamaddhānaṁ arahanto sammāsambuddhā, tepi bhagavanto kammavādā ceva ahesuṁ kiriyavādā ca vīriyavādā ca.</div></div><div class="seg seg-para" id="seg-an3.137:2.4"><div class="vi-line"><span class="seg-id">an3.137:2.4</span> Này các Tỷ-kheo, kẻ vô dụng Makkhali cũng bác bỏ các vị ấy khi nói:</div><div class="pali-line">Tepi, bhikkhave, makkhali moghapuriso paṭibāhati:</div><div class="diff-note"><strong>Đối chiếu (an3.137:2.4):</strong> Ghi chú đối chiếu: Sửa &#x27;chỉ có Makkhali ... nói phản lại tất cả&#x27; (HTMC tự thêm &#x27;chỉ có&#x27;) thành &#x27;cũng bác bỏ các vị ấy&#x27; (Tepi ... paṭibāhati ở 2.4/2.7) và &#x27;cũng bác bỏ Ta&#x27; (Mampi ... paṭibāhati ở 2.10).</div></div><div class="seg seg-para" id="seg-an3.137:2.5"><div class="vi-line"><span class="seg-id">an3.137:2.5</span> ‘Không có nghiệp, không có hành động, không có tinh tấn.’</div><div class="pali-line">‘natthi kammaṁ, natthi kiriyaṁ, natthi vīriyan’ti.</div></div><div class="seg seg-para" id="seg-an3.137:2.6"><div class="vi-line"><span class="seg-id">an3.137:2.6</span> Này các Tỷ-kheo, những vị nào trong thời vị lai sẽ là bậc A-la-hán, bậc Chánh Đẳng Giác, những bậc Thế Tôn ấy cũng đều sẽ chủ trương có nghiệp, chủ trương có hành động, và chủ trương có tinh tấn.</div><div class="pali-line">Yepi te, bhikkhave, bhavissanti anāgatamaddhānaṁ arahanto sammāsambuddhā, tepi bhagavanto kammavādā ceva bhavissanti kiriyavādā ca vīriyavādā ca.</div></div><div class="seg seg-para" id="seg-an3.137:2.7"><div class="vi-line"><span class="seg-id">an3.137:2.7</span> Này các Tỷ-kheo, kẻ vô dụng Makkhali cũng bác bỏ các vị ấy khi nói:</div><div class="pali-line">Tepi, bhikkhave, makkhali moghapuriso paṭibāhati:</div></div><div class="seg seg-para" id="seg-an3.137:2.8"><div class="vi-line"><span class="seg-id">an3.137:2.8</span> ‘Không có nghiệp, không có hành động, không có tinh tấn.’</div><div class="pali-line">‘natthi kammaṁ, natthi kiriyaṁ, natthi vīriyan’ti.</div></div><div class="seg seg-para" id="seg-an3.137:2.9"><div class="vi-line"><span class="seg-id">an3.137:2.9</span> Này các Tỷ-kheo, ngay cả Ta hiện nay là bậc A-la-hán, bậc Chánh Đẳng Giác cũng chủ trương có nghiệp, chủ trương có hành động, và chủ trương có tinh tấn.</div><div class="pali-line">Ahampi, bhikkhave, etarahi arahaṁ sammāsambuddho kammavādo ceva kiriyavādo ca vīriyavādo ca.</div></div><div class="seg seg-para" id="seg-an3.137:2.10"><div class="vi-line"><span class="seg-id">an3.137:2.10</span> Này các Tỷ-kheo, kẻ vô dụng Makkhali cũng bác bỏ Ta khi nói:</div><div class="pali-line">Mampi, bhikkhave, makkhali moghapuriso paṭibāhati:</div></div><div class="seg seg-para" id="seg-an3.137:2.11"><div class="vi-line"><span class="seg-id">an3.137:2.11</span> ‘Không có nghiệp, không có hành động, không có tinh tấn.’</div><div class="pali-line">‘natthi kammaṁ, natthi kiriyaṁ, natthi vīriyan’ti.</div></div><div class="seg seg-para" id="seg-an3.137:3.1"><div class="vi-line"><span class="seg-id">an3.137:3.1</span> Ví như, này các Tỷ-kheo, tại cửa sông có đặt một cái bẫy cá đem đến bất hạnh, đau khổ, tai họa và diệt vong cho nhiều con cá;</div><div class="pali-line">Seyyathāpi, bhikkhave, nadīmukhe khippaṁ uḍḍeyya bahūnaṁ macchānaṁ ahitāya dukkhāya anayāya byasanāya;</div><div class="diff-note"><strong>Đối chiếu (an3.137:3.1):</strong> Ghi chú đối chiếu: Lưu ý bẫy đồng âm NCPED: &#x27;khippaṁ&#x27; trong MS ở đây là &#x27;khipaṁ&#x27; (cái bẫy cá/đăng cá), không phải trạng từ &#x27;nhanh chóng&#x27;; giữ đúng &#x27;cái bẫy cá&#x27; (3.1) và &#x27;cái bẫy cho loài người&#x27; (3.2) theo TM.</div></div><div class="seg seg-para" id="seg-an3.137:3.2"><div class="vi-line"><span class="seg-id">an3.137:3.2</span> cũng vậy, này các Tỷ-kheo, Ta nghĩ kẻ vô dụng Makkhali xuất hiện ở đời chẳng khác nào một cái bẫy cho loài người, vì bất hạnh, đau khổ, tai họa và diệt vong của nhiều chúng sinh.”</div><div class="pali-line">evamevaṁ kho, bhikkhave, makkhali moghapuriso manussakhippaṁ maññe loke uppanno bahūnaṁ sattānaṁ ahitāya dukkhāya anayāya byasanāyā”ti.</div></div><div class="seg seg-para" id="seg-an3.137:3.3"><div class="vi-line"><span class="seg-id">an3.137:3.3</span> Thứ năm.</div><div class="pali-line">Pañcamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP1_CHUONG_1_3.html">Mục lục</a> · <a class="nav-link" href="an3.136_Song_Ngu_Pali_Viet.html">&larr; AN 3.136</a> · <a class="nav-link" href="an3.138_Song_Ngu_Pali_Viet.html">AN 3.138 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>3.137. Mền Bằng Tóc.</h2><p>- **Mã kinh:** `AN 3.137` (*Kesakambalasutta*)<br>- **Bộ kinh:** Tăng Chi Bộ Kinh (*Aṅguttaranikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** AN 3 — Tikanipāta<br>- **Phẩm / Chương:** XIV. Phẩm Kẻ Chiến Sĩ<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [AN 3.137 — *Kesakambalasutta*](../../../Pali_Goc/Markdown_AI/04_Tang_Chi_Bo_AN/AN03/an3.137_Kesakambalasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/an3.137/vi/minh_chau](https://suttacentral.net/an3.137/vi/minh_chau)</p><p>---</p><p>`[TTC 1]` —Ví như, này các Tỷ-kheo, trong tất cả loại vải được dệt, mền được dệt bằng tóc được xem là hạ liệt nhất. Mền được dệt bằng tóc, này các Tỷ-kheo, khi trời lạnh thì lạnh, khi trời nóng thì nóng, xấu xí, có mùi hôi, xúc chạm khó chịu. Cũng vậy, này các Tỷ-kheo, trong các chủ thuyết của các Sa-môn ngoại đạo tuyên bố, chủ thuyết của Makkhali được xem là hèn hạ nhất. Này các Tỷ-kheo, Makkhali, kẻ ngu si có thuyết như sau; có kiến như sau: “Không có nghiệp, không có nghiệp quả, không có tinh tấn”.</p><p>`[TTC 2]` Này các Tỷ-kheo, những ai là các vị A-la-hán trong thời quá khứ, các vị Chánh Ðẳng Giác, các bậc Thế Tôn; các vị ấy đều chủ trương có nghiệp, đều chủ trương có nghiệp quả, đều chủ trương có tinh tấn. Nhưng này các Tỷ-kheo, chỉ có Makkhali, kẻ ngu si nói phản lại tất cả: “Không có nghiệp, không có nghiệp quả, không có tinh tấn”.</p><p>`[TTC 3]` Này các Tỷ-kheo, những ai là các vị A-la-hán trong thời vị lai, các vị Chánh Ðẳng Giác, các bậc Thế Tôn; các vị ấy đều chủ trương có nghiệp, đều chủ trương có nghiệp quả, đều chủ trương có tinh tấn. Nhưng này các Tỷ-kheo, chỉ có Makkhali, kẻ ngu si nói phản lại tất cả: “Không có nghiệp, không có nghiệp quả, không có tinh tấn”.</p><p>Còn Ta, này các Tỷ-kheo, nay là bậc A-la-hán, Chánh Ðẳng Giác cũng chủ trương có nghiệp, chủ trương có nghiệp quả, chủ trương có tinh tấn. Nhưng này các Tỷ-kheo, chỉ có Makkhali, kẻ ngu si nói phản lại tất cả: “Không có nghiệp, không có nghiệp quả, không có tinh tấn”.</p><p>`[TTC 5]` Ví như, này các Tỷ-kheo, tại cửa sông, có người đặt một cái sập bẫy cá đem đến bất hạnh, đau khổ, tổn hại, nguy hại cho các loại cá. Cũng vậy, này các Tỷ-kheo, Makkhali, kẻ ngu si xuất hiện ở đời như cái bẫy sập người, đem lại bất hạnh, đau khổ, tổn hại, nguy hại cho nhiều loài hữu tình.</p><p>---</p><p>&gt; Bộ kinh nầy được Hòa thượng Thích Minh Châu dịch từ tạng Pali sang Việt ngữ năm 1976–1977, và được Viện Phật Học Vạn Hạnh, Sài Gòn, ấn hành năm 1980–1981. Trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được hiệu đính thành 4 tập và tái bản năm 1996, qua số thứ tự 21, 22, 23, và 24.</p><p>&gt; These texts have been used with the kind permission of the webmaster of [http://www.budsas.net/](http://www.budsas.net/)</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thag 5.1 — Kệ Trưởng Lão Rājadatta (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Thag 5.1 · Kệ Trưởng Lão Rājadatta</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THAG_TRUONG_LAO_TANG_KE.html">Mục lục</a> · <a class="nav-link" href="thag4.12_Song_Ngu_Pali_Viet.html">&larr; Thag 4.12</a> · <a class="nav-link" href="thag5.2_Song_Ngu_Pali_Viet.html">Thag 5.2 &rarr;</a></div>
+    <h1 class="doc-title">Thag 5.1 — Kệ Trưởng Lão Rājadatta</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Rājadattattheragāthā</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Trưởng Lão Tăng Kệ (Theragāthā) — Chương Năm Kệ (Pañcakanipāta) — Phẩm Thứ Nhất (Paṭhamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 25 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-thag5.1:0.1"><div class="vi-line"><span class="seg-id">thag5.1:0.1</span> Trưởng Lão Tăng Kệ 5.1</div><div class="pali-line">Theragāthā 5.1</div></div><div class="seg seg-para" id="seg-thag5.1:0.2"><div class="vi-line"><span class="seg-id">thag5.1:0.2</span> Chương Năm Kệ</div><div class="pali-line">Pañcakanipāta</div></div><div class="seg seg-para" id="seg-thag5.1:0.3"><div class="vi-line"><span class="seg-id">thag5.1:0.3</span> Phẩm Thứ Nhất</div><div class="pali-line">Paṭhamavagga</div></div><div class="seg seg-h1" id="seg-thag5.1:0.4"><div class="vi-line"><span class="seg-id">thag5.1:0.4</span> Kệ Trưởng Lão Rājadatta</div><div class="pali-line">Rājadattattheragāthā</div></div><div class="seg seg-verse" id="seg-thag5.1:1.1"><div class="vi-line"><span class="seg-id">thag5.1:1.1</span> “Một Tỷ-kheo đến bãi tha ma,</div><div class="pali-line">“Bhikkhu sivathikaṁ gantvā,</div><div class="diff-note"><strong>Đối chiếu (thag5.1:1.1):</strong> Ghi chú đối chiếu: Cập nhật từ T1: bỏ &#x27;Là vị&#x27; và &#x27;tôi&#x27; (1.2) để giữ đúng ngôi 3 kể chuyện của MS (bhikkhu ... addasa).</div></div><div class="seg seg-verse" id="seg-thag5.1:1.2"><div class="vi-line"><span class="seg-id">thag5.1:1.2</span> thấy một người nữ bị vứt bỏ;</div><div class="pali-line">Addasa itthimujjhitaṁ;</div><div class="diff-note"><strong>Đối chiếu (thag5.1:1.2):</strong> Ghi chú đối chiếu: Bám nguyên văn MS itthiṁ ujjhitaṁ, không chêm chú giải &#x27;(thây)&#x27; trong ngoặc đơn; ngữ cảnh susānasmiṁ (1.3) và mataṁ (2.2) đã làm rõ đây là thi thể.</div></div><div class="seg seg-verse" id="seg-thag5.1:1.3"><div class="vi-line"><span class="seg-id">thag5.1:1.3</span> bị quăng bỏ nơi nghĩa địa,</div><div class="pali-line">Apaviddhaṁ susānasmiṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag5.1:1.4"><div class="vi-line"><span class="seg-id">thag5.1:1.4</span> đang bị gặm nhấm, đầy giòi bọ.</div><div class="pali-line">Khajjantiṁ kimihī phuṭaṁ.</div></div><div class="seg seg-verse" id="seg-thag5.1:2.1"><div class="vi-line"><span class="seg-id">thag5.1:2.1</span> Điều mà một số người ghê tởm,</div><div class="pali-line">Yañhi eke jigucchanti,</div><div class="diff-note"><strong>Đối chiếu (thag5.1:2.1):</strong> Ghi chú đối chiếu: Đại từ eke trong MS là số nhiều phiếm chỉ (&#x27;một số người&#x27;), không giới hạn giới tính &#x27;men&#x27; như Sujato và giữ nguyên sắc thái số lượng không tuyệt đối hóa thành &#x27;nhiều người&#x27;.</div></div><div class="seg seg-verse" id="seg-thag5.1:2.2"><div class="vi-line"><span class="seg-id">thag5.1:2.2</span> khi thấy xác chết thật xấu xa;</div><div class="pali-line">mataṁ disvāna pāpakaṁ;</div><div class="diff-note"><strong>Đối chiếu (thag5.1:2.2):</strong> Ghi chú đối chiếu: Mataṁ ở đây là quá khứ phân từ của √mar (&#x27;đã chết&#x27;, thi thể), không phải danh từ mataṁ (&#x27;quan điểm&#x27;); pāpakaṁ mang nghĩa xấu xa/tệ hại, không đặc tả hẹp là &#x27;rotten&#x27; (thối rữa).</div></div><div class="seg seg-verse" id="seg-thag5.1:2.3"><div class="vi-line"><span class="seg-id">thag5.1:2.3</span> dục tham lại khởi lên nơi tôi,</div><div class="pali-line">Kāmarāgo pāturahu,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag5.1:2.4"><div class="vi-line"><span class="seg-id">thag5.1:2.4</span> tôi như kẻ mù trước vật rỉ chảy.</div><div class="pali-line">andhova savatī ahuṁ.</div><div class="diff-note"><strong>Đối chiếu (thag5.1:2.4):</strong> Ghi chú đối chiếu: Cập nhật từ T1: thay &#x27;trước thân rỉ chảy&#x27; bằng &#x27;trước vật rỉ chảy&#x27; (không chêm danh từ &#x27;thân&#x27; ngoài MS; xem philological_notes về savatī).</div></div><div class="seg seg-verse" id="seg-thag5.1:3.1"><div class="vi-line"><span class="seg-id">thag5.1:3.1</span> Chưa đầy thời gian nấu nồi cơm,</div><div class="pali-line">Oraṁ odanapākamhā,</div></div><div class="seg seg-verse" id="seg-thag5.1:3.2"><div class="vi-line"><span class="seg-id">thag5.1:3.2</span> tôi đã rời khỏi nơi ấy;</div><div class="pali-line">tamhā ṭhānā apakkamiṁ;</div></div><div class="seg seg-verse" id="seg-thag5.1:3.3"><div class="vi-line"><span class="seg-id">thag5.1:3.3</span> có niệm, tỉnh giác rất rõ ràng,</div><div class="pali-line">Satimā sampajānohaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag5.1:3.4"><div class="vi-line"><span class="seg-id">thag5.1:3.4</span> tôi lui sang một bên ngồi xuống.</div><div class="pali-line">ekamantaṁ upāvisiṁ.</div></div><div class="seg seg-verse" id="seg-thag5.1:4.1"><div class="vi-line"><span class="seg-id">thag5.1:4.1</span> Rồi sự tác ý nơi tâm tôi,</div><div class="pali-line">Tato me manasīkāro,</div><div class="diff-note"><strong>Đối chiếu (thag5.1:4.1):</strong> Ghi chú đối chiếu: Tuân thủ Hiến pháp v1.1.0-LOCKED (khóa manasikāra = &#x27;tác ý&#x27;), ghép với yoniso ở 4.2 thành cấu trúc chuẩn &#x27;tác ý ... theo đúng như lý&#x27;.</div></div><div class="seg seg-verse" id="seg-thag5.1:4.2"><div class="vi-line"><span class="seg-id">thag5.1:4.2</span> theo đúng như lý đã sinh khởi;</div><div class="pali-line">yoniso udapajjatha;</div></div><div class="seg seg-verse" id="seg-thag5.1:4.3"><div class="vi-line"><span class="seg-id">thag5.1:4.3</span> mối nguy hại hiện ra rõ rệt,</div><div class="pali-line">Ādīnavo pāturahu,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag5.1:4.4"><div class="vi-line"><span class="seg-id">thag5.1:4.4</span> sự nhàm chán vững vàng an lập.</div><div class="pali-line">nibbidā samatiṭṭhatha.</div></div><div class="seg seg-verse" id="seg-thag5.1:5.1"><div class="vi-line"><span class="seg-id">thag5.1:5.1</span> Từ đó tâm tôi được giải thoát,</div><div class="pali-line">Tato cittaṁ vimucci me,</div></div><div class="seg seg-verse" id="seg-thag5.1:5.2"><div class="vi-line"><span class="seg-id">thag5.1:5.2</span> hãy xem sự tốt đẹp của Pháp;</div><div class="pali-line">passa dhammasudhammataṁ;</div><div class="diff-note"><strong>Đối chiếu (thag5.1:5.2):</strong> Ghi chú đối chiếu: Passa là mệnh lệnh cách ngôi hai số ít của √dis (&#x27;hãy xem&#x27;), không phải danh từ passa (&#x27;hông/cạnh&#x27;); kế thừa nguyên văn TM chuẩn.</div></div><div class="seg seg-verse" id="seg-thag5.1:5.3"><div class="vi-line"><span class="seg-id">thag5.1:5.3</span> ba minh nay tôi đã chứng đạt,</div><div class="pali-line">Tisso vijjā anuppattā,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag5.1:5.4"><div class="vi-line"><span class="seg-id">thag5.1:5.4</span> lời dạy Đức Phật đã làm xong.”</div><div class="pali-line">kataṁ buddhassa sāsanan”ti.</div><div class="diff-note"><strong>Đối chiếu (thag5.1:5.4):</strong> Ghi chú đối chiếu: Thống nhất một cách dịch sát nguyên nghĩa MS kataṁ buddhassa sāsanaṁ cho cả thag5.1:5.4 và thag5.4:3.4, giữ đúng danh hiệu Đức Phật khi gốc là buddhassa.</div></div><div class="seg seg-para" id="seg-thag5.1:5.5"><div class="vi-line"><span class="seg-id">thag5.1:5.5</span> … Trưởng lão Rājadatta ….</div><div class="pali-line">… Rājadatto thero ….</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THAG_TRUONG_LAO_TANG_KE.html">Mục lục</a> · <a class="nav-link" href="thag4.12_Song_Ngu_Pali_Viet.html">&larr; Thag 4.12</a> · <a class="nav-link" href="thag5.2_Song_Ngu_Pali_Viet.html">Thag 5.2 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>5.1. Rājadatta</h2><p>- **Mã kinh:** `THAG 5.1` (*Rājadattattheragāthā*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Trưởng Lão Tăng Kệ (Theragāthā)<br>- **Phẩm / Chương:** NHÓM NĂM<br>- **Dịch giả:** Bhikkhu Indacanda<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [THAG 5.1 — *Rājadattattheragāthā*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/08_Truong_Lao_Tang_Ke_thag/thag5.1_Rajadattattheragatha.md)<br>- **Nguồn gốc:** [https://suttacentral.net/thag5.1/vi/indacanda](https://suttacentral.net/thag5.1/vi/indacanda)</p><p>---</p><p>`[BJT 315]` “Là vị tỳ khưu, sau khi đi đến bãi tha ma, tôi đã nhìn thấy (thây) người phụ nữ bị liệng bỏ, bị quăng ở nghĩa địa, đang bị gặm nhấm, lúc nhúc những dòi.</p><p>`[BJT 316]` Sau khi nhìn thấy chính nàng ấy, đã chết, xấu xa, nhiều người ghê tởm. Còn tôi đã giống như người mù đối với thây người đang rò rỉ, sự luyến ái về các dục đã xuất hiện (ở tôi).</p><p>`[BJT 317]` Nhanh chóng hơn việc nấu chín nồi cơm, tôi đã lìa khỏi địa điểm ấy. Có niệm, có sự nhận biết rõ, tôi đã ngồi xuống ở một góc.</p><p>`[BJT 318]` Do đó, sự tác ý theo đúng đường lối đã khởi lên ở tôi, điều bất lợi đã hiện rõ, sự nhàm chán đã được thiết lập.</p><p>`[BJT 319]` Do đó, tâm của tôi đã được giải thoát; hãy nhìn xem bản chất tốt đẹp của Giáo Pháp. Ba Minh đã được thành tựu, lời dạy của đức Phật đã được thực hành.”</p><p>Đại đức trưởng lão Rājadatta đã nói những lời kệ như thế.</p><p>**Kệ ngôn của trưởng lão Rājadatta.**</p><p>---</p><p>&gt; Translated by Bhikkhu Indacanda, 2011. Based on the Buddha Jayanthi edition of the Pali canon, as corrected by Bhikkhu Indacanda. Full text, translation, and notes are available at the translator’s website: http://tamtangpaliviet.net/.</p><p>&gt; Used by kind permission of the translator.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

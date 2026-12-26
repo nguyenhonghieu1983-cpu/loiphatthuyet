@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thag 8.1 — Kệ Trưởng Lão Mahākaccāyana (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Thag 8.1 · Kệ Trưởng Lão Mahākaccāyana</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THAG_TRUONG_LAO_TANG_KE.html">Mục lục</a> · <a class="nav-link" href="thag7.5_Song_Ngu_Pali_Viet.html">&larr; Thag 7.5</a> · <a class="nav-link" href="thag8.2_Song_Ngu_Pali_Viet.html">Thag 8.2 &rarr;</a></div>
+    <h1 class="doc-title">Thag 8.1 — Kệ Trưởng Lão Mahākaccāyana</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Mahākaccāyanattheragāthā</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Trưởng Lão Tăng Kệ (Theragāthā) — Chương Tám Kệ (Aṭṭhakanipāta) — Phẩm Thứ Nhất (Paṭhamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 39 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-thag8.1:0.1"><div class="vi-line"><span class="seg-id">thag8.1:0.1</span> Trưởng Lão Tăng Kệ 8.1</div><div class="pali-line">Theragāthā 8.1</div></div><div class="seg seg-para" id="seg-thag8.1:0.2"><div class="vi-line"><span class="seg-id">thag8.1:0.2</span> Chương Tám Kệ</div><div class="pali-line">Aṭṭhakanipāta</div></div><div class="seg seg-para" id="seg-thag8.1:0.3"><div class="vi-line"><span class="seg-id">thag8.1:0.3</span> Phẩm Thứ Nhất</div><div class="pali-line">Paṭhamavagga</div></div><div class="seg seg-h1" id="seg-thag8.1:0.4"><div class="vi-line"><span class="seg-id">thag8.1:0.4</span> Kệ Trưởng Lão Mahākaccāyana</div><div class="pali-line">Mahākaccāyanattheragāthā</div><div class="diff-note"><strong>Đối chiếu (thag8.1:0.4):</strong> Ghi chú đối chiếu: Giữ nguyên chính tả Mahāsaṅgīti có chữ &#x27;y&#x27; (Mahākaccāyana) nhất quán tại :0.4, câu kết :8.7 và kệ tóm tắt thag8.3:9.1, khớp ngoại lệ trong audit_gate.py.</div></div><div class="seg seg-verse" id="seg-thag8.1:1.1"><div class="vi-line"><span class="seg-id">thag8.1:1.1</span> “Không nên làm nhiều việc,</div><div class="pali-line">“Kammaṁ bahukaṁ na kāraye,</div></div><div class="seg seg-verse" id="seg-thag8.1:1.2"><div class="vi-line"><span class="seg-id">thag8.1:1.2</span> tránh xa đám đông, chớ gắng sức;</div><div class="pali-line">Parivajjeyya janaṁ na uyyame;</div><div class="diff-note"><strong>Đối chiếu (thag8.1:1.2):</strong> Ghi chú đối chiếu: Dịch na uyyame là &#x27;chớ gắng cầu&#x27; theo mạch cảnh giác bận rộn và lợi dưỡng trong câu 1.1–1.3 (chú giải lābhāya na uyyame), tránh gây hiểu nhầm thành phủ định tinh tấn tu tập.</div></div><div class="seg seg-verse" id="seg-thag8.1:1.3"><div class="vi-line"><span class="seg-id">thag8.1:1.3</span> người bận rộn, tham đắm nơi vị nếm,</div><div class="pali-line">So ussukko rasānugiddho,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag8.1:1.4"><div class="vi-line"><span class="seg-id">thag8.1:1.4</span> bỏ rơi mục đích đem lại an lạc.</div><div class="pali-line">Atthaṁ riñcati yo sukhādhivāho.</div></div><div class="seg seg-verse" id="seg-thag8.1:2.1"><div class="vi-line"><span class="seg-id">thag8.1:2.1</span> Quả thật họ tuyên bố đó là ‘bùn lầy’,</div><div class="pali-line">Paṅkoti hi naṁ avedayuṁ,</div></div><div class="seg seg-verse" id="seg-thag8.1:2.2"><div class="vi-line"><span class="seg-id">thag8.1:2.2</span> sự đảnh lễ, cúng dường nơi các gia đình;</div><div class="pali-line">Yāyaṁ vandanapūjanā kulesu;</div><div class="diff-note"><strong>Đối chiếu (thag8.1:2.2):</strong> Ghi chú đối chiếu: Bảo toàn số nhiều của định sở cách kulesu (&#x27;nơi các gia đình&#x27;) theo đúng nguyên bản Mahāsaṅgīti.</div></div><div class="seg seg-verse" id="seg-thag8.1:2.3"><div class="vi-line"><span class="seg-id">thag8.1:2.3</span> mũi tên vi tế, khó lòng rút ra,</div><div class="pali-line">Sukhumaṁ sallaṁ durubbahaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag8.1:2.4"><div class="vi-line"><span class="seg-id">thag8.1:2.4</span> sự tôn kính khó bỏ với kẻ hạ liệt.</div><div class="pali-line">Sakkāro kāpurisena dujjaho.</div></div><div class="seg seg-verse" id="seg-thag8.1:3.1"><div class="vi-line"><span class="seg-id">thag8.1:3.1</span> Chẳng do so với người khác,</div><div class="pali-line">Na parassupanidhāya,</div><div class="diff-note"><strong>Đối chiếu (thag8.1:3.1):</strong> Ghi chú đối chiếu: Bám nghĩa gốc upanidhāya (đặt cạnh, so sánh với — đối chiếu chú giải và K.R. Norman: &#x27;not in comparison with another&#x27;); cũng tránh dịch maccassa (3.2) là &#x27;kẻ phàm&#x27; để không lẫn thuật ngữ khóa puthujjana.</div></div><div class="seg seg-verse" id="seg-thag8.1:3.2"><div class="vi-line"><span class="seg-id">thag8.1:3.2</span> mà nghiệp con người là ác xấu;</div><div class="pali-line">kammaṁ maccassa pāpakaṁ;</div></div><div class="seg seg-verse" id="seg-thag8.1:3.3"><div class="vi-line"><span class="seg-id">thag8.1:3.3</span> tự mình chớ nên làm điều ấy,</div><div class="pali-line">Attanā taṁ na seveyya,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag8.1:3.4"><div class="vi-line"><span class="seg-id">thag8.1:3.4</span> vì loài người có nghiệp làm thân quyến.</div><div class="pali-line">kammabandhū hi mātiyā.</div><div class="diff-note"><strong>Đối chiếu (thag8.1:3.4):</strong> Ghi chú đối chiếu: Giữ cấu trúc phức từ sở hữu (bahuvrīhi) kammabandhū đối với mātiyā (con người hữu tử, song song maccassa ở 3.2).</div></div><div class="seg seg-verse" id="seg-thag8.1:4.1"><div class="vi-line"><span class="seg-id">thag8.1:4.1</span> Chẳng do lời người khác mà là kẻ trộm,</div><div class="pali-line">Na pare vacanā coro,</div></div><div class="seg seg-verse" id="seg-thag8.1:4.2"><div class="vi-line"><span class="seg-id">thag8.1:4.2</span> chẳng do lời người khác mà là bậc hiền trí;</div><div class="pali-line">na pare vacanā muni;</div></div><div class="seg seg-verse" id="seg-thag8.1:4.3"><div class="vi-line"><span class="seg-id">thag8.1:4.3</span> tự thân biết rõ người ấy thế nào,</div><div class="pali-line">Attā ca naṁ yathāvedi,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag8.1:4.4"><div class="vi-line"><span class="seg-id">thag8.1:4.4</span> chư Thiên cũng biết rõ người ấy thế ấy.</div><div class="pali-line">devāpi naṁ tathā vidū.</div></div><div class="seg seg-verse" id="seg-thag8.1:5.1"><div class="vi-line"><span class="seg-id">thag8.1:5.1</span> Những người khác không biết,</div><div class="pali-line">Pare ca na vijānanti,</div></div><div class="seg seg-verse" id="seg-thag8.1:5.2"><div class="vi-line"><span class="seg-id">thag8.1:5.2</span> ở đây ta phải chết;</div><div class="pali-line">mayamettha yamāmase;</div><div class="diff-note"><strong>Đối chiếu (thag8.1:5.2):</strong> Ghi chú đối chiếu: Xác nhận giữ nguyên từ T2 (R1-07 REJECTED): ‘ở đây ta phải chết;’ đồng bộ dhp6:2, mn128:6.22, thag4.3:1.2 và bảo toàn nhịp thơ 5-5-5-5.</div></div><div class="seg seg-verse" id="seg-thag8.1:5.3"><div class="vi-line"><span class="seg-id">thag8.1:5.3</span> còn ai rõ điều ấy,</div><div class="pali-line">Ye ca tattha vijānanti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag8.1:5.4"><div class="vi-line"><span class="seg-id">thag8.1:5.4</span> tranh chấp liền lắng yên.</div><div class="pali-line">tato sammanti medhagā.</div></div><div class="seg seg-verse" id="seg-thag8.1:6.1"><div class="vi-line"><span class="seg-id">thag8.1:6.1</span> Người có trí tuệ vẫn còn sống,</div><div class="pali-line">Jīvate vāpi sappañño,</div></div><div class="seg seg-verse" id="seg-thag8.1:6.2"><div class="vi-line"><span class="seg-id">thag8.1:6.2</span> dẫu cho tài sản đã cạn kiệt;</div><div class="pali-line">api vittaparikkhayo;</div></div><div class="seg seg-verse" id="seg-thag8.1:6.3"><div class="vi-line"><span class="seg-id">thag8.1:6.3</span> nhưng do không đạt được trí tuệ,</div><div class="pali-line">Paññāya ca alābhena,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag8.1:6.4"><div class="vi-line"><span class="seg-id">thag8.1:6.4</span> người có của cũng không hề sống.</div><div class="pali-line">vittavāpi na jīvati.</div></div><div class="seg seg-verse" id="seg-thag8.1:7.1"><div class="vi-line"><span class="seg-id">thag8.1:7.1</span> Nghe tất cả bằng tai,</div><div class="pali-line">Sabbaṁ suṇāti sotena,</div></div><div class="seg seg-verse" id="seg-thag8.1:7.2"><div class="vi-line"><span class="seg-id">thag8.1:7.2</span> thấy tất cả bằng mắt;</div><div class="pali-line">sabbaṁ passati cakkhunā;</div></div><div class="seg seg-verse" id="seg-thag8.1:7.3"><div class="vi-line"><span class="seg-id">thag8.1:7.3</span> và bậc trí chẳng nên loại bỏ</div><div class="pali-line">Na ca diṭṭhaṁ sutaṁ dhīro,</div><div class="diff-note"><strong>Đối chiếu (thag8.1:7.3):</strong> Ghi chú đối chiếu: Ujjhituṁ mang nghĩa vứt bỏ, loại bỏ chứ không chỉ là &#x27;bỏ qua&#x27; (lờ đi); đặt phủ định &#x27;chẳng&#x27; ngay ở 7.3 để đối xứng trực tiếp với &#x27;Na ca&#x27; của MS.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag8.1:7.4"><div class="vi-line"><span class="seg-id">thag8.1:7.4</span> tất cả điều đã thấy, đã nghe.</div><div class="pali-line">sabbaṁ ujjhitumarahati.</div></div><div class="seg seg-verse" id="seg-thag8.1:8.1"><div class="vi-line"><span class="seg-id">thag8.1:8.1</span> Có mắt hãy như kẻ mù,</div><div class="pali-line">Cakkhumāssa yathā andho,</div></div><div class="seg seg-verse" id="seg-thag8.1:8.2"><div class="vi-line"><span class="seg-id">thag8.1:8.2</span> có tai hãy như kẻ điếc;</div><div class="pali-line">sotavā badhiro yathā;</div></div><div class="seg seg-verse" id="seg-thag8.1:8.3"><div class="vi-line"><span class="seg-id">thag8.1:8.3</span> có trí tuệ hãy như kẻ câm,</div><div class="pali-line">Paññavāssa yathā mūgo,</div></div><div class="seg seg-verse" id="seg-thag8.1:8.4"><div class="vi-line"><span class="seg-id">thag8.1:8.4</span> có sức mạnh như kẻ yếu;</div><div class="pali-line">balavā dubbaloriva;</div></div><div class="seg seg-verse" id="seg-thag8.1:8.5"><div class="vi-line"><span class="seg-id">thag8.1:8.5</span> rồi khi sự việc phát sinh,</div><div class="pali-line">Atha atthe samuppanne,</div><div class="diff-note"><strong>Đối chiếu (thag8.1:8.5):</strong> Ghi chú đối chiếu: Chuẩn hóa chính tả toàn dân &#x27;sinh&#x27; theo hiến pháp v1.1.0-LOCKED, bỏ phương ngữ dạng cũ của &#x27;sinh&#x27; của bản Indacanda; cô đọng nhịp kệ 6 tiếng xuyên suốt 8.1–8.6.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag8.1:8.6"><div class="vi-line"><span class="seg-id">thag8.1:8.6</span> hãy nằm yên như kẻ chết.”</div><div class="pali-line">sayetha matasāyikan”ti.</div></div><div class="seg seg-para" id="seg-thag8.1:8.7"><div class="vi-line"><span class="seg-id">thag8.1:8.7</span> … Trưởng lão Mahākaccāyana ….</div><div class="pali-line">… Mahākaccāyano thero ….</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THAG_TRUONG_LAO_TANG_KE.html">Mục lục</a> · <a class="nav-link" href="thag7.5_Song_Ngu_Pali_Viet.html">&larr; Thag 7.5</a> · <a class="nav-link" href="thag8.2_Song_Ngu_Pali_Viet.html">Thag 8.2 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>8.1. Mahākaccāyana</h2><p>- **Mã kinh:** `THAG 8.1` (*Mahākaccāyanattheragāthā*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Trưởng Lão Tăng Kệ (Theragāthā)<br>- **Phẩm / Chương:** NHÓM TÁM<br>- **Dịch giả:** Bhikkhu Indacanda<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [THAG 8.1 — *Mahākaccāyanattheragāthā*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/08_Truong_Lao_Tang_Ke_thag/thag8.1_Mahakaccayanattheragatha.md)<br>- **Nguồn gốc:** [https://suttacentral.net/thag8.1/vi/indacanda](https://suttacentral.net/thag8.1/vi/indacanda)</p><p>---</p><p>`[BJT 494]` “Không nên làm việc nhiều, nên tránh xa mọi người, không nên gắng sức. Là người năng nổ, bị tham đắm ở vị nếm, vị ấy bỏ bê mục đích, nguồn đem lại sự an lạc.</p><p>`[BJT 495]` Họ đã biết việc đảnh lễ và cúng dường ở các gia đình chỉ là ‘bùn lầy.’ Mũi tên mảnh mai thì khó rút ra, sự tôn vinh là khó từ bỏ đối với kẻ ti tiện.</p><p>`[BJT 496]` Việc làm xấu xa của một người là không liên quan đến người khác, không nên tự mình thực hiện việc ấy, bởi vì loài người là thân quyến của nghiệp.</p><p>`[BJT 497]` Không do lời nói của người khác mà trở thành kẻ trộm, không do lời nói của người khác mà trở thành bậc hiền trí, bản thân nhận biết con người thế nào, chư Thiên cũng đã biết con người thế ấy.</p><p>`[BJT 498]` Và những người khác không nhận thức được là chúng ta đang đến gần cái chết ở đời sống này. Còn những người nào nhận thức được điều ấy, nhờ thế các sự tranh chấp được chấm dứt.</p><p>`[BJT 499]` Người có trí tuệ cũng vẫn sống mặc dầu có sự cạn kiệt của tài sản, nhưng do sự không đạt được trí tuệ, mặc dầu là người có của cải cũng không phải đang sống.</p><p>`[BJT 500]` Nghe được tất cả nhờ vào tai, nhìn được tất cả nhờ vào mắt, người thông minh không nên bỏ qua điều đã được thấy, được nghe.</p><p>`[BJT 501]` Người có mắt nên là như kẻ mù, người có tai nên là như kẻ điếc, người có trí tuệ nên là như kẻ câm, người có sức mạnh tựa như kẻ yếu đuối, và khi có sự việc đã được sanh khởi, hãy nằm xuống ngủ như kẻ chết.”</p><p>Đại đức trưởng lão Mahākaccāyana đã nói những lời kệ như thế.</p><p>**Kệ ngôn của trưởng lão Mahākaccāyana.**</p><p>---</p><p>&gt; Translated by Bhikkhu Indacanda, 2011. Based on the Buddha Jayanthi edition of the Pali canon, as corrected by Bhikkhu Indacanda. Full text, translation, and notes are available at the translator’s website: http://tamtangpaliviet.net/.</p><p>&gt; Used by kind permission of the translator.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

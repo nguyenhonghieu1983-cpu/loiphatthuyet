@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN 3.33 — Kinh Xá-lợi-phất (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>AN 3.33 · Kinh Xá-lợi-phất</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP1_CHUONG_1_3.html">Mục lục</a> · <a class="nav-link" href="an3.32_Song_Ngu_Pali_Viet.html">&larr; AN 3.32</a> · <a class="nav-link" href="an3.34_Song_Ngu_Pali_Viet.html">AN 3.34 &rarr;</a></div>
+    <h1 class="doc-title">AN 3.33 — Kinh Xá-lợi-phất</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Sāriputtasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 1–3 (Ekaka–Tika Nipāta) — Chương Ba Pháp (Tikanipāta) — Phẩm 4: Phẩm Sứ Giả Của Chư Thiên (Devadūtavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 27 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-an3.33:0.1"><div class="vi-line"><span class="seg-id">an3.33:0.1</span> Tăng Chi Bộ 3.33</div><div class="pali-line">Aṅguttara Nikāya 3.33</div></div><div class="seg seg-para" id="seg-an3.33:0.2"><div class="vi-line"><span class="seg-id">an3.33:0.2</span> 4. Phẩm Sứ Giả Của Chư Thiên (Devadūtavagga)</div><div class="pali-line">4. Devadūtavagga</div></div><div class="seg seg-h1" id="seg-an3.33:0.3"><div class="vi-line"><span class="seg-id">an3.33:0.3</span> Kinh Xá-lợi-phất (Sāriputtasutta)</div><div class="pali-line">Sāriputtasutta</div></div><div class="seg seg-para" id="seg-an3.33:1.1"><div class="vi-line"><span class="seg-id">an3.33:1.1</span> Rồi Tôn giả Xá-lợi-phất đi đến chỗ Thế Tôn; sau khi đến, đảnh lễ Thế Tôn rồi ngồi xuống một bên. Thế Tôn nói với Tôn giả Xá-lợi-phất đang ngồi một bên:</div><div class="pali-line">Atha kho āyasmā sāriputto yena bhagavā tenupasaṅkami; upasaṅkamitvā bhagavantaṁ abhivādetvā ekamantaṁ nisīdi. Ekamantaṁ nisinnaṁ kho āyasmantaṁ sāriputtaṁ bhagavā etadavoca:</div></div><div class="seg seg-para" id="seg-an3.33:1.2"><div class="vi-line"><span class="seg-id">an3.33:1.2</span> “Này Xá-lợi-phất, Ta có thể thuyết Pháp một cách tóm lược;</div><div class="pali-line">“saṅkhittenapi kho ahaṁ, sāriputta, dhammaṁ deseyyaṁ;</div></div><div class="seg seg-para" id="seg-an3.33:1.3"><div class="vi-line"><span class="seg-id">an3.33:1.3</span> Này Xá-lợi-phất, Ta có thể thuyết Pháp một cách rộng rãi;</div><div class="pali-line">vitthārenapi kho ahaṁ, sāriputta, dhammaṁ deseyyaṁ;</div></div><div class="seg seg-para" id="seg-an3.33:1.4"><div class="vi-line"><span class="seg-id">an3.33:1.4</span> Này Xá-lợi-phất, Ta có thể thuyết Pháp cả tóm lược lẫn rộng rãi;</div><div class="pali-line">saṅkhittavitthārenapi kho ahaṁ, sāriputta, dhammaṁ deseyyaṁ;</div></div><div class="seg seg-para" id="seg-an3.33:1.5"><div class="vi-line"><span class="seg-id">an3.33:1.5</span> nhưng những người thấu hiểu thật khó tìm.”</div><div class="pali-line">aññātāro ca dullabhā”ti.</div></div><div class="seg seg-para" id="seg-an3.33:1.6"><div class="vi-line"><span class="seg-id">an3.33:1.6</span> “Bạch Thế Tôn, nay đã đúng lúc! Bạch Thiện Thệ, nay đã đúng lúc</div><div class="pali-line">“Etassa, bhagavā, kālo, etassa, sugata, kālo</div><div class="diff-note"><strong>Đối chiếu (an3.33:1.6):</strong> Đối chiếu HT. Thích Minh Châu: nay đã đến thời, bạch Thế Tôn — Khôi phục danh hiệu ‘Thiện Thệ’ (sugata) bị HTMC lặp nhầm thành ‘Thế Tôn’ lần thứ hai.</div></div><div class="seg seg-para" id="seg-an3.33:1.7"><div class="vi-line"><span class="seg-id">an3.33:1.7</span> để Thế Tôn thuyết Pháp một cách tóm lược, thuyết Pháp một cách rộng rãi, và thuyết Pháp cả tóm lược lẫn rộng rãi.</div><div class="pali-line">yaṁ bhagavā saṅkhittenapi dhammaṁ deseyya, vitthārenapi dhammaṁ deseyya, saṅkhittavitthārenapi dhammaṁ deseyya.</div></div><div class="seg seg-para" id="seg-an3.33:1.8"><div class="vi-line"><span class="seg-id">an3.33:1.8</span> Sẽ có những vị thấu hiểu Chánh pháp.”</div><div class="pali-line">Bhavissanti dhammassa aññātāro”ti.</div></div><div class="seg seg-para" id="seg-an3.33:2.1"><div class="vi-line"><span class="seg-id">an3.33:2.1</span> “Vì vậy, này Xá-lợi-phất, cần phải học tập như sau:</div><div class="pali-line">“Tasmātiha, sāriputta, evaṁ sikkhitabbaṁ:</div></div><div class="seg seg-para" id="seg-an3.33:2.2"><div class="vi-line"><span class="seg-id">an3.33:2.2</span> ‘Nơi thân có thức này sẽ không có ngã chấp, ngã sở chấp và mạn tùy miên; đối với tất cả các tướng ở bên ngoài cũng sẽ không có ngã chấp, ngã sở chấp và mạn tùy miên; và tâm giải thoát, tuệ giải thoát nào mà khi chứng đạt và an trú thì không còn ngã chấp, ngã sở chấp và mạn tùy miên, chúng ta sẽ chứng đạt và an trú chính tâm giải thoát, tuệ giải thoát ấy.’</div><div class="pali-line">‘imasmiñca saviññāṇake kāye ahaṅkāramamaṅkāramānānusayā na bhavissanti, bahiddhā ca sabbanimittesu ahaṅkāramamaṅkāramānānusayā na bhavissanti, yañca cetovimuttiṁ paññāvimuttiṁ upasampajja viharato ahaṅkāramamaṅkāramānānusayā na honti tañca cetovimuttiṁ paññāvimuttiṁ upasampajja viharissāmā’ti.</div></div><div class="seg seg-para" id="seg-an3.33:2.3"><div class="vi-line"><span class="seg-id">an3.33:2.3</span> Như vậy, này Xá-lợi-phất, cần phải học tập.</div><div class="pali-line">Evañhi kho, sāriputta, sikkhitabbaṁ.</div></div><div class="seg seg-para" id="seg-an3.33:3.1"><div class="vi-line"><span class="seg-id">an3.33:3.1</span> Và này Xá-lợi-phất, khi nào nơi thân có thức này của vị Tỷ-kheo không còn ngã chấp, ngã sở chấp và mạn tùy miên, đối với tất cả các tướng ở bên ngoài cũng không còn ngã chấp, ngã sở chấp và mạn tùy miên, và tâm giải thoát, tuệ giải thoát nào mà khi chứng đạt và an trú thì không còn ngã chấp, ngã sở chấp và mạn tùy miên, vị ấy chứng đạt và an trú chính tâm giải thoát, tuệ giải thoát ấy;</div><div class="pali-line">Yato ca kho, sāriputta, bhikkhuno imasmiñca saviññāṇake kāye ahaṅkāramamaṅkāramānānusayā na honti, bahiddhā ca sabbanimittesu ahaṅkāramamaṅkāramānānusayā na honti, yañca cetovimuttiṁ paññāvimuttiṁ upasampajja viharato ahaṅkāramamaṅkāramānānusayā na honti tañca cetovimuttiṁ paññāvimuttiṁ upasampajja viharati;</div></div><div class="seg seg-para" id="seg-an3.33:3.2"><div class="vi-line"><span class="seg-id">an3.33:3.2</span> này Xá-lợi-phất, vị này được gọi là:</div><div class="pali-line">ayaṁ vuccati, sāriputta:</div></div><div class="seg seg-para" id="seg-an3.33:3.3"><div class="vi-line"><span class="seg-id">an3.33:3.3</span> ‘Vị Tỷ-kheo đã cắt đứt khát ái, đã cởi bỏ kiết sử, và nhờ chân chánh thấu triệt mạn mà đã chấm dứt khổ đau.’</div><div class="pali-line">‘bhikkhu acchecchi taṇhaṁ, vivattayi saṁyojanaṁ, sammā mānābhisamayā antamakāsi dukkhassa’.</div><div class="diff-note"><strong>Đối chiếu (an3.33:3.3):</strong> Đối chiếu HT. Thích Minh Châu: với chơn chánh hiện quán kiêu mạn — Māna rộng hơn ‘kiêu mạn’; dùng chính tả toàn dân ‘chân chánh’ và chuẩn hóa ‘khát ái’ theo từ điển khóa cứng.</div></div><div class="seg seg-para" id="seg-an3.33:3.4"><div class="vi-line"><span class="seg-id">an3.33:3.4</span> Và này Xá-lợi-phất, chính liên hệ đến điều này mà Ta đã thuyết trong phẩm Pārāyana, phần Câu hỏi của Udaya (Udayapañha):</div><div class="pali-line">Idañca pana metaṁ, sāriputta, sandhāya bhāsitaṁ pārāyane udayapañhe:</div><div class="diff-note"><strong>Đối chiếu (an3.33:3.4):</strong> Đối chiếu HT. Thích Minh Châu: trong kinh tên là “Những câu hỏi của Udaya” trong chương Pàràyana — Chuẩn hóa dấu phụ MS cho Pārāyana và Udayapañha, và dùng ‘Xá-lợi-phất’ xuyên suốt thân kinh thay vì ‘Sàriputta’.</div></div><div class="seg seg-verse" id="seg-an3.33:4.1"><div class="vi-line"><span class="seg-id">an3.33:4.1</span> ‘Sự từ bỏ cả hai: các dục tưởng,</div><div class="pali-line">‘Pahānaṁ kāmasaññānaṁ,</div><div class="diff-note"><strong>Đối chiếu (an3.33:4.1):</strong> Đối chiếu HT. Thích Minh Châu: Dục tham và sân hận — Cập nhật t1 -&gt; final: chỉnh “Sự từ bỏ cả hai: các dục tưởng, / Cùng với các nỗi ưu não;” (4.1-4.2), sửa dấu cuối 4.4 thành dấu chấm theo MS, và viết hoa ‘Vị Tỷ-kheo...’ ở 3.3.</div></div><div class="seg seg-verse" id="seg-an3.33:4.2"><div class="vi-line"><span class="seg-id">an3.33:4.2</span> Cùng với các nỗi ưu não;</div><div class="pali-line">domanassāna cūbhayaṁ;</div><div class="phil-note"><strong>Ngữ văn học (an3.33:4.2):</strong> ‘cūbhayaṁ’ tách thành ‘ca + ubhayaṁ’ (‘và cả hai’), kết nối hai danh từ thuộc cách số nhiều ‘kāmasaññānaṁ’ (‘các dục tưởng’) và ‘domanassānaṁ’ (‘các nỗi ưu não’). T2 đưa ‘cả hai:’ lên 4.1 để giữ trọn cả sắc thái số nhiều ‘các’ lẫn ý nghĩa cặp đôi ‘ubhayaṁ’. Ở cuối 4.4, dấu câu được đổi từ ‘;’ thành ‘.’ bám sát đúng bản Mahāsaṅgīti (‘kukkuccānaṁ nivāraṇaṁ.’) tách biệt mệnh đề kế tiếp ở 5.1-5.4.</div></div><div class="seg seg-verse" id="seg-an3.33:4.3"><div class="vi-line"><span class="seg-id">an3.33:4.3</span> Và sự xua tan hôn trầm,</div><div class="pali-line">Thinassa ca panūdanaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-an3.33:4.4"><div class="vi-line"><span class="seg-id">an3.33:4.4</span> Sự ngăn trừ các nỗi hối hận.</div><div class="pali-line">kukkuccānaṁ nivāraṇaṁ.</div><div class="diff-note"><strong>Đối chiếu (an3.33:4.4):</strong> Đối chiếu HT. Thích Minh Châu: Chận đứng mọi trạo hối — Kukkucca chỉ hối quá/hối hận, không bao hàm ‘trạo’ (uddhacca); đồng thời bỏ dấu ‘?’ in sai ở cuối 5.2 trong bản HTMC.</div></div><div class="seg seg-verse" id="seg-an3.33:5.1"><div class="vi-line"><span class="seg-id">an3.33:5.1</span> Thanh tịnh trọn vẹn nhờ xả và niệm,</div><div class="pali-line">Upekkhāsatisaṁsuddhaṁ,</div></div><div class="seg seg-verse" id="seg-an3.33:5.2"><div class="vi-line"><span class="seg-id">an3.33:5.2</span> Có sự tư duy về Pháp đi trước;</div><div class="pali-line">dhammatakkapurejavaṁ;</div></div><div class="seg seg-verse" id="seg-an3.33:5.3"><div class="vi-line"><span class="seg-id">an3.33:5.3</span> Đó là chánh trí giải thoát mà Ta tuyên thuyết,</div><div class="pali-line">Aññāvimokkhaṁ pabrūmi,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-an3.33:5.4"><div class="vi-line"><span class="seg-id">an3.33:5.4</span> Là sự phá vỡ vô minh.’”</div><div class="pali-line">avijjāya pabhedanan’”ti.</div></div><div class="seg seg-para" id="seg-an3.33:5.5"><div class="vi-line"><span class="seg-id">an3.33:5.5</span> Kinh thứ ba.</div><div class="pali-line">Tatiyaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP1_CHUONG_1_3.html">Mục lục</a> · <a class="nav-link" href="an3.32_Song_Ngu_Pali_Viet.html">&larr; AN 3.32</a> · <a class="nav-link" href="an3.34_Song_Ngu_Pali_Viet.html">AN 3.34 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>3.33. Sàriputta</h2><p>- **Mã kinh:** `AN 3.33` (*Sāriputtasutta*)<br>- **Bộ kinh:** Tăng Chi Bộ Kinh (*Aṅguttaranikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** AN 3 — Tikanipāta<br>- **Phẩm / Chương:** IV. Phẩm Sứ Giả Của Trời<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [AN 3.33 — *Sāriputtasutta*](../../../Pali_Goc/Markdown_AI/04_Tang_Chi_Bo_AN/AN03/an3.33_Sariputtasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/an3.33/vi/minh_chau](https://suttacentral.net/an3.33/vi/minh_chau)</p><p>---</p><p>`[TTC 1]` —Rồi Tôn giả Sàriputta đi đến Thế Tôn; sau khi đến đảnh lễ Thế Tôn rồi ngồi xuống một bên. Thế Tôn nói với Tôn giả Sàriputta đang ngồi xuống một bên:</p><p>—Này Sàriputta, Ta có thể thuyết pháp một cách tóm lược. Này, Sàriputta, ta có thể thuyết pháp một cách rộng rãi. Này Sàriputta, ta có thể thuyết pháp một cách tóm lược và rộng rãi. Và những người hiểu được thật là khó tìm!</p><p>—Nay đã đến thời, bạch Thế Tôn, nay đã đến thời, bạch Thế Tôn, để Thế Tôn thuyết pháp một cách tóm lược, thuyết pháp một cách rộng rãi, và thuyết pháp một cách tóm lược và rộng rãi. Sẽ có những người có thể hiểu rõ Chánh pháp.</p><p>—Vậy này Sàriputta, hãy học tập như sau: “Trong cái thân có thức này, sẽ không có ngã kiến, ngã sở kiến, ngã mạn tùy miên; đối với tất cả tướng ở ngoài, sẽ không có ngã kiến, ngã sở kiến, ngã mạn tùy miên; và do chứng đạt và an trú tâm giải thoát, tuệ giải thoát, không có ngã kiến, ngã sở kiến, ngã mạn tùy miên, chúng tôi sẽ chứng đạt và an trú tâm giải thoát, tuệ giải thoát ấy!”. Như vậy, này Sàriputta, các Ông cần phải học tập. Khi nào Tỷ-kheo đối với thân có thức này, không có ngã kiến, ngã sở kiến, ngã mạn tùy miên; đối với tất cả các tướng ở ngoài, không có ngã kiến, ngã sở kiến, ngã mạn tùy miên; và do chứng đạt và an trú tâm giải thoát, tuệ giải thoát, không có ngã kiến, ngã sở kiến, ngã mạn tùy miên; vị ấy chứng đạt và an trú tâm giải thoát, tuệ giải thoát ấy. Người như vậy, này Sàriputta, được gọi là Tỷ-kheo đã chặt đứt khát ái, đã cởi mở kiết sử, với chơn chánh hiện quán kiêu mạn, đã đoạn tận khổ đau.</p><p>—Lại nữa, này Sàriputta, liên hệ đến vấn đề này, ta đã nói như sau trong kinh tên là “Những câu hỏi của Udaya” trong chương Pàràyana.</p><p>&gt; Ðoạn tận cả hai pháp<br>&gt; Dục tham và sân hận<br>&gt; Và từ bỏ hôn trầm<br>&gt; Chận đứng mọi trạo hối<br>&gt; Với xả niệm thanh tịnh<br>&gt; Chạy trước pháp tư duy?<br>&gt; Ta nói trí giải thoát<br>&gt; Vô minh được phá tận.</p><p>---</p><p>&gt; Bộ kinh nầy được Hòa thượng Thích Minh Châu dịch từ tạng Pali sang Việt ngữ năm 1976–1977, và được Viện Phật Học Vạn Hạnh, Sài Gòn, ấn hành năm 1980–1981. Trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được hiệu đính thành 4 tập và tái bản năm 1996, qua số thứ tự 21, 22, 23, và 24.</p><p>&gt; These texts have been used with the kind permission of the webmaster of [http://www.budsas.net/](http://www.budsas.net/)</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

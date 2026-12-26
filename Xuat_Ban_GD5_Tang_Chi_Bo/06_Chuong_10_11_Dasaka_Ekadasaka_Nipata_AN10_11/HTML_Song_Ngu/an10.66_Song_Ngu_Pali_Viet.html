@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN 10.66 — Kinh Lạc Thứ Hai (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>AN 10.66 · Kinh Lạc Thứ Hai</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP6_CHUONG_10_11.html">Mục lục</a> · <a class="nav-link" href="an10.65_Song_Ngu_Pali_Viet.html">&larr; AN 10.65</a> · <a class="nav-link" href="an10.67_Song_Ngu_Pali_Viet.html">AN 10.67 &rarr;</a></div>
+    <h1 class="doc-title">AN 10.66 — Kinh Lạc Thứ Hai</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Dutiyasukhasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 10–11 (Dasaka–Ekādasaka Nipāta) — Chương Mười Pháp (Dasakanipāta) — Phẩm 7: Phẩm Song Đôi (Yamakavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 33 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-an10.66:0.1"><div class="vi-line"><span class="seg-id">an10.66:0.1</span> Tăng Chi Bộ 10</div><div class="pali-line">Aṅguttara Nikāya 10.66</div></div><div class="seg seg-para" id="seg-an10.66:0.2"><div class="vi-line"><span class="seg-id">an10.66:0.2</span> 7. Phẩm Song Đôi</div><div class="pali-line">7. Yamakavagga</div></div><div class="seg seg-h1" id="seg-an10.66:0.3"><div class="vi-line"><span class="seg-id">an10.66:0.3</span> Kinh Lạc Thứ Hai</div><div class="pali-line">Dutiyasukhasutta</div></div><div class="seg seg-para" id="seg-an10.66:1.1"><div class="vi-line"><span class="seg-id">an10.66:1.1</span> Một thời, Tôn giả Xá-lợi-phất trú ở xứ Ma-kiệt-đà, tại làng Nālakagāmaka.</div><div class="pali-line">Ekaṁ samayaṁ āyasmā sāriputto magadhesu viharati nālakagāmake.</div></div><div class="seg seg-para" id="seg-an10.66:1.2"><div class="vi-line"><span class="seg-id">an10.66:1.2</span> Rồi du sĩ Sāmaṇḍakāni đi đến chỗ Tôn giả Xá-lợi-phất; sau khi đến, vị ấy chào hỏi thân ái với Tôn giả Xá-lợi-phất.</div><div class="pali-line">Atha kho sāmaṇḍakāni paribbājako yenāyasmā sāriputto tenupasaṅkami; upasaṅkamitvā āyasmatā sāriputtena saddhiṁ sammodi.</div></div><div class="seg seg-para" id="seg-an10.66:1.3"><div class="vi-line"><span class="seg-id">an10.66:1.3</span> Sau khi trao đổi những lời chào hỏi thân hữu, đáng ghi nhớ, vị ấy ngồi xuống một bên. Ngồi xuống một bên, du sĩ Sāmaṇḍakāni nói với Tôn giả Xá-lợi-phất:</div><div class="pali-line">Sammodanīyaṁ kathaṁ sāraṇīyaṁ vītisāretvā ekamantaṁ nisīdi. Ekamantaṁ nisinno kho sāmaṇḍakāni paribbājako āyasmantaṁ sāriputtaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-an10.66:2.1"><div class="vi-line"><span class="seg-id">an10.66:2.1</span> “Thưa Hiền giả Xá-lợi-phất, trong Pháp và Luật này, thế nào là lạc, thế nào là khổ?”</div><div class="pali-line">“Kiṁ nu kho, āvuso, sāriputta, imasmiṁ dhammavinaye sukhaṁ, kiṁ dukkhan”ti?</div></div><div class="seg seg-para" id="seg-an10.66:2.2"><div class="vi-line"><span class="seg-id">an10.66:2.2</span> “Này Hiền giả, trong Pháp và Luật này, sự không vui thích là khổ, sự vui thích là lạc.</div><div class="pali-line">“Anabhirati kho, āvuso, imasmiṁ dhammavinaye dukkhā, abhirati sukhā.</div><div class="diff-note"><strong>Đối chiếu (an10.66:2.2):</strong> Ghi chú đối chiếu: Dịch &#x27;anabhirati / abhirati&#x27; là &#x27;sự không vui thích / sự vui thích&#x27; (phản ánh sát nghĩa sắc thái bất mãn hay hài lòng trong Pháp và Luật), và dịch &#x27;sukhaṁ sātaṁ&#x27; là &#x27;niềm lạc và sự dễ chịu&#x27; (tránh từ &#x27;lạc thú&#x27; dễ gợi sắc thái dục lạc ở 2.4–2.13 và 3.2–3.11).</div></div><div class="seg seg-para" id="seg-an10.66:2.3"><div class="vi-line"><span class="seg-id">an10.66:2.3</span> Khi có sự không vui thích, này Hiền giả, nỗi khổ này là điều có thể chờ đợi —</div><div class="pali-line">Anabhiratiyā, āvuso, sati idaṁ dukkhaṁ pāṭikaṅkhaṁ—</div></div><div class="seg seg-para" id="seg-an10.66:2.4"><div class="vi-line"><span class="seg-id">an10.66:2.4</span> khi đi cũng không tìm được niềm lạc và sự dễ chịu,</div><div class="pali-line">gacchantopi sukhaṁ sātaṁ nādhigacchati,</div></div><div class="seg seg-para" id="seg-an10.66:2.5"><div class="vi-line"><span class="seg-id">an10.66:2.5</span> khi đứng cũng…</div><div class="pali-line">ṭhitopi …</div></div><div class="seg seg-para" id="seg-an10.66:2.6"><div class="vi-line"><span class="seg-id">an10.66:2.6</span> khi ngồi cũng…</div><div class="pali-line">nisinnopi …</div></div><div class="seg seg-para" id="seg-an10.66:2.7"><div class="vi-line"><span class="seg-id">an10.66:2.7</span> khi nằm cũng…</div><div class="pali-line">sayānopi …</div></div><div class="seg seg-para" id="seg-an10.66:2.8"><div class="vi-line"><span class="seg-id">an10.66:2.8</span> khi đi đến làng cũng…</div><div class="pali-line">gāmagatopi …</div></div><div class="seg seg-para" id="seg-an10.66:2.9"><div class="vi-line"><span class="seg-id">an10.66:2.9</span> khi đi đến rừng cũng…</div><div class="pali-line">araññagatopi …</div></div><div class="seg seg-para" id="seg-an10.66:2.10"><div class="vi-line"><span class="seg-id">an10.66:2.10</span> khi đi đến gốc cây cũng…</div><div class="pali-line">rukkhamūlagatopi …</div></div><div class="seg seg-para" id="seg-an10.66:2.11"><div class="vi-line"><span class="seg-id">an10.66:2.11</span> khi đi đến ngôi nhà trống cũng…</div><div class="pali-line">suññāgāragatopi …</div></div><div class="seg seg-para" id="seg-an10.66:2.12"><div class="vi-line"><span class="seg-id">an10.66:2.12</span> khi đi đến chỗ lộ thiên cũng…</div><div class="pali-line">abbhokāsagatopi …</div></div><div class="seg seg-para" id="seg-an10.66:2.13"><div class="vi-line"><span class="seg-id">an10.66:2.13</span> khi ở giữa các Tỷ-kheo cũng không tìm được niềm lạc và sự dễ chịu.</div><div class="pali-line">bhikkhumajjhagatopi sukhaṁ sātaṁ nādhigacchati.</div></div><div class="seg seg-para" id="seg-an10.66:2.14"><div class="vi-line"><span class="seg-id">an10.66:2.14</span> Khi có sự không vui thích, này Hiền giả, nỗi khổ này là điều có thể chờ đợi.</div><div class="pali-line">Anabhiratiyā, āvuso, sati idaṁ dukkhaṁ pāṭikaṅkhaṁ.</div></div><div class="seg seg-para" id="seg-an10.66:3.1"><div class="vi-line"><span class="seg-id">an10.66:3.1</span> Khi có sự vui thích, này Hiền giả, niềm lạc này là điều có thể chờ đợi —</div><div class="pali-line">Abhiratiyā, āvuso, sati idaṁ sukhaṁ pāṭikaṅkhaṁ—</div></div><div class="seg seg-para" id="seg-an10.66:3.2"><div class="vi-line"><span class="seg-id">an10.66:3.2</span> khi đi cũng tìm được niềm lạc và sự dễ chịu,</div><div class="pali-line">gacchantopi sukhaṁ sātaṁ adhigacchati,</div></div><div class="seg seg-para" id="seg-an10.66:3.3"><div class="vi-line"><span class="seg-id">an10.66:3.3</span> khi đứng cũng…</div><div class="pali-line">ṭhitopi …</div></div><div class="seg seg-para" id="seg-an10.66:3.4"><div class="vi-line"><span class="seg-id">an10.66:3.4</span> khi ngồi cũng…</div><div class="pali-line">nisinnopi …</div></div><div class="seg seg-para" id="seg-an10.66:3.5"><div class="vi-line"><span class="seg-id">an10.66:3.5</span> khi nằm cũng…</div><div class="pali-line">sayānopi …</div></div><div class="seg seg-para" id="seg-an10.66:3.6"><div class="vi-line"><span class="seg-id">an10.66:3.6</span> khi đi đến làng cũng…</div><div class="pali-line">gāmagatopi …</div></div><div class="seg seg-para" id="seg-an10.66:3.7"><div class="vi-line"><span class="seg-id">an10.66:3.7</span> khi đi đến rừng cũng…</div><div class="pali-line">araññagatopi …</div></div><div class="seg seg-para" id="seg-an10.66:3.8"><div class="vi-line"><span class="seg-id">an10.66:3.8</span> khi đi đến gốc cây cũng…</div><div class="pali-line">rukkhamūlagatopi …</div></div><div class="seg seg-para" id="seg-an10.66:3.9"><div class="vi-line"><span class="seg-id">an10.66:3.9</span> khi đi đến ngôi nhà trống cũng…</div><div class="pali-line">suññāgāragatopi …</div></div><div class="seg seg-para" id="seg-an10.66:3.10"><div class="vi-line"><span class="seg-id">an10.66:3.10</span> khi đi đến chỗ lộ thiên cũng…</div><div class="pali-line">abbhokāsagatopi …</div></div><div class="seg seg-para" id="seg-an10.66:3.11"><div class="vi-line"><span class="seg-id">an10.66:3.11</span> khi ở giữa các Tỷ-kheo cũng tìm được niềm lạc và sự dễ chịu.</div><div class="pali-line">bhikkhumajjhagatopi sukhaṁ sātaṁ adhigacchati.</div></div><div class="seg seg-para" id="seg-an10.66:3.12"><div class="vi-line"><span class="seg-id">an10.66:3.12</span> Khi có sự vui thích, này Hiền giả, niềm lạc này là điều có thể chờ đợi.”</div><div class="pali-line">Abhiratiyā, āvuso, sati idaṁ sukhaṁ pāṭikaṅkhan”ti.</div><div class="diff-note"><strong>Đối chiếu (an10.66:3.12):</strong> Ghi chú đối chiếu: Hiệu đính lỗi nghiêm trọng trong bản tham khảo HT. Thích Minh Châu (cuối TTC 3 in nhầm &#x27;chờ đợi là khổ này&#x27; trong đoạn nói về &#x27;abhirati&#x27;); nguyên bản Pāli MS là &#x27;idaṁ sukhaṁ pāṭikaṅkhan”ti&#x27; -&gt; &#x27;niềm lạc này là điều có thể trông đợi.”&#x27;.</div></div><div class="seg seg-para" id="seg-an10.66:3.13"><div class="vi-line"><span class="seg-id">an10.66:3.13</span> Bài kinh thứ sáu.</div><div class="pali-line">Chaṭṭhaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP6_CHUONG_10_11.html">Mục lục</a> · <a class="nav-link" href="an10.65_Song_Ngu_Pali_Viet.html">&larr; AN 10.65</a> · <a class="nav-link" href="an10.67_Song_Ngu_Pali_Viet.html">AN 10.67 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>10.66. Lạc Và Khổ (2)</h2><p>- **Mã kinh:** `AN 10.66` (*Dutiyasukhasutta*)<br>- **Bộ kinh:** Tăng Chi Bộ Kinh (*Aṅguttaranikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** AN 10 — Dasakanipāta<br>- **Phẩm / Chương:** VII. Phẩm Song Ðôi<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [AN 10.66 — *Dutiyasukhasutta*](../../../Pali_Goc/Markdown_AI/04_Tang_Chi_Bo_AN/AN10/an10.66_Dutiyasukhasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/an10.66/vi/minh_chau](https://suttacentral.net/an10.66/vi/minh_chau)</p><p>---</p><p>`[TTC 1]` Một thời, Tôn giả Sàriputta trú ở giữa dân chúng Magadha, tại Nàlalagàmaka. Rồi du sĩ Sàmandakàni đi đến Tôn giả Sàriputta sau khi đến, nói lên với Tôn giả Sàriputta những lời chào đón hỏi thăm, sau khi nói lên những lời chào đón hỏi thăm thân hữu rồi ngồi xuống một bên. Ngồi xuống một bên, du sĩ Sámandakàni nói với Tôn giả Sàriputta:</p><p>—Thưa Hiền giả Sàriputta, trong Pháp và Luật này, thế nào là lạc, thế nào là khổ?</p><p>`[TTC 2]` —Không thích ý, này Hiền giả, trong Pháp và Luật này là khổ; thích ý là lạc.</p><p>Khi nào không thích ý có mặt, này Hiền giả, chờ đợi là khổ này: Khi đi không được lạc thú, khi đứng… khi ngồi… khi nằm… khi đi đến làng.. khi đi đến rừng… khi đi đến gốc cây… khi đi đến ngôi nhà trống… khi đi đến chỗ lộ thiên… khi đi đến giữa các Tỷ-kheo, không được lạc thú.</p><p>Khi nào không thích ý có mặt, này Hiền giả, chờ đợi là khổ này.</p><p>`[TTC 3]` Khi nào thích ý có mặt, này Hiền giả, chờ đợi là lạc này: Khi đi được lạc thú; khi đứng… khi ngồi… khi nằm… khi đi đến làng… khi đi đến rừng… khi đi đến gốc cây… khi đi đến ngôi nhà trống… khi đi đến chỗ lộ thiên… khi đi đến giữa các Tỷ-kheo, có được lạc thú.</p><p>Khi nào thích ý có mặt, này Hiền giả, chờ đợi là khổ này.</p><p>---</p><p>&gt; Bộ kinh nầy được Hòa thượng Thích Minh Châu dịch từ tạng Pali sang Việt ngữ năm 1976–1977, và được Viện Phật Học Vạn Hạnh, Sài Gòn, ấn hành năm 1980–1981. Trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được hiệu đính thành 4 tập và tái bản năm 1996, qua số thứ tự 21, 22, 23, và 24.</p><p>&gt; These texts have been used with the kind permission of the webmaster of [http://www.budsas.net/](http://www.budsas.net/)</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thag 6.14 — Kệ Trưởng Lão Sabbakāmi (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Thag 6.14 · Kệ Trưởng Lão Sabbakāmi</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THAG_TRUONG_LAO_TANG_KE.html">Mục lục</a> · <a class="nav-link" href="thag6.13_Song_Ngu_Pali_Viet.html">&larr; Thag 6.13</a> · <a class="nav-link" href="thag7.1_Song_Ngu_Pali_Viet.html">Thag 7.1 &rarr;</a></div>
+    <h1 class="doc-title">Thag 6.14 — Kệ Trưởng Lão Sabbakāmi</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Sabbakāmittheragāthā</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Trưởng Lão Tăng Kệ (Theragāthā) — Chương Sáu Kệ (Chakkanipāta) — Phẩm Thứ Nhất (Paṭhamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 41 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-thag6.14:0.1"><div class="vi-line"><span class="seg-id">thag6.14:0.1</span> Trưởng Lão Tăng Kệ 6.14</div><div class="pali-line">Theragāthā 6.14</div></div><div class="seg seg-para" id="seg-thag6.14:0.2"><div class="vi-line"><span class="seg-id">thag6.14:0.2</span> Chương Sáu Kệ</div><div class="pali-line">Chakkanipāta</div></div><div class="seg seg-para" id="seg-thag6.14:0.3"><div class="vi-line"><span class="seg-id">thag6.14:0.3</span> Phẩm Thứ Nhất</div><div class="pali-line">Paṭhamavagga</div></div><div class="seg seg-h1" id="seg-thag6.14:0.4"><div class="vi-line"><span class="seg-id">thag6.14:0.4</span> Kệ Trưởng Lão Sabbakāmi</div><div class="pali-line">Sabbakāmittheragāthā</div></div><div class="seg seg-verse" id="seg-thag6.14:1.1"><div class="vi-line"><span class="seg-id">thag6.14:1.1</span> “Tấm thân hai chân bất tịnh này,</div><div class="pali-line">“Dvipādakoyaṁ asuci,</div></div><div class="seg seg-verse" id="seg-thag6.14:1.2"><div class="vi-line"><span class="seg-id">thag6.14:1.2</span> hôi thối, vẫn được giữ nâng niu;</div><div class="pali-line">duggandho parihīrati;</div></div><div class="seg seg-verse" id="seg-thag6.14:1.3"><div class="vi-line"><span class="seg-id">thag6.14:1.3</span> chứa đầy đủ thứ vật thối rữa,</div><div class="pali-line">Nānākuṇapaparipūro,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag6.14:1.4"><div class="vi-line"><span class="seg-id">thag6.14:1.4</span> rỉ chảy từ chỗ này chỗ kia.</div><div class="pali-line">vissavanto tato tato.</div></div><div class="seg seg-verse" id="seg-thag6.14:2.1"><div class="vi-line"><span class="seg-id">thag6.14:2.1</span> Như bẫy bắt con nai ẩn nấp,</div><div class="pali-line">Migaṁ nilīnaṁ kūṭena,</div></div><div class="seg seg-verse" id="seg-thag6.14:2.2"><div class="vi-line"><span class="seg-id">thag6.14:2.2</span> như lưỡi câu bắt cá dưới nước;</div><div class="pali-line">baḷiseneva ambujaṁ;</div></div><div class="seg seg-verse" id="seg-thag6.14:2.3"><div class="vi-line"><span class="seg-id">thag6.14:2.3</span> như nhựa dính bắt lấy con khỉ,</div><div class="pali-line">Vānaraṁ viya lepena,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag6.14:2.4"><div class="vi-line"><span class="seg-id">thag6.14:2.4</span> chúng bẫy hại kẻ phàm phu.</div><div class="pali-line">bādhayanti puthujjanaṁ.</div></div><div class="seg seg-verse" id="seg-thag6.14:3.1"><div class="vi-line"><span class="seg-id">thag6.14:3.1</span> Sắc, thanh, vị cùng với mùi hương,</div><div class="pali-line">Rūpā saddā rasā gandhā,</div></div><div class="seg seg-verse" id="seg-thag6.14:3.2"><div class="vi-line"><span class="seg-id">thag6.14:3.2</span> và các xúc khả ý;</div><div class="pali-line">phoṭṭhabbā ca manoramā;</div></div><div class="seg seg-verse" id="seg-thag6.14:3.3"><div class="vi-line"><span class="seg-id">thag6.14:3.3</span> đây là năm món dục trưởng dưỡng,</div><div class="pali-line">Pañca kāmaguṇā ete,</div><div class="diff-note"><strong>Đối chiếu (thag6.14:3.3):</strong> Ghi chú đối chiếu: Dùng thuật ngữ Nikāya quen thuộc &#x27;năm món dục trưởng dưỡng&#x27; cho &#x27;pañca kāmaguṇā&#x27; (rõ hơn cách dịch &#x27;năm loại dục&#x27; của Indacanda và sát cấu trúc kinh điển).</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag6.14:3.4"><div class="vi-line"><span class="seg-id">thag6.14:3.4</span> được thấy nơi hình dáng người nữ.</div><div class="pali-line">itthirūpasmi dissare.</div></div><div class="seg seg-verse" id="seg-thag6.14:4.1"><div class="vi-line"><span class="seg-id">thag6.14:4.1</span> Ai gần gũi những người nữ ấy,</div><div class="pali-line">Ye etā upasevanti,</div></div><div class="seg seg-verse" id="seg-thag6.14:4.2"><div class="vi-line"><span class="seg-id">thag6.14:4.2</span> những kẻ phàm phu tâm tham luyến;</div><div class="pali-line">rattacittā puthujjanā;</div></div><div class="seg seg-verse" id="seg-thag6.14:4.3"><div class="vi-line"><span class="seg-id">thag6.14:4.3</span> họ làm tăng thêm bãi tha ma kinh hoàng,</div><div class="pali-line">Vaḍḍhenti kaṭasiṁ ghoraṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag6.14:4.4"><div class="vi-line"><span class="seg-id">thag6.14:4.4</span> và tích lũy sự tái sinh.</div><div class="pali-line">ācinanti punabbhavaṁ.</div></div><div class="seg seg-verse" id="seg-thag6.14:5.1"><div class="vi-line"><span class="seg-id">thag6.14:5.1</span> Còn ai tránh những người nữ ấy,</div><div class="pali-line">Yo cetā parivajjeti,</div></div><div class="seg seg-verse" id="seg-thag6.14:5.2"><div class="vi-line"><span class="seg-id">thag6.14:5.2</span> như chân tránh đầu rắn;</div><div class="pali-line">sappasseva padā siro;</div></div><div class="seg seg-verse" id="seg-thag6.14:5.3"><div class="vi-line"><span class="seg-id">thag6.14:5.3</span> người ấy có niệm, ở nơi đời,</div><div class="pali-line">Somaṁ visattikaṁ loke,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag6.14:5.4"><div class="vi-line"><span class="seg-id">thag6.14:5.4</span> hoàn toàn vượt qua ái nhiễm này.</div><div class="pali-line">sato samativattati.</div></div><div class="seg seg-verse" id="seg-thag6.14:6.1"><div class="vi-line"><span class="seg-id">thag6.14:6.1</span> Thấy rõ sự nguy hại trong các dục,</div><div class="pali-line">Kāmesvādīnavaṁ disvā,</div></div><div class="seg seg-verse" id="seg-thag6.14:6.2"><div class="vi-line"><span class="seg-id">thag6.14:6.2</span> thấy xuất ly là nơi an ổn;</div><div class="pali-line">nekkhammaṁ daṭṭhu khemato;</div></div><div class="seg seg-verse" id="seg-thag6.14:6.3"><div class="vi-line"><span class="seg-id">thag6.14:6.3</span> đã thoát khỏi mọi dục lạc,</div><div class="pali-line">Nissaṭo sabbakāmehi,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag6.14:6.4"><div class="vi-line"><span class="seg-id">thag6.14:6.4</span> tôi đã đạt đoạn tận các lậu hoặc.”</div><div class="pali-line">patto me āsavakkhayo”ti.</div></div><div class="seg seg-para" id="seg-thag6.14:6.5"><div class="vi-line"><span class="seg-id">thag6.14:6.5</span> … Trưởng lão Sabbakāmi ….</div><div class="pali-line">… Sabbakāmitthero ….</div></div><div class="seg seg-para" id="seg-thag6.14:6.6"><div class="vi-line"><span class="seg-id">thag6.14:6.6</span> Chương Sáu Kệ đến đây hoàn tất.</div><div class="pali-line">Chakkanipāto niṭṭhito.</div><div class="diff-note"><strong>Đối chiếu (thag6.14:6.6):</strong> Ghi chú đối chiếu: Đồng bộ với tiêu đề :0.2 &#x27;Chương Sáu Kệ&#x27; và mẫu kết chương thag5.12:5.6 -&gt; &#x27;Chương Sáu Kệ đến đây hoàn tất.&#x27;.</div></div><div class="seg seg-para" id="seg-thag6.14:7.0"><div class="vi-line"><span class="seg-id">thag6.14:7.0</span> Kệ tóm tắt chương này:</div><div class="pali-line">Tatruddānaṁ</div></div><div class="seg seg-verse" id="seg-thag6.14:7.1"><div class="vi-line"><span class="seg-id">thag6.14:7.1</span> Uruveḷakassapa,</div><div class="pali-line">Uruveḷakassapo ca,</div></div><div class="seg seg-verse" id="seg-thag6.14:7.2"><div class="vi-line"><span class="seg-id">thag6.14:7.2</span> và Trưởng lão Tekicchakāri;</div><div class="pali-line">thero tekicchakāri ca;</div></div><div class="seg seg-verse" id="seg-thag6.14:7.3"><div class="vi-line"><span class="seg-id">thag6.14:7.3</span> Mahānāga và Kulla,</div><div class="pali-line">Mahānāgo ca kullo ca,</div></div><div class="seg seg-verse" id="seg-thag6.14:7.4"><div class="vi-line"><span class="seg-id">thag6.14:7.4</span> Mālukya và Sappadāsaka;</div><div class="pali-line">mālukyo sappadāsako;</div></div><div class="seg seg-verse" id="seg-thag6.14:7.5"><div class="vi-line"><span class="seg-id">thag6.14:7.5</span> Kātiyāna, Migajāla,</div><div class="pali-line">Kātiyāno migajālo,</div></div><div class="seg seg-verse" id="seg-thag6.14:7.6"><div class="vi-line"><span class="seg-id">thag6.14:7.6</span> Jenta, vị mang tên Sumana;</div><div class="pali-line">jento sumanasavhayo;</div></div><div class="seg seg-verse" id="seg-thag6.14:7.7"><div class="vi-line"><span class="seg-id">thag6.14:7.7</span> Nhātamuni, Brahmadatta,</div><div class="pali-line">Nhātamuni brahmadatto,</div></div><div class="seg seg-verse" id="seg-thag6.14:7.8"><div class="vi-line"><span class="seg-id">thag6.14:7.8</span> Sirimaṇḍa và Sabbakāmī;</div><div class="pali-line">sirimaṇḍo sabbakāmī ca;</div></div><div class="seg seg-verse" id="seg-thag6.14:7.9"><div class="vi-line"><span class="seg-id">thag6.14:7.9</span> tất cả tám mươi bốn bài kệ,</div><div class="pali-line">Gāthāyo caturāsīti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag6.14:7.10"><div class="vi-line"><span class="seg-id">thag6.14:7.10</span> và ở đây mười bốn vị Trưởng lão.</div><div class="pali-line">therā cettha catuddasāti.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THAG_TRUONG_LAO_TANG_KE.html">Mục lục</a> · <a class="nav-link" href="thag6.13_Song_Ngu_Pali_Viet.html">&larr; Thag 6.13</a> · <a class="nav-link" href="thag7.1_Song_Ngu_Pali_Viet.html">Thag 7.1 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>6.14. Sabbakāmi</h2><p>- **Mã kinh:** `THAG 6.14` (*Sabbakāmittheragāthā*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Trưởng Lão Tăng Kệ (Theragāthā)<br>- **Phẩm / Chương:** NHÓM SÁU<br>- **Dịch giả:** Bhikkhu Indacanda<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [THAG 6.14 — *Sabbakāmittheragāthā*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/08_Truong_Lao_Tang_Ke_thag/thag6.14_Sabbakamittheragatha.md)<br>- **Nguồn gốc:** [https://suttacentral.net/thag6.14/vi/indacanda](https://suttacentral.net/thag6.14/vi/indacanda)</p><p>---</p><p>`[BJT 453]` “Vật có hai chân này, không trong sạch, có mùi hôi, được chứa đầy vật ghê tởm các loại, đang rỉ ra từ chỗ này chỗ nọ, lại được nâng niu.</p><p>`[BJT 454]` Chúng nắm bắt kẻ phàm phu, tựa như (người thợ săn đánh bắt) con nai đang lẩn trốn bằng bẫy sập, tựa như con cá bằng lưỡi câu, tựa như con khỉ bằng chất dính.</p><p>`[BJT 455]` Các sắc, các thinh, các vị, các hương, và các xúc làm thích ý, năm loại dục này được thấy ở hình thể người nữ.</p><p>`[BJT 456]` Những kẻ phàm phu nào, có tâm bị luyến ái, gần gũi các người nữ, (những kẻ ấy) làm phát triển cái nghĩa địa ghê rợn; chúng tích lũy việc tái sanh.</p><p>`[BJT 457]` Và vị nào tránh xa các người nữ, tựa như tránh xa bàn chân khỏi đầu của con rắn, vị ấy, có niệm, vượt qua sự quyến luyến này ở thế gian.</p><p>`[BJT 458]` Sau khi nhìn thấy sự bất lợi của các dục, sau khi nhận thấy sự xuất ly là an toàn, được thoát ra khỏi tất cả các dục, tôi đã đạt được sự cạn kiệt của các lậu hoặc.”</p><p>Đại đức trưởng lão Sabbakāmi đã nói những lời kệ như thế.</p><p>**Kệ ngôn của trưởng lão Sabbakāmi.**</p><p>**TÓM LƯỢC NHÓM NÀY  <br>“Vị Uruvelakassapa và trưởng lão Tekicchakāri, vị Mahānāga, và vị Kulla, vị Māluṅkya, vị Sappadāsaka, vị Katiyāna, vị Migajāla, vị Jenta, vị có tên Sumana, vị Nhātamuni, vị Brahmadatta, vị Sirimanda, và vị Sabbakāmi, có tám mươi bốn câu kệ và ở đây là mười bốn vị trưởng lão.”**</p><p>**Nhóm Sáu được chấm dứt.**</p><p>---</p><p>&gt; Translated by Bhikkhu Indacanda, 2011. Based on the Buddha Jayanthi edition of the Pali canon, as corrected by Bhikkhu Indacanda. Full text, translation, and notes are available at the translator’s website: http://tamtangpaliviet.net/.</p><p>&gt; Used by kind permission of the translator.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

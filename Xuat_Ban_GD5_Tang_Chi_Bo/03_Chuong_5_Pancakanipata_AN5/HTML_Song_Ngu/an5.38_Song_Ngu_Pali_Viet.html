@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN 5.38 — Kinh Người Có Tín Tâm (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>AN 5.38 · Kinh Người Có Tín Tâm</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP3_CHUONG_5.html">Mục lục</a> · <a class="nav-link" href="an5.37_Song_Ngu_Pali_Viet.html">&larr; AN 5.37</a> · <a class="nav-link" href="an5.39_Song_Ngu_Pali_Viet.html">AN 5.39 &rarr;</a></div>
+    <h1 class="doc-title">AN 5.38 — Kinh Người Có Tín Tâm</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Saddhasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 5 (Pañcakanipāta) — Chương Năm Pháp (Pañcakanipāta) — Phẩm 4: Phẩm Sumanā (Sumanavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 34 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-an5.38:0.1"><div class="vi-line"><span class="seg-id">an5.38:0.1</span> Tăng Chi Bộ Kinh 5.38</div><div class="pali-line">Aṅguttara Nikāya 5.38</div></div><div class="seg seg-para" id="seg-an5.38:0.2"><div class="vi-line"><span class="seg-id">an5.38:0.2</span> 4. Phẩm Sumanā (Sumanavagga)</div><div class="pali-line">4. Sumanavagga</div></div><div class="seg seg-h1" id="seg-an5.38:0.3"><div class="vi-line"><span class="seg-id">an5.38:0.3</span> Kinh Người Có Tín Tâm</div><div class="pali-line">Saddhasutta</div></div><div class="seg seg-para" id="seg-an5.38:1.1"><div class="vi-line"><span class="seg-id">an5.38:1.1</span> “Này các Tỷ-kheo, có năm lợi ích này nơi thiện nam tử có lòng tin.</div><div class="pali-line">“Pañcime, bhikkhave, saddhe kulaputte ānisaṁsā.</div></div><div class="seg seg-para" id="seg-an5.38:1.2"><div class="vi-line"><span class="seg-id">an5.38:1.2</span> Thế nào là năm?</div><div class="pali-line">Katame pañca?</div></div><div class="seg seg-para" id="seg-an5.38:1.3"><div class="vi-line"><span class="seg-id">an5.38:1.3</span> Này các Tỷ-kheo, những bậc thiện nhân, chân nhân ở đời, khi khởi lòng thương tưởng thì trước hết thương tưởng chính người có lòng tin, không như vậy đối với người không có lòng tin;</div><div class="pali-line">Ye te, bhikkhave, loke santo sappurisā te saddhaññeva paṭhamaṁ anukampantā anukampanti, no tathā assaddhaṁ;</div></div><div class="seg seg-para" id="seg-an5.38:1.4"><div class="vi-line"><span class="seg-id">an5.38:1.4</span> khi đi đến thì trước hết đi đến chính người có lòng tin, không như vậy đối với người không có lòng tin;</div><div class="pali-line">saddhaññeva paṭhamaṁ upasaṅkamantā upasaṅkamanti, no tathā assaddhaṁ;</div></div><div class="seg seg-para" id="seg-an5.38:1.5"><div class="vi-line"><span class="seg-id">an5.38:1.5</span> khi thọ nhận thì trước hết thọ nhận của chính người có lòng tin, không như vậy đối với người không có lòng tin;</div><div class="pali-line">saddhaññeva paṭhamaṁ paṭiggaṇhantā paṭiggaṇhanti, no tathā assaddhaṁ;</div><div class="diff-note"><strong>Đối chiếu (an5.38:1.5):</strong> Ghi chú đối chiếu: Bỏ phần chú thêm ‘(các món ăn)’ không có trong nguyên bản MS ở HTMC (cũng tránh thu hẹp thành ‘alms’ như Sujato) và khôi phục sắc thái nhấn mạnh ‘no tathā’ (không như vậy) bị HTMC lược mất ở cả 1.5 và 1.6.</div></div><div class="seg seg-para" id="seg-an5.38:1.6"><div class="vi-line"><span class="seg-id">an5.38:1.6</span> khi thuyết Pháp thì trước hết thuyết Pháp cho chính người có lòng tin, không như vậy đối với người không có lòng tin;</div><div class="pali-line">saddhaññeva paṭhamaṁ dhammaṁ desentā desenti, no tathā assaddhaṁ;</div></div><div class="seg seg-para" id="seg-an5.38:1.7"><div class="vi-line"><span class="seg-id">an5.38:1.7</span> sau khi thân hoại mạng chung, được tái sinh vào thiện thú, thiên giới.</div><div class="pali-line">saddho kāyassa bhedā paraṁ maraṇā sugatiṁ saggaṁ lokaṁ upapajjati.</div></div><div class="seg seg-para" id="seg-an5.38:1.8"><div class="vi-line"><span class="seg-id">an5.38:1.8</span> Này các Tỷ-kheo, đây là năm lợi ích nơi thiện nam tử có lòng tin.</div><div class="pali-line">Ime kho, bhikkhave, pañca saddhe kulaputte ānisaṁsā.</div></div><div class="seg seg-para" id="seg-an5.38:2.1"><div class="vi-line"><span class="seg-id">an5.38:2.1</span> Ví như, này các Tỷ-kheo, trên mảnh đất tốt tại ngã tư đường lớn, một cây đa lớn là chỗ nương tựa cho các loài chim từ khắp nơi;</div><div class="pali-line">Seyyathāpi, bhikkhave, subhūmiyaṁ catumahāpathe mahānigrodho samantā pakkhīnaṁ paṭisaraṇaṁ hoti;</div><div class="diff-note"><strong>Đối chiếu (an5.38:2.1):</strong> Ghi chú đối chiếu: Khôi phục mahā trong catumahāpathe (ngã tư đường lớn) và sửa nigrodha (cây đa, Ficus benghalensis) thay vì ‘cây bàng’.</div></div><div class="seg seg-para" id="seg-an5.38:2.2"><div class="vi-line"><span class="seg-id">an5.38:2.2</span> cũng vậy, này các Tỷ-kheo, thiện nam tử có lòng tin là chỗ nương tựa cho nhiều người: các Tỷ-kheo, Tỷ-kheo-ni, nam cư sĩ và nữ cư sĩ.</div><div class="pali-line">evamevaṁ kho, bhikkhave, saddho kulaputto bahuno janassa paṭisaraṇaṁ hoti bhikkhūnaṁ bhikkhunīnaṁ upāsakānaṁ upāsikānanti.</div><div class="diff-note"><strong>Đối chiếu (an5.38:2.2):</strong> Ghi chú đối chiếu: Cập nhật final_rendering: thay &#x27; — cho&#x27; bằng &#x27;:&#x27; để loại bỏ gạch ngang dài ngoài nguyên bản Pāli MS.</div></div><div class="seg seg-verse" id="seg-an5.38:3.1"><div class="vi-line"><span class="seg-id">an5.38:3.1</span> Đầy đủ cành, lá cùng trái quả,</div><div class="pali-line">Sākhāpattaphalūpeto,</div></div><div class="seg seg-verse" id="seg-an5.38:3.2"><div class="vi-line"><span class="seg-id">an5.38:3.2</span> Đại thụ có thân cây lớn mạnh,</div><div class="pali-line">khandhimāva mahādumo;</div></div><div class="seg seg-verse" id="seg-an5.38:3.3"><div class="vi-line"><span class="seg-id">an5.38:3.3</span> Có gốc rễ, đầy đủ trái quả,</div><div class="pali-line">Mūlavā phalasampanno,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-an5.38:3.4"><div class="vi-line"><span class="seg-id">an5.38:3.4</span> Là chỗ nương tựa của loài chim.</div><div class="pali-line">patiṭṭhā hoti pakkhinaṁ.</div></div><div class="seg seg-verse" id="seg-an5.38:4.1"><div class="vi-line"><span class="seg-id">an5.38:4.1</span> Tại nơi trú xứ khả ái ấy,</div><div class="pali-line">Manorame āyatane,</div></div><div class="seg seg-verse" id="seg-an5.38:4.2"><div class="vi-line"><span class="seg-id">an5.38:4.2</span> Các loài chim bay tìm nương tựa;</div><div class="pali-line">sevanti naṁ vihaṅgamā;</div><div class="diff-note"><strong>Đối chiếu (an5.38:4.2):</strong> Ghi chú đối chiếu: Loại bỏ chi tiết ‘làm tổ’ không có trong Pāli MS ở HTMC và nâng chuẩn nghĩa manorame (khả ái) sát nguyên bản.</div></div><div class="seg seg-verse" id="seg-an5.38:4.3"><div class="vi-line"><span class="seg-id">an5.38:4.3</span> Loài cần bóng mát tìm bóng mát,</div><div class="pali-line">Chāyaṁ chāyatthikā yanti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-an5.38:4.4"><div class="vi-line"><span class="seg-id">an5.38:4.4</span> Loài cần trái cây ăn trái cây.</div><div class="pali-line">phalatthā phalabhojino.</div></div><div class="seg seg-verse" id="seg-an5.38:5.1"><div class="vi-line"><span class="seg-id">an5.38:5.1</span> Cũng vậy, bậc thành tựu giới hạnh,</div><div class="pali-line">Tatheva sīlasampannaṁ,</div></div><div class="seg seg-verse" id="seg-an5.38:5.2"><div class="vi-line"><span class="seg-id">an5.38:5.2</span> Người có lòng tin, bậc trượng phu,</div><div class="pali-line">saddhaṁ purisapuggalaṁ;</div><div class="diff-note"><strong>Đối chiếu (an5.38:5.2):</strong> Ghi chú đối chiếu: Cập nhật final_rendering: &#x27;Người có lòng tin, bậc trượng phu,&#x27; (thay &#x27;bậc nhân sĩ&#x27;).</div></div><div class="seg seg-verse" id="seg-an5.38:5.3"><div class="vi-line"><span class="seg-id">an5.38:5.3</span> Sống khiêm hạ, không hề cứng cỏi,</div><div class="pali-line">Nivātavuttiṁ atthaddhaṁ,</div><div class="diff-note"><strong>Đối chiếu (an5.38:5.3):</strong> Ghi chú đối chiếu: Dịch sát atthaddhaṁ (a + thaddha = không cứng cỏi/kiêu ngạo), giữ mạch tân ngữ liền lạc từ 5.1–5.4 đến động từ sevanti ở 6.4 (HTMC tách dòng và làm gãy chủ ngữ), đồng thời sửa lỗi in ‘Viên bản’ của HTMC ở 7.4.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-an5.38:5.4"><div class="vi-line"><span class="seg-id">an5.38:5.4</span> Hiền hòa, từ tốn và nhu thuận;</div><div class="pali-line">sorataṁ sakhilaṁ muduṁ.</div></div><div class="seg seg-verse" id="seg-an5.38:6.1"><div class="vi-line"><span class="seg-id">an5.38:6.1</span> Những bậc lìa tham, lìa sân hận,</div><div class="pali-line">Vītarāgā vītadosā,</div></div><div class="seg seg-verse" id="seg-an5.38:6.2"><div class="vi-line"><span class="seg-id">an5.38:6.2</span> Lìa si, không còn các lậu hoặc,</div><div class="pali-line">vītamohā anāsavā;</div></div><div class="seg seg-verse" id="seg-an5.38:6.3"><div class="vi-line"><span class="seg-id">an5.38:6.3</span> Là ruộng phước ở trong thế gian,</div><div class="pali-line">Puññakkhettāni lokasmiṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-an5.38:6.4"><div class="vi-line"><span class="seg-id">an5.38:6.4</span> Đều thân cận con người như vậy.</div><div class="pali-line">sevanti tādisaṁ naraṁ.</div></div><div class="seg seg-verse" id="seg-an5.38:7.1"><div class="vi-line"><span class="seg-id">an5.38:7.1</span> Các vị thuyết Pháp cho người ấy,</div><div class="pali-line">Te tassa dhammaṁ desenti,</div></div><div class="seg seg-verse" id="seg-an5.38:7.2"><div class="vi-line"><span class="seg-id">an5.38:7.2</span> Pháp xua tan mọi khổ đau;</div><div class="pali-line">Sabbadukkhāpanūdanaṁ;</div></div><div class="seg seg-verse" id="seg-an5.38:7.3"><div class="vi-line"><span class="seg-id">an5.38:7.3</span> Thấu rõ Pháp ấy ngay đời này,</div><div class="pali-line">Yaṁ so dhammaṁ idhaññāya,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-an5.38:7.4"><div class="vi-line"><span class="seg-id">an5.38:7.4</span> Người ấy sạch lậu hoặc, nhập Niết-bàn.”</div><div class="pali-line">Parinibbāti anāsavo”ti.</div></div><div class="seg seg-para" id="seg-an5.38:7.5"><div class="vi-line"><span class="seg-id">an5.38:7.5</span> Kinh thứ tám.</div><div class="pali-line">Aṭṭhamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP3_CHUONG_5.html">Mục lục</a> · <a class="nav-link" href="an5.37_Song_Ngu_Pali_Viet.html">&larr; AN 5.37</a> · <a class="nav-link" href="an5.39_Song_Ngu_Pali_Viet.html">AN 5.39 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>5.38. Sự Lợi Ích Lòng Tin</h2><p>- **Mã kinh:** `AN 5.38` (*Saddhasutta*)<br>- **Bộ kinh:** Tăng Chi Bộ Kinh (*Aṅguttaranikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** AN 5 — Pañcakanipāta<br>- **Phẩm / Chương:** IV. Phẩm Sumanà<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [AN 5.38 — *Saddhasutta*](../../../Pali_Goc/Markdown_AI/04_Tang_Chi_Bo_AN/AN05/an5.38_Saddhasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/an5.38/vi/minh_chau](https://suttacentral.net/an5.38/vi/minh_chau)</p><p>---</p><p>`[TTC 1]` —Này các Tỷ-kheo, có năm lợi ích này cho thiện nam tử có lòng tin. Thế nào là năm?</p><p>Các Thiện nhân, các Chân nhân, trước hết có lòng thương tưởng đến vị có lòng tin, không có như vậy đối với vị không có lòng tin; khi đến thăm, trước hết họ đến thăm vị có lòng tin, không có như vậy đối với vị không có lòng tin; khi chấp nhận, họ chấp nhận (các món ăn) trước hết từ những người có lòng tin, không từ những người không có lòng tin; họ thuyết pháp trước hết cho những người có lòng tin, không cho những người không có lòng tin; người có lòng tin, sau khi thân hoại mạng chung, được sanh lên cõi lành, cõi Trời. Những pháp này, này các Tỷ-kheo, là năm lợi ích cho thiện nam tử có lòng tin.</p><p>`[TTC 2]` Ví như, này các Tỷ-kheo, trên khoảnh đất tốt, tại ngã tư đường, có cây bàng to lớn là chỗ nương tựa cho các loài chim chung quanh. Cũng vậy, này các Tỷ-kheo, thiện nam tử có lòng tin là chỗ nương tựa cho quần chúng, cho các Tỷ-kheo, Tỷ-kheo-ni, cho nam cư sĩ và cho nữ cư sĩ.</p><p>&gt; Như cây bàng to lớn,<br>&gt; Với cành, lá, trái cây,<br>&gt; Với thân, rễ, đầy trái,<br>&gt; Làm chỗ trú loài chim.<br>&gt; Tại trú xứ thoải mái,<br>&gt; Các con chim làm tổ,<br>&gt; Cần bóng mát, hứng mát,<br>&gt; Cần trái cây, ăn trái.<br>&gt; Cũng vậy, vị trì giới,<br>&gt; Người có lòng tịnh tín,<br>&gt; Khiêm nhường và nhu thuận,<br>&gt; Hiền hòa, lời từ tốn,<br>&gt; Tánh tình thật dịu hiền,<br>&gt; Vị đoạn tham, đoạn sân,<br>&gt; Ðoạn si, không lậu hoặc,<br>&gt; Là ruộng phước ở đời.<br>&gt; Họ đến người như vậy,<br>&gt; Họ thuyết pháp, người ấy<br>&gt; Ðoạn trừ mọi khổ đau,<br>&gt; Vị ấy ở tại đây,<br>&gt; Hiểu biết Chánh pháp ấy,<br>&gt; Viên bản nhập Niết-bàn,<br>&gt; Hoàn toàn không lậu hoặc.</p><p>---</p><p>&gt; Bộ kinh nầy được Hòa thượng Thích Minh Châu dịch từ tạng Pali sang Việt ngữ năm 1976–1977, và được Viện Phật Học Vạn Hạnh, Sài Gòn, ấn hành năm 1980–1981. Trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được hiệu đính thành 4 tập và tái bản năm 1996, qua số thứ tự 21, 22, 23, và 24.</p><p>&gt; These texts have been used with the kind permission of the webmaster of [http://www.budsas.net/](http://www.budsas.net/)</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

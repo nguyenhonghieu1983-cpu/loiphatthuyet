@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN 3.134 — Kinh Hội Chúng (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>AN 3.134 · Kinh Hội Chúng</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP1_CHUONG_1_3.html">Mục lục</a> · <a class="nav-link" href="an3.133_Song_Ngu_Pali_Viet.html">&larr; AN 3.133</a> · <a class="nav-link" href="an3.135_Song_Ngu_Pali_Viet.html">AN 3.135 &rarr;</a></div>
+    <h1 class="doc-title">AN 3.134 — Kinh Hội Chúng</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Parisāsutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 1–3 (Ekaka–Tika Nipāta) — Chương Ba Pháp (Tikanipāta) — Phẩm 14: Phẩm Chiến Sĩ (Yodhājīvavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 8 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-an3.134:0.1"><div class="vi-line"><span class="seg-id">an3.134:0.1</span> Tăng Chi Bộ Kinh 3.134</div><div class="pali-line">Aṅguttara Nikāya 3.134</div></div><div class="seg seg-para" id="seg-an3.134:0.2"><div class="vi-line"><span class="seg-id">an3.134:0.2</span> 14. Phẩm Chiến Sĩ (Yodhājīvavagga)</div><div class="pali-line">14. Yodhājīvavagga</div></div><div class="seg seg-h1" id="seg-an3.134:0.3"><div class="vi-line"><span class="seg-id">an3.134:0.3</span> Kinh Hội Chúng (Parisāsutta)</div><div class="pali-line">Parisāsutta</div></div><div class="seg seg-para" id="seg-an3.134:1.1"><div class="vi-line"><span class="seg-id">an3.134:1.1</span> “Này các Tỷ-kheo, có ba hội chúng này.</div><div class="pali-line">“Tisso imā, bhikkhave, parisā.</div></div><div class="seg seg-para" id="seg-an3.134:1.2"><div class="vi-line"><span class="seg-id">an3.134:1.2</span> Thế nào là ba?</div><div class="pali-line">Katamā tisso?</div></div><div class="seg seg-para" id="seg-an3.134:1.3"><div class="vi-line"><span class="seg-id">an3.134:1.3</span> Hội chúng được huấn luyện bằng lời khoa trương, hội chúng được huấn luyện bằng sự vấn đáp, hội chúng được huấn luyện đến hết mức có thể—</div><div class="pali-line">Ukkācitavinītā parisā, paṭipucchāvinītā parisā, yāvatāvinītā parisā—</div><div class="phil-note"><strong>Ngữ văn học (an3.134:1.3):</strong> Giữ &#x27;bằng lời khoa trương&#x27; (khớp AN 2.47 &#x27;về khoa trương&#x27;; NCPED giải &#x27;empty talk&#x27;); sửa &#x27;chất vấn&#x27; thành &#x27;bằng sự vấn đáp&#x27; (khớp AN 2.47 và SN 22.82 &#x27;bằng phương pháp vấn đáp&#x27;). Với &#x27;yāvatāvinītā&#x27;, tránh lẫn &#x27;yāvatā&#x27; (giới hạn phạm vi/mức độ tương quan) với &#x27;paripuṇṇa&#x27; (&#x27;trọn vẹn&#x27;), đồng thời giữ phạm vi triệt để theo chú giải Mp (&#x27;yāvatakaṁ vinītuṁ sakkā&#x27;) bằng &#x27;đến hết mức có thể&#x27; (khắc phục lỗi &#x27;tùy theo sở thích&#x27; ở HTMC).</div><div class="diff-note"><strong>Đối chiếu (an3.134:1.3):</strong> Ghi chú đối chiếu: Giữ &#x27;bằng lời khoa trương&#x27; (khớp AN 2.47); đổi &#x27;bằng sự chất vấn&#x27; -&gt; &#x27;bằng sự vấn đáp&#x27; (khớp AN 2.47, SN 22.82); đổi &#x27;đến mức trọn vẹn&#x27; -&gt; &#x27;đến hết mức có thể&#x27; (phân biệt &#x27;yāvatā&#x27; với &#x27;paripuṇṇa&#x27;).</div></div><div class="seg seg-para" id="seg-an3.134:1.4"><div class="vi-line"><span class="seg-id">an3.134:1.4</span> này các Tỷ-kheo, đây là ba hội chúng ấy.”</div><div class="pali-line">imā kho, bhikkhave, tisso parisā”ti.</div></div><div class="seg seg-para" id="seg-an3.134:1.5"><div class="vi-line"><span class="seg-id">an3.134:1.5</span> Thứ hai.</div><div class="pali-line">Dutiyaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP1_CHUONG_1_3.html">Mục lục</a> · <a class="nav-link" href="an3.133_Song_Ngu_Pali_Viet.html">&larr; AN 3.133</a> · <a class="nav-link" href="an3.135_Song_Ngu_Pali_Viet.html">AN 3.135 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>3.134. Hội Chúng</h2><p>- **Mã kinh:** `AN 3.134` (*Parisāsutta*)<br>- **Bộ kinh:** Tăng Chi Bộ Kinh (*Aṅguttaranikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** AN 3 — Tikanipāta<br>- **Phẩm / Chương:** XIV. Phẩm Kẻ Chiến Sĩ<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [AN 3.134 — *Parisāsutta*](../../../Pali_Goc/Markdown_AI/04_Tang_Chi_Bo_AN/AN03/an3.134_Parisasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/an3.134/vi/minh_chau](https://suttacentral.net/an3.134/vi/minh_chau)</p><p>---</p><p>—Này các Tỷ-kheo, có ba hội chúng này. Thế nào là ba?</p><p>Hội chúng điêu luyện về khoa trương, hội chúng điêu luyện về chất vấn, hội chúng điêu luyện về tùy theo sở thích. Này các Tỷ-kheo, có ba hội chúng này.</p><p>---</p><p>&gt; Bộ kinh nầy được Hòa thượng Thích Minh Châu dịch từ tạng Pali sang Việt ngữ năm 1976–1977, và được Viện Phật Học Vạn Hạnh, Sài Gòn, ấn hành năm 1980–1981. Trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được hiệu đính thành 4 tập và tái bản năm 1996, qua số thứ tự 21, 22, 23, và 24.</p><p>&gt; These texts have been used with the kind permission of the webmaster of [http://www.budsas.net/](http://www.budsas.net/)</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

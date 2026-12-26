@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN 3.32 — Kinh Ānanda (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>AN 3.32 · Kinh Ānanda</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP1_CHUONG_1_3.html">Mục lục</a> · <a class="nav-link" href="an3.31_Song_Ngu_Pali_Viet.html">&larr; AN 3.31</a> · <a class="nav-link" href="an3.33_Song_Ngu_Pali_Viet.html">AN 3.33 &rarr;</a></div>
+    <h1 class="doc-title">AN 3.32 — Kinh Ānanda</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Ānandasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 1–3 (Ekaka–Tika Nipāta) — Chương Ba Pháp (Tikanipāta) — Phẩm 4: Phẩm Sứ Giả Của Chư Thiên (Devadūtavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 20 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-an3.32:0.1"><div class="vi-line"><span class="seg-id">an3.32:0.1</span> Tăng Chi Bộ 3.32</div><div class="pali-line">Aṅguttara Nikāya 3.32</div></div><div class="seg seg-para" id="seg-an3.32:0.2"><div class="vi-line"><span class="seg-id">an3.32:0.2</span> 4. Phẩm Sứ Giả Của Chư Thiên (Devadūtavagga)</div><div class="pali-line">4. Devadūtavagga</div></div><div class="seg seg-h1" id="seg-an3.32:0.3"><div class="vi-line"><span class="seg-id">an3.32:0.3</span> Kinh Ānanda (Ānandasutta)</div><div class="pali-line">Ānandasutta</div></div><div class="seg seg-para" id="seg-an3.32:1.1"><div class="vi-line"><span class="seg-id">an3.32:1.1</span> Rồi Tôn giả Ānanda đi đến chỗ Thế Tôn; đến nơi, đảnh lễ Thế Tôn rồi ngồi xuống một bên. Ngồi xuống một bên rồi, Tôn giả Ānanda bạch Thế Tôn:</div><div class="pali-line">Atha kho āyasmā ānando yena bhagavā tenupasaṅkami; upasaṅkamitvā bhagavantaṁ abhivādetvā ekamantaṁ nisīdi. Ekamantaṁ nisinno kho āyasmā ānando bhagavantaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-an3.32:2.1"><div class="vi-line"><span class="seg-id">an3.32:2.1</span> “Bạch Thế Tôn, liệu một Tỷ-kheo có thể chứng đắc loại định như vậy, sao cho nơi thân có thức này không có ngã chấp, ngã sở chấp và mạn tùy miên, và đối với tất cả các tướng ở bên ngoài cũng không có ngã chấp, ngã sở chấp và mạn tùy miên;</div><div class="pali-line">“Siyā nu kho, bhante, bhikkhuno tathārūpo samādhipaṭilābho yathā imasmiñca saviññāṇake kāye ahaṅkāramamaṅkāramānānusayā nāssu, bahiddhā ca sabbanimittesu ahaṅkāramamaṅkāramānānusayā nāssu;</div><div class="phil-note"><strong>Ngữ văn học (an3.32:2.1):</strong> Hợp từ số nhiều đi với ‘nāssu’ (an3.32) và ‘na bhavissanti’ (an3.33:2.2) có thể phân tích ‘anusayā’ chi phối cả ba yếu tố (‘những tùy miên về ngã chấp, ngã sở chấp và mạn’) hoặc tách ‘mānānusayā’ ở vế cuối. Bản T2 chuẩn hóa trật tự thuật ngữ quen thuộc ‘mạn tùy miên’ (thay cho ‘tùy miên mạn’) ở toàn bộ 10 phân đoạn, đồng thời lược hóa lối dịch danh từ cứng ‘việc ... chứng đắc’.</div><div class="diff-note"><strong>Đối chiếu (an3.32:2.1):</strong> Đối chiếu HT. Thích Minh Châu: ngã kiến, ngã sở kiến, ngã mạn tuỳ miên — Cập nhật t1 -&gt; final cho an3.32:2.1-4.4 và an3.33:2.2, 3.1: đổi ‘tùy miên mạn’ thành ‘mạn tùy miên’, bỏ cấu trúc cứng ‘việc một Tỷ-kheo chứng đắc’ và lược chữ ‘lại’ ở an3.32:2.2, 2.4, 3.2, 4.4.</div></div><div class="seg seg-para" id="seg-an3.32:2.2"><div class="vi-line"><span class="seg-id">an3.32:2.2</span> và tâm giải thoát, tuệ giải thoát nào mà khi chứng đạt và an trú thì không còn ngã chấp, ngã sở chấp và mạn tùy miên, vị ấy có thể chứng đạt và an trú chính tâm giải thoát, tuệ giải thoát ấy chăng?”</div><div class="pali-line">yañca cetovimuttiṁ paññāvimuttiṁ upasampajja viharato ahaṅkāramamaṅkāramānānusayā na honti tañca cetovimuttiṁ paññāvimuttiṁ upasampajja vihareyyā”ti?</div></div><div class="seg seg-para" id="seg-an3.32:2.3"><div class="vi-line"><span class="seg-id">an3.32:2.3</span> “Này Ānanda, một Tỷ-kheo có thể chứng đắc loại định như vậy, sao cho nơi thân có thức này không có ngã chấp, ngã sở chấp và mạn tùy miên, và đối với tất cả các tướng ở bên ngoài cũng không có ngã chấp, ngã sở chấp và mạn tùy miên;</div><div class="pali-line">“Siyā, ānanda, bhikkhuno tathārūpo samādhipaṭilābho yathā imasmiñca saviññāṇake kāye ahaṅkāramamaṅkāramānānusayā nāssu, bahiddhā ca sabbanimittesu ahaṅkāramamaṅkāramānānusayā nāssu;</div><div class="diff-note"><strong>Đối chiếu (an3.32:2.3):</strong> Đối chiếu HT. Thích Minh Châu: Rất có thể, này, Ananda, một Tỷ-kheo được định như vậy … có thể chứng đạt và an trú tâm giải thoát, tuệ giải thoát ấy. — Khôi phục trọn vẹn các câu bị HTMC (và EN Sujato ở 3.2) lược bằng dấu ‘…’; thống nhất ‘sinh’ thay cho dạng cũ của ‘sinh’ và dấu phụ Ānanda.</div></div><div class="seg seg-para" id="seg-an3.32:2.4"><div class="vi-line"><span class="seg-id">an3.32:2.4</span> và tâm giải thoát, tuệ giải thoát nào mà khi chứng đạt và an trú thì không còn ngã chấp, ngã sở chấp và mạn tùy miên, vị ấy có thể chứng đạt và an trú chính tâm giải thoát, tuệ giải thoát ấy.”</div><div class="pali-line">yañca cetovimuttiṁ paññāvimuttiṁ upasampajja viharato ahaṅkāramamaṅkāramānānusayā na honti tañca cetovimuttiṁ paññāvimuttiṁ upasampajja vihareyyā”ti.</div></div><div class="seg seg-para" id="seg-an3.32:3.1"><div class="vi-line"><span class="seg-id">an3.32:3.1</span> “Nhưng bạch Thế Tôn, như thế nào thì một Tỷ-kheo có thể chứng đắc loại định như vậy, sao cho nơi thân có thức này không có ngã chấp, ngã sở chấp và mạn tùy miên, và đối với tất cả các tướng ở bên ngoài cũng không có ngã chấp, ngã sở chấp và mạn tùy miên;</div><div class="pali-line">“Yathā kathaṁ pana, bhante, siyā bhikkhuno tathārūpo samādhipaṭilābho yathā imasmiñca saviññāṇake kāye ahaṅkāramamaṅkāramānānusayā nāssu, bahiddhā ca sabbanimittesu ahaṅkāramamaṅkāramānānusayā nāssu;</div></div><div class="seg seg-para" id="seg-an3.32:3.2"><div class="vi-line"><span class="seg-id">an3.32:3.2</span> và tâm giải thoát, tuệ giải thoát nào mà khi chứng đạt và an trú thì không còn ngã chấp, ngã sở chấp và mạn tùy miên, vị ấy có thể chứng đạt và an trú chính tâm giải thoát, tuệ giải thoát ấy?”</div><div class="pali-line">yañca cetovimuttiṁ paññāvimuttiṁ upasampajja viharato ahaṅkāramamaṅkāramānānusayā na honti tañca cetovimuttiṁ paññāvimuttiṁ upasampajja vihareyyā”ti?</div></div><div class="seg seg-para" id="seg-an3.32:4.1"><div class="vi-line"><span class="seg-id">an3.32:4.1</span> “Ở đây, này Ānanda, vị Tỷ-kheo nghĩ như sau:</div><div class="pali-line">“Idhānanda, bhikkhuno evaṁ hoti:</div></div><div class="seg seg-para" id="seg-an3.32:4.2"><div class="vi-line"><span class="seg-id">an3.32:4.2</span> ‘Đây là tịch tịnh, đây là thù diệu, tức là sự an chỉ tất cả các hành, sự buông bỏ tất cả các sinh y, sự đoạn tận khát ái, ly tham, đoạn diệt, Niết-bàn.’</div><div class="pali-line">‘etaṁ santaṁ etaṁ paṇītaṁ yadidaṁ sabbasaṅkhārasamatho sabbūpadhipaṭinissaggo taṇhākkhayo virāgo nirodho nibbānan’ti.</div></div><div class="seg seg-para" id="seg-an3.32:4.3"><div class="vi-line"><span class="seg-id">an3.32:4.3</span> Như vậy, này Ānanda, một Tỷ-kheo có thể chứng đắc loại định như vậy, sao cho nơi thân có thức này không có ngã chấp, ngã sở chấp và mạn tùy miên, và đối với tất cả các tướng ở bên ngoài cũng không có ngã chấp, ngã sở chấp và mạn tùy miên;</div><div class="pali-line">Evaṁ kho, ānanda, siyā bhikkhuno tathārūpo samādhipaṭilābho yathā imasmiñca saviññāṇake kāye ahaṅkāramamaṅkāramānānusayā nāssu, bahiddhā ca sabbanimittesu ahaṅkāramamaṅkāramānānusayā nāssu;</div></div><div class="seg seg-para" id="seg-an3.32:4.4"><div class="vi-line"><span class="seg-id">an3.32:4.4</span> và tâm giải thoát, tuệ giải thoát nào mà khi chứng đạt và an trú thì không còn ngã chấp, ngã sở chấp và mạn tùy miên, vị ấy có thể chứng đạt và an trú chính tâm giải thoát, tuệ giải thoát ấy.</div><div class="pali-line">yañca cetovimuttiṁ paññāvimuttiṁ upasampajja viharato ahaṅkāramamaṅkāramānānusayā na honti tañca cetovimuttiṁ paññāvimuttiṁ upasampajja vihareyyāti.</div></div><div class="seg seg-para" id="seg-an3.32:5.1"><div class="vi-line"><span class="seg-id">an3.32:5.1</span> Và này Ānanda, chính liên hệ đến điều này mà Ta đã thuyết trong phẩm Pārāyana, phần Câu hỏi của Puṇṇaka (Puṇṇakapañha):</div><div class="pali-line">Idañca pana metaṁ, ānanda, sandhāya bhāsitaṁ pārāyane puṇṇakapañhe:</div><div class="diff-note"><strong>Đối chiếu (an3.32:5.1):</strong> Đối chiếu HT. Thích Minh Châu: trong kinh tên là “Những câu hỏi của Punnaka”, chương về Pàràyana — Chuẩn hóa dấu phụ Pāli MS cho Pārāyana và Puṇṇakapañha (HTMC gõ ‘Pàràyana’, ‘Punnaka’ thiếu dấu phụ đúng).</div></div><div class="seg seg-verse" id="seg-an3.32:6.1"><div class="vi-line"><span class="seg-id">an3.32:6.1</span> ‘Sau khi xét kỹ cao thấp ở trong đời,</div><div class="pali-line">‘Saṅkhāya lokasmiṁ paroparāni,</div></div><div class="seg seg-verse" id="seg-an3.32:6.2"><div class="vi-line"><span class="seg-id">an3.32:6.2</span> Đối với ai không còn sự dao động ở bất cứ nơi nào trong thế gian;</div><div class="pali-line">Yassiñjitaṁ natthi kuhiñci loke;</div></div><div class="seg seg-verse" id="seg-an3.32:6.3"><div class="vi-line"><span class="seg-id">an3.32:6.3</span> An tịnh, không khói, không ưu não, không mong cầu,</div><div class="pali-line">Santo vidhūmo anīgho nirāso,</div><div class="diff-note"><strong>Đối chiếu (an3.32:6.3):</strong> Đối chiếu HT. Thích Minh Châu: không tối mù — Kế thừa TM, giữ đúng ẩn dụ ‘không khói’ của vidhūmo (vi-dhūma: không còn khói lửa phiền não), thay vì ‘không tối mù’ của HTMC.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-an3.32:6.4"><div class="vi-line"><span class="seg-id">an3.32:6.4</span> Người ấy đã vượt qua sinh già, Ta tuyên bố như vậy.’”</div><div class="pali-line">Atāri so jātijaranti brūmī’”ti.</div></div><div class="seg seg-para" id="seg-an3.32:6.5"><div class="vi-line"><span class="seg-id">an3.32:6.5</span> Kinh thứ hai.</div><div class="pali-line">Dutiyaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP1_CHUONG_1_3.html">Mục lục</a> · <a class="nav-link" href="an3.31_Song_Ngu_Pali_Viet.html">&larr; AN 3.31</a> · <a class="nav-link" href="an3.33_Song_Ngu_Pali_Viet.html">AN 3.33 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>3.32. Ananda</h2><p>- **Mã kinh:** `AN 3.32` (*Ānandasutta*)<br>- **Bộ kinh:** Tăng Chi Bộ Kinh (*Aṅguttaranikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** AN 3 — Tikanipāta<br>- **Phẩm / Chương:** IV. Phẩm Sứ Giả Của Trời<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [AN 3.32 — *Ānandasutta*](../../../Pali_Goc/Markdown_AI/04_Tang_Chi_Bo_AN/AN03/an3.32_Anandasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/an3.32/vi/minh_chau](https://suttacentral.net/an3.32/vi/minh_chau)</p><p>---</p><p>`[TTC 1]` Rồi Tôn giả Ananda đi đến Thế Tôn, sau khi đến, đảnh lễ Thế Tôn, rồi ngồi xuống một bên; ngồi xuống một bên, Tôn giả Ananda bạch Thế Tôn:</p><p>—Rất có thể, bạch Thế Tôn, một Tỷ-kheo được định như vậy, trong cái thân có thức này, không có ngã kiến, ngã sở kiến, ngã mạn tuỳ miên; đối với tất cả tướng ở ngoài, không có ngã kiến, ngã sở kiến, ngã mạn tuỳ miên; và do chứng đạt và an trú tâm giải thoát, tuệ giải thoát, không có ngã kiến, ngã sở kiến, ngã mạn tuỳ miên; vị ấy có thể chứng đạt và an trú tâm giải thoát, tuệ giải thoát ấy.</p><p>—Rất có thể, này, Ananda, một Tỷ-kheo được định như vậy … có thể chứng đạt và an trú tâm giải thoát, tuệ giải thoát ấy.</p><p>—Như thế nào, bạch Thế Tôn, rất có thể, một Tỷ-kheo được định như vậy … có thể chứng đạt và an trú tâm giải thoát, tuệ giải thoát ấy?</p><p>—Ở đây, này Ananda, vị Tỷ-kheo suy nghĩ như sau: “Ðây là an tịnh, đây là thù diệu, tức là chỉ tức tất cả hành, từ bỏ tất cả sanh y, đoạn tận tham, ly tham, đoạn diệt, Niết-bàn”. Như vậy, này Ananda, rất có thể Tỷ-kheo được định như vậy, … có thể chứng đạt và an trú tâm giải thoát, tuệ giải thoát .</p><p>Lại nữa, này Ananda, liên hệ đến vấn đề này, Ta đã nói như sau trong kinh tên là “Những câu hỏi của Punnaka”, chương về Pàràyana.</p><p>&gt; Do phân tích ở đời<br>&gt; Những vật cao và thấp<br>&gt; Với vị không dao động<br>&gt; Bởi vật gì ở đời,<br>&gt; An tịnh, không tối mù,<br>&gt; Không phiền muộn, không cầu<br>&gt; Ta nói người như vậy,<br>&gt; Ðã vượt khỏi sanh già.</p><p>---</p><p>&gt; Bộ kinh nầy được Hòa thượng Thích Minh Châu dịch từ tạng Pali sang Việt ngữ năm 1976–1977, và được Viện Phật Học Vạn Hạnh, Sài Gòn, ấn hành năm 1980–1981. Trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được hiệu đính thành 4 tập và tái bản năm 1996, qua số thứ tự 21, 22, 23, và 24.</p><p>&gt; These texts have been used with the kind permission of the webmaster of [http://www.budsas.net/](http://www.budsas.net/)</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

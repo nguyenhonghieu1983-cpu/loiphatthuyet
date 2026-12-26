@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN 5.37 — Kinh Vật Thực (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>AN 5.37 · Kinh Vật Thực</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP3_CHUONG_5.html">Mục lục</a> · <a class="nav-link" href="an5.36_Song_Ngu_Pali_Viet.html">&larr; AN 5.36</a> · <a class="nav-link" href="an5.38_Song_Ngu_Pali_Viet.html">AN 5.38 &rarr;</a></div>
+    <h1 class="doc-title">AN 5.37 — Kinh Vật Thực</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Bhojanasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 5 (Pañcakanipāta) — Chương Năm Pháp (Pañcakanipāta) — Phẩm 4: Phẩm Sumanā (Sumanavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 21 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-an5.37:0.1"><div class="vi-line"><span class="seg-id">an5.37:0.1</span> Tăng Chi Bộ Kinh 5.37</div><div class="pali-line">Aṅguttara Nikāya 5.37</div></div><div class="seg seg-para" id="seg-an5.37:0.2"><div class="vi-line"><span class="seg-id">an5.37:0.2</span> 4. Phẩm Sumanā (Sumanavagga)</div><div class="pali-line">4. Sumanavagga</div></div><div class="seg seg-h1" id="seg-an5.37:0.3"><div class="vi-line"><span class="seg-id">an5.37:0.3</span> Kinh Vật Thực</div><div class="pali-line">Bhojanasutta</div></div><div class="seg seg-para" id="seg-an5.37:1.1"><div class="vi-line"><span class="seg-id">an5.37:1.1</span> “Này các Tỷ-kheo, người thí chủ bố thí vật thực là đem lại cho người thọ nhận năm điều.</div><div class="pali-line">“Bhojanaṁ, bhikkhave, dadamāno dāyako paṭiggāhakānaṁ pañca ṭhānāni deti.</div></div><div class="seg seg-para" id="seg-an5.37:1.2"><div class="vi-line"><span class="seg-id">an5.37:1.2</span> Thế nào là năm?</div><div class="pali-line">Katamāni pañca?</div></div><div class="seg seg-para" id="seg-an5.37:1.3"><div class="vi-line"><span class="seg-id">an5.37:1.3</span> Cho tuổi thọ, cho dung sắc, cho an lạc, cho sức mạnh, cho biện tài.</div><div class="pali-line">Āyuṁ deti, vaṇṇaṁ deti, sukhaṁ deti, balaṁ deti, paṭibhānaṁ deti.</div></div><div class="seg seg-para" id="seg-an5.37:1.4"><div class="vi-line"><span class="seg-id">an5.37:1.4</span> Do đã cho tuổi thọ, vị ấy được dự phần tuổi thọ của chư Thiên hay của loài người;</div><div class="pali-line">Āyuṁ kho pana datvā āyussa bhāgī hoti dibbassa vā mānusassa vā;</div></div><div class="seg seg-para" id="seg-an5.37:1.5"><div class="vi-line"><span class="seg-id">an5.37:1.5</span> do đã cho dung sắc, vị ấy được dự phần dung sắc của chư Thiên hay của loài người;</div><div class="pali-line">vaṇṇaṁ datvā vaṇṇassa bhāgī hoti dibbassa vā mānusassa vā;</div></div><div class="seg seg-para" id="seg-an5.37:1.6"><div class="vi-line"><span class="seg-id">an5.37:1.6</span> do đã cho an lạc, vị ấy được dự phần an lạc của chư Thiên hay của loài người;</div><div class="pali-line">sukhaṁ datvā sukhassa bhāgī hoti dibbassa vā mānusassa vā;</div></div><div class="seg seg-para" id="seg-an5.37:1.7"><div class="vi-line"><span class="seg-id">an5.37:1.7</span> do đã cho sức mạnh, vị ấy được dự phần sức mạnh của chư Thiên hay của loài người;</div><div class="pali-line">balaṁ datvā balassa bhāgī hoti dibbassa vā mānusassa vā;</div></div><div class="seg seg-para" id="seg-an5.37:1.8"><div class="vi-line"><span class="seg-id">an5.37:1.8</span> do đã cho biện tài, vị ấy được dự phần biện tài của chư Thiên hay của loài người.</div><div class="pali-line">paṭibhānaṁ datvā paṭibhānassa bhāgī hoti dibbassa vā mānusassa vā.</div></div><div class="seg seg-para" id="seg-an5.37:1.9"><div class="vi-line"><span class="seg-id">an5.37:1.9</span> Này các Tỷ-kheo, người thí chủ bố thí vật thực là đem lại cho người thọ nhận năm điều này.</div><div class="pali-line">Bhojanaṁ, bhikkhave, dadamāno dāyako paṭiggāhakānaṁ imāni pañca ṭhānāni detīti.</div></div><div class="seg seg-verse" id="seg-an5.37:2.1"><div class="vi-line"><span class="seg-id">an5.37:2.1</span> Người vững trí cho tuổi thọ, sức mạnh,</div><div class="pali-line">Āyudo balado dhīro,</div><div class="diff-note"><strong>Đối chiếu (an5.37:2.1):</strong> Ghi chú đối chiếu: Bám sát nghĩa dhīra (vững trí, trí tuệ kiên định) thay cho ‘attentive’ của Sujato, phân biệt rõ với medhāvī (hiền trí) ở 2.3.</div></div><div class="seg seg-verse" id="seg-an5.37:2.2"><div class="vi-line"><span class="seg-id">an5.37:2.2</span> Cho dung sắc cùng với biện tài;</div><div class="pali-line">vaṇṇado paṭibhānado;</div></div><div class="seg seg-verse" id="seg-an5.37:2.3"><div class="vi-line"><span class="seg-id">an5.37:2.3</span> Bậc hiền trí đem lại an lạc,</div><div class="pali-line">Sukhassa dātā medhāvī,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-an5.37:2.4"><div class="vi-line"><span class="seg-id">an5.37:2.4</span> Vị ấy đạt được an lạc.</div><div class="pali-line">sukhaṁ so adhigacchati.</div></div><div class="seg seg-verse" id="seg-an5.37:3.1"><div class="vi-line"><span class="seg-id">an5.37:3.1</span> Cho tuổi thọ, sức mạnh, dung sắc,</div><div class="pali-line">Āyuṁ datvā balaṁ vaṇṇaṁ,</div></div><div class="seg seg-verse" id="seg-an5.37:3.2"><div class="vi-line"><span class="seg-id">an5.37:3.2</span> Cả an lạc cùng với biện tài,</div><div class="pali-line">sukhañca paṭibhānakaṁ;</div></div><div class="seg seg-verse" id="seg-an5.37:3.3"><div class="vi-line"><span class="seg-id">an5.37:3.3</span> Sẽ được trường thọ và danh tiếng,</div><div class="pali-line">Dīghāyu yasavā hoti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-an5.37:3.4"><div class="vi-line"><span class="seg-id">an5.37:3.4</span> Dù tái sinh ở bất cứ nơi nào.”</div><div class="pali-line">yattha yatthūpapajjatī”ti.</div></div><div class="seg seg-para" id="seg-an5.37:3.5"><div class="vi-line"><span class="seg-id">an5.37:3.5</span> Kinh thứ bảy.</div><div class="pali-line">Sattamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP3_CHUONG_5.html">Mục lục</a> · <a class="nav-link" href="an5.36_Song_Ngu_Pali_Viet.html">&larr; AN 5.36</a> · <a class="nav-link" href="an5.38_Song_Ngu_Pali_Viet.html">AN 5.38 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>5.37. Bố Thí Bữa Ăn</h2><p>- **Mã kinh:** `AN 5.37` (*Bhojanasutta*)<br>- **Bộ kinh:** Tăng Chi Bộ Kinh (*Aṅguttaranikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** AN 5 — Pañcakanipāta<br>- **Phẩm / Chương:** IV. Phẩm Sumanà<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [AN 5.37 — *Bhojanasutta*](../../../Pali_Goc/Markdown_AI/04_Tang_Chi_Bo_AN/AN05/an5.37_Bhojanasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/an5.37/vi/minh_chau](https://suttacentral.net/an5.37/vi/minh_chau)</p><p>---</p><p>—Người bố thí bữa ăn, này các Tỷ-kheo, người thí chủ đem lại cho người thọ lãnh năm điều. Thế nào là năm?</p><p>Cho thọ mạng, cho dung sắc, cho an lạc, cho sức mạnh, cho biện tài. Cho thọ mạng, vị ấy được chia thọ mạng chư Thiên hay loài Người. Cho dung sắc, vị ấy được chia dung sắc chư Thiên hay loài Người. Cho an lạc, vị ấy được chia an lạc chư Thiên hay loài Người. Cho sức mạnh, vị ấy được chia sức mạnh chư Thiên hay loài Người. Cho biện tài, vị ấy được chia biện tài chư Thiên hay loài Người. Người bố thí bữa ăn, này các Tỷ-kheo, người thí chủ đem lại cho người thọ lãnh năm điều này.</p><p>&gt; Bậc Hiền cho thọ mạng,<br>&gt; Sức mạnh, sắc, biện tài,<br>&gt; Bậc trí cho an lạc,<br>&gt; Ðược chia phần an lạc.<br>&gt; Cho thọ mạng, sức mạnh,<br>&gt; Sắc, an lạc, biện tài,<br>&gt; Ðược sống lâu, danh xưng,<br>&gt; Tại chỗ được tái sanh.</p><p>---</p><p>&gt; Bộ kinh nầy được Hòa thượng Thích Minh Châu dịch từ tạng Pali sang Việt ngữ năm 1976–1977, và được Viện Phật Học Vạn Hạnh, Sài Gòn, ấn hành năm 1980–1981. Trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được hiệu đính thành 4 tập và tái bản năm 1996, qua số thứ tự 21, 22, 23, và 24.</p><p>&gt; These texts have been used with the kind permission of the webmaster of [http://www.budsas.net/](http://www.budsas.net/)</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

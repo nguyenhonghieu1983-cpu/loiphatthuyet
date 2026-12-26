@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN 3.31 — Kinh Có Phạm Thiên (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>AN 3.31 · Kinh Có Phạm Thiên</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP1_CHUONG_1_3.html">Mục lục</a> · <a class="nav-link" href="an3.30_Song_Ngu_Pali_Viet.html">&larr; AN 3.30</a> · <a class="nav-link" href="an3.32_Song_Ngu_Pali_Viet.html">AN 3.32 &rarr;</a></div>
+    <h1 class="doc-title">AN 3.31 — Kinh Có Phạm Thiên</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Sabrahmakasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 1–3 (Ekaka–Tika Nipāta) — Chương Ba Pháp (Tikanipāta) — Phẩm 4: Phẩm Sứ Giả Của Chư Thiên (Devadūtavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 26 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-an3.31:0.1"><div class="vi-line"><span class="seg-id">an3.31:0.1</span> Tăng Chi Bộ 3.31</div><div class="pali-line">Aṅguttara Nikāya 3.31</div></div><div class="seg seg-para" id="seg-an3.31:0.2"><div class="vi-line"><span class="seg-id">an3.31:0.2</span> 4. Phẩm Sứ Giả Của Chư Thiên (Devadūtavagga)</div><div class="pali-line">4. Devadūtavagga</div></div><div class="seg seg-h1" id="seg-an3.31:0.3"><div class="vi-line"><span class="seg-id">an3.31:0.3</span> Kinh Có Phạm Thiên (Sabrahmakasutta)</div><div class="pali-line">Sabrahmakasutta</div><div class="diff-note"><strong>Đối chiếu (an3.31:0.3):</strong> Đối chiếu HT. Thích Minh Châu: Ngang Bằng Với Phạm Thiên — Tiền tố sa- trong sabrahmaka nghĩa là ‘có Phạm thiên (ở cùng)’, không phải ‘ngang bằng’.</div></div><div class="seg seg-para" id="seg-an3.31:1.1"><div class="vi-line"><span class="seg-id">an3.31:1.1</span> “Này các Tỷ-kheo, những gia đình nào mà con cái tôn kính cha mẹ ở trong nhà, những gia đình ấy có Phạm thiên.</div><div class="pali-line">“Sabrahmakāni, bhikkhave, tāni kulāni yesaṁ puttānaṁ mātāpitaro ajjhāgāre pūjitā honti.</div><div class="diff-note"><strong>Đối chiếu (an3.31:1.1):</strong> Đối chiếu HT. Thích Minh Châu: được chấp nhận ngang bằng với Phạm Thiên ... như các Đạo sư thời xưa ... là đáng được cúng dường — Kế thừa TM, dịch sát nghĩa sở hữu của sa- (‘có’), bỏ cụm thêm vào ‘được chấp nhận’ và sửa ký tự Đ (U+00D0) thành Đ (U+0110) trong toàn bài HTMC.</div></div><div class="seg seg-para" id="seg-an3.31:1.2"><div class="vi-line"><span class="seg-id">an3.31:1.2</span> Này các Tỷ-kheo, những gia đình nào mà con cái tôn kính cha mẹ ở trong nhà, những gia đình ấy có bậc thầy đầu tiên.</div><div class="pali-line">Sapubbācariyakāni, bhikkhave, tāni kulāni yesaṁ puttānaṁ mātāpitaro ajjhāgāre pūjitā honti.</div></div><div class="seg seg-para" id="seg-an3.31:1.3"><div class="vi-line"><span class="seg-id">an3.31:1.3</span> Này các Tỷ-kheo, những gia đình nào mà con cái tôn kính cha mẹ ở trong nhà, những gia đình ấy có bậc đáng cúng dường.</div><div class="pali-line">Sāhuneyyāni, bhikkhave, tāni kulāni yesaṁ puttānaṁ mātāpitaro ajjhāgāre pūjitā honti.</div></div><div class="seg seg-para" id="seg-an3.31:1.4"><div class="vi-line"><span class="seg-id">an3.31:1.4</span> Này các Tỷ-kheo, ‘Phạm thiên’ là danh xưng chỉ cha mẹ.</div><div class="pali-line">‘Brahmā’ti, bhikkhave, mātāpitūnaṁ etaṁ adhivacanaṁ.</div></div><div class="seg seg-para" id="seg-an3.31:1.5"><div class="vi-line"><span class="seg-id">an3.31:1.5</span> Này các Tỷ-kheo, ‘bậc thầy đầu tiên’ là danh xưng chỉ cha mẹ.</div><div class="pali-line">‘Pubbācariyā’ti, bhikkhave, mātāpitūnaṁ etaṁ adhivacanaṁ.</div></div><div class="seg seg-para" id="seg-an3.31:1.6"><div class="vi-line"><span class="seg-id">an3.31:1.6</span> Này các Tỷ-kheo, ‘bậc đáng cúng dường’ là danh xưng chỉ cha mẹ.</div><div class="pali-line">‘Āhuneyyā’ti, bhikkhave, mātāpitūnaṁ etaṁ adhivacanaṁ.</div></div><div class="seg seg-para" id="seg-an3.31:1.7"><div class="vi-line"><span class="seg-id">an3.31:1.7</span> Vì sao vậy?</div><div class="pali-line">Taṁ kissa hetu?</div></div><div class="seg seg-para" id="seg-an3.31:1.8"><div class="vi-line"><span class="seg-id">an3.31:1.8</span> Này các Tỷ-kheo, cha mẹ giúp ích rất nhiều cho con cái, là người nuôi nấng, dưỡng dục, và chỉ cho con thấy thế gian này.</div><div class="pali-line">Bahukārā, bhikkhave, mātāpitaro puttānaṁ, āpādakā posakā, imassa lokassa dassetāroti.</div></div><div class="seg seg-verse" id="seg-an3.31:2.1"><div class="vi-line"><span class="seg-id">an3.31:2.1</span> Cha mẹ là ‘Phạm thiên’,</div><div class="pali-line">Brahmāti mātāpitaro,</div></div><div class="seg seg-verse" id="seg-an3.31:2.2"><div class="vi-line"><span class="seg-id">an3.31:2.2</span> Được gọi là ‘bậc thầy đầu tiên’;</div><div class="pali-line">pubbācariyāti vuccare;</div><div class="diff-note"><strong>Đối chiếu (an3.31:2.2):</strong> Ghi chú đối chiếu: Bổ sung cập nhật T2: chuyển liên từ ‘ca’ về an3.31:2.3, sửa 3.2 bỏ ‘phụng dưỡng’ thành ‘Và tôn kính, trọng đãi cha mẹ;’ (tách biệt ‘pāricariyāya’ ở 4.1) và 4.4 thành “Qua đời, người ấy hoan hỷ nơi cõi trời.”.</div></div><div class="seg seg-verse" id="seg-an3.31:2.3"><div class="vi-line"><span class="seg-id">an3.31:2.3</span> Và xứng đáng được con cái cúng dường,</div><div class="pali-line">Āhuneyyā ca puttānaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-an3.31:2.4"><div class="vi-line"><span class="seg-id">an3.31:2.4</span> Vì có lòng thương tưởng con cháu.</div><div class="pali-line">pajāya anukampakā.</div></div><div class="seg seg-verse" id="seg-an3.31:3.1"><div class="vi-line"><span class="seg-id">an3.31:3.1</span> Vì thế người hiền nên đảnh lễ,</div><div class="pali-line">Tasmā hi ne namasseyya,</div></div><div class="seg seg-verse" id="seg-an3.31:3.2"><div class="vi-line"><span class="seg-id">an3.31:3.2</span> Và tôn kính, trọng đãi cha mẹ;</div><div class="pali-line">sakkareyya ca paṇḍito;</div><div class="phil-note"><strong>Ngữ văn học (an3.31:3.2):</strong> Trong kệ AN 3.31, liên từ ‘ca’ ở 2.3 (‘Āhuneyyā ca puttānaṁ,’) đã được trả về đúng vị trí, tách bạch với ‘pubbācariyāti vuccare;’ ở 2.2. Động từ ‘sakkareyya’ (sat + √kṛ: kính trọng, trọng đãi) ở 3.2 được dịch là ‘tôn kính, trọng đãi’ nhằm giữ rõ ranh giới nghĩa với danh từ ‘pāricariyāya’ (‘sự phụng dưỡng/hầu hạ’) ở 4.1. Ở 4.4, ‘sagge pamodati’ được chuyển thành ‘hoan hỷ nơi cõi trời’ và giữ rõ chủ thể ‘người ấy’ để khỏi lẫn với số nhiều ‘các bậc hiền trí’ (‘paṇḍitā’).</div></div><div class="seg seg-verse" id="seg-an3.31:3.3"><div class="vi-line"><span class="seg-id">an3.31:3.3</span> Bằng thức ăn cùng với thức uống,</div><div class="pali-line">Annena atha pānena,</div></div><div class="seg seg-verse" id="seg-an3.31:3.4"><div class="vi-line"><span class="seg-id">an3.31:3.4</span> Bằng y phục cùng với giường nằm;</div><div class="pali-line">vatthena sayanena ca;</div></div><div class="seg seg-verse" id="seg-an3.31:3.5"><div class="vi-line"><span class="seg-id">an3.31:3.5</span> Bằng việc thoa bóp, việc tắm gội,</div><div class="pali-line">Ucchādanena nhāpanena,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-an3.31:3.6"><div class="vi-line"><span class="seg-id">an3.31:3.6</span> Và bằng việc rửa sạch đôi chân.</div><div class="pali-line">pādānaṁ dhovanena ca.</div><div class="diff-note"><strong>Đối chiếu (an3.31:3.6):</strong> Đối chiếu HT. Thích Minh Châu: Tắm rửa cả tay chân — Nguyên bản Pāli chỉ nêu rửa chân (pādānaṁ dhovanena), không có chữ ‘tay’ như bản HTMC; đồng thời ở 3.5 HTMC tự thêm ‘(cả thân mình)’.</div></div><div class="seg seg-verse" id="seg-an3.31:4.1"><div class="vi-line"><span class="seg-id">an3.31:4.1</span> Nhờ vào sự phụng dưỡng như vậy,</div><div class="pali-line">Tāya naṁ pāricariyāya,</div></div><div class="seg seg-verse" id="seg-an3.31:4.2"><div class="vi-line"><span class="seg-id">an3.31:4.2</span> Đối với cha mẹ, các bậc hiền trí</div><div class="pali-line">mātāpitūsu paṇḍitā;</div></div><div class="seg seg-verse" id="seg-an3.31:4.3"><div class="vi-line"><span class="seg-id">an3.31:4.3</span> Ngay đời này khen ngợi người ấy,</div><div class="pali-line">Idheva naṁ pasaṁsanti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-an3.31:4.4"><div class="vi-line"><span class="seg-id">an3.31:4.4</span> Qua đời, người ấy hoan hỷ nơi cõi trời.”</div><div class="pali-line">pecca sagge pamodatī”ti.</div></div><div class="seg seg-para" id="seg-an3.31:4.5"><div class="vi-line"><span class="seg-id">an3.31:4.5</span> Kinh thứ nhất.</div><div class="pali-line">Paṭhamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP1_CHUONG_1_3.html">Mục lục</a> · <a class="nav-link" href="an3.30_Song_Ngu_Pali_Viet.html">&larr; AN 3.30</a> · <a class="nav-link" href="an3.32_Song_Ngu_Pali_Viet.html">AN 3.32 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>3.31. Ngang Bằng Với Phạm Thiên</h2><p>- **Mã kinh:** `AN 3.31` (*Sabrahmakasutta*)<br>- **Bộ kinh:** Tăng Chi Bộ Kinh (*Aṅguttaranikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** AN 3 — Tikanipāta<br>- **Phẩm / Chương:** IV. Phẩm Sứ Giả Của Trời<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [AN 3.31 — *Sabrahmakasutta*](../../../Pali_Goc/Markdown_AI/04_Tang_Chi_Bo_AN/AN03/an3.31_Sabrahmakasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/an3.31/vi/minh_chau](https://suttacentral.net/an3.31/vi/minh_chau)</p><p>---</p><p>—Những gia đình nào, này các Tỷ-kheo, trong ấy, các con cái kính lễ mẹ cha ở trong nhà, những gia đình ấy được chấp nhận ngang bằng với Phạm Thiên. Những gia đình nào, này các Tỷ-kheo, trong ấy, các con cái kính lễ mẹ cha ở trong nhà, những gia đình ấy được chấp nhận như các Ðạo sư thời xưa. Những gia đình nào, này các Tỷ-kheo, trong ấy, các con cái kính lễ mẹ cha ở trong nhà, những gia đình ấy được chấp nhận là đáng được cúng dường.</p><p>Phạm Thiên, này các Tỷ-kheo, là đồng nghĩa với cha mẹ. Các Ðạo sư thời xưa, này các Tỷ-kheo, là đồng nghĩa với cha mẹ. Ðáng được cúng dường, này các Tỷ-kheo, là đồng nghĩa với cha mẹ. Vì cớ sao? Giúp đỡ rất nhiều, này các Tỷ-kheo, là cha mẹ đối với con cái, nuôi chúng lớn, dưỡng dục chúng, giới thiệu chúng vào đời.</p><p>&gt; Mẹ cha gọi Phạm Thiên,<br>&gt; Bậc Ðạo sư thời trước<br>&gt; Xứng đáng được cúng dường<br>&gt; Vì thương đến con cháu<br>&gt; Do vậy, bậc Hiền triết<br>&gt; Ðảnh lễ và tôn trọng<br>&gt; Dâng đồ ăn đồ uống<br>&gt; Vải mặc và giường nằm<br>&gt; Thoa bóp (cả thân mình)<br>&gt; Tắm rửa cả tay chân<br>&gt; Với sở hành như vậy,<br>&gt; Ðối với mẹ cha<br>&gt; Ðời này người Hiền khen<br>&gt; Ðời sau hưởng Thiên lạc</p><p>---</p><p>&gt; Bộ kinh nầy được Hòa thượng Thích Minh Châu dịch từ tạng Pali sang Việt ngữ năm 1976–1977, và được Viện Phật Học Vạn Hạnh, Sài Gòn, ấn hành năm 1980–1981. Trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được hiệu đính thành 4 tập và tái bản năm 1996, qua số thứ tự 21, 22, 23, và 24.</p><p>&gt; These texts have been used with the kind permission of the webmaster of [http://www.budsas.net/](http://www.budsas.net/)</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

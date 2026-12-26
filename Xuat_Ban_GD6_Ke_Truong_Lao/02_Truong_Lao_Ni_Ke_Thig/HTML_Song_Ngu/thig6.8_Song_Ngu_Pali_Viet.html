@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thig 6.8 — Kệ Trưởng Lão Ni Vijayā (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Thig 6.8 · Kệ Trưởng Lão Ni Vijayā</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THIG_TRUONG_LAO_NI_KE.html">Mục lục</a> · <a class="nav-link" href="thig6.7_Song_Ngu_Pali_Viet.html">&larr; Thig 6.7</a> · <a class="nav-link" href="thig7.1_Song_Ngu_Pali_Viet.html">Thig 7.1 &rarr;</a></div>
+    <h1 class="doc-title">Thig 6.8 — Kệ Trưởng Lão Ni Vijayā</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Vijayātherīgāthā</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Trưởng Lão Ni Kệ (Therīgāthā) — Chương Sáu Kệ (Chakkanipāta) — Phẩm Thứ Nhất (Paṭhamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 29 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-thig6.8:0.1"><div class="vi-line"><span class="seg-id">thig6.8:0.1</span> Trưởng Lão Ni Kệ 6.8</div><div class="pali-line">Therīgāthā 6.8</div></div><div class="seg seg-para" id="seg-thig6.8:0.2"><div class="vi-line"><span class="seg-id">thig6.8:0.2</span> Chương Sáu Kệ</div><div class="pali-line">Chakkanipāta</div></div><div class="seg seg-h1" id="seg-thig6.8:0.3"><div class="vi-line"><span class="seg-id">thig6.8:0.3</span> Kệ Trưởng Lão Ni Vijayā</div><div class="pali-line">Vijayātherīgāthā</div></div><div class="seg seg-verse" id="seg-thig6.8:1.1"><div class="vi-line"><span class="seg-id">thig6.8:1.1</span> “Bốn lần, năm lần,</div><div class="pali-line">“Catukkhattuṁ pañcakkhattuṁ,</div></div><div class="seg seg-verse" id="seg-thig6.8:1.2"><div class="vi-line"><span class="seg-id">thig6.8:1.2</span> từ tinh xá tôi bước ra;</div><div class="pali-line">vihārā upanikkhamiṁ;</div></div><div class="seg seg-verse" id="seg-thig6.8:1.3"><div class="vi-line"><span class="seg-id">thig6.8:1.3</span> chưa đạt được sự an tịnh của tâm,</div><div class="pali-line">Aladdhā cetaso santiṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thig6.8:1.4"><div class="vi-line"><span class="seg-id">thig6.8:1.4</span> chẳng làm chủ được tâm mình.</div><div class="pali-line">citte avasavattinī.</div></div><div class="seg seg-verse" id="seg-thig6.8:2.1"><div class="vi-line"><span class="seg-id">thig6.8:2.1</span> Tôi đến gần một Tỷ-kheo-ni,</div><div class="pali-line">Bhikkhuniṁ upasaṅkamma,</div></div><div class="seg seg-verse" id="seg-thig6.8:2.2"><div class="vi-line"><span class="seg-id">thig6.8:2.2</span> tôn kính thưa hỏi vị ấy;</div><div class="pali-line">sakkaccaṁ paripucchahaṁ;</div></div><div class="seg seg-verse" id="seg-thig6.8:2.3"><div class="vi-line"><span class="seg-id">thig6.8:2.3</span> vị ấy đã thuyết giảng Pháp cho tôi:</div><div class="pali-line">Sā me dhammamadesesi,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thig6.8:2.4"><div class="vi-line"><span class="seg-id">thig6.8:2.4</span> về các giới cùng các xứ,</div><div class="pali-line">dhātuāyatanāni ca.</div><div class="diff-note"><strong>Đối chiếu (thig6.8:2.4):</strong> Ghi chú đối chiếu: Lược bỏ các con số chú giải trong ngoặc đơn không có mặt trong nguyên bản Pāli.</div></div><div class="seg seg-verse" id="seg-thig6.8:3.1"><div class="vi-line"><span class="seg-id">thig6.8:3.1</span> bốn Thánh đế,</div><div class="pali-line">Cattāri ariyasaccāni,</div><div class="diff-note"><strong>Đối chiếu (thig6.8:3.1):</strong> Ghi chú đối chiếu: TM gốc ghi &#x27;Thấy rõ bốn Thánh đế,&#x27; không khớp nguyên bản Pāli (đây là tân ngữ tiếp nối động từ dhammamadesesi ở 2.3); hiệu đính sát nguyên bản và dùng thuật ngữ khóa &#x27;Thánh đế&#x27;.</div></div><div class="seg seg-verse" id="seg-thig6.8:3.2"><div class="vi-line"><span class="seg-id">thig6.8:3.2</span> cùng với các căn và các lực;</div><div class="pali-line">indriyāni balāni ca;</div></div><div class="seg seg-verse" id="seg-thig6.8:3.3"><div class="vi-line"><span class="seg-id">thig6.8:3.3</span> các giác chi và đạo tám ngành,</div><div class="pali-line">Bojjhaṅgaṭṭhaṅgikaṁ maggaṁ,</div><div class="diff-note"><strong>Đối chiếu (thig6.8:3.3):</strong> Ghi chú đối chiếu: Dịch sát aṭṭhaṅgikaṁ maggaṁ là &#x27;đạo tám ngành&#x27; (không chêm &#x27;Thánh&#x27; vì nguyên bản MS câu này không có ariya).</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thig6.8:3.4"><div class="vi-line"><span class="seg-id">thig6.8:3.4</span> để chứng đạt mục đích tối thượng.</div><div class="pali-line">uttamatthassa pattiyā.</div></div><div class="seg seg-verse" id="seg-thig6.8:4.1"><div class="vi-line"><span class="seg-id">thig6.8:4.1</span> Lắng nghe lời nói của vị ấy,</div><div class="pali-line">Tassāhaṁ vacanaṁ sutvā,</div><div class="diff-note"><strong>Đối chiếu (thig6.8:4.1):</strong> Ghi chú đối chiếu: TM gốc ghi &#x27;Lắng nghe lời chỉ dạy của Ngài,&#x27; bị trùng cụm từ với anusāsaniṁ (&#x27;lời chỉ dạy&#x27;) ở 4.2 và lệch giới tính nữ tassā; hiệu đính sát nguyên bản vacanaṁ = &#x27;lời nói&#x27; và dùng &#x27;vị ấy&#x27; nhất quán với 2.3.</div></div><div class="seg seg-verse" id="seg-thig6.8:4.2"><div class="vi-line"><span class="seg-id">thig6.8:4.2</span> tôi thực hành lời chỉ dạy.</div><div class="pali-line">karontī anusāsaniṁ;</div></div><div class="seg seg-verse" id="seg-thig6.8:4.3"><div class="vi-line"><span class="seg-id">thig6.8:4.3</span> Vào canh đầu của màn đêm,</div><div class="pali-line">Rattiyā purime yāme,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thig6.8:4.4"><div class="vi-line"><span class="seg-id">thig6.8:4.4</span> tôi nhớ lại các đời sống quá khứ;</div><div class="pali-line">pubbajātimanussariṁ.</div></div><div class="seg seg-verse" id="seg-thig6.8:5.1"><div class="vi-line"><span class="seg-id">thig6.8:5.1</span> vào canh giữa của màn đêm,</div><div class="pali-line">Rattiyā majjhime yāme,</div></div><div class="seg seg-verse" id="seg-thig6.8:5.2"><div class="vi-line"><span class="seg-id">thig6.8:5.2</span> tôi thanh lọc thiên nhãn;</div><div class="pali-line">dibbacakkhuṁ visodhayiṁ;</div></div><div class="seg seg-verse" id="seg-thig6.8:5.3"><div class="vi-line"><span class="seg-id">thig6.8:5.3</span> vào canh cuối của màn đêm,</div><div class="pali-line">Rattiyā pacchime yāme,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thig6.8:5.4"><div class="vi-line"><span class="seg-id">thig6.8:5.4</span> tôi phá tan khối tăm tối.</div><div class="pali-line">tamokhandhaṁ padālayiṁ.</div></div><div class="seg seg-verse" id="seg-thig6.8:6.1"><div class="vi-line"><span class="seg-id">thig6.8:6.1</span> Và với hỷ lạc, thấm nhuần thân,</div><div class="pali-line">Pītisukhena ca kāyaṁ,</div><div class="diff-note"><strong>Đối chiếu (thig6.8:6.1):</strong> Ghi chú đối chiếu: Sửa lỗi đối cách &#x27;kāyaṁ&#x27; và bỏ chữ &#x27;này&#x27; không có trong Pāli; phối hợp bỏ &#x27;thấm nhuần&#x27; trùng ở thig6.8:6.2 (&#x27;khi ấy tôi an trú;&#x27;).</div></div><div class="seg seg-verse" id="seg-thig6.8:6.2"><div class="vi-line"><span class="seg-id">thig6.8:6.2</span> khi ấy tôi an trú;</div><div class="pali-line">Pharitvā vihariṁ tadā;</div><div class="diff-note"><strong>Đối chiếu (thig6.8:6.2):</strong> Ghi chú đối chiếu: Phối hợp với chỉnh sửa thig6.8:6.1 để tránh lặp động từ &#x27;thấm nhuần&#x27;.</div></div><div class="seg seg-verse" id="seg-thig6.8:6.3"><div class="vi-line"><span class="seg-id">thig6.8:6.3</span> đến ngày thứ bảy, tôi duỗi đôi chân,</div><div class="pali-line">Sattamiyā pāde pasāresiṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thig6.8:6.4"><div class="vi-line"><span class="seg-id">thig6.8:6.4</span> sau khi đã phá tan khối tăm tối.”</div><div class="pali-line">Tamokhandhaṁ padāliyā”ti.</div></div><div class="seg seg-para" id="seg-thig6.8:7.1"><div class="vi-line"><span class="seg-id">thig6.8:7.1</span> … Trưởng lão Ni Vijayā ….</div><div class="pali-line">… Vijayā therī ….</div></div><div class="seg seg-para" id="seg-thig6.8:8.1"><div class="vi-line"><span class="seg-id">thig6.8:8.1</span> Chương Sáu Kệ kết thúc.</div><div class="pali-line">Chakkanipāto niṭṭhito.</div><div class="diff-note"><strong>Đối chiếu (thig6.8:8.1):</strong> Ghi chú đối chiếu: Hiệu đính từ TM (&#x27;Chương Sáu Kệ đến đây hoàn tất.&#x27;) theo quy chuẩn thống nhất toàn bộ Trưởng Lão Ni Kệ: &#x27;Chương Sáu Kệ kết thúc.&#x27;.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THIG_TRUONG_LAO_NI_KE.html">Mục lục</a> · <a class="nav-link" href="thig6.7_Song_Ngu_Pali_Viet.html">&larr; Thig 6.7</a> · <a class="nav-link" href="thig7.1_Song_Ngu_Pali_Viet.html">Thig 7.1 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>6.8. Vijayā</h2><p>- **Mã kinh:** `THIG 6.8` (*Vijayātherīgāthā*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Trưởng Lão Ni Kệ (Therīgāthā)<br>- **Phẩm / Chương:** NHÓM SÁU<br>- **Dịch giả:** Bhikkhu Indacanda<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [THIG 6.8 — *Vijayātherīgāthā*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/09_Truong_Lao_Ni_Ke_thig/thig6.8_Vijayatherigatha.md)<br>- **Nguồn gốc:** [https://suttacentral.net/thig6.8/vi/indacanda](https://suttacentral.net/thig6.8/vi/indacanda)</p><p>---</p><p>`[BJT 169]` “Không đạt được sự an tịnh của ý, không làm chủ được việc kiểm soát ở tâm, tôi đã đi ra khỏi trú xá bốn lần, năm lần.</p><p>`[BJT 170]` Sau khi đi đến gặp vị tỳ khưu ni, tôi đã bày tỏ sự tôn kính rồi đã vấn hỏi. Vị ni ấy đã thuyết giảng cho tôi về (mười tám) giới và (mười hai) xứ.</p><p>`[BJT 171]` Về bốn Chân Lý cao thượng, các quyền, và các lực, các yếu tố đưa đến giác ngộ, Đạo Lộ tám chi phần đưa đến sự đạt được mục đích cao thượng.</p><p>`[BJT 172]` Sau khi lắng nghe lời nói của vị ni ấy, trong khi làm theo lời chỉ dạy, vào canh thứ nhất của đêm, tôi đã nhớ lại đời sống trước đây.</p><p>`[BJT 173]` Vào canh giữa của đêm, tôi đã làm trong sạch Thiên nhãn. Vào canh cuối của đêm, tôi đã phá tan khối đống tăm tối (vô minh).</p><p>`[BJT 174]` Và khi ấy, sau khi thấm nhuần cơ thể với hỷ và lạc, tôi đã an trú. Vào ngày thứ bảy, tôi đã duỗi ra các bàn chân, sau khi đã phá tan khối đống tăm tối (vô minh).”</p><p>Trưởng lão ni Vijayā đã nói những lời kệ như thế.</p><p>**Kệ ngôn của trưởng lão ni Vijayā.**</p><p>**Nhóm Sáu được chấm dứt.**</p><p>---</p><p>&gt; Translated by Bhikkhu Indacanda, 2011. Based on the Buddha Jayanthi edition of the Pali canon, as corrected by Bhikkhu Indacanda. Full text, translation, and notes are available at the translator’s website: http://tamtangpaliviet.net/.</p><p>&gt; Used by kind permission of the translator.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

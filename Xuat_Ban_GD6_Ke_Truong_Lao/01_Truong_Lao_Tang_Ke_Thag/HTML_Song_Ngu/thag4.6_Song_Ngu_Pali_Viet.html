@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thag 4.6 — Kệ Trưởng Lão Senaka (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Thag 4.6 · Kệ Trưởng Lão Senaka</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THAG_TRUONG_LAO_TANG_KE.html">Mục lục</a> · <a class="nav-link" href="thag4.5_Song_Ngu_Pali_Viet.html">&larr; Thag 4.5</a> · <a class="nav-link" href="thag4.7_Song_Ngu_Pali_Viet.html">Thag 4.7 &rarr;</a></div>
+    <h1 class="doc-title">Thag 4.6 — Kệ Trưởng Lão Senaka</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Senakattheragāthā</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Trưởng Lão Tăng Kệ (Theragāthā) — Chương Bốn Kệ (Catukkanipāta) — Phẩm Thứ Nhất (Paṭhamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 21 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-thag4.6:0.1"><div class="vi-line"><span class="seg-id">thag4.6:0.1</span> Trưởng Lão Tăng Kệ 4.6</div><div class="pali-line">Theragāthā 4.6</div></div><div class="seg seg-para" id="seg-thag4.6:0.2"><div class="vi-line"><span class="seg-id">thag4.6:0.2</span> Chương Bốn Kệ</div><div class="pali-line">Catukkanipāta</div></div><div class="seg seg-para" id="seg-thag4.6:0.3"><div class="vi-line"><span class="seg-id">thag4.6:0.3</span> Phẩm Thứ Nhất</div><div class="pali-line">Paṭhamavagga</div></div><div class="seg seg-h1" id="seg-thag4.6:0.4"><div class="vi-line"><span class="seg-id">thag4.6:0.4</span> Kệ Trưởng Lão Senaka</div><div class="pali-line">Senakattheragāthā</div></div><div class="seg seg-verse" id="seg-thag4.6:1.1"><div class="vi-line"><span class="seg-id">thag4.6:1.1</span> “Thật là điều tốt lành cho tôi,</div><div class="pali-line">“Svāgataṁ vata me āsi,</div></div><div class="seg seg-verse" id="seg-thag4.6:1.2"><div class="vi-line"><span class="seg-id">thag4.6:1.2</span> tại Gayā, mùa lễ Gayaphaggu;</div><div class="pali-line">gayāyaṁ gayaphagguyā;</div><div class="diff-note"><strong>Đối chiếu (thag4.6:1.2):</strong> Ghi chú đối chiếu: Giữ nguyên dấu phụ Pāli cho địa danh Gayā và lễ hội mùa xuân Gayaphaggu (kỳ lễ tắm sông tháng Phagguna).</div></div><div class="seg seg-verse" id="seg-thag4.6:1.3"><div class="vi-line"><span class="seg-id">thag4.6:1.3</span> khi tôi trông thấy bậc Giác Ngộ,</div><div class="pali-line">Yaṁ addasāsiṁ sambuddhaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag4.6:1.4"><div class="vi-line"><span class="seg-id">thag4.6:1.4</span> đang thuyết giảng về Pháp tối thượng.</div><div class="pali-line">desentaṁ dhammamuttamaṁ.</div></div><div class="seg seg-verse" id="seg-thag4.6:2.1"><div class="vi-line"><span class="seg-id">thag4.6:2.1</span> Bậc hào quang lớn, thầy hội chúng,</div><div class="pali-line">Mahappabhaṁ gaṇācariyaṁ,</div></div><div class="seg seg-verse" id="seg-thag4.6:2.2"><div class="vi-line"><span class="seg-id">thag4.6:2.2</span> bậc dẫn dắt đã đạt tối cao;</div><div class="pali-line">aggapattaṁ vināyakaṁ;</div></div><div class="seg seg-verse" id="seg-thag4.6:2.3"><div class="vi-line"><span class="seg-id">thag4.6:2.3</span> của thế gian gồm cả chư Thiên,</div><div class="pali-line">Sadevakassa lokassa,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag4.6:2.4"><div class="vi-line"><span class="seg-id">thag4.6:2.4</span> đấng Chiến Thắng, tri kiến vô song.</div><div class="pali-line">jinaṁ atuladassanaṁ.</div></div><div class="seg seg-verse" id="seg-thag4.6:3.1"><div class="vi-line"><span class="seg-id">thag4.6:3.1</span> Bậc Đại long tượng, đấng Đại hùng,</div><div class="pali-line">Mahānāgaṁ mahāvīraṁ,</div></div><div class="seg seg-verse" id="seg-thag4.6:3.2"><div class="vi-line"><span class="seg-id">thag4.6:3.2</span> rực sáng vĩ đại, không lậu hoặc;</div><div class="pali-line">mahājutimanāsavaṁ;</div></div><div class="seg seg-verse" id="seg-thag4.6:3.3"><div class="vi-line"><span class="seg-id">thag4.6:3.3</span> đã đoạn tận hết mọi lậu hoặc,</div><div class="pali-line">Sabbāsavaparikkhīṇaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag4.6:3.4"><div class="vi-line"><span class="seg-id">thag4.6:3.4</span> bậc Đạo sư không sợ phương nào.</div><div class="pali-line">satthāramakutobhayaṁ.</div></div><div class="seg seg-verse" id="seg-thag4.6:4.1"><div class="vi-line"><span class="seg-id">thag4.6:4.1</span> Ôi tôi vốn ô nhiễm dài lâu,</div><div class="pali-line">Cirasaṅkiliṭṭhaṁ vata maṁ,</div></div><div class="seg seg-verse" id="seg-thag4.6:4.2"><div class="vi-line"><span class="seg-id">thag4.6:4.2</span> bị trói bởi xiềng xích tà kiến;</div><div class="pali-line">diṭṭhisandānabandhitaṁ;</div></div><div class="seg seg-verse" id="seg-thag4.6:4.3"><div class="vi-line"><span class="seg-id">thag4.6:4.3</span> đức Thế Tôn ấy đã giải thoát,</div><div class="pali-line">Vimocayi so bhagavā,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag4.6:4.4"><div class="vi-line"><span class="seg-id">thag4.6:4.4</span> Senaka, khỏi mọi buộc ràng.”</div><div class="pali-line">sabbaganthehi senakan”ti.</div><div class="diff-note"><strong>Đối chiếu (thag4.6:4.4):</strong> Ghi chú đối chiếu: &#x27;senakan&#x27; ở đối cách làm túc từ trực tiếp cho &#x27;vimocayi&#x27; (chỉ chính tôi là Senaka ở 4.6:4.1 &#x27;maṁ&#x27;), khác Sujato hiểu như hô cách.</div></div><div class="seg seg-para" id="seg-thag4.6:4.5"><div class="vi-line"><span class="seg-id">thag4.6:4.5</span> … Trưởng lão Senaka ….</div><div class="pali-line">… Senako thero ….</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THAG_TRUONG_LAO_TANG_KE.html">Mục lục</a> · <a class="nav-link" href="thag4.5_Song_Ngu_Pali_Viet.html">&larr; Thag 4.5</a> · <a class="nav-link" href="thag4.7_Song_Ngu_Pali_Viet.html">Thag 4.7 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>4.6. Senaka</h2><p>- **Mã kinh:** `THAG 4.6` (*Senakattheragāthā*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Trưởng Lão Tăng Kệ (Theragāthā)<br>- **Phẩm / Chương:** NHÓM BỐN<br>- **Dịch giả:** Bhikkhu Indacanda<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [THAG 4.6 — *Senakattheragāthā*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/08_Truong_Lao_Tang_Ke_thag/thag4.6_Senakattheragatha.md)<br>- **Nguồn gốc:** [https://suttacentral.net/thag4.6/vi/indacanda](https://suttacentral.net/thag4.6/vi/indacanda)</p><p>---</p><p>`[BJT 287]` “Quả thật đã có điều tốt lành cho tôi tại Gayā, vào kỳ lễ hội Phaggu ở Gayā, là việc tôi đã nhìn thấy đấng Toàn Giác đang thuyết giảng Giáo Pháp tối thượng.</p><p>`[BJT 288]` Ngài là bậc Lãnh Đạo có hào quang vĩ đại, bậc thầy có đồ chúng, đã đạt đến vị thế tối cao, là đấng Chiến Thắng của thế gian luôn cả chư Thiên, có sự nhận thức không thể sánh bằng.</p><p>`[BJT 289]` Là bậc Long Tượng, đấng Đại Hùng, có sự chói sáng vĩ đại, không còn lậu hoặc, có sự đoạn tận tất cả các lậu hoặc, bậc Đạo Sư, không có sự sợ hãi từ bất cứ đâu.</p><p>`[BJT 290]` Quả vậy, đức Thế Tôn ấy đã giúp cho tôi, Senaka, kẻ bị ô nhiễm dài lâu, bị trói buộc bởi xiềng xích tà kiến, được thoát khỏi tất cả các mối buộc thắt.”</p><p>Đại đức trưởng lão Senaka đã nói những lời kệ như thế.</p><p>**Kệ ngôn của trưởng lão Senaka.**</p><p>---</p><p>&gt; Translated by Bhikkhu Indacanda, 2011. Based on the Buddha Jayanthi edition of the Pali canon, as corrected by Bhikkhu Indacanda. Full text, translation, and notes are available at the translator’s website: http://tamtangpaliviet.net/.</p><p>&gt; Used by kind permission of the translator.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thig 6.3 — Kệ Trưởng Lão Ni Khemā (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Thig 6.3 · Kệ Trưởng Lão Ni Khemā</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THIG_TRUONG_LAO_NI_KE.html">Mục lục</a> · <a class="nav-link" href="thig6.2_Song_Ngu_Pali_Viet.html">&larr; Thig 6.2</a> · <a class="nav-link" href="thig6.4_Song_Ngu_Pali_Viet.html">Thig 6.4 &rarr;</a></div>
+    <h1 class="doc-title">Thig 6.3 — Kệ Trưởng Lão Ni Khemā</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Khemātherīgāthā</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Trưởng Lão Ni Kệ (Therīgāthā) — Chương Sáu Kệ (Chakkanipāta) — Phẩm Thứ Nhất (Paṭhamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 28 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-thig6.3:0.1"><div class="vi-line"><span class="seg-id">thig6.3:0.1</span> Trưởng Lão Ni Kệ 6.3</div><div class="pali-line">Therīgāthā 6.3</div></div><div class="seg seg-para" id="seg-thig6.3:0.2"><div class="vi-line"><span class="seg-id">thig6.3:0.2</span> Chương Sáu Kệ</div><div class="pali-line">Chakkanipāta</div></div><div class="seg seg-h1" id="seg-thig6.3:0.3"><div class="vi-line"><span class="seg-id">thig6.3:0.3</span> Kệ Trưởng Lão Ni Khemā</div><div class="pali-line">Khemātherīgāthā</div></div><div class="seg seg-verse" id="seg-thig6.3:1.1"><div class="vi-line"><span class="seg-id">thig6.3:1.1</span> “Nàng còn trẻ và xinh đẹp,</div><div class="pali-line">“Daharā tvaṁ rūpavatī,</div></div><div class="seg seg-verse" id="seg-thig6.3:1.2"><div class="vi-line"><span class="seg-id">thig6.3:1.2</span> ta cũng còn trẻ, đang tuổi thanh xuân;</div><div class="pali-line">ahampi daharo yuvā;</div></div><div class="seg seg-verse" id="seg-thig6.3:1.3"><div class="vi-line"><span class="seg-id">thig6.3:1.3</span> với dàn nhạc năm bộ,</div><div class="pali-line">Pañcaṅgikena turiyena,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thig6.3:1.4"><div class="vi-line"><span class="seg-id">thig6.3:1.4</span> này Khemā, hãy đến, ta cùng vui thú.”</div><div class="pali-line">ehi kheme ramāmase”.</div></div><div class="seg seg-verse" id="seg-thig6.3:2.1"><div class="vi-line"><span class="seg-id">thig6.3:2.1</span> “Với thân hôi thối này,</div><div class="pali-line">“Iminā pūtikāyena,</div></div><div class="seg seg-verse" id="seg-thig6.3:2.2"><div class="vi-line"><span class="seg-id">thig6.3:2.2</span> bệnh hoạn, dễ tan rã;</div><div class="pali-line">āturena pabhaṅgunā;</div></div><div class="seg seg-verse" id="seg-thig6.3:2.3"><div class="vi-line"><span class="seg-id">thig6.3:2.3</span> ta chán ngán và hổ thẹn,</div><div class="pali-line">Aṭṭiyāmi harāyāmi,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thig6.3:2.4"><div class="vi-line"><span class="seg-id">thig6.3:2.4</span> dục ái đã bị nhổ tận gốc.</div><div class="pali-line">kāmataṇhā samūhatā.</div></div><div class="seg seg-verse" id="seg-thig6.3:3.1"><div class="vi-line"><span class="seg-id">thig6.3:3.1</span> Các dục ví như giáo và cọc nhọn,</div><div class="pali-line">Sattisūlūpamā kāmā,</div></div><div class="seg seg-verse" id="seg-thig6.3:3.2"><div class="vi-line"><span class="seg-id">thig6.3:3.2</span> các uẩn là thớt chém của chúng;</div><div class="pali-line">khandhāsaṁ adhikuṭṭanā;</div></div><div class="seg seg-verse" id="seg-thig6.3:3.3"><div class="vi-line"><span class="seg-id">thig6.3:3.3</span> điều ông gọi là ‘sự vui thích trong dục’,</div><div class="pali-line">Yaṁ ‘tvaṁ kāmaratiṁ’ brūsi,</div><div class="diff-note"><strong>Đối chiếu (thig6.3:3.3):</strong> Ghi chú đối chiếu: Đồng bộ đại từ &#x27;ông&#x27; với TM 4.4 (&#x27;này Tử ma, ông đã bị đánh bại rồi.&#x27;); đặt dấu nháy đơn quanh cụm ‘sự vui thích trong dục’ thay vì bao cả đại từ &#x27;ông&#x27; cho tự nhiên tiếng Việt, cân bằng cặp ‘/’.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thig6.3:3.4"><div class="vi-line"><span class="seg-id">thig6.3:3.4</span> nay với ta đã thành ‘sự bất lạc’.</div><div class="pali-line">‘aratī’ dāni sā mama.</div></div><div class="seg seg-verse" id="seg-thig6.3:4.1"><div class="vi-line"><span class="seg-id">thig6.3:4.1</span> Khắp nơi sự thích thú đã bị diệt trừ,</div><div class="pali-line">Sabbattha vihatā nandī,</div></div><div class="seg seg-verse" id="seg-thig6.3:4.2"><div class="vi-line"><span class="seg-id">thig6.3:4.2</span> khối tăm tối đã bị phá tan;</div><div class="pali-line">tamokhandho padālito;</div></div><div class="seg seg-verse" id="seg-thig6.3:4.3"><div class="vi-line"><span class="seg-id">thig6.3:4.3</span> hãy biết như thế, hỡi Ác ma:</div><div class="pali-line">Evaṁ jānāhi pāpima,</div><div class="diff-note"><strong>Đối chiếu (thig6.3:4.3):</strong> Ghi chú đối chiếu: Dùng &#x27;Ác ma&#x27; theo proper_noun_canonical_map và tránh lặp chữ &#x27;này&#x27; hai dòng liền kề với TM 4.4 (&#x27;này Tử ma, ông đã bị đánh bại rồi.&#x27;).</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thig6.3:4.4"><div class="vi-line"><span class="seg-id">thig6.3:4.4</span> này Tử ma, ông đã bị đánh bại rồi.</div><div class="pali-line">nihato tvamasi antaka.</div></div><div class="seg seg-verse" id="seg-thig6.3:5.1"><div class="vi-line"><span class="seg-id">thig6.3:5.1</span> Trong khi đảnh lễ các vì tinh tú,</div><div class="pali-line">Nakkhattāni namassantā,</div></div><div class="seg seg-verse" id="seg-thig6.3:5.2"><div class="vi-line"><span class="seg-id">thig6.3:5.2</span> và thờ phụng ngọn lửa trong rừng;</div><div class="pali-line">aggiṁ paricaraṁ vane;</div></div><div class="seg seg-verse" id="seg-thig6.3:5.3"><div class="vi-line"><span class="seg-id">thig6.3:5.3</span> chẳng biết đúng như thật bản chất,</div><div class="pali-line">Yathābhuccamajānantā,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thig6.3:5.4"><div class="vi-line"><span class="seg-id">thig6.3:5.4</span> những kẻ ngu, các ngươi đã tưởng đó là thanh tịnh.</div><div class="pali-line">bālā suddhimamaññatha.</div><div class="diff-note"><strong>Đối chiếu (thig6.3:5.4):</strong> Ghi chú đối chiếu: Khôi phục thì quá khứ ngôi 2 số nhiều và đại từ cổ điển cho amaññatha.</div></div><div class="seg seg-verse" id="seg-thig6.3:6.1"><div class="vi-line"><span class="seg-id">thig6.3:6.1</span> Còn ta, vì đảnh lễ</div><div class="pali-line">Ahañca kho namassantī,</div></div><div class="seg seg-verse" id="seg-thig6.3:6.2"><div class="vi-line"><span class="seg-id">thig6.3:6.2</span> bậc Chánh Giác, đấng tối thượng giữa loài người;</div><div class="pali-line">sambuddhaṁ purisuttamaṁ;</div></div><div class="seg seg-verse" id="seg-thig6.3:6.3"><div class="vi-line"><span class="seg-id">thig6.3:6.3</span> ta đã giải thoát khỏi mọi khổ đau,</div><div class="pali-line">Pamuttā sabbadukkhehi,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thig6.3:6.4"><div class="vi-line"><span class="seg-id">thig6.3:6.4</span> là người thực hành lời dạy của bậc Đạo Sư.”</div><div class="pali-line">satthusāsanakārikā”ti.</div></div><div class="seg seg-para" id="seg-thig6.3:7.1"><div class="vi-line"><span class="seg-id">thig6.3:7.1</span> … Trưởng lão Ni Khemā ….</div><div class="pali-line">… Khemā therī ….</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THIG_TRUONG_LAO_NI_KE.html">Mục lục</a> · <a class="nav-link" href="thig6.2_Song_Ngu_Pali_Viet.html">&larr; Thig 6.2</a> · <a class="nav-link" href="thig6.4_Song_Ngu_Pali_Viet.html">Thig 6.4 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>6.3. Khemā</h2><p>- **Mã kinh:** `THIG 6.3` (*Khemātherīgāthā*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Trưởng Lão Ni Kệ (Therīgāthā)<br>- **Phẩm / Chương:** NHÓM SÁU<br>- **Dịch giả:** Bhikkhu Indacanda<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [THIG 6.3 — *Khemātherīgāthā*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/09_Truong_Lao_Ni_Ke_thig/thig6.3_Khematherigatha.md)<br>- **Nguồn gốc:** [https://suttacentral.net/thig6.3/vi/indacanda](https://suttacentral.net/thig6.3/vi/indacanda)</p><p>---</p><p>`[BJT 139]` “‘Nàng trẻ trung và có sắc đẹp, ta cũng trẻ trung và là thanh niên. Này Khemā, nàng hãy đến. Chúng ta hãy vui thú với nhạc cụ gồm có năm loại.’</p><p>`[BJT 140]` ‘Ta bị khổ sở, bị hổ thẹn với xác thân hôi thối, bệnh hoạn, mảnh mai này. Ta có tham ái trong các dục đã được xóa sạch.</p><p>`[BJT 141]` Các dục như là gươm giáo, các uẩn như là cái thớt của chúng. Điều ngươi gọi là sự thích thú trong các dục, điều ấy giờ đây là sự không thích thú đối với ta.</p><p>`[BJT 142]` Sự vui thích đã được phá hủy ở tất cả các nơi. Khối đống tăm tối (vô minh) đã được phá tan. Này Ác Nhân, ngươi hãy biết như thế. Này Tử Thần, ngươi đã bị đánh bại.</p><p>`[BJT 143]` Này những kẻ ngu dốt, trong khi lễ bái các vì tinh tú, trong khi thờ phụng ngọn lửa ở trong rừng, trong khi không biết đúng theo bản thể, các ngươi nghĩ là sự trong sạch.</p><p>`[BJT 144]` Còn ta, ngay trong khi lễ bái đấng Toàn Giác, bậc Tối Thượng Nhân, ta đã được hoàn toàn giải thoát khỏi tất cả các khổ đau, ta là người thực hành Giáo Pháp của đấng Đạo Sư.’”</p><p>Trưởng lão ni Khemā đã nói những lời kệ như thế.</p><p>**Kệ ngôn của trưởng lão ni Khemā.**</p><p>---</p><p>&gt; Translated by Bhikkhu Indacanda, 2011. Based on the Buddha Jayanthi edition of the Pali canon, as corrected by Bhikkhu Indacanda. Full text, translation, and notes are available at the translator’s website: http://tamtangpaliviet.net/.</p><p>&gt; Used by kind permission of the translator.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

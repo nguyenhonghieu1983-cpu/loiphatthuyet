@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thag 5.4 — Kệ Trưởng Lão Sumana (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Thag 5.4 · Kệ Trưởng Lão Sumana</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THAG_TRUONG_LAO_TANG_KE.html">Mục lục</a> · <a class="nav-link" href="thag5.3_Song_Ngu_Pali_Viet.html">&larr; Thag 5.3</a> · <a class="nav-link" href="thag5.5_Song_Ngu_Pali_Viet.html">Thag 5.5 &rarr;</a></div>
+    <h1 class="doc-title">Thag 5.4 — Kệ Trưởng Lão Sumana</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Sumanattheragāthā</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Trưởng Lão Tăng Kệ (Theragāthā) — Chương Năm Kệ (Pañcakanipāta) — Phẩm Thứ Nhất (Paṭhamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 25 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-thag5.4:0.1"><div class="vi-line"><span class="seg-id">thag5.4:0.1</span> Trưởng Lão Tăng Kệ 5.4</div><div class="pali-line">Theragāthā 5.4</div></div><div class="seg seg-para" id="seg-thag5.4:0.2"><div class="vi-line"><span class="seg-id">thag5.4:0.2</span> Chương Năm Kệ</div><div class="pali-line">Pañcakanipāta</div></div><div class="seg seg-para" id="seg-thag5.4:0.3"><div class="vi-line"><span class="seg-id">thag5.4:0.3</span> Phẩm Thứ Nhất</div><div class="pali-line">Paṭhamavagga</div></div><div class="seg seg-h1" id="seg-thag5.4:0.4"><div class="vi-line"><span class="seg-id">thag5.4:0.4</span> Kệ Trưởng Lão Sumana</div><div class="pali-line">Sumanattheragāthā</div><div class="diff-note"><strong>Đối chiếu (thag5.4:0.4):</strong> Ghi chú đối chiếu: Lược bỏ &#x27;(1st)&#x27; không có trong nguyên bản MS; giữ đúng dạng giống đực &#x27;Sumana&#x27; (không nhầm sang Trưởng lão Ni Sumanā).</div></div><div class="seg seg-verse" id="seg-thag5.4:1.1"><div class="vi-line"><span class="seg-id">thag5.4:1.1</span> “Vì điều thầy mong nơi các pháp,</div><div class="pali-line">“Yaṁ patthayāno dhammesu,</div></div><div class="seg seg-verse" id="seg-thag5.4:1.2"><div class="vi-line"><span class="seg-id">thag5.4:1.2</span> thầy tế độ đã nâng đỡ con;</div><div class="pali-line">upajjhāyo anuggahi;</div></div><div class="seg seg-verse" id="seg-thag5.4:1.3"><div class="vi-line"><span class="seg-id">thag5.4:1.3</span> khi con thiết tha cầu Bất Tử,</div><div class="pali-line">Amataṁ abhikaṅkhantaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag5.4:1.4"><div class="vi-line"><span class="seg-id">thag5.4:1.4</span> việc cần làm con đã làm xong.</div><div class="pali-line">kataṁ kattabbakaṁ mayā.</div></div><div class="seg seg-verse" id="seg-thag5.4:2.1"><div class="vi-line"><span class="seg-id">thag5.4:2.1</span> Đã chứng đạt và đã chứng ngộ,</div><div class="pali-line">Anuppatto sacchikato,</div></div><div class="seg seg-verse" id="seg-thag5.4:2.2"><div class="vi-line"><span class="seg-id">thag5.4:2.2</span> Pháp tự chứng chẳng do truyền nghe;</div><div class="pali-line">sayaṁ dhammo anītiho;</div></div><div class="seg seg-verse" id="seg-thag5.4:2.3"><div class="vi-line"><span class="seg-id">thag5.4:2.3</span> trí tuệ thanh tịnh, sạch mối nghi,</div><div class="pali-line">Visuddhañāṇo nikkaṅkho,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag5.4:2.4"><div class="vi-line"><span class="seg-id">thag5.4:2.4</span> con xin trình bạch trước mặt thầy.</div><div class="pali-line">byākaromi tavantike.</div></div><div class="seg seg-verse" id="seg-thag5.4:3.1"><div class="vi-line"><span class="seg-id">thag5.4:3.1</span> Con biết rõ các đời quá khứ,</div><div class="pali-line">Pubbenivāsaṁ jānāmi,</div></div><div class="seg seg-verse" id="seg-thag5.4:3.2"><div class="vi-line"><span class="seg-id">thag5.4:3.2</span> thiên nhãn đã được thanh lọc rồi;</div><div class="pali-line">dibbacakkhu visodhitaṁ;</div><div class="diff-note"><strong>Đối chiếu (thag5.4:3.2):</strong> Ghi chú đối chiếu: Bảo toàn trật tự 1–1 theo MS: 3.1 (Pubbenivāsaṁ jānāmi) trước, 3.2 (dibbacakkhu visodhitaṁ) sau; thống nhất xưng hô thầy–con theo văn cảnh upajjhāya–antevāsī.</div></div><div class="seg seg-verse" id="seg-thag5.4:3.3"><div class="vi-line"><span class="seg-id">thag5.4:3.3</span> mục đích tự thân con đã đạt,</div><div class="pali-line">Sadattho me anuppatto,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag5.4:3.4"><div class="vi-line"><span class="seg-id">thag5.4:3.4</span> lời dạy Đức Phật đã làm xong.</div><div class="pali-line">kataṁ buddhassa sāsanaṁ.</div></div><div class="seg seg-verse" id="seg-thag5.4:4.1"><div class="vi-line"><span class="seg-id">thag5.4:4.1</span> Nhờ không phóng dật, điều cần học</div><div class="pali-line">Appamattassa me sikkhā,</div><div class="diff-note"><strong>Đối chiếu (thag5.4:4.1):</strong> Ghi chú đối chiếu: Mục tra tự động nhầm với appamatta (&#x27;ít ỏi&#x27;); trong ngữ cảnh tu học đây là a-ppamatta (&#x27;không phóng dật, tinh cần&#x27;).</div></div><div class="seg seg-verse" id="seg-thag5.4:4.2"><div class="vi-line"><span class="seg-id">thag5.4:4.2</span> con đã khéo nghe nơi thầy dạy;</div><div class="pali-line">sussutā tava sāsane;</div></div><div class="seg seg-verse" id="seg-thag5.4:4.3"><div class="vi-line"><span class="seg-id">thag5.4:4.3</span> mọi lậu hoặc con đều đoạn tận,</div><div class="pali-line">Sabbe me āsavā khīṇā,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag5.4:4.4"><div class="vi-line"><span class="seg-id">thag5.4:4.4</span> nay không còn tái sinh nữa.</div><div class="pali-line">natthi dāni punabbhavo.</div></div><div class="seg seg-verse" id="seg-thag5.4:5.1"><div class="vi-line"><span class="seg-id">thag5.4:5.1</span> Thầy dạy con pháp hạnh bậc Thánh,</div><div class="pali-line">Anusāsi maṁ ariyavatā,</div></div><div class="seg seg-verse" id="seg-thag5.4:5.2"><div class="vi-line"><span class="seg-id">thag5.4:5.2</span> lòng thương tưởng, nâng đỡ cho con;</div><div class="pali-line">Anukampi anuggahi;</div></div><div class="seg seg-verse" id="seg-thag5.4:5.3"><div class="vi-line"><span class="seg-id">thag5.4:5.3</span> giáo huấn của thầy chẳng uổng công,</div><div class="pali-line">Amogho tuyhamovādo,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag5.4:5.4"><div class="vi-line"><span class="seg-id">thag5.4:5.4</span> là đệ tử, con đã học xong.”</div><div class="pali-line">Antevāsimhi sikkhito”ti.</div></div><div class="seg seg-para" id="seg-thag5.4:5.5"><div class="vi-line"><span class="seg-id">thag5.4:5.5</span> … Trưởng lão Sumana ….</div><div class="pali-line">… Sumano thero ….</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THAG_TRUONG_LAO_TANG_KE.html">Mục lục</a> · <a class="nav-link" href="thag5.3_Song_Ngu_Pali_Viet.html">&larr; Thag 5.3</a> · <a class="nav-link" href="thag5.5_Song_Ngu_Pali_Viet.html">Thag 5.5 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>5.4. Sumana</h2><p>- **Mã kinh:** `THAG 5.4` (*Sumanattheragāthā*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Trưởng Lão Tăng Kệ (Theragāthā)<br>- **Phẩm / Chương:** NHÓM NĂM<br>- **Dịch giả:** Bhikkhu Indacanda<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [THAG 5.4 — *Sumanattheragāthā*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/08_Truong_Lao_Tang_Ke_thag/thag5.4_Sumanattheragatha.md)<br>- **Nguồn gốc:** [https://suttacentral.net/thag5.4/vi/indacanda](https://suttacentral.net/thag5.4/vi/indacanda)</p><p>---</p><p>`[BJT 330]` “Điều nào trong số các pháp (tu tập) mà vị thầy tế độ, trong lúc mong mỏi cho con, đã hỗ trợ cho con (là người) đang ước ao sự Bất Tử, điều cần phải thực hiện ấy đã được con thực hiện.</p><p>`[BJT 331]` Giáo Pháp đã được đạt đến, đã được chứng ngộ bởi bản thân, không phải việc nghe nói suông. Có trí tuệ trong sạch, không còn hoài nghi, con tuyên bố trong sự hiện diện của thầy.</p><p>`[BJT 332]` Có Thiên nhãn đã được trong sạch, con biết được đời sống trong thời quá khứ. Mục đích của bản thân đã được con thành tựu, lời dạy của đức Phật đã được thực hành.</p><p>`[BJT 333]` Trong khi con không bị xao lãng, các việc học tập về lời giáo huấn của thầy đã khéo được lắng nghe. Tất cả các lậu hoặc của con đã được cạn kiệt, giờ đây không còn tái sanh nữa.</p><p>`[BJT 334]` Thầy đã chỉ dạy cho con sự hành trì của bậc Thánh, có lòng thương tưởng, đã hỗ trợ con. Lời giáo huấn của thầy không phải rỗng không, con là người học trò đã được học tập.”</p><p>Đại đức trưởng lão Sumana đã nói những lời kệ như thế.</p><p>**Kệ ngôn của trưởng lão Sumana.**</p><p>---</p><p>&gt; Translated by Bhikkhu Indacanda, 2011. Based on the Buddha Jayanthi edition of the Pali canon, as corrected by Bhikkhu Indacanda. Full text, translation, and notes are available at the translator’s website: http://tamtangpaliviet.net/.</p><p>&gt; Used by kind permission of the translator.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

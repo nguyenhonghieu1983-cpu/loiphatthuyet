@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN 7.95 — Kinh Người Đáng Được Cúng Dường (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>AN 7.95 · Kinh Người Đáng Được Cúng Dường</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP4_CHUONG_6_7.html">Mục lục</a> · <a class="nav-link" href="an7.94_Song_Ngu_Pali_Viet.html">&larr; AN 7.94</a> · <a class="nav-link" href="an7.96-614_Song_Ngu_Pali_Viet.html">AN 7.96–614 &rarr;</a></div>
+    <h1 class="doc-title">AN 7.95 — Kinh Người Đáng Được Cúng Dường</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>~</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 6–7 (Chakka–Sattaka Nipāta) — Chương Bảy Pháp (Sattakanipāta) — Phẩm 10: Phẩm Đáng Được Cúng Dường (Āhuneyyavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 19 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-an7.95:0.1"><div class="vi-line"><span class="seg-id">an7.95:0.1</span> Tăng Chi Bộ 7</div><div class="pali-line">Aṅguttara Nikāya 7</div></div><div class="seg seg-para" id="seg-an7.95:0.2"><div class="vi-line"><span class="seg-id">an7.95:0.2</span> 10. Phẩm Đáng Được Cúng Dường</div><div class="pali-line">10. Āhuneyyavagga</div><div class="diff-note"><strong>Đối chiếu (an7.95:0.2):</strong> Ghi chú đối chiếu: Chuẩn hóa tên phẩm theo Mahāsaṅgīti (10. Āhuneyyavagga = 10. Phẩm Đáng Được Cúng Dường) và đồng bộ danh xưng āhuneyya là ‘đáng được cung kính dâng lễ’ theo an7.14, 7.16–19 (an7_b03). Bản tham chiếu HT. Thích Minh Châu xếp AN 7.95 và 7.96–614 vào ‘IX. Phẩm Các Kinh Không Nhiếp’ và dịch ‘xứng đáng được cung kính’.</div></div><div class="seg seg-h1" id="seg-an7.95:0.3"><div class="vi-line"><span class="seg-id">an7.95:0.3</span> Kinh Người Đáng Được Cúng Dường</div><div class="pali-line">~</div></div><div class="seg seg-para" id="seg-an7.95:1.1"><div class="vi-line"><span class="seg-id">an7.95:1.1</span> “Này các Tỷ-kheo, bảy hạng người này đáng được cung kính dâng lễ … đáng được cúng dường, đáng được chắp tay đảnh lễ, là ruộng phước vô thượng ở đời.</div><div class="pali-line">“Sattime, bhikkhave, puggalā āhuneyyā …pe… dakkhiṇeyyā añjalikaraṇīyā anuttaraṁ puññakkhettaṁ lokassa.</div><div class="diff-note"><strong>Đối chiếu (an7.95:1.1):</strong> Ghi chú đối chiếu: Bảo toàn chính xác vị trí lược …pe… của Mahāsaṅgīti: tại 1.1 chỉ lược pāhuneyyā (giữ đủ ‘đáng được cúng dường, đáng được chắp tay đảnh lễ, là ruộng phước vô thượng ở đời’), tại 1.5 giữ āhuneyyo pāhuneyyo rồi mới lược. Đồng thời hiệu đính ‘cảm nghiệm vô thường’ (aniccapaṭisaṁvedī) và ‘với tuệ thấu triệt’ (paññāya pariyogāhamāno) đồng bộ an7.16 (an7_b03), và chuẩn hóa chính tả toàn dân ‘mạng sống’ thay phương ngữ ‘sinh mạng’ ở 2.2.</div></div><div class="seg seg-para" id="seg-an7.95:1.2"><div class="vi-line"><span class="seg-id">an7.95:1.2</span> Thế nào là bảy?</div><div class="pali-line">Katame satta?</div></div><div class="seg seg-para" id="seg-an7.95:1.3"><div class="vi-line"><span class="seg-id">an7.95:1.3</span> Ở đây, này các Tỷ-kheo, có hạng người sống tùy quán vô thường nơi mắt, tưởng vô thường, cảm nghiệm vô thường, thường xuyên, liên tục, không gián đoạn, với tâm thắng giải, với tuệ thấu triệt.</div><div class="pali-line">Idha, bhikkhave, ekacco puggalo cakkhusmiṁ aniccānupassī viharati aniccasaññī aniccapaṭisaṁvedī satataṁ samitaṁ abbokiṇṇaṁ cetasā adhimuccamāno paññāya pariyogāhamāno.</div></div><div class="seg seg-para" id="seg-an7.95:1.4"><div class="vi-line"><span class="seg-id">an7.95:1.4</span> Vị ấy, do đoạn tận các lậu hoặc, ngay trong hiện tại, tự mình với thắng trí chứng ngộ, chứng đạt và an trú tâm giải thoát vô lậu, tuệ giải thoát vô lậu.</div><div class="pali-line">So āsavānaṁ khayā anāsavaṁ cetovimuttiṁ paññāvimuttiṁ diṭṭheva dhamme sayaṁ abhiññā sacchikatvā upasampajja viharati.</div></div><div class="seg seg-para" id="seg-an7.95:1.5"><div class="vi-line"><span class="seg-id">an7.95:1.5</span> Này các Tỷ-kheo, đây là hạng người thứ nhất đáng được cung kính dâng lễ, đáng được tiếp đón khoản đãi … là ruộng phước vô thượng ở đời.</div><div class="pali-line">Ayaṁ kho, bhikkhave, paṭhamo puggalo āhuneyyo pāhuneyyo …pe… anuttaraṁ puññakkhettaṁ lokassa.</div></div><div class="seg seg-para" id="seg-an7.95:2.1"><div class="vi-line"><span class="seg-id">an7.95:2.1</span> Lại nữa, này các Tỷ-kheo, ở đây có hạng người sống tùy quán vô thường nơi mắt, tưởng vô thường, cảm nghiệm vô thường, thường xuyên, liên tục, không gián đoạn, với tâm thắng giải, với tuệ thấu triệt.</div><div class="pali-line">Puna caparaṁ, bhikkhave, idhekacco puggalo cakkhusmiṁ aniccānupassī viharati aniccasaññī aniccapaṭisaṁvedī satataṁ samitaṁ abbokiṇṇaṁ cetasā adhimuccamāno paññāya pariyogāhamāno.</div></div><div class="seg seg-para" id="seg-an7.95:2.2"><div class="vi-line"><span class="seg-id">an7.95:2.2</span> Vị ấy có sự chấm dứt các lậu hoặc và sự chấm dứt mạng sống xảy ra cùng lúc, không trước không sau.</div><div class="pali-line">Tassa apubbaṁ acarimaṁ āsavapariyādānañca hoti jīvitapariyādānañca.</div></div><div class="seg seg-para" id="seg-an7.95:2.3"><div class="vi-line"><span class="seg-id">an7.95:2.3</span> Này các Tỷ-kheo, đây là hạng người thứ hai đáng được cung kính dâng lễ … là ruộng phước vô thượng ở đời.</div><div class="pali-line">Ayaṁ, bhikkhave, dutiyo puggalo āhuneyyo …pe… anuttaraṁ puññakkhettaṁ lokassa.</div></div><div class="seg seg-para" id="seg-an7.95:3.1"><div class="vi-line"><span class="seg-id">an7.95:3.1</span> Lại nữa, này các Tỷ-kheo, ở đây có hạng người sống tùy quán vô thường nơi mắt, tưởng vô thường, cảm nghiệm vô thường, thường xuyên, liên tục, không gián đoạn, với tâm thắng giải, với tuệ thấu triệt.</div><div class="pali-line">Puna caparaṁ, bhikkhave, idhekacco puggalo cakkhusmiṁ aniccānupassī viharati aniccasaññī aniccapaṭisaṁvedī satataṁ samitaṁ abbokiṇṇaṁ cetasā adhimuccamāno paññāya pariyogāhamāno.</div></div><div class="seg seg-para" id="seg-an7.95:3.2"><div class="vi-line"><span class="seg-id">an7.95:3.2</span> Vị ấy, do đoạn tận năm hạ phần kiết sử, là bậc Trung gian Bát-niết-bàn …</div><div class="pali-line">So pañcannaṁ orambhāgiyānaṁ saṁyojanānaṁ parikkhayā antarāparinibbāyī hoti …pe…</div></div><div class="seg seg-para" id="seg-an7.95:3.3"><div class="vi-line"><span class="seg-id">an7.95:3.3</span> là bậc Bát-niết-bàn sau nửa thọ mạng …</div><div class="pali-line">upahaccaparinibbāyī hoti …pe…</div><div class="diff-note"><strong>Đối chiếu (an7.95:3.3):</strong> Ghi chú đối chiếu: Bổ sung hạng Bất lai thứ hai upahaccaparinibbāyī bị khuyết trong bản tham chiếu HT. Thích Minh Châu (nhảy thẳng từ Trung gian Bát-niết-bàn sang Vô hành Bát-niết-bàn). Đồng bộ nguyên văn cùng an7.55:5.3 (an7_b12): ‘là bậc Bát-niết-bàn sau nửa thọ mạng’.</div></div><div class="seg seg-para" id="seg-an7.95:3.4"><div class="vi-line"><span class="seg-id">an7.95:3.4</span> là bậc Vô hành Bát-niết-bàn …</div><div class="pali-line">asaṅkhāraparinibbāyī hoti …pe…</div></div><div class="seg seg-para" id="seg-an7.95:3.5"><div class="vi-line"><span class="seg-id">an7.95:3.5</span> là bậc Hữu hành Bát-niết-bàn …</div><div class="pali-line">sasaṅkhāraparinibbāyī hoti …pe…</div></div><div class="seg seg-para" id="seg-an7.95:3.6"><div class="vi-line"><span class="seg-id">an7.95:3.6</span> là bậc Thượng lưu hướng đến cõi Sắc Cứu Cánh.</div><div class="pali-line">uddhaṁsoto hoti akaniṭṭhagāmī.</div></div><div class="seg seg-para" id="seg-an7.95:3.7"><div class="vi-line"><span class="seg-id">an7.95:3.7</span> Này các Tỷ-kheo, đây là hạng người thứ bảy đáng được cung kính dâng lễ … là ruộng phước vô thượng ở đời.</div><div class="pali-line">Ayaṁ, bhikkhave, sattamo puggalo āhuneyyo …pe… anuttaraṁ puññakkhettaṁ lokassa.</div></div><div class="seg seg-para" id="seg-an7.95:3.8"><div class="vi-line"><span class="seg-id">an7.95:3.8</span> Này các Tỷ-kheo, đây là bảy hạng người đáng được cung kính dâng lễ, đáng được tiếp đón khoản đãi, đáng được cúng dường, đáng được chắp tay đảnh lễ, là ruộng phước vô thượng ở đời.”</div><div class="pali-line">Ime kho, bhikkhave, satta puggalā āhuneyyā pāhuneyyā dakkhiṇeyyā añjalikaraṇīyā anuttaraṁ puññakkhettaṁ lokassā”ti.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP4_CHUONG_6_7.html">Mục lục</a> · <a class="nav-link" href="an7.94_Song_Ngu_Pali_Viet.html">&larr; AN 7.94</a> · <a class="nav-link" href="an7.96-614_Song_Ngu_Pali_Viet.html">AN 7.96–614 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>7.95. Người Xứng Ðáng Ðược Cung Kính</h2><p>- **Mã kinh:** `AN 7.95` (*10. Āhuneyyavagga*)<br>- **Bộ kinh:** Tăng Chi Bộ Kinh (*Aṅguttaranikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** AN 7 — Sattakanipāta<br>- **Phẩm / Chương:** IX. Phẩm Các Kinh Không Nhiếp<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [AN 7.95 — *10. Āhuneyyavagga*](../../../Pali_Goc/Markdown_AI/04_Tang_Chi_Bo_AN/AN07/an7.95_Ahuneyyavagga.md)<br>- **Nguồn gốc:** [https://suttacentral.net/an7.95/vi/minh_chau](https://suttacentral.net/an7.95/vi/minh_chau)</p><p>---</p><p>`[TTC 1]` —Này các Tỷ-kheo, có bảy hạng người này, đáng được cung kính, đáng được tôn trọng, đáng được cúng dường, đáng được chắp tay, là ruộng phước vô thượng ở đời. Thế nào là bảy?</p><p>`[TTC 2]` Ở đời, này các Tỷ-kheo, có hạng người sống tùy quán vô thường trên con mắt, tưởng vô thường, cảm thọ vô thường, trong tất cả thời, liên tục, không có gián đoạn, với tâm thắng giải, với tuệ thể nhập. Vị ấy, với sự đoạn diệt các lậu hoặc, ngay trong hiện tại, tự mình với thắng trí chứng ngộ, chứng đạt và an trú vô lậu tâm giải thoát, tuệ giải thoát. Này các Tỷ-kheo, đây là hạng người thứ nhất đáng được cung kính … là phước điền vô thượng ở đời.</p><p>`[TTC 3]` Lại nữa, này các Tỷ-kheo, có hạng người sống tùy quán vô thường trên con mắt, tưởng vô thường, cảm thọ vô thường, trong tất cả thời, liên tục, không có gián đoạn, với tâm thắng giải, với tuệ thể nhập. Với vị ấy, sự chấm dứt các lậu hoặc và sự chấm dứt sanh mạng xảy đến một lần, không trước không sau. Này các Tỷ-kheo, đây là hạng người thứ hai đáng được cung kính … là phước điền vô thượng ở đời.</p><p>`[TTC 4]` Lại nữa, này các Tỷ-kheo, có hạng người sống tùy quán vô thường trên con mắt, tưởng vô thường, thọ vô thường, trong tất cả thời, liên tục, không có gián đoạn, với tâm thắng giải, với tuệ thể nhập. Vị ấy sau khi diệt tận năm hạ phần kiết sử, chứng được Trung gian Bát-Niết-bàn … chứng được Vô hành Bát-Niết-bàn … chứng được Hữu hành Bát-Niết-bàn … chứng được thượng lưu, đạt được Sắc cứu cánh. Này các Tỷ-kheo, đây là hạng người thứ bảy đáng được cung kính, đáng được tôn trọng, đáng được cúng dường, đáng được chắp tay, là ruộng phước vô thượng ở đời.</p><p>Này các Tỷ-kheo, bảy hạng người này đáng được cung kính … là ruộng phước vô thượng ở đời.</p><p>---</p><p>&gt; Bộ kinh nầy được Hòa thượng Thích Minh Châu dịch từ tạng Pali sang Việt ngữ năm 1976–1977, và được Viện Phật Học Vạn Hạnh, Sài Gòn, ấn hành năm 1980–1981. Trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được hiệu đính thành 4 tập và tái bản năm 1996, qua số thứ tự 21, 22, 23, và 24.</p><p>&gt; These texts have been used with the kind permission of the webmaster of [http://www.budsas.net/](http://www.budsas.net/)</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

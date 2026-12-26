@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN 7.7 — Kinh Ugga (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>AN 7.7 · Kinh Ugga</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP4_CHUONG_6_7.html">Mục lục</a> · <a class="nav-link" href="an7.6_Song_Ngu_Pali_Viet.html">&larr; AN 7.6</a> · <a class="nav-link" href="an7.8_Song_Ngu_Pali_Viet.html">AN 7.8 &rarr;</a></div>
+    <h1 class="doc-title">AN 7.7 — Kinh Ugga</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Uggasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 6–7 (Chakka–Sattaka Nipāta) — Chương Bảy Pháp (Sattakanipāta) — Phẩm 1: Phẩm Tài Sản (Dhanavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 27 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-an7.7:0.1"><div class="vi-line"><span class="seg-id">an7.7:0.1</span> Tăng Chi Bộ 7</div><div class="pali-line">Aṅguttara Nikāya 7.7</div></div><div class="seg seg-para" id="seg-an7.7:0.2"><div class="vi-line"><span class="seg-id">an7.7:0.2</span> 1. Phẩm Tài Sản</div><div class="pali-line">1. Dhanavagga</div></div><div class="seg seg-h1" id="seg-an7.7:0.3"><div class="vi-line"><span class="seg-id">an7.7:0.3</span> Kinh Ugga</div><div class="pali-line">Uggasutta</div></div><div class="seg seg-para" id="seg-an7.7:1.1"><div class="vi-line"><span class="seg-id">an7.7:1.1</span> Bấy giờ, đại thần của nhà vua là Ugga đi đến chỗ Thế Tôn; sau khi đến, đảnh lễ Thế Tôn rồi ngồi xuống một bên. Ngồi xuống một bên, đại thần của nhà vua là Ugga bạch Thế Tôn:</div><div class="pali-line">Atha kho uggo rājamahāmatto yena bhagavā tenupasaṅkami; upasaṅkamitvā bhagavantaṁ abhivādetvā ekamantaṁ nisīdi. Ekamantaṁ nisinno kho uggo rājamahāmatto bhagavantaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-an7.7:2.1"><div class="vi-line"><span class="seg-id">an7.7:2.1</span> “Thật hy hữu thay, bạch Thế Tôn! Thật kỳ diệu thay, bạch Thế Tôn!</div><div class="pali-line">“Acchariyaṁ, bhante, abbhutaṁ, bhante.</div></div><div class="seg seg-para" id="seg-an7.7:2.2"><div class="vi-line"><span class="seg-id">an7.7:2.2</span> Bạch Thế Tôn, Migāra ở Rohaṇa thật giàu có biết bao, đại phú biết bao, tài sản lớn biết bao!”</div><div class="pali-line">Yāva aḍḍho cāyaṁ, bhante, migāro rohaṇeyyo yāva mahaddhano yāva mahābhogo”ti.</div><div class="diff-note"><strong>Đối chiếu (an7.7:2.2):</strong> Ghi chú đối chiếu: Chuẩn hóa tên riêng/địa danh “Migāra ở Rohaṇa” đủ dấu phụ Pāli (từ migāro rohaṇeyyo), khắc phục lỗi dấu font cũ “Migàra Rohaneyyo” trong bản Minh Châu. Ngoài ra, sửa “lời Phật dạy” (số ít) thành “lời dạy của chư Phật” đúng số nhiều Pāli “buddhāna sāsanaṁ” tại an7.6:12.4 và an7.7:5.4.</div></div><div class="seg seg-para" id="seg-an7.7:2.3"><div class="vi-line"><span class="seg-id">an7.7:2.3</span> “Nhưng này Ugga, Migāra ở Rohaṇa giàu có đến mức nào, đại phú đến mức nào, tài sản lớn đến mức nào?”</div><div class="pali-line">“Kīva aḍḍho panugga, migāro rohaṇeyyo, kīva mahaddhano, kīva mahābhogo”ti?</div></div><div class="seg seg-para" id="seg-an7.7:2.4"><div class="vi-line"><span class="seg-id">an7.7:2.4</span> “Bạch Thế Tôn, có đến một trăm trăm ngàn đồng tiền vàng, còn nói gì đến đồng tiền bạc!”</div><div class="pali-line">“Sataṁ, bhante, satasahassānaṁ hiraññassa, ko pana vādo rūpiyassā”ti.</div><div class="diff-note"><strong>Đối chiếu (an7.7:2.4):</strong> Ghi chú đối chiếu: Bỏ cụm giải thích chèn ‘, tức mười triệu’ khỏi lời thoại trực tiếp để giữ sát Pāli ‘một trăm trăm ngàn đồng tiền vàng’, chuyển quy đổi 100 × 100.000 = 10.000.000 và nghĩa gốc hirañña/rūpiya vào philological_notes (R1-03 MODIFIED).</div></div><div class="seg seg-para" id="seg-an7.7:2.5"><div class="vi-line"><span class="seg-id">an7.7:2.5</span> “Này Ugga, quả thật có tài sản ấy, Ta không nói rằng nó ‘không có’.</div><div class="pali-line">“Atthi kho etaṁ, ugga, dhanaṁ netaṁ ‘natthī’ti vadāmīti.</div><div class="diff-note"><strong>Đối chiếu (an7.7:2.5):</strong> Ghi chú đối chiếu: Bản cũ HT. Thích Minh Châu chuyển câu khẳng định nhượng bộ “Atthi kho etaṁ, ugga, dhanaṁ” thành câu hỏi tu từ (“đây có thể là tài sản chăng?”). Bản dịch mới khôi phục đúng cú pháp khẳng định Pāli: “Này Ugga, quả thật có tài sản ấy, Ta không nói rằng nó ‘không có’.”</div></div><div class="seg seg-para" id="seg-an7.7:2.6"><div class="vi-line"><span class="seg-id">an7.7:2.6</span> Nhưng này Ugga, tài sản ấy là của chung với lửa, nước, vua chúa, trộm cướp và những kẻ thừa tự không được ưa thích.</div><div class="pali-line">Tañca kho etaṁ, ugga, dhanaṁ sādhāraṇaṁ agginā udakena rājūhi corehi appiyehi dāyādehi.</div><div class="diff-note"><strong>Đối chiếu (an7.7:2.6):</strong> Ghi chú đối chiếu: Bản cũ HT. Thích Minh Châu tách sai tính từ và danh từ ở cụm “appiyehi dāyādehi” bằng dấu phẩy (“các kẻ thừa tự, thù địch”), khiến 5 đối tượng chia sẻ tài sản (lửa, nước, vua chúa, trộm cướp, kẻ thừa tự không ưa thích) bị biến thành 6. Đã sửa lại chuẩn ngữ pháp ở an7.7:2.6, 2.7 và 2.10.</div></div><div class="seg seg-para" id="seg-an7.7:2.7"><div class="vi-line"><span class="seg-id">an7.7:2.7</span> Này Ugga, có bảy tài sản này không chung với lửa, nước, vua chúa, trộm cướp và những kẻ thừa tự không được ưa thích.</div><div class="pali-line">Satta kho imāni, ugga, dhanāni asādhāraṇāni agginā udakena rājūhi corehi appiyehi dāyādehi.</div></div><div class="seg seg-para" id="seg-an7.7:2.8"><div class="vi-line"><span class="seg-id">an7.7:2.8</span> Thế nào là bảy?</div><div class="pali-line">Katamāni satta?</div></div><div class="seg seg-para" id="seg-an7.7:2.9"><div class="vi-line"><span class="seg-id">an7.7:2.9</span> Tài sản lòng tin, tài sản giới, tài sản lòng tàm, tài sản lòng quý, tài sản đa văn, tài sản thí xả, tài sản trí tuệ.</div><div class="pali-line">Saddhādhanaṁ, sīladhanaṁ, hirīdhanaṁ, ottappadhanaṁ, sutadhanaṁ, cāgadhanaṁ, paññādhanaṁ.</div></div><div class="seg seg-para" id="seg-an7.7:2.10"><div class="vi-line"><span class="seg-id">an7.7:2.10</span> Này Ugga, chính bảy tài sản này không chung với lửa, nước, vua chúa, trộm cướp và những kẻ thừa tự không được ưa thích.</div><div class="pali-line">Imāni kho, ugga, satta dhanāni asādhāraṇāni agginā udakena rājūhi corehi appiyehi dāyādehīti.</div></div><div class="seg seg-verse" id="seg-an7.7:3.1"><div class="vi-line"><span class="seg-id">an7.7:3.1</span> Tài sản lòng tin, tài sản giới,</div><div class="pali-line">Saddhādhanaṁ sīladhanaṁ,</div></div><div class="seg seg-verse" id="seg-an7.7:3.2"><div class="vi-line"><span class="seg-id">an7.7:3.2</span> lòng tàm, lòng quý là tài sản,</div><div class="pali-line">hirī ottappiyaṁ dhanaṁ;</div></div><div class="seg seg-verse" id="seg-an7.7:3.3"><div class="vi-line"><span class="seg-id">an7.7:3.3</span> tài sản đa văn và thí xả,</div><div class="pali-line">Sutadhanañca cāgo ca,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-an7.7:3.4"><div class="vi-line"><span class="seg-id">an7.7:3.4</span> trí tuệ là tài sản thứ bảy.</div><div class="pali-line">paññā ve sattamaṁ dhanaṁ.</div></div><div class="seg seg-verse" id="seg-an7.7:4.1"><div class="vi-line"><span class="seg-id">an7.7:4.1</span> Người nào có các tài sản ấy,</div><div class="pali-line">Yassa ete dhanā atthi,</div></div><div class="seg seg-verse" id="seg-an7.7:4.2"><div class="vi-line"><span class="seg-id">an7.7:4.2</span> dù là nữ hay là nam,</div><div class="pali-line">itthiyā purisassa vā;</div></div><div class="seg seg-verse" id="seg-an7.7:4.3"><div class="vi-line"><span class="seg-id">an7.7:4.3</span> thật là đại phú giữa thế gian,</div><div class="pali-line">Sa ve mahaddhano loke,</div><div class="diff-note"><strong>Đối chiếu (an7.7:4.3):</strong> Ghi chú đối chiếu: Thêm hệ từ ‘là’ cho ‘Sa ve mahaddhano loke’ → ‘thật là đại phú giữa thế gian,’ (R1-07 ACCEPTED).</div></div><div class="seg seg-verse seg-stanza-end" id="seg-an7.7:4.4"><div class="vi-line"><span class="seg-id">an7.7:4.4</span> chư Thiên, loài người chẳng thắng nổi.</div><div class="pali-line">ajeyyo devamānuse.</div></div><div class="seg seg-verse" id="seg-an7.7:5.1"><div class="vi-line"><span class="seg-id">an7.7:5.1</span> Bởi vậy, lòng tin và giới hạnh,</div><div class="pali-line">Tasmā saddhañca sīlañca,</div></div><div class="seg seg-verse" id="seg-an7.7:5.2"><div class="vi-line"><span class="seg-id">an7.7:5.2</span> tịnh tín cùng sự thấy Chánh pháp,</div><div class="pali-line">pasādaṁ dhammadassanaṁ;</div></div><div class="seg seg-verse" id="seg-an7.7:5.3"><div class="vi-line"><span class="seg-id">an7.7:5.3</span> người trí nên chuyên tâm thực hành,</div><div class="pali-line">Anuyuñjetha medhāvī,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-an7.7:5.4"><div class="vi-line"><span class="seg-id">an7.7:5.4</span> nhớ giữ lời dạy của chư Phật.”</div><div class="pali-line">saraṁ buddhāna sāsanan”ti.</div></div><div class="seg seg-para" id="seg-an7.7:5.5"><div class="vi-line"><span class="seg-id">an7.7:5.5</span> Kinh thứ bảy.</div><div class="pali-line">Sattamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP4_CHUONG_6_7.html">Mục lục</a> · <a class="nav-link" href="an7.6_Song_Ngu_Pali_Viet.html">&larr; AN 7.6</a> · <a class="nav-link" href="an7.8_Song_Ngu_Pali_Viet.html">AN 7.8 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>7.7. Ugga</h2><p>- **Mã kinh:** `AN 7.7` (*Uggasutta*)<br>- **Bộ kinh:** Tăng Chi Bộ Kinh (*Aṅguttaranikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** AN 7 — Sattakanipāta<br>- **Phẩm / Chương:** I. Phẩm Tài Sản<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [AN 7.7 — *Uggasutta*](../../../Pali_Goc/Markdown_AI/04_Tang_Chi_Bo_AN/AN07/an7.7_Uggasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/an7.7/vi/minh_chau](https://suttacentral.net/an7.7/vi/minh_chau)</p><p>---</p><p>`[TTC 1]` Bấy giờ Ugga, vị Ðại thần của vua đi đến Thế Tôn, sau khi đến, đảnh lễ Thế Tôn rồi ngồi xuống một bên. Ngồi xuống một bên, Ugga, vị đại thần của vua, bạch Thế Tôn:</p><p>—Thật vi diệu thay, bạch Thế Tôn! Thật hy hữu thay, bạch Thế Tôn! Giàu có đến như vậy, đại phú đến như vậy, tài sản nhiều đến như vậy, bạch Thế Tôn, là Migàra Rohaneyyo!</p><p>—Này Ugga, Migàra Rohaneyyo giàu có đến mức nào, đại phú đến mức nào, tài sản nhiều đến mức nào?</p><p>—Bạch Thế Tôn, về vàng có đến trăm ngàn, còn nói gì về bạc!</p><p>—Này Ugga, đây có thể là tài sản chăng? Không phải Ta nói rằng đây không phải là tài sản. Nhưng tài sản ấy bị chi phối bởi lửa, nước, vua chúa, ăn trộm, các kẻ thừa tự, thù địch. Bảy tài sản này, này Ugga, không bị lửa, nước, vua chúa, ăn trộm, các kẻ thừa tự, thù địch chi phối. Thế nào là bảy? Tín tài, giới tài, tàm tài, quý tài, văn tài, thí tài, tuệ tài. Bảy loại tài sản này, này Ugga, không bị lửa, nước, vua chúa, ăn trộm, các kẻ thừa tự, thù địch chi phối.</p><p>&gt; Tín tài và giới tài,<br>&gt; Tàm tài và quý tài,<br>&gt; Văn tài và thí tài,<br>&gt; Và tuệ tài thứ bảy;<br>&gt; Ai có tài sản này,<br>&gt; Nữ nhân hay nam nhân,<br>&gt; Người ấy là đại phú<br>&gt; Thiên nhân giới khó thắng<br>&gt; Do vậy tín và giới,<br>&gt; Tịnh tín và thấy pháp,<br>&gt; Bậc trí chuyên chú tâm,<br>&gt; Ức niệm lời Phật dạy.</p><p>---</p><p>&gt; Bộ kinh nầy được Hòa thượng Thích Minh Châu dịch từ tạng Pali sang Việt ngữ năm 1976–1977, và được Viện Phật Học Vạn Hạnh, Sài Gòn, ấn hành năm 1980–1981. Trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được hiệu đính thành 4 tập và tái bản năm 1996, qua số thứ tự 21, 22, 23, và 24.</p><p>&gt; These texts have been used with the kind permission of the webmaster of [http://www.budsas.net/](http://www.budsas.net/)</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

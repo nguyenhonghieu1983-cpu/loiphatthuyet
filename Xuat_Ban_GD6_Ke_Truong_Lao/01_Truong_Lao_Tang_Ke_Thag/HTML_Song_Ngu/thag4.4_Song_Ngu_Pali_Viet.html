@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thag 4.4 — Kệ Trưởng Lão Nandaka (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Thag 4.4 · Kệ Trưởng Lão Nandaka</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THAG_TRUONG_LAO_TANG_KE.html">Mục lục</a> · <a class="nav-link" href="thag4.3_Song_Ngu_Pali_Viet.html">&larr; Thag 4.3</a> · <a class="nav-link" href="thag4.5_Song_Ngu_Pali_Viet.html">Thag 4.5 &rarr;</a></div>
+    <h1 class="doc-title">Thag 4.4 — Kệ Trưởng Lão Nandaka</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Nandakattheragāthā</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Trưởng Lão Tăng Kệ (Theragāthā) — Chương Bốn Kệ (Catukkanipāta) — Phẩm Thứ Nhất (Paṭhamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 21 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-thag4.4:0.1"><div class="vi-line"><span class="seg-id">thag4.4:0.1</span> Trưởng Lão Tăng Kệ 4.4</div><div class="pali-line">Theragāthā 4.4</div></div><div class="seg seg-para" id="seg-thag4.4:0.2"><div class="vi-line"><span class="seg-id">thag4.4:0.2</span> Chương Bốn Kệ</div><div class="pali-line">Catukkanipāta</div></div><div class="seg seg-para" id="seg-thag4.4:0.3"><div class="vi-line"><span class="seg-id">thag4.4:0.3</span> Phẩm Thứ Nhất</div><div class="pali-line">Paṭhamavagga</div></div><div class="seg seg-h1" id="seg-thag4.4:0.4"><div class="vi-line"><span class="seg-id">thag4.4:0.4</span> Kệ Trưởng Lão Nandaka</div><div class="pali-line">Nandakattheragāthā</div><div class="diff-note"><strong>Đối chiếu (thag4.4:0.4):</strong> Ghi chú đối chiếu: Bám đúng tiêu đề MS không ngoặc đơn (Kệ Trưởng Lão Nandaka); bản EN Sujato thêm &#x27;(2nd)&#x27; để phân biệt với Thag 2.26.</div></div><div class="seg seg-verse" id="seg-thag4.4:1.1"><div class="vi-line"><span class="seg-id">thag4.4:1.1</span> “Đáng ghê tởm thay thân hôi hám,</div><div class="pali-line">“Dhiratthu pūre duggandhe,</div></div><div class="seg seg-verse" id="seg-thag4.4:1.2"><div class="vi-line"><span class="seg-id">thag4.4:1.2</span> thuộc phe Ma vương, luôn rò rỉ;</div><div class="pali-line">mārapakkhe avassute;</div></div><div class="seg seg-verse" id="seg-thag4.4:1.3"><div class="vi-line"><span class="seg-id">thag4.4:1.3</span> có chín dòng trên thân thể ngươi,</div><div class="pali-line">Navasotāni te kāye,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag4.4:1.4"><div class="vi-line"><span class="seg-id">thag4.4:1.4</span> vẫn đang tuôn chảy trong mọi thời.</div><div class="pali-line">yāni sandanti sabbadā.</div></div><div class="seg seg-verse" id="seg-thag4.4:2.1"><div class="vi-line"><span class="seg-id">thag4.4:2.1</span> Chớ nghĩ ngợi đến điều xưa cũ,</div><div class="pali-line">Mā purāṇaṁ amaññittho,</div><div class="diff-note"><strong>Đối chiếu (thag4.4:2.1):</strong> Ghi chú đối chiếu: &#x27;purāṇaṁ&#x27; ở số ít có thể chỉ tấm thân cũ/bất tịnh hoặc gợi nhắc người vợ cũ (purāṇadutiyikā theo Chú giải); dịch &#x27;tấm thân cũ&#x27; tương ứng với &#x27;pūre&#x27; ở 4.4:1.1 (khác Indacanda số nhiều &#x27;các thân xác&#x27;, Sujato &#x27;mortal frames&#x27;).</div></div><div class="seg seg-verse" id="seg-thag4.4:2.2"><div class="vi-line"><span class="seg-id">thag4.4:2.2</span> chớ mạo phạm các đức Như Lai;</div><div class="pali-line">māsādesi tathāgate;</div></div><div class="seg seg-verse" id="seg-thag4.4:2.3"><div class="vi-line"><span class="seg-id">thag4.4:2.3</span> cõi trời các ngài còn chẳng đắm,</div><div class="pali-line">Saggepi te na rajjanti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag4.4:2.4"><div class="vi-line"><span class="seg-id">thag4.4:2.4</span> huống chi lại là nơi cõi người.</div><div class="pali-line">kimaṅgaṁ pana mānuse.</div></div><div class="seg seg-verse" id="seg-thag4.4:3.1"><div class="vi-line"><span class="seg-id">thag4.4:3.1</span> Còn những kẻ ngu, trí kém cỏi,</div><div class="pali-line">Ye ca kho bālā dummedhā,</div></div><div class="seg seg-verse" id="seg-thag4.4:3.2"><div class="vi-line"><span class="seg-id">thag4.4:3.2</span> tư duy tồi, si mê bao trùm;</div><div class="pali-line">dummantī mohapārutā;</div></div><div class="seg seg-verse" id="seg-thag4.4:3.3"><div class="vi-line"><span class="seg-id">thag4.4:3.3</span> hạng người như thế đắm nơi ấy,</div><div class="pali-line">Tādisā tattha rajjanti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag4.4:3.4"><div class="vi-line"><span class="seg-id">thag4.4:3.4</span> trong vòng trói buộc Ma vương giăng.</div><div class="pali-line">mārakhittamhi bandhane.</div></div><div class="seg seg-verse" id="seg-thag4.4:4.1"><div class="vi-line"><span class="seg-id">thag4.4:4.1</span> Nơi những ai có tham và sân,</div><div class="pali-line">Yesaṁ rāgo ca doso ca,</div></div><div class="seg seg-verse" id="seg-thag4.4:4.2"><div class="vi-line"><span class="seg-id">thag4.4:4.2</span> cùng vô minh đều đã phai lìa;</div><div class="pali-line">avijjā ca virājitā;</div></div><div class="seg seg-verse" id="seg-thag4.4:4.3"><div class="vi-line"><span class="seg-id">thag4.4:4.3</span> bậc như thế chẳng đắm nơi ấy,</div><div class="pali-line">Tādī tattha na rajjanti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thag4.4:4.4"><div class="vi-line"><span class="seg-id">thag4.4:4.4</span> dây đã cắt đứt, không buộc ràng.”</div><div class="pali-line">chinnasuttā abandhanā”ti.</div></div><div class="seg seg-para" id="seg-thag4.4:4.5"><div class="vi-line"><span class="seg-id">thag4.4:4.5</span> … Trưởng lão Nandaka ….</div><div class="pali-line">… Nandako thero ….</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THAG_TRUONG_LAO_TANG_KE.html">Mục lục</a> · <a class="nav-link" href="thag4.3_Song_Ngu_Pali_Viet.html">&larr; Thag 4.3</a> · <a class="nav-link" href="thag4.5_Song_Ngu_Pali_Viet.html">Thag 4.5 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>4.4. Nandaka</h2><p>- **Mã kinh:** `THAG 4.4` (*Nandakattheragāthā*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Trưởng Lão Tăng Kệ (Theragāthā)<br>- **Phẩm / Chương:** NHÓM BỐN<br>- **Dịch giả:** Bhikkhu Indacanda<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [THAG 4.4 — *Nandakattheragāthā*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/08_Truong_Lao_Tang_Ke_thag/thag4.4_Nandakattheragatha.md)<br>- **Nguồn gốc:** [https://suttacentral.net/thag4.4/vi/indacanda](https://suttacentral.net/thag4.4/vi/indacanda)</p><p>---</p><p>`[BJT 279]` “Thật ghê tởm những thân xác, có mùi khó chịu, thuộc phe cánh Ma Vương, bị rò rỉ, ở thân thể của nàng có chín dòng chảy luôn luôn tuôn trào.</p><p>`[BJT 280]` Chớ nghĩ ngợi về các thân xác, chớ công kích các đức Như Lai. Ngay cả cõi trời, các vị cũng không bị luyến ái, vậy thì có điều gì ở loài người?</p><p>`[BJT 281]` Còn những kẻ nào ngu dốt, kém thông minh, có trí tồi, bị mê muội bao trùm, những kẻ như thế ấy bị luyến ái ở nơi ấy, ở sự trói buộc đã được Ma Vương bày ra.</p><p>`[BJT 282]` Những người nào có tham ái, sân hận, và vô minh đã được xa lìa, những người như thế ấy không bị luyến ái ở nơi ấy, có các sợi dây đã được cắt đứt, không còn sự trói buộc.”</p><p>Đại đức trưởng lão Nandaka đã nói những lời kệ như thế.</p><p>**Kệ ngôn của trưởng lão Nandaka.**</p><p>---</p><p>&gt; Translated by Bhikkhu Indacanda, 2011. Based on the Buddha Jayanthi edition of the Pali canon, as corrected by Bhikkhu Indacanda. Full text, translation, and notes are available at the translator’s website: http://tamtangpaliviet.net/.</p><p>&gt; Used by kind permission of the translator.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN 8.1 — Kinh Từ (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>AN 8.1 · Kinh Từ</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP5_CHUONG_8_9.html">Mục lục</a> · <a class="nav-link" href="an8.2_Song_Ngu_Pali_Viet.html">AN 8.2 &rarr;</a></div>
+    <h1 class="doc-title">AN 8.1 — Kinh Từ</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Mettāsutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 8–9 (Aṭṭhaka–Navaka Nipāta) — Chương Tám Pháp (Aṭṭhakanipāta) — Phẩm 1: Phẩm Từ (Mettāvagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 34 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-an8.1:0.1"><div class="vi-line"><span class="seg-id">an8.1:0.1</span> Tăng Chi Bộ 8</div><div class="pali-line">Aṅguttara Nikāya 8.1</div></div><div class="seg seg-para" id="seg-an8.1:0.2"><div class="vi-line"><span class="seg-id">an8.1:0.2</span> 1. Phẩm Từ</div><div class="pali-line">1. Mettāvagga</div></div><div class="seg seg-h1" id="seg-an8.1:0.3"><div class="vi-line"><span class="seg-id">an8.1:0.3</span> Kinh Từ</div><div class="pali-line">Mettāsutta</div></div><div class="seg seg-para" id="seg-an8.1:1.1"><div class="vi-line"><span class="seg-id">an8.1:1.1</span> Tôi đã nghe như vầy:</div><div class="pali-line">Evaṁ me sutaṁ—</div></div><div class="seg seg-para" id="seg-an8.1:1.2"><div class="vi-line"><span class="seg-id">an8.1:1.2</span> Một thời, Thế Tôn trú tại Xá-vệ, ở Kỳ Viên, khu vườn của ông Anāthapiṇḍika.</div><div class="pali-line">ekaṁ samayaṁ bhagavā sāvatthiyaṁ viharati jetavane anāthapiṇḍikassa ārāme.</div><div class="diff-note"><strong>Đối chiếu (an8.1:1.2):</strong> Ghi chú đối chiếu: Bản tham khảo số hóa bị lỗi gõ thừa chữ (&#x27;Sàvavatthì&#x27;, &#x27;Jetavanna&#x27;) và thiếu dấu phụ (&#x27;Anàthapindika&#x27;); bản mới kế thừa [TM] dùng địa danh chuẩn Xá-vệ, Kỳ Viên và giữ nguyên chính tả Pāli có dấu phụ cho Anāthapiṇḍika.</div></div><div class="seg seg-para" id="seg-an8.1:1.3"><div class="vi-line"><span class="seg-id">an8.1:1.3</span> Tại đó, Thế Tôn gọi các Tỷ-kheo:</div><div class="pali-line">Tatra kho bhagavā bhikkhū āmantesi:</div></div><div class="seg seg-para" id="seg-an8.1:1.4"><div class="vi-line"><span class="seg-id">an8.1:1.4</span> “Này các Tỷ-kheo!”</div><div class="pali-line">“bhikkhavo”ti.</div></div><div class="seg seg-para" id="seg-an8.1:1.5"><div class="vi-line"><span class="seg-id">an8.1:1.5</span> “Bạch Thế Tôn,” các Tỷ-kheo ấy vâng đáp Thế Tôn.</div><div class="pali-line">“Bhadante”ti te bhikkhū bhagavato paccassosuṁ.</div></div><div class="seg seg-para" id="seg-an8.1:1.6"><div class="vi-line"><span class="seg-id">an8.1:1.6</span> Thế Tôn thuyết giảng như sau:</div><div class="pali-line">Bhagavā etadavoca:</div></div><div class="seg seg-para" id="seg-an8.1:2.1"><div class="vi-line"><span class="seg-id">an8.1:2.1</span> “Này các Tỷ-kheo, khi tâm giải thoát nhờ lòng từ đã được thực hành, được tu tập, được làm cho sung mãn, được làm như cỗ xe, được làm như nền tảng, được duy trì bền bỉ, được tích tập và được khéo thực hiện, đáng mong đợi tám lợi ích.</div><div class="pali-line">“Mettāya, bhikkhave, cetovimuttiyā āsevitāya bhāvitāya bahulīkatāya yānīkatāya vatthukatāya anuṭṭhitāya paricitāya susamāraddhāya aṭṭhānisaṁsā pāṭikaṅkhā.</div></div><div class="seg seg-para" id="seg-an8.1:2.2"><div class="vi-line"><span class="seg-id">an8.1:2.2</span> Thế nào là tám?</div><div class="pali-line">Katame aṭṭha?</div></div><div class="seg seg-para" id="seg-an8.1:2.3"><div class="vi-line"><span class="seg-id">an8.1:2.3</span> Ngủ được an lạc, thức dậy được an lạc, không thấy ác mộng, được loài người thương mến, được phi nhân thương mến, chư Thiên hộ trì, lửa hay thuốc độc hay binh khí không xâm hại được vị ấy, và nếu không thông đạt cao hơn, vị ấy sẽ sinh lên cõi Phạm thiên.</div><div class="pali-line">Sukhaṁ supati, sukhaṁ paṭibujjhati, na pāpakaṁ supinaṁ passati, manussānaṁ piyo hoti, amanussānaṁ piyo hoti, devatā rakkhanti, nāssa aggi vā visaṁ vā satthaṁ vā kamati, uttariṁ appaṭivijjhanto brahmalokūpago hoti.</div><div class="diff-note"><strong>Đối chiếu (an8.1:2.3):</strong> Ghi chú đối chiếu: Hiệu đính uttariṁ appaṭivijjhanto: “nếu chưa thể nhập cao hơn” → “nếu không thông đạt cao hơn” (khớp 14/14 bản song song); kamati: “không hại được” → “không xâm hại được” (R1-06).</div></div><div class="seg seg-para" id="seg-an8.1:2.4"><div class="vi-line"><span class="seg-id">an8.1:2.4</span> Này các Tỷ-kheo, khi tâm giải thoát nhờ lòng từ đã được thực hành, được tu tập, được làm cho sung mãn, được làm như cỗ xe, được làm như nền tảng, được duy trì bền bỉ, được tích tập và được khéo thực hiện, đáng mong đợi tám lợi ích này.</div><div class="pali-line">Mettāya, bhikkhave, cetovimuttiyā āsevitāya bhāvitāya bahulīkatāya yānīkatāya vatthukatāya anuṭṭhitāya paricitāya susamāraddhāya ime aṭṭhānisaṁsā pāṭikaṅkhāti.</div></div><div class="seg seg-verse" id="seg-an8.1:3.1"><div class="vi-line"><span class="seg-id">an8.1:3.1</span> Ai tu tập tâm từ</div><div class="pali-line">Yo ca mettaṁ bhāvayati,</div></div><div class="seg seg-verse" id="seg-an8.1:3.2"><div class="vi-line"><span class="seg-id">an8.1:3.2</span> Vô lượng, có chánh niệm;</div><div class="pali-line">appamāṇaṁ paṭissato;</div><div class="diff-note"><strong>Đối chiếu (an8.1:3.2):</strong> Ghi chú đối chiếu: Theo v1.1.0-LOCKED, phân biệt paṭissato (có chánh niệm) với anussati (ức niệm/tùy niệm); kế thừa [TM].</div></div><div class="seg seg-verse" id="seg-an8.1:3.3"><div class="vi-line"><span class="seg-id">an8.1:3.3</span> Các kiết sử mỏng dần,</div><div class="pali-line">Tanū saṁyojanā honti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-an8.1:3.4"><div class="vi-line"><span class="seg-id">an8.1:3.4</span> Nhờ thấy sinh y diệt.</div><div class="pali-line">passato upadhikkhayaṁ.</div><div class="diff-note"><strong>Đối chiếu (an8.1:3.4):</strong> Ghi chú đối chiếu: Chuẩn hóa chính tả phương ngữ dạng phương ngữ cũ bằng &#x27;sinh&#x27; (tương tự ở an8.1:4.3, an8.2:8.1, an8.5:4.4 và dạng cũ của &#x27;nhất&#x27; thành &#x27;nhất&#x27; ở an8.2:9.4–16.8); kế thừa [TM].</div></div><div class="seg seg-verse" id="seg-an8.1:4.1"><div class="vi-line"><span class="seg-id">an8.1:4.1</span> Dù chỉ với một sinh linh, lòng không sân hại,</div><div class="pali-line">Ekampi ce pāṇamaduṭṭhacitto,</div></div><div class="seg seg-verse" id="seg-an8.1:4.2"><div class="vi-line"><span class="seg-id">an8.1:4.2</span> Trải tâm từ ái, nhờ đó thành người thiện;</div><div class="pali-line">Mettāyati kusalī tena hoti;</div></div><div class="seg seg-verse" id="seg-an8.1:4.3"><div class="vi-line"><span class="seg-id">an8.1:4.3</span> Và với hết thảy sinh linh, trong tâm thương xót,</div><div class="pali-line">Sabbe ca pāṇe manasānukampī,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-an8.1:4.4"><div class="vi-line"><span class="seg-id">an8.1:4.4</span> Bậc Thánh tạo nên công đức thật dồi dào.</div><div class="pali-line">Pahūtamariyo pakaroti puññaṁ.</div></div><div class="seg seg-verse" id="seg-an8.1:5.1"><div class="vi-line"><span class="seg-id">an8.1:5.1</span> Những bậc vương tiên chinh phục đất đông sinh linh,</div><div class="pali-line">Ye sattasaṇḍaṁ pathaviṁ vijetvā,</div><div class="diff-note"><strong>Đối chiếu (an8.1:5.1):</strong> Ghi chú đối chiếu: Bản cũ bỏ sót danh từ &#x27;pathaviṁ&#x27; (cõi đất) và thu hẹp &#x27;satta&#x27; (chúng sinh/sinh linh) thành &#x27;loài người&#x27;.</div></div><div class="seg seg-verse" id="seg-an8.1:5.2"><div class="vi-line"><span class="seg-id">an8.1:5.2</span> Đã đi khắp nơi cử hành các lễ tế:</div><div class="pali-line">Rājisayo yajamānā anupariyagā;</div></div><div class="seg seg-verse" id="seg-an8.1:5.3"><div class="vi-line"><span class="seg-id">an8.1:5.3</span> Lễ tế ngựa, lễ tế người,</div><div class="pali-line">Assamedhaṁ purisamedhaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-an8.1:5.4"><div class="vi-line"><span class="seg-id">an8.1:5.4</span> Lễ quăng chốt ách, lễ rượu tráng lực, lễ không then cài.</div><div class="pali-line">Sammāpāsaṁ vājapeyyaṁ niraggaḷaṁ.</div><div class="diff-note"><strong>Đối chiếu (an8.1:5.4):</strong> Ghi chú đối chiếu: Cập nhật từ mục diff_notes T1: hiệu đính thêm sammāpāsaṁ/vājapeyyaṁ/niraggaḷaṁ từ [TM] “Lễ quăng cọc, lễ rượu thắng, lễ thí rộng không ngăn.” → “Lễ quăng chốt ách, lễ rượu tráng lực, lễ không then cài.” (R1-11).</div></div><div class="seg seg-verse" id="seg-an8.1:6.1"><div class="vi-line"><span class="seg-id">an8.1:6.1</span> So với tâm từ khéo tu tập,</div><div class="pali-line">Mettassa cittassa subhāvitassa,</div></div><div class="seg seg-verse" id="seg-an8.1:6.2"><div class="vi-line"><span class="seg-id">an8.1:6.2</span> Chúng chẳng bằng một phần mười sáu;</div><div class="pali-line">Kalampi te nānubhavanti soḷasiṁ;</div></div><div class="seg seg-verse" id="seg-an8.1:6.3"><div class="vi-line"><span class="seg-id">an8.1:6.3</span> Như muôn tinh tú trước ánh trăng,</div><div class="pali-line">Candappabhā tāragaṇāva sabbe,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-an8.1:6.4"><div class="vi-line"><span class="seg-id">an8.1:6.4</span> Chẳng đáng giá một phần mười sáu.</div><div class="pali-line">Yathā na agghanti kalampi soḷasiṁ.</div></div><div class="seg seg-verse" id="seg-an8.1:7.1"><div class="vi-line"><span class="seg-id">an8.1:7.1</span> Ai không giết, không sai giết,</div><div class="pali-line">Yo na hanti na ghāteti,</div></div><div class="seg seg-verse" id="seg-an8.1:7.2"><div class="vi-line"><span class="seg-id">an8.1:7.2</span> Không chinh phục, không sai chinh phục;</div><div class="pali-line">na jināti na jāpaye;</div></div><div class="seg seg-verse" id="seg-an8.1:7.3"><div class="vi-line"><span class="seg-id">an8.1:7.3</span> Có tâm từ với mọi chúng sinh,</div><div class="pali-line">Mettaṁso sabbabhūtānaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-an8.1:7.4"><div class="vi-line"><span class="seg-id">an8.1:7.4</span> Người ấy không oán thù với ai.”</div><div class="pali-line">veraṁ tassa na kenacī”ti.</div></div><div class="seg seg-para" id="seg-an8.1:7.5"><div class="vi-line"><span class="seg-id">an8.1:7.5</span> Thứ nhất.</div><div class="pali-line">Paṭhamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP5_CHUONG_8_9.html">Mục lục</a> · <a class="nav-link" href="an8.2_Song_Ngu_Pali_Viet.html">AN 8.2 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>8.1. Từ</h2><p>- **Mã kinh:** `AN 8.1` (*Mettāsutta*)<br>- **Bộ kinh:** Tăng Chi Bộ Kinh (*Aṅguttaranikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** AN 8 — Aṭṭhakanipāta<br>- **Phẩm / Chương:** I. Phẩm Từ<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [AN 8.1 — *Mettāsutta*](../../../Pali_Goc/Markdown_AI/04_Tang_Chi_Bo_AN/AN08/an8.1_Mettasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/an8.1/vi/minh_chau](https://suttacentral.net/an8.1/vi/minh_chau)</p><p>---</p><p>`[TTC 1]` Như vầy tôi nghe:</p><p>Một thời, Thế Tôn trú ở Sàvavatthì, tại Jetavanna, khu vườn Ông Anàthapindika. Tại đấy, Thế Tôn gọi các Tỷ-kheo: “Này các Tỷ-kheo”. “Thưa vâng, bạch Thế Tôn”.</p><p>Các Tỷ-kheo ấy vâng đáp Thế Tôn. Thế Tôn nói như sau:</p><p>`[TTC 2]` —Với từ tâm giải thoát, này các Tỷ-kheo, được sử dụng, được tu tập, được làm cho sung mãn, được làm như cỗ xe, được làm như căn cứ địa, được tùy trú, được tích tập, được khéo tác thành, thời chờ đợi là có tám lợi ích. Thế nào là tám?</p><p>`[TTC 3]` Ngủ được an lạc, dậy được an lạc, không thấy ác mộng, được người ái mộ, được phi nhân ái mộ, được chư Thiên hộ trì, lửa hay thuốc độc hay kiếm không gia hại, nếu không thông đạt thượng vị, đạt được Phạm Thiên giới. Với từ tâm giải thoát, này các Tỷ-kheo, được sử dụng, được tu tập, được làm cho sung mãn, được làm như cỗ xe, được làm như căn cứ địa, được tùy trú, được tích tập, được khéo tác thành, thời chờ đợi là có tám lợi ích này.</p><p>&gt; Ai tu tập từ tâm<br>&gt; Vô lượng thường ức niệm<br>&gt; Các kiết sử yếu dần<br>&gt; Thấy được sanh y diệt<br>&gt; Với tâm không ác độc<br>&gt; Từ mẫn mọi chúng sanh<br>&gt; Do vậy, vị ấy thành<br>&gt; Bậc thuần nhất chí thiện<br>&gt; Với tâm ý từ mẫn<br>&gt; Ðối với mọi chúng sanh<br>&gt; Bậc Thánh khéo thực hiện<br>&gt; Nhiều công đức tốt lành<br>&gt; Sau khi đã chinh phục<br>&gt; Rất đông đảo loài người<br>&gt; Các ẩn sĩ vua chúa<br>&gt; Theo nghi lễ tế tự<br>&gt; Lễ tế ngựa tế người<br>&gt; Lễ uống nước thắng trận<br>&gt; Lễ ném cầu may rủi<br>&gt; Lễ rút lui khóa cửa<br>&gt; Không được phần mười sáu<br>&gt; Bậc khéo tu từ tâm<br>&gt; Như ánh sáng mặt trăng<br>&gt; Ðối với các quần sao<br>&gt; Không giết, không bảo giết<br>&gt; Không thắng, không bảo thắng<br>&gt; Từ tâm mọi chúng sanh<br>&gt; Không hận thù với ai.</p><p>---</p><p>&gt; Bộ kinh nầy được Hòa thượng Thích Minh Châu dịch từ tạng Pali sang Việt ngữ năm 1976–1977, và được Viện Phật Học Vạn Hạnh, Sài Gòn, ấn hành năm 1980–1981. Trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được hiệu đính thành 4 tập và tái bản năm 1996, qua số thứ tự 21, 22, 23, và 24.</p><p>&gt; These texts have been used with the kind permission of the webmaster of [http://www.budsas.net/](http://www.budsas.net/)</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

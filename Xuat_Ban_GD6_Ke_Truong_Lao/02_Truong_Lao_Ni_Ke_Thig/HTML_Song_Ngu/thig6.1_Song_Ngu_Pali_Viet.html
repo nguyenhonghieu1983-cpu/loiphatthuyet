@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thig 6.1 — Kệ Khoảng Năm Trăm Trưởng Lão Ni (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Thig 6.1 · Kệ Khoảng Năm Trăm Trưởng Lão Ni</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THIG_TRUONG_LAO_NI_KE.html">Mục lục</a> · <a class="nav-link" href="thig5.12_Song_Ngu_Pali_Viet.html">&larr; Thig 5.12</a> · <a class="nav-link" href="thig6.2_Song_Ngu_Pali_Viet.html">Thig 6.2 &rarr;</a></div>
+    <h1 class="doc-title">Thig 6.1 — Kệ Khoảng Năm Trăm Trưởng Lão Ni</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Pañcasatamattātherīgāthā</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Trưởng Lão Ni Kệ (Therīgāthā) — Chương Sáu Kệ (Chakkanipāta) — Phẩm Thứ Nhất (Paṭhamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 30 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-thig6.1:0.1"><div class="vi-line"><span class="seg-id">thig6.1:0.1</span> Trưởng Lão Ni Kệ 6.1</div><div class="pali-line">Therīgāthā 6.1</div></div><div class="seg seg-para" id="seg-thig6.1:0.2"><div class="vi-line"><span class="seg-id">thig6.1:0.2</span> Chương Sáu Kệ</div><div class="pali-line">Chakkanipāta</div><div class="diff-note"><strong>Đối chiếu (thig6.1:0.2):</strong> Ghi chú đối chiếu: Thống nhất thuật ngữ Therīgāthā như thig5.12:7.1 (Pañcakanipāta -&gt; Chương Năm Kệ): Chakkanipāta -&gt; Chương Sáu Kệ.</div></div><div class="seg seg-h1" id="seg-thig6.1:0.3"><div class="vi-line"><span class="seg-id">thig6.1:0.3</span> Kệ Khoảng Năm Trăm Trưởng Lão Ni</div><div class="pali-line">Pañcasatamattātherīgāthā</div><div class="diff-note"><strong>Đối chiếu (thig6.1:0.3):</strong> Ghi chú đối chiếu: Khắc phục tiêu đề lỗi (&#x27;Ni ???&#x27;) trong bản tham khảo và dịch chuẩn số học pañcasatamattā = &#x27;khoảng năm trăm&#x27; (khớp thig5.11:0.3).</div></div><div class="seg seg-verse" id="seg-thig6.1:1.1"><div class="vi-line"><span class="seg-id">thig6.1:1.1</span> “Người mà cô không biết con đường,</div><div class="pali-line">“Yassa maggaṁ na jānāsi,</div></div><div class="seg seg-verse" id="seg-thig6.1:1.2"><div class="vi-line"><span class="seg-id">thig6.1:1.2</span> của người đã đến hay đã đi;</div><div class="pali-line">āgatassa gatassa vā;</div><div class="diff-note"><strong>Đối chiếu (thig6.1:1.2):</strong> Ghi chú đối chiếu: Cập nhật đồng bộ với thig6.1:2.2; chủ động lệch TM snp3.8:9.2 để không kéo ý kuto từ 1.3 lên sớm.</div></div><div class="seg seg-verse" id="seg-thig6.1:1.3"><div class="vi-line"><span class="seg-id">thig6.1:1.3</span> chúng sinh từ đâu đến ấy,</div><div class="pali-line">Taṁ kuto cāgataṁ sattaṁ,</div><div class="diff-note"><strong>Đối chiếu (thig6.1:1.3):</strong> Ghi chú đối chiếu: Ghi chú nhiễu từ điển dict_lookup: sattaṁ ở đây là biến cách đối cách số ít của satta (&#x27;chúng sinh&#x27;), không phải số đếm &#x27;bảy&#x27;.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thig6.1:1.4"><div class="vi-line"><span class="seg-id">thig6.1:1.4</span> cô lại khóc rằng: ‘Con trai tôi!’</div><div class="pali-line">‘mama putto’ti rodasi.</div></div><div class="seg seg-verse" id="seg-thig6.1:2.1"><div class="vi-line"><span class="seg-id">thig6.1:2.1</span> Còn người mà cô quả biết con đường,</div><div class="pali-line">Maggañca khossa jānāsi,</div></div><div class="seg seg-verse" id="seg-thig6.1:2.2"><div class="vi-line"><span class="seg-id">thig6.1:2.2</span> của người đã đến hay đã đi;</div><div class="pali-line">āgatassa gatassa vā;</div><div class="diff-note"><strong>Đối chiếu (thig6.1:2.2):</strong> Ghi chú đối chiếu: Sửa lỗi M (R1-02): bám sát hai quá khứ phân từ sở hữu cách āgatassa gatassa vā.</div></div><div class="seg seg-verse" id="seg-thig6.1:2.3"><div class="vi-line"><span class="seg-id">thig6.1:2.3</span> cô không sầu muộn vì người ấy;</div><div class="pali-line">Na naṁ samanusocesi,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thig6.1:2.4"><div class="vi-line"><span class="seg-id">thig6.1:2.4</span> vì bản tính hữu tình là như vậy.</div><div class="pali-line">evaṁdhammā hi pāṇino.</div><div class="diff-note"><strong>Đối chiếu (thig6.1:2.4):</strong> Ghi chú đối chiếu: Hiển lộ tiểu từ nhân quả hi (&#x27;vì&#x27;), chủ động vượt nhẹ TM snp3.8:2.4 / thag10.3:7.4.</div></div><div class="seg seg-verse" id="seg-thig6.1:3.1"><div class="vi-line"><span class="seg-id">thig6.1:3.1</span> Không được mời, từ nơi kia người ấy đến,</div><div class="pali-line">Ayācito tatāgacchi,</div></div><div class="seg seg-verse" id="seg-thig6.1:3.2"><div class="vi-line"><span class="seg-id">thig6.1:3.2</span> không được phép, từ nơi này người ấy đi;</div><div class="pali-line">nānuññāto ito gato;</div></div><div class="seg seg-verse" id="seg-thig6.1:3.3"><div class="vi-line"><span class="seg-id">thig6.1:3.3</span> hẳn đã đến từ một nơi nào đó,</div><div class="pali-line">Kutoci nūna āgantvā,</div></div><div class="seg seg-verse" id="seg-thig6.1:3.4"><div class="vi-line"><span class="seg-id">thig6.1:3.4</span> lưu lại trong ít ngày;</div><div class="pali-line">vasitvā katipāhakaṁ;</div></div><div class="seg seg-verse" id="seg-thig6.1:3.5"><div class="vi-line"><span class="seg-id">thig6.1:3.5</span> từ nơi này cũng đi theo lối khác,</div><div class="pali-line">Itopi aññena gato,</div><div class="diff-note"><strong>Đối chiếu (thig6.1:3.5):</strong> Ghi chú đối chiếu: Đối chiếu mạch maggaṁ (&#x27;con đường&#x27;) ở kệ 1-2: aññena (tỉnh lược maggena) nghĩa là &#x27;bằng con đường/lối khác&#x27;, chuẩn hơn &#x27;bằng cách khác&#x27;; tương tự 3.6.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thig6.1:3.6"><div class="vi-line"><span class="seg-id">thig6.1:3.6</span> từ nơi kia cũng đi theo lối khác.</div><div class="pali-line">tatopaññena gacchati.</div></div><div class="seg seg-verse" id="seg-thig6.1:4.1"><div class="vi-line"><span class="seg-id">thig6.1:4.1</span> Người đã ra đi, trong hình hài con người,</div><div class="pali-line">Peto manussarūpena,</div><div class="diff-note"><strong>Đối chiếu (thig6.1:4.1):</strong> Ghi chú đối chiếu: Sửa lỗi M (R1-03): giải quyết mơ hồ cú pháp cho peto manussarūpena.</div></div><div class="seg seg-verse" id="seg-thig6.1:4.2"><div class="vi-line"><span class="seg-id">thig6.1:4.2</span> đang luân hồi mà sẽ đi tiếp;</div><div class="pali-line">saṁsaranto gamissati;</div></div><div class="seg seg-verse" id="seg-thig6.1:4.3"><div class="vi-line"><span class="seg-id">thig6.1:4.3</span> đến thế nào, đã đi thế ấy,</div><div class="pali-line">Yathāgato tathā gato,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thig6.1:4.4"><div class="vi-line"><span class="seg-id">thig6.1:4.4</span> trong việc ấy than khóc có ích gì?”</div><div class="pali-line">kā tattha paridevanā”.</div></div><div class="seg seg-verse" id="seg-thig6.1:5.1"><div class="vi-line"><span class="seg-id">thig6.1:5.1</span> “Quả thật, Ngài đã nhổ mũi tên ra khỏi tôi,</div><div class="pali-line">“Abbahī vata me sallaṁ,</div><div class="diff-note"><strong>Đối chiếu (thig6.1:5.1):</strong> Ghi chú đối chiếu: Kế thừa nguyên văn TM 5.1-5.2; lưu ý ngữ pháp abbahī là quá khứ ngôi 3 số ít khớp đại từ quan hệ giống cái yā ở 5.3 (&#x27;Ngài&#x27; được hiểu theo ngôi 3 tôn kính).</div></div><div class="seg seg-verse" id="seg-thig6.1:5.2"><div class="vi-line"><span class="seg-id">thig6.1:5.2</span> mũi tên khó thấy cắm sâu nơi con tim;</div><div class="pali-line">duddasaṁ hadayassitaṁ;</div></div><div class="seg seg-verse" id="seg-thig6.1:5.3"><div class="vi-line"><span class="seg-id">thig6.1:5.3</span> chính bậc nữ ấy, khi tôi bị sầu muộn vây phủ,</div><div class="pali-line">Yā me sokaparetāya,</div><div class="diff-note"><strong>Đối chiếu (thig6.1:5.3):</strong> Ghi chú đối chiếu: Sửa lỗi M (R1-04): làm rõ giống cái số ít của đại từ quan hệ yā và giữ văn phong tôn kính khớp &#x27;Ngài&#x27; ở 5.1.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thig6.1:5.4"><div class="vi-line"><span class="seg-id">thig6.1:5.4</span> đã xua tan nỗi sầu vì con trai.</div><div class="pali-line">puttasokaṁ byapānudi.</div></div><div class="seg seg-verse" id="seg-thig6.1:6.1"><div class="vi-line"><span class="seg-id">thig6.1:6.1</span> Nay tôi đây đã được nhổ sạch mũi tên,</div><div class="pali-line">Sājja abbūḷhasallāhaṁ,</div></div><div class="seg seg-verse" id="seg-thig6.1:6.2"><div class="vi-line"><span class="seg-id">thig6.1:6.2</span> không còn đói khát, hoàn toàn tịch tịnh;</div><div class="pali-line">Nicchātā parinibbutā;</div><div class="diff-note"><strong>Đối chiếu (thig6.1:6.2):</strong> Ghi chú đối chiếu: Sửa lỗi M (R1-05): tránh nhầm parinibbutā khi còn tại thế với viên tịch thể xác; khớp snp3.12 và thig5.7:5.4.</div></div><div class="seg seg-verse" id="seg-thig6.1:6.3"><div class="vi-line"><span class="seg-id">thig6.1:6.3</span> Đức Phật, bậc Mâu-ni, cùng Pháp và Tăng,</div><div class="pali-line">Buddhaṁ dhammañca saṅghañca,</div><div class="diff-note"><strong>Đối chiếu (thig6.1:6.3):</strong> Ghi chú đối chiếu: Kế thừa nguyên văn TM 6.3 (chuyển muniṁ từ 6.4 lên 6.3); do đó 6.4 dịch Upemi saraṇaṁ mà không lặp lại &#x27;Mâu-ni&#x27;.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-thig6.1:6.4"><div class="vi-line"><span class="seg-id">thig6.1:6.4</span> tôi đến quy y làm nơi nương tựa.”</div><div class="pali-line">Upemi saraṇaṁ muniṁ”.</div></div><div class="seg seg-para" id="seg-thig6.1:7.1"><div class="vi-line"><span class="seg-id">thig6.1:7.1</span> Như vậy, khoảng năm trăm vị Trưởng lão Tỷ-kheo-ni … ….</div><div class="pali-line">Itthaṁ sudaṁ pañcasatamattā therī bhikkhuniyo … pe….</div><div class="diff-note"><strong>Đối chiếu (thig6.1:7.1):</strong> Ghi chú đối chiếu: Giữ đúng số học pañcasatamattā = &#x27;khoảng năm trăm&#x27;, chuẩn hóa &#x27;Tỷ-kheo-ni&#x27;, và bảo toàn nguyên trạng ký hiệu tỉnh lược peyyāla &#x27;… ….&#x27; của Mahāsaṅgīti (không tự thêm &#x27;kết thúc.&#x27; hay bù mệnh đề không có trong MS).</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_THIG_TRUONG_LAO_NI_KE.html">Mục lục</a> · <a class="nav-link" href="thig5.12_Song_Ngu_Pali_Viet.html">&larr; Thig 5.12</a> · <a class="nav-link" href="thig6.2_Song_Ngu_Pali_Viet.html">Thig 6.2 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>6.1. Ni ???</h2><p>- **Mã kinh:** `THIG 6.1` (*Pañcasatamattātherīgāthā*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Trưởng Lão Ni Kệ (Therīgāthā)<br>- **Phẩm / Chương:** NHÓM SÁU<br>- **Dịch giả:** Bhikkhu Indacanda<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [THIG 6.1 — *Pañcasatamattātherīgāthā*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/09_Truong_Lao_Ni_Ke_thig/thig6.1_Pancasatamattatherigatha.md)<br>- **Nguồn gốc:** [https://suttacentral.net/thig6.1/vi/indacanda](https://suttacentral.net/thig6.1/vi/indacanda)</p><p>---</p><p>`[BJT 127]` “‘Cô không biết chúng sinh ấy đã từ đâu đi đến, (không biết) con đường đã đi đến hoặc đã ra đi của nó, thế mà cô khóc là: Con trai tôi!</p><p>`[BJT 128]` Nếu cô biết con đường đã đi đến hoặc đã ra đi của nó, thì cô không sầu muộn cho nó, bởi vì các sinh linh có quy luật như vậy.</p><p>`[BJT 129]` Không được mời mọc, từ nơi kia nó đã đi đến; không được cho phép, từ nơi này nó đã ra đi. Thật vậy, sau khi đã đi đến từ nơi nào đó, sau khi sống vài ngày, từ nơi này nó cũng đã ra đi bằng cách khác, từ nơi kia nó cũng sẽ ra đi bằng cách khác.</p><p>`[BJT 130]` Nó đã từ trần với vóc dáng con người, trong khi còn luân hồi, nó sẽ còn ra đi. Nó đã đi đến như thế nào, nó đã ra đi như thế ấy. Trong trường hợp ấy, than khóc có ý nghĩa gì?’</p><p>`[BJT 131]` Quả thật, vị ni ấy đã rút ra mũi tên khó nhìn thấy đã được cắm vào trái tim, khi tôi bị sầu muộn chế ngự, vị ni ấy đã xua đi nỗi sầu muộn về người con trai cho tôi.</p><p>`[BJT 132]` Hôm nay, tôi đây, có mũi tên đã được rút ra, không còn cơn đói, đã chứng Niết Bàn. Tôi đi đến nương nhờ đức Phật, bậc Hiền Trí, Giáo Pháp, và Hội Chúng.”</p><p>Các tỳ khưu ni trưởng lão số lượng 500 vị đã nói những lời kệ như thế.</p><p>**Kệ ngôn của năm trăm vị trưởng lão ni.**</p><p>---</p><p>&gt; Translated by Bhikkhu Indacanda, 2011. Based on the Buddha Jayanthi edition of the Pali canon, as corrected by Bhikkhu Indacanda. Full text, translation, and notes are available at the translator’s website: http://tamtangpaliviet.net/.</p><p>&gt; Used by kind permission of the translator.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

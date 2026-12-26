@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN 4.69 — Kinh Tinh Cần (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>AN 4.69 · Kinh Tinh Cần</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP2_CHUONG_4.html">Mục lục</a> · <a class="nav-link" href="an4.68_Song_Ngu_Pali_Viet.html">&larr; AN 4.68</a> · <a class="nav-link" href="an4.70_Song_Ngu_Pali_Viet.html">AN 4.70 &rarr;</a></div>
+    <h1 class="doc-title">AN 4.69 — Kinh Tinh Cần</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Padhānasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 4 (Catukkanipāta) — Chương Bốn Pháp (Catukkanipāta) — Phẩm 7: Phẩm Nghiệp Đáng Có (Pattakammavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 26 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-an4.69:0.1"><div class="vi-line"><span class="seg-id">an4.69:0.1</span> Tăng Chi Bộ 4.69</div><div class="pali-line">Aṅguttara Nikāya 4.69</div></div><div class="seg seg-para" id="seg-an4.69:0.2"><div class="vi-line"><span class="seg-id">an4.69:0.2</span> 7. Phẩm Nghiệp Đáng Có</div><div class="pali-line">7. Pattakammavagga</div></div><div class="seg seg-h1" id="seg-an4.69:0.3"><div class="vi-line"><span class="seg-id">an4.69:0.3</span> Kinh Tinh Cần</div><div class="pali-line">Padhānasutta</div><div class="diff-note"><strong>Đối chiếu (an4.69:0.3):</strong> Đối chiếu HT. Thích Minh Châu: 4.69. Tinh Cần — Dùng tiêu đề khóa trong config.py tương ứng nguyên bản Padhānasutta.</div></div><div class="seg seg-para" id="seg-an4.69:1.1"><div class="vi-line"><span class="seg-id">an4.69:1.1</span> “Này các Tỷ-kheo, có bốn tinh cần này.</div><div class="pali-line">“Cattārimāni, bhikkhave, padhānāni.</div></div><div class="seg seg-para" id="seg-an4.69:1.2"><div class="vi-line"><span class="seg-id">an4.69:1.2</span> Thế nào là bốn?</div><div class="pali-line">Katamāni cattāri?</div></div><div class="seg seg-para" id="seg-an4.69:1.3"><div class="vi-line"><span class="seg-id">an4.69:1.3</span> Tinh cần thu thúc, tinh cần đoạn trừ, tinh cần tu tập, tinh cần hộ trì.</div><div class="pali-line">Saṁvarappadhānaṁ, pahānappadhānaṁ, bhāvanāppadhānaṁ, anurakkhaṇāppadhānaṁ.</div><div class="diff-note"><strong>Đối chiếu (an4.69:1.3):</strong> Đối chiếu HT. Thích Minh Châu: Tinh cần chế ngự, tinh cần đoạn tận, tinh cần tu tập, tinh cần hộ trì. — Bám sát hệ thuật ngữ TM đã khóa cho bốn chánh cần (thu thúc, đoạn trừ, tu tập, hộ trì).</div></div><div class="seg seg-para" id="seg-an4.69:1.4"><div class="vi-line"><span class="seg-id">an4.69:1.4</span> Và này các Tỷ-kheo, thế nào là tinh cần thu thúc?</div><div class="pali-line">Katamañca, bhikkhave, saṁvarappadhānaṁ?</div></div><div class="seg seg-para" id="seg-an4.69:1.5"><div class="vi-line"><span class="seg-id">an4.69:1.5</span> Ở đây, này các Tỷ-kheo, vị Tỷ-kheo phát khởi ý muốn, nỗ lực, khởi phát tinh tấn, sách tấn tâm và tinh cần để các pháp ác, bất thiện chưa sinh không sinh khởi.</div><div class="pali-line">Idha, bhikkhave, bhikkhu anuppannānaṁ pāpakānaṁ akusalānaṁ dhammānaṁ anuppādāya chandaṁ janeti vāyamati vīriyaṁ ārabhati cittaṁ paggaṇhāti padahati.</div><div class="diff-note"><strong>Đối chiếu (an4.69:1.5):</strong> Đối chiếu HT. Thích Minh Châu: với mục đích khiến cho các ác bất thiện pháp từ trước chưa sinh không cho sinh khởi, khởi lên ý muốn cố gắng, tinh tấn, sách tâm, trì tâm. — Khôi phục đủ 5 động từ Pāli (janeti, vāyamati, ārabhati, paggaṇhāti, padahati) theo TM và sửa sinh thành sinh (áp dụng đồng nhất cho 2.2, 3.2, 4.2).</div></div><div class="seg seg-para" id="seg-an4.69:1.6"><div class="vi-line"><span class="seg-id">an4.69:1.6</span> Này các Tỷ-kheo, đây gọi là tinh cần thu thúc.</div><div class="pali-line">Idaṁ vuccati, bhikkhave, saṁvarappadhānaṁ.</div></div><div class="seg seg-para" id="seg-an4.69:2.1"><div class="vi-line"><span class="seg-id">an4.69:2.1</span> Và này các Tỷ-kheo, thế nào là tinh cần đoạn trừ?</div><div class="pali-line">Katamañca, bhikkhave, pahānappadhānaṁ?</div></div><div class="seg seg-para" id="seg-an4.69:2.2"><div class="vi-line"><span class="seg-id">an4.69:2.2</span> Ở đây, này các Tỷ-kheo, vị Tỷ-kheo phát khởi ý muốn, nỗ lực, khởi phát tinh tấn, sách tấn tâm và tinh cần để đoạn trừ các pháp ác, bất thiện đã sinh.</div><div class="pali-line">Idha, bhikkhave, bhikkhu uppannānaṁ pāpakānaṁ akusalānaṁ dhammānaṁ pahānāya chandaṁ janeti vāyamati vīriyaṁ ārabhati cittaṁ paggaṇhāti padahati.</div><div class="diff-note"><strong>Đối chiếu (an4.69:2.2):</strong> Đối chiếu HT. Thích Minh Châu: với mục đích đoạn tận các ác bất thiện pháp, khởi lên ý muốn cố gắng, tinh tấn, sách tâm, trì tâm. — Khôi phục từ uppannānaṁ (đã sinh) bị sót trong bản HTMC và chuẩn hóa công thức 5 chi theo TM.</div></div><div class="seg seg-para" id="seg-an4.69:2.3"><div class="vi-line"><span class="seg-id">an4.69:2.3</span> Này các Tỷ-kheo, đây gọi là tinh cần đoạn trừ.</div><div class="pali-line">Idaṁ vuccati, bhikkhave, pahānappadhānaṁ.</div></div><div class="seg seg-para" id="seg-an4.69:3.1"><div class="vi-line"><span class="seg-id">an4.69:3.1</span> Và này các Tỷ-kheo, thế nào là tinh cần tu tập?</div><div class="pali-line">Katamañca, bhikkhave, bhāvanāppadhānaṁ?</div></div><div class="seg seg-para" id="seg-an4.69:3.2"><div class="vi-line"><span class="seg-id">an4.69:3.2</span> Ở đây, này các Tỷ-kheo, vị Tỷ-kheo phát khởi ý muốn, nỗ lực, khởi phát tinh tấn, sách tấn tâm và tinh cần để các pháp thiện chưa sinh được sinh khởi.</div><div class="pali-line">Idha, bhikkhave, bhikkhu anuppannānaṁ kusalānaṁ dhammānaṁ uppādāya chandaṁ janeti vāyamati vīriyaṁ ārabhati cittaṁ paggaṇhāti padahati.</div></div><div class="seg seg-para" id="seg-an4.69:3.3"><div class="vi-line"><span class="seg-id">an4.69:3.3</span> Này các Tỷ-kheo, đây gọi là tinh cần tu tập.</div><div class="pali-line">Idaṁ vuccati, bhikkhave, bhāvanāppadhānaṁ.</div></div><div class="seg seg-para" id="seg-an4.69:4.1"><div class="vi-line"><span class="seg-id">an4.69:4.1</span> Và này các Tỷ-kheo, thế nào là tinh cần hộ trì?</div><div class="pali-line">Katamañca, bhikkhave, anurakkhaṇāppadhānaṁ?</div></div><div class="seg seg-para" id="seg-an4.69:4.2"><div class="vi-line"><span class="seg-id">an4.69:4.2</span> Ở đây, này các Tỷ-kheo, vị Tỷ-kheo phát khởi ý muốn, nỗ lực, khởi phát tinh tấn, sách tấn tâm và tinh cần để các pháp thiện đã sinh được duy trì, không bị lu mờ, tăng trưởng thêm, quảng đại, tu tập và viên mãn.</div><div class="pali-line">Idha, bhikkhave, bhikkhu uppannānaṁ kusalānaṁ dhammānaṁ ṭhitiyā asammosāya bhiyyobhāvāya vepullāya bhāvanāya pāripūriyā chandaṁ janeti vāyamati vīriyaṁ ārabhati cittaṁ paggaṇhāti padahati.</div><div class="diff-note"><strong>Đối chiếu (an4.69:4.2):</strong> Đối chiếu HT. Thích Minh Châu: được sinh có thể duy trì, không có mù mờ, được tăng trưởng, được quảng đại, được tu tập, được viên mãn — Sửa sinh thành sinh, chuyển &#x27;không có mù mờ&#x27; thành &#x27;không bị lu mờ&#x27;, bổ sung sắc thái bhiyyobhāvāya (tăng trưởng thêm) và đủ 5 động từ Pāli.</div></div><div class="seg seg-para" id="seg-an4.69:4.3"><div class="vi-line"><span class="seg-id">an4.69:4.3</span> Này các Tỷ-kheo, đây gọi là tinh cần hộ trì.</div><div class="pali-line">Idaṁ vuccati, bhikkhave, anurakkhaṇāppadhānaṁ.</div></div><div class="seg seg-para" id="seg-an4.69:4.4"><div class="vi-line"><span class="seg-id">an4.69:4.4</span> Này các Tỷ-kheo, đây là bốn tinh cần.</div><div class="pali-line">Imāni kho, bhikkhave, cattāri padhānānīti.</div></div><div class="seg seg-verse" id="seg-an4.69:5.1"><div class="vi-line"><span class="seg-id">an4.69:5.1</span> Thu thúc và đoạn trừ,</div><div class="pali-line">Saṁvaro ca pahānañca,</div></div><div class="seg seg-verse" id="seg-an4.69:5.2"><div class="vi-line"><span class="seg-id">an4.69:5.2</span> Tu tập và hộ trì;</div><div class="pali-line">bhāvanā anurakkhaṇā;</div></div><div class="seg seg-verse" id="seg-an4.69:5.3"><div class="vi-line"><span class="seg-id">an4.69:5.3</span> Bốn loại tinh cần này</div><div class="pali-line">Ete padhānā cattāro,</div></div><div class="seg seg-verse" id="seg-an4.69:5.4"><div class="vi-line"><span class="seg-id">an4.69:5.4</span> Được bậc Quyến thuộc Mặt Trời thuyết giảng;</div><div class="pali-line">desitādiccabandhunā;</div><div class="diff-note"><strong>Đối chiếu (an4.69:5.4):</strong> Đối chiếu HT. Thích Minh Châu: Được bà con mặt trời, / Được đức Phật thuyết giảng. — Bám sát TM, sửa ký tự Đ lỗi mã (U+00D0) thành Đ (U+0110) và bỏ vế &#x27;đức Phật&#x27; không xuất hiện trong nguyên bản MS (vốn chỉ có 1 dòng).</div></div><div class="seg seg-verse" id="seg-an4.69:5.5"><div class="vi-line"><span class="seg-id">an4.69:5.5</span> Ở đây, vị Tỷ-kheo nào nhiệt tâm,</div><div class="pali-line">Yo hi bhikkhu idhātāpī,</div><div class="diff-note"><strong>Đối chiếu (an4.69:5.5):</strong> Đối chiếu HT. Thích Minh Châu: Ở đây vị Tỷ-kheo, / Với bốn tinh cần này, / Nhiệt tâm và nỗ lực. — Lược bỏ dòng thêm &#x27;Với bốn tinh cần này&#x27; và từ thừa &#x27;nỗ lực&#x27; không có trong dòng 5.5 của nguyên bản Pāli MS.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-an4.69:5.6"><div class="vi-line"><span class="seg-id">an4.69:5.6</span> Sẽ chứng đạt đoạn tận khổ đau.”</div><div class="pali-line">khayaṁ dukkhassa pāpuṇe”ti.</div></div><div class="seg seg-para" id="seg-an4.69:5.7"><div class="vi-line"><span class="seg-id">an4.69:5.7</span> Thứ chín.</div><div class="pali-line">Navamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP2_CHUONG_4.html">Mục lục</a> · <a class="nav-link" href="an4.68_Song_Ngu_Pali_Viet.html">&larr; AN 4.68</a> · <a class="nav-link" href="an4.70_Song_Ngu_Pali_Viet.html">AN 4.70 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>4.69. Tinh Cần</h2><p>- **Mã kinh:** `AN 4.69` (*Padhānasutta*)<br>- **Bộ kinh:** Tăng Chi Bộ Kinh (*Aṅguttaranikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** AN 4 — Catukkanipāta<br>- **Phẩm / Chương:** VII. Phẩm Nghiệp Công Ðức<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [AN 4.69 — *Padhānasutta*](../../../Pali_Goc/Markdown_AI/04_Tang_Chi_Bo_AN/AN04/an4.69_Padhanasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/an4.69/vi/minh_chau](https://suttacentral.net/an4.69/vi/minh_chau)</p><p>---</p><p>`[TTC 1]` —Này các Tỷ-kheo, có bốn tinh cần này, thế nào là bốn?</p><p>Tinh cần chế ngự, tinh cần đoạn tận, tinh cần tu tập, tinh cần hộ trì.</p><p>`[TTC 2]` Này các Tỷ-kheo, thế nào là tinh cần chế ngự?</p><p>Ở đây, này các Tỷ-kheo, Tỷ-kheo với mục đích khiến cho các ác bất thiện pháp từ trước chưa sanh không cho sanh khởi, khởi lên ý muốn cố gắng, tinh tấn, sách tâm, trì tâm. Này các Tỷ-kheo, đây gọi là tinh cần chế ngự.</p><p>`[TTC 3]` Và này các Tỷ-kheo, thế nào là tinh cần đoạn tận?</p><p>Ở đây, này các Tỷ-kheo, Tỷ-kheo với mục đích đoạn tận các ác bất thiện pháp, khởi lên ý muốn cố gắng, tinh tấn, sách tâm, trì tâm. Này các Tỷ-kheo, đây gọi là tinh cần đoạn tận.</p><p>`[TTC 4]` Và này các Tỷ-kheo, thế nào là tinh cần tu tập?</p><p>Ở đây, này các Tỷ-kheo, Tỷ-kheo với mục đích làm cho sanh khởi các thiện pháp chưa sanh, khởi lên ý muốn cố gắng, tinh tấn, sách tâm, trì tâm. Này các Tỷ-kheo, đây gọi là tinh cần tu tập.</p><p>`[TTC 5]` Và này các Tỷ-kheo, thế nào là tinh cần hộ trì?</p><p>Ở đây, này các Tỷ-kheo, Tỷ-kheo với mục đích khiến cho các thiện pháp đã được sanh có thể duy trì, không có mù mờ, được tăng trưởng, được quảng đại, được tu tập, được viên mãn, khởi lên ý muốn cố gắng, tinh tấn, sách tâm, trì tâm. Này các Tỷ-kheo, đây gọi là tinh cần hộ trì.</p><p>Này các Tỷ-kheo, có bốn loại tinh cần này.</p><p>&gt; Chế ngự và đoạn tận,<br>&gt; Tu tập và hộ trì,<br>&gt; Bốn loại tinh cần này,<br>&gt; Ðược bà con mặt trời,<br>&gt; Ðược đức Phật thuyết giảng.<br>&gt; Ở đây vị Tỷ-kheo,<br>&gt; Với bốn tinh cần này,<br>&gt; Nhiệt tâm và nỗ lực.<br>&gt; Ðạt được khổ đoạn diệt.</p><p>---</p><p>&gt; Bộ kinh nầy được Hòa thượng Thích Minh Châu dịch từ tạng Pali sang Việt ngữ năm 1976–1977, và được Viện Phật Học Vạn Hạnh, Sài Gòn, ấn hành năm 1980–1981. Trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được hiệu đính thành 4 tập và tái bản năm 1996, qua số thứ tự 21, 22, 23, và 24.</p><p>&gt; These texts have been used with the kind permission of the webmaster of [http://www.budsas.net/](http://www.budsas.net/)</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

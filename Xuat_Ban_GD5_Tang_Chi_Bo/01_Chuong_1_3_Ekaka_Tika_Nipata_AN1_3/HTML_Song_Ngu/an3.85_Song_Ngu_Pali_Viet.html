@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN 3.85 — Kinh Bậc Hữu Học (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>AN 3.85 · Kinh Bậc Hữu Học</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP1_CHUONG_1_3.html">Mục lục</a> · <a class="nav-link" href="an3.84_Song_Ngu_Pali_Viet.html">&larr; AN 3.84</a> · <a class="nav-link" href="an3.86_Song_Ngu_Pali_Viet.html">AN 3.86 &rarr;</a></div>
+    <h1 class="doc-title">AN 3.85 — Kinh Bậc Hữu Học</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Sekkhasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 1–3 (Ekaka–Tika Nipāta) — Chương Ba Pháp (Tikanipāta) — Phẩm 9: Phẩm Sa-môn (Samaṇavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 19 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-an3.85:0.1"><div class="vi-line"><span class="seg-id">an3.85:0.1</span> Tăng Chi Bộ 3.85</div><div class="pali-line">Aṅguttara Nikāya 3.85</div></div><div class="seg seg-para" id="seg-an3.85:0.2"><div class="vi-line"><span class="seg-id">an3.85:0.2</span> 9. Phẩm Sa-môn (Samaṇavagga)</div><div class="pali-line">9. Samaṇavagga</div></div><div class="seg seg-h1" id="seg-an3.85:0.3"><div class="vi-line"><span class="seg-id">an3.85:0.3</span> Kinh Bậc Hữu Học (Sekkhasutta)</div><div class="pali-line">Sekkhasutta</div></div><div class="seg seg-para" id="seg-an3.85:1.1"><div class="vi-line"><span class="seg-id">an3.85:1.1</span> Rồi có một vị Tỷ-kheo đi đến chỗ Thế Tôn; sau khi đến, đảnh lễ Thế Tôn rồi ngồi xuống một bên. Ngồi xuống một bên, vị Tỷ-kheo ấy bạch Thế Tôn:</div><div class="pali-line">Atha kho aññataro bhikkhu yena bhagavā tenupasaṅkami; upasaṅkamitvā bhagavantaṁ abhivādetvā ekamantaṁ nisīdi. Ekamantaṁ nisinno kho so bhikkhu bhagavantaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-an3.85:2.1"><div class="vi-line"><span class="seg-id">an3.85:2.1</span> “Bạch Thế Tôn, người ta gọi là ‘bậc hữu học, bậc hữu học’.</div><div class="pali-line">“‘Sekho, sekho’ti, bhante, vuccati.</div></div><div class="seg seg-para" id="seg-an3.85:2.2"><div class="vi-line"><span class="seg-id">an3.85:2.2</span> Cho đến như thế nào, bạch Thế Tôn, thì là bậc hữu học?”</div><div class="pali-line">Kittāvatā nu kho, bhante, sekho hotī”ti?</div></div><div class="seg seg-para" id="seg-an3.85:2.3"><div class="vi-line"><span class="seg-id">an3.85:2.3</span> “Này Tỷ-kheo, vì học tập nên được gọi là bậc hữu học.</div><div class="pali-line">“Sikkhatīti kho, bhikkhu, tasmā sekhoti vuccati.</div></div><div class="seg seg-para" id="seg-an3.85:2.4"><div class="vi-line"><span class="seg-id">an3.85:2.4</span> Và học tập điều gì?</div><div class="pali-line">Kiñca sikkhati?</div></div><div class="seg seg-para" id="seg-an3.85:2.5"><div class="vi-line"><span class="seg-id">an3.85:2.5</span> Học tập cả tăng thượng giới, tăng thượng tâm và tăng thượng tuệ.</div><div class="pali-line">Adhisīlampi sikkhati, adhicittampi sikkhati, adhipaññampi sikkhati.</div></div><div class="seg seg-para" id="seg-an3.85:2.6"><div class="vi-line"><span class="seg-id">an3.85:2.6</span> Này Tỷ-kheo, vì học tập nên được gọi là bậc hữu học.</div><div class="pali-line">Sikkhatīti kho, bhikkhu, tasmā sekhoti vuccatīti.</div></div><div class="seg seg-verse" id="seg-an3.85:3.1"><div class="vi-line"><span class="seg-id">an3.85:3.1</span> Đối với bậc hữu học đang học tập,</div><div class="pali-line">Sekhassa sikkhamānassa,</div><div class="phil-note"><strong>Ngữ văn học (an3.85:3.1):</strong> Trong kệ Sekkhasutta, cả cặp Sekhassa sikkhamānassa, ujumaggānusārino (3.1–3.2) và aññāvimuttassa ... tādino (4.1–4.2) đều ở sở hữu/chỉ định cách. T2 khôi phục ‘Đối với’ ở 3.1, hạ chữ thường ‘trước’ ở 3.3, sửa 4.1–4.2 thành ‘Rồi đối với bậc giải thoát nhờ chánh trí, / trí này thật có nơi bậc như như ấy:’ (bỏ chữ ‘Bậc’ viết hoa sai sau dấu phẩy và tránh lặp chủ ngữ); bảo toàn anantarā = ‘tiếp liền theo sau’.</div></div><div class="seg seg-verse" id="seg-an3.85:3.2"><div class="vi-line"><span class="seg-id">an3.85:3.2</span> đi theo con đường ngay thẳng;</div><div class="pali-line">ujumaggānusārino;</div></div><div class="seg seg-verse" id="seg-an3.85:3.3"><div class="vi-line"><span class="seg-id">an3.85:3.3</span> trước hết có trí về sự diệt tận,</div><div class="pali-line">Khayasmiṁ paṭhamaṁ ñāṇaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-an3.85:3.4"><div class="vi-line"><span class="seg-id">an3.85:3.4</span> tiếp liền theo sau là chánh trí.</div><div class="pali-line">tato aññā anantarā.</div></div><div class="seg seg-verse" id="seg-an3.85:4.1"><div class="vi-line"><span class="seg-id">an3.85:4.1</span> Rồi đối với bậc giải thoát nhờ chánh trí,</div><div class="pali-line">Tato aññāvimuttassa,</div></div><div class="seg seg-verse" id="seg-an3.85:4.2"><div class="vi-line"><span class="seg-id">an3.85:4.2</span> trí này thật có nơi bậc như như ấy:</div><div class="pali-line">ñāṇaṁ ve hoti tādino;</div></div><div class="seg seg-verse" id="seg-an3.85:4.3"><div class="vi-line"><span class="seg-id">an3.85:4.3</span> ‘Giải thoát của ta là bất động’,</div><div class="pali-line">Akuppā me vimuttīti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-an3.85:4.4"><div class="vi-line"><span class="seg-id">an3.85:4.4</span> khi kiết sử hữu đã đoạn tận.”</div><div class="pali-line">bhavasaṁyojanakkhaye”ti.</div></div><div class="seg seg-para" id="seg-an3.85:4.5"><div class="vi-line"><span class="seg-id">an3.85:4.5</span> Kinh thứ năm.</div><div class="pali-line">Pañcamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP1_CHUONG_1_3.html">Mục lục</a> · <a class="nav-link" href="an3.84_Song_Ngu_Pali_Viet.html">&larr; AN 3.84</a> · <a class="nav-link" href="an3.86_Song_Ngu_Pali_Viet.html">AN 3.86 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>3.85. Hữu Học (1)</h2><p>- **Mã kinh:** `AN 3.85` (*Sekkhasutta*)<br>- **Bộ kinh:** Tăng Chi Bộ Kinh (*Aṅguttaranikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** AN 3 — Tikanipāta<br>- **Phẩm / Chương:** IX. Phẩm Sa-Môn<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [AN 3.85 — *Sekkhasutta*](../../../Pali_Goc/Markdown_AI/04_Tang_Chi_Bo_AN/AN03/an3.85_Sekkhasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/an3.85/vi/minh_chau](https://suttacentral.net/an3.85/vi/minh_chau)</p><p>---</p><p>`[TTC 1]` Rồi một Tỷ-kheo đi đến Thế Tôn; sau khi đến, đảnh lễ Thế Tôn rồi ngồi xuống một bên. Ngồi xuống một bên, Tỷ-kheo bạch Thế Tôn:</p><p>—Hữu học, hữu học, bạch Thế Tôn, được nói đến như vậy. Cho đến như thế nào, bạch Thế Tôn, là hữu học?</p><p>—Học tập, này Tỷ-kheo, nên được gọi là hữu học, và học tập cái gì? Học tập tăng thượng giới, học tập tăng thượng định, học tập tăng thượng tuệ. Vị ấy, này Tỷ-kheo, do vậy được gọi là vị hữu học.</p><p>&gt; Bậc hữu học, học tập<br>&gt; Ði theo con đường thẳng<br>&gt; Ở trong sự diệt tận<br>&gt; Trí thứ nhất khởi lên<br>&gt; Tiếp theo không gián đoạn<br>&gt; Chánh trí mới sanh khởi<br>&gt; Rồi chánh trí giải thoát<br>&gt; Trí như vậy khởi lên<br>&gt; Bất động ta giải thoát<br>&gt; Hữu kiết sử đoạn tận.</p><p>---</p><p>&gt; Bộ kinh nầy được Hòa thượng Thích Minh Châu dịch từ tạng Pali sang Việt ngữ năm 1976–1977, và được Viện Phật Học Vạn Hạnh, Sài Gòn, ấn hành năm 1980–1981. Trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được hiệu đính thành 4 tập và tái bản năm 1996, qua số thứ tự 21, 22, 23, và 24.</p><p>&gt; These texts have been used with the kind permission of the webmaster of [http://www.budsas.net/](http://www.budsas.net/)</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

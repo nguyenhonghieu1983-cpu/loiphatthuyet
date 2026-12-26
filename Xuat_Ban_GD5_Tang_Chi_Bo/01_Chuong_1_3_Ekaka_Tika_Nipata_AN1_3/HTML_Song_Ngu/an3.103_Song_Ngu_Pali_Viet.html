@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN 3.103 — Kinh Trước Khi Giác Ngộ (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>AN 3.103 · Kinh Trước Khi Giác Ngộ</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP1_CHUONG_1_3.html">Mục lục</a> · <a class="nav-link" href="an3.102_Song_Ngu_Pali_Viet.html">&larr; AN 3.102</a> · <a class="nav-link" href="an3.104_Song_Ngu_Pali_Viet.html">AN 3.104 &rarr;</a></div>
+    <h1 class="doc-title">AN 3.103 — Kinh Trước Khi Giác Ngộ</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Pubbevasambodhasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 1–3 (Ekaka–Tika Nipāta) — Chương Ba Pháp (Tikanipāta) — Phẩm 11: Phẩm Chánh Giác (Sambodhavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 14 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-an3.103:0.1"><div class="vi-line"><span class="seg-id">an3.103:0.1</span> Tăng Chi Bộ 3.103</div><div class="pali-line">Aṅguttara Nikāya 3.103</div></div><div class="seg seg-para" id="seg-an3.103:0.2"><div class="vi-line"><span class="seg-id">an3.103:0.2</span> 11. Phẩm Chánh Giác (Sambodhavagga)</div><div class="pali-line">11. Sambodhavagga</div><div class="phil-note"><strong>Ngữ văn học (an3.103:0.2):</strong> Giữ tên phẩm truyền thống &#x27;11. Phẩm Chánh Giác (Sambodhavagga)&#x27; thống nhất từ an3.103:0.2 đến an3.111:0.2 (đồng bộ truyền thống HTMC, tương tự cách giữ &#x27;10. Phẩm Hạt Muối&#x27; ở an3_b23–b24), trong khi chính văn và tên kinh an3.103 giữ &#x27;Giác Ngộ / giác ngộ&#x27; để tách bạch &#x27;sambodha&#x27; với &#x27;sammāsambodhi&#x27; (Chánh Đẳng Giác). Động từ &#x27;paccaññāsiṁ&#x27; (paṭijānāti) ở an3.103:1.7–1.8 và an3.104:1.7–1.8 được T2 sửa từ &#x27;xác nhận&#x27; → &#x27;tuyên bố&#x27; (khớp sn14.32, sn22.26).</div></div><div class="seg seg-h1" id="seg-an3.103:0.3"><div class="vi-line"><span class="seg-id">an3.103:0.3</span> Kinh Trước Khi Giác Ngộ (Pubbevasambodhasutta)</div><div class="pali-line">Pubbevasambodhasutta</div></div><div class="seg seg-para" id="seg-an3.103:1.1"><div class="vi-line"><span class="seg-id">an3.103:1.1</span> “Này các Tỷ-kheo, trước khi Ta giác ngộ, khi chưa chứng ngộ trọn vẹn, còn đang là Bồ-tát, Ta đã có ý nghĩ này:</div><div class="pali-line">“Pubbeva me, bhikkhave, sambodhā anabhisambuddhassa bodhisattasseva sato etadahosi:</div></div><div class="seg seg-para" id="seg-an3.103:1.2"><div class="vi-line"><span class="seg-id">an3.103:1.2</span> ‘Điều gì là vị ngọt ở đời? Điều gì là sự nguy hại? Điều gì là sự xuất ly?’</div><div class="pali-line">‘ko nu kho loke assādo, ko ādīnavo, kiṁ nissaraṇan’ti?</div></div><div class="seg seg-para" id="seg-an3.103:1.3"><div class="vi-line"><span class="seg-id">an3.103:1.3</span> Này các Tỷ-kheo, khi ấy Ta suy nghĩ như sau:</div><div class="pali-line">Tassa mayhaṁ, bhikkhave, etadahosi:</div></div><div class="seg seg-para" id="seg-an3.103:1.4"><div class="vi-line"><span class="seg-id">an3.103:1.4</span> ‘Do duyên đời mà sinh khởi lạc và hỷ, đây là vị ngọt ở đời.</div><div class="pali-line">‘yaṁ kho lokaṁ paṭicca uppajjati sukhaṁ somanassaṁ, ayaṁ loke assādo.</div></div><div class="seg seg-para" id="seg-an3.103:1.5"><div class="vi-line"><span class="seg-id">an3.103:1.5</span> Đời là vô thường, khổ, có bản chất biến hoại, đây là sự nguy hại ở đời.</div><div class="pali-line">Yaṁ loko anicco dukkho vipariṇāmadhammo, ayaṁ loke ādīnavo.</div></div><div class="seg seg-para" id="seg-an3.103:1.6"><div class="vi-line"><span class="seg-id">an3.103:1.6</span> Sự điều phục dục tham và từ bỏ dục tham đối với đời, đây là sự xuất ly khỏi đời.’</div><div class="pali-line">Yo loke chandarāgavinayo chandarāgappahānaṁ, idaṁ loke nissaraṇan’ti.</div></div><div class="seg seg-para" id="seg-an3.103:1.7"><div class="vi-line"><span class="seg-id">an3.103:1.7</span> Này các Tỷ-kheo, chừng nào Ta chưa như thật thắng tri vị ngọt của đời là vị ngọt, sự nguy hại là sự nguy hại, sự xuất ly là sự xuất ly đúng như vậy, thì chừng ấy, này các Tỷ-kheo, Ta chưa tuyên bố ‘Ta đã chứng ngộ vô thượng Chánh Đẳng Giác’ trong thế giới gồm có chư Thiên, Ma vương, Phạm thiên, cùng với quần chúng gồm Sa-môn, Bà-la-môn, chư Thiên và loài người.</div><div class="pali-line">Yāvakīvañcāhaṁ, bhikkhave, evaṁ lokassa assādañca assādato ādīnavañca ādīnavato nissaraṇañca nissaraṇato yathābhūtaṁ nābbhaññāsiṁ, neva tāvāhaṁ, bhikkhave, sadevake loke samārake sabrahmake sassamaṇabrāhmaṇiyā pajāya sadevamanussāya ‘anuttaraṁ sammāsambodhiṁ abhisambuddho’ti paccaññāsiṁ.</div></div><div class="seg seg-para" id="seg-an3.103:1.8"><div class="vi-line"><span class="seg-id">an3.103:1.8</span> Nhưng khi nào, này các Tỷ-kheo, Ta đã như thật thắng tri vị ngọt của đời là vị ngọt, sự nguy hại là sự nguy hại, sự xuất ly là sự xuất ly đúng như vậy, thì khi ấy, này các Tỷ-kheo, Ta mới tuyên bố ‘Ta đã chứng ngộ vô thượng Chánh Đẳng Giác’ trong thế giới gồm có chư Thiên, Ma vương, Phạm thiên, cùng với quần chúng gồm Sa-môn, Bà-la-môn, chư Thiên và loài người.</div><div class="pali-line">Yato ca khvāhaṁ, bhikkhave, evaṁ lokassa assādañca assādato ādīnavañca ādīnavato nissaraṇañca nissaraṇato yathābhūtaṁ abbhaññāsiṁ, athāhaṁ, bhikkhave, sadevake loke samārake sabrahmake sassamaṇabrāhmaṇiyā pajāya sadevamanussāya ‘anuttaraṁ sammāsambodhiṁ abhisambuddho’ti paccaññāsiṁ.</div><div class="diff-note"><strong>Đối chiếu (an3.103:1.8):</strong> Đối chiếu HT. Thích Minh Châu: Này các Tỷ-kheo, cho đến khi nào ta như thật giác tri ... cho đến khi ấy ... (gộp an3.103–104 làm một, rồi lặp lại ở an3.104) — Sửa cặp liên từ yato ... atha thành &#x27;khi nào ... thì khi ấy&#x27; (bản cũ chép nhầm &#x27;cho đến khi nào ... cho đến khi ấy&#x27; từ mệnh đề yāvakīvaṁ trước đó); đồng thời tách đúng an3.103 và an3.104 bị gộp và lặp đôi trong bản tham khảo HTMC.</div></div><div class="seg seg-para" id="seg-an3.103:1.9"><div class="vi-line"><span class="seg-id">an3.103:1.9</span> Và tri kiến đã sinh khởi nơi Ta:</div><div class="pali-line">Ñāṇañca pana me dassanaṁ udapādi:</div></div><div class="seg seg-para" id="seg-an3.103:1.10"><div class="vi-line"><span class="seg-id">an3.103:1.10</span> ‘Bất động là sự giải thoát của Ta; đây là đời sống cuối cùng; nay không còn tái sinh nữa.’”</div><div class="pali-line">‘akuppā me vimutti, ayamantimā jāti, natthi dāni punabbhavo’”ti.</div><div class="diff-note"><strong>Đối chiếu (an3.103:1.10):</strong> Đối chiếu HT. Thích Minh Châu: “Bất động là tâm giải thoát của ta. Đây là đời sống cuối cùng. Nay không còn tái sinh nữa”. — Pāli MS ghi vimutti (&#x27;sự giải thoát&#x27;), không ghi cetovimutti (&#x27;tâm giải thoát&#x27;); chuẩn hóa &#x27;tái sinh&#x27; (bỏ dạng cũ của &#x27;sinh&#x27;) và thay ký tự &#x27;Đ&#x27; lỗi mã hóa bằng &#x27;Đ&#x27;.</div></div><div class="seg seg-para" id="seg-an3.103:1.11"><div class="vi-line"><span class="seg-id">an3.103:1.11</span> Kinh thứ nhất.</div><div class="pali-line">Paṭhamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP1_CHUONG_1_3.html">Mục lục</a> · <a class="nav-link" href="an3.102_Song_Ngu_Pali_Viet.html">&larr; AN 3.102</a> · <a class="nav-link" href="an3.104_Song_Ngu_Pali_Viet.html">AN 3.104 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>3.103. Trước Khi Giác Ngộ</h2><p>- **Mã kinh:** `AN 3.103` (*Pubbevasambodhasutta*)<br>- **Bộ kinh:** Tăng Chi Bộ Kinh (*Aṅguttaranikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** AN 3 — Tikanipāta<br>- **Phẩm / Chương:** XI. Phẩm Chánh Giác<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [AN 3.103 — *Pubbevasambodhasutta*](../../../Pali_Goc/Markdown_AI/04_Tang_Chi_Bo_AN/AN03/an3.103_Pubbevasambodhasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/an3.103/vi/minh_chau](https://suttacentral.net/an3.103/vi/minh_chau)</p><p>---</p><p>`[TTC 1]` —Này các Tỷ-kheo, trước khi Ta giác ngộ, chưa chánh đẳng giác, còn là Bồ-tát, ta suy nghĩ như sau: “Cái gì là vị ngọt ở đời? Cái gì là nguy hại, cái gì là xuất ly?”. Rồi này các Tỷ-kheo, về vấn đề ấy, tư tưởng sau đây khởi lên nơi ta: “Do duyên với đời, khởi lên lạc hỷ gì, đây là vị ngọt ở đời. Cái gì ở đời là vô thường, khổ, chịu sự biến hoại, đấy là nguy hại ở đời. Ðiều phục dục tham ở đời, đoạn tận tham dục, đấy là xuất ly ở đời”.</p><p>`[TTC 2]` Này các Tỷ-kheo, cho đến khi nào ta chưa như thật giác tri vị ngọt ở đời là vị ngọt, nguy hại là nguy hại, xuất ly là xuất ly, cho đến khi ấy, này các Tỷ-kheo, ta không có xác nhận Ta đã giác liễu vô thượng Chánh đẳng Chánh giác, cùng với thế giới gồm có Thiên giới, Ma giới, Phạm thiên giới, cùng với quần chúng Sa-môn, Bà-la-môn, chư Thiên và loài Người. Này các Tỷ-kheo, cho đến khi nào ta như thật giác tri vị ngọt ở đời là vị ngọt, nguy hại là nguy hại, xuất ly là xuất ly, cho đến khi ấy, này các Tỷ-kheo, ta mới xác nhận Ta đã giác liễu vô thượng Chánh đẳng Chánh giác, cùng với thế giới gồm có Thiên giới, Ma giới, Phạm thiên giới, cùng với quần chúng Sa-môn, Bà-la-môn, chư Thiên và loài Người. Và tri kiến khởi lên nơi ta: “Bất động là tâm giải thoát của ta. Ðây là đời sống cuối cùng. Nay không còn tái sanh nữa”.</p><p>`[TTC 3]` Này các Tỷ-kheo, ta đã đi tìm cầu vị ngọt ở đời. Vị ngọt ở đời là gì, Ta đã tìm được. Cho đến như thế nào, vị ngọt có mặt ở đời, với trí tuệ ta khéo thấy vị ấy ngọt. Này các Tỷ-kheo, ta đã tìm cầu nguy hại ở đời. Nguy hại ở đời là gì, Ta đã tìm được. Cho đến như thế nào, nguy hại có mặt ở đời, với trí tuệ ta, ta khéo thấy nguy hại ấy, này các Tỷ-kheo ta đã tìm cầu xuất ly ở đời. Xuất ly ở đời là gì, Ta đã tìm được. Cho đến như thế nào, xuất ly có mặt ở đời, với trí tuệ ta, ta khéo thấy xuất ly ấy.</p><p>`[TTC 4]` Này các Tỷ-kheo, cho đến khi nào ta chưa như thật giác tri vị ngọt ở đời là vị ngọt, nguy hại là nguy hại, xuất ly là xuất ly, cho đến khi ấy, này các Tỷ-kheo, ta không có xác nhận Ta đã giác liễu vô thượng chánh đẳng giác, cùng với thế giới như Thiên giới, Ma giới, Phạm thiên giới, cùng với quần chúng Sa-môn, Bà-la-môn, chư Thiên và loài Người. Này các Tỷ-kheo, cho đến khi nào ta như thật giác tri vị ngọt ở đời là vị ngọt, nguy hại là nguy hại, xuất ly là xuất ly, cho đến khi ấy, này các Tỷ-kheo, ta mới xác nhận Ta đã giác liễu vô thượng Chánh đẳng Chánh giác, cùng với thế giới gồm có Thiên giới, Ma giới, Phạm thiên giới, cùng với quần chúng Sa-môn, Bà-la-môn, chư Thiên và loài Người. Và tri kiến khởi lên nơi ta: “Bất động là tâm giải thoát của ta. Ðây là đời sống cuối cùng. Nay không còn tái sanh nữa”.</p><p>---</p><p>&gt; Bộ kinh nầy được Hòa thượng Thích Minh Châu dịch từ tạng Pali sang Việt ngữ năm 1976–1977, và được Viện Phật Học Vạn Hạnh, Sài Gòn, ấn hành năm 1980–1981. Trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được hiệu đính thành 4 tập và tái bản năm 1996, qua số thứ tự 21, 22, 23, và 24.</p><p>&gt; These texts have been used with the kind permission of the webmaster of [http://www.budsas.net/](http://www.budsas.net/)</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

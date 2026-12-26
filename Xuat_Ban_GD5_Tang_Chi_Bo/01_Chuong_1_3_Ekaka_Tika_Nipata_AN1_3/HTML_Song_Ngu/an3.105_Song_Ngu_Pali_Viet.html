@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN 3.105 — Kinh Vị Ngọt Thứ Hai (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>AN 3.105 · Kinh Vị Ngọt Thứ Hai</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP1_CHUONG_1_3.html">Mục lục</a> · <a class="nav-link" href="an3.104_Song_Ngu_Pali_Viet.html">&larr; AN 3.104</a> · <a class="nav-link" href="an3.106_Song_Ngu_Pali_Viet.html">AN 3.106 &rarr;</a></div>
+    <h1 class="doc-title">AN 3.105 — Kinh Vị Ngọt Thứ Hai</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Dutiyaassādasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tăng Chi Bộ Kinh (Aṅguttaranikāya) — Chương 1–3 (Ekaka–Tika Nipāta) — Chương Ba Pháp (Tikanipāta) — Phẩm 11: Phẩm Chánh Giác (Sambodhavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 12 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-an3.105:0.1"><div class="vi-line"><span class="seg-id">an3.105:0.1</span> Tăng Chi Bộ 3.105</div><div class="pali-line">Aṅguttara Nikāya 3.105</div></div><div class="seg seg-para" id="seg-an3.105:0.2"><div class="vi-line"><span class="seg-id">an3.105:0.2</span> 11. Phẩm Chánh Giác (Sambodhavagga)</div><div class="pali-line">11. Sambodhavagga</div></div><div class="seg seg-h1" id="seg-an3.105:0.3"><div class="vi-line"><span class="seg-id">an3.105:0.3</span> Kinh Vị Ngọt Thứ Hai (Dutiyaassādasutta)</div><div class="pali-line">Dutiyaassādasutta</div></div><div class="seg seg-para" id="seg-an3.105:1.1"><div class="vi-line"><span class="seg-id">an3.105:1.1</span> “Này các Tỷ-kheo, nếu không có vị ngọt ở đời, thì chúng sinh đã không say đắm ở đời.</div><div class="pali-line">“No cedaṁ, bhikkhave, loke assādo abhavissa, nayidaṁ sattā loke sārajjeyyuṁ.</div></div><div class="seg seg-para" id="seg-an3.105:1.2"><div class="vi-line"><span class="seg-id">an3.105:1.2</span> Nhưng vì có vị ngọt ở đời, này các Tỷ-kheo, nên chúng sinh say đắm ở đời.</div><div class="pali-line">Yasmā ca kho, bhikkhave, atthi loke assādo, tasmā sattā loke sārajjanti.</div></div><div class="seg seg-para" id="seg-an3.105:1.3"><div class="vi-line"><span class="seg-id">an3.105:1.3</span> Này các Tỷ-kheo, nếu không có sự nguy hại ở đời, thì chúng sinh đã không nhàm chán ở đời.</div><div class="pali-line">No cedaṁ, bhikkhave, loke ādīnavo abhavissa, nayidaṁ sattā loke nibbindeyyuṁ.</div></div><div class="seg seg-para" id="seg-an3.105:1.4"><div class="vi-line"><span class="seg-id">an3.105:1.4</span> Nhưng vì có sự nguy hại ở đời, này các Tỷ-kheo, nên chúng sinh nhàm chán ở đời.</div><div class="pali-line">Yasmā ca kho, bhikkhave, atthi loke ādīnavo, tasmā sattā loke nibbindanti.</div></div><div class="seg seg-para" id="seg-an3.105:1.5"><div class="vi-line"><span class="seg-id">an3.105:1.5</span> Này các Tỷ-kheo, nếu không có sự xuất ly khỏi đời, thì chúng sinh đã không xuất ly khỏi đời.</div><div class="pali-line">No cedaṁ, bhikkhave, loke nissaraṇaṁ abhavissa, nayidaṁ sattā lokamhā nissareyyuṁ.</div></div><div class="seg seg-para" id="seg-an3.105:1.6"><div class="vi-line"><span class="seg-id">an3.105:1.6</span> Nhưng vì có sự xuất ly khỏi đời, này các Tỷ-kheo, nên chúng sinh xuất ly khỏi đời.</div><div class="pali-line">Yasmā ca kho, bhikkhave, atthi loke nissaraṇaṁ, tasmā sattā lokamhā nissaranti.</div></div><div class="seg seg-para" id="seg-an3.105:1.7"><div class="vi-line"><span class="seg-id">an3.105:1.7</span> Này các Tỷ-kheo, chừng nào chúng sinh chưa như thật thắng tri vị ngọt của đời là vị ngọt, sự nguy hại là sự nguy hại, sự xuất ly là sự xuất ly, thì chừng ấy, này các Tỷ-kheo, chúng sinh chưa sống thoát ly, tách rời, giải thoát khỏi thế giới gồm có chư Thiên, Ma vương, Phạm thiên, cùng với quần chúng gồm Sa-môn, Bà-la-môn, chư Thiên và loài người, với tâm không còn ranh giới.</div><div class="pali-line">Yāvakīvañca, bhikkhave, sattā lokassa assādañca assādato ādīnavañca ādīnavato nissaraṇañca nissaraṇato yathābhūtaṁ nābbhaññāsuṁ, neva tāva, bhikkhave, sattā sadevakā lokā samārakā sabrahmakā sassamaṇabrāhmaṇiyā pajāya sadevamanussāya nissaṭā visaṁyuttā vippamuttā vimariyādīkatena cetasā vihariṁsu.</div><div class="phil-note"><strong>Ngữ văn học (an3.105:1.7):</strong> Tại an3.105:1.7–1.8, T2 chuyển cụm công cụ cách &#x27;với tâm không còn ranh giới&#x27; (vimariyādīkatena cetasā) xuống cuối câu sau &#x27;loài người&#x27; để cụm &#x27;khỏi thế giới gồm có chư Thiên ... và loài người&#x27; gắn trực tiếp với nhóm vị từ xuất xứ &#x27;thoát ly, tách rời, giải thoát&#x27; (nissaṭā visaṁyuttā vippamuttā). Đồng thời ghi nhận việc tách đúng AN 3.103–3.104 và AN 3.105–3.106 vốn bị gộp và lặp đôi trong bản điện tử HTMC.</div></div><div class="seg seg-para" id="seg-an3.105:1.8"><div class="vi-line"><span class="seg-id">an3.105:1.8</span> Nhưng khi nào, này các Tỷ-kheo, chúng sinh đã như thật thắng tri vị ngọt của đời là vị ngọt, sự nguy hại là sự nguy hại, sự xuất ly là sự xuất ly, thì khi ấy, này các Tỷ-kheo, chúng sinh sống thoát ly, tách rời, giải thoát khỏi thế giới gồm có chư Thiên, Ma vương, Phạm thiên, cùng với quần chúng gồm Sa-môn, Bà-la-môn, chư Thiên và loài người, với tâm không còn ranh giới.”</div><div class="pali-line">Yato ca kho, bhikkhave, sattā lokassa assādañca assādato ādīnavañca ādīnavato nissaraṇañca nissaraṇato yathābhūtaṁ abbhaññāsuṁ, atha, bhikkhave, sattā sadevakā lokā samārakā sabrahmakā sassamaṇabrāhmaṇiyā pajāya sadevamanussāya nissaṭā visaṁyuttā vippamuttā vimariyādīkatena cetasā viharantī”ti.</div></div><div class="seg seg-para" id="seg-an3.105:1.9"><div class="vi-line"><span class="seg-id">an3.105:1.9</span> Kinh thứ ba.</div><div class="pali-line">Tatiyaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_AN_TAP1_CHUONG_1_3.html">Mục lục</a> · <a class="nav-link" href="an3.104_Song_Ngu_Pali_Viet.html">&larr; AN 3.104</a> · <a class="nav-link" href="an3.106_Song_Ngu_Pali_Viet.html">AN 3.106 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>3.105. Vị Ngọt.</h2><p>- **Mã kinh:** `AN 3.105` (*Dutiyaassādasutta*)<br>- **Bộ kinh:** Tăng Chi Bộ Kinh (*Aṅguttaranikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** AN 3 — Tikanipāta<br>- **Phẩm / Chương:** XI. Phẩm Chánh Giác<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [AN 3.105 — *Dutiyaassādasutta*](../../../Pali_Goc/Markdown_AI/04_Tang_Chi_Bo_AN/AN03/an3.105_Dutiyaassadasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/an3.105/vi/minh_chau](https://suttacentral.net/an3.105/vi/minh_chau)</p><p>---</p><p>`[TTC 1]` —Này các Tỷ-kheo, nếu không có vị ngọt ở đời, thời các loài hữu tình không có tham nhiễm đối với đời. Vì rằng, này các Tỷ-kheo, có vị ngọt ở đời, nên các loài hữu tình có tham nhiễm ở đời. Này các Tỷ-kheo, nếu không có nguy hại ở đời, thời các loài hữu tình không có nhàm chán đối với đời. Vì rằng, này các Tỷ-kheo, có nguy hại ở đời, nên các loài hữu tình có nhàm chán đối với đời. Này các Tỷ-kheo, nếu không có xuất ly ra khỏi đời, thời các loài hữu tình không có xuất ly đối với đời. Vì rằng, này các Tỷ-kheo, có xuất ly đối với đời, nên các loài hữu tình có xuất ly ra khỏi đời.</p><p>Và này các Tỷ-kheo, cho đến khi nào các loài hữu tình chưa như thật giác tri vị ngọt ở đời là vị ngọt, nguy hại là nguy hại, xuất ly là xuất ly, cho đến khi ấy, này các Tỷ-kheo, các loài hữu tình không có thể an trú với tâm thoát ly, không có hệ phược, giải thoát, không bị hạn cuộc khỏi thế giới gồm có Thiên giới, Ma giới, Phạm thiên giới, cùng với quần chúng Sa-môn, Bà-la-môn, chư Thiên và loài Người. Và này các Tỷ-kheo, cho đến khi nào các loài hữu tình đã như thật giác tri vị ngọt ở đời là vị ngọt, nguy hại là nguy hại, xuất ly là xuất ly, cho đến khi ấy, này các Tỷ-kheo, các loài hữu tình có thể an trú với tâm thoát ly, không có hệ phược, giải thoát, không bị hạn cuộc khỏi thế giới gồm có Thiên giới, Ma giới, Phạm thiên giới, cùng với quần chúng Sa-môn, Bà-la-môn, chư Thiên và loài Người.</p><p>Các Sa-môn hay Bà-la-môn nào, này các Tỷ-kheo, không như thật rõ biết là vị ngọt là vị ngọt, nguy hại là nguy hại, xuất ly là xuất ly, các Sa-môn hay Bà-la-môn ấy, này các Tỷ-kheo, đối với Ta không được công nhận là Sa-môn trong các hàng Sa-môn, không được công nhận là các Bà-la-môn trong các hàng Bà-la-môn. Và các Tôn giả ấy, ngay trong hiện tại không có chứng ngộ với thắng trí, chứng đạt và an trú mục đích của Sa-môn hạnh hay mục đích của Bà-la-môn hạnh.</p><p>Các Sa-môn hay Bà-la-môn nào, này các Tỷ-kheo, như thật rõ biết vị ngọt là vị ngọt, nguy hại là nguy hại, xuất ly là xuất ly, các Sa-môn hay Bà-la-môn ấy, này các Tỷ-kheo, đối với Ta được công nhận là Sa-môn trong các hàng Sa-môn, được công nhận là các Bà-la-môn trong các hàng Bà-la-môn. Và các Tôn giả ấy, ngay trong hiện tại sẽ có chứng ngộ với thắng trí, chứng đạt và an trú mục đích của Sa-môn hạnh hay mục đích của Bà-la-môn hạnh.</p><p>---</p><p>&gt; Bộ kinh nầy được Hòa thượng Thích Minh Châu dịch từ tạng Pali sang Việt ngữ năm 1976–1977, và được Viện Phật Học Vạn Hạnh, Sài Gòn, ấn hành năm 1980–1981. Trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được hiệu đính thành 4 tập và tái bản năm 1996, qua số thứ tự 21, 22, 23, và 24.</p><p>&gt; These texts have been used with the kind permission of the webmaster of [http://www.budsas.net/](http://www.budsas.net/)</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>
