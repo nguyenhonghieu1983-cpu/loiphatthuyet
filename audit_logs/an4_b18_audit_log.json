@@ -1,0 +1,365 @@
+{
+  "batch_id": "an4_b18",
+  "phase": "phase5_06",
+  "sutta_range": "an4.98–an4.102",
+  "sutta_titles": [
+    "an4.98: Kinh Tự Lợi (Attahitasutta)",
+    "an4.99: Kinh Học Pháp (Sikkhāpadasutta)",
+    "an4.100: Kinh Potaliya (Potaliyasutta)",
+    "an4.101: Kinh Mây Mưa Thứ Nhất (Paṭhamavalāhakasutta)",
+    "an4.102: Kinh Mây Mưa Thứ Hai (Dutiyavalāhakasutta)"
+  ],
+  "segment_count": 180,
+  "final_sha256": "af1b7d1e7e3ab3b768a7f92d9ad15dde264cc04c5c0b5bcd4b894bd8889df932",
+  "r1_summary": {
+    "total_findings": 14,
+    "by_severity": {
+      "HIGH": 0,
+      "MEDIUM": 2,
+      "LOW": 7,
+      "INFO": 5
+    },
+    "critical_focus": "0 lỗi HIGH; 2 lỗi MEDIUM trong kệ Uddāna an4.100:7.2–7.3 ('chavālātena' R1-02 và 'nisanti' R1-01); 7 tinh chỉnh LOW (sāraṇīyaṁ R1-03, Sikkhāpadasutta R1-04, bhūtaṁ tacchaṁ kālena R1-05, chữ 'này' dư R1-06, ngoặc Pāli thừa R1-07, an4.100:6.2 R1-08, an4.100:6.4 R1-09) cùng 5 ghi nhận INFO (R1-10..R1-14)."
+  },
+  "t2_summary": {
+    "verdict_counts": {
+      "ACCEPTED": 10,
+      "MODIFIED": 1,
+      "REJECTED": 3
+    },
+    "edited_segments_count": 23,
+    "edited_segments": [
+      "an4.99:5.2",
+      "an4.100:1.2",
+      "an4.100:2.3",
+      "an4.100:2.4",
+      "an4.100:2.5",
+      "an4.100:2.6",
+      "an4.100:3.3",
+      "an4.100:3.4",
+      "an4.100:3.5",
+      "an4.100:3.6",
+      "an4.100:3.8",
+      "an4.100:4.3",
+      "an4.100:5.3",
+      "an4.100:6.2",
+      "an4.100:6.4",
+      "an4.100:6.6",
+      "an4.100:7.2",
+      "an4.100:7.3",
+      "an4.100:7.5",
+      "an4.101:1.6",
+      "an4.101:2.8",
+      "an4.102:1.8",
+      "an4.102:5.4"
+    ],
+    "quote_balance": {
+      "double": "10/10",
+      "single": "10/10",
+      "nesting_errors": 0,
+      "by_sutta": {
+        "an4.98": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.99": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.100": {
+          "double": "4/4",
+          "single": "0/0"
+        },
+        "an4.101": {
+          "double": "3/3",
+          "single": "0/0"
+        },
+        "an4.102": {
+          "double": "1/1",
+          "single": "10/10"
+        }
+      }
+    },
+    "hygiene_clean": true,
+    "em_dash_balance": "0/0",
+    "em_dash_note": "0 dấu gạch ngang dài (—) trong toàn bộ bản dịch an4_b18_final.json.",
+    "ms_variants_locked": [
+      "Asuravagga",
+      "Valāhakavagga",
+      "Attahitasutta",
+      "Sikkhāpadasutta",
+      "Potaliyasutta",
+      "Paṭhamavalāhakasutta",
+      "Dutiyavalāhakasutta",
+      "Potaliya",
+      "Gotama",
+      "Anāthapiṇḍika"
+    ]
+  },
+  "known_gate_false_positives": [],
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "seg_id": "an4.100:7.3",
+      "severity": "MEDIUM",
+      "category": "terminology",
+      "verdict": "ACCEPTED",
+      "reason": "Khớp từ điển Pāli–Anh ('nisanti' = '(close) observation; careful attention', liên hệ động từ 'nisāmeti' trong Khippanisantisutta an4.97). Đổi 'Nhận Thức' thành 'Quán Sát' để tránh lẫn sang phạm trù 'saññā' (tưởng) hoặc 'viññāṇa' (thức) và bảo toàn nhịp gọn của kệ Uddāna ('Tham, Quán Sát, Tự Lợi,'). Đồng thời ghi nhận trong philological_notes việc config.py/an4_b17 vẫn giữ nhan đề cũ 'Kinh Nhanh Nhạy Nhận Thức' để đồng bộ ở đợt sau.",
+      "applied_segs": [
+        "an4.100:7.3"
+      ],
+      "final_text": "Tham, Quán Sát, Tự Lợi,"
+    },
+    {
+      "id": "R1-02",
+      "seg_id": "an4.100:7.2",
+      "severity": "MEDIUM",
+      "category": "accuracy",
+      "verdict": "ACCEPTED",
+      "reason": "Hợp từ 'chavālātena' gồm 'chava' (xác chết/giàn thiêu xác) và 'alāta' (thanh củi/đuốc cháy dở, đối ứng 'chavālātaṁ ubhato padittaṁ' tại an4.95:2.1). Đổi 'cùng Que Lửa là thứ năm;' thành 'cùng Củi Thiêu Xác là thứ năm;' để khôi phục nét nghĩa 'chava' cốt lõi và giữ nhịp 7 tiếng trang nghiêm trong kệ Uddāna. Ghi nhận trong philological_notes tên khóa cũ 'Kinh Que Lửa' ở config.py (an4.95) để đồng bộ sau.",
+      "applied_segs": [
+        "an4.100:7.2"
+      ],
+      "final_text": "cùng Củi Thiêu Xác là thứ năm;"
+    },
+    {
+      "id": "R1-03",
+      "seg_id": "an4.100:1.2",
+      "severity": "LOW",
+      "category": "accuracy",
+      "verdict": "ACCEPTED",
+      "reason": "Khớp đa số tuyệt đối trong canonical_tm.json (138 tiền lệ 'đáng ghi nhớ' cho 'sāraṇīyaṁ' so với 14 'xã giao') và sát từ nguyên căn √sar (đáng ghi nhớ, làm nhớ nghĩ nhau thân ái). Loại bỏ sắc thái hình thức hiện đại 'xã giao' và sự lặp 'chào hỏi, thăm hỏi'.",
+      "applied_segs": [
+        "an4.100:1.2"
+      ],
+      "final_text": "Sau khi trao đổi những lời chào hỏi thân hữu, đáng ghi nhớ, vị ấy ngồi xuống một bên. Khi du sĩ Potaliya đã ngồi xuống một bên, Thế Tôn nói với vị ấy:"
+    },
+    {
+      "id": "R1-04",
+      "seg_id": "an4.99:0.3",
+      "severity": "LOW",
+      "category": "terminology",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên nhan đề kinh đã khóa cứng trong config.py (an4.99 → 'Kinh Học Pháp') và đồng bộ 'Học Pháp' ở dòng kệ Uddāna an4.100:7.4 ('sikkhā'). Ghi nhận phân biệt từ nguyên 'sikkhāpada' ('sikkhā' + 'pada', sát nghĩa học xứ/học giới/giới điều, không có thành tố 'dhamma') vào philological_notes để ban biên tập cân nhắc đồng bộ toàn cục (kể cả iti46) ở đợt rà soát cấu hình sau.",
+      "applied_segs": [],
+      "final_text": "Kinh Học Pháp"
+    },
+    {
+      "id": "R1-05",
+      "seg_id": "an4.100:2.3",
+      "severity": "LOW",
+      "category": "style",
+      "verdict": "ACCEPTED",
+      "reason": "Trong canonical_tm.json có 0 tiền lệ dùng 'sự kiện' cho 'bhūtaṁ tacchaṁ' (so với 13 'chân thật' và 10 'sự thật'). Từ 'sự kiện' mang hơi hướng báo chí hiện đại; đổi đồng bộ cả 22 lượt xuất hiện trong 11 đoạn (an4.100:2.3–2.6, 3.3–3.6, 3.8, 4.3, 5.3) thành 'có thật, chân thật, đúng thời', phân biệt rõ 'bhūta' (có thật) và 'taccha' (chân thật).",
+      "applied_segs": [
+        "an4.100:2.3",
+        "an4.100:2.4",
+        "an4.100:2.5",
+        "an4.100:2.6",
+        "an4.100:3.3",
+        "an4.100:3.4",
+        "an4.100:3.5",
+        "an4.100:3.6",
+        "an4.100:3.8",
+        "an4.100:4.3",
+        "an4.100:5.3"
+      ],
+      "final_text": "Ở đây, này Potaliya, có một hạng người nói lời chê trách đối với người đáng bị chê trách, có thật, chân thật, đúng thời; nhưng không nói lời khen ngợi đối với người đáng được khen ngợi, có thật, chân thật, đúng thời."
+    },
+    {
+      "id": "R1-06",
+      "seg_id": "an4.101:2.8",
+      "severity": "LOW",
+      "category": "accuracy",
+      "verdict": "ACCEPTED",
+      "reason": "Nguyên bản Pāli MS ở cả an4.101:2.8 và an4.102:1.8 đều là 'cattāro valāhakūpamā puggalā' (không có đại từ 'ime'). Bỏ chữ 'này' dư giúp bám sát MS và tránh đọc nhầm 'này' bổ nghĩa cho 'mây mưa' thay vì 'bốn hạng người'.",
+      "applied_segs": [
+        "an4.101:2.8",
+        "an4.102:1.8"
+      ],
+      "final_text": "Cũng vậy, này các Tỷ-kheo, có bốn hạng người ví như mây mưa hiện hữu, có mặt ở đời."
+    },
+    {
+      "id": "R1-07",
+      "seg_id": "an4.100:6.6",
+      "severity": "LOW",
+      "category": "consistency",
+      "verdict": "ACCEPTED",
+      "reason": "Bỏ chú thích Pāli trong ngoặc đơn ở cả an4.100:6.6 và an4.100:7.5 để đồng bộ với dòng tiêu đề phẩm :0.2 ('10. Phẩm A-tu-la') và tiền lệ các phẩm đã chốt của AN 4 (an4.20:4.8, an4.30:9.6, an4.50:12.6), vì bản song ngữ đã hiển thị nguyên văn Pāli đối chiếu 1–1.",
+      "applied_segs": [
+        "an4.100:6.6",
+        "an4.100:7.5"
+      ],
+      "final_text": "Phẩm A-tu-la là phẩm thứ năm. / Phần năm mươi thứ hai hoàn tất."
+    },
+    {
+      "id": "R1-08",
+      "seg_id": "an4.100:6.2",
+      "severity": "LOW",
+      "category": "accuracy",
+      "verdict": "ACCEPTED",
+      "reason": "Áp dụng cả ba tinh chỉnh bám sát MS và đa số TM: 'dhammo' → 'Pháp' (khớp 12 tiền lệ 'Pháp' không kèm 'Chánh' so với 10 'Chánh pháp', đồng bộ an4.100:6.3 và an4.102:2.2); 'mūḷhassa' → 'người lạc hướng' (7 tiền lệ 'người lạc' so với 3 'kẻ lạc', giọng văn trung hòa hơn); và 'telapajjotaṁ dhāreyya' → 'cầm đèn dầu trong bóng tối' (bỏ chữ 'chiếu sáng' mở rộng nhẹ).",
+      "applied_segs": [
+        "an4.100:6.2"
+      ],
+      "final_text": "Thưa Tôn giả Gotama, cũng như người dựng thẳng lại những gì bị úp ngược, phơi bày ra những gì bị che kín, chỉ đường cho người lạc hướng, hay cầm đèn dầu trong bóng tối để những người có mắt có thể nhìn thấy các sắc; cũng vậy, Pháp đã được Tôn giả Gotama dùng nhiều phương tiện trình bày sáng tỏ."
+    },
+    {
+      "id": "R1-09",
+      "seg_id": "an4.100:6.4",
+      "severity": "LOW",
+      "category": "consistency",
+      "verdict": "MODIFIED",
+      "reason": "Chấp nhận thống nhất thuật ngữ 'saraṇaṁ' thành 'quy y' khớp an4.100:6.3 và đa số TM (11 'quy y' so với 7 'quy ngưỡng'). Đồng thời điều chỉnh cú pháp từ 'từ hôm nay cho đến trọn đời xin quy y' sang 'đã quy y từ hôm nay cho đến trọn đời' để phản ánh chuẩn xác phân từ quá khứ 'gataṁ' (sau khi Potaliya đã tuyên đọc lời quy y 'gacchāmi' ở 6.3) và khớp tiền lệ TM.",
+      "applied_segs": [
+        "an4.100:6.4"
+      ],
+      "final_text": "Kính mong Tôn giả Gotama ghi nhận con là người cận sự nam, đã quy y từ hôm nay cho đến trọn đời.”"
+    },
+    {
+      "id": "R1-10",
+      "seg_id": "an4.101:1.6",
+      "severity": "INFO",
+      "category": "consistency",
+      "verdict": "ACCEPTED",
+      "reason": "Khớp đa số tiền lệ trong canonical_tm.json (10 tiền lệ 'nói như sau' so với 7 'thuyết giảng như sau'), sát động từ gốc 'avoca' (nói/bảo) và đồng bộ với cách dịch 'etadavoca' tại an4.100:1.2.",
+      "applied_segs": [
+        "an4.101:1.6"
+      ],
+      "final_text": "Thế Tôn nói như sau:"
+    },
+    {
+      "id": "R1-11",
+      "seg_id": "an4.101:3.5",
+      "severity": "INFO",
+      "category": "style",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên 'giống như ví dụ ấy.' tại cả 8 đoạn (an4.101:3.5, 4.5, 5.5, 6.5 và an4.102:2.7, 3.7, 4.7, 5.7) theo đa số rõ rệt trong canonical_tm.json (11 tiền lệ 'ví dụ ấy' so với 2 'giống như vậy'); đồng thời hợp từ 'tathūpama' ('tathā' + 'upamā') vốn mang thành tố 'upamā' (ví dụ/phép dụ), hô ứng mạch lạc với 'Ví như' ('seyyathāpi') ở câu liền trước.",
+      "applied_segs": [],
+      "final_text": "này các Tỷ-kheo, Ta nói hạng người này giống như ví dụ ấy."
+    },
+    {
+      "id": "R1-12",
+      "seg_id": "an4.102:5.4",
+      "severity": "INFO",
+      "category": "consistency",
+      "verdict": "ACCEPTED",
+      "reason": "Nguyên bản Pāli MS mở đầu bằng 'So' (không có liên từ 'ca'); bỏ chữ 'Và' đầu câu giúp bám sát MS và khôi phục đối xứng tuyệt đối với an4.102:2.4, 3.4, 4.4.",
+      "applied_segs": [
+        "an4.102:5.4"
+      ],
+      "final_text": "Người ấy như thật rõ biết: ‘Đây là khổ’ … như thật rõ biết: ‘Đây là con đường đưa đến khổ diệt’."
+    },
+    {
+      "id": "R1-13",
+      "seg_id": "an4.99:5.2",
+      "severity": "INFO",
+      "category": "accuracy",
+      "verdict": "ACCEPTED",
+      "reason": "Diễn đạt chuẩn xác cặp liên từ song hành 'attanā ca ... parañca ...' bằng 'vừa ... vừa ...', thống nhất hoàn toàn với an4.100:2.6 và an4.101:2.6 cũng như cụm 'cả lợi mình lẫn lợi người' tại an4.99:5.1, 5.3.",
+      "applied_segs": [
+        "an4.99:5.2"
+      ],
+      "final_text": "Ở đây, này các Tỷ-kheo, có một hạng người vừa tự mình từ bỏ sát sinh, vừa khích lệ người khác từ bỏ sát sinh … vừa tự mình từ bỏ rượu nấu, rượu men và các chất say gây phóng dật, vừa khích lệ người khác từ bỏ rượu nấu, rượu men và các chất say gây phóng dật."
+    },
+    {
+      "id": "R1-14",
+      "seg_id": "an4.101:1.2",
+      "severity": "INFO",
+      "category": "terminology",
+      "verdict": "REJECTED",
+      "reason": "Không thay đổi trong lô này: giữ nguyên 'Anāthapiṇḍika' đủ dấu phụ Pāli theo Hiến pháp v1.1.0-LOCKED (chưa có trong bảng familiar_vietnamese_canonical) và đa số áp đảo trong canonical_tm.json (36 tiền lệ 'Anāthapiṇḍika' so với 9 'Cấp Cô Độc'), đồng bộ an4_b13 (I-01). Ghi nhận đề xuất 'Cấp Cô Độc' vào philological_notes cho đợt cập nhật từ điển sau.",
+      "applied_segs": [],
+      "final_text": "Một thời, Thế Tôn trú tại Xá-vệ, ở Kỳ Viên, khu vườn của ông Anāthapiṇḍika."
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "an4.98:0.2–0.3; an4.99:0.2–0.3; an4.100:0.2–0.3; an4.101:0.2–0.3; an4.102:0.2–0.3",
+      "term": "10. Asuravagga / 11. Valāhakavagga / Sikkhāpadasutta",
+      "note": "Đồng bộ 100% tên phẩm :0.2 theo config.py: '10. Phẩm A-tu-la' (an4.98–100) và '11. Phẩm Mây Mưa' (an4.101–102), cùng toàn bộ nhan đề kinh khóa config.py ('Kinh Tự Lợi', 'Kinh Học Pháp', 'Kinh Potaliya', 'Kinh Mây Mưa Thứ Nhất', 'Kinh Mây Mưa Thứ Hai'). Ghi nhận riêng sắc thái từ nguyên 'sikkhāpada' ('sikkhā' + 'pada', học xứ/học giới/giới điều, không có 'dhamma') để ban biên tập cân nhắc khi rà soát toàn bộ bảng tên kinh ở phiên bản cấu hình sau (kể cả iti46) (R1-04)."
+    },
+    {
+      "seg_id": "an4.98:1.5; an4.99:2.5–2.6, 3.6, 4.2, 5.2",
+      "term": "nevattahitāya ... no parahitāya / musāvādā / surāmerayamajjapamādaṭṭhānā / attanā ca ... parañca",
+      "note": "Bảo toàn cấu trúc phủ định kép 'neva ... no ...' ở an4.98–99, khôi phục giới nói dối (an4.99:2.5) và diễn giải đầy đủ 'surāmerayamajjapamādaṭṭhānā' (rượu nấu, rượu men và các chất say gây phóng dật) bị lược/rút gọn ở bản HTMC đối chiếu, đồng thời chuẩn hóa chính tả toàn dân 'sinh' thay 'sanh'. Nâng cấp cấu trúc song hành 'attanā ca ... parañca ...' tại an4.99:5.2 thành 'vừa tự mình ..., vừa khích lệ người khác ...' cho đồng bộ với an4.100:2.6 và an4.101:2.6 (R1-13)."
+    },
+    {
+      "seg_id": "an4.100:1.2",
+      "term": "sammodanīyaṁ kathaṁ sāraṇīyaṁ vītisāretvā",
+      "note": "Từ 'sāraṇīya' (căn √sar = nhớ lại) chỉ những lời nói đáng ghi nhớ, gây niệm tưởng thân ái giữa đôi bên, không mang nghĩa 'xã giao' hình thức hiện đại. Đã hiệu đính theo đúng đa số tuyệt đối trong canonical_tm.json (138 tiền lệ 'đáng ghi nhớ' so với 14 'xã giao'), khử luôn lặp ý 'chào hỏi, thăm hỏi' (R1-03)."
+    },
+    {
+      "seg_id": "an4.100:2.3–2.6, 3.3–3.6, 3.8, 4.3, 5.3",
+      "term": "avaṇṇārahassa / vaṇṇārahassa / bhūtaṁ tacchaṁ kālena",
+      "note": "Khắc phục lỗi gọi nhầm đối tượng 'này các Tỷ-kheo' thành 'này Potaliya' trong bản HTMC đối chiếu và giữ đúng thứ tự MS (avaṇṇa trước vaṇṇa tại 2.5 và 3.8, khác bản EN Sujato đảo thứ tự). Đồng bộ cả 22 lượt 'bhūtaṁ tacchaṁ kālena' thành 'có thật, chân thật, đúng thời' thay cho từ 'sự kiện' (0 tiền lệ TM, sắc thái báo chí), tách bạch 'bhūta' (có thật, đã xảy ra) với 'taccha' (chân thật, xác thực) (R1-05)."
+    },
+    {
+      "seg_id": "an4.100:3.11, 4.6, 5.6",
+      "term": "Abhikkantā hesā / tattha tattha kālaññutā",
+      "note": "Phân tích chuẩn sandhi 'hesā' = 'hi + esā' (vì đây là..., tránh lỗi tự điển tra nhầm danh từ đồng âm 'hesā' = tiếng ngựa hí), đồng bộ căn từ 'abhikkantā' ('ưu việt') với 'abhikkantataro' ('ưu việt hơn') ở 2.8/3.9/4.4/5.4, và diễn đạt tự nhiên thành ngữ 'tattha tattha kālaññutā' ('sự biết đúng thời trong từng trường hợp'). Bảo toàn cấu trúc MS tại 4.4 (không thêm đại từ 'tôi cho là') và ghi nhận sự vắng mặt của 'hoti' trong MS tại 5.3."
+    },
+    {
+      "seg_id": "an4.100:6.2–6.4",
+      "term": "dhammo pakāsito / mūḷhassa / telapajjotaṁ dhāreyya / saraṇaṁ gataṁ",
+      "note": "Chỉnh cả ba chi tiết ở an4.100:6.2 theo MS và TM ('dhammo' → 'Pháp' thay 'Chánh pháp', 12 vs 10 TM; 'mūḷhassa' → 'người lạc hướng' thay 'kẻ lạc hướng', 7 vs 3 TM; 'telapajjotaṁ dhāreyya' → 'cầm đèn dầu trong bóng tối') (R1-08). Tại 6.4, thống nhất 'saraṇaṁ' thành 'quy y' khớp 6.3 (11 vs 7 TM) và diễn rõ phân từ quá khứ 'gataṁ' thành 'đã quy y từ hôm nay cho đến trọn đời' (R1-09)."
+    },
+    {
+      "seg_id": "an4.100:6.6, 7.1–7.5",
+      "term": "Uddāna: chavālātena / nisanti / Dutiyo paṇṇāsako samatto",
+      "note": "Bỏ ngoặc đơn Pāli thừa '(Asuravagga)' ở 6.6 và '(Dutiyo paṇṇāsako)' ở 7.5 cho khớp :0.2 và các kết phẩm đã chốt trong AN 4 (an4.20:4.8, 30:9.6, 50:12.6) (R1-07). Trong kệ Uddāna (bị HTMC lược toàn bộ), khôi phục cả hai nét nghĩa gốc bị mờ: (1) 'chavālātena' = 'chava' (thiêu xác/bãi thiêu) + 'alāta' (củi/đuốc cháy dở) → 'Củi Thiêu Xác' thay 'Que Lửa' (R1-02); (2) 'nisanti' = sự quán sát kỹ, suy xét cẩn trọng (khớp từ điển '(close) observation; careful attention' và kinh Khippanisantisutta an4.97) → 'Quán Sát' thay 'Nhận Thức' để tránh nhầm với 'saññā'/'viññāṇa' (R1-01). Đề nghị ban biên tập rà soát đồng bộ nhan đề cũ trong config.py/an4_b17 ('Kinh Que Lửa' an4.95, 'Kinh Nhanh Nhạy Nhận Thức' an4.97) ở đợt cập nhật kế tiếp."
+    },
+    {
+      "seg_id": "an4.101:1.2, 1.6, 2.8; an4.102:1.8",
+      "term": "Anāthapiṇḍika / etadavoca / cattāro valāhakūpamā puggalā",
+      "note": "Giữ 'Anāthapiṇḍika' đủ dấu phụ Pāli MS theo Hiến pháp v1.1.0-LOCKED (36 tiền lệ TM so với 9 'Cấp Cô Độc'), đồng thời ghi nhận đề xuất xem xét 'Cấp Cô Độc' cho phiên bản từ điển sau (R1-14). Đổi 'etadavoca' tại an4.101:1.6 thành 'Thế Tôn nói như sau:' (10 vs 7 TM, đồng bộ an4.100:1.2) (R1-10) và bỏ chữ 'này' dư ở an4.101:2.8, an4.102:1.8 vì MS không có 'ime' (R1-06)."
+    },
+    {
+      "seg_id": "an4.101:3.5–6.5; an4.102:2.3–5.7",
+      "term": "kattā / tathūpamāhaṁ / cửu phần giáo pháp / So ‘idaṁ dukkhan’ti",
+      "note": "Khóa mẫu đối xứng 'Có sấm, không mưa ...' làm khung chuẩn Phẩm 11 và phân tích đúng 'kattā' là danh từ tác nhân ('người làm', đối ứng 'bhāsitā'). Bảo toàn 'giống như ví dụ ấy.' cho 'tathūpamāhaṁ' tại cả 8 đoạn theo đa số 11/2 trong canonical_tm.json và thành tố 'upamā' (R1-11). Áp dụng nguyên văn TM cho cửu phần giáo pháp (an4.102:2.3–5.3, sửa 'Bổn sanh' và lỗi mã U+00D0 'Ðây → Đây'), và bỏ chữ 'Và' dư đầu câu tại an4.102:5.4 cho khớp MS 'So' và đối xứng 2.4–4.4 (R1-12)."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an4.99:5.2",
+      "update": "Đổi 'tự mình ..., và ...' → 'vừa tự mình ..., vừa ...' khớp cặp song hành 'attanā ca ... parañca ...' (R1-13 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.100:1.2",
+      "update": "Sửa 'chào hỏi, thăm hỏi xã giao thân tình' → 'chào hỏi thân hữu, đáng ghi nhớ' (138 tiền lệ TM cho 'sāraṇīyaṁ') (R1-03 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.100:2.3–2.6, 3.3–3.6, 3.8, 4.3, 5.3",
+      "update": "Đổi đồng bộ cả 22 lượt 'đúng sự kiện, đúng sự thật, đúng thời' → 'có thật, chân thật, đúng thời' (R1-05 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.100:6.2",
+      "update": "Sửa 'kẻ lạc hướng' → 'người lạc hướng', 'cầm đèn dầu chiếu sáng' → 'cầm đèn dầu', và 'Chánh pháp' → 'Pháp' (R1-08 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.100:6.4",
+      "update": "Đổi 'từ hôm nay cho đến trọn đời xin quy ngưỡng.' → 'đã quy y từ hôm nay cho đến trọn đời.' (R1-09 MODIFIED)."
+    },
+    {
+      "seg_id": "an4.100:6.6, 7.5",
+      "update": "Bỏ chú thích Pāli trong ngoặc đơn: 'Phẩm A-tu-la là phẩm thứ năm.' và 'Phần năm mươi thứ hai hoàn tất.' (R1-07 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.100:7.2, 7.3",
+      "update": "Hiệu đính 2 lỗi MEDIUM trong Uddāna: 'cùng Que Lửa là thứ năm;' → 'cùng Củi Thiêu Xác là thứ năm;' (R1-02 ACCEPTED) và 'Tham, Nhận Thức, Tự Lợi,' → 'Tham, Quán Sát, Tự Lợi,' (R1-01 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.101:1.6",
+      "update": "Đổi 'Thế Tôn thuyết giảng như sau:' → 'Thế Tôn nói như sau:' (10 vs 7 TM, sát 'avoca') (R1-10 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.101:2.8; an4.102:1.8",
+      "update": "Bỏ chữ 'này' dư ('ví như mây mưa này' → 'ví như mây mưa') theo đúng MS không có 'ime' (R1-06 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.102:5.4",
+      "update": "Bỏ chữ 'Và' dư đầu câu ('Và người ấy' → 'Người ấy') khớp MS 'So' và đối xứng 2.4–4.4 (R1-12 ACCEPTED)."
+    }
+  ]
+}

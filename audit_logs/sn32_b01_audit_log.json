@@ -1,0 +1,295 @@
+{
+  "batch_id": "sn32_b01",
+  "phase": "phase4_12",
+  "uids": [
+    "sn32.1",
+    "sn32.2",
+    "sn32.3-12",
+    "sn32.13-52",
+    "sn32.53",
+    "sn32.54",
+    "sn32.55",
+    "sn32.56",
+    "sn32.57"
+  ],
+  "glossary_version": "1.1.0-LOCKED",
+  "summary_counts": {
+    "segments_total": 126,
+    "segments_modified_from_t1": 6,
+    "r1_total": 9,
+    "r1_accepted": 2,
+    "r1_modified": 4,
+    "r1_rejected": 3,
+    "r1_high": 0,
+    "r1_medium": 3,
+    "r1_low": 6,
+    "gate1_warnings_total": 0,
+    "philological_notes_count": 10,
+    "diff_notes_updates_count": 9,
+    "quote_diff_all_9_articles": "0/0",
+    "em_dash_sn32_1_1_9_preserved": true
+  },
+  "cross_batch_sync_needed": [
+    {
+      "target": "Trình đóng gói r1_blind_packet (upstream html_tpl.json)",
+      "issue": "sn32.56:1.8 ('Chappaññāsamaṁ.') mang khuôn '{}</p></article>' trong html_tpl.json của Bilara (thiếu thẻ <p class='endsutta'>), khiến nhãn tự động trong r1_blind_packet bị gắn [VĂN] thay vì [KẾT].",
+      "recommendation": "Khi nâng cấp bộ tạo gói r1_blind_packet, thêm kiểm tra regex kết thúc thứ tự bài kinh (…samaṁ. / Paṭhamaṁ. / Dutiyaṁ.) để gắn đúng [KẾT] ngay cả khi html_tpl.json thiếu class endsutta; không sửa ngược gói mù R1 đã khóa."
+    },
+    {
+      "target": "config.py (dòng 4669–4670; đồng bộ chuỗi dānūpakāra SN 29–32)",
+      "issue": "R1-04 và R1-05 lưu ý cụm 'Tái Sinh Vào' trong tiêu đề dānūpakāra không hiện trực tiếp trên mặt chữ từ ghép Pāli; hiện SN 29, SN 30 và SN 32 đều thống nhất dùng 'Tái Sinh Vào', còn SN 31 (dòng 4665–4666) dùng 'Tái Sinh Về'.",
+      "recommendation": "Giữ nguyên v1.1 và config.py hiện hành cho toàn chuỗi SN 29–32; nếu sau này mở đợt rà soát tiêu đề gộp, cần đồng bộ đồng loạt cả 4 tương ưng."
+    }
+  ],
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "source": "R1",
+      "seg_id": "sn32.3-12:1.9",
+      "severity": "MEDIUM",
+      "category": "peyyala_clarity",
+      "decision": "MODIFIED",
+      "before": "Người ấy bố thí thức ăn …",
+      "after": "Người ấy bố thí thức ăn …",
+      "rationale": "Chấp thuận yêu cầu giải thích rõ phép lược …pe… cho người đọc, nhưng bác bỏ tùy chọn chêm '… [lược] …' vào lời thoại chánh kinh. Theo Hiến pháp v1.1.0-LOCKED (anti_ai_rules #3), quy tắc phase4_11 và chuẩn thống nhất xuyên suốt SN 22–24, SN 29–31, SN 33–34, chính văn dùng dấu lược thuần Việt '…' không kèm ngoặc chú giải. Toàn bộ 10 vật bố thí trợ duyên (dānūpakāra) được trình bày đầy đủ tại philological_notes."
+    },
+    {
+      "id": "R1-02",
+      "source": "R1",
+      "seg_id": "sn32.13-52:1.3",
+      "also_applied_to": [
+        "sn32.13-52:1.4",
+        "sn32.13-52:1.5"
+      ],
+      "severity": "MEDIUM",
+      "category": "peyyala_clarity",
+      "decision": "MODIFIED",
+      "before": "với chư Thiên mây nóng … | với chư Thiên mây đen … | với chư Thiên mây gió …",
+      "after": "với chư Thiên mây nóng … | với chư Thiên mây đen … | với chư Thiên mây gió …",
+      "rationale": "Tương tự R1-01: chấp thuận bổ sung chú thích biên tập ngoài chính văn để làm rõ phép lược gom 4 nhóm chư Thiên × 10 vật dānūpakāra = 40 bài kinh (mây nóng sn32.13–22, mây đen sn32.23–32, mây gió sn32.33–42, mây mưa sn32.43–52), đồng thời bác bỏ tùy chọn chêm '[lược]' vào lời thoại. Giữ nguyên '…' thuần Việt khớp 1-1 với ba ký hiệu …pe… trong nguyên bản Mahāsaṅgīti (sn32.13-52:1.3, 1.4, 1.5)."
+    },
+    {
+      "id": "R1-03",
+      "source": "R1",
+      "seg_id": "sn32.13-52:1.12",
+      "severity": "MEDIUM",
+      "category": "peyyala_clarity",
+      "decision": "MODIFIED",
+      "before": "Người ấy bố thí thức ăn …",
+      "after": "Người ấy bố thí thức ăn …",
+      "rationale": "Tương tự R1-01: giữ nguyên dấu lược thuần Việt '…' trong chính văn (không chêm '[lược]') theo quy tắc phase4_11 và tiền lệ sn29–31; dẫn chiếu đầy đủ danh sách 10 vật dānūpakāra lặp lại cho cả 4 nhóm chư Thiên trong khối 40 bài tại philological_notes."
+    },
+    {
+      "id": "R1-04",
+      "source": "R1",
+      "seg_id": "sn32.3-12:0.3",
+      "severity": "LOW",
+      "category": "minor_addition",
+      "decision": "REJECTED",
+      "before": "Mười Bài Kinh Bố Thí Trợ Duyên Tái Sinh Vào Chư Thiên Mây Lạnh (Sītavalāhakadānūpakārasuttadasaka)",
+      "after": "Mười Bài Kinh Bố Thí Trợ Duyên Tái Sinh Vào Chư Thiên Mây Lạnh (Sītavalāhakadānūpakārasuttadasaka)",
+      "rationale": "Bác bỏ đề xuất đổi 'Tái Sinh Vào' thành 'Về': trong khuôn mẫu tiêu đề dānūpakāra đã khóa tại config.py (dòng 4653–4654, 4659–4660, 4669–4670) và đã nghiệm thu tại sn29.11-20:0.3, sn29.21-50:0.3, sn30.7-16:0.3, sn30.17-46:0.3, cụm 'Tái Sinh Vào' được chủ động chốt để khử mơ hồ nghĩa ('bố thí trợ duyên cho' dễ hiểu nhầm thành đối tượng nhận thí) và phản ánh trực tiếp động từ sahabyataṁ upapajjati trong bài kinh. Dùng 'Về' làm mờ quan hệ nhân quả ấy. Phần giải thích từ ghép Pāli gốc được ghi minh bạch tại philological_notes."
+    },
+    {
+      "id": "R1-05",
+      "source": "R1",
+      "seg_id": "sn32.13-52:0.3",
+      "severity": "LOW",
+      "category": "minor_addition",
+      "decision": "REJECTED",
+      "before": "Các Bài Kinh Bố Thí Trợ Duyên Tái Sinh Vào Chư Thiên Mây Nóng v.v. (Uṇhavalāhakadānūpakārasutta)",
+      "after": "Các Bài Kinh Bố Thí Trợ Duyên Tái Sinh Vào Chư Thiên Mây Nóng v.v. (Uṇhavalāhakadānūpakārasutta)",
+      "rationale": "Bác bỏ đồng bộ với R1-04: giữ nguyên khớp 100% config.py dòng 4670 và tiêu đề song hành sn30.17-46:0.3 ('Các Bài Kinh Bố Thí Trợ Duyên Tái Sinh Vào Loài Thai Sinh v.v.'). Ghi rõ trong philological_notes rằng nguyên danh Pāli số ít Uṇhavalāhakadānūpakārasutta không chứa mặt chữ 'Tái Sinh Vào' hay 'v.v.', còn bản Việt phản ánh chính xác phạm vi gộp 40 bài sn32.13–52."
+    },
+    {
+      "id": "R1-06",
+      "source": "R1",
+      "seg_id": "sn32.57:2.4",
+      "severity": "LOW",
+      "category": "uddana_parallelism",
+      "decision": "ACCEPTED",
+      "before": "cùng Chư Thiên Mây Gió và Mây Mưa.",
+      "after": "cùng Mây Gió và Mây Mưa.",
+      "rationale": "Chấp thuận hoàn toàn phương án gọn của R1: câu kệ gốc vātavassavalāhakāti không có từ devā ('Chư Thiên'). Lược bỏ 'Chư Thiên' thừa vừa bám sát từ nguyên Pāli, vừa giúp câu kệ sn32.57:2.4 cân đối nhịp điệu với sn32.57:2.3 ('Lạnh, Nóng và Mây Đen,') và giữ chữ 'cùng' viết thường khớp khuôn kệ uddāna sn29.21-50:4.3 ('cùng bốn bài kinh Nghe,'). Phép cộng số học uddāna (1 + 1 + 50 + 5 = 57) chuẩn xác 100%."
+    },
+    {
+      "id": "R1-07",
+      "source": "R1",
+      "seg_id": "sn32.53:1.6",
+      "also_applied_to": [
+        "sn32.54:1.6",
+        "sn32.55:1.6",
+        "sn32.56:1.6",
+        "sn32.57:1.6"
+      ],
+      "severity": "LOW",
+      "category": "register_consistency",
+      "decision": "MODIFIED",
+      "before": "‘Hay là chúng ta hãy sống trong niềm vui thích riêng của mình?’ Rồi tùy theo tâm nguyện ấy của họ, trời lạnh.",
+      "after": "‘Hay là chúng ta hãy sống trong niềm vui thích riêng của mình?’ thì tùy theo tâm nguyện đó của các vị ấy, trời lạnh.",
+      "rationale": "Chấp thuận chẩn đoán cú pháp và ngữ vực của R1 trên cả 5 bài sn32.53–57: nối liền câu tương quan yadā … tesaṁ taṁ … bằng liên từ 'thì' (bỏ dấu chấm và chữ 'Rồi' thêm ngoài Pāli; khớp tiền lệ kho SN đã khóa là 12 lượt '’ thì' so với 0 lượt '’ Rồi'), đồng thời nâng đại từ 'của họ' thành 'của các vị ấy' cho trang nghiêm đồng bộ với 'chư Thiên ấy' ở 1.5. Tinh chỉnh nhẹ 'tâm nguyện ấy của các vị ấy' thành 'tâm nguyện đó của các vị ấy' (giữ đủ taṁ và tesaṁ 1-1) để tránh lặp chữ 'ấy' sát nhau."
+    },
+    {
+      "id": "R1-08",
+      "source": "R1",
+      "seg_id": "sn32.1:1.2",
+      "severity": "LOW",
+      "category": "register_consistency",
+      "decision": "REJECTED",
+      "before": "“Này các Tỷ-kheo, Ta sẽ thuyết cho các ông về chư Thiên nhóm Mây.",
+      "after": "“Này các Tỷ-kheo, Ta sẽ thuyết cho các ông về chư Thiên nhóm Mây.",
+      "rationale": "Bác bỏ thay đổi: cách xưng hô 'cho các ông' đúng đại từ vo, giữ trọn truyền thống Việt dịch Nikāya của cố HT. Thích Minh Châu và là chuẩn áp đảo trong các lô đã khóa của dự án (toàn bộ SN final: 29 lượt 'cho các ông' vs 14 'cho các vị' vs 0 'cho các thầy'; riêng SN 2x: 168 'các ông' vs 85 'các vị' vs 0 'các thầy'; DN: 39:9:1; MN: 69:31:2; và câu mở song song sn31.1:1.3 dùng 'cho các ông')."
+    },
+    {
+      "id": "R1-09",
+      "source": "R1",
+      "seg_id": "sn32.56:1.8",
+      "severity": "LOW",
+      "category": "metadata_tag",
+      "decision": "ACCEPTED",
+      "before": "[VĂN] Chappaññāsamaṁ. -> Bài thứ năm mươi sáu.",
+      "after": "[KẾT] (ghi nhận ở cross_batch_sync_needed; giữ nguyên văn bản dịch và gói mù R1)",
+      "rationale": "Chấp thuận phát hiện siêu dữ liệu của R1: đối chiếu html_tpl.json phát hiện đúng nguyên nhân gốc từ thượng nguồn Bilara là phân đoạn sn32.56:1.8 dùng mẫu '{}</p></article>' (thiếu <p class='endsutta'>), khiến trình đóng gói r1_blind_packet gắn nhãn [VĂN] thay vì [KẾT] như 8 câu kết thứ tự còn lại. Không sửa văn bản dịch (đã đúng) và không sửa ngược gói mù R1 bất biến; ghi nhận đề xuất khắc phục bộ tạo gói vào cross_batch_sync_needed."
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "sn32.1:1.7; sn32.13-52:1.4; sn32.55:0.3, 1.3–1.7; sn32.57:2.3",
+      "pali": "abbhavalāhakā devā / abbhavalāhakasutta / yenekadā abbhaṁ hotī”ti",
+      "note": "Hiệu đính từ nguyên trọng yếu của cả tương ưng: Pāli 'abbha' (Skt. abhra) nghĩa là mây/mây đen che phủ bầu trời, KHÔNG phải sấm sét (lỗi từ bản dịch cũ HT. Thích Minh Châu: 'Trời Sấm' / 'mây sấm', và khác lối diễn ý 'stormy thunderclouds' của Bhikkhu Sujato). Xuyên suốt sn32.1:1.7, sn32.13-52:1.4, sn32.55:0.3/1.3/1.4/1.6/1.7 và kệ uddāna sn32.57:2.3 đều khóa nhất quán thành 'mây đen' / 'chư Thiên mây đen' / 'trời nổi mây đen'."
+    },
+    {
+      "seg_id": "sn32.1:1.2–1.10; sn32.57:1.3, 1.6–1.7",
+      "pali": "valāhakakāyikā devā (sīta-, uṇha-, abbha-, vāta-, vassa-); yenekadā devo vassatī”ti",
+      "note": "Năm tiểu nhóm thuộc chư Thiên nhóm Mây (-kāyikā devā; tránh thêm chữ 'thần' như 'thần mây' ở bản cũ vì devā ≠ thần): (1) sītavalāhakā = chư Thiên mây lạnh, (2) uṇhavalāhakā = chư Thiên mây nóng, (3) abbhavalāhakā = chư Thiên mây đen, (4) vātavalāhakā = chư Thiên mây gió, (5) vassavalāhakā = chư Thiên mây mưa. Riêng thành ngữ 'devo vassati' tại sn32.57:1.3/1.6/1.7 (nghĩa đen 'trời/vị thần mưa đổ mưa') được dịch tự nhiên thành 'trời mưa'."
+    },
+    {
+      "seg_id": "sn32.3-12:1.9–1.10; sn32.13-52:1.12–1.13",
+      "pali": "So annaṁ deti …pe… padīpeyyaṁ deti.",
+      "note": "Giải trình phép lược 10 vật bố thí trợ duyên (dānūpakāra) theo R1-01 và R1-03: nguyên bản Bilara Mahāsaṅgīti chỉ nêu vật thứ nhất (annaṁ = thức ăn) và vật thứ mười (padīpeyyaṁ = đèn đuốc), lược 8 vật giữa bằng …pe…. Đối chiếu song bản trọn vẹn tại sn29.11-20:2.6–2.17, sn30.7-16:1.9–1.18, dn33:3.1.98/128 và dn1:1.10.5, đủ 10 vật bố thí gồm: (1) annaṁ = thức ăn, (2) pānaṁ = nước uống, (3) vatthaṁ = vải vóc, (4) yānaṁ = xe cộ, (5) mālaṁ = vòng hoa, (6) gandhaṁ = hương, (7) vilepanaṁ = dầu thoa, (8) seyyaṁ = giường nằm, (9) āvasathaṁ = chỗ ở, (10) padīpeyyaṁ = đèn đuốc. Theo quy tắc phase4_11 và chuẩn SN 22–24/29–31/33–34, chính văn chỉ dùng '…' thuần Việt không chêm ngoặc chú giải '[lược]'."
+    },
+    {
+      "seg_id": "sn32.13-52:0.1–1.16",
+      "pali": "uṇhavalāhakānaṁ devānaṁ …pe… abbhavalāhakānaṁ devānaṁ …pe… vātavalāhakānaṁ devānaṁ …pe… vassavalāhakānaṁ devānaṁ",
+      "note": "Giải trình cấu trúc khối gom 40 bài kinh sn32.13–52 (R1-02): mỗi nhóm trong 4 nhóm chư Thiên còn lại đều nhân với đủ 10 vật bố thí trợ duyên (dānūpakāra) nêu ở trên, tạo thành 40 bài nối tiếp 10 bài mây lạnh (sn32.3–12): mây nóng (uṇhavalāhakā, sn32.13–22), mây đen (abbhavalāhakā, sn32.23–32), mây gió (vātavalāhakā, sn32.33–42), mây mưa (vassavalāhakā, sn32.43–52). Bản tham chiếu HTMC rút gọn toàn khối thành 1 câu; bản final phục dựng đủ 19/19 phân đoạn Bilara MS với dấu lược '…' thuần Việt."
+    },
+    {
+      "seg_id": "sn32.57:1.8–2.5",
+      "pali": "Sattapaññāsamaṁ. Sattapaññāsasuttantaṁ niṭṭhitaṁ. … Suddhikaṁ sucaritañca, dānūpakārapaññāsaṁ; Sītaṁ uṇhañca abbhañca, vātavassavalāhakāti.",
+      "note": "Kiểm chứng số học kệ tóm tắt uddāna trọn vẹn Valāhakasaṁyutta (bản tham chiếu HTMC bỏ khuyết toàn bộ phần kết và kệ tóm tắt): Suddhikaṁ (1 bài: sn32.1) + Sucarita (1 bài: sn32.2) + dānūpakārapaññāsaṁ (50 bài = 10 bài mây lạnh sn32.3–12 + 40 bài bốn nhóm còn lại sn32.13–52) + Sītaṁ, Uṇha, Abbha, Vāta, Vassa (5 bài: sn32.53–57) = 57 bài kinh, khớp tuyệt đối sattapaññāsamaṁ (sn32.57:1.8) và sattapaññāsasuttantaṁ (sn32.57:1.9). Theo R1-06, sn32.57:2.4 lược 'Chư Thiên' thừa không có trong vātavassavalāhakāti, thành 'cùng Mây Gió và Mây Mưa.'."
+    },
+    {
+      "seg_id": "sn32.1:1.9; sn32.56:1.8",
+      "pali": "santi vassavalāhakā devā— / Chappaññāsamaṁ.",
+      "note": "Bảo toàn dấu gạch ngang dài '—' ở cuối sn32.1:1.9 khớp 1-1 nguyên bản Mahāsaṅgīti ('devā—'), nhất quán với sn29.1:1.4 và sn30.1:1.4. Toàn bộ 9/9 bài kinh trong lô đều đạt cân bằng ngoặc kép tuyệt đối diff=0/0 (0 dấu ngoặc thẳng). Riêng sn32.56:1.8 ('Chappaññāsamaṁ.') là lỗi thiếu class 'endsutta' trong tệp html_tpl.json thượng nguồn Bilara (dùng '{}</p></article>' thay vì '<p class=\"endsutta\">{}</p></article>'), khiến nhãn gói mù R1 ghi nhầm [VĂN] (đã ghi nhận tại R1-09)."
+    },
+    {
+      "seg_id": "sn32.1:0.3; sn32.3-12:0.3; sn32.13-52:0.3; sn32.57:2.5",
+      "pali": "Suddhikasutta; Sītavalāhakadānūpakārasuttadasaka; Uṇhavalāhakadānūpakārasutta; Valāhakasaṁyuttaṁ samattaṁ.",
+      "note": "Hệ thống tiêu đề tuân thủ tuyệt đối config.py (dòng 4667–4675): 'Kinh Đơn Thuần (Suddhikasutta)' đồng bộ sn22.98, sn29.1, sn30.1, sn31.1; 'Mười Bài Kinh / Các Bài Kinh Bố Thí Trợ Duyên Tái Sinh Vào ...' đồng bộ chuỗi dānūpakāra của sn29–30 (lưu ý minh bạch rằng hai từ ghép Pāli gốc không chứa mặt chữ 'Tái Sinh Vào', riêng sn32.13-52 gốc số ít không có 'v.v.' — giải thích R1-04 và R1-05). Dòng kết sn32.57:2.5 giữ '(Valāhakasaṁyutta)' đồng bộ với sn29.21-50:4.7 ('Nāgasaṁyutta') và sn30.17-46:2.5 ('Supaṇṇasaṁyutta')."
+    },
+    {
+      "seg_id": "sn32.53:1.5–1.6 .. sn32.57:1.5–1.6",
+      "pali": "Tesaṁ yadā evaṁ hoti: ‘yannūna mayaṁ sakāya ratiyā vaseyyāmā’ti, tesaṁ taṁ cetopaṇidhimanvāya … hoti.",
+      "note": "Hiệu đính cú pháp và sắc thái trên cả 5 bài sn32.53–57: (1) dịch đúng 'sakāya ratiyā' là 'niềm vui thích riêng của mình' (thay vì 'hoan hỉ với tự thân' ở bản HTMC cũ) và giữ nghi vấn gợi ý 'yannūna' ('Hay là'); (2) theo R1-07 (MODIFIED), giữ mạch câu tương quan 'yadā … tesaṁ taṁ …' bằng '’ thì' (bỏ dấu chấm và chữ 'Rồi' thêm ngoài Pāli, khớp 12 lượt '’ thì' trong SN final), nâng 'của họ' lên 'của các vị ấy' và dùng 'tâm nguyện đó của các vị ấy' để vừa sát taṁ + tesaṁ vừa tránh lặp 'ấy … ấy'."
+    },
+    {
+      "seg_id": "sn32.1:1.2–1.3; sn32.2:1.3–1.10; sn32.3-12:1.3–1.12; sn32.13-52:1.3–1.15",
+      "pali": "Valāhakakāyike vo, bhikkhave, deve desessāmi. Taṁ suṇātha. / ekacco … bhikkhu … ahaṁ … so; kāyassa bhedā paraṁ maraṇā",
+      "note": "Tổng hợp hiệu đính ngữ pháp và chính tả so với bản tham chiếu HTMC: (1) sửa 'này các Tỷ-kheo' (số nhiều sai ở sn32.2:1.4) thành 'này Tỷ-kheo' (hô cách số ít bhikkhu), 'loại (chúng sanh)' thành 'một người' (ekacco), 'chúng ta' thành 'ta' (ahaṁ), 'Họ' thành 'Người ấy' (so); (2) chuẩn hóa chính tả 'sanh' → 'sinh', 'cọng trú' → 'cộng trú', 'Sāvatthi' → 'Xá-vệ'; (3) dịch đủ đại từ taṁ trong 'Taṁ suṇātha' ('Hãy lắng nghe điều ấy.'); (4) giữ 'cho các ông' cho đại từ vo tại sn32.1:1.2 theo tiền lệ áp đảo SN (29:14:0, R1-08)."
+    },
+    {
+      "seg_id": "sn32.1:1.5, 1.11; sn32.2:1.3, 1.6, 1.11; sn32.55:1.3; sn32.57:1.3",
+      "pali": "santi; bhedā; paṭhamaṁ; dutiyaṁ; upapajjatī; vaṇṇavanto; abbha",
+      "note": "Ghi nhận 7 bẫy tra cứu tự động trong dict_lookup.json (NCPED) đã được kiểm chứng và loại bỏ: (1) 'santi' bị gán danh từ nữ tính 'peace; calmness' (thực chất là động từ 'có' ngôi 3 số nhiều của √as); (2) 'bhedā' bị gán 'dissension' (thực chất là 'sự tan rã / hoại' của thân, kāyassa bhedā); (3) 'paṭhamaṁ' bị gán phó từ 'at first' và (4) 'dutiyaṁ' bị gán phó từ 'a second time' (thực chất là số thứ tự kết bài kinh: thứ nhất / thứ hai); (5) 'upapajjatī' bị gán phân từ hiện tại (thực chất là động từ ngôi 3 số ít upapajjati kéo dài ī trước -ti); (6) 'vaṇṇavanto' bị gán 'colorful' (nghĩa chuẩn: 'dung sắc tốt đẹp'); (7) 'abbha' được dict ghi đúng 'cloud; thundercloud', đã khóa 'mây đen' tránh nhầm sang 'sấm sét'."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "sn32.3-12:1.9",
+      "t1": "Người ấy bố thí thức ăn …",
+      "final": "Người ấy bố thí thức ăn …",
+      "reason": "T2 chỉnh R1-01 (MODIFIED): giữ dấu lược '…' thuần Việt (không chêm '[lược]'), chuyển trọn danh sách 10 vật dānūpakāra xuống philological_notes."
+    },
+    {
+      "seg_id": "sn32.13-52:1.3, 1.4, 1.5",
+      "t1": "với chư Thiên mây nóng … | với chư Thiên mây đen … | với chư Thiên mây gió …",
+      "final": "với chư Thiên mây nóng … | với chư Thiên mây đen … | với chư Thiên mây gió …",
+      "reason": "T2 chỉnh R1-02 (MODIFIED): giữ '…' thuần Việt khớp MS, giải thích khối 40 bài (13–22, 23–32, 33–42, 43–52) tại philological_notes."
+    },
+    {
+      "seg_id": "sn32.13-52:1.12",
+      "t1": "Người ấy bố thí thức ăn …",
+      "final": "Người ấy bố thí thức ăn …",
+      "reason": "T2 chỉnh R1-03 (MODIFIED): đồng bộ R1-01, giữ '…' thuần Việt và dẫn chiếu đủ 10 vật dānūpakāra tại philological_notes."
+    },
+    {
+      "seg_id": "sn32.3-12:0.3",
+      "t1": "Mười Bài Kinh Bố Thí Trợ Duyên Tái Sinh Vào Chư Thiên Mây Lạnh (Sītavalāhakadānūpakārasuttadasaka)",
+      "final": "Mười Bài Kinh Bố Thí Trợ Duyên Tái Sinh Vào Chư Thiên Mây Lạnh (Sītavalāhakadānūpakārasuttadasaka)",
+      "reason": "T2 bác bỏ R1-04 (REJECTED): bảo toàn config.py dòng 4669 và chuỗi tiêu đề dānūpakāra đã khóa ở sn29–30, tránh làm mờ nghĩa sahabyataṁ upapajjati."
+    },
+    {
+      "seg_id": "sn32.13-52:0.3",
+      "t1": "Các Bài Kinh Bố Thí Trợ Duyên Tái Sinh Vào Chư Thiên Mây Nóng v.v. (Uṇhavalāhakadānūpakārasutta)",
+      "final": "Các Bài Kinh Bố Thí Trợ Duyên Tái Sinh Vào Chư Thiên Mây Nóng v.v. (Uṇhavalāhakadānūpakārasutta)",
+      "reason": "T2 bác bỏ R1-05 (REJECTED): đồng bộ R1-04, config.py dòng 4670 và sn30.17-46:0.3; ghi chú phần diễn ý tại philological_notes."
+    },
+    {
+      "seg_id": "sn32.57:2.4",
+      "t1": "cùng Chư Thiên Mây Gió và Mây Mưa.",
+      "final": "cùng Mây Gió và Mây Mưa.",
+      "reason": "T2 chấp thuận R1-06 (ACCEPTED): bỏ 'Chư Thiên' không có trong vātavassavalāhakāti, cân đối với sn32.57:2.3."
+    },
+    {
+      "seg_id": "sn32.53:1.6, sn32.54:1.6, sn32.55:1.6, sn32.56:1.6, sn32.57:1.6",
+      "t1": "‘Hay là chúng ta hãy sống trong niềm vui thích riêng của mình?’ Rồi tùy theo tâm nguyện ấy của họ,",
+      "final": "‘Hay là chúng ta hãy sống trong niềm vui thích riêng của mình?’ thì tùy theo tâm nguyện đó của các vị ấy,",
+      "reason": "T2 chỉnh R1-07 (MODIFIED): nối câu tương quan bằng '’ thì' (12:0 tiền lệ SN), nâng 'của họ' → 'của các vị ấy' và tránh lặp 'ấy … ấy'."
+    },
+    {
+      "seg_id": "sn32.1:1.2",
+      "t1": "“Này các Tỷ-kheo, Ta sẽ thuyết cho các ông về chư Thiên nhóm Mây.",
+      "final": "“Này các Tỷ-kheo, Ta sẽ thuyết cho các ông về chư Thiên nhóm Mây.",
+      "reason": "T2 bác bỏ R1-08 (REJECTED): giữ 'cho các ông' khớp tiền lệ áp đảo SN (29:14:0), DN (39:9:1), MN (69:31:2) và sn31.1:1.3."
+    },
+    {
+      "seg_id": "sn32.56:1.8",
+      "t1": "Bài thứ năm mươi sáu. (nhãn gói R1: [VĂN])",
+      "final": "Bài thứ năm mươi sáu. (giữ nguyên văn bản; ghi nhận lỗi html_tpl.json thiếu endsutta)",
+      "reason": "T2 chấp thuận R1-09 (ACCEPTED): ghi nhận vào cross_batch_sync_needed, không sửa văn bản dịch hay gói mù R1 bất biến."
+    }
+  ],
+  "modified_segments": [
+    {
+      "seg_id": "sn32.53:1.6",
+      "before": "‘Hay là chúng ta hãy sống trong niềm vui thích riêng của mình?’ Rồi tùy theo tâm nguyện ấy của họ, trời lạnh.",
+      "after": "‘Hay là chúng ta hãy sống trong niềm vui thích riêng của mình?’ thì tùy theo tâm nguyện đó của các vị ấy, trời lạnh."
+    },
+    {
+      "seg_id": "sn32.54:1.6",
+      "before": "‘Hay là chúng ta hãy sống trong niềm vui thích riêng của mình?’ Rồi tùy theo tâm nguyện ấy của họ, trời nóng.",
+      "after": "‘Hay là chúng ta hãy sống trong niềm vui thích riêng của mình?’ thì tùy theo tâm nguyện đó của các vị ấy, trời nóng."
+    },
+    {
+      "seg_id": "sn32.55:1.6",
+      "before": "‘Hay là chúng ta hãy sống trong niềm vui thích riêng của mình?’ Rồi tùy theo tâm nguyện ấy của họ, trời nổi mây đen.",
+      "after": "‘Hay là chúng ta hãy sống trong niềm vui thích riêng của mình?’ thì tùy theo tâm nguyện đó của các vị ấy, trời nổi mây đen."
+    },
+    {
+      "seg_id": "sn32.56:1.6",
+      "before": "‘Hay là chúng ta hãy sống trong niềm vui thích riêng của mình?’ Rồi tùy theo tâm nguyện ấy của họ, trời nổi gió.",
+      "after": "‘Hay là chúng ta hãy sống trong niềm vui thích riêng của mình?’ thì tùy theo tâm nguyện đó của các vị ấy, trời nổi gió."
+    },
+    {
+      "seg_id": "sn32.57:1.6",
+      "before": "‘Hay là chúng ta hãy sống trong niềm vui thích riêng của mình?’ Rồi tùy theo tâm nguyện ấy của họ, trời mưa.",
+      "after": "‘Hay là chúng ta hãy sống trong niềm vui thích riêng của mình?’ thì tùy theo tâm nguyện đó của các vị ấy, trời mưa."
+    },
+    {
+      "seg_id": "sn32.57:2.4",
+      "before": "cùng Chư Thiên Mây Gió và Mây Mưa.",
+      "after": "cùng Mây Gió và Mây Mưa."
+    }
+  ]
+}

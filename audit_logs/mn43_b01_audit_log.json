@@ -1,0 +1,263 @@
+{
+  "batch_id": "mn43_b01",
+  "summary": {
+    "total_findings": 10,
+    "accepted": 5,
+    "modified": 1,
+    "rejected": 4,
+    "t2_extra_refinements": 0,
+    "gate1_warnings_total": 0,
+    "gate1_warnings_false_positive": 0,
+    "philological_notes_count": 10,
+    "segments_modified": 10,
+    "modified_segment_ids": [
+      "mn43:4.5",
+      "mn43:7.5",
+      "mn43:8.5",
+      "mn43:16.2",
+      "mn43:25.1",
+      "mn43:25.4",
+      "mn43:33.3",
+      "mn43:35.3",
+      "mn43:36.2",
+      "mn43:37.2"
+    ],
+    "mandatory_tm_sync_segments": [
+      "mn43:1.1",
+      "mn43:1.2",
+      "mn43:21.2",
+      "mn43:21.5",
+      "mn43:22.2",
+      "mn43:22.5",
+      "mn43:31.3",
+      "mn43:31.5",
+      "mn43:37.6"
+    ],
+    "contextual_tm_adaptations": [
+      "mn43:22.17 (bổ sung 'ở đây ... cũng' phản ánh đủ 'apidhekacce' = api + idha + ekacce)",
+      "mn43:26.3 (đổi đại từ 'này chư Hiền' sang số ít 'này Hiền giả' đúng bối cảnh đối thoại 1-1; giữ nguyên 'không khổ không lạc' của công thức Thiền thứ tư chuẩn TM)"
+    ],
+    "cross_sutta_sync_recommendations": [
+      "Tùy chọn: các bài kinh sau có công thức 'tālāvatthukatā' nên đồng bộ 'gốc cây thốt nốt bị chặt cụt' theo tiền lệ mn22:31.2, 33.2 và mn43:35.3, 36.2, 37.2 (riêng mn36:47.5, 47.7 hiện dùng 'gốc cây ta-la bị triệt hạ').",
+      "Xác nhận đồng bộ công thức Thiền thứ tư 'không khổ không lạc, xả niệm thanh tịnh' với dn1:3.24.6, dn2:81.1, mn36:35-37.5, mn39:18.1 và tm_matches.json."
+    ],
+    "quote_balance": {
+      "double_curly": "65/65",
+      "single_curly": "33/33",
+      "parens": "0/0",
+      "dq_diff": 0,
+      "dq_min_depth": 0,
+      "sq_diff": 0,
+      "sq_min_depth": 0,
+      "paren_diff": 0,
+      "paren_min_depth": 0,
+      "straight_quotes": 0,
+      "nesting_errors": 0,
+      "em_dash_vi": 24,
+      "em_dash_pali": 24,
+      "ascii_ellipsis": 0,
+      "u00d0": 0,
+      "non_nfc": 0,
+      "hidden_chars": 0,
+      "double_spaces": 0,
+      "bad_dialect": 0
+    }
+  },
+  "gate1_warning_resolutions": [],
+  "adjudications": [
+    {
+      "finding_id": "R1-01",
+      "seg_id": "mn43:25.4",
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "omission_address",
+      "issue": "Bỏ sót hô ngữ 'āvuso' có trong nguyên bản Pāli và lược chỉ định từ 'ayaṁ' thứ hai ('yo cāyaṁ bhikkhu'), lệch với mn43:25.3.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận nguyên văn gợi ý R1. Đối chiếu trực tiếp pali_root.json xác nhận mn43:25.4 có 'āvuso' và hai đại từ chỉ định 'ayaṁ' ('Yvāyaṁ ... yo cāyaṁ bhikkhu'). Kiểm tra chéo avuso_mismatch trên toàn bộ 183 đoạn cho thấy đây là vị trí duy nhất bị sót hô ngữ 'āvuso'. Khôi phục 'Này Hiền giả,' đầu câu và thêm 'này' sau 'Diệt thọ tưởng định'; giữ không mở ngoặc kép đầu đoạn vì nối tiếp câu trả lời bắt đầu từ mn43:25.2.",
+      "before": "Giữa người đã chết, đã mạng chung này với vị Tỷ-kheo đã chứng nhập Diệt thọ tưởng định — đó là sự sai khác giữa họ.”",
+      "after": "Này Hiền giả, giữa người đã chết, đã mạng chung này với vị Tỷ-kheo đã chứng nhập Diệt thọ tưởng định này — đó là sự sai khác giữa họ.”"
+    },
+    {
+      "finding_id": "R1-02",
+      "seg_id": "mn43:26.3",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "terminology_consistency",
+      "issue": "'adukkhamasukhaṁ' dịch 'không khổ không lạc', khác với 'bất khổ bất lạc' ở mn43:26.1, 26.2, 26.4, 4.5 và 7.5.",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ sửa chính văn để bảo toàn nguyên văn công thức Thiền thứ tư chuẩn toàn dự án ('không khổ không lạc, xả niệm thanh tịnh') theo tm_matches.json và đồng bộ chéo với dn1:3.24.6, dn2:81.1, mn36:35-37.5, mn39:18.1. Tách bạch hợp lý giữa tên gọi pháp số ('tâm giải thoát bất khổ bất lạc' ở 26.1, 26.2, 26.4) và câu mô tả định chuẩn Thiền thứ tư (26.3); ghi rõ tính tương đương Pāli 'adukkhamasukha' trong philological_notes.",
+      "before": "chứng đạt và an trú Thiền thứ tư, không khổ không lạc, xả niệm thanh tịnh.",
+      "after": "chứng đạt và an trú Thiền thứ tư, không khổ không lạc, xả niệm thanh tịnh. (giữ nguyên TM & công thức Thiền thứ tư)"
+    },
+    {
+      "finding_id": "R1-03",
+      "seg_id": "mn43:25.1",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "minor_omission",
+      "issue": "Đại từ chỉ định 'ayaṁ' thứ hai trong 'yo cāyaṁ bhikkhu' bị lược từ 'này', lệch nhẹ với mn43:25.3.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận nguyên văn gợi ý R1. Khôi phục 'này' sau 'Diệt thọ tưởng định' giúp đối ứng 1–1 với hai lần 'ayaṁ' trong nguyên bản Pāli và đồng bộ hoàn toàn chuỗi mn43:25.1, 25.3, 25.4.",
+      "before": "“Này Hiền giả, giữa người đã chết, đã mạng chung này với vị Tỷ-kheo đã chứng nhập Diệt thọ tưởng định — có sự sai khác gì?”",
+      "after": "“Này Hiền giả, giữa người đã chết, đã mạng chung này với vị Tỷ-kheo đã chứng nhập Diệt thọ tưởng định này — có sự sai khác gì?”"
+    },
+    {
+      "finding_id": "R1-04",
+      "seg_id": "mn43:4.5, mn43:7.5, mn43:8.5",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "style_literalism",
+      "issue": "Mở đầu câu trả lời ngay sau câu hỏi bằng cấu trúc lặp 'Cũng ... cũng ... cũng ...' dịch sát tiểu từ liệt kê 'pi' khiến nhịp văn tiếng Việt hơi gượng.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận phương án chuyển sang liệt kê tự nhiên '... , ... , và ... .' áp dụng đồng bộ trên cả ba đoạn song song mn43:4.5, 7.5 và 8.5. Giữ nguyên dấu trích dẫn ‘...’ tại mn43:4.5 phản ánh đúng tiểu từ trích dẫn '-ti' trong Pāli ('Sukhantipi ... dukkhantipi ... adukkhamasukhantipi'), phân biệt chính xác với mn43:7.5 và 8.5 không có '-ti'.",
+      "before": "Cũng thức tri là ‘lạc’, cũng thức tri là ‘khổ’, cũng thức tri là ‘bất khổ bất lạc’. (4.5) | Cũng cảm thọ lạc, cũng cảm thọ khổ, cũng cảm thọ bất khổ bất lạc. (7.5) | Cũng tưởng tri màu xanh, cũng tưởng tri màu vàng, cũng tưởng tri màu đỏ, cũng tưởng tri màu trắng. (8.5)",
+      "after": "Thức tri là ‘lạc’, thức tri là ‘khổ’, và thức tri là ‘bất khổ bất lạc’. (4.5) | Cảm thọ lạc, cảm thọ khổ, và cảm thọ bất khổ bất lạc. (7.5) | Tưởng tri màu xanh, tưởng tri màu vàng, tưởng tri màu đỏ, và tưởng tri màu trắng. (8.5)"
+    },
+    {
+      "finding_id": "R1-05",
+      "seg_id": "mn43:16.2",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "nuance_precision",
+      "issue": "Cụm 'hoan hỷ tham đắm' hơi tăng nghĩa thêm 'tham đắm' so với một từ gốc duy nhất 'abhinandanā'.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận phương án 'hoan hỷ ưa thích chỗ này chỗ kia' từ gợi ý R1. Từ gốc 'abhinandanā' chỉ sự hoan hỷ, ưa thích, thích thú (đối chiếu dict_lookup.json 'pleasure in this and that; delight here and there', sn56.11:4.4 và dn22:19.2 'tìm thấy hoan hỷ chỗ này chỗ kia'); tránh bồi thêm sắc thái 'tham đắm'/'đắm trước' khi nguyên bản không có 'rāga' hay 'giddha'.",
+      "before": "“Này Hiền giả, chính do các chúng sinh bị vô minh ngăn che, bị khát ái trói buộc, hoan hỷ tham đắm chỗ này chỗ kia —",
+      "after": "“Này Hiền giả, chính do các chúng sinh bị vô minh ngăn che, bị khát ái trói buộc, hoan hỷ ưa thích chỗ này chỗ kia —"
+    },
+    {
+      "finding_id": "R1-06",
+      "seg_id": "mn43:31.2",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "nuance_note",
+      "issue": "Xác nhận chủ đích giữ nghĩa chú giải 'đối với tất cả như chính mình' cho 'sabbattatāya' trước dị thuyết ngữ học hiện đại ('theo mọi phương diện / trọn vẹn').",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ thay đổi chính văn để bảo toàn nguyên văn công thức Tứ vô lượng tâm đã khóa toàn dự án tại tm_matches.json (mn43:31.5), dn13:76.1, dn13:78.3, mn40:9.1 và mn40:10-12.3. Ghi nhận đầy đủ cả lối giải thích chú giải Theravāda ('sabba + attatā') lẫn cách đọc ngữ học hiện đại ('sabba + -ttatā') trong philological_notes.",
+      "before": "đối với tất cả như chính mình,",
+      "after": "đối với tất cả như chính mình, (giữ nguyên TM & công thức Tứ vô lượng tâm)"
+    },
+    {
+      "finding_id": "R1-07",
+      "seg_id": "mn43:33.3",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "terminology_consistency",
+      "issue": "Thiếu giới từ 'về' trong 'trống không tự ngã hay cái thuộc về tự ngã', hơi lệch cấu trúc song song với mn43:35.5, 36.4, 37.4.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận nguyên văn gợi ý R1. Bổ sung 'về' giúp đồng bộ cú pháp với 'trống không về tham, trống không về sân, trống không về si' ở mn43:35.5, 36.4, 37.4 và phản ánh rõ sở cụ cách ('attena vā attaniyena vā').",
+      "before": "‘Cái này trống không tự ngã hay cái thuộc về tự ngã’.",
+      "after": "‘Cái này trống không về tự ngã hay cái thuộc về tự ngã’."
+    },
+    {
+      "finding_id": "R1-08",
+      "seg_id": "mn43:35.3, mn43:36.2, mn43:37.2",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "nuance_precision",
+      "issue": "Từ 'trơ trụi' diễn tả hình ảnh 'tālāvatthukatā' còn hơi nhẹ; gợi ý kiểm tra thống nhất ba đoạn 35.3, 36.2, 37.2 và sắc thái 'āyatiṁ anuppādadhammā'.",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận sửa từ 'trơ trụi' vốn chưa lột tả hết sức cắt đứt vĩnh viễn của hình ảnh cây thốt nốt, nhưng điều chỉnh cụm diễn đạt so với gợi ý hơi dài của R1 ('bị chặt ngọn không còn nền sinh trưởng'): dùng 'bị làm cho như gốc cây thốt nốt bị chặt cụt' để ngắn gọn, chuẩn xác và đồng bộ trực tiếp với mn22:31.2, 33.2 ('gốc cây thốt nốt bị chặt cụt') trên cả ba đoạn mn43:35.3, 36.2, 37.2. Giữ nguyên 'không thể sinh khởi trong tương lai' cho 'āyatiṁ anuppādadhammā' (cốt lõi đã đúng, ghi thêm sắc thái 'không còn bản chất sinh khởi' trong philological_notes).",
+      "before": "bị làm cho như gốc cây thốt nốt trơ trụi, bị làm cho không còn hiện hữu, không thể sinh khởi trong tương lai. (3 đoạn: 35.3, 36.2, 37.2)",
+      "after": "bị làm cho như gốc cây thốt nốt bị chặt cụt, bị làm cho không còn hiện hữu, không thể sinh khởi trong tương lai. (3 đoạn: 35.3, 36.2, 37.2)"
+    },
+    {
+      "finding_id": "R1-09",
+      "seg_id": "mn43:36.1",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "nuance_wordplay",
+      "issue": "'điều chướng ngại' dịch đúng nghĩa chú giải của 'kiñcana' nhưng làm mờ nhẹ liên hệ từ nguyên với 'natthi kiñci' (32.2) và 'ākiñcaññā' (32.1–32.3, 36.3).",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ thay đổi chính văn vì 'điều chướng ngại' truyền đạt đúng nghĩa chú giải Theravāda ('kiñcana = palibodha', cấu uế/chướng ngại, khớp dict_lookup.json), tránh vật chất hóa tham-sân-si bằng 'vật gây chướng ngại' và không chèn ngoặc đơn chú giải '(chướng ngại)' vào chính văn như bản tham khảo cũ. Ghi rõ mối liên hệ chơi chữ 'kiñci ↔ kiñcano ↔ ākiñcaññā' trong philological_notes.",
+      "before": "Này Hiền giả, tham là điều chướng ngại, sân là điều chướng ngại, si là điều chướng ngại.",
+      "after": "Này Hiền giả, tham là điều chướng ngại, sân là điều chướng ngại, si là điều chướng ngại. (giữ nguyên, ghi chú từ nguyên)"
+    },
+    {
+      "finding_id": "R1-10",
+      "seg_id": "mn43:37.7",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "terminology_consistency",
+      "issue": "'bhāsitaṁ' dịch 'lời thuyết giảng' ở câu kết, khác với 'lời nói' tại mn43:2.7, 22.11, 22.13, 22.15, 22.17.",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ sửa thành 'lời nói' để giữ liền mạch văn phong công thức kết kinh với câu ngay trước đó đã khóa TM (mn43:37.6: 'Tôn giả Xá-lợi-phất thuyết giảng như vậy.'). Phân biệt tự nhiên theo ngữ cảnh: 'lời nói' dùng trong mạch hỏi đáp thân bài (2.7, 22.11–17), 'lời thuyết giảng' dùng tại câu kết khép lại toàn bài kinh (37.6–37.7).",
+      "before": "Tôn giả Mahākoṭṭhika hài lòng, hoan hỷ đón nhận lời thuyết giảng của Tôn giả Xá-lợi-phất.",
+      "after": "Tôn giả Mahākoṭṭhika hài lòng, hoan hỷ đón nhận lời thuyết giảng của Tôn giả Xá-lợi-phất. (giữ nguyên, đồng bộ TM 37.6)"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "mn43:0.1–1.4, mn43:2.7, mn43:37.7 (dị bản Mahākoṭṭhika & TM)",
+      "note": "Bảo toàn chính tả nguyên bản Mahāsaṅgīti 'Mahākoṭṭhika' (đuôi -ka, đủ dấu phụ ṭṭh) tại đủ 4/4 vị trí (1.3, 1.4, 2.7, 37.7), khác với dị bản PTS/BJT/Sujato/HT. Thích Minh Châu dùng 'Mahākoṭṭhita' (-ta) và khắc phục lỗi ký tự 'Ð' (U+00D0). Đồng bộ nguyên văn 9/11 mục tm_matches.json (1.1, 1.2, 21.2, 21.5, 22.2, 22.5, 31.3, 31.5, 37.6); điều chỉnh theo ngữ cảnh 2 mục (22.17, 26.3)."
+    },
+    {
+      "seg_id": "mn43:2.1–4.6, mn43:7.5, mn43:8.5 (tuệ tri / thức tri / tưởng tri & R1-04)",
+      "note": "Khắc phục lỗi chú thích từ nguyên '(Suppanna)' của bản tham khảo (gốc đúng là 'duppañño' = người liệt tuệ) và lỗi 'có thức' thay vì 'thức' (viññāṇaṁ). Chấp nhận R1-04 loại bỏ chữ 'Cũng' lặp gượng ở đầu câu tại 4.5, 7.5, 8.5, chuyển sang liệt kê tự nhiên với 'và'; riêng 4.5 giữ dấu ‘...’ phản ánh tiểu từ trích dẫn '-ti' trong Pāli ('Sukhantipi ... dukkhantipi ... adukkhamasukhantipi')."
+    },
+    {
+      "seg_id": "mn43:5.1–6.5, mn43:9.1–9.9 (khôi phục 'viññāṇa' bị bỏ sót)",
+      "note": "Giữ cấu trúc chủ động chuẩn Pāli ('điều gì người ta tuệ tri thì thức tri điều ấy') và bảo toàn đủ 3 đoạn 6.3–6.5 (en_sujato gộp vào 6.4). Tại mn43:9.1, 9.4 và 9.7 khôi phục trọn vẹn thành tố thứ ba 'viññāṇa' (thức) và mệnh đề 'taṁ vijānāti' (thức tri điều ấy) vốn bị bỏ sót và dịch lặp sai trong bản tham khảo số hóa HT. Thích Minh Châu."
+    },
+    {
+      "seg_id": "mn43:10.1–12.2 (gỡ bẫy đồng âm 'neyya')",
+      "note": "Tránh bẫy từ điển và bản tham khảo nhầm 'neyya' (ngữ căn √ñā, Skt. jñeya = khả tri/có thể biết được) với ngữ căn √nī ('đưa đến'). Dịch nhất quán 'có thể biết được' (10.1–10.2) và 'pháp có thể biết được' (11.1–11.2); 'kimatthiyā' = 'nhằm mục đích gì' (thắng tri, liễu tri, đoạn tận)."
+    },
+    {
+      "seg_id": "mn43:13.1–18.3 (thuật ngữ khóa, 'sattānaṁ' & R1-05)",
+      "note": "Tuân thủ v1.1.0-LOCKED: 'chánh kiến', 'như lý tác ý', 'tâm giải thoát', 'tuệ giải thoát', 'giới', 'khát ái', 'vô minh', 'sinh khởi'/'tái sinh'; gỡ chữ 'ác' thừa trước 'bất thiện pháp' tại 18.2; tránh bẫy dict_lookup dịch 'sattānaṁ' = '7' (đúng là 'các chúng sinh'). Chấp nhận R1-05 đổi 'hoan hỷ tham đắm' -> 'hoan hỷ ưa thích' tại 16.2 cho sát từ gốc 'abhinandanā' và đồng điệu với sn56.11:4.4 / dn22:19.2."
+    },
+    {
+      "seg_id": "mn43:21.1–23.4 (ẩn dụ đèn dầu 'acci', 'apidhekacce' & 'vuṭṭhāna')",
+      "note": "Sửa lỗi cốt lõi 'tim đèn' (vaṭṭi) trong bản tham khảo thành 'ngọn lửa' ('acci') tại 22.18 để đúng logic vật lý và ẩn dụ y cứ tương hỗ. Giữ sắc thái 'ở đây ... cũng' của 'apidhekacce' (= api + idha + ekacce) tại 22.17 và bảo toàn các đoạn lặp 21.4–21.5, 22.1–22.2, 22.4–22.5. Tránh bẫy dict_lookup gán 'vuṭṭhānaṁ' là 'đã mưa' (vuṭṭha); dịch đúng 'sự xuất khỏi' (23.3–23.4)."
+    },
+    {
+      "seg_id": "mn43:24.1–25.4 (khôi phục 'āvuso' & 'ayaṁ' theo R1-01, R1-03)",
+      "note": "Giữ chủ ngữ chuẩn 'khi ba pháp rời bỏ thân này' (24.1–24.2), cách gọi tôn trọng 'người đã chết, đã mạng chung' (25.1–25.4) và 'vūpasantā' = 'đã tắt hẳn'. Chấp nhận R1-01 (phát hiện M duy nhất) khôi phục hô ngữ 'Này Hiền giả,' bị sót tại 25.4 cùng chỉ định từ 'này' cho 'yo cāyaṁ bhikkhu'; chấp nhận R1-03 thêm 'này' tại 25.1 để đồng bộ 100% cặp 'ayaṁ' xuyên suốt 25.1–25.4."
+    },
+    {
+      "seg_id": "mn43:26.1–29.4 (công thức Thiền thứ tư & vô tướng tâm giải thoát)",
+      "note": "Tại 26.3 đổi 'này chư Hiền' (TM) sang số ít 'này Hiền giả' đúng đối thoại 1-1; bác bỏ R1-02 để bảo toàn công thức Thiền thứ tư chuẩn Nikāya 'không khổ không lạc, xả niệm thanh tịnh' (khớp tm_matches.json, dn1:3.24.6, dn2:81.1, mn36:35-37.5, mn39:18.1), đồng thời xác nhận tính tương đương với 'bất khổ bất lạc' (26.1, 26.2, 26.4, 4.5, 7.5) vì cùng gốc 'adukkhamasukha'. Giữ chuẩn 'tác ý'/'không tác ý' (manasikāra/amanasikāra) tại 27.3–29.3."
+    },
+    {
+      "seg_id": "mn43:29.5–34.4 (bốn tâm giải thoát, 'sabbattatāya' & R1-07)",
+      "note": "Ghi nhận MN 43 chỉ trình bày bốn tâm giải thoát (vô lượng, vô sở hữu, không, vô tướng), không có 'appaṇihita' (vô nguyện). Bác bỏ đổi chính văn R1-06 để giữ công thức Tứ vô lượng tâm đã khóa 'đối với tất cả như chính mình' (chú giải Theravāda: sabba + attatā, khớp TM 31.5, dn13:76.1/78.3, mn40:9.1/10-12.3), đồng thời lưu ý dị thuyết ngữ học hiện đại hiểu 'sabba + -ttatā' là 'theo mọi phương diện / trọn vẹn'. Chấp nhận R1-07 thêm 'về' tại 33.3 ('trống không về tự ngã hay cái thuộc về tự ngã') đồng bộ 35.5, 36.4, 37.4; phân biệt rõ 'cetosamādhiṁ' (tâm định, 34.2) với 'cetovimutti' (tâm giải thoát)."
+    },
+    {
+      "seg_id": "mn43:35.1–37.8 (thốt nốt bị chặt cụt, chơi chữ 'kiñcana', kết kinh & cơ học)",
+      "note": "Điều chỉnh R1-08 đổi 'trơ trụi' -> 'bị chặt cụt' tại 35.3, 36.2, 37.2 đồng bộ mn22:31.2/33.2 ('tālāvatthukatā'); ghi nhận sắc thái sát hơn của 'āyatiṁ anuppādadhammā' là 'không còn bản chất sinh khởi trong tương lai'. Bác bỏ R1-09: giữ 'điều chướng ngại' cho 'kiñcano' (chú giải palibodha, không chèn ngoặc đơn chú giải vào chính văn) và lưu ý mối liên hệ chơi chữ 'natthi kiñci' (32.2) ↔ 'kiñcano' (36.1) ↔ 'ākiñcaññā' (32.1–32.3, 36.3). Bác bỏ R1-10 để giữ mạch 'thuyết giảng ... lời thuyết giảng' (37.6–37.7). Bảo toàn colophon 37.8 (bị lược trong bản tham khảo). Hậu kiểm cơ học 183/183 đoạn final: “/”=65/65, ‘/’=33/33, (/ )=0/0, diff=0, min_depth=0, lỗi lồng=0, ngoặc thẳng=0, em-dash VI/Pāli=24/24, ba chấm ASCII=0, U+00D0=0, non-NFC=0, ký tự ẩn=0, khoảng trắng kép=0, phương ngữ cấm=0, HTML=0."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "mn43:4.5, mn43:7.5, mn43:8.5",
+      "minh_chau": "Thức tri lạc, thức tri khổ, thức tri bất khổ bất lạc.",
+      "new_vi": "Thức tri là ‘lạc’, thức tri là ‘khổ’, và thức tri là ‘bất khổ bất lạc’. (4.5) | Cảm thọ lạc, cảm thọ khổ, và cảm thọ bất khổ bất lạc. (7.5) | Tưởng tri màu xanh, tưởng tri màu vàng, tưởng tri màu đỏ, và tưởng tri màu trắng. (8.5)",
+      "reason": "Chấp nhận R1-04: bỏ 'Cũng' gượng ở đầu câu, giữ trích dẫn ‘...’ tại 4.5 khớp tiểu từ '-ti' Pāli."
+    },
+    {
+      "seg_id": "mn43:16.2",
+      "minh_chau": "các loài hữu tình thích thú chỗ này chỗ kia",
+      "new_vi": "“Này Hiền giả, chính do các chúng sinh bị vô minh ngăn che, bị khát ái trói buộc, hoan hỷ ưa thích chỗ này chỗ kia —",
+      "reason": "Chấp nhận R1-05: đổi 'hoan hỷ tham đắm' -> 'hoan hỷ ưa thích' bám sát 'abhinandanā' và đồng điệu với sn56.11:4.4 / dn22:19.2."
+    },
+    {
+      "seg_id": "mn43:25.1, mn43:25.4",
+      "minh_chau": "gọi người chết là 'vật chết, mạng chung này'; câu 25.4 gộp 'như vậy là sự sai khác...'",
+      "new_vi": "“Này Hiền giả, giữa người đã chết, đã mạng chung này với vị Tỷ-kheo đã chứng nhập Diệt thọ tưởng định này — có sự sai khác gì?” (25.1) | Này Hiền giả, giữa người đã chết, đã mạng chung này với vị Tỷ-kheo đã chứng nhập Diệt thọ tưởng định này — đó là sự sai khác giữa họ.” (25.4)",
+      "reason": "Chấp nhận R1-01 (phát hiện M duy nhất) và R1-03: khôi phục hô ngữ 'āvuso' ('Này Hiền giả,') bị sót tại 25.4 và chỉ định từ 'ayaṁ' thứ hai ('này') tại 25.1 và 25.4."
+    },
+    {
+      "seg_id": "mn43:33.3",
+      "minh_chau": "“Ðây trống không, không có tự ngã hay không có ngã sở”.",
+      "new_vi": "‘Cái này trống không về tự ngã hay cái thuộc về tự ngã’.",
+      "reason": "Chấp nhận R1-07: bổ sung 'về' đồng bộ cấu trúc 'trống không về...' tại mn43:35.5, 36.4, 37.4."
+    },
+    {
+      "seg_id": "mn43:35.3, mn43:36.2, mn43:37.2",
+      "minh_chau": "được chặt tận gốc như thân cây tala được chặt tận gốc, khiến chúng không thể tái sanh trong tương lai.",
+      "new_vi": "Đối với vị Tỷ-kheo đã đoạn tận các lậu hoặc, chúng đã được đoạn trừ, bị cắt đứt tận gốc, bị làm cho như gốc cây thốt nốt bị chặt cụt, bị làm cho không còn hiện hữu, không thể sinh khởi trong tương lai.",
+      "reason": "Điều chỉnh R1-08: đổi 'trơ trụi' -> 'bị chặt cụt' đồng bộ mn22:31.2, 33.2 ('tālāvatthukatā') trên cả 3 đoạn."
+    }
+  ]
+}

@@ -1,0 +1,358 @@
+{
+  "batch_id": "an9_b13",
+  "phase": "phase5_18",
+  "role": "T2_ADJUDICATOR_CLEAN_CONTEXT",
+  "uids": [
+    "an9.42",
+    "an9.43",
+    "an9.44",
+    "an9.45",
+    "an9.46",
+    "an9.47",
+    "an9.48",
+    "an9.49",
+    "an9.50",
+    "an9.51"
+  ],
+  "sutta_range": "AN 9.42–AN 9.51",
+  "label": "AN 9.42–9.51 Trọn Phẩm 5 (Sāmaññavagga) (159 đoạn)",
+  "segment_count": 159,
+  "t1_sha256": "e81cd92a0ae22a03c89380e660b02b81d31b230e5c604980faa103fd6dea506f",
+  "final_sha256": "6612cb69aa00fd4b4b028d27be884f670fc908eabb9414b67973903e974dea41",
+  "gate1_note": "Gate 1 PASS (hard_errors=0, warnings=0, t1_sha256=e81cd92a0ae22a03c89380e660b02b81d31b230e5c604980faa103fd6dea506f).",
+  "gate1_warning_resolutions": [],
+  "r1_total_findings": 13,
+  "decision_counts": {
+    "ACCEPTED": 5,
+    "MODIFIED": 1,
+    "REJECTED": 7
+  },
+  "edited_segments_count": 17,
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "key": "an9.42:2.2",
+      "severity": "H",
+      "category": "meaning_negation_textual",
+      "decision": "MODIFIED",
+      "rationale": "Kiểm chứng nguyên văn và đối chiếu đa bản: MS an9.42:2.2 in 'Avidvā bhūrimedhaso;' (truyền bản Miến Điện), nhưng đọc 'avidvā' theo nghĩa đen (tiền tố phủ định a- + vidvā = 'người không biết / vô tri') vừa mâu thuẫn trực tiếp với 'bhūrimedhaso' ('bậc đại trí') vừa khiến cả câu kệ 2.1–2.2 thiếu động từ chính. Bản song song MS sn2.7:2.2 và bản BJ đọc 'avindi' (BJ: 'avindi bhūri medhaso', quá khứ bất định ngôi 3 số ít của vindati = 'đã tìm ra'), bản Xiêm sya-all đọc 'avidā' (quá khứ √vid = 'đã tìm ra/biết được'), dị bản thủ bản BJ có 'avidavā', và học giới còn ghi nhận dạng dị bản 'avindā'. Vì vậy, giữ nghĩa chuẩn 'tìm ra' theo các dị bản động từ avindi/avidā/avindā (đồng bộ an9_b13_diff_notes và bản chốt sn2.7), đồng thời sửa cú pháp sang chủ động thì quá khứ ('bậc đại trí đã tìm ra,') để khớp chặt với thì aorist và ghi chú đầy đủ dị bản trong philological_notes & diff_notes_updates.",
+      "applied_change": "an9.42:2.2: 'được bậc đại trí tìm ra,' → 'bậc đại trí đã tìm ra,' (kèm ghi chú dị bản avidvā / avindi / avidā / avindā)."
+    },
+    {
+      "id": "R1-02",
+      "key": "an9.42:2.1",
+      "severity": "M",
+      "category": "syntax_punctuation_textual",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: sửa cùng lúc với R1-01 để tránh lặp động từ bị động ('đã đạt' ... 'được ... tìm ra'), khôi phục dấu phẩy cuối dòng khớp Pāli, và phản ánh gọn gàng 'sambādhe gataṁ okāsaṁ' (đối chiếu dị bản song song 'sambādhe vata okāsaṁ' ở SN 2.7 MS, BJ/CCK/sī và 'sambādhegataṁ' ở thủ bản BJ).",
+      "applied_change": "an9.42:2.1: '‘Lối mở đã đạt giữa nơi chật hẹp' → '‘Lối mở giữa nơi chật hẹp,'."
+    },
+    {
+      "id": "R1-03",
+      "key": "an9.42:0.2",
+      "severity": "L",
+      "category": "terminology",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ: khóa ':0.2 = 5. Phẩm Sa-môn' được ấn định cứng trong config.py (dòng 8430: 'Phẩm 5: Phẩm Sa-môn (Sāmaññavagga)') và đã thống nhất ở AN 6 (an6.117–139: '12. Phẩm Sa-môn'). Sắc thái danh từ trừu tượng của sāmañña (samaṇa + -ya = 'hạnh Sa-môn / phẩm hạnh Sa-môn') được ghi nhận trong philological_notes.",
+      "applied_change": "Giữ nguyên '5. Phẩm Sa-môn' tại an9.42:0.2–an9.51:0.2 và 'Phẩm Sa-môn là phẩm thứ năm.' tại an9.51:3.4."
+    },
+    {
+      "id": "R1-04",
+      "key": "an9.49:0.3",
+      "severity": "L",
+      "category": "terminology_doctrinal",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ: nhan đề ':0.3 = Kinh Viên Tịch Niết-bàn' được khóa cứng trong config.py (dòng 9723), đồng thời giữ tính đồng bộ với an9.49:1.1 và kệ uddāna an9.51:4.3. Bổ sung chú giải giáo lý rõ ràng trong philological_notes rằng tiền tố pari- ở chuỗi kinh này chỉ sự dập tắt hoàn toàn ngay trong hiện tại (từ Thiền thứ nhất theo nghĩa tương đối đến Diệt thọ tưởng định đoạn tận lậu hoặc theo nghĩa tuyệt đối), không giới hạn ở lúc lâm chung.",
+      "applied_change": "Giữ nguyên 'Kinh Viên Tịch Niết-bàn' tại an9.49:0.3, 'Viên tịch Niết-bàn, viên tịch Niết-bàn' tại an9.49:1.1 và 'Viên tịch Niết-bàn,' tại an9.51:4.3."
+    },
+    {
+      "id": "R1-05",
+      "key": "an9.42:11.1",
+      "severity": "L",
+      "category": "consistency_grammar",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: phân biệt rạch ròi xuất cách samatikkamā ('do vượt qua hoàn toàn' tại an9.42:8.1, an9.43:4.1) với phân từ bất biến samatikkamma ('vượt qua hoàn toàn' tại an9.42:9.1, 10.1 và 8 đoạn còn lại), khớp an9.37:5.1, 6.1.",
+      "applied_change": "Bỏ chữ 'do' tại 8 đoạn chứa samatikkamma: an9.42:11.1, 12.1; an9.43:5.1; an9.44:3.1; an9.45:3.1; an9.46:3.1; an9.47:3.1; an9.51:3.1."
+    },
+    {
+      "id": "R1-06",
+      "key": "an9.42:2.3",
+      "severity": "I",
+      "category": "addition_nuance",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ: giữ nguyên bản kệ song song đã chốt tại sn2.7:2.3 (sn2_b01_audit_log.json, R1-16: 'chính là Đức Phật, bậc đã giác ngộ thiền định,') để bảo toàn tính nhất quán liên bộ kinh giữa SN và AN; cụm 'chính là' chuyển tải tự nhiên đại từ quan hệ yo nối với bhūrimedhaso.",
+      "applied_change": "Giữ nguyên 'chính là Đức Phật, bậc đã giác ngộ thiền định,' tại an9.42:2.3."
+    },
+    {
+      "id": "R1-07",
+      "key": "an9.42:2.4",
+      "severity": "I",
+      "category": "word_order_style",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ: giữ nguyên nhịp thơ và bản dịch đã chốt tại sn2.7:2.4 (sn2_b01_audit_log.json, R1-17: 'bậc Mâu-ni, bậc ngưu vương ẩn dật.'); chỉ khác cấp dấu ngoặc đóng (’ thay vì ”) do đang nằm trong lời trích dẫn cấp 2 của Tôn giả Udāyī.",
+      "applied_change": "Giữ nguyên 'bậc Mâu-ni, bậc ngưu vương ẩn dật.’' tại an9.42:2.4."
+    },
+    {
+      "id": "R1-08",
+      "key": "an9.43:2.2",
+      "severity": "I",
+      "category": "addition_nuance",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: bỏ từ thêm 'trực tiếp' không có từ tố tương đương trong Pāli 'kāyena phusitvā viharati' để bám sát nguyên bản và thống nhất với an4.87:3.2, an4.89:3.2, an6.46:6.5 (vẫn tránh hoàn toàn từ cấm 'cảm xúc').",
+      "applied_change": "6 đoạn (an9.43:2.2, 3.4, 4.2, 5.2; an9.45:2.2, 3.2): 'dùng thân trực tiếp xúc chạm' → 'dùng thân xúc chạm'."
+    },
+    {
+      "id": "R1-09",
+      "key": "an9.42:1.4",
+      "severity": "I",
+      "category": "glossary_pronoun",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ việc chỉnh sửa bản dịch: toàn lô an9_b13 là đối thoại 1–1 giữa Tôn giả Udāyī và Tôn giả Ānanda nên dùng số ít 'Này Hiền giả' / 'này Hiền giả' là chuẩn xác (nhất quán với an9.34 và an9.37). Ghi chú đề xuất làm rõ phân biệt số ít/số nhiều cho mục āvuso trong philological_notes (không sửa tệp từ điển đã khóa).",
+      "applied_change": "Giữ nguyên 'Này Hiền giả' / 'này Hiền giả' xuyên suốt an9_b13."
+    },
+    {
+      "id": "R1-10",
+      "key": "an9.42:3.2",
+      "severity": "I",
+      "category": "terminology",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ: 'năm dục trưởng dưỡng' là thuật ngữ truyền thống ổn định, đã thống nhất xuyên suốt các lô AN 9 trước (an9.34:1.8, an9.38:5.1). Ghi nhận nghĩa từ nguyên kāma + guṇa ('sợi dây/món dục lạc') trong philological_notes.",
+      "applied_change": "Giữ nguyên 'năm dục trưởng dưỡng' tại an9.42:3.2 và an9.42:3.9."
+    },
+    {
+      "id": "R1-11",
+      "key": "an9.42:3.8",
+      "severity": "I",
+      "category": "terminology",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ: 'các xúc do thân nhận biết' đồng bộ nguyên văn với công thức năm đối tượng giác quan ở an9.34:1.14 (an9_b08) và an9.38:5.7 (an9_b10). Phân biệt rõ phoṭṭhabbā (xúc trần/đối tượng xúc chạm) với phassa (xúc) trong philological_notes.",
+      "applied_change": "Giữ nguyên 'các xúc do thân nhận biết' tại an9.42:3.8."
+    },
+    {
+      "id": "R1-12",
+      "key": "an9.42:12.1",
+      "severity": "I",
+      "category": "syntax_nuance",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: chuyển đại từ sở hữu 'của vị ấy' (assa) về bổ nghĩa trực tiếp cho 'các lậu hoặc' (āsavā) để bám sát cú pháp Pāli 'paññāya cassa disvā āsavā parikkhīṇā honti' và đồng bộ hoàn toàn với an9.38:10.1 (an9_b10) và an9.39:8.4 (an9_b11).",
+      "applied_change": "7 đoạn (an9.42:12.1; an9.43:5.1; an9.44:3.1; an9.45:3.1; an9.46:3.1; an9.47:3.1; an9.51:3.1): 'và sau khi vị ấy thấy bằng trí tuệ, các lậu hoặc được đoạn tận' → 'và sau khi thấy bằng trí tuệ, các lậu hoặc của vị ấy được đoạn tận'."
+    },
+    {
+      "id": "R1-13",
+      "key": "an9.42:1.1",
+      "severity": "I",
+      "category": "style_pleonasm",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: 'trong tinh xá Ghosita.' tránh lặp nghĩa yếu tố -ārāma đã có trong 'tinh xá', đồng thời khớp từng chữ với bản chốt an9.37:1.1 (an9_b10_final.json).",
+      "applied_change": "an9.42:1.1: 'trong tinh xá Ghositārāma.' → 'trong tinh xá Ghosita.'."
+    }
+  ],
+  "edits_applied": [
+    {
+      "seg_id": "an9.42:1.1",
+      "finding_ids": [
+        "R1-13"
+      ],
+      "before": "Một thời, Tôn giả Ānanda trú tại Kosambī, trong tinh xá Ghositārāma.",
+      "after": "Một thời, Tôn giả Ānanda trú tại Kosambī, trong tinh xá Ghosita.",
+      "reason": "Bỏ lặp nghĩa yếu tố -ārāma ('tinh xá') và đồng bộ cách dịch tại an9.37:1.1 (an9_b10)."
+    },
+    {
+      "seg_id": "an9.42:2.1",
+      "finding_ids": [
+        "R1-02"
+      ],
+      "before": "‘Lối mở đã đạt giữa nơi chật hẹp",
+      "after": "‘Lối mở giữa nơi chật hẹp,",
+      "reason": "Loại bỏ lặp động từ bị động ('đã đạt' ... 'được ... tìm ra') và khôi phục dấu phẩy cuối dòng khớp Pāli."
+    },
+    {
+      "seg_id": "an9.42:2.2",
+      "finding_ids": [
+        "R1-01"
+      ],
+      "before": "được bậc đại trí tìm ra,",
+      "after": "bậc đại trí đã tìm ra,",
+      "reason": "Chuyển sang câu chủ động thì quá khứ khớp động từ quá khứ bất định (aorist) của dị bản avindi / avidā / avindā; giải trình đầy đủ dị bản MS avidvā trong philological_notes và diff_notes_updates."
+    },
+    {
+      "seg_id": "an9.42:11.1",
+      "finding_ids": [
+        "R1-05"
+      ],
+      "before": "Lại nữa, này Hiền giả, vị Tỷ-kheo do vượt qua hoàn toàn Vô sở hữu xứ, chứng đạt và an trú Phi tưởng phi phi tưởng xứ.",
+      "after": "Lại nữa, này Hiền giả, vị Tỷ-kheo vượt qua hoàn toàn Vô sở hữu xứ, chứng đạt và an trú Phi tưởng phi phi tưởng xứ.",
+      "reason": "Phân từ bất biến samatikkamma ('vượt qua hoàn toàn'), bỏ chữ 'do' vốn dành cho xuất cách samatikkamā."
+    },
+    {
+      "seg_id": "an9.42:12.1",
+      "finding_ids": [
+        "R1-05",
+        "R1-12"
+      ],
+      "before": "Lại nữa, này Hiền giả, vị Tỷ-kheo do vượt qua hoàn toàn Phi tưởng phi phi tưởng xứ, chứng đạt và an trú Diệt thọ tưởng định, và sau khi vị ấy thấy bằng trí tuệ, các lậu hoặc được đoạn tận.",
+      "after": "Lại nữa, này Hiền giả, vị Tỷ-kheo vượt qua hoàn toàn Phi tưởng phi phi tưởng xứ, chứng đạt và an trú Diệt thọ tưởng định, và sau khi thấy bằng trí tuệ, các lậu hoặc của vị ấy được đoạn tận.",
+      "reason": "Bỏ 'do' ứng với samatikkamma (R1-05); đặt 'của vị ấy' (assa) bổ nghĩa trực tiếp cho 'các lậu hoặc' (āsavā) đồng bộ an9.38:10.1 và an9.39:8.4 (R1-12)."
+    },
+    {
+      "seg_id": "an9.43:2.2",
+      "finding_ids": [
+        "R1-08"
+      ],
+      "before": "Và xứ ấy như thế nào, vị ấy đều dùng thân trực tiếp xúc chạm đúng như thế ấy mà an trú.",
+      "after": "Và xứ ấy như thế nào, vị ấy đều dùng thân xúc chạm đúng như thế ấy mà an trú.",
+      "reason": "Bỏ từ thêm 'trực tiếp' không có trong Pāli kāyena phusitvā viharati; đồng bộ an4.87, an4.89, an6.46."
+    },
+    {
+      "seg_id": "an9.43:3.4",
+      "finding_ids": [
+        "R1-08"
+      ],
+      "before": "Và xứ ấy như thế nào, vị ấy đều dùng thân trực tiếp xúc chạm đúng như thế ấy mà an trú.",
+      "after": "Và xứ ấy như thế nào, vị ấy đều dùng thân xúc chạm đúng như thế ấy mà an trú.",
+      "reason": "Bỏ từ thêm 'trực tiếp' không có trong Pāli kāyena phusitvā viharati; đồng bộ an4.87, an4.89, an6.46."
+    },
+    {
+      "seg_id": "an9.43:4.2",
+      "finding_ids": [
+        "R1-08"
+      ],
+      "before": "Và xứ ấy như thế nào, vị ấy đều dùng thân trực tiếp xúc chạm đúng như thế ấy mà an trú.",
+      "after": "Và xứ ấy như thế nào, vị ấy đều dùng thân xúc chạm đúng như thế ấy mà an trú.",
+      "reason": "Bỏ từ thêm 'trực tiếp' không có trong Pāli kāyena phusitvā viharati; đồng bộ an4.87, an4.89, an6.46."
+    },
+    {
+      "seg_id": "an9.43:5.1",
+      "finding_ids": [
+        "R1-05",
+        "R1-12"
+      ],
+      "before": "Lại nữa, này Hiền giả, vị Tỷ-kheo do vượt qua hoàn toàn Phi tưởng phi phi tưởng xứ, chứng đạt và an trú Diệt thọ tưởng định, và sau khi vị ấy thấy bằng trí tuệ, các lậu hoặc được đoạn tận.",
+      "after": "Lại nữa, này Hiền giả, vị Tỷ-kheo vượt qua hoàn toàn Phi tưởng phi phi tưởng xứ, chứng đạt và an trú Diệt thọ tưởng định, và sau khi thấy bằng trí tuệ, các lậu hoặc của vị ấy được đoạn tận.",
+      "reason": "Bỏ 'do' ứng với samatikkamma (R1-05); đặt 'của vị ấy' (assa) bổ nghĩa trực tiếp cho 'các lậu hoặc' (āsavā) đồng bộ an9.38:10.1 và an9.39:8.4 (R1-12)."
+    },
+    {
+      "seg_id": "an9.43:5.2",
+      "finding_ids": [
+        "R1-08"
+      ],
+      "before": "Và xứ ấy như thế nào, vị ấy đều dùng thân trực tiếp xúc chạm đúng như thế ấy mà an trú.",
+      "after": "Và xứ ấy như thế nào, vị ấy đều dùng thân xúc chạm đúng như thế ấy mà an trú.",
+      "reason": "Bỏ từ thêm 'trực tiếp' không có trong Pāli kāyena phusitvā viharati; đồng bộ an4.87, an4.89, an6.46."
+    },
+    {
+      "seg_id": "an9.44:3.1",
+      "finding_ids": [
+        "R1-05",
+        "R1-12"
+      ],
+      "before": "Lại nữa, này Hiền giả, vị Tỷ-kheo do vượt qua hoàn toàn Phi tưởng phi phi tưởng xứ, chứng đạt và an trú Diệt thọ tưởng định, và sau khi vị ấy thấy bằng trí tuệ, các lậu hoặc được đoạn tận,",
+      "after": "Lại nữa, này Hiền giả, vị Tỷ-kheo vượt qua hoàn toàn Phi tưởng phi phi tưởng xứ, chứng đạt và an trú Diệt thọ tưởng định, và sau khi thấy bằng trí tuệ, các lậu hoặc của vị ấy được đoạn tận,",
+      "reason": "Bỏ 'do' ứng với samatikkamma (R1-05); đặt 'của vị ấy' (assa) bổ nghĩa trực tiếp cho 'các lậu hoặc' (āsavā) đồng bộ an9.38:10.1 và an9.39:8.4 (R1-12)."
+    },
+    {
+      "seg_id": "an9.45:2.2",
+      "finding_ids": [
+        "R1-08"
+      ],
+      "before": "Và xứ ấy như thế nào, vị ấy đều dùng thân trực tiếp xúc chạm đúng như thế ấy mà an trú, và rõ biết điều ấy bằng trí tuệ.",
+      "after": "Và xứ ấy như thế nào, vị ấy đều dùng thân xúc chạm đúng như thế ấy mà an trú, và rõ biết điều ấy bằng trí tuệ.",
+      "reason": "Bỏ từ thêm 'trực tiếp' không có trong Pāli kāyena phusitvā viharati; đồng bộ an4.87, an4.89, an6.46."
+    },
+    {
+      "seg_id": "an9.45:3.1",
+      "finding_ids": [
+        "R1-05",
+        "R1-12"
+      ],
+      "before": "Lại nữa, này Hiền giả, vị Tỷ-kheo do vượt qua hoàn toàn Phi tưởng phi phi tưởng xứ, chứng đạt và an trú Diệt thọ tưởng định, và sau khi vị ấy thấy bằng trí tuệ, các lậu hoặc được đoạn tận.",
+      "after": "Lại nữa, này Hiền giả, vị Tỷ-kheo vượt qua hoàn toàn Phi tưởng phi phi tưởng xứ, chứng đạt và an trú Diệt thọ tưởng định, và sau khi thấy bằng trí tuệ, các lậu hoặc của vị ấy được đoạn tận.",
+      "reason": "Bỏ 'do' ứng với samatikkamma (R1-05); đặt 'của vị ấy' (assa) bổ nghĩa trực tiếp cho 'các lậu hoặc' (āsavā) đồng bộ an9.38:10.1 và an9.39:8.4 (R1-12)."
+    },
+    {
+      "seg_id": "an9.45:3.2",
+      "finding_ids": [
+        "R1-08"
+      ],
+      "before": "Và xứ ấy như thế nào, vị ấy đều dùng thân trực tiếp xúc chạm đúng như thế ấy mà an trú, và rõ biết điều ấy bằng trí tuệ.",
+      "after": "Và xứ ấy như thế nào, vị ấy đều dùng thân xúc chạm đúng như thế ấy mà an trú, và rõ biết điều ấy bằng trí tuệ.",
+      "reason": "Bỏ từ thêm 'trực tiếp' không có trong Pāli kāyena phusitvā viharati; đồng bộ an4.87, an4.89, an6.46."
+    },
+    {
+      "seg_id": "an9.46:3.1",
+      "finding_ids": [
+        "R1-05",
+        "R1-12"
+      ],
+      "before": "Lại nữa, này Hiền giả, vị Tỷ-kheo do vượt qua hoàn toàn Phi tưởng phi phi tưởng xứ, chứng đạt và an trú Diệt thọ tưởng định, và sau khi vị ấy thấy bằng trí tuệ, các lậu hoặc được đoạn tận.",
+      "after": "Lại nữa, này Hiền giả, vị Tỷ-kheo vượt qua hoàn toàn Phi tưởng phi phi tưởng xứ, chứng đạt và an trú Diệt thọ tưởng định, và sau khi thấy bằng trí tuệ, các lậu hoặc của vị ấy được đoạn tận.",
+      "reason": "Bỏ 'do' ứng với samatikkamma (R1-05); đặt 'của vị ấy' (assa) bổ nghĩa trực tiếp cho 'các lậu hoặc' (āsavā) đồng bộ an9.38:10.1 và an9.39:8.4 (R1-12)."
+    },
+    {
+      "seg_id": "an9.47:3.1",
+      "finding_ids": [
+        "R1-05",
+        "R1-12"
+      ],
+      "before": "Lại nữa, này Hiền giả, vị Tỷ-kheo do vượt qua hoàn toàn Phi tưởng phi phi tưởng xứ, chứng đạt và an trú Diệt thọ tưởng định, và sau khi vị ấy thấy bằng trí tuệ, các lậu hoặc được đoạn tận.",
+      "after": "Lại nữa, này Hiền giả, vị Tỷ-kheo vượt qua hoàn toàn Phi tưởng phi phi tưởng xứ, chứng đạt và an trú Diệt thọ tưởng định, và sau khi thấy bằng trí tuệ, các lậu hoặc của vị ấy được đoạn tận.",
+      "reason": "Bỏ 'do' ứng với samatikkamma (R1-05); đặt 'của vị ấy' (assa) bổ nghĩa trực tiếp cho 'các lậu hoặc' (āsavā) đồng bộ an9.38:10.1 và an9.39:8.4 (R1-12)."
+    },
+    {
+      "seg_id": "an9.51:3.1",
+      "finding_ids": [
+        "R1-05",
+        "R1-12"
+      ],
+      "before": "Lại nữa, này Hiền giả, vị Tỷ-kheo do vượt qua hoàn toàn Phi tưởng phi phi tưởng xứ, chứng đạt và an trú Diệt thọ tưởng định, và sau khi vị ấy thấy bằng trí tuệ, các lậu hoặc được đoạn tận.",
+      "after": "Lại nữa, này Hiền giả, vị Tỷ-kheo vượt qua hoàn toàn Phi tưởng phi phi tưởng xứ, chứng đạt và an trú Diệt thọ tưởng định, và sau khi thấy bằng trí tuệ, các lậu hoặc của vị ấy được đoạn tận.",
+      "reason": "Bỏ 'do' ứng với samatikkamma (R1-05); đặt 'của vị ấy' (assa) bổ nghĩa trực tiếp cho 'các lậu hoặc' (āsavā) đồng bộ an9.38:10.1 và an9.39:8.4 (R1-12)."
+    }
+  ],
+  "philological_notes": [
+    "Khóa cấu trúc Bilara 1–1 & chuẩn tiêu đề Phẩm 5 (an9.42–an9.51:0.1–0.3, 159 đoạn): Bảo toàn 159/159 khóa khớp 1–1 nguyên bản Mahāsaṅgīti (an9.42:0.1 .. an9.51:4.5), khóa cứng :0.1 = 'Tăng Chi Bộ 9', :0.2 = '5. Phẩm Sa-môn', và toàn bộ 10 nhan đề :0.3 khớp tuyệt đối config.py (đồng thời sửa lỗi bản cũ an9.50 chép trùng 'Hoàn Mãn Niét Bàn' của an9.49 thành 'Kinh Niết-bàn Từng Phần'). Mở đầu an9.42:1.1 bám nguyên bản MS 'Ekaṁ samayaṁ...' (không tự thêm 'Tôi đã nghe như vầy:'), bỏ lặp -ārāma thành 'trong tinh xá Ghosita.' khớp an9.37:1.1 (R1-13).",
+    "Kiểm chứng dị bản trọng yếu an9.42:2.1–2.2 (gataṁ / avidvā — R1-01, R1-02): Nguyên bản MS an9.42 in 'Sambādhe gataṁ okāsaṁ, / Avidvā bhūrimedhaso;', trong khi bản song song MS sn2.7:2.1–2.2 in 'Sambādhe vata okāsaṁ, / Avindi bhūrimedhaso;'. Đối chiếu đa ấn bản: ở dòng 2.1 có dị bản 'vata' (SN 2.7 MS, BJ, CCK/sī) và 'sambādhegataṁ' (thủ bản BJ); ở dòng 2.2 có 'avidvā' (MS/Miến Điện), 'avindi' (SN 2.7 MS, PTS/Ce, BJ 'avindi bhūri medhaso' — aorist ngôi 3 số ít của vindati = 'đã tìm ra'), 'avidā' (bản Xiêm sya-all — quá khứ √vid = 'đã tìm ra/biết được'), 'avidavā' (thủ bản BJ), cùng dạng dị bản học giới ghi nhận 'avindā'. Nếu đọc 'avidvā' theo nghĩa đen tiền tố phủ định (a- + vidvā = 'người không biết / vô tri'), câu kệ vừa mâu thuẫn ngữ nghĩa với 'bhūrimedhaso' ('bậc đại trí') vừa khuyết động từ chính. Bản final chọn đọc theo truyền thống động từ avindi/avidā/avindā, hiệu đính sang chủ động thì quá khứ ('‘Lối mở giữa nơi chật hẹp, / bậc đại trí đã tìm ra,'), vừa bỏ lặp động từ bị động với 'gataṁ', vừa khôi phục dấu phẩy cuối 2.1.",
+    "Đồng bộ liên bộ kinh SN 2.7 ↔ AN 9.42 (an9.42:2.3–2.4; R1-06, R1-07): Giữ nguyên văn hai câu cuối bài kệ Pañcālacaṇḍa khớp sn2.7:2.3–2.4 đã chốt tại sn2_b01 ('chính là Đức Phật, bậc đã giác ngộ thiền định, / bậc Mâu-ni, bậc ngưu vương ẩn dật.’), chỉ đổi dấu ngoặc đóng sang cấp đơn ’ để khớp lời trích dẫn lồng trong ngoặc kép của Tôn giả Udāyī. Lưu ý danh xưng 'Đức Phật' đúng gốc Pāli 'buddho', và 'ngưu vương' bảo toàn ẩn dụ nisabha khớp sn1.38:5.2.",
+    "Sắc thái tên phẩm Sāmaññavagga (an9.42–51:0.2, an9.51:3.4; R1-03): Về hình thái học, sāmañña (samaṇa + -ya) là danh từ trừu tượng chỉ 'hạnh Sa-môn / phẩm hạnh Sa-môn', khác với danh từ chỉ người samaṇa ('Sa-môn'). Tuy vậy, bản final giữ '5. Phẩm Sa-môn' và 'Phẩm Sa-môn là phẩm thứ năm.' nhằm khóa cứng khớp config.py và đồng bộ AN 6 ('12. Phẩm Sa-môn').",
+    "Hiệu đính ngữ pháp samatikkamā (xuất cách) vs samatikkamma (phân từ bất biến) (R1-05): Phân biệt rạch ròi xuất cách samatikkamā ('do vượt qua hoàn toàn' tại an9.42:8.1, an9.43:4.1) với phân từ bất biến samatikkamma ('vượt qua hoàn toàn' tại an9.42:9.1–12.1, an9.43:5.1, an9.44:3.1, an9.45:3.1, an9.46:3.1, an9.47:3.1, an9.51:3.1), bỏ chữ 'do' ở 8 đoạn từng bị thêm thừa để đạt độ chính xác hình thái học tuyệt đối và khớp an9.37:5.1, 6.1.",
+    "Sát cú pháp 'paññāya cassa disvā āsavā parikkhīṇā honti' (R1-12): Tại 7 đoạn kết tầng định thứ 9 (an9.42:12.1, an9.43:5.1, 44:3.1, 45:3.1, 46:3.1, 47:3.1, 51:3.1), đặt đại từ 'của vị ấy' (assa) bổ nghĩa trực tiếp cho 'các lậu hoặc' (āsavā): 'và sau khi thấy bằng trí tuệ, các lậu hoặc của vị ấy được đoạn tận' — đồng bộ hoàn toàn với an9.38:10.1 và an9.39:8.4.",
+    "Thuật ngữ kāyena phusitvā viharati & bảo vệ từ khóa (an9.43:2.2–5.2, an9.45:2.2–3.2; R1-08): Lược từ thêm 'trực tiếp' không có trong Pāli, chốt 'dùng thân xúc chạm đúng như thế ấy mà an trú' để khớp an4.87:3.2, an4.89:3.2, an6.46:6.5 và tránh tuyệt đối từ cấm 'cảm xúc' của bản cũ. Ghi nhận đồng thời việc giữ 'năm dục trưởng dưỡng' (kāmaguṇā — nghĩa gốc 'sợi dây/món dục lạc', R1-10) và 'các xúc do thân nhận biết' (phoṭṭhabbā — xúc trần, tách biệt với thuật ngữ khóa phassa, R1-11) để đồng bộ AN 9 (an9.34, an9.38).",
+    "Hô ngữ āvuso số ít vs số nhiều (an9.42:1.4 & toàn lô; R1-09): Vì an9.42–9.51 là đối thoại 1–1 giữa Tôn giả Udāyī và Tôn giả Ānanda, bản final giữ 'Này Hiền giả' / 'này Hiền giả' (khớp an9.34, an9.37). Đề xuất phiên rà soát từ điển sau bổ sung ghi chú phân biệt āvuso số ít ('này Hiền giả') và số nhiều ('này chư Hiền') mà không chỉnh sửa tệp từ điển đã khóa.",
+    "Ý nghĩa pariyāyena / nippariyāyena & Parinibbāna trong hiện tại (an9.42–51; R1-04): Bảo toàn sự đối lập cốt lõi bị bản cũ đánh mất: 'pariyāyena' = 'theo nghĩa tương đối' (8 tầng thiền đầu) và 'nippariyāyena' = 'theo nghĩa tuyệt đối' (Diệt thọ tưởng định đoạn tận lậu hoặc). Riêng an9.49 'Kinh Viên Tịch Niết-bàn' (khóa theo config.py), cần hiểu tiền tố pari- ở chuỗi kinh này mang nghĩa sự dập tắt hoàn toàn phiền não/khổ uẩn theo từng cấp độ thiền quán ngay khi còn tại thế, không giới hạn riêng ở sự nhập diệt lâm chung (anupādisesa-parinibbāna).",
+    "Cân bằng ngoặc trích dẫn & trọn vẹn uddāna cuối Phẩm 5 (an9.43:2.1, an9.48–50:1.1, an9.51:3.3–4.5): Toàn bộ 10 bài kinh đạt cân bằng tuyệt đối cặp ngoặc kép/đơn (“/”, ‘/’), giữ nguyên chỗ lược MS ở an9.49:1.1 (không có 'āvuso, vuccati'), phục hồi đầy đủ 'Thứ mười.', 'Phẩm Sa-môn là phẩm thứ năm.', trọn 4 dòng kệ tóm tắt đủ 10 bài kinh (an9.42–9.51), và dòng kết thúc 'Phần năm mươi kinh thứ nhất kết thúc.' (Paṭhamo paṇṇāsako samatto.)."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an9.42:1.1",
+      "update": "Cập nhật từ T2 (R1-13): rút gọn 'trong tinh xá Ghositārāma.' → 'trong tinh xá Ghosita.' để tránh lặp nghĩa -ārāma và đồng bộ an9.37:1.1 (an9_b10)."
+    },
+    {
+      "seg_id": "an9.42:2.1–2.4",
+      "update": "Cập nhật từ T2 (R1-01, R1-02; giữ 2.3–2.4 theo R1-06, R1-07): làm rõ đầy đủ chuỗi dị bản giữa MS an9.42 ('gataṁ okāsaṁ, avidvā bhūrimedhaso'), SN 2.7 MS & BJ ('vata okāsaṁ, avindi bhūrimedhaso'), Xiêm sya-all ('avidā'), thủ bản BJ ('sambādhegataṁ', 'avidavā') và dị bản học giới ('avindā'); bác bỏ cách đọc đen a-vidvā ('không biết') vì mâu thuẫn bhūrimedhaso và thiếu động từ chính. Sửa 2.1–2.2 thành '‘Lối mở giữa nơi chật hẹp, / bậc đại trí đã tìm ra,' (bỏ lặp bị động, khôi phục dấu phẩy cuối 2.1, dùng chủ động thì quá khứ khớp aorist avindi/avidā). Giữ 2.3–2.4 khớp tuyệt đối sn2.7:2.3–2.4."
+    },
+    {
+      "seg_id": "an9.42:11.1, 12.1; an9.43:5.1; an9.44:3.1; an9.45:3.1; an9.46:3.1; an9.47:3.1; an9.51:3.1 (8 đoạn)",
+      "update": "Cập nhật từ T2 (R1-05): bỏ chữ 'do' ứng với phân từ bất biến samatikkamma ('vượt qua hoàn toàn') để phân biệt rõ với xuất cách samatikkamā ('do vượt qua hoàn toàn' tại an9.42:8.1, an9.43:4.1)."
+    },
+    {
+      "seg_id": "an9.42:12.1; an9.43:5.1; an9.44:3.1; an9.45:3.1; an9.46:3.1; an9.47:3.1; an9.51:3.1 (7 đoạn)",
+      "update": "Cập nhật từ T2 (R1-12): chỉnh 'và sau khi vị ấy thấy bằng trí tuệ, các lậu hoặc được đoạn tận' → 'và sau khi thấy bằng trí tuệ, các lậu hoặc của vị ấy được đoạn tận' sát cú pháp Pāli (assa đi với āsavā) và đồng bộ an9.38:10.1, an9.39:8.4."
+    },
+    {
+      "seg_id": "an9.43:2.2, 3.4, 4.2, 5.2; an9.45:2.2, 3.2 (6 đoạn)",
+      "update": "Cập nhật từ T2 (R1-08): bỏ từ thêm 'trực tiếp' ('dùng thân trực tiếp xúc chạm' → 'dùng thân xúc chạm') bám sát nguyên văn 'kāyena phusitvā viharati' và đồng bộ an4.87, an4.89, an6.46."
+    },
+    {
+      "seg_id": "an9.42–51:0.2, an9.49:0.3/1.1/51:4.3, an9.42:1.4/3.2/3.8",
+      "update": "Ghi nhận phán quyết giữ nguyên từ T2 (R1-03, R1-04, R1-09, R1-10, R1-11): giữ '5. Phẩm Sa-môn' và 'Kinh Viên Tịch Niết-bàn' khớp config.py (kèm giải trình sāmañña và pari- trong hiện tại ở philological_notes); giữ 'này Hiền giả' (āvuso số ít), 'năm dục trưởng dưỡng' và 'các xúc' đồng bộ các lô AN 9."
+    }
+  ],
+  "gate2_status": "PASS (hard_errors=0, warnings=0, sha256=6612cb69aa00fd4b4b028d27be884f670fc908eabb9414b67973903e974dea41)",
+  "gate2_report": {
+    "passed": true,
+    "segment_count": 159,
+    "hard_error_count": 0,
+    "warning_count": 0,
+    "sha256": "6612cb69aa00fd4b4b028d27be884f670fc908eabb9414b67973903e974dea41"
+  }
+}

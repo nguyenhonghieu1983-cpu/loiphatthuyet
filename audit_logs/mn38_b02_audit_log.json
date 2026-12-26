@@ -1,0 +1,392 @@
+{
+  "batch_id": "mn38_b02",
+  "sutta": "MN 38 (Mahātaṇhāsaṅkhayasutta) phần 2/3",
+  "range": "mn38:15.1..mn38:21.55",
+  "glossary_version": "1.1.0-LOCKED",
+  "final_sha256": "7b593734fe65ed88b469a7eb0e18f3ffeb0a6fb9fdf845814589b88c3d19c5e1",
+  "summary": {
+    "total_segments": 167,
+    "total_findings": 6,
+    "findings_by_severity": {
+      "H_HIGH": 0,
+      "M_MEDIUM": 2,
+      "L_LOW": 4
+    },
+    "accepted": 2,
+    "modified": 1,
+    "rejected": 3,
+    "gate1_warnings_total": 22,
+    "gate1_warnings_false_positive": 22,
+    "gate2_status": "PASS",
+    "gate2_hard_errors": 0,
+    "gate2_warnings": 22,
+    "philological_notes_count": 9,
+    "segments_modified": 1,
+    "modified_segment_ids": [
+      "mn38:15.3"
+    ],
+    "mandatory_tm_sync_segments": [],
+    "do_not_overwrite_shared_tm_segments": [],
+    "quote_balance": {
+      "double_curly": "44/44 (diff=0, min_depth=0, max_depth=1; +1 cặp so với pali_root.json 43/43 do khôi phục lỗi nguồn Bilara tại mn38:21.32–21.33)",
+      "single_curly": "22/22 (diff=0, min_depth=0, max_depth=1; bọc 22 mệnh đề trích dẫn 'iti kho panetaṁ vuttaṁ' ở mục 18 và 21)",
+      "parens": "0/0 (diff=0, min_depth=0, max_depth=0)",
+      "brackets": "0/0 (diff=0, min_depth=0, max_depth=0)",
+      "straight_quotes": 0,
+      "straight_apostrophes": 0,
+      "em_dashes": "24 (khớp 1–1 tuyệt đối với pali_root.json=24: 22 câu 'evaṁ no ettha hoti—' + mn38:19.2 + mn38:19.3)",
+      "en_dashes": 0,
+      "ellipses": 0,
+      "eth_char_u00d0": 0,
+      "nesting_errors": 0
+    }
+  },
+  "bilara_errata": [
+    {
+      "seg_id": "mn38:21.32",
+      "source_text": "saḷāyatananirodhā nu kho, bhikkhave, phassanirodho, no vā, kathaṁ vā ettha hotīti?",
+      "erratum_type": "MISSING_CLOSING_CURLY_QUOTE",
+      "restored_in_vi": "này các Tỷ-kheo, có phải do sáu xứ diệt, nên xúc diệt hay không, hay về điều này, các ông thấy như thế nào?”",
+      "rationale": "Nguyên bản Bilara Mahāsaṅgīti rớt dấu '”' trước 'ti?' (ghi 'hotīti?' thay vì 'hotī”ti?' như 21 câu hỏi song song còn lại trong mục 18 và 21). Khôi phục dấu '”' để đóng lời Thế Tôn hỏi trước khi chư Tỷ-kheo đáp ở mn38:21.33."
+    },
+    {
+      "seg_id": "mn38:21.33",
+      "source_text": "Saḷāyatananirodhā, bhante, phassanirodho;",
+      "erratum_type": "MISSING_OPENING_CURLY_QUOTE",
+      "restored_in_vi": "“Bạch Thế Tôn, do sáu xứ diệt, nên xúc diệt;",
+      "rationale": "Đi cặp với mn38:21.32: nguyên bản Bilara Mahāsaṅgīti rớt dấu '“' mở lời đáp của chư Tỷ-kheo (21 câu đáp song song còn lại đều mở bằng '“'). Khôi phục giúp bảo toàn chính xác đổi vai hội thoại và giữ cân bằng ngoặc kép 44/44 (diff=0, min_depth=0, max_depth=1)."
+    }
+  ],
+  "gate1_warning_resolutions": [
+    {
+      "seg_id": "mn38:18.4",
+      "check": "NEGATION_REVIEW",
+      "trigger": "no",
+      "pali": "evaṁ no ettha hoti—",
+      "vi_final": "về điều này, chúng con thấy như vậy—",
+      "resolution": "FALSE_POSITIVE",
+      "rationale": "Trong câu đáp đồng thanh của chư Tỷ-kheo (Duyên khởi thuận chiều (tập khởi)), chữ 'no' là đại từ nhân xưng enclitic ngôi thứ nhất số nhiều (dạng tặng/sở hữu cách của mayaṁ = 'đối với chúng con'), KHÔNG phải tiểu từ phủ định 'no' ('không'). Từ phủ định thật sự trong các cặp hỏi-đáp này là 'no vā' ở câu hỏi liền trước và đã được dịch đầy đủ là 'hay không'. Bản dịch 'về điều này, chúng con thấy như vậy—' chính xác 100%."
+    },
+    {
+      "seg_id": "mn38:18.9",
+      "check": "NEGATION_REVIEW",
+      "trigger": "no",
+      "pali": "evaṁ no ettha hoti—",
+      "vi_final": "về điều này, chúng con thấy như vậy—",
+      "resolution": "FALSE_POSITIVE",
+      "rationale": "Trong câu đáp đồng thanh của chư Tỷ-kheo (Duyên khởi thuận chiều (tập khởi)), chữ 'no' là đại từ nhân xưng enclitic ngôi thứ nhất số nhiều (dạng tặng/sở hữu cách của mayaṁ = 'đối với chúng con'), KHÔNG phải tiểu từ phủ định 'no' ('không'). Từ phủ định thật sự trong các cặp hỏi-đáp này là 'no vā' ở câu hỏi liền trước và đã được dịch đầy đủ là 'hay không'. Bản dịch 'về điều này, chúng con thấy như vậy—' chính xác 100%."
+    },
+    {
+      "seg_id": "mn38:18.14",
+      "check": "NEGATION_REVIEW",
+      "trigger": "no",
+      "pali": "evaṁ no ettha hoti—",
+      "vi_final": "về điều này, chúng con thấy như vậy—",
+      "resolution": "FALSE_POSITIVE",
+      "rationale": "Trong câu đáp đồng thanh của chư Tỷ-kheo (Duyên khởi thuận chiều (tập khởi)), chữ 'no' là đại từ nhân xưng enclitic ngôi thứ nhất số nhiều (dạng tặng/sở hữu cách của mayaṁ = 'đối với chúng con'), KHÔNG phải tiểu từ phủ định 'no' ('không'). Từ phủ định thật sự trong các cặp hỏi-đáp này là 'no vā' ở câu hỏi liền trước và đã được dịch đầy đủ là 'hay không'. Bản dịch 'về điều này, chúng con thấy như vậy—' chính xác 100%."
+    },
+    {
+      "seg_id": "mn38:18.18",
+      "check": "NEGATION_REVIEW",
+      "trigger": "no",
+      "pali": "evaṁ no ettha hoti—",
+      "vi_final": "về điều này, chúng con thấy như vậy—",
+      "resolution": "FALSE_POSITIVE",
+      "rationale": "Trong câu đáp đồng thanh của chư Tỷ-kheo (Duyên khởi thuận chiều (tập khởi)), chữ 'no' là đại từ nhân xưng enclitic ngôi thứ nhất số nhiều (dạng tặng/sở hữu cách của mayaṁ = 'đối với chúng con'), KHÔNG phải tiểu từ phủ định 'no' ('không'). Từ phủ định thật sự trong các cặp hỏi-đáp này là 'no vā' ở câu hỏi liền trước và đã được dịch đầy đủ là 'hay không'. Bản dịch 'về điều này, chúng con thấy như vậy—' chính xác 100%."
+    },
+    {
+      "seg_id": "mn38:18.23",
+      "check": "NEGATION_REVIEW",
+      "trigger": "no",
+      "pali": "evaṁ no ettha hoti—",
+      "vi_final": "về điều này, chúng con thấy như vậy—",
+      "resolution": "FALSE_POSITIVE",
+      "rationale": "Trong câu đáp đồng thanh của chư Tỷ-kheo (Duyên khởi thuận chiều (tập khởi)), chữ 'no' là đại từ nhân xưng enclitic ngôi thứ nhất số nhiều (dạng tặng/sở hữu cách của mayaṁ = 'đối với chúng con'), KHÔNG phải tiểu từ phủ định 'no' ('không'). Từ phủ định thật sự trong các cặp hỏi-đáp này là 'no vā' ở câu hỏi liền trước và đã được dịch đầy đủ là 'hay không'. Bản dịch 'về điều này, chúng con thấy như vậy—' chính xác 100%."
+    },
+    {
+      "seg_id": "mn38:18.28",
+      "check": "NEGATION_REVIEW",
+      "trigger": "no",
+      "pali": "evaṁ no ettha hoti—",
+      "vi_final": "về điều này, chúng con thấy như vậy—",
+      "resolution": "FALSE_POSITIVE",
+      "rationale": "Trong câu đáp đồng thanh của chư Tỷ-kheo (Duyên khởi thuận chiều (tập khởi)), chữ 'no' là đại từ nhân xưng enclitic ngôi thứ nhất số nhiều (dạng tặng/sở hữu cách của mayaṁ = 'đối với chúng con'), KHÔNG phải tiểu từ phủ định 'no' ('không'). Từ phủ định thật sự trong các cặp hỏi-đáp này là 'no vā' ở câu hỏi liền trước và đã được dịch đầy đủ là 'hay không'. Bản dịch 'về điều này, chúng con thấy như vậy—' chính xác 100%."
+    },
+    {
+      "seg_id": "mn38:18.33",
+      "check": "NEGATION_REVIEW",
+      "trigger": "no",
+      "pali": "evaṁ no ettha hoti—",
+      "vi_final": "về điều này, chúng con thấy như vậy—",
+      "resolution": "FALSE_POSITIVE",
+      "rationale": "Trong câu đáp đồng thanh của chư Tỷ-kheo (Duyên khởi thuận chiều (tập khởi)), chữ 'no' là đại từ nhân xưng enclitic ngôi thứ nhất số nhiều (dạng tặng/sở hữu cách của mayaṁ = 'đối với chúng con'), KHÔNG phải tiểu từ phủ định 'no' ('không'). Từ phủ định thật sự trong các cặp hỏi-đáp này là 'no vā' ở câu hỏi liền trước và đã được dịch đầy đủ là 'hay không'. Bản dịch 'về điều này, chúng con thấy như vậy—' chính xác 100%."
+    },
+    {
+      "seg_id": "mn38:18.38",
+      "check": "NEGATION_REVIEW",
+      "trigger": "no",
+      "pali": "evaṁ no ettha hoti—",
+      "vi_final": "về điều này, chúng con thấy như vậy—",
+      "resolution": "FALSE_POSITIVE",
+      "rationale": "Trong câu đáp đồng thanh của chư Tỷ-kheo (Duyên khởi thuận chiều (tập khởi)), chữ 'no' là đại từ nhân xưng enclitic ngôi thứ nhất số nhiều (dạng tặng/sở hữu cách của mayaṁ = 'đối với chúng con'), KHÔNG phải tiểu từ phủ định 'no' ('không'). Từ phủ định thật sự trong các cặp hỏi-đáp này là 'no vā' ở câu hỏi liền trước và đã được dịch đầy đủ là 'hay không'. Bản dịch 'về điều này, chúng con thấy như vậy—' chính xác 100%."
+    },
+    {
+      "seg_id": "mn38:18.43",
+      "check": "NEGATION_REVIEW",
+      "trigger": "no",
+      "pali": "evaṁ no ettha hoti—",
+      "vi_final": "về điều này, chúng con thấy như vậy—",
+      "resolution": "FALSE_POSITIVE",
+      "rationale": "Trong câu đáp đồng thanh của chư Tỷ-kheo (Duyên khởi thuận chiều (tập khởi)), chữ 'no' là đại từ nhân xưng enclitic ngôi thứ nhất số nhiều (dạng tặng/sở hữu cách của mayaṁ = 'đối với chúng con'), KHÔNG phải tiểu từ phủ định 'no' ('không'). Từ phủ định thật sự trong các cặp hỏi-đáp này là 'no vā' ở câu hỏi liền trước và đã được dịch đầy đủ là 'hay không'. Bản dịch 'về điều này, chúng con thấy như vậy—' chính xác 100%."
+    },
+    {
+      "seg_id": "mn38:18.48",
+      "check": "NEGATION_REVIEW",
+      "trigger": "no",
+      "pali": "evaṁ no ettha hoti—",
+      "vi_final": "về điều này, chúng con thấy như vậy—",
+      "resolution": "FALSE_POSITIVE",
+      "rationale": "Trong câu đáp đồng thanh của chư Tỷ-kheo (Duyên khởi thuận chiều (tập khởi)), chữ 'no' là đại từ nhân xưng enclitic ngôi thứ nhất số nhiều (dạng tặng/sở hữu cách của mayaṁ = 'đối với chúng con'), KHÔNG phải tiểu từ phủ định 'no' ('không'). Từ phủ định thật sự trong các cặp hỏi-đáp này là 'no vā' ở câu hỏi liền trước và đã được dịch đầy đủ là 'hay không'. Bản dịch 'về điều này, chúng con thấy như vậy—' chính xác 100%."
+    },
+    {
+      "seg_id": "mn38:18.53",
+      "check": "NEGATION_REVIEW",
+      "trigger": "no",
+      "pali": "evaṁ no ettha hoti—",
+      "vi_final": "về điều này, chúng con thấy như vậy—",
+      "resolution": "FALSE_POSITIVE",
+      "rationale": "Trong câu đáp đồng thanh của chư Tỷ-kheo (Duyên khởi thuận chiều (tập khởi)), chữ 'no' là đại từ nhân xưng enclitic ngôi thứ nhất số nhiều (dạng tặng/sở hữu cách của mayaṁ = 'đối với chúng con'), KHÔNG phải tiểu từ phủ định 'no' ('không'). Từ phủ định thật sự trong các cặp hỏi-đáp này là 'no vā' ở câu hỏi liền trước và đã được dịch đầy đủ là 'hay không'. Bản dịch 'về điều này, chúng con thấy như vậy—' chính xác 100%."
+    },
+    {
+      "seg_id": "mn38:21.4",
+      "check": "NEGATION_REVIEW",
+      "trigger": "no",
+      "pali": "evaṁ no ettha hoti—",
+      "vi_final": "về điều này, chúng con thấy như vậy—",
+      "resolution": "FALSE_POSITIVE",
+      "rationale": "Trong câu đáp đồng thanh của chư Tỷ-kheo (Duyên khởi nghịch chiều (đoạn diệt)), chữ 'no' là đại từ nhân xưng enclitic ngôi thứ nhất số nhiều (dạng tặng/sở hữu cách của mayaṁ = 'đối với chúng con'), KHÔNG phải tiểu từ phủ định 'no' ('không'). Từ phủ định thật sự trong các cặp hỏi-đáp này là 'no vā' ở câu hỏi liền trước và đã được dịch đầy đủ là 'hay không'. Bản dịch 'về điều này, chúng con thấy như vậy—' chính xác 100%."
+    },
+    {
+      "seg_id": "mn38:21.9",
+      "check": "NEGATION_REVIEW",
+      "trigger": "no",
+      "pali": "evaṁ no ettha hoti—",
+      "vi_final": "về điều này, chúng con thấy như vậy—",
+      "resolution": "FALSE_POSITIVE",
+      "rationale": "Trong câu đáp đồng thanh của chư Tỷ-kheo (Duyên khởi nghịch chiều (đoạn diệt)), chữ 'no' là đại từ nhân xưng enclitic ngôi thứ nhất số nhiều (dạng tặng/sở hữu cách của mayaṁ = 'đối với chúng con'), KHÔNG phải tiểu từ phủ định 'no' ('không'). Từ phủ định thật sự trong các cặp hỏi-đáp này là 'no vā' ở câu hỏi liền trước và đã được dịch đầy đủ là 'hay không'. Bản dịch 'về điều này, chúng con thấy như vậy—' chính xác 100%."
+    },
+    {
+      "seg_id": "mn38:21.14",
+      "check": "NEGATION_REVIEW",
+      "trigger": "no",
+      "pali": "evaṁ no ettha hoti—",
+      "vi_final": "về điều này, chúng con thấy như vậy—",
+      "resolution": "FALSE_POSITIVE",
+      "rationale": "Trong câu đáp đồng thanh của chư Tỷ-kheo (Duyên khởi nghịch chiều (đoạn diệt)), chữ 'no' là đại từ nhân xưng enclitic ngôi thứ nhất số nhiều (dạng tặng/sở hữu cách của mayaṁ = 'đối với chúng con'), KHÔNG phải tiểu từ phủ định 'no' ('không'). Từ phủ định thật sự trong các cặp hỏi-đáp này là 'no vā' ở câu hỏi liền trước và đã được dịch đầy đủ là 'hay không'. Bản dịch 'về điều này, chúng con thấy như vậy—' chính xác 100%."
+    },
+    {
+      "seg_id": "mn38:21.19",
+      "check": "NEGATION_REVIEW",
+      "trigger": "no",
+      "pali": "evaṁ no ettha hoti—",
+      "vi_final": "về điều này, chúng con thấy như vậy—",
+      "resolution": "FALSE_POSITIVE",
+      "rationale": "Trong câu đáp đồng thanh của chư Tỷ-kheo (Duyên khởi nghịch chiều (đoạn diệt)), chữ 'no' là đại từ nhân xưng enclitic ngôi thứ nhất số nhiều (dạng tặng/sở hữu cách của mayaṁ = 'đối với chúng con'), KHÔNG phải tiểu từ phủ định 'no' ('không'). Từ phủ định thật sự trong các cặp hỏi-đáp này là 'no vā' ở câu hỏi liền trước và đã được dịch đầy đủ là 'hay không'. Bản dịch 'về điều này, chúng con thấy như vậy—' chính xác 100%."
+    },
+    {
+      "seg_id": "mn38:21.24",
+      "check": "NEGATION_REVIEW",
+      "trigger": "no",
+      "pali": "evaṁ no ettha hoti—",
+      "vi_final": "về điều này, chúng con thấy như vậy—",
+      "resolution": "FALSE_POSITIVE",
+      "rationale": "Trong câu đáp đồng thanh của chư Tỷ-kheo (Duyên khởi nghịch chiều (đoạn diệt)), chữ 'no' là đại từ nhân xưng enclitic ngôi thứ nhất số nhiều (dạng tặng/sở hữu cách của mayaṁ = 'đối với chúng con'), KHÔNG phải tiểu từ phủ định 'no' ('không'). Từ phủ định thật sự trong các cặp hỏi-đáp này là 'no vā' ở câu hỏi liền trước và đã được dịch đầy đủ là 'hay không'. Bản dịch 'về điều này, chúng con thấy như vậy—' chính xác 100%."
+    },
+    {
+      "seg_id": "mn38:21.29",
+      "check": "NEGATION_REVIEW",
+      "trigger": "no",
+      "pali": "evaṁ no ettha hoti—",
+      "vi_final": "về điều này, chúng con thấy như vậy—",
+      "resolution": "FALSE_POSITIVE",
+      "rationale": "Trong câu đáp đồng thanh của chư Tỷ-kheo (Duyên khởi nghịch chiều (đoạn diệt)), chữ 'no' là đại từ nhân xưng enclitic ngôi thứ nhất số nhiều (dạng tặng/sở hữu cách của mayaṁ = 'đối với chúng con'), KHÔNG phải tiểu từ phủ định 'no' ('không'). Từ phủ định thật sự trong các cặp hỏi-đáp này là 'no vā' ở câu hỏi liền trước và đã được dịch đầy đủ là 'hay không'. Bản dịch 'về điều này, chúng con thấy như vậy—' chính xác 100%."
+    },
+    {
+      "seg_id": "mn38:21.34",
+      "check": "NEGATION_REVIEW",
+      "trigger": "no",
+      "pali": "evaṁ no ettha hoti—",
+      "vi_final": "về điều này, chúng con thấy như vậy—",
+      "resolution": "FALSE_POSITIVE",
+      "rationale": "Trong câu đáp đồng thanh của chư Tỷ-kheo (Duyên khởi nghịch chiều (đoạn diệt)), chữ 'no' là đại từ nhân xưng enclitic ngôi thứ nhất số nhiều (dạng tặng/sở hữu cách của mayaṁ = 'đối với chúng con'), KHÔNG phải tiểu từ phủ định 'no' ('không'). Từ phủ định thật sự trong các cặp hỏi-đáp này là 'no vā' ở câu hỏi liền trước và đã được dịch đầy đủ là 'hay không'. Bản dịch 'về điều này, chúng con thấy như vậy—' chính xác 100%."
+    },
+    {
+      "seg_id": "mn38:21.39",
+      "check": "NEGATION_REVIEW",
+      "trigger": "no",
+      "pali": "evaṁ no ettha hoti—",
+      "vi_final": "về điều này, chúng con thấy như vậy—",
+      "resolution": "FALSE_POSITIVE",
+      "rationale": "Trong câu đáp đồng thanh của chư Tỷ-kheo (Duyên khởi nghịch chiều (đoạn diệt)), chữ 'no' là đại từ nhân xưng enclitic ngôi thứ nhất số nhiều (dạng tặng/sở hữu cách của mayaṁ = 'đối với chúng con'), KHÔNG phải tiểu từ phủ định 'no' ('không'). Từ phủ định thật sự trong các cặp hỏi-đáp này là 'no vā' ở câu hỏi liền trước và đã được dịch đầy đủ là 'hay không'. Bản dịch 'về điều này, chúng con thấy như vậy—' chính xác 100%."
+    },
+    {
+      "seg_id": "mn38:21.44",
+      "check": "NEGATION_REVIEW",
+      "trigger": "no",
+      "pali": "evaṁ no ettha hoti—",
+      "vi_final": "về điều này, chúng con thấy như vậy—",
+      "resolution": "FALSE_POSITIVE",
+      "rationale": "Trong câu đáp đồng thanh của chư Tỷ-kheo (Duyên khởi nghịch chiều (đoạn diệt)), chữ 'no' là đại từ nhân xưng enclitic ngôi thứ nhất số nhiều (dạng tặng/sở hữu cách của mayaṁ = 'đối với chúng con'), KHÔNG phải tiểu từ phủ định 'no' ('không'). Từ phủ định thật sự trong các cặp hỏi-đáp này là 'no vā' ở câu hỏi liền trước và đã được dịch đầy đủ là 'hay không'. Bản dịch 'về điều này, chúng con thấy như vậy—' chính xác 100%."
+    },
+    {
+      "seg_id": "mn38:21.49",
+      "check": "NEGATION_REVIEW",
+      "trigger": "no",
+      "pali": "evaṁ no ettha hoti—",
+      "vi_final": "về điều này, chúng con thấy như vậy—",
+      "resolution": "FALSE_POSITIVE",
+      "rationale": "Trong câu đáp đồng thanh của chư Tỷ-kheo (Duyên khởi nghịch chiều (đoạn diệt)), chữ 'no' là đại từ nhân xưng enclitic ngôi thứ nhất số nhiều (dạng tặng/sở hữu cách của mayaṁ = 'đối với chúng con'), KHÔNG phải tiểu từ phủ định 'no' ('không'). Từ phủ định thật sự trong các cặp hỏi-đáp này là 'no vā' ở câu hỏi liền trước và đã được dịch đầy đủ là 'hay không'. Bản dịch 'về điều này, chúng con thấy như vậy—' chính xác 100%."
+    },
+    {
+      "seg_id": "mn38:21.54",
+      "check": "NEGATION_REVIEW",
+      "trigger": "no",
+      "pali": "evaṁ no ettha hoti—",
+      "vi_final": "về điều này, chúng con thấy như vậy—",
+      "resolution": "FALSE_POSITIVE",
+      "rationale": "Trong câu đáp đồng thanh của chư Tỷ-kheo (Duyên khởi nghịch chiều (đoạn diệt)), chữ 'no' là đại từ nhân xưng enclitic ngôi thứ nhất số nhiều (dạng tặng/sở hữu cách của mayaṁ = 'đối với chúng con'), KHÔNG phải tiểu từ phủ định 'no' ('không'). Từ phủ định thật sự trong các cặp hỏi-đáp này là 'no vā' ở câu hỏi liền trước và đã được dịch đầy đủ là 'hay không'. Bản dịch 'về điều này, chúng con thấy như vậy—' chính xác 100%."
+    }
+  ],
+  "adjudications": [
+    {
+      "finding_id": "R1-01",
+      "seg_id": "mn38:21.32",
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "punctuation_quote_parity",
+      "issue": "Lệch số lượng ngoặc kép đóng so với nguyên bản Pāli thô (rdquo: P=43, V=44, diff=+1) do Bilara Mahāsaṅgīti ghi 'hotīti?' (rớt dấu '”' trước 'ti?').",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn khuyến nghị của R1: giữ nguyên dấu '”' đã khôi phục ở cuối mn38:21.32, tuyệt đối không xóa để ép bằng Pāli thô. Đối chiếu cả 21 câu hỏi song song còn lại trong mục 18 và 21 đều kết thúc bằng 'hotī”ti?'; lỗi khuyết ngoặc nguồn Bilara được khóa sổ minh bạch trong mục bilara_errata và philological_notes.",
+      "before": "này các Tỷ-kheo, có phải do sáu xứ diệt, nên xúc diệt hay không, hay về điều này, các ông thấy như thế nào?”",
+      "after": "này các Tỷ-kheo, có phải do sáu xứ diệt, nên xúc diệt hay không, hay về điều này, các ông thấy như thế nào?” (giữ nguyên và ghi nhận errata nguồn Bilara)"
+    },
+    {
+      "finding_id": "R1-02",
+      "seg_id": "mn38:21.33",
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "punctuation_quote_parity",
+      "issue": "Lệch số lượng ngoặc kép mở so với nguyên bản Pāli thô (ldquo: P=43, V=44, diff=+1) do Bilara Mahāsaṅgīti rớt dấu '“' đầu câu đáp chư Tỷ-kheo, đi cặp với mn38:21.32.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn khuyến nghị của R1: giữ nguyên dấu '“' đã khôi phục ở đầu mn38:21.33 để tách bạch chính xác lượt thoại Thế Tôn (21.31–21.32) và chư Tỷ-kheo (21.33–21.35), đồng bộ 21 cặp đối đáp còn lại và giữ cân bằng lũy tiến 44/44 (diff=0, min_depth=0, max_depth=1). Ghi nhận errata nguồn Bilara đi cặp với R1-01.",
+      "before": "“Bạch Thế Tôn, do sáu xứ diệt, nên xúc diệt;",
+      "after": "“Bạch Thế Tôn, do sáu xứ diệt, nên xúc diệt; (giữ nguyên và ghi nhận errata nguồn Bilara)"
+    },
+    {
+      "finding_id": "R1-03",
+      "seg_id": "mn38:15.3",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "terminology_nuance",
+      "issue": "'manosañcetanā' được T1 dịch là 'tư niệm thực' (theo bản HT. Thích Minh Châu), nhưng sañcetanā (< √cit) là chủ ý/tư tâm sở, còn chữ 'niệm' dễ gây liên tưởng nhầm sang 'sati'.",
+      "decision": "MODIFIED",
+      "rationale": "Điều chỉnh trên cơ sở 3 lựa chọn R1 nêu (giữ 'tư niệm thực' / 'tư thực' / 'ý tư thực'): bác bỏ phương án giữ 'tư niệm thực' (vì từ điển v1.1.0-LOCKED không hề khóa 'tư niệm thực' như ghi chú nhầm của T1, và chữ 'niệm' gây nhầm sang sati) cũng như bác phương án 'tư thực' (rơi mất yếu tố mano = ý), chốt dứt khoát 'ý tư thực'. Quyết định này bám sát từ nguyên mano + sañcetanā và khôi phục đồng bộ 100% với canonical_tm.json (dòng 19790, 21717), tm_matches.json của chính lô, dn33:1.11.121 (F09 ACCEPTED), dn34:1.5.15 và mn9:11.4 (F08 ACCEPTED).",
+      "before": "Đoàn thực loại thô hay loại tế, xúc thực là thứ hai, tư niệm thực là thứ ba, thức thực là thứ tư.",
+      "after": "Đoàn thực loại thô hay loại tế, xúc thực là thứ hai, ý tư thực là thứ ba, thức thực là thứ tư."
+    },
+    {
+      "finding_id": "R1-04",
+      "seg_id": "mn38:16.1",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "terminology_nuance",
+      "issue": "Xuyên suốt mn38:16.1–16.16, 'nidāna' được dịch là 'duyên' ('lấy gì làm duyên'), trùng từ với 'paccaya' ('do duyên') ở 17.1–19.14.",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ việc đổi sang 'nhân duyên' / 'nguyên nhân'. Toàn bộ 14/14 mệnh đề đối khớp trong tm_matches.json (mn38:16.3–16.16) kế thừa trực tiếp từ bài kinh đã khóa mn11:16.1–16.16 và canonical_tm.json đều cố định cấu trúc 'lấy gì làm duyên, lấy gì làm tập khởi, lấy gì làm nguồn sinh, lấy gì làm nguồn phát sinh'. Hai khung cú pháp 'lấy X làm duyên' (nidāna) và 'do duyên X' (paccaya) đã đủ rõ mạch, sáng nghĩa và tránh phá vỡ đồng bộ liên kinh trong Trung Bộ Kinh (còn dn21:2.2.2 dùng 'nhân duyên' ở mẫu hỏi khác cho issāmacchariya).",
+      "before": "Và này các Tỷ-kheo, bốn loại thức ăn này lấy gì làm duyên, lấy gì làm tập khởi, lấy gì làm nguồn sinh, lấy gì làm nguồn phát sinh?",
+      "after": "Và này các Tỷ-kheo, bốn loại thức ăn này lấy gì làm duyên, lấy gì làm tập khởi, lấy gì làm nguồn sinh, lấy gì làm nguồn phát sinh?"
+    },
+    {
+      "finding_id": "R1-05",
+      "seg_id": "mn38:16.4",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "literal_fidelity",
+      "issue": "Bảy câu đáp mn38:16.4, 16.6, 16.8, 16.10, 16.12, 16.14, 16.16 trong Pāli không lặp đại từ chỉ định (ayaṁ/idaṁ/ime), nhưng T1 thêm chữ 'này' ('Ái này' .. 'Các hành này').",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ việc lược chữ 'này'. Cả 7 phân đoạn trên đều là khớp TM nguyên văn 100% từ mn11:16.4–16.16 và canonical_tm.json. Chữ 'này' đóng vai trò chỉ định hồi quy tự nhiên nối trực tiếp với câu hỏi ngay trước (Taṇhā cāyaṁ = 'ái này'...), không làm sai lệch nghĩa giáo lý; giữ nguyên để bảo toàn nhất quán tuyệt đối trong Trung Bộ Kinh và ghi nhận sự lược đại từ ở Pāli gốc trong philological_notes.",
+      "before": "Ái này lấy thọ làm duyên, lấy thọ làm tập khởi, lấy thọ làm nguồn sinh, lấy thọ làm nguồn phát sinh.",
+      "after": "Ái này lấy thọ làm duyên, lấy thọ làm tập khởi, lấy thọ làm nguồn sinh, lấy thọ làm nguồn phát sinh."
+    },
+    {
+      "finding_id": "R1-06",
+      "seg_id": "mn38:20.1",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "terminology_consistency",
+      "issue": "Ở mn38:20.1 ('asesavirāganirodhā') và mn38:20.12 ('nirodho'), 'nirodha' dịch là 'đoạn diệt', dễ gợi liên tưởng nhẹ với biến thể 'đoạn diệt' của mục uccheda (Đoạn kiến) trong từ điển chuẩn.",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ việc đổi sang 'sự diệt' / 'diệt tận'. Trong 00_TU_DIEN_THUAT_NGU_CHUAN.json v1.1.0-LOCKED, 'đoạn diệt' chỉ là một biến thể cho phép của ucchedavāda, KHÔNG bị cấm đối với nirodha. Toàn bộ kho kinh đã khóa dùng thống nhất 'sự ly tham và đoạn diệt hoàn toàn không dư tàn' cho asesavirāganirodhā (ud1.3:3.1 — khớp TM nguyên văn trừ tiểu từ 'Còn' cho tveva — cùng 11 câu snp3.12, dn22:20.2, mn9:17.2, sn56.11:4.7) và 'sự đoạn diệt của toàn bộ khổ uẩn này' cho dukkhakkhandhassa nirodho (ud1.2:2.13, ud1.3:3.12, dn14:2.21.4). Ngữ cảnh 'đoạn diệt vô minh / khổ uẩn' phân biệt minh bạch với Đoạn kiến (chủ trương tự ngã bị đoạn diệt sau khi chết).",
+      "before": "Còn do sự ly tham và đoạn diệt hoàn toàn không dư tàn của vô minh, nên các hành diệt;",
+      "after": "Còn do sự ly tham và đoạn diệt hoàn toàn không dư tàn của vô minh, nên các hành diệt;"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "mn38:15.1–15.3 (bốn loại thức ăn & sửa manosañcetanā)",
+      "note": "Bảo toàn nối mạch 'bốn loại thức ăn' (cattārome āhārā) với 'thức ăn' ở mn38_b01, dịch chuẩn sambhavesīnaṁ (sambhava + esin) là 'các chúng sinh đang tìm cầu sự sinh' (sát ngữ căn hơn 'sẽ sanh' ở [SC 73]). T2 điều chỉnh R1-03 (MODIFIED) tại mn38:15.3: đổi 'tư niệm thực là thứ ba' → 'ý tư thực là thứ ba', đính chính nhận định nhầm của T1 về 'yêu cầu khóa cứng' và khôi phục đồng bộ hoàn toàn với canonical_tm.json (L19790, L21717), dn33:1.11.121, dn34:1.5.15, mn9:11.4 (mano + sañcetanā < √cit, tránh nhầm 'niệm' với sati)."
+    },
+    {
+      "seg_id": "mn38:15.1–15.3 (bẫy dict_lookup.json)",
+      "note": "Xác nhận T1 và T2 đều đã phòng vệ chính xác 3 bẫy từ điển tự động trong dict_lookup.json: sattānaṁ (sở hữu cách số nhiều của satta = 'chúng sinh', không phải số từ 'bảy'), anuggahāya (tặng cách danh từ anuggaha = 'để hỗ trợ', không phải 'negative absolutive'), và catutthaṁ (số thứ tự 'thứ tư', không phải phó từ 'lần thứ tư')."
+    },
+    {
+      "seg_id": "mn38:16.1–16.16 (chuỗi kiṁnidānā / kiṁsamudayā / kiṁjātikā / kiṁpabhavā)",
+      "note": "Phục hồi đầy đủ 16 đoạn hỏi-đáp truy nguyên 4 thức ăn qua 8 mắt xích (ái, thọ, xúc, sáu xứ, danh sắc, thức, các hành, vô minh), sửa hàng loạt lỗi số hóa của [SC 74] ('sáu nhập', 'sanh chủng', thiếu 'Và', rơi chữ 'các', gõ nhầm 'nguyên nhân'/'là tập khởi'). Bác bỏ R1-04 và R1-05 để bảo toàn 100% nguyên văn 14/14 mệnh đề TM từ mn11:16.1–16.16; ghi nhận sắc thái đối chiếu giữa nidāna ('làm duyên') với paccaya ('do duyên') và việc Pāli gốc lược đại từ ayaṁ/idaṁ/ime ở 7 câu đáp 16.4–16.16 (khác với dn21:2.2.2 dùng 'nhân duyên' ở công thức hỏi khác)."
+    },
+    {
+      "seg_id": "mn38:17.1–17.12 & mn38:19.1–19.15 (Duyên khởi thuận chiều & yadidaṁ)",
+      "note": "Khóa chuẩn 12 chi phần Duyên khởi (vô minh, các hành, thức, danh sắc, sáu xứ, xúc, thọ, ái, thủ, hữu, sinh, già chết, sầu, bi, khổ, ưu, não) và chính tả toàn dân 'sinh'. Tại 19.2 giữ cặp đại từ 'các ông' (tumhepi) – 'Ta' (ahampi) và dấu '—' khớp Pāli; tại 19.3 dịch chuẩn 'khi cái này có, cái kia có; do cái này sinh khởi, cái kia sinh khởi; nghĩa là—', tránh bẫy dict_lookup.json cho 'sati' (định cách hiện tại phân từ của √as = 'có mặt', không phải 'chánh niệm')."
+    },
+    {
+      "seg_id": "mn38:18.1–18.54 (11 cặp vấn đáp duyên sinh nghịch chiều & bẫy vuttaṁ)",
+      "note": "Dịch đầy đủ 1–1 toàn bộ 54 đoạn (không lược '…' như en_sujato.json), bọc đúng 11 câu dẫn 'iti kho panetaṁ vuttaṁ' trong ngoặc đơn cong ‘...’. Giữ nguyên cấu trúc gộp của Bilara Mahāsaṅgīti tại mn38:18.16 (câu hỏi taṇhāpaccayā upādānaṁ gộp thành 1 khóa thay vì 2 khóa như 10 mắt xích kia). Xác nhận vuttaṁ là quá khứ phân từ của √vac ('đã được nói'), tránh bẫy dict_lookup ('gieo/cạo')."
+    },
+    {
+      "seg_id": "mn38:18.4..18.53 & mn38:21.4..21.54 (22 báo động giả NEGATION_REVIEW)",
+      "note": "Toàn bộ 22 cảnh báo mềm NEGATION_REVIEW trong gate1_report.json đều xuất phát từ cùng câu 'evaṁ no ettha hoti—' trong lời đáp đồng thanh của chư Tỷ-kheo. Chữ 'no' ở đây là đại từ nhân xưng enclitic ngôi thứ nhất số nhiều (mayaṁ → 'chúng con'), không phải từ phủ định 'không' (từ phủ định 'no vā' ở câu hỏi trước đều đã được dịch 'hay không'). Đã giải trình đủ 22/22 là FALSE_POSITIVE trong gate1_warning_resolutions."
+    },
+    {
+      "seg_id": "mn38:20.1–20.12 (Duyên khởi hoàn diệt thuận chiều & nirodha vs uccheda)",
+      "note": "Giữ trọn 3 yếu tố của asesavirāganirodhā theo đúng thứ tự Pāli: 'sự ly tham (virāga) và đoạn diệt (nirodha) hoàn toàn không dư tàn (asesa)', sửa lỗi đảo thứ tự và lược asesa ở [SC 99], đồng thời giữ sắc thái đối chiếu của tiểu từ tveva (tu eva) bằng 'Còn'. Bác bỏ R1-06: bảo lưu 'đoạn diệt' ở 20.1 và 20.12 để khớp đồng bộ liên kinh (ud1.2, ud1.3, dn14, dn22, mn9, sn56.11, snp3.12), tách bạch minh thị nghĩa nirodha (diệt vô minh/khổ uẩn do duyên tận) với uccheda (Đoạn kiến)."
+    },
+    {
+      "seg_id": "mn38:21.1–21.55 (errata ngoặc kép Bilara tại 21.32–21.33 & khóa html_tpl)",
+      "note": "Dịch đầy đủ 1–1 toàn bộ 55 đoạn vấn đáp hoàn diệt nghịch chiều (không lược '…' như en_sujato.json). Chấp nhận R1-01 và R1-02: giữ nguyên dấu '”' khôi phục cuối mn38:21.32 (nguồn Bilara ghi 'hotīti?') và dấu '“' khôi phục đầu mn38:21.33 (nguồn Bilara rớt mở ngoặc), đảm bảo đúng đổi vai hội thoại như 21 cặp song song khác và ghi vào bilara_errata. Giữ chuẩn ngắt lượt từng khóa ở mn38:21.36–21.50 theo pali_root.json."
+    },
+    {
+      "seg_id": "Hậu kiểm cơ học Gate 2 & vệ sinh bản giao (mn38:15.1..21.55)",
+      "note": "Xác minh đọc ngược 167/167 khóa Bilara (1 sửa đổi cục bộ tại mn38:15.3 khớp sẵn canonical_tm.json), Gate 2 PASS (hard_errors=0, warnings=22 đều là FALSE_POSITIVE đã giải trình). Cân bằng ngoặc: dq=44/44 (diff=0, min=0, max=1), sq=22/22 (diff=0, min=0, max=1), parens=0/0, brackets=0/0, em-dash=24/24 (khớp 1–1 Pāli gốc), 0 ngoặc thẳng/dấu nháy đơn thẳng/en-dash/ellipsis/Ð/sanh/nhứt/Tỳ-kheo/HTML/AI clichés/double space. SHA-256: 7b593734fe65ed88b469a7eb0e18f3ffeb0a6fb9fdf845814589b88c3d19c5e1."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "mn38:15.3",
+      "minh_chau": "[SC 73] 'thứ ba là tư niệm thực' (T1 giữ 'tư niệm thực là thứ ba' do ghi nhầm là khóa cứng)",
+      "new_vi": "Đoàn thực loại thô hay loại tế, xúc thực là thứ hai, ý tư thực là thứ ba, thức thực là thứ tư.",
+      "reason": "T2 điều chỉnh R1-03 (MODIFIED): bác 'tư niệm thực' (tránh lẫn 'niệm'/sati) và 'tư thực' (thiếu mano), khôi phục 'ý tư thực' khớp canonical_tm.json, dn33:1.11.121, dn34:1.5.15 và mn9:11.4. Đính chính ghi chú sai trong mn38_b02_diff_notes.json (v1.1.0-LOCKED không khóa 'tư niệm thực')."
+    },
+    {
+      "seg_id": "mn38:21.32, mn38:21.33",
+      "minh_chau": "[SC 112]–[SC 113] dùng gạch đầu dòng (pali_root.json rớt '”' cuối 21.32 và '“' đầu 21.33)",
+      "new_vi": "21.32: '...các ông thấy như thế nào?”' | 21.33: '“Bạch Thế Tôn, do sáu xứ diệt, nên xúc diệt;'",
+      "reason": "T2 chấp nhận R1-01 & R1-02 (ACCEPTED): giữ nguyên cặp ngoặc kép đã khôi phục, khóa sổ errata nguồn Bilara Mahāsaṅgīti ('hotīti?' → 'hotī”ti?' và rớt '“' đầu 21.33)."
+    },
+    {
+      "seg_id": "mn38:16.1–16.16, mn38:20.1, mn38:20.12",
+      "minh_chau": "[SC 74] 'nhân duyên / sáu nhập / sanh chủng'; [SC 99] 'đoạn diệt, xả ly'",
+      "new_vi": "Giữ nguyên T1 ('làm duyên', 'Ái này..Các hành này', 'sự ly tham và đoạn diệt hoàn toàn không dư tàn', 'sự đoạn diệt của toàn bộ khổ uẩn này')",
+      "reason": "T2 bác bỏ R1-04, R1-05, R1-06 (REJECTED): bảo toàn đồng bộ nguyên văn TM với mn11:16, ud1.2, ud1.3, dn14, dn22, mn9, sn56.11 và snp3.12."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iti 62 — Kinh Ba Quyền (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Iti 62 · Kinh Ba Quyền</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti61_Song_Ngu_Pali_Viet.html">&larr; Iti 61</a> · <a class="nav-link" href="iti63_Song_Ngu_Pali_Viet.html">Iti 63 &rarr;</a></div>
+    <h1 class="doc-title">Iti 62 — Kinh Ba Quyền</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Indriyasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Phật Thuyết Như Vậy (Itivuttaka) — Chương Ba Pháp (Tikanipāta) — Phẩm Thứ Hai (Dutiyavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 25 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-iti62:0.1"><div class="vi-line"><span class="seg-id">iti62:0.1</span> Kinh Phật Thuyết Như Vậy 62</div><div class="pali-line">Itivuttaka 62</div></div><div class="seg seg-para" id="seg-iti62:0.2"><div class="vi-line"><span class="seg-id">iti62:0.2</span> Chương Ba Pháp</div><div class="pali-line">Tikanipāta</div></div><div class="seg seg-para" id="seg-iti62:0.3"><div class="vi-line"><span class="seg-id">iti62:0.3</span> Phẩm Thứ Hai</div><div class="pali-line">Dutiyavagga</div></div><div class="seg seg-h1" id="seg-iti62:0.4"><div class="vi-line"><span class="seg-id">iti62:0.4</span> Kinh Ba Quyền</div><div class="pali-line">Indriyasutta</div></div><div class="seg seg-para" id="seg-iti62:1.1"><div class="vi-line"><span class="seg-id">iti62:1.1</span> Điều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, tôi đã nghe như vậy:</div><div class="pali-line">Vuttañhetaṁ bhagavatā vuttamarahatāti me sutaṁ:</div></div><div class="seg seg-para" id="seg-iti62:2.1"><div class="vi-line"><span class="seg-id">iti62:2.1</span> “Này các Tỷ-kheo, có ba quyền này.</div><div class="pali-line">“Tīṇimāni, bhikkhave, indriyāni.</div></div><div class="seg seg-para" id="seg-iti62:2.2"><div class="vi-line"><span class="seg-id">iti62:2.2</span> Thế nào là ba?</div><div class="pali-line">Katamāni tīṇi?</div></div><div class="seg seg-para" id="seg-iti62:2.3"><div class="vi-line"><span class="seg-id">iti62:2.3</span> Vị tri đương tri quyền, tri quyền, cụ tri quyền.</div><div class="pali-line">Anaññātaññassāmītindriyaṁ, aññindriyaṁ, aññātāvindriyaṁ—</div><div class="phil-note"><strong>Ngữ văn học (iti62:2.3):</strong> Ba quyền siêu thế (tīṇi indriyāni, còn gọi là Tam vô lậu căn) mang cấu trúc hình thái học đặc thù: (1) anaññātaññassāmītindriyaṁ = an-aññāta (điều chưa được biết) + ñassāmi (tôi sẽ biết, tương lai của √ñā) + iti (trích dẫn) + indriya (quyền) -&gt; “Vị tri đương tri quyền” (khởi lên ở Sơ đạo Nhập lưu); (2) aññindriyaṁ = aññā (chánh trí) + indriya -&gt; “tri quyền” (từ Sơ quả đến A-la-hán đạo); (3) aññātāvindriyaṁ = aññātāvī (bậc đã biết trọn vẹn) + indriya -&gt; “cụ tri quyền” (ở A-la-hán quả). Ba khổ kệ của Iti 62 lần lượt triển khai chính tiến trình này: khổ 3 là vị hữu học (sekha) từ trí diệt tận tiến đến chánh trí (aññā); khổ 4 là phản quán trí của bậc A-la-hán (aññātāvī).</div><div class="diff-note"><strong>Đối chiếu (iti62:2.3):</strong> Đối chiếu HT. Thích Minh Châu: Vị tri đương tri căn, tri căn, cụ tri căn *(căn: &quot;Tôi sẽ biết điều chưa được biết&quot;; căn về sự biết; căn của người đã biết)*. — Thống nhất dịch indriya là &#x27;quyền&#x27; khớp tiêu đề Kinh Ba Quyền và loại bỏ chú thích ngoặc đơn chen vào chánh văn.</div></div><div class="seg seg-para" id="seg-iti62:2.4"><div class="vi-line"><span class="seg-id">iti62:2.4</span> Này các Tỷ-kheo, đây là ba quyền.”</div><div class="pali-line">imāni kho, bhikkhave, tīṇi indriyānī”ti.</div></div><div class="seg seg-para" id="seg-iti62:2.5"><div class="vi-line"><span class="seg-id">iti62:2.5</span> Thế Tôn đã nói lên ý nghĩa này.</div><div class="pali-line">Etamatthaṁ bhagavā avoca.</div></div><div class="seg seg-para" id="seg-iti62:2.6"><div class="vi-line"><span class="seg-id">iti62:2.6</span> Tại đây, điều này được nói đến như sau:</div><div class="pali-line">Tatthetaṁ iti vuccati:</div></div><div class="seg seg-verse" id="seg-iti62:3.1"><div class="vi-line"><span class="seg-id">iti62:3.1</span> “Với vị hữu học đang tu tập,</div><div class="pali-line">“Sekhassa sikkhamānassa,</div></div><div class="seg seg-verse" id="seg-iti62:3.2"><div class="vi-line"><span class="seg-id">iti62:3.2</span> Đi theo con đường ngay thẳng;</div><div class="pali-line">ujumaggānusārino;</div></div><div class="seg seg-verse" id="seg-iti62:3.3"><div class="vi-line"><span class="seg-id">iti62:3.3</span> Trước hết có trí về sự diệt tận,</div><div class="pali-line">Khayasmiṁ paṭhamaṁ ñāṇaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti62:3.4"><div class="vi-line"><span class="seg-id">iti62:3.4</span> Từ đó tiếp liền là chánh trí.</div><div class="pali-line">tato aññā anantarā.</div><div class="diff-note"><strong>Đối chiếu (iti62:3.4):</strong> Đối chiếu HT. Thích Minh Châu: Tiếp theo là chơn trí, — Chuẩn hóa chính tả toàn dân &#x27;chánh trí&#x27; cho aññā (thay phương ngữ &#x27;chơn trí&#x27;).</div></div><div class="seg seg-verse" id="seg-iti62:4.1"><div class="vi-line"><span class="seg-id">iti62:4.1</span> Rồi bậc giải thoát nhờ chánh trí,</div><div class="pali-line">Tato aññāvimuttassa,</div><div class="phil-note"><strong>Ngữ văn học (iti62:4.1):</strong> Trong câu kệ Tato aññāvimuttassa, ñāṇaṁ ve hoti tādino, hai danh từ aññāvimuttassa (bậc giải thoát nhờ chánh trí) và tādino (sở hữu/chỉ định cách của tādin — “bậc như như”, tức bậc kiên định bất động trước tám pháp thế gian) đồng cách và cùng chỉ một vị A-la-hán duy nhất. Bản dịch hợp nhất chúng thành cấu trúc đồng vị trực tiếp để bảo toàn trọn vẹn cú pháp Pāli, trước khi mở lời phản quán trí kinh điển ‘Akuppā me vimuttīti’ (“‘Giải thoát của ta là bất động’”).</div></div><div class="seg seg-verse" id="seg-iti62:4.2"><div class="vi-line"><span class="seg-id">iti62:4.2</span> Bậc như như ấy thật có trí:</div><div class="pali-line">ñāṇaṁ ve hoti tādino;</div></div><div class="seg seg-verse" id="seg-iti62:4.3"><div class="vi-line"><span class="seg-id">iti62:4.3</span> ‘Giải thoát của ta là bất động’,</div><div class="pali-line">Akuppā me vimuttīti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti62:4.4"><div class="vi-line"><span class="seg-id">iti62:4.4</span> Do hữu kiết sử đã đoạn tận.</div><div class="pali-line">bhavasaṁyojanakkhayā.</div></div><div class="seg seg-verse" id="seg-iti62:5.1"><div class="vi-line"><span class="seg-id">iti62:5.1</span> Vị ấy thật thành tựu các quyền,</div><div class="pali-line">Sa ve indriyasampanno,</div></div><div class="seg seg-verse" id="seg-iti62:5.2"><div class="vi-line"><span class="seg-id">iti62:5.2</span> An tịnh, vui thích cảnh giới an tịnh;</div><div class="pali-line">santo santipade rato;</div></div><div class="seg seg-verse" id="seg-iti62:5.3"><div class="vi-line"><span class="seg-id">iti62:5.3</span> Đang mang thân thể cuối cùng,</div><div class="pali-line">Dhāreti antimaṁ dehaṁ,</div><div class="diff-note"><strong>Đối chiếu (iti62:5.3):</strong> Đối chiếu HT. Thích Minh Châu: Mang lấy thân cuối cùng, — Chỉnh sắc thái động từ hiện tại dhāreti từ “mang lấy” (dễ hiểu là tiếp nhận mới) sang “đang mang” đúng trạng thái thân cuối cùng của bậc A-la-hán.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti62:5.4"><div class="vi-line"><span class="seg-id">iti62:5.4</span> Sau khi chiến thắng Ma vương cùng binh đoàn.”</div><div class="pali-line">jetvā māraṁ savāhinin”ti.</div><div class="phil-note"><strong>Ngữ văn học (iti62:5.4):</strong> Hiệu đính hai điểm từ nguyên quan trọng cuối Iti 62: thứ nhất, dhāreti ở iti62:5.3 là động từ hiện tại chỉ trạng thái “đang mang/đang giữ” thân thể cuối cùng (antimaṁ dehaṁ) của bậc A-la-hán đã đoạn tận tái sinh, tránh dịch “mang lấy” mang sắc thái chủ động nhận thân mới; thứ hai, savāhiniṁ ở iti62:5.4 có gốc từ danh từ giống cái vāhinī (đạo quân, binh đoàn của Ma vương, gồm mười đội quân phiền não), tuyệt đối không nhầm với vāhana (vật cưỡi/con voi) như trong một số bản dịch cũ.</div><div class="diff-note"><strong>Đối chiếu (iti62:5.4):</strong> Đối chiếu HT. Thích Minh Châu: Ác ma với con voi Ðược cỡi khi lâm trận. — Hiệu đính lỗi từ nguyên: savāhiniṁ xuất phát từ vāhinī (đạo quân, binh đoàn), không phải vāhana (con voi/vật cưỡi).</div></div><div class="seg seg-para" id="seg-iti62:6.1"><div class="vi-line"><span class="seg-id">iti62:6.1</span> Ý nghĩa này cũng được Thế Tôn nói đến, tôi đã nghe như vậy.</div><div class="pali-line">Ayampi attho vutto bhagavatā, iti me sutanti.</div></div><div class="seg seg-para" id="seg-iti62:6.2"><div class="vi-line"><span class="seg-id">iti62:6.2</span> Bài thứ ba.</div><div class="pali-line">Tatiyaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti61_Song_Ngu_Pali_Viet.html">&larr; Iti 61</a> · <a class="nav-link" href="iti63_Song_Ngu_Pali_Viet.html">Iti 63 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>Kinh 62. Phật Thuyết Như Vậy (62) — Indriyasutta</h2><p>- **Mã kinh:** `ITI 62` (*Indriyasutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Phật Thuyết Như Vậy (Itivuttaka)<br>- **Phẩm / Chương:** Chương Ba - Ba Pháp · Phẩm II<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [ITI 62 — *Indriyasutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/04_Kinh_Phat_Thuyet_Nhu_Vay_iti/iti62_Indriyasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/iti62](https://suttacentral.net/iti62)</p><p>---</p><p>Ðiều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, và tôi đã được nghe:</p><p>Này các Tỷ-kheo, có ba căn này. Thế nào là ba? Vị tri đương tri căn, tri căn, cụ tri căn *(căn: &quot;Tôi sẽ biết điều chưa được biết&quot;; căn về sự biết; căn của người đã biết)*. Này các Tỷ-kheo, có ba loại căn này.</p><p>Thế Tôn đã nói lên ý nghĩa này. Ở đây, điều này đã được nói đến.</p><p>&gt; Vị hữu học học tập,<br>&gt; Ði theo con đường thẳng,<br>&gt; Ở trong sự diệt tận,<br>&gt; Trí thứ nhất khởi lên,<br>&gt; Từ đó không gián đoạn,<br>&gt; Tiếp theo là chơn trí,<br>&gt; Chính từ chơn trí ấy,<br>&gt; Ðạt được sự giải thoát<br>&gt; Chắc chắn vị như vậy,<br>&gt; Là vị có chánh trí,<br>&gt; Giải thoát ta bất động,<br>&gt; Nhờ diệt hữu kiết sử,<br>&gt; Vị đầy đủ các căn<br>&gt; Chắc chắn được an tịnh,<br>&gt; Và ưa thích con đường,<br>&gt; Ðưa đến sự an tịnh,<br>&gt; Mang thân thể cuối cùng,<br>&gt; Sau khi đánh bại được<br>&gt; Ác ma với con voi<br>&gt; Ðược cỡi khi lâm trận.</p><p>Ý nghĩa này được Thế Tôn nói đến và tôi đã được nghe.</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb14-ptnv2.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb14-ptnv2.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

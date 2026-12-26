@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ud 2.5 — Kinh Nam Cư Sĩ (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Ud 2.5 · Kinh Nam Cư Sĩ</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_UD.html">Mục lục</a> · <a class="nav-link" href="ud2.4_Song_Ngu_Pali_Viet.html">&larr; Ud 2.4</a> · <a class="nav-link" href="ud2.6_Song_Ngu_Pali_Viet.html">Ud 2.6 &rarr;</a></div>
+    <h1 class="doc-title">Ud 2.5 — Kinh Nam Cư Sĩ</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Upāsakasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Phật Tự Thuyết (Udāna) — Phẩm 2: Phẩm Mucalinda (Mucalindavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 15 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-ud2.5:0.1"><div class="vi-line"><span class="seg-id">ud2.5:0.1</span> Cảm Hứng Ngữ 2.5</div><div class="pali-line">Udāna 2.5</div></div><div class="seg seg-h1" id="seg-ud2.5:0.2"><div class="vi-line"><span class="seg-id">ud2.5:0.2</span> Kinh Nam Cư Sĩ</div><div class="pali-line">Upāsakasutta</div></div><div class="seg seg-para" id="seg-ud2.5:1.1"><div class="vi-line"><span class="seg-id">ud2.5:1.1</span> Tôi đã nghe như vầy:</div><div class="pali-line">Evaṁ me sutaṁ—</div></div><div class="seg seg-para" id="seg-ud2.5:1.2"><div class="vi-line"><span class="seg-id">ud2.5:1.2</span> Một thời, Thế Tôn trú tại Xá-vệ, ở Kỳ Viên, khu vườn của ông Anāthapiṇḍika.</div><div class="pali-line">ekaṁ samayaṁ bhagavā sāvatthiyaṁ viharati jetavane anāthapiṇḍikassa ārāme.</div></div><div class="seg seg-para" id="seg-ud2.5:1.3"><div class="vi-line"><span class="seg-id">ud2.5:1.3</span> Lúc bấy giờ, có một nam cư sĩ người làng Icchānaṅgala đi đến Xá-vệ vì một công việc cần làm.</div><div class="pali-line">Tena kho pana samayena aññataro icchānaṅgalako upāsako sāvatthiṁ anuppatto hoti kenacideva karaṇīyena.</div><div class="phil-note"><strong>Ngữ văn học (ud2.5:1.3):</strong> &#x27;icchānaṅgalako&#x27; mang hậu tố phái sinh &#x27;-ka&#x27; tạo tính từ chỉ nguồn gốc cư trú (&#x27;người làng Icchānaṅgala&#x27; — một ngôi làng Bà-la-môn nổi tiếng ở xứ Kiều-tát-la trong Kinh tạng Pāli), không phải tên riêng của vị cư sĩ.</div><div class="diff-note"><strong>Đối chiếu (ud2.5:1.3):</strong> Đối chiếu HT. Thích Minh Châu: Lúc bấy giờ, một nam cư sĩ tên là Icchànanga-laka đi đến Sàvatthivì một vài công việc phải làm. — Hiệu đính lỗi ngữ văn học: &#x27;icchānaṅgalako&#x27; là tính từ chỉ xuất xứ (người làng Bà-la-môn Icchānaṅgala), không phải tên riêng của vị cư sĩ như bản cũ dịch nhầm (&#x27;tên là Icchànanga-laka&#x27;).</div></div><div class="seg seg-para" id="seg-ud2.5:1.4"><div class="vi-line"><span class="seg-id">ud2.5:1.4</span> Rồi nam cư sĩ ấy, sau khi giải quyết xong công việc đó tại Xá-vệ, liền đi đến chỗ Thế Tôn; sau khi đến, ông đảnh lễ Thế Tôn rồi ngồi xuống một bên.</div><div class="pali-line">Atha kho so upāsako sāvatthiyaṁ taṁ karaṇīyaṁ tīretvā yena bhagavā tenupasaṅkami; upasaṅkamitvā bhagavantaṁ abhivādetvā ekamantaṁ nisīdi.</div></div><div class="seg seg-para" id="seg-ud2.5:1.5"><div class="vi-line"><span class="seg-id">ud2.5:1.5</span> Thế Tôn nói với nam cư sĩ ấy đang ngồi một bên:</div><div class="pali-line">Ekamantaṁ nisinnaṁ kho taṁ upāsakaṁ bhagavā etadavoca:</div></div><div class="seg seg-para" id="seg-ud2.5:1.6"><div class="vi-line"><span class="seg-id">ud2.5:1.6</span> “Này nam cư sĩ, thật đã lâu lắm rồi ông mới tạo được dịp này, tức là đến đây.”</div><div class="pali-line">“cirassaṁ kho tvaṁ, upāsaka, imaṁ pariyāyamakāsi yadidaṁ idhāgamanāyā”ti.</div></div><div class="seg seg-para" id="seg-ud2.5:2.1"><div class="vi-line"><span class="seg-id">ud2.5:2.1</span> “Bạch Thế Tôn, từ lâu con đã mong muốn được đến yết kiến Thế Tôn, nhưng con bị bận rộn bởi nhiều công việc và bổn phận khác nhau. Do vậy, con không thể đến yết kiến Thế Tôn được.”</div><div class="pali-line">“Cirapaṭikāhaṁ, bhante, bhagavantaṁ dassanāya upasaṅkamitukāmo, api cāhaṁ kehici kehici kiccakaraṇīyehi byāvaṭo. Evāhaṁ nāsakkhiṁ bhagavantaṁ dassanāya upasaṅkamitun”ti.</div><div class="diff-note"><strong>Đối chiếu (ud2.5:2.1):</strong> Đối chiếu HT. Thích Minh Châu: Nhưng con bị bận bịu lợi bởi những công việc phải làm này nên con không thể đi đến yết kiến Thế Tôn được. — Sửa lỗi số hóa &#x27;bận bịu lợi bởi&#x27; ở bản cũ và diễn đạt sáng rõ cụm &#x27;kehici kehici kiccakaraṇīyehi byāvaṭo&#x27;.</div></div><div class="seg seg-para" id="seg-ud2.5:3.1"><div class="vi-line"><span class="seg-id">ud2.5:3.1</span> Rồi sau khi hiểu rõ ý nghĩa ấy, vào lúc bấy giờ Thế Tôn thốt lên lời cảm hứng này:</div><div class="pali-line">Atha kho bhagavā etamatthaṁ viditvā tāyaṁ velāyaṁ imaṁ udānaṁ udānesi:</div></div><div class="seg seg-verse" id="seg-ud2.5:4.1"><div class="vi-line"><span class="seg-id">ud2.5:4.1</span> “An lạc thay, người chẳng có chút gì,</div><div class="pali-line">“Sukhaṁ vata tassa na hoti kiñci,</div><div class="phil-note"><strong>Ngữ văn học (ud2.5:4.1):</strong> Cấu trúc &#x27;Sukhaṁ vata tassa na hoti kiñci&#x27; là mệnh đề sở hữu bằng sở hữu/tặng cách &#x27;tassa&#x27; (&#x27;đối với người không có chút gì [sở hữu/chấp thủ]&#x27;), liên kết trực tiếp với danh từ ghép &#x27;saṅkhātadhammassa&#x27; (người đã thẩm sát, lượng định thấu đáo các pháp).</div><div class="diff-note"><strong>Đối chiếu (ud2.5:4.1):</strong> Đối chiếu HT. Thích Minh Châu: Không xem bất cứ gì / Là an lạc của mình. — Hiệu đính lỗi hiểu sai cú pháp ở bản cũ: &#x27;Sukhaṁ vata tassa na hoti kiñci&#x27; mang nghĩa &#x27;An lạc thay cho người không có chút sở hữu/phiền lụy nào&#x27; (tương ứng trực tiếp với Ud 2.6 &#x27;Sukhino vata ye akiñcanā&#x27;), chứ không phải &#x27;không xem bất cứ gì là an lạc của mình&#x27;.</div></div><div class="seg seg-verse" id="seg-ud2.5:4.2"><div class="vi-line"><span class="seg-id">ud2.5:4.2</span> Bậc đa văn, người đã thẩm sát Pháp;</div><div class="pali-line">Saṅkhātadhammassa bahussutassa;</div></div><div class="seg seg-verse" id="seg-ud2.5:4.3"><div class="vi-line"><span class="seg-id">ud2.5:4.3</span> Hãy xem kẻ có sở hữu khổ đau,</div><div class="pali-line">Sakiñcanaṁ passa vihaññamānaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-ud2.5:4.4"><div class="vi-line"><span class="seg-id">ud2.5:4.4</span> Người vốn bị trói buộc vào nơi người.”</div><div class="pali-line">Jano janasmiṁ paṭibandharūpo”ti.</div><div class="diff-note"><strong>Đối chiếu (ud2.5:4.4):</strong> Đối chiếu HT. Thích Minh Châu: Khiến cho con người này, / Bị trói buộc người khác. — Bám sát cấu trúc 1-1 của dòng kệ Pāli &#x27;Jano janasmiṁ paṭibandharūpo”ti&#x27;, diễn đạt tự nhiên, chuẩn ngữ pháp tiếng Việt và làm rõ quan hệ giữa chủ cách &#x27;jano&#x27; và định sở cách &#x27;janasmiṁ&#x27;.</div></div><div class="seg seg-para" id="seg-ud2.5:4.5"><div class="vi-line"><span class="seg-id">ud2.5:4.5</span> Kinh thứ năm.</div><div class="pali-line">Pañcamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_UD.html">Mục lục</a> · <a class="nav-link" href="ud2.4_Song_Ngu_Pali_Viet.html">&larr; Ud 2.4</a> · <a class="nav-link" href="ud2.6_Song_Ngu_Pali_Viet.html">Ud 2.6 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>2.5. Kinh Phật Tự Thuyết 2.5 (Ud 13)</h2><p>- **Mã kinh:** `UD 2.5` (*Upāsakasutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Phật Tự Thuyết (Udāna)<br>- **Phẩm / Chương:** Chương 2: Phẩm Muccalinda (Mucalindavagga)<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [UD 2.5 — *Upāsakasutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/03_Kinh_Phat_Tu_Thuyet_ud/ud2.5_Upasakasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/ud2.5](https://suttacentral.net/ud2.5)</p><p>---</p><p>Như vầy tôi nghe:</p><p>Một thời Thế Tôn trú ở *Sàvatthi*, tại *Jetavana,* khu vườn ông *Anàthapindika.* Lúc bấy giờ, một nam cư sĩ tên *là Icchànanga-laka* đi đến *Sàvatthi*vì một vài công việc phải làm. Nam cư sĩ ấy, sau khi làm công việc xong ở Sàvatthi, đi đến Thế Tôn; sau khi đến, đảnh lễ Thế Tôn rồi ngồi xuống một bên. Thế Tôn nói với nam cư sĩ ấy đang ngồi một bên:</p><p>- Ðã lâu rồi, này Nam cư sĩ, ông tạo nên cơ hội này, tức là đến đây!</p><p>- Bạch Thế Tôn, đã lâu rồi, con muốn yết kiến Thế Tôn. Nhưng con bị bận bịu lợi bởi những công việc phải làm này nên con không thể đi đến yết kiến Thế Tôn được.</p><p>Rồi Thế Tôn, sau khi hiểu biết ý nghĩa này, ngay trong lúc ấy, nói lên lời cảm hứng này:</p><p>&gt; *5. Ai lão luyện Chánh pháp,*<br>&gt; *Ðược nghe nhiều Chánh pháp,*<br>&gt; *Không xem bất cứ gì*<br>&gt; *Là an lạc của mình.*<br>&gt; *Hãy xem, não hại thay,*<br>&gt; *Những ai có sở hữu,*<br>&gt; *Khiến cho con người này,*<br>&gt; *Bị trói buộc người khác*.</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb13-ptt1.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb13-ptt1.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

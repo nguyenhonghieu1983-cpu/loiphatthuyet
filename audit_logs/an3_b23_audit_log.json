@@ -1,0 +1,432 @@
+{
+  "batch_id": "an3_b23",
+  "phase": "T2_ADJUDICATION",
+  "sutta_range": "AN 3.92-3.98",
+  "sutta_titles": [
+    "Accāyikasutta",
+    "Pavivekasutta",
+    "Saradasutta",
+    "Parisāsutta",
+    "Paṭhamaājānīyasutta",
+    "Dutiyaājānīyasutta",
+    "Tatiyaājānīyasutta"
+  ],
+  "segment_count": 163,
+  "final_sha256": "a88cc036018a113ad2dbeb8252059505e91c46afdc964eb5968060373d2fea22",
+  "r1_summary": {
+    "total_findings": 21,
+    "by_severity": {
+      "HIGH": 0,
+      "MEDIUM": 5,
+      "LOW": 10,
+      "INFO": 6
+    },
+    "critical_focus": "Cú pháp bất biến phân từ anupādāya (an3.92:2.6–2.7), từ hiếm daddula (an3.93:3.2), sắc thái tỏa nhiệt tapate (an3.94:1.1), phục nguyên lược văn MS …pe… (an3.98:4.4), chuẩn hóa ngữ vực đại từ nông phu/Tỷ-kheo, phân biệt ubbahāpeyya/atiharāpeyya, và đồng bộ công thức āhuneyyo pāhuneyyo dakkhiṇeyyo."
+  },
+  "t2_summary": {
+    "verdict_counts": {
+      "ACCEPTED": 15,
+      "MODIFIED": 5,
+      "REJECTED": 1
+    },
+    "edited_segments_count": 33,
+    "edited_segments": [
+      "an3.92:1.4",
+      "an3.92:1.5",
+      "an3.92:2.1",
+      "an3.92:2.4",
+      "an3.92:2.6",
+      "an3.92:2.7",
+      "an3.93:2.1",
+      "an3.93:3.2",
+      "an3.93:5.1",
+      "an3.93:5.8",
+      "an3.93:5.9",
+      "an3.93:6.3",
+      "an3.93:6.4",
+      "an3.93:6.5",
+      "an3.93:6.6",
+      "an3.93:6.7",
+      "an3.93:6.8",
+      "an3.93:6.9",
+      "an3.93:6.10",
+      "an3.93:6.11",
+      "an3.93:6.12",
+      "an3.93:7.3",
+      "an3.93:7.4",
+      "an3.94:1.1",
+      "an3.94:3.1",
+      "an3.95:5.2",
+      "an3.95:7.2",
+      "an3.96:1.5",
+      "an3.96:4.7",
+      "an3.97:1.5",
+      "an3.97:4.4",
+      "an3.98:1.5",
+      "an3.98:4.4"
+    ],
+    "quote_balance": {
+      "double": "7/7",
+      "single": "9/9",
+      "nesting_errors": 0
+    },
+    "hygiene_clean": true,
+    "em_dash_balance": "2/2",
+    "ms_variants_locked": [
+      "Loṇakapallavagga",
+      "Accāyikasutta",
+      "Parisāsutta",
+      "Paṭhamaājānīyasutta",
+      "Dutiyaājānīyasutta",
+      "Tatiyaājānīyasutta",
+      "tirīṭa",
+      "kusa",
+      "Pātimokkha",
+      "saṅkhayaṁ (97:1.1, 98:1.1 -> saṅkhyā)"
+    ]
+  },
+  "known_gate_false_positives": [
+    {
+      "check": "NEGATION_REVIEW",
+      "seg_id": "an3.92:3.2",
+      "reason": "Đại từ kèm sau ngôi thứ nhất số nhiều 'no' (= 'của chúng ta', đối xứng với 'vo' ở an3.92:3.3) bị regex phủ định tự động bắt nhầm là từ phủ định tiếng Anh/Pāli."
+    }
+  ],
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "seg_id": "an3.92:2.6",
+      "severity": "MEDIUM",
+      "category": "SYNTAX_AMBIGUITY",
+      "verdict": "MODIFIED",
+      "reason": "Chuyển cụm bất biến phân từ 'không còn chấp thủ' (anupādāya) lên trước chủ ngữ 'tâm ta' để xóa hoàn toàn nguy cơ đọc nhầm thành định ngữ của 'các lậu hoặc', đồng thời chỉnh 'hãy giải thoát' thành 'hãy được giải thoát' sát thể bị động vimuccatu.",
+      "applied_segs": [
+        "an3.92:2.6"
+      ],
+      "final_text": "‘Ngay hôm nay, không còn chấp thủ, tâm ta hãy được giải thoát khỏi các lậu hoặc, hoặc ngày mai, hoặc ngày mốt.’"
+    },
+    {
+      "id": "R1-02",
+      "seg_id": "an3.92:2.7",
+      "severity": "MEDIUM",
+      "category": "SYNTAX_AMBIGUITY",
+      "verdict": "ACCEPTED",
+      "reason": "Chuyển 'không còn chấp thủ' (anupādāya) lên trước 'tâm được giải thoát khỏi các lậu hoặc' để giải tỏa mơ hồ cú pháp và song hành trực tiếp với an3.92:2.6.",
+      "applied_segs": [
+        "an3.92:2.7"
+      ],
+      "final_text": "Nhưng này các Tỷ-kheo, có thời điểm mà khi vị Tỷ-kheo ấy tu học tăng thượng giới, tu học tăng thượng tâm và tu học tăng thượng tuệ, thì không còn chấp thủ, tâm được giải thoát khỏi các lậu hoặc."
+    },
+    {
+      "id": "R1-03",
+      "seg_id": "an3.93:3.2",
+      "severity": "MEDIUM",
+      "category": "LEXICAL_ACCURACY",
+      "verdict": "MODIFIED",
+      "reason": "Sửa 'ăn gạo xấu' của T1 thành 'ăn lúa thô' (không đưa 'ăn vụn da' vào chính văn) để khóa đồng bộ 100% với quyết định toàn kho qua 7 bài kinh song song (dn8:14.9, dn25:8.8, mn12:45.6, mn25:9.8, mn45:5.7, mn51:8.6, mn94:10.7) theo PTS PED/DOP/Bhikkhu Sujato ('poor rice'), phù hợp chuỗi thực vật và tránh trùng với kaṇa (cám gạo). Ghi chú đầy đủ dị giải Aṭṭhakathā/DPD ('vụn da / da bào bỏ đi') trong philological_notes.",
+      "applied_segs": [
+        "an3.93:3.2"
+      ],
+      "final_text": "Họ ăn rau lá, ăn kê, ăn lúa hoang, ăn lúa thô, ăn bèo nước, ăn cám gạo, ăn váng nước cơm, ăn bã vừng, ăn cỏ, ăn phân bò; họ nuôi thân bằng rễ và trái cây trong rừng, ăn những trái cây rụng."
+    },
+    {
+      "id": "R1-04",
+      "seg_id": "an3.94:1.1",
+      "severity": "MEDIUM",
+      "category": "SEMANTIC_PRECISION",
+      "verdict": "ACCEPTED",
+      "reason": "Tách bạch nghĩa đặc thù tỏa nhiệt của tapate trong bộ ba đồng thời bhāsate ca tapate ca virocati ca ('chiếu sáng, tỏa nhiệt và rực sáng'), bỏ từ 'rồi' tự thêm trình tự thời gian, và tránh lặp 'bầu trời' bằng 'trời quang đãng … không trung'.",
+      "applied_segs": [
+        "an3.94:1.1"
+      ],
+      "final_text": "“Ví như, này các Tỷ-kheo, vào mùa thu, khi trời quang đãng, không có mây, mặt trời vươn lên trên không trung, xua tan mọi bóng tối trong hư không, chiếu sáng, tỏa nhiệt và rực sáng."
+    },
+    {
+      "id": "R1-05",
+      "seg_id": "an3.98:4.4",
+      "severity": "MEDIUM",
+      "category": "PE_ABBREVIATION_MISMATCH",
+      "verdict": "ACCEPTED",
+      "reason": "Phục nguyên đúng lược văn Mahāsaṅgīti ' …pe… ' bằng ký hiệu ' … ' (U+2026) khớp hoàn toàn với an3.97:1.5 và 4.4, đồng thời cập nhật đồng bộ 'đáng được cúng dường' theo phán quyết R1-15.",
+      "applied_segs": [
+        "an3.98:4.4"
+      ],
+      "final_text": "Này các Tỷ-kheo, đầy đủ ba pháp này, vị Tỷ-kheo đáng được cúng dường … là ruộng phước vô thượng ở đời.”"
+    },
+    {
+      "id": "R1-06",
+      "seg_id": "an3.92:1.4",
+      "severity": "LOW",
+      "category": "REGISTER_PRONOUN",
+      "verdict": "ACCEPTED",
+      "reason": "Đổi đại từ 'vị ấy' sang 'người ấy' cho người nông phu gia chủ (kassako gahapati) xuyên suốt an3.92:1.4–1.5 và an3.93:6.3–6.12 (12 phân đoạn) để phân biệt rõ ngữ vực với bậc xuất gia.",
+      "applied_segs": [
+        "an3.92:1.4",
+        "an3.92:1.5",
+        "an3.93:6.3",
+        "an3.93:6.4",
+        "an3.93:6.5",
+        "an3.93:6.6",
+        "an3.93:6.7",
+        "an3.93:6.8",
+        "an3.93:6.9",
+        "an3.93:6.10",
+        "an3.93:6.11",
+        "an3.93:6.12"
+      ],
+      "final_text": "Sau khi mau chóng khéo cày và khéo bừa thửa ruộng, người ấy mau chóng gieo hạt giống."
+    },
+    {
+      "id": "R1-07",
+      "seg_id": "an3.92:2.1",
+      "severity": "LOW",
+      "category": "CONSISTENCY_CLASSIFIER",
+      "verdict": "ACCEPTED",
+      "reason": "Thống nhất loại từ 'vị Tỷ-kheo' tại an3.92:2.1, an3.92:2.4 và an3.93:5.1 cho đồng bộ toàn lô.",
+      "applied_segs": [
+        "an3.92:2.1",
+        "an3.92:2.4",
+        "an3.93:5.1"
+      ],
+      "final_text": "Cũng vậy, này các Tỷ-kheo, có ba việc cấp thiết này mà vị Tỷ-kheo cần phải làm."
+    },
+    {
+      "id": "R1-08",
+      "seg_id": "an3.93:2.1",
+      "severity": "LOW",
+      "category": "LEXICAL_CONSISTENCY",
+      "verdict": "ACCEPTED",
+      "reason": "Bổ sung danh từ 'áo' vào 'mặc áo vỏ cây tirīṭa' để đồng bộ cấu trúc liệt kê 13 loại y phục ngoại đạo (kể cả phalakacīra và kesakambala); bảo lưu 'da sơn dương đen' theo nghĩa từ điển truyền thống của ajina.",
+      "applied_segs": [
+        "an3.93:2.1"
+      ],
+      "final_text": "… mặc áo vỏ cây tirīṭa, mặc da sơn dương đen, mặc áo bằng dải da sơn dương đen …"
+    },
+    {
+      "id": "R1-09",
+      "seg_id": "an3.93:3.2",
+      "severity": "LOW",
+      "category": "NATURALNESS_VI",
+      "verdict": "ACCEPTED",
+      "reason": "Chỉnh 'họ nuôi sống bằng' thành 'họ nuôi thân bằng' cho chuẩn tiếng Việt và khớp công thức song song đã khóa tại dn8:14.9.",
+      "applied_segs": [
+        "an3.93:3.2"
+      ],
+      "final_text": "… họ nuôi thân bằng rễ và trái cây trong rừng, ăn những trái cây rụng."
+    },
+    {
+      "id": "R1-10",
+      "seg_id": "an3.93:5.9",
+      "severity": "LOW",
+      "category": "NATURALNESS_VI",
+      "verdict": "MODIFIED",
+      "reason": "Đưa hô ngữ 'Này các Tỷ-kheo,' lên đầu câu ở cả an3.93:5.9 và 7.4 cho tự nhiên tiếng Việt, đồng thời đổi dấu phẩy cuối an3.93:5.8 và 7.3 thành dấu chấm để khớp dấu ngắt câu MS ('…tehi ca vivitto hoti. Ayaṁ vuccati…').",
+      "applied_segs": [
+        "an3.93:5.8",
+        "an3.93:5.9",
+        "an3.93:7.3",
+        "an3.93:7.4"
+      ],
+      "final_text": "Này các Tỷ-kheo, vị ấy được gọi là ‘vị Tỷ-kheo đã đạt đến đỉnh cao, đã đạt đến lõi tinh yếu, thanh tịnh, an trú trong lõi tinh yếu’."
+    },
+    {
+      "id": "R1-11",
+      "seg_id": "an3.93:6.4",
+      "severity": "LOW",
+      "category": "LEXICAL_DISTINCTION",
+      "verdict": "MODIFIED",
+      "reason": "Phân biệt công đoạn ubbahāpeyya (ud+vah: chở ra khỏi ruộng) với atiharāpeyya (6.10: mang về nhà/kho sau khi quạt sạch) bằng 'cho chở khỏi ruộng' tại cả 6.4 VÀ vế lặp bất biến phân từ ubbahāpetvā đầu 6.5 để không gãy mắt xích điệp câu.",
+      "applied_segs": [
+        "an3.93:6.4",
+        "an3.93:6.5"
+      ],
+      "final_text": "Sau khi mau chóng cho gom lại, người ấy mau chóng cho chở khỏi ruộng. / Sau khi mau chóng cho chở khỏi ruộng, người ấy mau chóng cho chất thành đống."
+    },
+    {
+      "id": "R1-12",
+      "seg_id": "an3.94:3.1",
+      "severity": "LOW",
+      "category": "LEXICAL_PRECISION",
+      "verdict": "ACCEPTED",
+      "reason": "Chỉnh 'Sau đó nữa' → 'Tiếp đó', 'thoát khỏi' → 'xuất ly khỏi' (niyyāti = ni+yā), và 'tham lam' → 'tham dục' (abhijjhā, phân biệt với lobha/rāga trong cặp triền cái abhijjhā-byāpāda).",
+      "applied_segs": [
+        "an3.94:3.1"
+      ],
+      "final_text": "Tiếp đó, vị ấy xuất ly khỏi hai pháp là tham dục và sân hận."
+    },
+    {
+      "id": "R1-13",
+      "seg_id": "an3.95:1.3",
+      "severity": "LOW",
+      "category": "WORDPLAY_FIDELITY",
+      "verdict": "REJECTED",
+      "reason": "Giữ 'hội chúng bất hòa' tại an3.95:1.3 và 3.1–3.2 nhằm bảo toàn đồng bộ tuyệt đối với bộ nhớ dịch tm_matches.json ('hội chúng bất hòa') và sát ngữ cảnh tranh cãi, gây gổ ở 3.2; ghi nhận cặp đối nghĩa từ nguyên vaggā (chia rẽ) ↔ samaggā (hòa hợp) trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "Hội chúng thù thắng, hội chúng bất hòa, và hội chúng hòa hợp."
+    },
+    {
+      "id": "R1-14",
+      "seg_id": "an3.95:5.2",
+      "severity": "LOW",
+      "category": "GRAMMAR_NUANCE",
+      "verdict": "ACCEPTED",
+      "reason": "Đổi 'tâm giải thoát do tùy hỷ' thành 'tùy hỷ tâm giải thoát' ở cả an3.95:5.2 và 7.2 để loại bỏ sắc thái nhân quả dễ gây nhầm của giới từ 'do' và giữ đúng cấu trúc muditāya cetovimuttiyā (bảo toàn thuật ngữ khóa 'tâm giải thoát').",
+      "applied_segs": [
+        "an3.95:5.2",
+        "an3.95:7.2"
+      ],
+      "final_text": "Vào lúc ấy, này các Tỷ-kheo, các Tỷ-kheo trú trong phạm trú, tức là tùy hỷ tâm giải thoát."
+    },
+    {
+      "id": "R1-15",
+      "seg_id": "an3.96:1.5",
+      "severity": "LOW",
+      "category": "LEXICAL_PRECISION",
+      "verdict": "MODIFIED",
+      "reason": "Hiệu đính công thức āhuneyyo pāhuneyyo dakkhiṇeyyo añjalikaraṇīyo sát từ nguyên Pāli và thống nhất liên lô với an3.70:10.4, an3.75:2.8 và mn7:7.2 (dùng 'đáng thọ nhận lễ vật bố thí' cho dakkhiṇeyyo thay vì 'đáng được bố thí', giữ 'kính lễ' cho añjalikaraṇīyo). Áp dụng đầy đủ ở 96:1.5, 96:4.7, 98:1.5 và dạng lược văn ' … ' ở 97:1.5, 97:4.4, 98:4.4.",
+      "applied_segs": [
+        "an3.96:1.5",
+        "an3.96:4.7",
+        "an3.97:1.5",
+        "an3.97:4.4",
+        "an3.98:1.5",
+        "an3.98:4.4"
+      ],
+      "final_text": "đáng được cúng dường, đáng được nghênh tiếp, đáng thọ nhận lễ vật bố thí, đáng được chắp tay kính lễ, là ruộng phước vô thượng ở đời"
+    },
+    {
+      "id": "R1-16",
+      "seg_id": "an3.92:0.2",
+      "severity": "INFO",
+      "category": "TITLE_GLOSS",
+      "verdict": "ACCEPTED",
+      "reason": "Giữ tên phẩm quen thuộc '10. Phẩm Hạt Muối (Loṇakapallavagga)' thống nhất cả 7 kinh (an3.92–98:0.2); ghi nhận nghĩa gốc kapalla (mảnh/cục/vốc muối) trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "10. Phẩm Hạt Muối (Loṇakapallavagga)"
+    },
+    {
+      "id": "R1-17",
+      "seg_id": "an3.92:3.2",
+      "severity": "INFO",
+      "category": "AUDIT_PASS",
+      "verdict": "ACCEPTED",
+      "reason": "Xác nhận đại từ số nhiều 'no' dịch đúng thành 'Chúng ta' (đối xứng với 'vo' = 'các ông' ở 3.3), đồng thời ghi nhận cảnh báo NEGATION_REVIEW trong gate1_report.json là dương tính giả.",
+      "applied_segs": [],
+      "final_text": "‘Chúng ta sẽ có ước muốn mãnh liệt trong việc thọ trì tăng thượng giới học; sẽ có ước muốn mãnh liệt trong việc thọ trì tăng thượng tâm học; sẽ có ước muốn mãnh liệt trong việc thọ trì tăng thượng tuệ học.’"
+    },
+    {
+      "id": "R1-18",
+      "seg_id": "an3.93:6.6",
+      "severity": "INFO",
+      "category": "IDIOM_NOTE",
+      "verdict": "ACCEPTED",
+      "reason": "Giữ cách dịch tự nhiên 'cho đập lúa' cho thể sai khiến maddāpeyya trong chuỗi 11 công đoạn chế biến lúa gạo (an3.93:6.2–6.12); ghi nhận nghĩa đen 'giẫm/đạp lúa' trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "Sau khi mau chóng cho chất thành đống, người ấy mau chóng cho đập lúa."
+    },
+    {
+      "id": "R1-19",
+      "seg_id": "an3.97:1.1",
+      "severity": "INFO",
+      "category": "MS_VARIANT_HANDLED",
+      "verdict": "ACCEPTED",
+      "reason": "Xác nhận xử lý đúng biến thể chính tả Mahāsaṅgīti saṅkhayaṁ ở an3.97:1.1 và an3.98:1.1 (= saṅkhyā, 'được kể như', không nhầm sang saṅkhaya = đoạn tận/hủy diệt).",
+      "applied_segs": [],
+      "final_text": "… và được kể như một biểu tượng của vua."
+    },
+    {
+      "id": "R1-20",
+      "seg_id": "an3.97:1.5",
+      "severity": "INFO",
+      "category": "PE_STYLE_CONVENTION",
+      "verdict": "ACCEPTED",
+      "reason": "Chốt quy ước thống nhất dùng ký hiệu lược văn Unicode ' … ' (U+2026) thay cho ' …pe… ' trên toàn bộ 4 vị trí lược văn trong lô (an3.97:1.5, 2.2, 4.4 và an3.98:4.4).",
+      "applied_segs": [],
+      "final_text": "Cũng vậy, này các Tỷ-kheo, đầy đủ ba pháp, một vị Tỷ-kheo đáng được cúng dường … là ruộng phước vô thượng ở đời."
+    },
+    {
+      "id": "R1-21",
+      "seg_id": "an3.92:0.1",
+      "severity": "INFO",
+      "category": "MECHANICAL_QA_PASS",
+      "verdict": "ACCEPTED",
+      "reason": "Ghi nhận kết quả kiểm tra kỹ thuật nền tảng đạt chuẩn; sau chỉnh sửa T2 đã tái kiểm tra toàn diện (163/163 khóa, ngoặc cong 7/7 và 9/9 cân bằng tuyệt đối, 0 lỗi lồng nhau, 0 ngoặc thẳng/Ð/HTML/AI clichés, gạch ngang dài 2/2 khớp Pāli).",
+      "applied_segs": [],
+      "final_text": "Tăng Chi Bộ 3.92"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "an3.92:2.6",
+      "term": "anupādāya āsavehi cittaṁ vimuccatu / vimuccati",
+      "note": "Bất biến phân từ anupādāya ('không còn chấp thủ') bổ nghĩa cho tiến trình giải thoát của tâm, không phải định ngữ của āsavehi. Chuyển lên trước chủ ngữ 'tâm' ở cả 2.6 và 2.7; đồng thời dùng 'hãy được giải thoát' ở 2.6 để phản ánh đúng thể bị động vimuccatu."
+    },
+    {
+      "seg_id": "an3.92:3.2",
+      "term": "tibbo no chando bhavissati",
+      "note": "Đại từ kèm sau 'no' là ngôi thứ nhất số nhiều ('của chúng ta'), đối xứng với 'vo' ('các ông') ở 3.3 — bản cũ HTMC dịch nhầm số ít 'của ta'. Lưu ý đây cũng là nguyên nhân khiến regex NEGATION_REVIEW ở Gate 1 cảnh báo dương tính giả."
+    },
+    {
+      "seg_id": "an3.92:0.2",
+      "term": "10. Loṇakapallavagga",
+      "note": "Giữ tên quen thuộc 'Phẩm Hạt Muối' đồng bộ trên cả 7 kinh an3.92–98:0.2. Về từ nguyên, kapalla chỉ mảnh/cục/vốc tinh thể muối (tương ứng ví dụ cục muối bỏ vào chén nước nhỏ và sông Hằng ở kinh sau của phẩm)."
+    },
+    {
+      "seg_id": "an3.93:3.2",
+      "term": "daddulabhakkhāpi honti (dị giải học thuật & khóa toàn kho)",
+      "note": "Từ hiếm 'daddula' có hai truyền thống giải thích: (1) PTS PED, DOP và Bhikkhu Sujato ('poor rice') hiểu là một loại lúa/ngũ cốc kém chất lượng, hợp chuỗi thực vật liền kề (sāka, sāmāka, nīvāra, daddula, haṭa, kaṇa, ācāma, piññāka, tiṇa); (2) Chú giải Aṭṭhakathā (Sumaṅgalavilāsinī, Papañcasūdanī, Manorathapūraṇī) và từ điển DPD giải là vụn da / da bào bỏ đi của thợ thuộc da. T2 sửa 'gạo xấu' của T1 thành 'lúa thô' để khóa đồng bộ 100% với 7 kinh song song đã duyệt trong kho (dn8:14.9, dn25:8.8, mn12:45.6, mn25:9.8, mn45:5.7, mn51:8.6, mn94:10.7), tránh trùng nghĩa với kaṇa (cám gạo), đồng thời ghi nhận rõ dị giải Chú giải tại đây."
+    },
+    {
+      "seg_id": "an3.93:6.4",
+      "term": "Chuỗi 11 công đoạn ubbahāpeyya / maddāpeyya / atiharāpeyya",
+      "note": "Bảo toàn đủ 11 động từ sai khiến (-āpeyya/-āpetvā) theo MS (bản EN Sujato lược đoạn 6.8 bhusikaṁ). T2 tách rõ ubbahāpeyya (6.4–6.5: 'cho chở khỏi ruộng') khỏi atiharāpeyya (6.10–6.11: 'cho mang về'). Riêng maddāpeyya (6.6) nghĩa đen là cho giẫm/đạp lúa bằng chân hoặc gia súc, giữ 'cho đập lúa' cho tự nhiên tiếng Việt."
+    },
+    {
+      "seg_id": "an3.94:1.1",
+      "term": "viddhe vigatavalāhake deve … bhāsate ca tapate ca virocati ca",
+      "note": "Lưu ý viddhe ở đây là 'quang đãng/trong sáng' (không phải 'bị xuyên thủng' theo mục từ đồng âm trong dict_lookup.json). Ba động từ đồng thời ca… ca… ca được tách rõ sắc thái: bhāsate (chiếu sáng), tapate (tỏa nhiệt/làm ấm), virocati (rực sáng); bỏ chữ 'rồi' và đổi lặp 'bầu trời' thành 'trời quang đãng … không trung'."
+    },
+    {
+      "seg_id": "an3.94:3.1",
+      "term": "dvīhi dhammehi niyyāti abhijjhāya ca byāpādena ca",
+      "note": "Lưu ý dvīhi là số từ 'hai' (không phải dvīha = 'hai ngày' như script lemmatization tự động gán nhầm). Dịch niyyāti là 'xuất ly khỏi' và cặp triền cái abhijjhā–byāpāda là 'tham dục và sân hận'."
+    },
+    {
+      "seg_id": "an3.95:1.3",
+      "term": "Aggavatī / vaggā / samaggā parisā & muditāya cetovimuttiyā",
+      "note": "Giữ 'hội chúng bất hòa' tại 1.3 và 3.1–3.2 theo tm_matches.json, đồng thời ghi nhận cặp chơi chữ đối nghĩa vaggā (phân tán/chia rẽ) ↔ samaggā (hợp nhất/hòa hợp). Ở 5.2 và 7.2, chỉnh muditāya cetovimuttiyā thành 'tùy hỷ tâm giải thoát' để tránh nghĩa nhân quả của 'do' và bảo toàn phân biệt muditā ('tùy hỷ') với pīti ('hỷ') ở 5.3/7.3."
+    },
+    {
+      "seg_id": "an3.96:1.5",
+      "term": "āhuneyyo pāhuneyyo dakkhiṇeyyo añjalikaraṇīyo",
+      "note": "Hiệu đính sát từ nguyên Pāli và thống nhất liên lô với an3.70:10.4, an3.75:2.8, mn7:7.2: āhuneyya (đáng được cúng dường / hiến cúng), pāhuneyya (đáng được nghênh tiếp khoản đãi), dakkhiṇeyya (đáng thọ nhận lễ vật bố thí), añjalikaraṇīya (đáng được chắp tay kính lễ). Giữ 'ruộng phước vô thượng ở đời' cho anuttaraṁ puññakkhettaṁ lokassa."
+    },
+    {
+      "seg_id": "an3.97:1.1",
+      "term": "Biến thể MS saṅkhayaṁ & lược văn …pe… tại an3.97–98",
+      "note": "Mahāsaṅgīti Bilara ghi saṅkhayaṁ ở an3.97:1.1 và an3.98:1.1 so với saṅkhyaṁ ở 96:1.1/1.4, 97:1.4, 98:1.4; bản dịch nhận diện đúng nghĩa saṅkhyā ('được kể như'). Đồng bộ toàn bộ 4 vị trí lược văn MS ' …pe… ' (97:1.5, 97:2.2, 97:4.4 và 98:4.4) bằng dấu ' … ' (U+2026)."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an3.92:1.4-1.5, an3.92:2.1, an3.92:2.4, an3.92:2.6-2.7",
+      "update": "Chuyển đại từ nông phu 'vị ấy' → 'người ấy' (92:1.4–1.5); thống nhất 'vị Tỷ-kheo' (92:2.1, 2.4); đảo 'không còn chấp thủ' (anupādāya) lên trước 'tâm' và chỉnh bị động 'hãy được giải thoát' ở 92:2.6–2.7."
+    },
+    {
+      "seg_id": "an3.93:2.1, an3.93:3.2, an3.93:5.1, an3.93:5.8-5.9, an3.93:6.3-6.12, an3.93:7.3-7.4",
+      "update": "Thêm 'áo vỏ cây tirīṭa' (93:2.1); hiệu đính daddula từ 'gạo xấu' → 'lúa thô' đồng bộ 7 kinh song song (kèm ghi chú dị giải Chú giải 'vụn da') và 'nuôi sống' → 'nuôi thân' (93:3.2); thống nhất 'vị Tỷ-kheo' (93:5.1), đưa hô ngữ lên đầu kèm dấu chấm MS (93:5.8–5.9, 7.3–7.4); đổi 'vị ấy' → 'người ấy' (93:6.3–6.12) và tách ubbahāpeyya 'cho chở khỏi ruộng' (93:6.4–6.5)."
+    },
+    {
+      "seg_id": "an3.94:1.1, an3.94:3.1",
+      "update": "Chỉnh tapate thành 'tỏa nhiệt', bỏ 'rồi', tránh lặp 'bầu trời' ở 94:1.1; chỉnh 94:3.1 thành 'Tiếp đó, vị ấy xuất ly khỏi hai pháp là tham dục và sân hận.'"
+    },
+    {
+      "seg_id": "an3.95:5.2, an3.95:7.2",
+      "update": "Chỉnh muditāya cetovimuttiyā thành 'tùy hỷ tâm giải thoát' ở cả hai vị trí; giữ 'hội chúng bất hòa' theo tm_matches.json."
+    },
+    {
+      "seg_id": "an3.96:1.5, an3.96:4.7, an3.97:1.5, an3.97:4.4, an3.98:1.5, an3.98:4.4",
+      "update": "Cập nhật công thức āhuneyyo pāhuneyyo dakkhiṇeyyo añjalikaraṇīyo sát từ nguyên và thống nhất liên lô (an3.70, an3.75, mn7); phục nguyên đúng lược văn MS ' … ' tại an3.98:4.4 khớp an3.97."
+    }
+  ]
+}

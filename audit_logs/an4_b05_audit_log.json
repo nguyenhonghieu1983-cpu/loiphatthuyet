@@ -1,0 +1,454 @@
+{
+  "batch_id": "an4_b05",
+  "phase": "phase5_05",
+  "sutta_range": "an4.23–an4.29",
+  "sutta_titles": [
+    "Kinh Thế Giới (Lokasutta)",
+    "Kinh Vườn Kāḷaka (Kāḷakārāmasutta)",
+    "Kinh Phạm Hạnh (Brahmacariyasutta)",
+    "Kinh Kẻ Lừa Dối (Kuhasutta)",
+    "Kinh Biết Đủ (Santuṭṭhisutta)",
+    "Kinh Thánh Chủng (Ariyavaṁsasutta)",
+    "Kinh Pháp Cú (Dhammapadasutta)"
+  ],
+  "segment_count": 182,
+  "final_sha256": "62442ef02001b763fa5c18779f58c29017c726cae875da65e2e94db2c539ffd5",
+  "r1_summary": {
+    "total_findings": 20,
+    "by_severity": {
+      "HIGH": 0,
+      "MEDIUM": 4,
+      "LOW": 10,
+      "INFO": 6
+    },
+    "critical_focus": "0 lỗi HIGH; 4 lỗi MEDIUM gồm đại từ 'Kẻ' và bổ sung 'phiền não' (an4.28:7.2), viết hoa sai 'Ta' cho maṁ giả định (an4.25:1.1), bất nhất 'Ta/ta' và mạch nối trích dẫn 9.3–9.4 (an4.24:9.3), mơ hồ số ít/nhiều 'sayasaṁvutesu' và 'paraṁ' (an4.24:8.3–8.4); xác minh phủ định vắt dòng 8.3–8.4; 10 tinh chỉnh LOW và 6 ghi nhận INFO."
+  },
+  "t2_summary": {
+    "verdict_counts": {
+      "ACCEPTED": 17,
+      "MODIFIED": 3,
+      "REJECTED": 0
+    },
+    "edited_segments_count": 32,
+    "edited_segments": [
+      "an4.23:2.1",
+      "an4.23:3.1",
+      "an4.23:4.2",
+      "an4.23:5.1",
+      "an4.23:9.3",
+      "an4.23:10.4",
+      "an4.24:2.1",
+      "an4.24:3.1",
+      "an4.24:4.1",
+      "an4.24:5.1",
+      "an4.24:6.1",
+      "an4.24:8.3",
+      "an4.24:8.4",
+      "an4.24:9.2",
+      "an4.24:9.3",
+      "an4.24:9.4",
+      "an4.25:1.1",
+      "an4.25:1.2",
+      "an4.25:2.2",
+      "an4.25:3.2",
+      "an4.25:3.3",
+      "an4.25:3.4",
+      "an4.27:2.1",
+      "an4.28:1.1",
+      "an4.28:4.4",
+      "an4.28:7.2",
+      "an4.29:1.1",
+      "an4.29:1.3",
+      "an4.29:2.1",
+      "an4.29:3.1",
+      "an4.29:4.1",
+      "an4.29:4.2"
+    ],
+    "quote_balance": {
+      "double": "9/9",
+      "single": "11/11",
+      "nesting_errors": 0
+    },
+    "hygiene_clean": true,
+    "em_dash_balance": "0/1",
+    "em_dash_note": "Nguyên bản MS Pāli có 1 dấu '—' cuối an4.24:1.5 ('Bhagavā etadavoca—') giới thiệu lời thoại; bản dịch Việt chuẩn hóa thành dấu hai chấm ':' ('Thế Tôn nói như sau:') nên tổng số '—' trong bản Việt là 0.",
+    "ms_variants_locked": [
+      "Uruvelā",
+      "Kāḷaka",
+      "Kāḷakārāmasutta",
+      "Sāketa",
+      "Santuṭṭhisutta",
+      "Ariyavaṁsasutta",
+      "natthi me paṭipuggalo",
+      "ekaggacittassa"
+    ]
+  },
+  "known_gate_false_positives": [
+    {
+      "check": "NEGATION_REVIEW",
+      "seg_id": "an4.24:8.3",
+      "reason": "Trong kệ Pāli vắt dòng, từ phủ định 'Na' đầu an4.24:8.3 ('Na tesu tādī sayasaṁvutesu,') chi phối động từ 'daheyya' ở an4.24:8.4 ('Saccaṁ musā vāpi paraṁ daheyya.'). Bản dịch Việt bảo toàn chính xác cực phủ định bằng 'chẳng' ở 8.4 ('Bậc Như Như chẳng đặt thêm điều gì là thật hay dối.'), không bỏ sót hay đảo cực."
+    },
+    {
+      "check": "EM_DASH_COUNT",
+      "seg_id": "an4.24:1.5",
+      "reason": "Dấu '—' cuối an4.24:1.5 ('Bhagavā etadavoca—') trong Mahāsaṅgīti là dấu dẫn thoại; bản dịch Việt dùng dấu hai chấm ':' tự nhiên ('Thế Tôn nói như sau:'), nên tổng '—' là 0 so với 1 ở Pāli."
+    }
+  ],
+  "adjudications": [
+    {
+      "id": "F01",
+      "seg_id": "an4.28:7.2",
+      "severity": "MEDIUM",
+      "category": "register_and_addition",
+      "verdict": "MODIFIED",
+      "reason": "Đồng thuận loại bỏ đại từ mang sắc thái khinh miệt “Kẻ” và bỏ danh từ chú giải “phiền não” không có trên mặt chữ panuṇṇaṁ; chỉnh gọn thành “Đã xua tan hết thảy, ai ngăn nổi?” nối tiếp trực tiếp chủ ngữ “Bậc” ở 7.1 để tránh lặp “Bậc ... Bậc ...” hay tách chủ ngữ “Bậc ... Người ...”. Ghi nhận chú giải truyền thống AA (kilese panuṇṇaṁ) trong philological_notes.",
+      "applied_segs": [
+        "an4.28:7.2"
+      ],
+      "final_text": "Đã xua tan hết thảy, ai ngăn nổi?"
+    },
+    {
+      "id": "F02",
+      "seg_id": "an4.25:1.1",
+      "severity": "MEDIUM",
+      "category": "pronoun_capitalization",
+      "verdict": "ACCEPTED",
+      "reason": "Đổi “Ta” → “ta” thường trong mệnh đề giả định ‘Mong rằng người đời biết đến ta như vậy.’ vì đại từ maṁ chỉ người tu hành nói chung sống sai mục đích, không phải Thế Tôn tự xưng; khớp Hiến pháp v1.1.0-LOCKED và tiền lệ Iti 35 trong kho TM.",
+      "applied_segs": [
+        "an4.25:1.1"
+      ],
+      "final_text": "“Này các Tỷ-kheo, đời sống Phạm hạnh này không được sống để lừa dối người đời, không để phỉnh nịnh người đời, không vì lợi ích là lợi dưỡng, cung kính và danh tiếng, không vì lợi ích thoát khỏi những lời phê bình tranh luận, cũng không với ý nghĩ: ‘Mong rằng người đời biết đến ta như vậy.’"
+    },
+    {
+      "id": "F03",
+      "seg_id": "an4.24:9.3",
+      "severity": "MEDIUM",
+      "category": "capitalization_and_syntax",
+      "verdict": "ACCEPTED",
+      "reason": "Thống nhất chữ thường “ta” trong trích dẫn chấp kiến ở 9.3 và nối rõ mạch cú pháp 9.2–9.4 (đổi dấu chấm phẩy cuối 9.2 thành dấu phẩy; 9.3 thêm liên từ dẫn lời “Rằng” và kết bằng dấu chấm phẩy; 9.4 nối “Các bậc Như Lai không hề có sự chấp trước ấy.” để xác định rõ ajjhositaṁ). Ghi nhận cả hai lối giải học thuật (Sujato/TM và AA/Bodhi) trong philological_notes.",
+      "applied_segs": [
+        "an4.24:9.2",
+        "an4.24:9.3",
+        "an4.24:9.4"
+      ],
+      "final_text": "Nơi chúng sinh chấp trước và vướng mắc, / Rằng ‘ta biết, ta thấy, chính là như vậy’; / Các bậc Như Lai không hề có sự chấp trước ấy.”"
+    },
+    {
+      "id": "F04",
+      "seg_id": "an4.24:8.3",
+      "severity": "MEDIUM",
+      "category": "grammar_ambiguity",
+      "verdict": "ACCEPTED",
+      "reason": "Chọn hướng (b) khớp số nhiều ngữ pháp của paresaṁ ở 8.2 (trong khi yaṁ kiñci ... saccamutaṁ đều ở số ít): đổi 8.3 sang “Giữa những người tự thu thúc theo ý riêng ấy,” giữ sát gốc saṁvuta (thu thúc) kèm “theo ý riêng” (sayaṁ) để tránh nhầm với thu thúc căn chân chánh; gọn 8.4 theo gợi ý R1 thành “Bậc Như Như chẳng đặt thêm điều gì là thật hay dối.” bám sát sắc thái paraṁ và bảo toàn phủ định vắt dòng.",
+      "applied_segs": [
+        "an4.24:8.3",
+        "an4.24:8.4"
+      ],
+      "final_text": "Giữa những người tự thu thúc theo ý riêng ấy, / Bậc Như Như chẳng đặt thêm điều gì là thật hay dối."
+    },
+    {
+      "id": "F05",
+      "seg_id": "an4.24:8.3",
+      "severity": "INFO",
+      "category": "negation_verified",
+      "verdict": "ACCEPTED",
+      "reason": "Xác nhận kiểm chứng chuyên sâu: từ phủ định “Na” ở an4.24:8.3 chi phối động từ “daheyya” ở 8.4 (vắt dòng kệ) và đã được chuyển chính xác thành “chẳng” ở 8.4. Ghi rõ vào known_gate_false_positives để giải trình cảnh báo NEGATION_REVIEW của Gate 1.",
+      "applied_segs": [],
+      "final_text": "Giữa những người tự thu thúc theo ý riêng ấy, / Bậc Như Như chẳng đặt thêm điều gì là thật hay dối."
+    },
+    {
+      "id": "F06",
+      "seg_id": "an4.23:5.1",
+      "severity": "LOW",
+      "category": "lexical_precision",
+      "verdict": "ACCEPTED",
+      "reason": "Đổi “bậc thấy rõ đích thực” → “bậc chắc chắn thấy rõ” sát nghĩa phó từ aññadatthu (chắc chắn, tuyệt đối) + daso (người thấy), tránh trượt sang yathābhūta (đích thực) và giữ nghiêm Chốt chặn 3 không lẫn sabbaññū (toàn tri).",
+      "applied_segs": [
+        "an4.23:5.1"
+      ],
+      "final_text": "Này các Tỷ-kheo, trong thế giới gồm cả chư Thiên, Ma vương và Phạm thiên, trong quần chúng gồm cả các Sa-môn, Bà-la-môn, chư Thiên và loài người, Như Lai là bậc chinh phục, không bị khuất phục, bậc chắc chắn thấy rõ, bậc nắm giữ quyền tự tại."
+    },
+    {
+      "id": "F07",
+      "seg_id": "an4.23:2.1",
+      "severity": "LOW",
+      "category": "syntax_and_style",
+      "verdict": "ACCEPTED",
+      "reason": "Chỉnh sở hữu cách tác thể “trong thế giới ... trong quần chúng ...” thành “đối với thế giới ... đối với quần chúng ...” (phân biệt rõ với vị trí cách loke ở an4.23:5.1) và làm mềm “được ý tư sát” → “được tâm ý suy xét” đồng bộ cả 4 đoạn an4.23:2.1, an4.24:2.1, 3.1, 4.1 (tại 4.1 đảo cụm “bất cứ điều gì” lên trước để tránh lặp “đối với”).",
+      "applied_segs": [
+        "an4.23:2.1",
+        "an4.24:2.1",
+        "an4.24:3.1",
+        "an4.24:4.1"
+      ],
+      "final_text": "Này các Tỷ-kheo, đối với thế giới gồm cả chư Thiên, Ma vương và Phạm thiên, đối với quần chúng gồm cả các Sa-môn, Bà-la-môn, chư Thiên và loài người, bất cứ điều gì được thấy, được nghe, được cảm nhận, được thức tri, được đạt đến, được tầm cầu, được tâm ý suy xét, tất cả những điều ấy đều đã được Như Lai giác ngộ trọn vẹn."
+    },
+    {
+      "id": "F08",
+      "seg_id": "an4.23:4.2",
+      "severity": "LOW",
+      "category": "punctuation",
+      "verdict": "MODIFIED",
+      "reason": "Đồng thuận chuẩn hóa dấu câu giữa 4.2 và 4.3, đồng thời đính chính trích dẫn R1: nguyên bản MS Pāli thực tế kết 4.2 bằng dấu chấm (“yathāvādī.”), không phải dấu phẩy. Đổi dấu phẩy cuối 4.2 thành dấu chấm và bỏ chữ “vì” để 4.2 trọn câu độc lập trước 4.3 (“Do vậy, Ngài được gọi là ‘Như Lai’.”), đồng bộ 2.2, 3.2, 5.2.",
+      "applied_segs": [
+        "an4.23:4.2"
+      ],
+      "final_text": "Như vậy, nói thế nào làm thế ấy, làm thế nào nói thế ấy."
+    },
+    {
+      "id": "F09",
+      "seg_id": "an4.23:9.3",
+      "severity": "LOW",
+      "category": "grammar_case",
+      "verdict": "ACCEPTED",
+      "reason": "Đổi “Giữa thế gian gồm cả chư Thiên,” → “Cho thế gian gồm cả chư Thiên,” để phản ánh đúng tặng cách/sở hữu cách vị lợi sadevakassa lokassa (tương phản trực tiếp với vị trí cách sadevakasmiṁ lokasmiṁ ở an4.23:12.3 cùng bài kinh).",
+      "applied_segs": [
+        "an4.23:9.3"
+      ],
+      "final_text": "Cho thế gian gồm cả chư Thiên,"
+    },
+    {
+      "id": "F10",
+      "seg_id": "an4.25:1.1",
+      "severity": "LOW",
+      "category": "compound_nuance",
+      "verdict": "ACCEPTED",
+      "reason": "Đổi “không vì lợi ích từ lợi dưỡng, cung kính và danh tiếng,” → “không vì lợi ích là lợi dưỡng, cung kính và danh tiếng,” phản ánh đúng nghĩa đồng vị của hợp từ lābhasakkārasilokānisaṁsatthaṁ, hết lặp âm nhẹ và song hành hoàn hảo với vế kế tiếp.",
+      "applied_segs": [
+        "an4.25:1.1"
+      ],
+      "final_text": "“Này các Tỷ-kheo, đời sống Phạm hạnh này không được sống để lừa dối người đời, không để phỉnh nịnh người đời, không vì lợi ích là lợi dưỡng, cung kính và danh tiếng, không vì lợi ích thoát khỏi những lời phê bình tranh luận, cũng không với ý nghĩ: ‘Mong rằng người đời biết đến ta như vậy.’"
+    },
+    {
+      "id": "F11",
+      "seg_id": "an4.25:1.2",
+      "severity": "LOW",
+      "category": "style_naturalness",
+      "verdict": "ACCEPTED",
+      "reason": "Đổi mở đầu câu khẩu ngữ “Mà này các Tỷ-kheo,” → “Trái lại, này các Tỷ-kheo,” cho đúng ngữ vực kinh điển trang nghiêm của liên từ đối lập Atha kho.",
+      "applied_segs": [
+        "an4.25:1.2"
+      ],
+      "final_text": "Trái lại, này các Tỷ-kheo, đời sống Phạm hạnh này được sống vì mục đích chế ngự, vì mục đích đoạn trừ, vì mục đích ly tham, vì mục đích đoạn diệt."
+    },
+    {
+      "id": "F12",
+      "seg_id": "an4.27:2.1",
+      "severity": "LOW",
+      "category": "style_naturalness",
+      "verdict": "ACCEPTED",
+      "reason": "Sửa kết hợp từ gượng “biết đủ cùng” thành “Với người biết đủ điều không lỗi lầm,” — giữ trọn cách tặng vị tuṭṭhassa, tự nhiên và gọn nhịp kệ hơn phương án lặp “Với ... biết đủ với ...”.",
+      "applied_segs": [
+        "an4.27:2.1"
+      ],
+      "final_text": "Với người biết đủ điều không lỗi lầm,"
+    },
+    {
+      "id": "F13",
+      "seg_id": "an4.28:1.1",
+      "severity": "LOW",
+      "category": "lexical_redundancy",
+      "verdict": "ACCEPTED",
+      "reason": "Đổi “theo truyền thống” (vaṁsaññā) → “thuộc dòng truyền thừa” tại an4.28:1.1 và 4.4 để khử lặp từ sát nhau với “bốn truyền thống bậc Thánh”, đồng thời đồng bộ luôn công thức y hệt trong an4.29:1.1, 1.3, 2.1, 3.1, 4.1, 4.2 để bảo toàn nhất quán 100% xuyên hai kinh kề nhau.",
+      "applied_segs": [
+        "an4.28:1.1",
+        "an4.28:4.4",
+        "an4.29:1.1",
+        "an4.29:1.3",
+        "an4.29:2.1",
+        "an4.29:3.1",
+        "an4.29:4.1",
+        "an4.29:4.2"
+      ],
+      "final_text": "“Này các Tỷ-kheo, có bốn truyền thống bậc Thánh này vốn tối sơ, lâu đời, thuộc dòng truyền thừa, cổ xưa, không pha tạp, từ trước chưa từng pha tạp, nay không bị pha tạp, sẽ không bị pha tạp, và không bị các Sa-môn, Bà-la-môn có trí quở trách."
+    },
+    {
+      "id": "F14",
+      "seg_id": "an4.25:2.2",
+      "severity": "LOW",
+      "category": "formatting_consistency",
+      "verdict": "ACCEPTED",
+      "reason": "Thống nhất quy ước viết hoa chữ cái đầu mỗi dòng kệ cho toàn lô (cả 7 kinh): viết hoa 5 dòng kệ duy nhất còn viết thường (an4.23:10.4; an4.25:2.2, 3.2, 3.3, 3.4); an4.24:9.3 đã viết hoa “Rằng” theo F03.",
+      "applied_segs": [
+        "an4.23:10.4",
+        "an4.25:2.2",
+        "an4.25:3.2",
+        "an4.25:3.3",
+        "an4.25:3.4"
+      ],
+      "final_text": "Đời sống Phạm hạnh không dựa trên lời truyền khẩu,"
+    },
+    {
+      "id": "F15",
+      "seg_id": "an4.24:5.1",
+      "severity": "LOW",
+      "category": "ellipsis_flow",
+      "verdict": "MODIFIED",
+      "reason": "Đồng thuận khôi phục mạch câu điều kiện trước dấu lược “…” ở an4.24:5.1 và 6.1, đồng thời căn chỉnh trật tự từ khớp tuyệt đối với an4.24:4.1 đã sửa ở F07: “Này các Tỷ-kheo, bất cứ điều gì … nếu Ta nói:”.",
+      "applied_segs": [
+        "an4.24:5.1",
+        "an4.24:6.1"
+      ],
+      "final_text": "Này các Tỷ-kheo, bất cứ điều gì … nếu Ta nói: ‘Ta vừa biết vừa không biết điều ấy’, thì điều ấy cũng tương tự như vậy."
+    },
+    {
+      "id": "F16",
+      "seg_id": "an4.23:3.1",
+      "severity": "INFO",
+      "category": "lexical_nuance",
+      "verdict": "ACCEPTED",
+      "reason": "Áp dụng tinh chỉnh gợi ý R1: “nói, nói lên hay tuyên thuyết” → “thuyết, nói ra hay chỉ rõ” (khử lặp chữ “nói” và bám sát sắc thái từ điển của niddisati).",
+      "applied_segs": [
+        "an4.23:3.1"
+      ],
+      "final_text": "Này các Tỷ-kheo, từ đêm Như Lai chứng ngộ vô thượng Chánh Đẳng Giác cho đến đêm Như Lai nhập Vô dư y Niết-bàn giới, trong khoảng thời gian ấy, bất cứ điều gì Ngài thuyết, nói ra hay chỉ rõ, tất cả đều đúng như vậy, không hề khác."
+    },
+    {
+      "id": "F17",
+      "seg_id": "an4.24:7.5",
+      "severity": "INFO",
+      "category": "compound_nuance",
+      "verdict": "ACCEPTED",
+      "reason": "Giữ nguyên bản dịch bám sát hình thái bề mặt “được thấy, được nghe, được cảm nhận và cần thức tri” theo khuyến nghị giữ nguyên của R1, kèm ghi chú học thuật về khả năng hậu tố -tabba chi phối cả bốn vế trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "Như vậy, này các Tỷ-kheo, giữa các pháp được thấy, được nghe, được cảm nhận và cần thức tri, Như Lai vẫn là bậc Như Như, trọn vẹn như như."
+    },
+    {
+      "id": "F18",
+      "seg_id": "an4.29:5.3",
+      "severity": "INFO",
+      "category": "pali_syntax_note",
+      "verdict": "ACCEPTED",
+      "reason": "Giữ nguyên bản dịch an4.29:5.3 đã xử lý mượt mà và ghi nhận dị thường sở hữu cách ekaggacittassa đứng giữa sato và susamāhito trong nguyên bản MS Pāli vào philological_notes.",
+      "applied_segs": [],
+      "final_text": "Chánh niệm, tâm chuyên nhất,"
+    },
+    {
+      "id": "F19",
+      "seg_id": "an4.27:1.6",
+      "severity": "INFO",
+      "category": "contextual_specification",
+      "verdict": "ACCEPTED",
+      "reason": "Giữ nguyên “nước tiểu bò lên men” (phù hợp Luật tạng, từ điển ghi nhận cattle-urine và hai tiền lệ TM pūtimuttaṁ = nước tiểu bò để lâu), minh bạch hóa việc bổ sung danh từ “bò” trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "Này các Tỷ-kheo, trong các loại dược phẩm, nước tiểu bò lên men là nhỏ mọn, dễ tìm và không lỗi lầm."
+    },
+    {
+      "id": "F20",
+      "seg_id": "an4.23:0.1",
+      "severity": "INFO",
+      "category": "global_compliance_pass",
+      "verdict": "ACCEPTED",
+      "reason": "Ghi nhận lô đạt 100% kiểm toán cơ học và thuật ngữ khóa cứng theo Hiến pháp v1.1.0-LOCKED; T2 tái xác nhận sau các chỉnh sửa (0 sanh/nhứt/Ð/ngoặc thẳng/HTML/AI cliché, cân bằng ngoặc cong từng kinh diff=0/0).",
+      "applied_segs": [],
+      "final_text": "182/182 phân đoạn đạt kiểm chứng hậu T2."
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "an4.23:1.1–1.8, 3.1, 4.2–4.3, 5.1",
+      "term": "abhisambuddho / sacchikato / anupādisesā nibbānadhātu / aññadatthu daso",
+      "note": "Phân biệt abhisambuddha (giác ngộ trọn vẹn) với danh hiệu sammāsambuddha (Chánh Đẳng Giác), sửa sacchikato (chứng ngộ) khỏi bản cũ 'giác ngộ', phục hồi cụm bị lược anupādisesāya nibbānadhātuyā (Vô dư y Niết-bàn giới). Chỉnh aññadatthu daso → 'bậc chắc chắn thấy rõ' (F06) giữ nghiêm Chốt chặn 3 tránh gán sabbaññū. Khử lặp 'nói, nói lên' → 'thuyết, nói ra hay chỉ rõ' (F16) và chuẩn hóa dấu chấm cuối 4.2 đúng MS Pāli (F08)."
+    },
+    {
+      "seg_id": "an4.23:2.1; an4.24:2.1, 3.1, 4.1–6.1",
+      "term": "sadevakassa lokassa ... pajāya / anuvicaritaṁ manasā",
+      "note": "Chuyển sở hữu cách tác thể 'trong thế giới ... trong quần chúng ...' thành 'đối với thế giới ... đối với quần chúng ...' đồng bộ ở 4 phân đoạn (tại an4.24:4.1 đảo 'bất cứ điều gì' lên trước để tránh lặp 'đối với') nhằm tách bạch với vị trí cách loke ở an4.23:5.1; đồng thời làm mềm 'được ý tư sát' → 'được tâm ý suy xét' (F07) và bổ sung 'bất cứ điều gì … nếu Ta nói:' khớp mạch điều kiện ở an4.24:5.1, 6.1 (F15)."
+    },
+    {
+      "seg_id": "an4.23:7.3, 9.3–9.4, 10.4, 11.1–11.4, 12.1–12.4",
+      "term": "Phuṭṭha / brahmacakkaṁ / sadevakassa lokassa (dative) / natthi me paṭipuggalo",
+      "note": "Đính chính phuṭṭha (chạm tới, khác vedanā), brahmacakkaṁ (Phạm luân, không lặp 'bánh xe pháp luân'), vītasāradaṁ (hết sợ hãi, sửa 'không sanh hữu'), và các phân từ khiến sai damayataṁ/samayataṁ/mocayataṁ/tārayataṁ (chủ động giúp người, khác HTMC dịch bị động). Tại 9.3 chỉnh TM 'Giữa' → 'Cho thế gian gồm cả chư Thiên,' (F09) đúng tặng cách vị lợi, đối lập với vị trí cách sadevakasmiṁ lokasmiṁ ở 12.3. Giữ ngôi thứ nhất 'me' (của Ta) ở 12.4 đúng nguyên bản Mahāsaṅgīti (khác dị bản 'te' ở HTMC và Sujato)."
+    },
+    {
+      "seg_id": "an4.24:3.2, 4.1, 6.1, 7.5",
+      "term": "na upaṭṭhāsi / na jānāmi / kali / diṭṭhasutamutaviññātabbesu",
+      "note": "Chuyển cụm tối nghĩa 'không có dựng đứng lên' thành 'không nương dựa vào điều ấy'; khôi phục chữ phủ định 'na' trong 'na jānāmi' ở 4.1 (bản HTMC bỏ sót làm đảo nghĩa nghiêm trọng); lược bỏ câu thêm 'có nói láo trong Ta' ở 6.1 chỉ giữ kali (lỗi lầm). Tại 7.5 giữ bản dịch sát hình thái mặt chữ 'được thấy, được nghe, được cảm nhận và cần thức tri' và lưu ý học thuật rằng hậu tố -tabba cuối hợp từ đôi khi chi phối cả bốn vế (F17)."
+    },
+    {
+      "seg_id": "an4.24:8.1–8.4",
+      "term": "sayasaṁvutesu / paraṁ daheyya / Na (vắt dòng)",
+      "note": "Trong khổ 8.1–8.2, yaṁ kiñci ... saccamutaṁ đều ở số ít và chỉ paresaṁ ở số nhiều, nên tesu ... sayasaṁvutesu khớp ngữ pháp nhất với 'những người' (hướng b) hơn là 'những điều'. Chỉnh 8.3 → 'Giữa những người tự thu thúc theo ý riêng ấy,' (giữ gốc saṁvuta kèm 'theo ý riêng' cho sayaṁ) và gọn 8.4 → 'Bậc Như Như chẳng đặt thêm điều gì là thật hay dối.' (sát paraṁ, F04). Xác nhận phủ định Na ở 8.3 chuyển đúng thành 'chẳng' ở 8.4 (F05, ghi vào known_gate_false_positives)."
+    },
+    {
+      "seg_id": "an4.24:9.1–9.4",
+      "term": "paṭikacca / Jānāmi passāmi tatheva etaṁ / ajjhositaṁ",
+      "note": "Sửa paṭikacca ('trước đó', khác HTMC 'trong thời đã qua'). Thống nhất chữ thường 'ta' trong ‘ta biết, ta thấy, chính là như vậy’ và nối cú pháp 9.2–9.4 ('Rằng ...; Các bậc Như Lai không hề có sự chấp trước ấy.', F03) theo hướng xem 9.3 là lời chấp kiến của chúng sinh (khớp TM và Sujato). Ghi nhận song song lối đọc chú giải AA (Bodhi theo hướng lời trực tri của Như Lai thấy rõ mũi tên chấp trước)."
+    },
+    {
+      "seg_id": "an4.25:1.1–1.2, 2.2, 3.2–3.4",
+      "term": "iti maṁ jano jānātu / lābhasakkārasilokānisaṁsatthaṁ / Atha kho / anītihaṁ",
+      "note": "Hạ viết hoa 'Ta' → 'ta' cho maṁ giả định (khớp Iti 35 trong TM và Hiến pháp, F02); chỉnh hợp từ đồng vị ānisaṁsatthaṁ → 'lợi ích là lợi dưỡng, cung kính và danh tiếng' (F10); đổi 'Mà' → 'Trái lại' cho Atha kho (F11); giữ đính chính anītihaṁ ('không dựa trên lời truyền khẩu', khác HTMC 'nói suông') và thống nhất viết hoa đầu mọi dòng kệ ở an4.23:10.4 và an4.25:2.2, 3.2–3.4 (F14)."
+    },
+    {
+      "seg_id": "an4.26:1.1–1.4, 2.1–3.4",
+      "term": "kuhā thaddhā lapā siṅgī unnaḷā asamāhitā / sammāsambuddhadesite",
+      "note": "Bảo toàn đính chính lỗi nghiêm trọng trong HTMC dịch 'siṅgī' thành 'hoang dâm' (đúng là 'phô trương', kiêu hãnh khoe sừng ở cả văn xuôi 1.1 và kệ 2.1); đồng bộ 'lapā' = 'nịnh hót' với TM; giữ chuẩn 6 phẩm tính bất thiện đối ứng 5 phẩm tính thiện và khóa cứng 'sammāsambuddha' = 'bậc Chánh Đẳng Giác'."
+    },
+    {
+      "seg_id": "an4.27:1.6, 2.1–2.6",
+      "term": "pūtimuttaṁ / Anavajjena tuṭṭhassa",
+      "note": "Giữ 'nước tiểu bò lên men' (đính chính HTMC 'nước đái quỉ'), minh bạch hóa việc cụ thể hóa danh từ 'bò' theo Luật tạng, định nghĩa từ điển (cattle-urine) và hai tiền lệ TM (pūtimuttaṁ = 'nước tiểu bò để lâu') (F19). Chỉnh 2.1 từ 'biết đủ cùng' → 'Với người biết đủ điều không lỗi lầm,' gọn nhịp và tự nhiên (F12)."
+    },
+    {
+      "seg_id": "an4.28:1.1–7.6; an4.29:1.1–5.4",
+      "term": "vaṁsaññā / Nārati / panuṇṇaṁ ko nivāraye / nindituṁ / ekaggacittassa",
+      "note": "Đổi vaṁsaññā từ 'theo truyền thống' → 'thuộc dòng truyền thừa' đồng bộ cả AN 4.28 (1.1, 4.4) lẫn AN 4.29 (1.1–4.2) để khử lặp từ (F13). Bảo lưu phục hồi không lược ở AN 4.28 (khử đoạn trùng ở HTMC) và AN 4.29 (bỏ lặp vocative), sửa nārati (na + arati, khác HTMC 'hoan hỷ') và nindituṁ ('chê', khác HTMC 'cất giữ'). Tại an4.28:7.2 bỏ 'Kẻ' và 'phiền não' → 'Đã xua tan hết thảy, ai ngăn nổi?' (F01, ghi chú AA gloss: kilese panuṇṇaṁ). Tại an4.29:5.3 ghi nhận dị thường sở hữu cách ekaggacittassa trong MS đứng giữa sato và susamāhito (F18)."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an4.23:2.1; an4.24:2.1, 3.1, 4.1",
+      "update": "Đổi 'trong thế giới ... trong quần chúng ... được ý tư sát' → 'đối với thế giới ... đối với quần chúng ... được tâm ý suy xét' (4.1 đảo 'bất cứ điều gì' lên trước) (F07 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.23:3.1",
+      "update": "Đổi 'nói, nói lên hay tuyên thuyết' → 'thuyết, nói ra hay chỉ rõ' (F16 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.23:4.2",
+      "update": "Đổi 'Như vậy, vì nói thế nào làm thế ấy, làm thế nào nói thế ấy,' → 'Như vậy, nói thế nào làm thế ấy, làm thế nào nói thế ấy.' khớp dấu chấm MS (F08 MODIFIED)."
+    },
+    {
+      "seg_id": "an4.23:5.1",
+      "update": "Đổi 'bậc thấy rõ đích thực' → 'bậc chắc chắn thấy rõ' sát aññadatthu daso (F06 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.23:9.3",
+      "update": "Đổi 'Giữa thế gian gồm cả chư Thiên,' → 'Cho thế gian gồm cả chư Thiên,' đúng tặng cách vị lợi đối lập 12.3 (F09 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.23:10.4; an4.25:2.2, 3.2–3.4",
+      "update": "Viết hoa chữ cái đầu 5 dòng kệ thống nhất toàn lô (F14 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.24:5.1, 6.1",
+      "update": "Đổi 'Này các Tỷ-kheo … mà Ta nói:' → 'Này các Tỷ-kheo, bất cứ điều gì … nếu Ta nói:' khớp 4.1 (F15 MODIFIED)."
+    },
+    {
+      "seg_id": "an4.24:8.3–8.4",
+      "update": "Đổi 8.3 → 'Giữa những người tự thu thúc theo ý riêng ấy,' và 8.4 → 'Bậc Như Như chẳng đặt thêm điều gì là thật hay dối.' (F04 ACCEPTED; giải trình phủ định vắt dòng F05)."
+    },
+    {
+      "seg_id": "an4.24:9.2–9.4",
+      "update": "Chỉnh dấu cuối 9.2 thành ',', 9.3 → 'Rằng ‘ta biết, ta thấy, chính là như vậy’;', 9.4 → 'Các bậc Như Lai không hề có sự chấp trước ấy.”' (F03 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.25:1.1–1.2",
+      "update": "Hạ 'Ta' → 'ta' cho maṁ giả định (F02 ACCEPTED), đổi 'lợi ích từ' → 'lợi ích là' (F10 ACCEPTED), đổi 'Mà này các Tỷ-kheo,' → 'Trái lại, này các Tỷ-kheo,' (F11 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.27:2.1",
+      "update": "Đổi 'Với người biết đủ cùng những điều không lỗi lầm,' → 'Với người biết đủ điều không lỗi lầm,' (F12 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.28:1.1, 4.4; an4.29:1.1–4.2",
+      "update": "Đổi 'theo truyền thống' → 'thuộc dòng truyền thừa' đồng bộ cả 8 đoạn AN 4.28–4.29 (F13 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.28:7.2",
+      "update": "Đổi 'Kẻ đã xua tan phiền não, ai ngăn nổi?' → 'Đã xua tan hết thảy, ai ngăn nổi?' (F01 MODIFIED)."
+    }
+  ]
+}

@@ -1,0 +1,315 @@
+{
+  "batch_id": "an8_b18",
+  "phase": "phase5_17",
+  "role": "T2_ADJUDICATOR_CLEAN_CONTEXT",
+  "uids": [
+    "an8.47",
+    "an8.48",
+    "an8.49",
+    "an8.50"
+  ],
+  "sutta_range": "AN 8.47–8.50",
+  "label": "AN 8.47–8.50 Kết trọn Phẩm 5 (Uposathavagga, phần 4/4) (183 đoạn)",
+  "segment_count": 183,
+  "final_sha256": "4e5160194f327876241a00c4fd98a900a49aa7455c889a633377e27a85331001",
+  "gate1_note": "Gate 1 PASS (0 hard errors, 0 warnings; t1_sha256=1e77dcafa4ef2311f3f2a174f0a3a8e36e7b9cc113d63cee9e073b339fbf0782).",
+  "gate1_warnings_adjudicated": [],
+  "gate2_status": "PASS (segments=183, hard_errors=0, warnings=0, sha256=4e5160194f327876241a00c4fd98a900a49aa7455c889a633377e27a85331001)",
+  "r1_total_findings": 15,
+  "decision_counts": {
+    "ACCEPTED": 5,
+    "MODIFIED": 2,
+    "REJECTED": 8
+  },
+  "edited_segments_count": 17,
+  "adjudications": [
+    {
+      "id": "F01",
+      "seg_id": "an8.47:1.3",
+      "severity": "MEDIUM",
+      "category": "syntax",
+      "decision": "ACCEPTED",
+      "rationale": "Lỗi treo bổ ngữ có thật: trong Pāli, ‘ekamantaṁ nisinnaṁ kho visākhaṁ migāramātaraṁ’ đều ở đối cách số ít giống cái, bổ nghĩa cho bà Visākhā chứ không phải Thế Tôn. Cách viết cũ khiến đọc nối từ an8.47:1.2 dễ hiểu nhầm Thế Tôn đang ngồi một bên. Đổi lại theo đúng cấu trúc chuẩn ở an8.48:1.2 và an8.49:1.3 để giải tỏa triệt để sự mơ hồ chủ thể, đồng thời giữ nguyên dấu lược MS ở an8.47:1.2.",
+      "applied_change": "an8.47:1.3: ‘khi đang ngồi một bên, Thế Tôn nói với bà Visākhā, mẹ của Migāra, như sau:’ → ‘Thế Tôn nói với bà Visākhā, mẹ của Migāra, đang ngồi một bên như sau:’"
+    },
+    {
+      "id": "F02",
+      "seg_id": "an8.47:5.1",
+      "severity": "MEDIUM",
+      "category": "lexicon_ambiguity",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên ‘Người vợ hiền cũng chẳng,’ vì dù danh từ ‘sotthi’ (Skt. svasti) có nghĩa từ điển là ‘an lành, phước lành’, trong câu kệ ‘Na cāpi sotthi bhattāraṁ, issāvādena rosaye’ nghĩa đó không khớp ngữ pháp chủ ngữ của ‘rosaye’. Chú giải Manorathapūraṇī (Mp) giảng trực tiếp ‘sotthīti suitthī’ (người nữ/người vợ tốt lành, hiền thiện), khớp hoàn toàn với bản dịch của Bhikkhu Sujato (‘And a good woman never scolds her husband’). Không chèn chú thích nội tuyến vào JSON Bilara thuần; đối chiếu đầy đủ giữa MS ‘sotthi’, chú giải Mp ‘suitthī’, Sujato và tiền lệ an5_b05 (‘sā + itthī’ → ‘Người vợ ấy’) được ghi rõ trong philological_notes.",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "F03",
+      "seg_id": "an8.48:12.1",
+      "severity": "MEDIUM",
+      "category": "lexicon_ambiguity",
+      "decision": "REJECTED",
+      "rationale": "Đồng bộ 100% phán quyết với F02 tại an8.47:5.1 cho cùng câu kệ ‘Na cāpi sotthi bhattāraṁ,’: giữ nguyên ‘Người vợ hiền cũng chẳng,’ theo chú giải Manorathapūraṇī (‘suitthī’) và bản dịch Sujato (‘a good woman’).",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "F04",
+      "seg_id": "an8.47:0.2",
+      "severity": "LOW",
+      "category": "terminology_consistency",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên ‘5. Phẩm Trai Giới’ tại cả 4 tiêu đề phẩm (an8.47:0.2, an8.48:0.2, an8.49:0.2, an8.50:0.2) và ‘Phẩm thứ năm: Phẩm Trai Giới.’ tại an8.50:14.6 theo khóa cứng config.py:8418 và đồng bộ tuyệt đối với chuẩn khóa phase5_16 (an8_b15_final.json, an8_b16_final.json). Trong thân kinh an8.47–an8.50 không xuất hiện từ ‘uposatha’ (các bài an8.41–an8.45 vẫn giữ khóa ‘lễ Bố-tát’ trong chính văn).",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "F05",
+      "seg_id": "an8.47:3.2",
+      "severity": "LOW",
+      "category": "style",
+      "decision": "ACCEPTED",
+      "rationale": "Trong cùng câu có lặp cụm ‘buông xả’ sát nhau (‘muttacāgā’ = ‘rộng rãi buông xả’ và ‘vossaggaratā’ = ‘ưa thích buông xả’). Đổi ‘muttacāgā’ thành ‘rộng rãi xả thí’ giúp phân biệt rạch ròi ba từ gốc trong chuỗi (‘muttacāgā’ = xả thí rộng rãi, ‘vossaggaratā’ = ưa thích buông xả, ‘dānasaṁvibhāgaratā’ = ưa thích bố thí và chia sẻ) mà không lặp từ (tốt hơn cả tiền lệ an8_b17:an8.46:17.2 vốn lặp ‘bố thí’). Áp dụng đồng bộ cả 3 phân đoạn.",
+      "applied_change": "an8.47:3.2, an8.48:9.1, an8.49:10.2: ‘rộng rãi buông xả’ → ‘rộng rãi xả thí’."
+    },
+    {
+      "id": "F06",
+      "seg_id": "an8.47:4.1",
+      "severity": "LOW",
+      "category": "omission_nuance",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận khôi phục tân ngữ ‘naṁ’ (‘nàng’) bị lược nhẹ ở câu 4.1/11.1, đồng thời thay vì để ‘chồng’ ở câu 4.1/11.1 thì hoàn trả ‘bhattāraṁ’ (‘chồng’) về đúng dòng gốc 4.4/11.4 theo trật tự Pāli: ‘Yo naṁ bharati sabbadā,’ → ‘Người luôn nuôi dưỡng nàng,’ và ‘bhattāraṁ nātimaññati.’ → ‘Nàng chẳng khinh mạn chồng.’ Vừa sát cấu trúc 1–1 vừa giữ trọn nhịp ngũ ngôn 5–5 tự nhiên. Áp dụng đồng bộ cả an8.47 và an8.48.",
+      "applied_change": "an8.47:4.1 & an8.48:11.1: ‘Người chồng luôn nuôi dưỡng,’ → ‘Người luôn nuôi dưỡng nàng,’; an8.47:4.4 & an8.48:11.4: ‘Nàng chẳng hề khinh mạn.’ → ‘Nàng chẳng khinh mạn chồng.’"
+    },
+    {
+      "id": "F07",
+      "seg_id": "an8.47:5.3",
+      "severity": "LOW",
+      "category": "clarity",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận gỡ nguy cơ hiểu nhầm sở hữu ở câu ‘Mọi bậc chồng quý trọng,’ (‘bhattu’ thuộc sở hữu cách = của chồng / được chồng quý trọng) bằng ‘Mọi bậc được chồng quý trọng,’. Đồng thời tinh chỉnh nhẹ câu kế 5.4/12.4 (‘paṭipūjeti’): đổi ‘kính thờ’ (hơi nặng sắc thái thờ phụng bàn thờ đối với cha mẹ chồng/Sa-môn đang tại thế) thành ‘tôn kính’, đồng bộ với chuẩn an5_b05 (R1-27: an5.33:10.4) và tránh lặp chữ ‘kính’ với câu 5.3. Áp dụng đồng bộ cả an8.47 và an8.48.",
+      "applied_change": "an8.47:5.3 & an8.48:12.3: ‘Mọi bậc chồng quý trọng,’ → ‘Mọi bậc được chồng quý trọng,’; an8.47:5.4 & an8.48:12.4: ‘Nàng sáng suốt kính thờ.’ → ‘Nàng sáng suốt tôn kính.’"
+    },
+    {
+      "id": "F08",
+      "seg_id": "an8.48:1.1",
+      "severity": "LOW",
+      "category": "redundancy",
+      "decision": "ACCEPTED",
+      "rationale": "‘Bhesakaḷāvana’ đã mang hậu tố ‘-vana’ (rừng), nên ‘trong rừng Bhesakaḷāvana’ bị lặp nghĩa. Rút gọn thành ‘trong rừng Bhesakaḷā’ vừa khử trùng lặp vừa đồng bộ 100% với bản khóa an8_b12_final.json (an8.30:1.1, 2.1, 13.1: ‘trú giữa dân chúng Bhagga, tại núi Susumāragira, trong rừng Bhesakaḷā, tại Vườn Nai.’).",
+      "applied_change": "an8.48:1.1: ‘trong rừng Bhesakaḷāvana’ → ‘trong rừng Bhesakaḷā’."
+    },
+    {
+      "id": "F09",
+      "seg_id": "an8.49:15.3",
+      "severity": "LOW",
+      "category": "omission_nuance",
+      "decision": "ACCEPTED",
+      "rationale": "‘Tampi’ là dạng sandhi của ‘taṁ + api’, mang sắc thái nhấn mạnh/tiếp nối ‘cũng’ (cũng gọi nàng ấy là người có giới). Thêm chữ ‘cũng’ giúp trung thành trọn vẹn với nguyên bản Pāli mà vẫn giữ câu tự nhiên. Áp dụng đồng bộ cả an8.49:15.3 và an8.50:13.3.",
+      "applied_change": "an8.49:15.3 & an8.50:13.3: ‘Nàng ấy được gọi là người có giới,’ → ‘Nàng ấy cũng được gọi là người có giới,’"
+    },
+    {
+      "id": "F10",
+      "seg_id": "an8.47:0.1",
+      "severity": "INFO",
+      "category": "metadata_format",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên ‘Tăng Chi Bộ 8’ trên cả 4 kinh (an8.47:0.1–an8.50:0.1) đúng theo khóa cứng giao việc và khuôn mẫu thống nhất của các lô AN 8 đã khóa (an8_b15, an8_b16, an8_b17).",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "F11",
+      "seg_id": "an8.47:1.1",
+      "severity": "INFO",
+      "category": "style_note",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên chú tên Pāli ‘(Pubbārāma)’ và ‘(Migāramātupāsāda)’ tại an8.47:1.1 và an8.49:1.1 để đồng bộ tuyệt đối với an8_b16_final.json (an8.43:1.1) và tm_matches.json.",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "F12",
+      "seg_id": "an8.48:3.3",
+      "severity": "INFO",
+      "category": "lexicon_nuance",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên ‘bằng chỗ ngồi và nước uống’ vì diễn đạt tự nhiên, rõ nghĩa trong tiếng Việt (đồng bộ an8_b17:an8.46:11.3); sắc thái rộng của ‘udaka’ (có thể gồm cả nước rửa chân và nước uống trong nghi lễ đón khách Ấn Độ cổ) được ghi nhận trong philological_notes.",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "F13",
+      "seg_id": "an8.48:4.1",
+      "severity": "INFO",
+      "category": "style",
+      "decision": "ACCEPTED",
+      "rationale": "Trong bối cảnh quản gia, dệt len và bông vải, từ ‘quán sát’ dễ gợi liên tưởng đến thiền quán (vipassanā). Đổi ‘sự quán sát đúng phương cách’ thành ‘sự suy xét đúng phương cách’ sát nghĩa vận dụng của ‘vīmaṁsā’ trong công việc và đồng bộ sắc thái với các bản song song an5.33:6.2 (‘trí suy xét phương cách thích hợp’) và an8_b17:an8.46:12.1 (‘trí suy xét thích đáng’). Áp dụng đồng bộ cả an8.48:4.1 và an8.49:3.2.",
+      "applied_change": "an8.48:4.1 & an8.49:3.2: ‘sự quán sát đúng phương cách’ → ‘sự suy xét đúng phương cách’."
+    },
+    {
+      "id": "F14",
+      "seg_id": "an8.49:8.3",
+      "severity": "INFO",
+      "category": "omission_nuance",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên khuôn tụng đọc chuẩn ‘‘Thế Tôn ấy là bậc A-la-hán, Chánh Đẳng Giác, Minh Hạnh Túc, Thiện Thệ, Thế Gian Giải, Vô Thượng Điều Ngự Trượng Phu, Thiên Nhân Sư, Phật, Thế Tôn.’’ khớp tuyệt đối với tm_matches.json và đủ 9 ân đức cùng toàn bộ từ khóa khóa cứng.",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "F15",
+      "seg_id": "an8.50:15.4",
+      "severity": "INFO",
+      "category": "uddana_check",
+      "decision": "REJECTED",
+      "rationale": "Xác nhận kiểm chứng đạt, không sửa văn bản: kệ tóm tắt uddāna (an8.50:15.1–15.4) liệt kê đủ 10/10 bài kinh Phẩm 5 (an8.41–an8.50); việc bung ‘Nakulā’ thành ‘Nakulamātā’ giúp tránh nhầm với ‘Nakulapitā’; dòng kết an8.50:15.5 khớp ‘Paṭhamo paṇṇāsako samatto.’ và tm_matches.json.",
+      "applied_change": "Không sửa văn bản."
+    }
+  ],
+  "edits_applied": [
+    {
+      "seg_id": "an8.47:1.3",
+      "finding_id": "F01",
+      "old": "khi đang ngồi một bên, Thế Tôn nói với bà Visākhā, mẹ của Migāra, như sau:",
+      "new": "Thế Tôn nói với bà Visākhā, mẹ của Migāra, đang ngồi một bên như sau:"
+    },
+    {
+      "seg_id": "an8.47:3.2",
+      "finding_id": "F05",
+      "old": "Nàng sống tại gia với tâm thoát khỏi cấu uế của lòng xan tham, rộng rãi buông xả, bàn tay rộng mở, ưa thích buông xả, sẵn sàng đáp ứng lời thỉnh cầu, ưa thích bố thí và chia sẻ.",
+      "new": "Nàng sống tại gia với tâm thoát khỏi cấu uế của lòng xan tham, rộng rãi xả thí, bàn tay rộng mở, ưa thích buông xả, sẵn sàng đáp ứng lời thỉnh cầu, ưa thích bố thí và chia sẻ."
+    },
+    {
+      "seg_id": "an8.47:4.1",
+      "finding_id": "F06",
+      "old": "Người chồng luôn nuôi dưỡng,",
+      "new": "Người luôn nuôi dưỡng nàng,"
+    },
+    {
+      "seg_id": "an8.47:4.4",
+      "finding_id": "F06",
+      "old": "Nàng chẳng hề khinh mạn.",
+      "new": "Nàng chẳng khinh mạn chồng."
+    },
+    {
+      "seg_id": "an8.47:5.3",
+      "finding_id": "F07",
+      "old": "Mọi bậc chồng quý trọng,",
+      "new": "Mọi bậc được chồng quý trọng,"
+    },
+    {
+      "seg_id": "an8.47:5.4",
+      "finding_id": "F07",
+      "old": "Nàng sáng suốt kính thờ.",
+      "new": "Nàng sáng suốt tôn kính."
+    },
+    {
+      "seg_id": "an8.48:1.1",
+      "finding_id": "F08",
+      "old": "Một thời, Thế Tôn trú giữa dân chúng Bhagga, tại núi Susumāragira, trong rừng Bhesakaḷāvana, tại Vườn Nai.",
+      "new": "Một thời, Thế Tôn trú giữa dân chúng Bhagga, tại núi Susumāragira, trong rừng Bhesakaḷā, tại Vườn Nai."
+    },
+    {
+      "seg_id": "an8.48:4.1",
+      "finding_id": "F13",
+      "old": "Phàm những công việc trong nhà của chồng—như len hay bông vải—nàng khéo léo, không biếng nhác, thành tựu sự quán sát đúng phương cách, đủ khả năng tự làm và đủ khả năng sắp đặt công việc.",
+      "new": "Phàm những công việc trong nhà của chồng—như len hay bông vải—nàng khéo léo, không biếng nhác, thành tựu sự suy xét đúng phương cách, đủ khả năng tự làm và đủ khả năng sắp đặt công việc."
+    },
+    {
+      "seg_id": "an8.48:9.1",
+      "finding_id": "F05",
+      "old": "Nàng lại là người có lòng thí xả, sống tại gia với tâm thoát khỏi cấu uế của lòng xan tham, rộng rãi buông xả, bàn tay rộng mở, ưa thích buông xả, sẵn sàng đáp ứng lời thỉnh cầu, ưa thích bố thí và chia sẻ.",
+      "new": "Nàng lại là người có lòng thí xả, sống tại gia với tâm thoát khỏi cấu uế của lòng xan tham, rộng rãi xả thí, bàn tay rộng mở, ưa thích buông xả, sẵn sàng đáp ứng lời thỉnh cầu, ưa thích bố thí và chia sẻ."
+    },
+    {
+      "seg_id": "an8.48:11.1",
+      "finding_id": "F06",
+      "old": "Người chồng luôn nuôi dưỡng,",
+      "new": "Người luôn nuôi dưỡng nàng,"
+    },
+    {
+      "seg_id": "an8.48:11.4",
+      "finding_id": "F06",
+      "old": "Nàng chẳng hề khinh mạn.",
+      "new": "Nàng chẳng khinh mạn chồng."
+    },
+    {
+      "seg_id": "an8.48:12.3",
+      "finding_id": "F07",
+      "old": "Mọi bậc chồng quý trọng,",
+      "new": "Mọi bậc được chồng quý trọng,"
+    },
+    {
+      "seg_id": "an8.48:12.4",
+      "finding_id": "F07",
+      "old": "Nàng sáng suốt kính thờ.",
+      "new": "Nàng sáng suốt tôn kính."
+    },
+    {
+      "seg_id": "an8.49:3.2",
+      "finding_id": "F13",
+      "old": "Ở đây, này Visākhā, phàm những công việc trong nhà của chồng—như len hay bông vải—nàng khéo léo, không biếng nhác, thành tựu sự quán sát đúng phương cách, đủ khả năng tự làm và đủ khả năng sắp đặt công việc.",
+      "new": "Ở đây, này Visākhā, phàm những công việc trong nhà của chồng—như len hay bông vải—nàng khéo léo, không biếng nhác, thành tựu sự suy xét đúng phương cách, đủ khả năng tự làm và đủ khả năng sắp đặt công việc."
+    },
+    {
+      "seg_id": "an8.49:10.2",
+      "finding_id": "F05",
+      "old": "Ở đây, này Visākhā, người nữ sống tại gia với tâm thoát khỏi cấu uế của lòng xan tham, rộng rãi buông xả, bàn tay rộng mở, ưa thích buông xả, sẵn sàng đáp ứng lời thỉnh cầu, ưa thích bố thí và chia sẻ.",
+      "new": "Ở đây, này Visākhā, người nữ sống tại gia với tâm thoát khỏi cấu uế của lòng xan tham, rộng rãi xả thí, bàn tay rộng mở, ưa thích buông xả, sẵn sàng đáp ứng lời thỉnh cầu, ưa thích bố thí và chia sẻ."
+    },
+    {
+      "seg_id": "an8.49:15.3",
+      "finding_id": "F09",
+      "old": "Nàng ấy được gọi là người có giới,",
+      "new": "Nàng ấy cũng được gọi là người có giới,"
+    },
+    {
+      "seg_id": "an8.50:13.3",
+      "finding_id": "F09",
+      "old": "Nàng ấy được gọi là người có giới,",
+      "new": "Nàng ấy cũng được gọi là người có giới,"
+    }
+  ],
+  "philological_notes": [
+    "Khóa cấu trúc Bilara 1–1 & đồng bộ tiêu đề Phẩm 5 (an8.47:0.1–0.3..an8.50:0.1–0.3; F04, F10, F11): Giữ :0.1 = ‘Tăng Chi Bộ 8’, :0.2 = ‘5. Phẩm Trai Giới’ (config.py:8418, khóa phase5_16 an8_b15/b16), an8.50:14.6 = ‘Phẩm thứ năm: Phẩm Trai Giới.’, cùng đủ 4 nhan đề khóa cứng (Kinh Visākhā Thứ Hai, Kinh Nakulamātā, Kinh Đời Này Thứ Nhất, Kinh Đời Này Thứ Hai). Giữ chú tên Pāli ‘(Pubbārāma)’ và ‘(Migāramātupāsāda)’ khớp an8_b16:an8.43:1.1. Đủ 183/183 khóa, ngoặc cong cân bằng tuyệt đối (kép 4/4 diff=0; đơn 3/3 diff=0), 0 ngoặc thẳng/ký tự U+00D0/HTML/từ nối AI, chính tả sinh=11/sanh=0, nhất=2/nhứt=0, Tỷ-kheo=30/Tỳ-kheo=0.",
+    "Sửa lỗi treo bổ ngữ đối cách ‘ekamantaṁ nisinnaṁ’ tại an8.47:1.3 (F01): Trong Pāli MS, cụm ‘ekamantaṁ nisinnaṁ kho visākhaṁ migāramātaraṁ’ đều chia đối cách giống cái số ít bổ nghĩa cho bà Visākhā (người đang ngồi một bên). T2 đổi lại ‘Thế Tôn nói với bà Visākhā, mẹ của Migāra, đang ngồi một bên như sau:’ đồng bộ 100% với an8.48:1.2 và an8.49:1.3, bảo toàn nguyên vẹn dấu lược ‘… (lược)…’ ở an8.47:1.2.",
+    "Đối chiếu đa nguồn cho từ ‘sotthi’ tại an8.47:5.1 và an8.48:12.1 (F02, F03): Trong câu kệ ‘Na cāpi sotthi bhattāraṁ, issāvādena rosaye;’, nguyên bản Mahāsaṅgīti (MS) ghi ‘sotthi’ (nguyên âm ngắn do thi luật). Nếu hiểu máy móc theo nghĩa từ điển danh từ ‘sotthi’ (Skt. svasti = an lành, phước lành) thì câu mất chủ ngữ của ‘rosaye’. Chú giải Manorathapūraṇī (Mp) giảng rõ ‘sotthīti suitthī’ (người nữ/người vợ tốt lành, hiền thiện), phù hợp với bản dịch Bhikkhu Sujato (‘And a good woman never scolds her husband’). Do đó T2 giữ ‘Người vợ hiền cũng chẳng,’ tại cả hai kinh; ghi nhận thêm khác biệt học thuật với tiền lệ an5_b05 (an5.33:10.1, nơi R1/T2 giải thích dạng ghép sandhi ‘sā + itthī’ và dùng ‘Người vợ ấy cũng chẳng,’) để lưu hồ sơ đối chiếu toàn kho.",
+    "Khôi phục trật tự đại từ ‘naṁ’/‘bhattāraṁ’ và làm rõ sở hữu cách ‘bhattu garuno’ (an8.47:4.1–5.4, an8.48:11.1–12.4; F06, F07): Hoàn trả tân ngữ ‘nàng’ (‘naṁ’) về 4.1/11.1 (‘Người luôn nuôi dưỡng nàng,’) và đưa ‘chồng’ (‘bhattāraṁ’) về đúng vị trí gốc 4.4/11.4 (‘Nàng chẳng khinh mạn chồng.’). Chỉnh 5.3/12.3 thành ‘Mọi bậc được chồng quý trọng,’ để khử mơ hồ sở hữu cách ‘bhattu’, và tinh chỉnh 5.4/12.4 ‘paṭipūjeti’ từ ‘kính thờ’ sang ‘tôn kính’ đồng bộ an5_b05 (an5.33:10.4) và tránh lặp chữ ‘kính’ sát câu 5.3.",
+    "Khử lặp ‘buông xả’ trong công thức thí xả (an8.47:3.2, an8.48:9.1, an8.49:10.2; F05): Ba thuật ngữ liền kề được tách sắc thái rành mạch không trùng từ: ‘muttacāgā’ → ‘rộng rãi xả thí’, ‘vossaggaratā’ → ‘ưa thích buông xả’, ‘dānasaṁvibhāgaratā’ → ‘ưa thích bố thí và chia sẻ’.",
+    "Chuẩn hóa địa danh ‘rừng Bhesakaḷā’ & phạm vi từ ‘āsanodakena’ (an8.48:1.1, 3.3; F08, F12): Rút gọn ‘trong rừng Bhesakaḷāvana’ → ‘trong rừng Bhesakaḷā’ để khử lặp hậu tố ‘-vana’ và khớp 100% với bản khóa an8_b12_final.json (an8.30:1.1, 2.1, 13.1). Giữ ‘bằng chỗ ngồi và nước uống’ cho ‘āsanodakena’ vì tự nhiên trong tiếng Việt (lưu ý ‘udaka’ trong tập tục đón khách Ấn Độ cổ bao gồm cả nước rửa chân và nước uống).",
+    "Hiệu chỉnh sắc thái ‘vīmaṁsā’ và giữ nguyên công thức 9 ân đức Phật (an8.48:4.1, an8.49:3.2, 8.3; F13, F14): Đổi ‘sự quán sát đúng phương cách’ → ‘sự suy xét đúng phương cách’ để tránh gợi nhầm thiền quán (vipassanā) và đồng bộ sắc thái với an5.33:6.2 và an8_b17:an8.46:12.1. Giữ nguyên văn 9 ân đức Phật tại an8.49:8.3 theo tm_matches.json (lược nhẹ ‘itipi’ theo thói quen tụng đọc kinh điển Việt ngữ).",
+    "Bảo toàn biến cách nhấn mạnh ‘Tampi’ (‘taṁ + api’) và cấu trúc song hành ‘dị bản’ MS (an8.48:6.1, an8.49:6.2, 15.3, an8.50:13.3; F09): Bổ sung ‘cũng’ tại an8.49:15.3 và an8.50:13.3 (‘Nàng ấy cũng được gọi là người có giới,’) bám sát ‘Tampi’ trong MS. Xác nhận 2/2 vị trí ‘rajataṁ vā jātarūpaṁ vā’ đều dịch đúng ‘bạc hay vàng’ (MS có thêm ‘rajataṁ vā’ so với an8.46:14.1), 4 phẩm hạnh tự thân (‘adhuttī athenī asoṇḍī avināsikā’) không bị đảo chủ ngữ như HTMC, và ‘sotthānaṁ samparāyikaṁ’ (an8.49:14.4, an8.50:12.4) dịch chuẩn ‘Đưa đến an lành ở đời sau.’.",
+    "Bảo toàn 14/14 peyyāla MS, khôi phục trọn bộ uddāna 10 bài Phẩm 5 & kết Paṇṇāsaka 1 (an8.50:14.5–15.5; F15): Cả 14 phân đoạn có ‘…pe…’ trong MS đều bảo toàn 1–1 bằng ‘… (lược)…’ / ‘… (lược).’, cả 11/11 dấu gạch ngang dài ‘—’ khớp đúng 1–1 MS. Phục hồi đầy đủ 4 dòng uddāna (Lược Giảng, Rộng Giảng, Visākhā, Vāseṭṭha, Bojjhā, Anuruddha, Visākhā [Thứ Hai], Nakulamātā [bung rõ từ ‘Nakulā’], hai kinh Đời Này) và dòng kết ‘Phần năm mươi kinh thứ nhất kết thúc.’ (‘Paṭhamo paṇṇāsako samatto.’)."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an8.47:1.3",
+      "update": "Sửa lỗi treo bổ ngữ đối cách ‘ekamantaṁ nisinnaṁ’ (F01): đổi thành ‘Thế Tôn nói với bà Visākhā, mẹ của Migāra, đang ngồi một bên như sau:’, đồng bộ an8.48:1.2 và an8.49:1.3."
+    },
+    {
+      "seg_id": "an8.47:3.2, an8.48:9.1, an8.49:10.2",
+      "update": "Khử lặp ‘buông xả’ (F05): đổi ‘muttacāgā’ từ ‘rộng rãi buông xả’ → ‘rộng rãi xả thí’, giữ ‘vossaggaratā’ = ‘ưa thích buông xả’ và ‘dānasaṁvibhāgaratā’ = ‘ưa thích bố thí và chia sẻ’."
+    },
+    {
+      "seg_id": "an8.47:4.1, 4.4, an8.48:11.1, 11.4",
+      "update": "Khôi phục vị trí gốc của ‘naṁ’ và ‘bhattāraṁ’ (F06): 4.1/11.1 ‘Người luôn nuôi dưỡng nàng,’; 4.4/11.4 ‘Nàng chẳng khinh mạn chồng.’."
+    },
+    {
+      "seg_id": "an8.47:5.1, an8.48:12.1",
+      "update": "Bác bỏ sửa đổi F02/F03: giữ nguyên ‘Người vợ hiền cũng chẳng,’ dựa trên chú giải Manorathapūraṇī (‘sotthīti suitthī’) và bản dịch Sujato (‘a good woman’); ghi nhận đối chiếu với tiền lệ an5_b05 (‘sā + itthī’ → ‘Người vợ ấy’)."
+    },
+    {
+      "seg_id": "an8.47:5.3, 5.4, an8.48:12.3, 12.4",
+      "update": "Gỡ mơ hồ sở hữu cách ‘bhattu garuno’ và đồng bộ ‘paṭipūjeti’ (F07): 5.3/12.3 ‘Mọi bậc được chồng quý trọng,’; 5.4/12.4 ‘Nàng sáng suốt tôn kính.’ (tránh ‘kính thờ’)."
+    },
+    {
+      "seg_id": "an8.48:1.1",
+      "update": "Khử lặp nghĩa hậu tố ‘-vana’ (F08): ‘trong rừng Bhesakaḷāvana’ → ‘trong rừng Bhesakaḷā’, đồng bộ an8_b12_final.json (an8.30:1.1)."
+    },
+    {
+      "seg_id": "an8.48:4.1, an8.49:3.2",
+      "update": "Tinh chỉnh sắc thái ‘vīmaṁsā’ (F13): ‘sự quán sát đúng phương cách’ → ‘sự suy xét đúng phương cách’, đồng bộ an5.33:6.2 và an8_b17:an8.46:12.1."
+    },
+    {
+      "seg_id": "an8.49:15.3, an8.50:13.3",
+      "update": "Khôi phục sắc thái nhấn mạnh ‘-pi’ trong ‘Tampi’ (F09): ‘Nàng ấy được gọi là người có giới,’ → ‘Nàng ấy cũng được gọi là người có giới,’."
+    },
+    {
+      "seg_id": "an8.47:0.1, 0.2, 1.1, an8.48:3.3, an8.49:8.3, an8.50:15.4",
+      "update": "Bác bỏ chỉnh sửa văn bản F04, F10, F11, F12, F14, F15: giữ ‘Tăng Chi Bộ 8’, ‘5. Phẩm Trai Giới’ (khóa phase5_16), chú Pāli ‘(Pubbārāma)’/‘(Migāramātupāsāda)’, ‘nước uống’, khuôn 9 ân đức Phật theo TM, và ‘Nakulamātā’ trong uddāna."
+    }
+  ]
+}

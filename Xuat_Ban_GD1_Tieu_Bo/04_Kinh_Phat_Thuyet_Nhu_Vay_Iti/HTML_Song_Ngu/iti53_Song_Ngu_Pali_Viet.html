@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iti 53 — Kinh Ba Thọ Thứ Hai (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Iti 53 · Kinh Ba Thọ Thứ Hai</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti52_Song_Ngu_Pali_Viet.html">&larr; Iti 52</a> · <a class="nav-link" href="iti54_Song_Ngu_Pali_Viet.html">Iti 54 &rarr;</a></div>
+    <h1 class="doc-title">Iti 53 — Kinh Ba Thọ Thứ Hai</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Dutiyavedanāsutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Phật Thuyết Như Vậy (Itivuttaka) — Chương Ba Pháp (Tikanipāta) — Phẩm Thứ Nhất (Paṭhamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 25 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-iti53:0.1"><div class="vi-line"><span class="seg-id">iti53:0.1</span> Kinh Phật Thuyết Như Vậy 53</div><div class="pali-line">Itivuttaka 53</div></div><div class="seg seg-para" id="seg-iti53:0.2"><div class="vi-line"><span class="seg-id">iti53:0.2</span> Chương Ba Pháp</div><div class="pali-line">Tikanipāta</div></div><div class="seg seg-para" id="seg-iti53:0.3"><div class="vi-line"><span class="seg-id">iti53:0.3</span> Phẩm Thứ Nhất</div><div class="pali-line">Paṭhamavagga</div></div><div class="seg seg-h1" id="seg-iti53:0.4"><div class="vi-line"><span class="seg-id">iti53:0.4</span> Kinh Ba Thọ Thứ Hai</div><div class="pali-line">Dutiyavedanāsutta</div></div><div class="seg seg-para" id="seg-iti53:1.1"><div class="vi-line"><span class="seg-id">iti53:1.1</span> Điều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, tôi đã nghe như vậy:</div><div class="pali-line">Vuttañhetaṁ bhagavatā vuttamarahatāti me sutaṁ:</div></div><div class="seg seg-para" id="seg-iti53:2.1"><div class="vi-line"><span class="seg-id">iti53:2.1</span> “Này các Tỷ-kheo, có ba cảm thọ này.</div><div class="pali-line">“Tisso imā, bhikkhave, vedanā.</div></div><div class="seg seg-para" id="seg-iti53:2.2"><div class="vi-line"><span class="seg-id">iti53:2.2</span> Thế nào là ba?</div><div class="pali-line">Katamā tisso?</div></div><div class="seg seg-para" id="seg-iti53:2.3"><div class="vi-line"><span class="seg-id">iti53:2.3</span> Lạc thọ, khổ thọ, bất khổ bất lạc thọ.</div><div class="pali-line">Sukhā vedanā, dukkhā vedanā, adukkhamasukhā vedanā.</div></div><div class="seg seg-para" id="seg-iti53:2.4"><div class="vi-line"><span class="seg-id">iti53:2.4</span> Này các Tỷ-kheo, lạc thọ cần phải được thấy là khổ;</div><div class="pali-line">Sukhā, bhikkhave, vedanā dukkhato daṭṭhabbā;</div></div><div class="seg seg-para" id="seg-iti53:2.5"><div class="vi-line"><span class="seg-id">iti53:2.5</span> khổ thọ cần phải được thấy là mũi tên;</div><div class="pali-line">dukkhā vedanā sallato daṭṭhabbā;</div></div><div class="seg seg-para" id="seg-iti53:2.6"><div class="vi-line"><span class="seg-id">iti53:2.6</span> bất khổ bất lạc thọ cần phải được thấy là vô thường.</div><div class="pali-line">adukkhamasukhā vedanā aniccato daṭṭhabbā.</div></div><div class="seg seg-para" id="seg-iti53:2.7"><div class="vi-line"><span class="seg-id">iti53:2.7</span> Khi nào, này các Tỷ-kheo, vị Tỷ-kheo đã thấy lạc thọ là khổ, đã thấy khổ thọ là mũi tên, đã thấy bất khổ bất lạc thọ là vô thường;</div><div class="pali-line">Yato kho, bhikkhave, bhikkhuno sukhā vedanā dukkhato diṭṭhā hoti, dukkhā vedanā sallato diṭṭhā hoti, adukkhamasukhā vedanā aniccato diṭṭhā hoti;</div><div class="diff-note"><strong>Đối chiếu (iti53:2.7):</strong> Đối chiếu HT. Thích Minh Châu: Vì rằng này các Tỷ-kheo, Tỷ-kheo đã xem lạc thọ như là khổ... — Pāli &#x27;Yato kho&#x27; trong ngữ cảnh này là mệnh đề thời gian-điều kiện (&#x27;Khi nào... thì vị ấy được gọi là...&#x27;) và &#x27;diṭṭhā hoti&#x27; tương ứng chặt với &#x27;daṭṭhabbā&#x27; (thấy là).</div></div><div class="seg seg-para" id="seg-iti53:2.8"><div class="vi-line"><span class="seg-id">iti53:2.8</span> này các Tỷ-kheo, vị ấy được gọi là ‘vị Tỷ-kheo bậc Thánh, thấy chân chánh, đã chặt đứt khát ái, đã tháo gỡ kiết sử, do chân chánh thấu triệt ngã mạn mà đã đoạn tận khổ đau’.”</div><div class="pali-line">ayaṁ vuccati, bhikkhave, ‘bhikkhu ariyo, sammaddaso, acchecchi taṇhaṁ, vivattayi saṁyojanaṁ, sammā mānābhisamayā antamakāsi dukkhassā’”ti.</div><div class="phil-note"><strong>Ngữ văn học (iti53:2.8):</strong> Chuỗi công thức chứng quả A-la-hán chuẩn Nikāya: acchecchi (quá khứ bất định của ā-chindati = đã chặt đứt), vivattayi (quá khứ bất định sai khiến của vi-vattati = đã lăn ngược/tháo gỡ kiết sử), và sammā mānābhisamayā (do chân chánh thấu triệt/minh sát xuyên thấu ngã mạn; abhisamaya là sự thấu triệt, phân biệt rạch ròi với abhiññā &#x27;thắng trí&#x27; xuất hiện ở iti53:4.3).</div><div class="diff-note"><strong>Đối chiếu (iti53:2.8):</strong> Đối chiếu HT. Thích Minh Châu: Tỷ-kheo này gọi là bậc Thánh đã chơn chánh thấy, đã chặt đứt ái, đã giải toả kiết sử đã chơn chánh thắng tri mạn, đã đoạn tận khổ đau. — Chuẩn hóa chính tả &#x27;chân chánh&#x27; (thay &#x27;chơn chánh&#x27;), giữ ngoặc đơn cong lồng đúng Pāli, và dịch sát &#x27;mānābhisamayā&#x27; (thấu triệt ngã mạn) thay vì &#x27;thắng tri&#x27; (vốn thuộc abhiññā).</div></div><div class="seg seg-para" id="seg-iti53:2.9"><div class="vi-line"><span class="seg-id">iti53:2.9</span> Thế Tôn đã nói lên ý nghĩa này.</div><div class="pali-line">Etamatthaṁ bhagavā avoca.</div></div><div class="seg seg-para" id="seg-iti53:2.10"><div class="vi-line"><span class="seg-id">iti53:2.10</span> Tại đây, điều này được nói đến như sau:</div><div class="pali-line">Tatthetaṁ iti vuccati:</div></div><div class="seg seg-verse" id="seg-iti53:3.1"><div class="vi-line"><span class="seg-id">iti53:3.1</span> “Ai thấy lạc là khổ,</div><div class="pali-line">“Yo sukhaṁ dukkhato adda,</div></div><div class="seg seg-verse" id="seg-iti53:3.2"><div class="vi-line"><span class="seg-id">iti53:3.2</span> Thấy khổ là mũi tên;</div><div class="pali-line">Dukkhamaddakkhi sallato;</div></div><div class="seg seg-verse" id="seg-iti53:3.3"><div class="vi-line"><span class="seg-id">iti53:3.3</span> Bất khổ bất lạc vốn an tịnh,</div><div class="pali-line">Adukkhamasukhaṁ santaṁ,</div><div class="diff-note"><strong>Đối chiếu (iti53:3.3):</strong> Đối chiếu HT. Thích Minh Châu: Thấy bất khổ bất lạc — Đồng bộ diff_notes sau phán quyết T2 (bỏ dấu phẩy gây hiểu nhầm tách santaṁ khỏi adukkhamasukhaṁ).</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti53:3.4"><div class="vi-line"><span class="seg-id">iti53:3.4</span> Cũng thấy là vô thường.</div><div class="pali-line">Adakkhi naṁ aniccato.</div></div><div class="seg seg-verse" id="seg-iti53:4.1"><div class="vi-line"><span class="seg-id">iti53:4.1</span> Vị Tỷ-kheo ấy thật thấy chân chánh,</div><div class="pali-line">Sa ve sammaddaso bhikkhu,</div></div><div class="seg seg-verse" id="seg-iti53:4.2"><div class="vi-line"><span class="seg-id">iti53:4.2</span> Nhờ đó được giải thoát nơi chúng;</div><div class="pali-line">yato tattha vimuccati;</div><div class="diff-note"><strong>Đối chiếu (iti53:4.2):</strong> Ghi chú đối chiếu: Bổ sung cập nhật sắc thái nhân quả yato và thì hiện tại vimuccati.</div></div><div class="seg seg-verse" id="seg-iti53:4.3"><div class="vi-line"><span class="seg-id">iti53:4.3</span> Viên mãn thắng trí, bậc an tịnh,</div><div class="pali-line">Abhiññāvosito santo,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti53:4.4"><div class="vi-line"><span class="seg-id">iti53:4.4</span> Chính là bậc ẩn sĩ vượt mọi ách trói.”</div><div class="pali-line">sa ve yogātigo munī”ti.</div></div><div class="seg seg-para" id="seg-iti53:5.1"><div class="vi-line"><span class="seg-id">iti53:5.1</span> Ý nghĩa này cũng được Thế Tôn nói đến, tôi đã nghe như vậy.</div><div class="pali-line">Ayampi attho vutto bhagavatā, iti me sutanti.</div></div><div class="seg seg-para" id="seg-iti53:5.2"><div class="vi-line"><span class="seg-id">iti53:5.2</span> Bài thứ tư.</div><div class="pali-line">Catutthaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti52_Song_Ngu_Pali_Viet.html">&larr; Iti 52</a> · <a class="nav-link" href="iti54_Song_Ngu_Pali_Viet.html">Iti 54 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>Kinh 53. Phật Thuyết Như Vậy (53) — Dutiyavedanāsutta</h2><p>- **Mã kinh:** `ITI 53` (*Dutiyavedanāsutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Phật Thuyết Như Vậy (Itivuttaka)<br>- **Phẩm / Chương:** Chương Ba - Ba Pháp · Phẩm I<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [ITI 53 — *Dutiyavedanāsutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/04_Kinh_Phat_Thuyet_Nhu_Vay_iti/iti53_Dutiyavedanasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/iti53](https://suttacentral.net/iti53)</p><p>---</p><p>Ðiều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến và tôi đã được nghe:</p><p>Này các Tỷ-kheo, có ba cảm thọ này. Thế nào là ba? Lạc thọ, khổ thọ, bất khổ bất lạc thọ. Này các Tỷ-kheo, lạc thọ cần phải được xem như là khổ. Khổ thọ cần phải được xem như là mũi tên. Bất khổ bất lạc thọ cần phải được xem như là vô thường. Vì rằng này các Tỷ-kheo, Tỷ-kheo đã xem lạc thọ như là khổ, đã xem khổ thọ như là mũi tên, đã xem bất khổ bất lạc thọ như là vô thường, này các Tỷ-kheo, Tỷ-kheo này gọi là bậc Thánh đã chơn chánh thấy, đã chặt đứt ái, đã giải toả kiết sử đã chơn chánh thắng tri mạn, đã đoạn tận khổ đau.</p><p>Thế Tôn đã nói lên ý nghĩa này. Ở đây, điều này được nói đến.</p><p>&gt; Ai thấy lạc là khổ,<br>&gt; Thấy khổ là mũi tên,<br>&gt; Thấy bất khổ bất lạc<br>&gt; Thọ ấy là vô thường,<br>&gt; Tỷ-kheo ấy thật sự<br>&gt; Ðã thấy thật chơn chánh,<br>&gt; Chính tại ở nơi đây,<br>&gt; Từ đấy được giải thoát.<br>&gt; Thành tựu được thắng trí,<br>&gt; Bậc ẩn sĩ an tịnh<br>&gt; Chắc chắn đã vượt qua<br>&gt; Các ách nạn trói buộc.</p><p>Ý nghĩa này được Thế Tôn nói đến và tôi đã được nghe.</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb14-ptnv2.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb14-ptnv2.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

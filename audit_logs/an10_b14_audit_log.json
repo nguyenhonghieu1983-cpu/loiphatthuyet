@@ -1,0 +1,530 @@
+{
+  "batch_id": "an10_b14",
+  "phase": "phase5_19",
+  "role": "T2_ADJUDICATOR_CLEAN_CONTEXT",
+  "uids": [
+    "an10.55",
+    "an10.56",
+    "an10.57",
+    "an10.58",
+    "an10.59",
+    "an10.60"
+  ],
+  "sutta_range": "an10.55..an10.60",
+  "label": "AN 10.55–10.60 Kết trọn Phẩm 6 (Sacittavagga) 2/2 (161 đoạn)",
+  "segment_count": 161,
+  "t1_sha256": "32332a34d78f6f80567bea0cac638adc102ad9c45a40166fdebfc07679ecd0ac",
+  "final_sha256": "e342367ed061a34d53dc2b707f2565a9e118aa63b6e0a790f810ebe1fd2dfdfa",
+  "gate1_note": "Gate 1 PASS (hard_errors=0, warnings=1, t1_sha256=32332a34d78f6f80567bea0cac638adc102ad9c45a40166fdebfc07679ecd0ac); 1 cảnh báo mềm NEGATION_REVIEW tại an10.58:1.3 đã được giải tỏa ngữ pháp trong gate1_warning_resolutions.",
+  "gate1_warning_resolutions": [
+    {
+      "check": "NEGATION_REVIEW",
+      "seg_id": "an10.58:1.3",
+      "resolution": "FALSE_POSITIVE_DISMISSED",
+      "rationale": "Trong 'Bhagavaṁmūlakā no, bhante, dhammā', từ 'no' không phải tiểu từ phủ định mà là đại từ nhân xưng ngôi thứ nhất số nhiều thể rút gọn (sở hữu/tặng/đối cách của mayaṁ = 'của chúng con'), đã được dịch đầy đủ và chuẩn xác là 'các pháp của chúng con'. Bộ regex PALI_NEG_RE bắt nhầm từ đồng hình 'no'."
+    }
+  ],
+  "r1_total_findings": 27,
+  "decision_counts": {
+    "ACCEPTED": 25,
+    "MODIFIED": 1,
+    "REJECTED": 1
+  },
+  "edited_segments_count": 21,
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "key": "an10.60:7.4",
+      "severity": "M",
+      "category": "accuracy_semantics",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận hướng khôi phục nghĩa tác nhân bạo lực/cố ý của opakkamikā (dict_lookup: 'caused by an act of violence'; khác hẳn 'bất ngờ'). Tuy nhiên tinh chỉnh thành 'các bệnh do tác động bạo lực' (lược 'từ bên ngoài' vì Pāli không có bāhira; trong MN 101 opakkamikā còn chỉ khổ thọ do tự hành xác ép xác).",
+      "applied_change": "an10.60:7.4: 'các bệnh do tác động bất ngờ,' → 'các bệnh do tác động bạo lực,'."
+    },
+    {
+      "id": "R1-02",
+      "key": "an10.60:7.4",
+      "severity": "L",
+      "category": "terminology_medical",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: kilāso là bệnh da đốm trắng/phong trắng (từ điển đối chiếu: 'a kind of leprosy'; phân biệt với kuṭṭha = phong cùi và khác bệnh chàm/eczema), dịch chuẩn 'bệnh bạch biến'.",
+      "applied_change": "an10.60:7.4: 'bệnh chàm,' → 'bệnh bạch biến,'."
+    },
+    {
+      "id": "R1-03",
+      "key": "an10.59:1.2, an10.59:2.1",
+      "severity": "L",
+      "category": "accuracy_addition",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: hợp thể yathāpabbajjāparicita không có nava hay paṭhama; lược 'mới' để bám sát nguyên bản Pāli và tránh thu hẹp nghĩa theo hướng chú giải.",
+      "applied_change": "an10.59:1.2, an10.59:2.1: 'như khi mới xuất gia' → 'như khi xuất gia'."
+    },
+    {
+      "id": "R1-04",
+      "key": "an10.59:1.2, an10.59:2.1",
+      "severity": "L",
+      "category": "accuracy_tense",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: uppannā là quá khứ phân từ ('đã sinh khởi'), sửa cho đúng thì ngữ pháp và đồng bộ với uppannaṁ = 'đã sinh khởi' tại an10.60:8.2.",
+      "applied_change": "an10.59:1.2, an10.59:2.1: 'khi sinh khởi' → 'đã sinh khởi'."
+    },
+    {
+      "id": "R1-05",
+      "key": "an10.59:1.3, an10.59:2.1",
+      "severity": "L",
+      "category": "style_semantics",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: 'điều thăng bằng và không thăng bằng' mang sắc thái cơ học; sửa thành 'điều ngay thẳng và lệch lạc của thế giới' sát nghĩa đạo đức-nhận thức của samañca visamañca (PED/Mp).",
+      "applied_change": "an10.59:1.3, an10.59:2.1: 'điều thăng bằng và không thăng bằng của thế giới' → 'điều ngay thẳng và lệch lạc của thế giới'."
+    },
+    {
+      "id": "R1-06",
+      "key": "an10.58:1.2, an10.58:3.3, an10.58:3.5",
+      "severity": "L",
+      "category": "consistency_pronoun",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: thống nhất xưng hô ngôi hai số nhiều 'các vị' trong toàn lô (an10.55:6.2, an10.58:1.2, 3.3, 3.5, an10.59:1.1, 1.4), đồng thời khớp tuyệt đối lô liền trước an10_b13 (an10.51–54). Riêng lời Thế Tôn nói riêng với Tôn giả Ānanda ở an10.60 vẫn giữ 'ông'.",
+      "applied_change": "an10.58:1.2, 3.3, 3.5: 'các ông' → 'các vị'."
+    },
+    {
+      "id": "R1-07",
+      "key": "an10.58:1.3",
+      "severity": "L",
+      "category": "consistency_terminology",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: giữ trọn mạch điệp từ 'cội gốc' cho mūlaka xuyên suốt an10.58:0.3, 1.2, 1.3, 3.2, 3.4.",
+      "applied_change": "an10.58:1.3: 'lấy Thế Tôn làm gốc rễ,' → 'lấy Thế Tôn làm cội gốc,'."
+    },
+    {
+      "id": "R1-08",
+      "key": "an10.58:3.5",
+      "severity": "L",
+      "category": "consistency_tone",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: 'Được hỏi như vậy' giữ sắc thái trung tính trang nghiêm trong vấn đáp giáo pháp, khớp an10.58:3.3; kết hợp đồng bộ 'các vị' (R1-06) và lược 'cho' sau 'trả lời' cho đối xứng với an10.58:1.2, 3.3.",
+      "applied_change": "an10.58:3.5: 'Khi bị hỏi như vậy, này các Tỷ-kheo, các ông hãy trả lời cho các du sĩ ngoại đạo ấy như vậy.”' → 'Được hỏi như vậy, này các Tỷ-kheo, các vị hãy trả lời các du sĩ ngoại đạo ấy như vậy.”'."
+    },
+    {
+      "id": "R1-09",
+      "key": "an10.60:13.16, an10.60:13.17, an10.60:13.18, an10.60:13.19",
+      "severity": "L",
+      "category": "consistency_terminology",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: thống nhất hậu tố -ānupassī thành 'Tùy quán' trên cả 8 vị trí trong an10.60 (4.4, 5.4, 6.4, 7.5 và 13.16–13.19), phân biệt rõ với quán sát thông thường.",
+      "applied_change": "an10.60:13.16–13.19: 'Quán' → 'Tùy quán' (kết hợp R1-10 tại 13.18)."
+    },
+    {
+      "id": "R1-10",
+      "key": "an10.60:13.18",
+      "severity": "L",
+      "category": "consistency_terminology",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: khôi phục trọn vẹn 'đoạn diệt' cho nirodha tại an10.60:13.18 để đồng bộ tuyệt đối với 7 vị trí khác trong lô (56:1.3, 59:1.3, 2.1, 60:3.2, 10.1, 10.3, 10.4) và TM chuẩn.",
+      "applied_change": "an10.60:13.18: 'Quán diệt …' → 'Tùy quán đoạn diệt …'."
+    },
+    {
+      "id": "R1-11",
+      "key": "an10.60:13.2",
+      "severity": "L",
+      "category": "accuracy_addition",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: nguyên bản Pāli chỉ ghi parimukhaṁ satiṁ upaṭṭhapetvā (không có sammā-); lược 'chánh' để trung thành tuyệt đối với Pāli MS, khớp an10.60:13.3 ('Chính với niệm'), an10.55:8.1–9.4 và đa số bản TM chuẩn ('an trú niệm trước mặt').",
+      "applied_change": "an10.60:13.2: 'thiết lập chánh niệm trước mặt.' → 'thiết lập niệm trước mặt.'."
+    },
+    {
+      "id": "R1-12",
+      "key": "an10.55:7.2",
+      "severity": "L",
+      "category": "orthography",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: sửa phương ngữ/chính tả cũ 'tánh' → 'tính' theo chính tả toàn dân hiện đại và khớp hoàn toàn lô an10_b13 (an10.51–54: 'có tính ưa trang điểm').",
+      "applied_change": "an10.55:7.2: 'tánh ưa trang điểm,' → 'tính ưa trang điểm,'."
+    },
+    {
+      "id": "R1-13",
+      "key": "an10.60:6.2",
+      "severity": "L",
+      "category": "orthography",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: sửa chính tả cũ 'đầy dẫy' → 'đầy rẫy' theo chuẩn chính tả toàn dân hiện đại.",
+      "applied_change": "an10.60:6.2: 'đầy dẫy nhiều thứ bất tịnh:' → 'đầy rẫy nhiều thứ bất tịnh:'."
+    },
+    {
+      "id": "R1-14",
+      "key": "an10.55:7.6",
+      "severity": "L",
+      "category": "terminology_precision",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: chuyển 'pháp hỷ' → 'sự hân hoan trong pháp' để tách biệt pāmojja (căn √mud, khớp 'Làm hân hoan tâm' của abhippamodayaṁ ở an10.60:13.13 và TM chuẩn) khỏi pīti ('hỷ' ở an10.60:13.8) và khỏi attamano ('hoan hỷ' ở an10.55:7.3).",
+      "applied_change": "an10.55:7.6: 'pháp hỷ nơi nội tâm' → 'sự hân hoan trong pháp nơi nội tâm'."
+    },
+    {
+      "id": "R1-15",
+      "key": "an10.55:2.4",
+      "severity": "L",
+      "category": "consistency_terminology",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: đồng bộ cụm etassa bhāsitassa thành 'lời thuyết này' khớp an10.55:2.5 và an10.58:1.3.",
+      "applied_change": "an10.55:2.4: 'lời nói này.' → 'lời thuyết này.'."
+    },
+    {
+      "id": "R1-16",
+      "key": "an10.55:4.2, an10.55:5.2",
+      "severity": "L",
+      "category": "accuracy_consistency",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: lược 'từng' không có trong aviññāta ở cả 4.2 và 5.2; đồng thời thống nhất cặp chủ động 'không nghe'/'nghe' cho na suṇāti / suṇāti.",
+      "applied_change": "an10.55:4.2: 'điều chưa từng biết rõ' → 'điều chưa biết rõ'; an10.55:5.2: 'được nghe' → 'nghe' và 'điều chưa từng biết rõ' → 'điều chưa biết rõ'."
+    },
+    {
+      "id": "R1-17",
+      "key": "an10.55:9.1",
+      "severity": "L",
+      "category": "accuracy_addition",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: Pāli ekacce kusale dhamme attani samanupassati không có ime; lược 'này' cho sát gốc và cân đối với vế sau.",
+      "applied_change": "an10.55:9.1: 'một số thiện pháp này nơi chính mình' → 'một số thiện pháp nơi chính mình'."
+    },
+    {
+      "id": "R1-18",
+      "key": "an10.55:7.3",
+      "severity": "L",
+      "category": "consistency_pronoun",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: đổi 'vị ấy' → 'người ấy' trong ví dụ thế gian nam/nữ trẻ soi gương, đồng bộ với an10.55:8.3, 9.3.",
+      "applied_change": "an10.55:7.3: 'thì do đó vị ấy hoan hỷ, mãn nguyện:' → 'thì do đó người ấy hoan hỷ, mãn nguyện:'."
+    },
+    {
+      "id": "R1-19",
+      "key": "an10.58:1.2",
+      "severity": "L",
+      "category": "punctuation",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: ngắt câu sau dấu chấm hỏi trong ngoặc kép để câu văn tiếng Việt tự nhiên, sạch dấu câu và đồng bộ an10.58:3.2–3.3.",
+      "applied_change": "an10.58:1.2: 'làm cứu cánh?’, được hỏi như vậy,' → 'làm cứu cánh?’ Được hỏi như vậy,'."
+    },
+    {
+      "id": "R1-20",
+      "key": "an10.58:1.1, an10.58:3.1",
+      "severity": "I",
+      "category": "style_register",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ để giữ nguyên 100% công thức TM đã nghiệm thu cho 'Sace, bhikkhave, aññatitthiyā paribbājakā evaṁ puccheyyuṁ:' (cả 2/2 mục khớp trong canonical_tm.json đều dùng 'hỏi như vầy:'), hòa hợp với khẩu khí kinh điển truyền thống của dự án.",
+      "applied_change": "Giữ nguyên 'hỏi như vầy:' tại an10.58:1.1 và an10.58:3.1."
+    },
+    {
+      "id": "R1-21",
+      "key": "an10.60:13.13, an10.60:13.14, an10.60:13.15, an10.60:13.16, an10.60:13.17, an10.60:13.18",
+      "severity": "I",
+      "category": "formatting_abbreviation",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận ghi nhận: giữ đúng dấu '…' tương ứng chỗ lược '…pe…' của nguyên bản MS tại 6 bước an10.60:13.13–13.18, không tự ý bù chữ hay thêm ngoặc/dấu chấm ngoài MS.",
+      "applied_change": "Giữ nguyên an10.60:13.13–13.18."
+    },
+    {
+      "id": "R1-22",
+      "key": "an10.60:7.4",
+      "severity": "I",
+      "category": "philology_note",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận ghi nhận: gộp lohitaṁ pittaṁ thành 'bệnh huyết đảm' (lohitapitta, 49 mục VI ứng 50 đơn vị token Pāli), giữ 'bệnh lở da' cho từ hiếm nakhasā (dị bản rakhasā) và giữ 'các thể dịch rối loạn kết hợp' cho sannipātikā; ghi rõ trong philological_notes.",
+      "applied_change": "Giữ nguyên phần tương ứng trong an10.60:7.4."
+    },
+    {
+      "id": "R1-23",
+      "key": "an10.60:1.1",
+      "severity": "I",
+      "category": "proper_noun",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận ghi nhận: Anāthapiṇḍika giữ nguyên dấu phụ Pāli, còn Sāvatthī ('Xá-vệ') và Jetavana ('Kỳ Viên') theo bảng tên quen thuộc, tuân thủ đúng quy tắc (1)–(2) của Hiến pháp v1.1.0-LOCKED.",
+      "applied_change": "Giữ nguyên an10.60:1.1."
+    },
+    {
+      "id": "R1-24",
+      "key": "an10.60:5.3",
+      "severity": "I",
+      "category": "textual_variant",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận ghi nhận: dị dạng số nhiều kāyā anattā trong MS được chuyển dịch tự nhiên thành 'thân là vô ngã', khớp đối xứng 12 xứ nội và ngoại.",
+      "applied_change": "Giữ nguyên an10.60:5.3."
+    },
+    {
+      "id": "R1-25",
+      "key": "an10.60:16.1, an10.60:16.2, an10.60:16.3, an10.60:16.4",
+      "severity": "I",
+      "category": "uddana_verification",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận ghi nhận: kệ tóm tắt uddāna bảo toàn trọn đủ 10 kinh của Sacittavagga; mở rộng girīti → 'Girimānanda.' rõ nghĩa và dịch samathena → 'Chỉ Tịnh' khớp nhan đề an10.54:0.3.",
+      "applied_change": "Giữ nguyên an10.60:16.1–16.4."
+    },
+    {
+      "id": "R1-26",
+      "key": "an10.55:4.2, an10.55:5.2",
+      "severity": "I",
+      "category": "textual_verification",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận ghi nhận: giữ đúng phủ định nguyên bản MS asamphuṭṭhapubbā ('chưa từng được tâm chạm tới') ở cả an10.55:4.2 và an10.55:5.2.",
+      "applied_change": "Giữ nguyên an10.55:4.2 và an10.55:5.2."
+    },
+    {
+      "id": "R1-27",
+      "key": "an10.55:0.1, an10.56:0.1, an10.57:0.1, an10.58:0.1, an10.59:0.1, an10.60:0.1",
+      "severity": "I",
+      "category": "header_format",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận ghi nhận: khóa cứng tiêu đề :0.1 = 'Tăng Chi Bộ 10', :0.2 = '6. Phẩm Tự Tâm', và :0.3 khớp tuyệt đối config.py (không ngoặc đơn) theo quy ước chung của dự án.",
+      "applied_change": "Giữ nguyên an10.55–10.60:0.1."
+    }
+  ],
+  "edits_applied": [
+    {
+      "seg_id": "an10.55:2.4",
+      "finding_ids": [
+        "R1-15"
+      ],
+      "before": "“Thưa Hiền giả, dẫu từ phương xa chúng tôi cũng tìm đến nơi Tôn giả Xá-lợi-phất để hiểu rõ ý nghĩa của lời nói này.",
+      "after": "“Thưa Hiền giả, dẫu từ phương xa chúng tôi cũng tìm đến nơi Tôn giả Xá-lợi-phất để hiểu rõ ý nghĩa của lời thuyết này.",
+      "reason": "Đồng bộ cụm etassa bhāsitassa thành 'lời thuyết này' khớp an10.55:2.5 và an10.58:1.3."
+    },
+    {
+      "seg_id": "an10.55:4.2",
+      "finding_ids": [
+        "R1-16"
+      ],
+      "before": "Ở đây, này chư Hiền, vị Tỷ-kheo không nghe pháp chưa từng được nghe, những pháp đã được nghe thì đi đến quên lãng, những pháp trước kia chưa từng được tâm chạm tới thì không hiện khởi nơi vị ấy, và điều chưa từng biết rõ thì vị ấy không hiểu biết.",
+      "after": "Ở đây, này chư Hiền, vị Tỷ-kheo không nghe pháp chưa từng được nghe, những pháp đã được nghe thì đi đến quên lãng, những pháp trước kia chưa từng được tâm chạm tới thì không hiện khởi nơi vị ấy, và điều chưa biết rõ thì vị ấy không hiểu biết.",
+      "reason": "Lược chữ 'từng' không có trong aviññāta (không có tiền/hậu tố pubba)."
+    },
+    {
+      "seg_id": "an10.55:5.2",
+      "finding_ids": [
+        "R1-16"
+      ],
+      "before": "Ở đây, này chư Hiền, vị Tỷ-kheo được nghe pháp chưa từng được nghe, những pháp đã được nghe thì không đi đến quên lãng, những pháp trước kia chưa từng được tâm chạm tới thì hiện khởi nơi vị ấy, và điều chưa từng biết rõ thì vị ấy hiểu biết.",
+      "after": "Ở đây, này chư Hiền, vị Tỷ-kheo nghe pháp chưa từng được nghe, những pháp đã được nghe thì không đi đến quên lãng, những pháp trước kia chưa từng được tâm chạm tới thì hiện khởi nơi vị ấy, và điều chưa biết rõ thì vị ấy hiểu biết.",
+      "reason": "Đối xứng 'không nghe'/'nghe' với an10.55:4.2 và lược chữ 'từng' khỏi aviññāta."
+    },
+    {
+      "seg_id": "an10.55:7.2",
+      "finding_ids": [
+        "R1-12"
+      ],
+      "before": "Ví như, này chư Hiền, một người nữ hay một người nam còn trẻ, tuổi thanh niên, tánh ưa trang điểm, khi soi bóng mặt của mình trong tấm gương trong sạch, sáng bóng hay trong bát nước trong, nếu thấy ở đó có vết bụi hay vết nhơ thì cố gắng loại trừ vết bụi hay vết nhơ ấy.",
+      "after": "Ví như, này chư Hiền, một người nữ hay một người nam còn trẻ, tuổi thanh niên, tính ưa trang điểm, khi soi bóng mặt của mình trong tấm gương trong sạch, sáng bóng hay trong bát nước trong, nếu thấy ở đó có vết bụi hay vết nhơ thì cố gắng loại trừ vết bụi hay vết nhơ ấy.",
+      "reason": "Chuẩn hóa chính tả toàn dân hiện đại 'tánh' → 'tính', đồng bộ lô an10_b13 (an10.51–54)."
+    },
+    {
+      "seg_id": "an10.55:7.3",
+      "finding_ids": [
+        "R1-18"
+      ],
+      "before": "Nếu không thấy ở đó có vết bụi hay vết nhơ, thì do đó vị ấy hoan hỷ, mãn nguyện:",
+      "after": "Nếu không thấy ở đó có vết bụi hay vết nhơ, thì do đó người ấy hoan hỷ, mãn nguyện:",
+      "reason": "Đồng bộ đại từ ví dụ thế gian 'người ấy' khớp an10.55:8.3, 9.3."
+    },
+    {
+      "seg_id": "an10.55:7.6",
+      "finding_ids": [
+        "R1-14"
+      ],
+      "before": "‘Ta có thường sống không tham lam chăng? Pháp này có hiện hữu nơi ta hay không? Ta có thường sống với tâm không sân hận chăng? Pháp này có hiện hữu nơi ta hay không? Ta có thường sống thoát khỏi hôn trầm và thụy miên chăng? Pháp này có hiện hữu nơi ta hay không? Ta có thường sống không trạo cử chăng? Pháp này có hiện hữu nơi ta hay không? Ta có thường sống vượt qua hoài nghi chăng? Pháp này có hiện hữu nơi ta hay không? Ta có thường sống không phẫn nộ chăng? Pháp này có hiện hữu nơi ta hay không? Ta có thường sống với tâm không uế nhiễm chăng? Pháp này có hiện hữu nơi ta hay không? Ta có đạt được pháp hỷ nơi nội tâm chăng? Pháp này có hiện hữu nơi ta hay không? Ta có đạt được sự an tịnh tâm nơi nội tâm chăng? Pháp này có hiện hữu nơi ta hay không? Ta có đạt được tăng thượng tuệ quán pháp chăng? Pháp này có hiện hữu nơi ta hay không?’",
+      "after": "‘Ta có thường sống không tham lam chăng? Pháp này có hiện hữu nơi ta hay không? Ta có thường sống với tâm không sân hận chăng? Pháp này có hiện hữu nơi ta hay không? Ta có thường sống thoát khỏi hôn trầm và thụy miên chăng? Pháp này có hiện hữu nơi ta hay không? Ta có thường sống không trạo cử chăng? Pháp này có hiện hữu nơi ta hay không? Ta có thường sống vượt qua hoài nghi chăng? Pháp này có hiện hữu nơi ta hay không? Ta có thường sống không phẫn nộ chăng? Pháp này có hiện hữu nơi ta hay không? Ta có thường sống với tâm không uế nhiễm chăng? Pháp này có hiện hữu nơi ta hay không? Ta có đạt được sự hân hoan trong pháp nơi nội tâm chăng? Pháp này có hiện hữu nơi ta hay không? Ta có đạt được sự an tịnh tâm nơi nội tâm chăng? Pháp này có hiện hữu nơi ta hay không? Ta có đạt được tăng thượng tuệ quán pháp chăng? Pháp này có hiện hữu nơi ta hay không?’",
+      "reason": "Phân biệt pāmojja (căn √mud, 'sự hân hoan') với pīti ('hỷ' ở an10.60:13.8) và liên kết abhippamodayaṁ ở an10.60:13.13."
+    },
+    {
+      "seg_id": "an10.55:9.1",
+      "finding_ids": [
+        "R1-17"
+      ],
+      "before": "Nếu khi quán xét, này chư Hiền, vị Tỷ-kheo thấy một số thiện pháp này nơi chính mình và không thấy một số thiện pháp khác nơi chính mình, thì vị Tỷ-kheo ấy, sau khi an trú trên những thiện pháp mà mình thấy nơi chính mình, cần phải khởi lên ước muốn, tinh cần, nỗ lực, phấn đấu, không thối lui, niệm và tỉnh giác ở mức độ tối thượng để đạt được những thiện pháp mà mình không thấy nơi chính mình.",
+      "after": "Nếu khi quán xét, này chư Hiền, vị Tỷ-kheo thấy một số thiện pháp nơi chính mình và không thấy một số thiện pháp khác nơi chính mình, thì vị Tỷ-kheo ấy, sau khi an trú trên những thiện pháp mà mình thấy nơi chính mình, cần phải khởi lên ước muốn, tinh cần, nỗ lực, phấn đấu, không thối lui, niệm và tỉnh giác ở mức độ tối thượng để đạt được những thiện pháp mà mình không thấy nơi chính mình.",
+      "reason": "Lược chữ 'này' không có trong Pāli (khác sabbepime ở 8.1/10.1), đối xứng với vế sau."
+    },
+    {
+      "seg_id": "an10.58:1.2",
+      "finding_ids": [
+        "R1-06",
+        "R1-19"
+      ],
+      "before": "‘Này chư Hiền, tất cả các pháp lấy gì làm cội gốc, tất cả các pháp lấy gì làm nguồn phát sinh, tất cả các pháp lấy gì làm tập khởi, tất cả các pháp lấy gì làm chỗ quy tụ, tất cả các pháp lấy gì làm thượng thủ, tất cả các pháp lấy gì làm tăng thượng, tất cả các pháp lấy gì làm tối thượng, tất cả các pháp lấy gì làm lõi cốt, tất cả các pháp lấy gì làm chỗ thể nhập, tất cả các pháp lấy gì làm cứu cánh?’, được hỏi như vậy, này các Tỷ-kheo, các ông sẽ trả lời các du sĩ ngoại đạo ấy như thế nào?”",
+      "after": "‘Này chư Hiền, tất cả các pháp lấy gì làm cội gốc, tất cả các pháp lấy gì làm nguồn phát sinh, tất cả các pháp lấy gì làm tập khởi, tất cả các pháp lấy gì làm chỗ quy tụ, tất cả các pháp lấy gì làm thượng thủ, tất cả các pháp lấy gì làm tăng thượng, tất cả các pháp lấy gì làm tối thượng, tất cả các pháp lấy gì làm lõi cốt, tất cả các pháp lấy gì làm chỗ thể nhập, tất cả các pháp lấy gì làm cứu cánh?’ Được hỏi như vậy, này các Tỷ-kheo, các vị sẽ trả lời các du sĩ ngoại đạo ấy như thế nào?”",
+      "reason": "Đồng bộ xưng hô 'các vị' (R1-06) và tách câu sạch sau dấu chấm hỏi khớp an10.58:3.2–3.3 (R1-19)."
+    },
+    {
+      "seg_id": "an10.58:1.3",
+      "finding_ids": [
+        "R1-07"
+      ],
+      "before": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm gốc rễ, lấy Thế Tôn làm bậc dẫn đạo, lấy Thế Tôn làm chỗ nương tựa. Lành thay, bạch Thế Tôn, xin chính Thế Tôn hãy giải thích ý nghĩa của lời thuyết này. Sau khi nghe từ Thế Tôn, các Tỷ-kheo sẽ thọ trì.”",
+      "after": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội gốc, lấy Thế Tôn làm bậc dẫn đạo, lấy Thế Tôn làm chỗ nương tựa. Lành thay, bạch Thế Tôn, xin chính Thế Tôn hãy giải thích ý nghĩa của lời thuyết này. Sau khi nghe từ Thế Tôn, các Tỷ-kheo sẽ thọ trì.”",
+      "reason": "Giữ điệp từ 'cội gốc' cho bhagavaṁmūlakā khớp :0.3, :1.2, :3.2, :3.4."
+    },
+    {
+      "seg_id": "an10.58:3.3",
+      "finding_ids": [
+        "R1-06"
+      ],
+      "before": "Được hỏi như vậy, này các Tỷ-kheo, các ông hãy trả lời các du sĩ ngoại đạo ấy như sau:",
+      "after": "Được hỏi như vậy, này các Tỷ-kheo, các vị hãy trả lời các du sĩ ngoại đạo ấy như sau:",
+      "reason": "Đồng bộ xưng hô 'các vị' với an10.55, an10.59 và lô an10_b13 (an10.51–54)."
+    },
+    {
+      "seg_id": "an10.58:3.5",
+      "finding_ids": [
+        "R1-06",
+        "R1-08"
+      ],
+      "before": "Khi bị hỏi như vậy, này các Tỷ-kheo, các ông hãy trả lời cho các du sĩ ngoại đạo ấy như vậy.”",
+      "after": "Được hỏi như vậy, này các Tỷ-kheo, các vị hãy trả lời các du sĩ ngoại đạo ấy như vậy.”",
+      "reason": "Chuyển 'Khi bị hỏi' → 'Được hỏi' trung tính khớp :3.3 (R1-08), đồng bộ 'các vị' (R1-06) và lược 'cho' khớp :1.2, :3.3."
+    },
+    {
+      "seg_id": "an10.59:1.2",
+      "finding_ids": [
+        "R1-03",
+        "R1-04"
+      ],
+      "before": "‘Tâm của chúng ta sẽ được huân tập như khi mới xuất gia, và các ác bất thiện pháp khi sinh khởi sẽ không xâm chiếm, chế ngự tâm;",
+      "after": "‘Tâm của chúng ta sẽ được huân tập như khi xuất gia, và các ác bất thiện pháp đã sinh khởi sẽ không xâm chiếm, chế ngự tâm;",
+      "reason": "Lược chữ 'mới' không có trong yathāpabbajjāparicita (R1-03); sửa 'khi sinh khởi' → 'đã sinh khởi' sát quá khứ phân từ uppannā (R1-04)."
+    },
+    {
+      "seg_id": "an10.59:1.3",
+      "finding_ids": [
+        "R1-05"
+      ],
+      "before": "tâm của chúng ta sẽ được huân tập với tưởng vô thường, tâm của chúng ta sẽ được huân tập với tưởng vô ngã, tâm của chúng ta sẽ được huân tập với tưởng bất tịnh, tâm của chúng ta sẽ được huân tập với tưởng nguy hại, sau khi biết điều thăng bằng và không thăng bằng của thế giới thì tâm của chúng ta sẽ được huân tập với tưởng ấy, sau khi biết sự hiện hữu và phi hiện hữu của thế giới thì tâm của chúng ta sẽ được huân tập với tưởng ấy, sau khi biết sự tập khởi và chấm dứt của thế giới thì tâm của chúng ta sẽ được huân tập với tưởng ấy, tâm của chúng ta sẽ được huân tập với tưởng đoạn tận, tâm của chúng ta sẽ được huân tập với tưởng ly tham, và tâm của chúng ta sẽ được huân tập với tưởng đoạn diệt’ —",
+      "after": "tâm của chúng ta sẽ được huân tập với tưởng vô thường, tâm của chúng ta sẽ được huân tập với tưởng vô ngã, tâm của chúng ta sẽ được huân tập với tưởng bất tịnh, tâm của chúng ta sẽ được huân tập với tưởng nguy hại, sau khi biết điều ngay thẳng và lệch lạc của thế giới thì tâm của chúng ta sẽ được huân tập với tưởng ấy, sau khi biết sự hiện hữu và phi hiện hữu của thế giới thì tâm của chúng ta sẽ được huân tập với tưởng ấy, sau khi biết sự tập khởi và chấm dứt của thế giới thì tâm của chúng ta sẽ được huân tập với tưởng ấy, tâm của chúng ta sẽ được huân tập với tưởng đoạn tận, tâm của chúng ta sẽ được huân tập với tưởng ly tham, và tâm của chúng ta sẽ được huân tập với tưởng đoạn diệt’ —",
+      "reason": "Đổi 'thăng bằng' mang sắc thái cơ học sang 'điều ngay thẳng và lệch lạc của thế giới' sát nghĩa đạo đức của samañca visamañca."
+    },
+    {
+      "seg_id": "an10.59:2.1",
+      "finding_ids": [
+        "R1-03",
+        "R1-04",
+        "R1-05"
+      ],
+      "before": "Khi nào, này các Tỷ-kheo, tâm của vị Tỷ-kheo được huân tập như khi mới xuất gia và các ác bất thiện pháp khi sinh khởi không xâm chiếm, chế ngự tâm, tâm được huân tập với tưởng vô thường, tâm được huân tập với tưởng vô ngã, tâm được huân tập với tưởng bất tịnh, tâm được huân tập với tưởng nguy hại, sau khi biết điều thăng bằng và không thăng bằng của thế giới thì tâm được huân tập với tưởng ấy, sau khi biết sự hiện hữu và phi hiện hữu của thế giới thì tâm được huân tập với tưởng ấy, sau khi biết sự tập khởi và chấm dứt của thế giới thì tâm được huân tập với tưởng ấy, tâm được huân tập với tưởng đoạn tận, tâm được huân tập với tưởng ly tham, tâm được huân tập với tưởng đoạn diệt, thì đối với vị ấy có thể trông đợi một trong hai quả —",
+      "after": "Khi nào, này các Tỷ-kheo, tâm của vị Tỷ-kheo được huân tập như khi xuất gia và các ác bất thiện pháp đã sinh khởi không xâm chiếm, chế ngự tâm, tâm được huân tập với tưởng vô thường, tâm được huân tập với tưởng vô ngã, tâm được huân tập với tưởng bất tịnh, tâm được huân tập với tưởng nguy hại, sau khi biết điều ngay thẳng và lệch lạc của thế giới thì tâm được huân tập với tưởng ấy, sau khi biết sự hiện hữu và phi hiện hữu của thế giới thì tâm được huân tập với tưởng ấy, sau khi biết sự tập khởi và chấm dứt của thế giới thì tâm được huân tập với tưởng ấy, tâm được huân tập với tưởng đoạn tận, tâm được huân tập với tưởng ly tham, tâm được huân tập với tưởng đoạn diệt, thì đối với vị ấy có thể trông đợi một trong hai quả —",
+      "reason": "Đồng bộ trọn vẹn cả ba hiệu đính R1-03, R1-04, R1-05 với an10.59:1.2–1.3."
+    },
+    {
+      "seg_id": "an10.60:6.2",
+      "finding_ids": [
+        "R1-13"
+      ],
+      "before": "Ở đây, này Ānanda, vị Tỷ-kheo quán sát chính thân này, từ lòng bàn chân trở lên, từ đỉnh tóc trở xuống, được da bao bọc, đầy dẫy nhiều thứ bất tịnh:",
+      "after": "Ở đây, này Ānanda, vị Tỷ-kheo quán sát chính thân này, từ lòng bàn chân trở lên, từ đỉnh tóc trở xuống, được da bao bọc, đầy rẫy nhiều thứ bất tịnh:",
+      "reason": "Chuẩn hóa chính tả toàn dân hiện đại 'đầy dẫy' → 'đầy rẫy'."
+    },
+    {
+      "seg_id": "an10.60:7.4",
+      "finding_ids": [
+        "R1-01",
+        "R1-02"
+      ],
+      "before": "bệnh mắt, bệnh tai, bệnh mũi, bệnh lưỡi, bệnh thân, bệnh đầu, bệnh vành tai, bệnh miệng, bệnh răng, bệnh môi, bệnh ho, bệnh suyễn, bệnh sổ mũi, bệnh nóng rát, bệnh sốt, bệnh đau bụng, bệnh ngất xỉu, bệnh kiết lỵ, bệnh đau quặn bụng, bệnh thổ tả, bệnh phong cùi, bệnh ung nhọt, bệnh chàm, bệnh lao phổi, bệnh động kinh, bệnh hắc lào, bệnh ngứa, bệnh ghẻ ngứa, bệnh lở da, bệnh ghẻ nước, bệnh huyết đảm, bệnh đái tháo đường, bệnh trĩ, bệnh mụn nhọt, bệnh rò hậu môn, các bệnh phát sinh do mật, các bệnh phát sinh do đờm, các bệnh phát sinh do gió, các bệnh do các thể dịch rối loạn kết hợp, các bệnh sinh ra do thời tiết thay đổi, các bệnh sinh ra do sinh hoạt không điều độ, các bệnh do tác động bất ngờ, các bệnh sinh ra do nghiệp quả, lạnh, nóng, đói, khát, đại tiện, tiểu tiện.’",
+      "after": "bệnh mắt, bệnh tai, bệnh mũi, bệnh lưỡi, bệnh thân, bệnh đầu, bệnh vành tai, bệnh miệng, bệnh răng, bệnh môi, bệnh ho, bệnh suyễn, bệnh sổ mũi, bệnh nóng rát, bệnh sốt, bệnh đau bụng, bệnh ngất xỉu, bệnh kiết lỵ, bệnh đau quặn bụng, bệnh thổ tả, bệnh phong cùi, bệnh ung nhọt, bệnh bạch biến, bệnh lao phổi, bệnh động kinh, bệnh hắc lào, bệnh ngứa, bệnh ghẻ ngứa, bệnh lở da, bệnh ghẻ nước, bệnh huyết đảm, bệnh đái tháo đường, bệnh trĩ, bệnh mụn nhọt, bệnh rò hậu môn, các bệnh phát sinh do mật, các bệnh phát sinh do đờm, các bệnh phát sinh do gió, các bệnh do các thể dịch rối loạn kết hợp, các bệnh sinh ra do thời tiết thay đổi, các bệnh sinh ra do sinh hoạt không điều độ, các bệnh do tác động bạo lực, các bệnh sinh ra do nghiệp quả, lạnh, nóng, đói, khát, đại tiện, tiểu tiện.’",
+      "reason": "Phục hồi sắc thái bạo lực/cố ý của opakkamikā ābādhā (R1-01, không thêm 'từ bên ngoài') và chỉnh kilāso sang 'bệnh bạch biến' (R1-02)."
+    },
+    {
+      "seg_id": "an10.60:13.2",
+      "finding_ids": [
+        "R1-11"
+      ],
+      "before": "Ở đây, này Ānanda, vị Tỷ-kheo đi đến khu rừng, đi đến gốc cây, hay đi đến ngôi nhà trống, ngồi kiết già, giữ thân ngay thẳng và thiết lập chánh niệm trước mặt.",
+      "after": "Ở đây, này Ānanda, vị Tỷ-kheo đi đến khu rừng, đi đến gốc cây, hay đi đến ngôi nhà trống, ngồi kiết già, giữ thân ngay thẳng và thiết lập niệm trước mặt.",
+      "reason": "Lược chữ 'chánh' không có trong parimukhaṁ satiṁ upaṭṭhapetvā; đồng bộ 13.3, an10.55:8.1–9.4 và TM."
+    },
+    {
+      "seg_id": "an10.60:13.16",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Quán vô thường …",
+      "after": "Tùy quán vô thường …",
+      "reason": "Đồng bộ hậu tố -ānupassī thành 'Tùy quán' khớp an10.60:4.4, 5.4, 6.4, 7.5."
+    },
+    {
+      "seg_id": "an10.60:13.17",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Quán ly tham …",
+      "after": "Tùy quán ly tham …",
+      "reason": "Đồng bộ hậu tố -ānupassī thành 'Tùy quán' khớp an10.60:4.4, 5.4, 6.4, 7.5."
+    },
+    {
+      "seg_id": "an10.60:13.18",
+      "finding_ids": [
+        "R1-09",
+        "R1-10"
+      ],
+      "before": "Quán diệt …",
+      "after": "Tùy quán đoạn diệt …",
+      "reason": "Đồng bộ 'Tùy quán' cho -ānupassī (R1-09) và 'đoạn diệt' cho nirodha khớp 7 vị trí khác trong lô (R1-10)."
+    },
+    {
+      "seg_id": "an10.60:13.19",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Vị ấy tập luyện: ‘Quán xả bỏ, tôi sẽ thở vào’; vị ấy tập luyện: ‘Quán xả bỏ, tôi sẽ thở ra’.",
+      "after": "Vị ấy tập luyện: ‘Tùy quán xả bỏ, tôi sẽ thở vào’; vị ấy tập luyện: ‘Tùy quán xả bỏ, tôi sẽ thở ra’.",
+      "reason": "Đồng bộ hậu tố -ānupassī thành 'Tùy quán' khớp an10.60:4.4, 5.4, 6.4, 7.5."
+    }
+  ],
+  "philological_notes": [
+    "Khóa cấu trúc Bilara 1–1 & chuẩn tiêu đề kết trọn Phẩm 6 (161 đoạn; R1-27): Toàn bộ 161 khóa từ an10.55:0.1 đến an10.60:16.4 khớp 1–1 nguyên bản Mahāsaṅgīti (0 thiếu, 0 thừa); khóa cứng :0.1 = 'Tăng Chi Bộ 10', :0.2 = '6. Phẩm Tự Tâm', và cả sáu nhan đề :0.3 khớp tuyệt đối config.py không ngoặc đơn ('Kinh Suy Giảm', 'Kinh Các Tưởng Thứ Nhất', 'Kinh Các Tưởng Thứ Hai', 'Kinh Cội Gốc Các Pháp', 'Kinh Xuất Gia', 'Kinh Tôn Giả Girimānanda').",
+    "Giải tỏa dương tính giả ngữ pháp tại an10.58:1.3 & điệp từ mūlaka (R1-07, R1-08, R1-19, R1-20): Từ 'no' trong 'Bhagavaṁmūlakā no, bhante, dhammā' là đại từ nhân xưng rút gọn ('của chúng con'), không phải phủ định. Toàn bộ chuỗi mūlaka ở an10.58 (:0.3, 1.2, 1.3, 3.2, 3.4) được đồng bộ thành 'cội gốc'; giữ nguyên 'hỏi như vầy:' (1.1, 3.1) khớp 2/2 mục TM chuẩn và chỉnh 'Được hỏi như vậy' (3.5) + ngắt câu sau dấu '?' (1.2).",
+    "Bảo toàn dị bản phủ định asamphuṭṭhapubbā & đối chiếu pháp số an10.55 (R1-14–R1-18, R1-26): Giữ trung thành 'chưa từng được tâm chạm tới' theo MS tại 4.2/5.2 (khác bản dị samphuṭṭhapubbā); lược 'từng' khỏi aviññāta và cân đối cặp 'không nghe'/'nghe'. Đổi dhammapāmojjassa (7.6) sang 'sự hân hoan trong pháp' để tách pāmojja (căn √mud) khỏi pīti ('hỷ' ở 60:13.8) và liên kết abhippamodayaṁ (60:13.13). Chuẩn hóa 'lời thuyết này' (2.4) và 'người ấy' (7.3).",
+    "Đồng bộ đại từ xưng hô & chính tả toàn dân với lô liền kề an10_b13 (R1-06, R1-12, R1-13): Thống nhất Thế Tôn và Tôn giả Xá-lợi-phất xưng hô với chư Tỷ-kheo là 'các vị' xuyên suốt an10.55, an10.58, an10.59 khớp lô an10_b13 (an10.51–54), đồng thời chuẩn hóa hai lỗi chính tả cũ 'tánh' → 'tính' (an10.55:7.2) và 'đầy dẫy' → 'đầy rẫy' (an10.60:6.2).",
+    "Hiệu đính ngữ pháp & sắc thái đạo đức trong Kinh Xuất Gia (an10.59; R1-03–R1-05): Lược 'mới' không có trong yathāpabbajjāparicita ('như khi xuất gia'), khôi phục thì quá khứ phân từ uppannā ('đã sinh khởi') và chuyển samañca visamañca sang 'điều ngay thẳng và lệch lạc của thế giới' sát nghĩa đạo đức của chú giải Mp; đồng thời bảo toàn vế asubhasaññā bị HTMC lược sót ở 2.1.",
+    "Hiệu đính bệnh học cổ điển trong Kinh Girimānanda (an10.60:7.4; R1-01, R1-02, R1-22): Trong 8 nguyên nhân sinh bệnh kinh điển (đồng bộ SN 36.21, Mil 138), opakkamikā ābādhā xuất phát từ upakkama (tác động cố ý/bạo lực/tấn công) được chỉnh thành 'các bệnh do tác động bạo lực' (không thêm 'từ bên ngoài' vì Pāli không có bāhira và MN 101 còn bao gồm tự hành xác). Phân biệt kilāso ('bệnh bạch biến', cổ gọi phong trắng) với kuṭṭha ('phong cùi') và bệnh chàm; giữ 'bệnh huyết đảm' gộp lohitaṁ pittaṁ (49 mục VI ứng 50 đơn vị token Pāli) và ghi nhận từ hiếm nakhasā (dị bản rakhasā).",
+    "Bảo toàn chuẩn anicchāsaññā, 31 phần thân thể & dị dạng MS trong an10.60 (R1-23, R1-24): Giữ đúng ngữ nghĩa ā dài của sabbasaṅkhāresu anicchāsaññā ('tưởng không ưa thích đối với tất cả các hành', khớp aṭṭīyati harāyati jigucchati tại 12.2, khác bản cũ và Sujato nhầm 'vô thường'). Bảo toàn đúng 31 thể trược MS (chưa có matthaluṅgaṁ), chuẩn hóa số nhiều MS kāyā anattā thành 'thân là vô ngã', và tuân thủ quy tắc danh từ riêng (Xá-vệ, Kỳ Viên, Anāthapiṇḍika).",
+    "Đồng bộ tuyệt đối 16 bước Nhập tức xuất tức niệm (an10.60:13.2–13.19; R1-09–R1-11, R1-21): Lược chữ 'chánh' không có trong parimukhaṁ satiṁ upaṭṭhapetvā tại 13.2 ('thiết lập niệm trước mặt', khớp 13.3 và TM chuẩn); đồng bộ toàn bộ 8 lần xuất hiện -ānupassī trong an10.60 thành 'tùy quán'/'Tùy quán' và khôi phục đủ 'đoạn diệt' cho nirodhānupassī tại 13.18; giữ nguyên dấu lược '…' cho '…pe…' của MS ở 13.13–13.18.",
+    "Xác nhận kết cấu phẩm & kệ tóm tắt uddāna trọn 10 kinh (an10.60:15.5–16.4; R1-25): Giữ nguyên 'Sacittavaggo paṭhamo' ('Phẩm Tự Tâm là phẩm thứ nhất' — tức phẩm mở đầu Trung ngũ thập phần / năm mươi kinh thứ hai của AN 10, tương ứng Phẩm 6 toàn bộ). Kệ uddāna đủ 10 kinh (Tự Tâm, Xá-lợi-phất, An Trú, Chỉ Tịnh, Suy Giảm, hai kinh Các Tưởng, Cội Gốc, Xuất Gia, Girimānanda), mở rộng girīti → 'Girimānanda.' rõ nghĩa và dùng 'Chỉ Tịnh' khớp an10.54:0.3.",
+    "Hậu kiểm cấu trúc & vệ sinh văn bản: Xác nhận 161/161 khóa Bilara khớp thứ tự tuyệt đối, 17/17 cặp ngoặc kép cong “ ”, 35/35 cặp ngoặc đơn cong ‘ ’ cân bằng trong từng bài kinh, 6/6 dấu gạch ngang dài — khớp 1–1 nguyên bản MS, 0 ngoặc thẳng, 0 dấu ba chấm ASCII, 0 phương ngữ sanh/nhứt/Tỳ-kheo/tánh/đầy dẫy và 0 lỗi cứng tại Code Gate 2."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an10.55:2.4, 4.2, 5.2, 7.2, 7.3, 7.6, 9.1",
+      "update": "Cập nhật từ T2 (R1-12, R1-14–R1-18): chuẩn hóa 'lời thuyết này', lược 'từng' khỏi aviññāta và đối xứng 'không nghe'/'nghe', sửa 'tánh' → 'tính', 'vị ấy' → 'người ấy' (ví dụ thế gian), 'pháp hỷ' → 'sự hân hoan trong pháp' (pāmojja) và lược 'này' không có trong Pāli ở 9.1."
+    },
+    {
+      "seg_id": "an10.58:1.1–1.3, 3.1, 3.3, 3.5",
+      "update": "Cập nhật từ T2 (R1-06–R1-08, R1-19, R1-20) & giải tỏa Gate 1: đồng bộ 'các vị' và 'cội gốc', sửa 'Khi bị hỏi' → 'Được hỏi', ngắt câu sau '?' tại 1.2, giữ 'hỏi như vầy:' khớp TM; xác nhận 'no' ở 1.3 là đại từ nhân xưng ('của chúng con')."
+    },
+    {
+      "seg_id": "an10.59:1.2, 1.3, 2.1",
+      "update": "Cập nhật từ T2 (R1-03–R1-05): 'như khi mới xuất gia' → 'như khi xuất gia', 'khi sinh khởi' → 'đã sinh khởi' (uppannā), 'điều thăng bằng và không thăng bằng' → 'điều ngay thẳng và lệch lạc của thế giới'."
+    },
+    {
+      "seg_id": "an10.60:6.2, 7.4",
+      "update": "Cập nhật từ T2 (R1-01, R1-02, R1-13, R1-22): 'đầy dẫy' → 'đầy rẫy'; 'bệnh chàm' → 'bệnh bạch biến' (kilāso); 'các bệnh do tác động bất ngờ' → 'các bệnh do tác động bạo lực' (opakkamikā ābādhā)."
+    },
+    {
+      "seg_id": "an10.60:13.2, 13.16–13.19; 15.5–16.4",
+      "update": "Cập nhật từ T2 (R1-09–R1-11, R1-21, R1-25): 'thiết lập chánh niệm' → 'thiết lập niệm' (satiṁ), đồng bộ 'Tùy quán' và 'Tùy quán đoạn diệt' (nirodhānupassī); bảo toàn nguyên vẹn '…' cho '…pe…' và trọn bộ kệ uddāna."
+    }
+  ],
+  "gate2_status": "PASS",
+  "gate2_report": {
+    "batch_id": "an10_b14",
+    "gate": 2,
+    "target_file": "g:\\My Drive\\Phật pháp\\Lời Phật thuyết\\Dich_Chuan_Pali_Viet\\batches\\an10_b14\\an10_b14_final.json",
+    "segment_count": 161,
+    "sha256": "e342367ed061a34d53dc2b707f2565a9e118aa63b6e0a790f810ebe1fd2dfdfa",
+    "passed": true,
+    "hard_error_count": 0,
+    "warning_count": 1,
+    "hard_errors": [],
+    "warnings": [
+      {
+        "check": "NEGATION_REVIEW",
+        "seg_id": "an10.58:1.3",
+        "detail": "Pāli có từ phủ định nhưng VI không có từ phủ định tường minh: Pāli='“Bhagavaṁmūlakā no, bhante, dhammā bhagavaṁnettikā bhagavaṁpaṭisaraṇā. Sādhu vata, bhante, bhagavantaṁyeva paṭ' | VI='“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội gốc, lấy Thế Tôn làm bậc dẫn đạo, lấy Thế Tôn làm ch'"
+      }
+    ]
+  }
+}

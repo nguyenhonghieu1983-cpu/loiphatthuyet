@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snp 2.10 — Kinh Đứng Dậy (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Snp 2.10 · Kinh Đứng Dậy</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SNP.html">Mục lục</a> · <a class="nav-link" href="snp2.9_Song_Ngu_Pali_Viet.html">&larr; Snp 2.9</a> · <a class="nav-link" href="snp2.11_Song_Ngu_Pali_Viet.html">Snp 2.11 &rarr;</a></div>
+    <h1 class="doc-title">Snp 2.10 — Kinh Đứng Dậy</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Uṭṭhānasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Tập (Sutta Nipāta) — Phẩm 2: Phẩm Nhỏ (Cūḷavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 21 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-snp2.10:0.1"><div class="vi-line"><span class="seg-id">snp2.10:0.1</span> Kinh Tập 2.10</div><div class="pali-line">Sutta Nipāta 2.10</div></div><div class="seg seg-h1" id="seg-snp2.10:0.2"><div class="vi-line"><span class="seg-id">snp2.10:0.2</span> Kinh Đứng Dậy</div><div class="pali-line">Uṭṭhānasutta</div></div><div class="seg seg-verse" id="seg-snp2.10:1.1"><div class="vi-line"><span class="seg-id">snp2.10:1.1</span> Hãy đứng dậy, hãy ngồi lên,</div><div class="pali-line">Uṭṭhahatha nisīdatha,</div></div><div class="seg seg-verse" id="seg-snp2.10:1.2"><div class="vi-line"><span class="seg-id">snp2.10:1.2</span> Ngủ mê có ích chi cho các người?</div><div class="pali-line">ko attho supitena vo;</div><div class="diff-note"><strong>Đối chiếu (snp2.10:1.2):</strong> Đối chiếu HT. Thích Minh Châu: Với người mộng ích gì? — Hiệu đính từ nguyên: &#x27;supitena&#x27; (công cụ cách của &#x27;supita&#x27; = sự ngủ) + &#x27;vo&#x27; (các người), không phải &#x27;người mộng&#x27;.</div></div><div class="seg seg-verse" id="seg-snp2.10:1.3"><div class="vi-line"><span class="seg-id">snp2.10:1.3</span> Kẻ đang đau ốm còn ngủ sao được,</div><div class="pali-line">Āturānañhi kā niddā,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp2.10:1.4"><div class="vi-line"><span class="seg-id">snp2.10:1.4</span> Khi bị mũi tên đâm thấu, đang quằn quại đớn đau?</div><div class="pali-line">sallaviddhāna ruppataṁ.</div></div><div class="seg seg-verse" id="seg-snp2.10:2.1"><div class="vi-line"><span class="seg-id">snp2.10:2.1</span> Hãy đứng dậy, hãy ngồi lên,</div><div class="pali-line">Uṭṭhahatha nisīdatha,</div></div><div class="seg seg-verse" id="seg-snp2.10:2.2"><div class="vi-line"><span class="seg-id">snp2.10:2.2</span> Hãy kiên trì học tập vì sự an tịnh;</div><div class="pali-line">Daḷhaṁ sikkhatha santiyā;</div></div><div class="seg seg-verse" id="seg-snp2.10:2.3"><div class="vi-line"><span class="seg-id">snp2.10:2.3</span> Chớ để thấy các người phóng dật,</div><div class="pali-line">Mā vo pamatte viññāya,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp2.10:2.4"><div class="vi-line"><span class="seg-id">snp2.10:2.4</span> Tử Vương lừa gạt và chế ngự trong tay.</div><div class="pali-line">Maccurājā amohayittha vasānuge.</div></div><div class="seg seg-verse" id="seg-snp2.10:3.1"><div class="vi-line"><span class="seg-id">snp2.10:3.1</span> Thứ khiến chư Thiên và loài người,</div><div class="pali-line">Yāya devā manussā ca,</div></div><div class="seg seg-verse" id="seg-snp2.10:3.2"><div class="vi-line"><span class="seg-id">snp2.10:3.2</span> Còn bám víu, đứng mãi trong mong cầu;</div><div class="pali-line">sitā tiṭṭhanti atthikā;</div></div><div class="seg seg-verse" id="seg-snp2.10:3.3"><div class="vi-line"><span class="seg-id">snp2.10:3.3</span> Hãy vượt qua sự chấp dính khát ái này,</div><div class="pali-line">Tarathetaṁ visattikaṁ,</div><div class="phil-note"><strong>Ngữ văn học (snp2.10:3.3):</strong> Từ cổ visattikaṁ (từ vi-√sañj = dính mắc lan tỏa, đồng thời hàm gợi sắc thái visa = nọc độc) là biệt danh kinh điển của khát ái (taṇhā) trói buộc chư Thiên và loài người.</div></div><div class="seg seg-verse" id="seg-snp2.10:3.4"><div class="vi-line"><span class="seg-id">snp2.10:3.4</span> Chớ để lỡ thời cơ;</div><div class="pali-line">khaṇo vo mā upaccagā;</div></div><div class="seg seg-verse" id="seg-snp2.10:3.5"><div class="vi-line"><span class="seg-id">snp2.10:3.5</span> Lỡ thời cơ, sầu khổ,</div><div class="pali-line">Khaṇātītā hi socanti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp2.10:3.6"><div class="vi-line"><span class="seg-id">snp2.10:3.6</span> Khi rơi vào địa ngục.</div><div class="pali-line">nirayamhi samappitā.</div><div class="diff-note"><strong>Đối chiếu (snp2.10:3.6):</strong> Đối chiếu HT. Thích Minh Châu: Bị sầu khổ địa ngụ. — Sửa lỗi số hóa mất ký tự (&#x27;địa ngụ&#x27; -&gt; &#x27;địa ngục&#x27;) và kế thừa chuẩn TM khóa cứng.</div></div><div class="seg seg-verse" id="seg-snp2.10:4.1"><div class="vi-line"><span class="seg-id">snp2.10:4.1</span> Phóng dật là bụi nhơ, chính là phóng dật;</div><div class="pali-line">Pamādo rajo pamādo,</div><div class="phil-note"><strong>Ngữ văn học (snp2.10:4.1):</strong> Pamādo rajo pamādo vận dụng phép điệp từ nhấn mạnh (āmeṇḍita) rất giàu nhịp điệu cảnh tỉnh: khẳng định chính phóng dật là trần cấu (raja), rồi triển khai tiếp sang 4.2 (pamādānupatito rajo).</div></div><div class="seg seg-verse" id="seg-snp2.10:4.2"><div class="vi-line"><span class="seg-id">snp2.10:4.2</span> Bụi nhơ nối gót theo sự phóng dật;</div><div class="pali-line">Pamādānupatito rajo;</div></div><div class="seg seg-verse" id="seg-snp2.10:4.3"><div class="vi-line"><span class="seg-id">snp2.10:4.3</span> Nhờ không phóng dật và minh trí,</div><div class="pali-line">Appamādena vijjāya,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp2.10:4.4"><div class="vi-line"><span class="seg-id">snp2.10:4.4</span> Hãy rút bỏ mũi tên của chính mình.</div><div class="pali-line">Abbahe sallamattanoti.</div><div class="diff-note"><strong>Đối chiếu (snp2.10:4.4):</strong> Đối chiếu HT. Thích Minh Châu: Tự mình rút mũi tên — Khôi phục đúng quan hệ sở hữu cách attano bổ nghĩa cho sallaṁ (&#x27;mũi tên của chính mình&#x27;), thay vì trạng ngữ chủ thể &#x27;tự mình&#x27;.</div></div><div class="seg seg-para" id="seg-snp2.10:4.5"><div class="vi-line"><span class="seg-id">snp2.10:4.5</span> Kinh Đứng Dậy thứ mười.</div><div class="pali-line">Uṭṭhānasuttaṁ dasamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SNP.html">Mục lục</a> · <a class="nav-link" href="snp2.9_Song_Ngu_Pali_Viet.html">&larr; Snp 2.9</a> · <a class="nav-link" href="snp2.11_Song_Ngu_Pali_Viet.html">Snp 2.11 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>2.10. Kinh Ðứng Dậy</h2><p>- **Mã kinh:** `SNP 2.10` (*Uṭṭhānasutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Tập (Suttanipāta)<br>- **Phẩm / Chương:** Chương 2: Tiểu Phẩm (Cūḷavagga)<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SNP 2.10 — *Uṭṭhānasutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/05_Kinh_Tap_snp/snp2.10_Utthanasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/snp2.10](https://suttacentral.net/snp2.10)</p><p>---</p><p>&gt; 331. Hãy đứng dậy, ngồi dậy,<br>&gt; Với người mộng ích gì?<br>&gt; Kẻ bệnh ngủ làm gì?<br>&gt; Khi mũi tên phiền lụy.<br>&gt;<br>&gt; 332. Hãy đứng dậy, ngồi dậy,<br>&gt; Hãy kiên trì học tập,<br>&gt; Ðạt cho được an tịnh,<br>&gt; Ðừng để cho thần chết,<br>&gt; Biết Ông là phóng dật,<br>&gt; Mê hoặc, chinh phục Ông.<br>&gt;<br>&gt; 333. Chư Thiên và loài Người,<br>&gt; Sống y chỉ tầm cầu,<br>&gt; Hãy vượt ái dục này,<br>&gt; Chớ để thời khắc qua,<br>&gt; Khi thời khắc đã qua,<br>&gt; Bị sầu khổ địa ngụ.<br>&gt;<br>&gt; 334. Phóng dật là bụi nhơ,<br>&gt; Bụi do phóng dật khởi,<br>&gt; Với minh, không phóng dật,<br>&gt; Tự mình rút mũi tên</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb15-kt2.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb15-kt2.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

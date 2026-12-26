@@ -1,0 +1,134 @@
+{
+  "batch_id": "an6_b02",
+  "phase": "phase5_12",
+  "role": "T2",
+  "sutta_range": "an6.11..an6.15",
+  "label": "AN 6.11–6.15 Phẩm 2 phần 1 (Sāraṇīyavagga) (138 đoạn)",
+  "segment_count": 138,
+  "final_sha256": "9adac43b4a1762c6a4a88ddc45b663365005563449639f7648472dffd788b9c0",
+  "gate1_note": "gate1_report.json ghi nhận passed=true, hard_error_count=0, warning_count=0 trên 138 phân đoạn T1 (sha256=92694f1e5e5eee7599269e8f2ba8a0c8483573b20fd3295ae850c8e408fc2146).",
+  "gate1_warnings_reviewed": [],
+  "r1_total_findings": 9,
+  "decision_counts": {
+    "ACCEPTED": 5,
+    "MODIFIED": 2,
+    "REJECTED": 2
+  },
+  "edited_segments_count": 35,
+  "adjudications": [
+    {
+      "id": "F-01",
+      "seg_id": "an6.15:0.3",
+      "severity": "CRITICAL",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận triệt để lỗi đảo ngược nghĩa do T1 thừa hưởng từ bản HT. Thích Minh Châu ('6.15. Không Hối Hận') và config.py L9262 ('Kinh Không Hối Hận'). Nguyên bản Pāli 'Anutappiyasutta' cấu tạo từ tiền tố 'anu-' + căn √tap (đáng/phải hối hận; khác hẳn Iti 31 'Atapanīyasutta' có tiền tố phủ định 'a-'), khớp en_sujato.json ('Regret'), dict_lookup.json ('anutappa: to be regretted; to be sorrowed over'), và đối lập với phủ định thực sự 'ananutappā' (an- + anutappā) tại an6.15:3.1, 3.2, 4.6. Khớp canonical_tm.json phân biệt 'anutappo' (phải hối tiếc) vs 'ananutappo' (không khiến phải hối tiếc). Chốt tiêu đề thuần Việt 'Kinh Đáng Hối Hận', đồng bộ với sắc thái gerundive trong thân kinh (F-04).",
+      "applied_change": "an6.15:0.3: 'Kinh Không Hối Hận' → 'Kinh Đáng Hối Hận'."
+    },
+    {
+      "id": "F-02",
+      "seg_id": "an6.13:1.4, 1.7, 2.2, 2.5, 3.2, 3.5, 4.2, 4.5, 5.2, 5.5",
+      "severity": "MINOR",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Phân từ quá khứ thụ động 'susamāraddhā' / 'susamāraddhāya' (su + sam + āraddha, dict_lookup.json: 'thoroughly undertaken', Sujato: 'properly implemented it') bổ nghĩa bị động cho 'cetovimutti'. Dịch 'khéo tinh cần' không tự nhiên trong câu bị động vì 'tinh cần' là phẩm chất chủ động của hành giả. Đổi sang 'khéo thực hiện trọn vẹn' (khớp canonical_tm.json dùng hướng 'khéo thực hành', đồng thời tránh lặp chữ 'thực hành' với 'anuṭṭhitā' = 'kiên trì thực hành' ngay trước).",
+      "applied_change": "10 phân đoạn an6.13 (1.4, 1.7, 2.2, 2.5, 3.2, 3.5, 4.2, 4.5, 5.2, 5.5): 'khéo tinh cần' → 'khéo thực hiện trọn vẹn'."
+    },
+    {
+      "id": "F-03",
+      "seg_id": "an6.14:6.2, an6.15:5.2",
+      "severity": "MINOR",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận sửa câu 2: danh từ giống đực số ít 'mago' đồng cách với 'yo' ('Ai') và 'so' ('Kẻ ấy'); dùng 'Loài thú' gây hiểu nhầm số nhiều/khái quát. Đổi thành 'Như con thú thích hý luận;' (6 tiếng, giữ nghĩa rộng 'thú' thay vì thu hẹp sang 'nai'; thêm 'Như' chỉ nhằm hiển minh phép ẩn dụ đồng cách trong thơ Việt dù Pāli không có 'iva'). Giữ nguyên câu kết 'Cảnh an ổn vô thượng.' (5 tiếng) tại an6.14:6.4, 7.4 và an6.15:5.4, 6.4 vì đã khóa cứng trong tm_matches.json và canonical_tm.json (53 kết quả khớp 'yogakkhemaṁ anuttaraṁ.').",
+      "applied_change": "an6.14:6.2, an6.15:5.2: 'Loài thú vui thích hý luận;' → 'Như con thú thích hý luận;' (giữ nguyên câu 4 'Cảnh an ổn vô thượng.')."
+    },
+    {
+      "id": "F-04",
+      "seg_id": "an6.15:1.2, 1.3, 2.6, 3.1, 3.2, 4.6",
+      "severity": "MINOR",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. 'anutappā' / 'ananutappā' là tính từ phân từ tương lai thụ động (gerundive: 'đáng hối hận' / 'không đáng hối hận') bổ nghĩa cho danh từ sự kiện 'kālakiriyā' ('sự mệnh chung'). Diễn đạt 'sự mệnh chung phải hối hận' dễ gây hiểu nhầm cái chết tự cảm thấy hối hận. Sửa sang 'đáng hối hận' / 'không đáng hối hận' vừa chuẩn ngữ pháp tiếng Việt vừa đồng bộ tuyệt đối với tiêu đề 'Kinh Đáng Hối Hận' (F-01).",
+      "applied_change": "an6.15:1.2, 1.3, 2.6: 'sự mệnh chung phải hối hận' → 'sự mệnh chung đáng hối hận'; an6.15:3.1, 3.2, 4.6: 'sự mệnh chung không phải hối hận' → 'sự mệnh chung không đáng hối hận'."
+    },
+    {
+      "id": "F-05",
+      "seg_id": "an6.13:1.6, 2.4, 3.4, 4.4, 5.4, 6.4",
+      "severity": "MINOR",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận cả 2 điểm, có xác nhận trực tiếp từ 14 mục khớp chính xác trong canonical_tm.json ('chớ có vu khống Thế Tôn! Vu khống Thế Tôn thật không tốt đẹp, vì Thế Tôn sẽ không...'). 'vu khống' sát dict_lookup.json ('abbhakkhāna: false accusation; slander') hơn 'xuyên tạc', và 'sẽ không nói như vậy' phản ánh đúng thức điều kiện/cầu nguyện (optative) 'na hi bhagavā evaṁ vadeyya' (khác thì quá khứ trần thuật 'không hề nói như vậy').",
+      "applied_change": "6 phân đoạn an6.13 (1.6, 2.4, 3.4, 4.4, 5.4, 6.4): 'chớ xuyên tạc Thế Tôn, vì xuyên tạc Thế Tôn không tốt; Thế Tôn không hề nói như vậy.' → 'chớ vu khống Thế Tôn, vì vu khống Thế Tôn không tốt; Thế Tôn sẽ không nói như vậy.'."
+    },
+    {
+      "id": "F-06",
+      "seg_id": "an6.11:1.3, 2.1, 3.1, an6.12:1.3, 2.1, 3.1",
+      "severity": "MINOR",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Nguyên bản Pāli chỉ có 'paccupaṭṭhitaṁ hoti' (dict_lookup.json: 'was present'), không có trạng từ tần suất 'sadā' hay 'niccaṁ'. Bỏ chữ 'luôn' để bám sát nguyên văn và tránh thêm sắc thái ngoài bản gốc.",
+      "applied_change": "6 phân đoạn (an6.11:1.3, 2.1, 3.1; an6.12:1.3, 2.1, 3.1): 'luôn hiện diện' → 'hiện diện'."
+    },
+    {
+      "id": "F-07",
+      "seg_id": "an6.11:0.1, an6.12:0.1, an6.13:0.1, an6.14:0.1, an6.15:0.1",
+      "severity": "INFO",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ để giữ quy ước khóa cứng toàn bộ Tăng Chi Bộ (đồng bộ an5_b45_final.json 'Tăng Chi Bộ 5' và an6_b01_t1.json 'Tăng Chi Bộ 6'): dòng :0.1 ghi tên bộ thuần Việt cấp Chương, không kèm số hiệu kinh.",
+      "applied_change": "Không sửa; giữ nguyên 'Tăng Chi Bộ 6' trên cả 5 kinh."
+    },
+    {
+      "id": "F-08",
+      "seg_id": "an6.11:6.1, an6.12:6.1",
+      "severity": "INFO",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ. 'quan điểm' nằm trong vi_allowed_variants của mục 'diṭṭhi' (strict_audit: false) trong Hiến pháp v1.1.0-LOCKED, giúp phân biệt rạch ròi với 'ñāṇadassana' ('tri kiến'), tránh thêm từ 'chánh' khi Pāli chỉ ghi 'diṭṭhi ariyā' (không có 'sammā'), và tự nhiên hơn 'sống hòa đồng trong kiến như vậy'.",
+      "applied_change": "Không sửa; giữ nguyên 'quan điểm'."
+    },
+    {
+      "id": "F-09",
+      "seg_id": "an6.14:3.1, 5.1, an6.15:2.3, 4.3",
+      "severity": "INFO",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận một nửa: đổi 'hội chúng' → 'tụ hội' cho 'saṅgaṇikārāma' (khớp canonical_tm.json 9 mục dùng 'tụ hội' / 'tụ tập đám đông') để tránh hiểu nhầm sang sinh hoạt Tăng đoàn lành mạnh. Bác bỏ thêm chữ 'phiếm' cho 'bhassārāma' để giữ trung thành với mặt chữ Pāli 'bhassa' và tiền lệ canonical_tm.json (10 mục dùng 'ưa thích nói chuyện' / 'chuyện trò').",
+      "applied_change": "an6.14:3.1, 5.1 (3 cụm/đoạn) và an6.15:2.3, 4.3 (1 cụm/đoạn): 'hội chúng' → 'tụ hội' (giữ nguyên 'ưa thích nói chuyện')."
+    }
+  ],
+  "philological_notes": [
+    "an6.15:0.3 (Cảnh báo nghiêm trọng về config.py L9262 & bản cũ HT. Thích Minh Châu) — 'Anutappiyasutta' bị bản cũ số hóa ('6.15. Không Hối Hận', tệp an6.15_Khong_Hoi_Han.md) và config.py L9262 tách nhầm thành 'an-utappiya'. Ngữ nguyên chuẩn là 'anu-' + √tap ('đáng hối hận'; đối lập với Iti 31 'Atapanīyasutta' có tiền tố phủ định 'a-'). Đã sửa chốt 'Kinh Đáng Hối Hận'; đề nghị điều phối viên cập nhật lại config.py L9262 khi khóa xuất bản AN 6.",
+    "an6.15:1.2, 1.3, 2.6, 3.1, 3.2, 4.6 — Đối chiếu nhất quán toàn bộ phủ định trong an6.15: 3 câu phần xấu dùng 'anutappā' ('sự mệnh chung đáng hối hận'), 3 câu phần tốt dùng phủ định kép 'ananutappā' ('sự mệnh chung không đáng hối hận'); 'nappajahāsi' (2.8) = 'đã không từ bỏ', 'pajahāsi' (4.8) = 'đã từ bỏ'; đủ 6 pháp khẳng định (2.1–2.5) và 6 pháp phủ định (4.1–4.5).",
+    "an6.11–an6.12:1.3, 2.1, 3.1 — Bỏ trạng từ 'luôn' không có trong Pāli ('paccupaṭṭhitaṁ hoti' = 'hiện diện'); giữ đúng cấu trúc tách riêng an6.12:2.1 ('…pe….' khẩu nghiệp) và an6.12:3.1 (ý nghiệp), đủ 7 hiệu quả 'sāraṇīyo..ekībhāvāya' tại 7 lượt trong an6.12.",
+    "an6.11:5.1–6.1 & an6.12:5.1–6.1 — Giữ hiệu đính 8 phẩm chất giới hạnh ('bhujissāni' = 'đưa đến tự do', 'samādhi' = 'định'), 'sīlasāmaññagato' / 'diṭṭhisāmaññagato' = 'sống hòa đồng trong...', 'diṭṭhi ariyā' = 'quan điểm thuộc bậc Thánh' (khớp Hiến pháp v1.1.0-LOCKED, phân biệt với 'tri kiến' = ñāṇadassana).",
+    "an6.13:1.4, 1.7, 2.2, 2.5, 3.2, 3.5, 4.2, 4.5, 5.2, 5.5 — Chuẩn hóa phân từ bị động 'susamāraddhā' / 'susamāraddhāya' = 'khéo thực hiện trọn vẹn' (khắc phục lỗi chủ-bị động 'khéo tinh cần', tránh lặp 'thực hành' với 'anuṭṭhitā' = 'kiên trì thực hành').",
+    "an6.13:1.6, 2.4, 3.4, 4.4, 5.4, 6.4 — Đồng bộ 14 tiền lệ canonical_tm.json: 'abbhācikkhi' / 'abbhakkhānaṁ' = 'vu khống' (thay 'xuyên tạc') và optative 'na hi bhagavā evaṁ vadeyya' = 'Thế Tôn sẽ không nói như vậy' (thay quá khứ trần thuật 'không hề nói như vậy').",
+    "an6.13:5.3 & 6.2–6.7 — Bảo toàn đúng chuẩn Hiến pháp v1.1.0-LOCKED: 'nimittānusāri viññāṇaṁ' = 'thức ... chạy theo các tướng' (không lẫn với 'anussati' = tùy niệm), 'māyasmā' ('Tôn giả') phân biệt rõ 'āvuso' ('Hiền giả'), cân bằng trích dẫn lồng “tôi là” / “đây là tôi” trong khối ‘...’.",
+    "an6.14:3.1, 5.1 & an6.15:2.3, 4.3 — Làm rõ 'saṅgaṇikārāma' = 'ưa thích tụ hội' (khớp canonical_tm.json, tránh nhầm 'hội chúng' Tăng đoàn); giữ 'bhassārāma' = 'ưa thích nói chuyện' sát mặt chữ Pāli và TM (không thêm 'phiếm').",
+    "an6.14:6.2–6.4 & an6.15:5.2–5.4 — Khôi phục đầy đủ 2 khổ kệ kết kinh an6.15 (bị bản cũ lược bỏ), hiệu đính 'mago' thành ẩn dụ số ít 'Như con thú thích hý luận;' (giữ nghĩa rộng 'thú'), giữ nguyên câu 4 khóa TM 'Cảnh an ổn vô thượng.' ('yogakkhemaṁ anuttaraṁ.').",
+    "an6.11–an6.15:0.1–0.2 — Khóa chuẩn tiêu đề bộ ':0.1' = 'Tăng Chi Bộ 6' (đồng bộ an5_b45 và an6_b01) và ':0.2' = '2. Phẩm Đáng Ghi Nhớ' thuần Việt sạch không kèm ngoặc Pāli."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an6.15:0.3",
+      "update": "Sửa lỗi nghiêm trọng đảo ngược nghĩa: 'Kinh Không Hối Hận' → 'Kinh Đáng Hối Hận' ('Anutappiyasutta' = 'anu-' + √tap, F-01); báo cáo điều phối viên sửa đồng bộ config.py L9262."
+    },
+    {
+      "seg_id": "an6.15:1.2, 1.3, 2.6, 3.1, 3.2, 4.6",
+      "update": "Sửa gerundive 'sự mệnh chung phải hối hận' / 'không phải hối hận' → 'sự mệnh chung đáng hối hận' / 'không đáng hối hận' (F-04), đồng bộ tiêu đề an6.15:0.3."
+    },
+    {
+      "seg_id": "an6.13:1.4, 1.7, 2.2, 2.5, 3.2, 3.5, 4.2, 4.5, 5.2, 5.5",
+      "update": "Đổi 'khéo tinh cần' → 'khéo thực hiện trọn vẹn' cho phân từ bị động 'susamāraddhā/susamāraddhāya' (F-02)."
+    },
+    {
+      "seg_id": "an6.13:1.6, 2.4, 3.4, 4.4, 5.4, 6.4",
+      "update": "Đổi 'xuyên tạc' → 'vu khống' và 'không hề nói như vậy' → 'sẽ không nói như vậy' (F-05), khớp 14 mục canonical_tm.json."
+    },
+    {
+      "seg_id": "an6.11:1.3, 2.1, 3.1, an6.12:1.3, 2.1, 3.1",
+      "update": "Bỏ chữ 'luôn' không có trong Pāli ('paccupaṭṭhitaṁ hoti' = 'hiện diện', F-06)."
+    },
+    {
+      "seg_id": "an6.14:6.2, an6.15:5.2",
+      "update": "Sửa 'Loài thú vui thích hý luận;' → 'Như con thú thích hý luận;' ('mago' số ít, F-03); giữ nguyên 'Cảnh an ổn vô thượng.' theo TM."
+    },
+    {
+      "seg_id": "an6.14:3.1, 5.1, an6.15:2.3, 4.3",
+      "update": "Đổi 'hội chúng' → 'tụ hội' cho 'saṅgaṇikā' (F-09), khớp canonical_tm.json; giữ 'ưa thích nói chuyện' cho 'bhassa'."
+    }
+  ]
+}

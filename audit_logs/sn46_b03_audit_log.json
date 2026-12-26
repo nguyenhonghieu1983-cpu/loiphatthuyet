@@ -1,0 +1,206 @@
+{
+  "batch_id": "sn46_b03",
+  "phase": "phase4_18",
+  "uids": [
+    "sn46.11",
+    "sn46.12",
+    "sn46.13",
+    "sn46.14",
+    "sn46.15",
+    "sn46.16",
+    "sn46.17",
+    "sn46.18",
+    "sn46.19"
+  ],
+  "glossary_version": "1.1.0-LOCKED",
+  "summary_counts": {
+    "total_r1": 8,
+    "total_r1_findings": 5,
+    "total_r1_info": 3,
+    "total_gate1_warnings": 0,
+    "total_adjudications": 8,
+    "accepted": 3,
+    "modified": 0,
+    "rejected": 5,
+    "high": 0,
+    "critical": 0,
+    "major": 0,
+    "medium": 1,
+    "minor": 4,
+    "info": 3,
+    "gate1_hard_errors": 0,
+    "gate1_warnings_total": 0,
+    "segments_total": 137,
+    "segments_modified": 7,
+    "propagated_edits": 4,
+    "titles_0_2_modified": 0,
+    "titles_0_3_modified": 0,
+    "quotes_double": "9/9",
+    "quotes_single": "0/0"
+  },
+  "propagated_consistency_edits": [
+    {
+      "term": "Lược bỏ ngoặc đơn chú Pāli thừa trong thân chánh kinh (R1-04)",
+      "seg_ids": [
+        "sn46.14:1.1",
+        "sn46.14:1.2",
+        "sn46.15:1.1",
+        "sn46.15:1.2",
+        "sn46.16:1.1"
+      ],
+      "description": "Gỡ bỏ toàn bộ chú thích Pāli trong ngoặc đơn lặp lại ở thân chánh kinh ba bài kinh Bệnh liên tiếp — (Veḷuvana), (Kalandakanivāpa), (Pippaliguhā), (Gijjhakūṭa) — khớp 100% với proper_noun_policy (v1.1.0-LOCKED) và TM chuẩn, giữ nguyên chính tả MS 'hang Pippali' (pp) và chuyển toàn bộ chú dẫn Pāli sang philological_notes."
+    }
+  ],
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "seg_id": "sn46.19:0.3",
+      "severity": "MEDIUM",
+      "category": "title_mistranslation",
+      "decision": "REJECTED",
+      "rationale": "Ghi nhận phân tích ngữ pháp Pāli MS của R1 là chuẩn xác: trong sn46.19:1.1 và 1.4 ('bojjhaṅgā ... ariyā niyyānikā'), 'ariyā' là tính từ bổ nghĩa cho 'satta bojjhaṅgā' (bảy giác chi thuộc bậc Thánh / cao thượng, có tính dẫn xuất), và thân kinh đã dịch chuẩn là 'thuộc bậc Thánh'. Tuy nhiên, bác bỏ đề xuất sửa nhan đề 0.3 nhằm giữ nguyên 'Kinh Bậc Thánh (Ariyasutta)' khớp tuyệt đối với bảng mục lục khóa cứng trong config.py dòng 5297 (bảo đảm TITLE_DIFFS=[]), đồng thời giải thích tường minh chức năng tính từ của 'ariyā' trong philological_notes.",
+      "before": "Kinh Bậc Thánh (Ariyasutta)",
+      "after": "Kinh Bậc Thánh (Ariyasutta)"
+    },
+    {
+      "id": "R1-02",
+      "seg_id": "sn46.16:1.3",
+      "severity": "LOW",
+      "category": "grammar_aspect",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận sửa lỗi thể động từ của quá khứ phân từ Pāli 'nisinnaṁ' (đối cách số ít giống đực của nisinna, quá khứ phân từ của nisīdati = đã ngồi xuống / đang an tọa, nối tiếp ngay sau quá khứ bất định 'ekamantaṁ nisīdi'). Đổi 'Đối với Tôn giả Mahācunda đang ngồi xuống một bên, Thế Tôn nói điều này:' thành 'Khi Tôn giả Mahācunda đã ngồi xuống một bên, Thế Tôn nói điều này:' để diễn đạt đúng trật tự hoàn thành hành động và thuận văn phong Nikāya.",
+      "before": "Rồi Tôn giả Mahācunda đi đến chỗ Thế Tôn; sau khi đến, đảnh lễ Thế Tôn rồi ngồi xuống một bên. Đối với Tôn giả Mahācunda đang ngồi xuống một bên, Thế Tôn nói điều này:",
+      "after": "Rồi Tôn giả Mahācunda đi đến chỗ Thế Tôn; sau khi đến, đảnh lễ Thế Tôn rồi ngồi xuống một bên. Khi Tôn giả Mahācunda đã ngồi xuống một bên, Thế Tôn nói điều này:"
+    },
+    {
+      "id": "R1-03",
+      "seg_id": "sn46.16:1.4",
+      "severity": "LOW",
+      "category": "idiom_and_addition",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận sửa lỗi thêm từ không có trong MS Pāli và làm rõ sắc thái thành ngữ thỉnh thuyết: nguyên bản '“paṭibhantu taṁ, cunda, bojjhaṅgā”ti.' chỉ có đại từ 'taṁ' (không có 'citte' / 'tâm'), còn động từ mệnh lệnh cách ngôi 3 số nhiều 'paṭibhantu' (paṭibhāti, Sāratthappakāsinī giải thích là 'bhāsituṁ upaṭṭhahantu' — hãy hiện khởi để thuyết lên) là lời Thế Tôn thỉnh mời Tôn giả Cunda tuyên thuyết bảy giác chi (nối mạch trực tiếp sang 2.1 và 3.1 'Idamavocāyasmā cundo'). Sửa thành '“Này Cunda, ông hãy thuyết lên các giác chi.”' và ghi chú nghĩa gốc của 'paṭibhantu taṁ' trong philological_notes.",
+      "before": "“Này Cunda, các giác chi hãy hiện khởi nơi tâm ông.”",
+      "after": "“Này Cunda, ông hãy thuyết lên các giác chi.”"
+    },
+    {
+      "id": "R1-04",
+      "seg_id": "sn46.14:1.1",
+      "severity": "LOW",
+      "category": "proper_noun_parenthetical_gloss",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận và lan tỏa trên cả 5 đoạn liên quan của 3 bài kinh Bệnh (sn46.14:1.1, 1.2; sn46.15:1.1, 1.2; sn46.16:1.1): theo proper_noun_policy trong Hiến pháp v1.1.0-LOCKED, dòng Pāli song ngữ 1–1 bên dưới luôn bảo toàn nguyên văn MS, nên không chêm ngoặc đơn chú Pāli thừa vào thân chánh kinh — đặc biệt lặp lại '(Veḷuvana)', '(Kalandakanivāpa)' qua ba bài liên tiếp và ghi trùng 'hang Pippali (Pippaliguhā)'. Lược sạch các ngoặc đơn này để khớp 100% TM chuẩn, giữ vững chính tả MS 'hang Pippali' (pp) và đưa toàn bộ chú thích địa danh Pāli (Veḷuvana, Kalandakanivāpa, Pippaliguhā, Gijjhakūṭa) sang philological_notes.",
+      "before": "sn46.14:1.1/15:1.1/16:1.1: trong Trúc Lâm (Veḷuvana), tại chỗ nuôi dưỡng loài sóc (Kalandakanivāpa). | sn46.14:1.2: tại hang Pippali (Pippaliguhā) | sn46.15:1.2: trên núi Linh Thứu (Gijjhakūṭa)",
+      "after": "sn46.14:1.1/15:1.1/16:1.1: trong Trúc Lâm, tại chỗ nuôi dưỡng loài sóc. | sn46.14:1.2: tại hang Pippali | sn46.15:1.2: trên núi Linh Thứu"
+    },
+    {
+      "id": "R1-05",
+      "seg_id": "sn46.17:5.3",
+      "severity": "LOW",
+      "category": "verse_lexical_shift",
+      "decision": "REJECTED",
+      "rationale": "Không sửa đổi: giữ nguyên hai câu kệ 'Bậc trí nên tẩy sạch, / Tâm mình khỏi cấu uế.' (cho 'Pariyodapeyya attānaṁ, / cittaklesehi paṇḍito.') để bảo toàn sự đồng bộ nguyên văn 100% với bài kệ song song đã chốt tại sn45.34:6.3–6.4 (sn45_b05_final.json) trong cùng Đại Phẩm (Mahāvagga), giữ trọn âm điệu ngũ ngôn tự nhiên (tránh từ ghép cứng 'tâm cấu'), đồng thời ghi nhận rõ cấu trúc ngữ căn attānaṁ + cittaklesehi (và đối chiếu dhp88:3–4) trong philological_notes.",
+      "before": "Bậc trí nên tẩy sạch, / Tâm mình khỏi cấu uế.",
+      "after": "Bậc trí nên tẩy sạch, / Tâm mình khỏi cấu uế."
+    },
+    {
+      "id": "R1-06",
+      "seg_id": "sn46.12:1.2",
+      "severity": "INFO",
+      "category": "verified_distinction",
+      "decision": "REJECTED",
+      "rationale": "Không sửa đổi — xác nhận giữ nguyên T1: bản dịch bám sát dị biệt nguyên bản MS Pāli giữa sn46.12:1.2 ('etaṁ pubbaṅgamaṁ etaṁ nimittaṁ' → 'đây là điều đi trước, đây là điềm báo') và sn46.13:1.2 ('etaṁ pubbaṅgamaṁ etaṁ pubbanimittaṁ' → 'đây là điều đi trước, đây là điềm báo trước'), không tự ý san bằng hai từ gốc.",
+      "before": "đây là điều đi trước, đây là điềm báo cho sự sinh khởi của bảy giác chi",
+      "after": "đây là điều đi trước, đây là điềm báo cho sự sinh khởi của bảy giác chi"
+    },
+    {
+      "id": "R1-07",
+      "seg_id": "sn46.18:1.1",
+      "severity": "INFO",
+      "category": "etymology_verification",
+      "decision": "REJECTED",
+      "rationale": "Không sửa đổi — xác nhận giữ nguyên cặp đối xứng 'bỏ lỡ / thành tựu' cho 'viraddha / āraddha' (sn46.18:1.1–1.2, 1.5–1.6) theo ngữ căn đối lập vi-√rādh và ā-√rādh (khớp dict_lookup.json 'āraddho -> āraddha: accomplished, achieved' và đồng bộ hoàn toàn với kinh song song sn45.33). Ghi nhận thêm sắc thái đọc theo ā-√rabh ('khởi sự/thực hành') trong philological_notes.",
+      "before": "bỏ lỡ bảy giác chi ... thành tựu bảy giác chi",
+      "after": "bỏ lỡ bảy giác chi ... thành tựu bảy giác chi"
+    },
+    {
+      "id": "R1-08",
+      "seg_id": "sn46.14:1.2",
+      "severity": "INFO",
+      "category": "proper_noun_consistency_note",
+      "decision": "REJECTED",
+      "rationale": "Không sửa đổi — xác nhận tuân thủ tuyệt đối bảng proper_noun_canonical_map của Hiến pháp v1.1.0-LOCKED: 'Mahāmoggallāna' nằm trong mục familiar_vietnamese_canonical nên dịch chuẩn 'Đại Mục-kiền-liên' (hô cách 'moggallāna' → 'Mục-kiền-liên'), còn 'Mahākassapa' và 'Mahācunda' chưa nằm trong bảng khóa nên giữ chính tả Pāli đủ dấu phụ (hô cách 'kassapa' → 'Kassapa', 'cunda' → 'Cunda'). Lưu ý biên tập dài hạn được ghi nhận trong philological_notes.",
+      "before": "Tôn giả Mahākassapa / Tôn giả Đại Mục-kiền-liên / Tôn giả Mahācunda",
+      "after": "Tôn giả Mahākassapa / Tôn giả Đại Mục-kiền-liên / Tôn giả Mahācunda"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "sn46.19:0.3, 1.1 & 1.4",
+      "note": "Phân định lớp tiêu đề và ngữ pháp tính từ 'ariyā' (R1-01): Trong thân kinh sn46.19:1.1 và 1.4 ('bojjhaṅgā bhāvitā bahulīkatā ariyā niyyānikā nīyanti takkarassa sammā dukkhakkhayāya'), 'ariyā' là tính từ (số nhiều giống nam/trung) bổ nghĩa cho 'satta bojjhaṅgā' (bảy giác chi thuộc bậc Thánh / cao thượng, có tính dẫn xuất), không chỉ nhân vật Bậc Thánh (ariyapuggala), và thân kinh đã dịch chuẩn là 'thuộc bậc Thánh, có tính dẫn xuất, dẫn dắt người thực hành đến sự đoạn tận khổ đau một cách chân chánh'. Nhan đề 0.3 giữ nguyên 'Kinh Bậc Thánh (Ariyasutta)' theo khóa cứng mục lục trong config.py dòng 5297 (TITLE_DIFFS=[])."
+    },
+    {
+      "seg_id": "sn46.16:1.3",
+      "note": "Hiệu đính thể động từ của quá khứ phân từ 'nisinnaṁ' (R1-02): Trong 'Ekamantaṁ nisinnaṁ kho āyasmantaṁ mahācundaṁ bhagavā etadavoca:', 'nisinnaṁ' (quá khứ phân từ của nisīdati, đối cách số ít giống đực bổ nghĩa cho āyasmantaṁ mahācundaṁ) diễn tả trạng thái đã ngồi yên vị một bên sau hành động 'ekamantaṁ nisīdi' ở câu trước. T2 sửa 'đang ngồi xuống' của T1 thành 'Khi Tôn giả Mahācunda đã ngồi xuống một bên, Thế Tôn nói điều này:' để chính xác về ngữ pháp Pāli."
+    },
+    {
+      "seg_id": "sn46.16:1.4",
+      "note": "Hiệu đính thành ngữ thỉnh thuyết 'paṭibhantu taṁ' (R1-03): Nguyên bản MS '“paṭibhantu taṁ, cunda, bojjhaṅgā”ti.' không có danh từ 'citte' ('tâm'); 'paṭibhantu' (mệnh lệnh cách ngôi 3 số nhiều của paṭibhāti = hiện khởi sáng tỏ/ứng hiện) đi với đối cách 'taṁ' là thành ngữ kinh điển để thỉnh mời vị Tỷ-kheo cất lời tuyên thuyết điều hiện khởi rõ ràng (Sāratthappakāsinī chú giải: 'paṭibhantu tanti bhāsituṁ upaṭṭhahantu'). T2 bỏ chữ 'tâm' dư và sửa thành '“Này Cunda, ông hãy thuyết lên các giác chi.”' để khớp liền mạch với việc Tôn giả Cunda cất lời thuyết ngay ở 2.1 và câu kết 3.1 'Idamavocāyasmā cundo.'"
+    },
+    {
+      "seg_id": "sn46.14:1.1–1.2, sn46.15:1.1–1.2 & sn46.16:1.1",
+      "note": "Chú dẫn địa danh Pāli MS tách khỏi thân chánh kinh (R1-04): Theo proper_noun_policy (v1.1.0-LOCKED), bản song ngữ 1–1 đã hiển thị trọn dòng Pāli bên dưới, nên T2 lược sạch ngoặc đơn chú Pāli lặp lại trong chánh văn 3 bài kinh Bệnh: (1) 'Trúc Lâm' = Veḷuvana (đủ 'ḷ'), 'chỗ nuôi dưỡng loài sóc' = Kalandakanivāpa (sn46.14:1.1, 15:1.1, 16:1.1); (2) 'hang Pippali' = Pippaliguhā (sn46.14:1.2 — bảo toàn chính tả MS 'pp', sửa lỗi 'Pipphalì' của HTMC và dị dạng 'Pipphali' của Sujato); (3) 'núi Linh Thứu' = Gijjhakūṭa pabbata (sn46.15:1.2, đủ 'ū/ṭ')."
+    },
+    {
+      "seg_id": "sn46.14:1.2, sn46.15:1.2 & sn46.16:1.3",
+      "note": "Quy chuẩn nhân danh trong chùm 3 bài kinh Bệnh (R1-08): Tuân thủ nghiêm bảng proper_noun_canonical_map (v1.1.0-LOCKED), 'Mahāmoggallāna' dịch là 'Đại Mục-kiền-liên' (hô cách 'moggallāna' → 'Mục-kiền-liên'), còn 'Mahākassapa' và 'Mahācunda' giữ nguyên chính tả Pāli đủ dấu phụ (hô cách 'Kassapa', 'Cunda'; riêng sn46.16:3.1 bám sát MS 'āyasmā cundo' → 'Tôn giả Cunda' thay vì thêm 'Mahā-' như HTMC). Ghi nhận lưu ý biên tập dài hạn nếu sau này bổ sung Mahākassapa/Mahācunda vào bảng khóa."
+    },
+    {
+      "seg_id": "sn46.17:1.1–6.6",
+      "note": "Đồng bộ bài kệ ngũ ngôn Pāraṅgamasutta và cấu trúc dấu ngoặc MS (R1-05): Toàn bộ 22 dòng kệ (2.1–6.6) đồng bộ nguyên văn 100% với bản chuẩn đã chốt tại sn45.34:3.1–7.6 (sn45_b05_final.json), bao gồm cặp câu 5.3–5.4 'Bậc trí nên tẩy sạch, / Tâm mình khỏi cấu uế.' cho 'Pariyodapeyya attānaṁ, / cittaklesehi paṇḍito.' (nghĩa từng ngữ căn: 'attānaṁ' = tự mình, 'cittaklesehi' = khỏi các cấu uế của tâm; đối chiếu thêm dhp88:3–4 'Bậc trí tự tẩy sạch, / Mọi cấu uế trong tâm.'). Đồng thời giữ đúng ranh giới ngoặc kép MS mở tại 1.1 và đóng tại 6.6 (không thêm câu dẫn 'Idamavoca...' như bản cũ)."
+    },
+    {
+      "seg_id": "sn46.12:1.2 & sn46.13:1.2",
+      "note": "Bảo toàn dị biệt vi tế trong nguyên bản MS Pāli giữa hai bài Ví Dụ Mặt Trời (R1-06): sn46.12:1.2 đọc 'etaṁ pubbaṅgamaṁ etaṁ nimittaṁ' (dịch sát là 'đây là điều đi trước, đây là điềm báo'), trong khi sn46.13:1.2 đọc 'etaṁ pubbaṅgamaṁ etaṁ pubbanimittaṁ' (dịch sát là 'đây là điều đi trước, đây là điềm báo trước'). Bản dịch giữ nguyên hai sắc thái này và không tự ý san bằng."
+    },
+    {
+      "seg_id": "sn46.18:1.1–1.6",
+      "note": "Kiểm chứng từ nguyên 'viraddha / āraddha' và cụm 'ariyo maggo' (R1-07): T2 bảo lưu cặp đối xứng 'bỏ lỡ / thành tựu' cho 'viraddha' (vi-√rādh) và 'āraddha' (ā-√rādh, khớp dict_lookup.json 'accomplished, achieved' và sn45.33; ghi nhận truyền thống thứ hai đọc āraddha theo ā-√rabh = khởi sự/thực hành). Đồng thời bảo toàn hiệu đính giáo lý của T1: dịch đúng MS 'ariyo maggo' là 'con đường Thánh', không tự thêm 'Tám ngành' như bản HTMC."
+    },
+    {
+      "seg_id": "sn46.11:1.2–2.2 & sn46.14–16 (khôi phục lược đoạn)",
+      "note": "Xác nhận toàn bộ khôi phục văn bản MS từ T1: (1) sn46.11 khôi phục đủ từ chỉ định 'evamete' ('như vậy') ở 1.2 và trọn 4 bổ ngữ 'vivekanissitaṁ virāganissitaṁ nirodhanissitaṁ vossaggapariṇāmiṁ' ở 2.2; (2) sn46.15 khôi phục đủ 19/19 đoạn Bilara vốn bị HTMC lược thành '[Vi-n 1-6.]'; (3) sn46.14:4.4, sn46.15:4.4 và sn46.16:3.4 khôi phục trọn vẹn câu kết 'Tathāpahīno ... so ābādho ahosīti.' vốn bị lược trong bản tiếng Anh Sujato; (4) kiểm tra cân bằng ngoặc kép cong đạt tuyệt đối 9/9 bài (diff=0/0, 0 ngoặc thẳng)."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "sn46.14:1.1–1.2, sn46.15:1.1–1.2, sn46.16:1.1",
+      "minh_chau": "hang Pipphalì / (lược toàn bộ sn46.15) / rừng Trúc, chỗ nuôi dưỡng các con sóc",
+      "new_vi": "Gỡ bỏ các chú thích Pāli trong ngoặc đơn thừa ở thân chánh kinh — giữ gọn chuẩn TM: 'trong Trúc Lâm, tại chỗ nuôi dưỡng loài sóc', 'tại hang Pippali', 'trên núi Linh Thứu'; đưa đối chiếu Pāli (Veḷuvana, Kalandakanivāpa, Pippaliguhā đủ 'pp', Gijjhakūṭa) sang philological_notes.",
+      "reason": "R1-04 ACCEPTED (lan tỏa đủ 5 đoạn trên 3 bài kinh Bệnh)."
+    },
+    {
+      "seg_id": "sn46.16:1.3",
+      "minh_chau": "ngồi xuống một bên. Thế Tôn nói với Tôn giả Mahà Cunda đang ngồi xuống một bên:",
+      "new_vi": "Sửa quá khứ phân từ 'nisinnaṁ' từ 'đang ngồi xuống' sang 'Khi Tôn giả Mahācunda đã ngồi xuống một bên, Thế Tôn nói điều này:' khớp ngữ pháp Pāli sau 'ekamantaṁ nisīdi'.",
+      "reason": "R1-02 ACCEPTED."
+    },
+    {
+      "seg_id": "sn46.16:1.4",
+      "minh_chau": "Này Cunda, hãy nói lên các giác chi.",
+      "new_vi": "Sửa thành '“Này Cunda, ông hãy thuyết lên các giác chi.”' — bỏ chữ 'tâm' dư ngoài MS ('paṭibhantu taṁ, cunda, bojjhaṅgā') và làm rõ sắc thái thỉnh mời thuyết giảng nối mạch 2.1–3.1.",
+      "reason": "R1-03 ACCEPTED."
+    },
+    {
+      "seg_id": "sn46.19:0.3",
+      "minh_chau": "46.19. Thánh",
+      "new_vi": "Giữ nguyên tiêu đề khóa cứng 'Kinh Bậc Thánh (Ariyasutta)' khớp config.py dòng 5297 (TITLE_DIFFS=[]), đồng thời ghi chú rõ tính từ 'ariyā' bổ nghĩa cho 'satta bojjhaṅgā' (đã dịch 'thuộc bậc Thánh' tại 1.1 & 1.4) trong philological_notes.",
+      "reason": "R1-01 REJECTED (khóa đồng bộ mục lục)."
+    },
+    {
+      "seg_id": "sn46.17:5.3–5.4, sn46.12:1.2, sn46.18:1.1, sn46.14:1.2",
+      "minh_chau": "Bậc trí tự tẩy sạch, / Các cấu uế tâm tư / điềm báo trước / thối thất – tấn tu / Mahà Kassapa – Mahà Cunda",
+      "new_vi": "Xác nhận giữ nguyên: kệ sn46.17:5.3–5.4 đồng bộ nguyên văn sn45.34:6.3–6.4 ('Bậc trí nên tẩy sạch, / Tâm mình khỏi cấu uế.'); phân biệt MS 'nimittaṁ' ('điềm báo', 46.12:1.2) vs 'pubbanimittaṁ' ('điềm báo trước', 46.13:1.2); cặp đối xứng 'bỏ lỡ / thành tựu' (vi-√rādh / ā-√rādh); chuẩn nhân danh v1.1.0-LOCKED (Mahākassapa / Đại Mục-kiền-liên / Mahācunda).",
+      "reason": "R1-05, R1-06, R1-07, R1-08 REJECTED (bảo toàn đồng bộ kho & Hiến pháp)."
+    }
+  ]
+}

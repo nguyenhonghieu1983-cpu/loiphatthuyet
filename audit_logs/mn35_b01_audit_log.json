@@ -1,0 +1,347 @@
+{
+  "batch_id": "mn35_b01",
+  "final_sha256": "bf8de54be5584c9b9d7aa09081dfe8232b49782c1e8716553920610bf5766622",
+  "summary": {
+    "total_findings": 17,
+    "accepted": 5,
+    "modified": 8,
+    "rejected": 4,
+    "gate1_warnings_total": 0,
+    "gate1_warnings_false_positive": 0,
+    "philological_notes_count": 9,
+    "segments_modified": 19,
+    "modified_segment_ids": [
+      "mn35:2.2",
+      "mn35:3.2",
+      "mn35:4.1",
+      "mn35:4.7",
+      "mn35:5.4",
+      "mn35:5.6",
+      "mn35:5.8",
+      "mn35:5.9",
+      "mn35:6.2",
+      "mn35:6.4",
+      "mn35:8.2",
+      "mn35:9.2",
+      "mn35:9.4",
+      "mn35:10.1",
+      "mn35:10.3",
+      "mn35:10.5",
+      "mn35:10.7",
+      "mn35:13.4",
+      "mn35:13.9"
+    ],
+    "mandatory_tm_sync_segments": [],
+    "do_not_overwrite_shared_tm_segments": [
+      "mn35:2.2",
+      "mn35:8.2"
+    ],
+    "quote_balance": {
+      "double_curly": "25/25 (diff=0)",
+      "single_curly": "7/7 (diff=0)",
+      "parens": "0/0",
+      "brackets": "0/0",
+      "straight_quotes": 0,
+      "em_dashes": "8 (pali_root.json có 9 trên 8 phân đoạn: mn35:12.3, 12.5, 12.7, 12.8x2, 12.9, 13.3, 13.8; mn35:1.1 bỏ '—' theo mẫu khóa cứng evam_me_sutam)",
+      "en_dashes": 0,
+      "ellipses": 0,
+      "eth_char_u00d0": 0,
+      "nesting_errors": 0
+    }
+  },
+  "gate1_warning_resolutions": [],
+  "adjudications": [
+    {
+      "finding_id": "R1-01",
+      "seg_id": "mn35:8.2",
+      "source": "R1-BLIND",
+      "severity": "MAJOR",
+      "category": "pronoun_consistency",
+      "issue": "Đại từ ngôi 3 chỉ Saccaka đột ngột đổi từ 'ông' (mn35:2.1, 3.3, 3.4, 5.2, 7.2, 8.1) sang 'anh' ngay câu nối tiếp 8.1.",
+      "decision": "ACCEPTED",
+      "rationale": "Bắt buộc sửa 'anh' → 'ông' để đồng nhất đại từ ngôi thứ ba chỉ Saccaka xuyên suốt toàn bài kinh (2.1, 2.2, 3.3, 3.4, 5.2, 7.2, 8.1, 8.2) và phù hợp cách Thế Tôn gọi Saccaka ('ông') trong cuộc đối thoại liền sau. LƯU Ý BẮT BUỘC: KHÔNG ghi đè TM dùng chung (tm_matches.json / kho TM trung tâm), vì câu Pāli dùng chung này xuất hiện ở nhiều kinh khác với nhân vật khác có thể giữ 'anh'.",
+      "before": "Sau khi trao đổi những lời chào hỏi thân hữu, đáng ghi nhớ, anh ngồi xuống một bên.",
+      "after": "Sau khi trao đổi những lời chào hỏi thân hữu, đáng ghi nhớ, ông ngồi xuống một bên."
+    },
+    {
+      "finding_id": "R1-02",
+      "seg_id": "mn35:9.4",
+      "source": "R1-BLIND",
+      "severity": "MODERATE",
+      "category": "addition_and_repetition",
+      "issue": "Nguyên bản Pāli không có hô cách 'bho gotama' mà dùng chủ cách ngôi 3 tôn kính 'bhavaṁ gotamo'. Bản dịch tự thêm 'Này Tôn giả Gotama,' gây lặp liền hai lần danh xưng 'Tôn giả Gotama'.",
+      "decision": "ACCEPTED",
+      "rationale": "Bỏ cụm 'Này Tôn giả Gotama,' không có trong nguyên bản Pāli để chấm dứt lặp kép danh xưng và bám sát cú pháp câu hỏi trực tiếp bằng chủ cách tôn kính 'bhavaṁ gotamo' (nhất quán cách dịch 'Tôn giả Gotama' toàn kho DN/MN).",
+      "before": "“Này Tôn giả Gotama, Tôn giả Gotama huấn luyện các đệ tử như thế nào, và phần lớn lời giáo huấn của Tôn giả Gotama đối với các đệ tử có nội dung như thế nào?”",
+      "after": "“Tôn giả Gotama huấn luyện các đệ tử như thế nào, và phần lớn lời giáo huấn của Tôn giả Gotama đối với các đệ tử có nội dung như thế nào?”"
+    },
+    {
+      "finding_id": "R1-03",
+      "seg_id": "mn35:5.6",
+      "source": "R1-BLIND",
+      "severity": "MODERATE",
+      "category": "lexical_accuracy",
+      "issue": "'kiḷañja' là tấm chiếu/tấm phên đan của nghề nấu rượu, không phải 'tấm sàng' (rây lọc), dễ nhầm lẫn với tấm lưới lọc 'vālaṁ' ở ví dụ 3 (mn35:5.8).",
+      "decision": "MODIFIED",
+      "rationale": "Chọn một phương án chuẩn xác và gọn sạch (không giữ ngoặc đơn giải thích): sửa 'tấm sàng lớn' → 'tấm phên đan lớn' cho 'soṇḍikākiḷañjaṁ' (phên đan bằng nan/cót dùng trong nghề nấu rượu, phân biệt rạch ròi với 'tấm lưới lọc' của 'vālaṁ' tại 5.8). Đồng thời sửa 'các góc' → 'góc' bám sát định sở cách số ít 'kaṇṇe' và đồng bộ với mn35:5.8.",
+      "before": "Ví như một người thợ nấu rượu khỏe mạnh ném tấm sàng lớn của nghề nấu rượu xuống hồ nước sâu, rồi nắm lấy các góc mà kéo tới, lôi lui, vần quanh;",
+      "after": "Ví như một người thợ nấu rượu khỏe mạnh ném tấm phên đan lớn của nghề nấu rượu xuống hồ nước sâu, rồi nắm lấy góc mà kéo tới, lôi lui, vần quanh;"
+    },
+    {
+      "finding_id": "R1-04",
+      "seg_id": "mn35:5.9",
+      "source": "R1-BLIND",
+      "severity": "MODERATE",
+      "category": "consistency_and_lexical_accuracy",
+      "issue": "Bất nhất cặp động từ song đối giữa mn35:5.8 ('nipphoṭeyya' -> 'đập sạch') và mn35:5.9 ('nipphoṭessāmi' -> 'đập tan'). Động từ 'nipphoṭeti' mang nghĩa vỗ/đập cho rụng sạch bã cặn, 'đập tan' đẩy nghĩa quá mạnh.",
+      "decision": "ACCEPTED",
+      "rationale": "Sửa 'đập tan' → 'đập sạch' để giữ đối xứng tuyệt đối giữa ví dụ (5.8: 'nipphoṭeyya') và phần áp dụng (5.9: 'nipphoṭessāmi') theo đúng kỹ pháp lặp kinh điển Pāli.",
+      "before": "cũng vậy, bằng lý lẽ tranh luận, tôi sẽ rũ lên, giũ xuống, đập tan Sa-môn Gotama.",
+      "after": "cũng vậy, bằng lý lẽ tranh luận, tôi sẽ rũ lên, giũ xuống, đập sạch Sa-môn Gotama."
+    },
+    {
+      "finding_id": "R1-05",
+      "seg_id": "mn35:9.2",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "lexical_accuracy",
+      "issue": "'kiñcideva desaṁ' mang sắc thái bất định ('một điểm nào đó'), dịch 'một điểm nhất định' thiên về xác định; thiếu thể hiện rõ tặng cách 'me' ('cho tôi').",
+      "decision": "MODIFIED",
+      "rationale": "Đổi 'một điểm nhất định' → 'một điểm nào đó' giữ đúng sắc thái phiếm định của 'kiñci + eva', bổ sung 'cho tôi' ứng với 'me', và dùng 'để giải đáp câu hỏi' ('pañhassa veyyākaraṇāya') gọn tự nhiên hơn thể bị động 'để được giải đáp'.",
+      "before": "“Tôi muốn hỏi Tôn giả Gotama về một điểm nhất định, nếu Tôn giả Gotama dành cơ hội để trả lời câu hỏi.”",
+      "after": "“Tôi muốn hỏi Tôn giả Gotama về một điểm nào đó, nếu Tôn giả Gotama dành cho tôi cơ hội để giải đáp câu hỏi.”"
+    },
+    {
+      "finding_id": "R1-06",
+      "seg_id": "mn35:13.4, mn35:13.9",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "clarity_and_idiom",
+      "issue": "Lặp hai cụm 'như thế này' liên tiếp tuy sát mặt chữ 'evaṁ ... evaṁ', nhưng trong tiếng Việt dễ gây hiểu nhầm thành mệnh lệnh tự mâu thuẫn.",
+      "decision": "ACCEPTED",
+      "rationale": "Đổi vế phủ định thứ hai từ 'như thế này' → 'như thế kia' ở cả mn35:13.4 và mn35:13.9 để diễn tả minh bạch hai trạng thái đối lập (khả ý vs bất khả ý) của quyền hành trên sắc uẩn.",
+      "before": "rằng sắc của tôi hãy như thế này, sắc của tôi chớ như thế này?”",
+      "after": "rằng sắc của tôi hãy như thế này, sắc của tôi chớ như thế kia?”"
+    },
+    {
+      "finding_id": "R1-07",
+      "seg_id": "mn35:4.1, 4.7, 4.8, 7.3, 7.4, 9.2, 10.1, 10.3, 10.5, 10.7, 11.3, 11.7, 12.5, 12.7, 12.12",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "pronoun_and_register",
+      "issue": "Bất nhất cách dịch hô cách 'bho gotama' giữa 'này Tôn giả Gotama' (10.1–10.7) và 'Thưa Tôn giả Gotama' (11.3–12.12), cùng 'Này/này Tôn giả Assaji' (4.1, 4.7).",
+      "decision": "MODIFIED",
+      "rationale": "Đối chiếu toàn kho Trung Bộ Kinh (mn4_b01, mn7_b01, mn27_b02, mn30_b01) cho thấy 'bho gotama' được thống nhất 100% là 'Thưa/thưa Tôn giả Gotama' (phân biệt rạch ròi với 'bhante' = 'bạch Thế Tôn'). Do đó thống nhất mn35:10.1, 10.3, 10.5, 10.7 sang 'Thưa/thưa Tôn giả Gotama' (khớp 11.3, 11.7, 12.5, 12.7, 12.12) và mn35:4.1, 4.7 ('bho assaji') sang 'Thưa/thưa Tôn giả Assaji' (đồng bộ thêm 'bhonto' = 'thưa' ở 5.3). Giữ nguyên 'Tôn giả Gotama ấy' / 'Tôn giả Gotama' tại 4.8, 7.3 (TM), 7.4 (TM) và 9.2 để đồng bộ toàn kho 'bhavaṁ gotamo', và giữ 'Này các vị,' cho 'bho' đứng riêng ở 7.3 (TM).",
+      "before": "4.1, 4.7: Này/này Tôn giả Assaji | 10.1, 10.3, 10.5, 10.7: Này/này Tôn giả Gotama",
+      "after": "4.1, 4.7: Thưa/thưa Tôn giả Assaji | 10.1, 10.3, 10.5, 10.7: Thưa/thưa Tôn giả Gotama"
+    },
+    {
+      "finding_id": "R1-08",
+      "seg_id": "mn35:2.2",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "pronoun_consistency",
+      "issue": "Người kể chuyện dùng 'Ông ta' ở 2.2 (sắc thái hơi hạ thấp), trong khi các đoạn kề cận 2.1, 3.3, 3.4, 5.2, 7.2, 8.1 (và 8.2 sau khi sửa) đều dùng trung tính 'ông'.",
+      "decision": "ACCEPTED",
+      "rationale": "Sửa 'Ông ta' → 'Ông' để đồng nhất đại từ trần thuật ngôi thứ ba trung tính ứng với 'So' trên cả 8 phân đoạn kể về Saccaka (2.1, 2.2, 3.3, 3.4, 5.2, 7.2, 8.1, 8.2). LƯU Ý BẮT BUỘC: KHÔNG ghi đè TM dùng chung (tm_matches.json / kho TM trung tâm).",
+      "before": "Ông ta thường tuyên bố giữa hội chúng tại Tỳ-xá-ly lời nói như sau:",
+      "after": "Ông thường tuyên bố giữa hội chúng tại Tỳ-xá-ly lời nói như sau:"
+    },
+    {
+      "finding_id": "R1-09",
+      "seg_id": "mn35:5.4",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "precision_and_pronoun",
+      "issue": "(1) Nguyên bản Pāli không có đại từ 'tassa' ứng với 'của ông ta'; (2) 'eḷakaṁ' là danh từ giống đực (con cừu đực / dê đực), dịch 'con cừu' hơi rộng.",
+      "decision": "MODIFIED",
+      "rationale": "Bỏ 'của ông ta' (không có 'tassa' trong Pāli), không chèn '(nào đó)' gây cộm trước tên riêng 'Assaji', viết gọn 'một vị đệ tử danh tiếng là Tỷ-kheo Assaji'; đồng thời chuẩn xác hóa 'eḷakaṁ' (dict_lookup.json: a ram; a male goat) thành 'con cừu đực lông dài'.",
+      "before": "Nếu Sa-môn Gotama giữ vững trước tôi đúng như lập trường mà một đệ tử danh tiếng của ông ta là Tỷ-kheo Assaji đã trình bày với tôi, thì ví như một người lực sĩ nắm lấy bộ lông con cừu lông dài rồi kéo tới, lôi lui, vần quanh;",
+      "after": "Nếu Sa-môn Gotama giữ vững trước tôi đúng như lập trường mà một vị đệ tử danh tiếng là Tỷ-kheo Assaji đã trình bày với tôi, thì ví như một người lực sĩ nắm lấy bộ lông con cừu đực lông dài rồi kéo tới, lôi lui, vần quanh;"
+    },
+    {
+      "finding_id": "R1-10",
+      "seg_id": "mn35:5.8",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "lexical_nuance",
+      "issue": "'soṇḍikādhutto' dịch 'người pha rượu' hơi trung tính so với sắc thái 'dhutta' (tay sành sỏi / kẻ bợm).",
+      "decision": "MODIFIED",
+      "rationale": "Sửa 'người pha rượu' → 'tay nấu rượu' nhằm giữ sắc thái thành thạo/bợm nghề của 'dhutta' mà không trượt nghĩa sang 'kẻ nghiện rượu' vốn mâu thuẫn với ngữ cảnh thao tác lọc rượu song đối cùng 'soṇḍikākammakāro' (5.6); đồng thời sửa 'các góc' → 'góc' khớp định sở cách số ít 'kaṇṇe' và đồng bộ với mn35:5.6.",
+      "before": "Ví như một người pha rượu khỏe mạnh nắm lấy các góc tấm lưới lọc mà rũ lên, giũ xuống, đập sạch;",
+      "after": "Ví như một tay nấu rượu khỏe mạnh nắm lấy góc tấm lưới lọc mà rũ lên, giũ xuống, đập sạch;"
+    },
+    {
+      "finding_id": "R1-11",
+      "seg_id": "mn35:3.2",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "grammar_case",
+      "issue": "'vesāliyaṁ' là định sở cách (tại/trong Tỳ-xá-ly), không phải 'quanh Tỳ-xá-ly' ('parito').",
+      "decision": "MODIFIED",
+      "rationale": "Sửa 'quanh Tỳ-xá-ly' → 'tại Tỳ-xá-ly' (bám sát định sở cách 'vesāliyaṁ', không tự thêm chữ 'thành' vì Pāli không có 'nagara', đồng nhất với mn35:1.2, 2.1, 2.2).",
+      "before": "Trong khi đang đi bộ qua lại, tản bộ quanh Tỳ-xá-ly, Saccaka Nigaṇṭhaputta trông thấy Tôn giả Assaji từ xa đi tới.",
+      "after": "Trong khi đang đi bộ qua lại, tản bộ tại Tỳ-xá-ly, Saccaka Nigaṇṭhaputta trông thấy Tôn giả Assaji từ xa đi tới."
+    },
+    {
+      "finding_id": "R1-12",
+      "seg_id": "mn35:4.7",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "lexical_nuance",
+      "issue": "'dussutaṁ' (du + suta: nghe điều xấu/khó nghe) mang sắc thái chê bai mạnh hơn 'đáng tiếc'.",
+      "decision": "MODIFIED",
+      "rationale": "Chọn phương án tự nhiên hơn trong lời đối thoại lịch sự giữa Saccaka và Tôn giả Assaji: đổi 'đáng tiếc' → 'chẳng hay chút nào' (vẫn rõ nghĩa phủ định/chê bai của tiền tố 'du-' tương xứng 'pāpakā diṭṭhigatā' ở 4.8, tránh nặng nề 'xấu xa'). Áp dụng gộp điều chỉnh R1-07 ('này Tôn giả Assaji' → 'thưa Tôn giả Assaji').",
+      "before": "“Thật đáng tiếc khi phải nghe, này Tôn giả Assaji, rằng chúng tôi lại nghe Sa-môn Gotama có chủ trương như vậy.",
+      "after": "“Thật chẳng hay chút nào khi phải nghe, thưa Tôn giả Assaji, rằng chúng tôi lại nghe Sa-môn Gotama có chủ trương như vậy."
+    },
+    {
+      "finding_id": "R1-13",
+      "seg_id": "mn35:6.2",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "style_and_syntax",
+      "issue": "Ghép câu hỏi tu từ ('Làm sao...?') với mệnh đề khẳng định ('trái lại chính... sẽ...') trong cùng một dấu '?' gượng về cú pháp tiếng Việt (tương tự mn35:6.4).",
+      "decision": "MODIFIED",
+      "rationale": "Áp dụng đối xứng cho cả mn35:6.2 lẫn câu song đối mn35:6.4: tách thành câu hỏi tu từ kết thúc bằng '?' và câu khẳng định đối nghịch kết thúc bằng '!' cho mạch văn tiếng Việt sắc gọn, giữ nguyên 1 cặp ngoặc kép cong trên mỗi phân đoạn (dq_diff=0).",
+      "before": "6.2: “Làm sao Sa-môn Gotama có thể bác bỏ luận thuyết của Saccaka Nigaṇṭhaputta, trái lại chính Saccaka Nigaṇṭhaputta sẽ bác bỏ luận thuyết của Sa-môn Gotama?” | 6.4: “Saccaka Nigaṇṭhaputta kia là ai mà có thể bác bỏ luận thuyết của Thế Tôn, trái lại chính Thế Tôn sẽ bác bỏ luận thuyết của Saccaka Nigaṇṭhaputta?”",
+      "after": "6.2: “Làm sao Sa-môn Gotama có thể bác bỏ luận thuyết của Saccaka Nigaṇṭhaputta được? Trái lại, chính Saccaka Nigaṇṭhaputta sẽ bác bỏ luận thuyết của Sa-môn Gotama!” | 6.4: “Saccaka Nigaṇṭhaputta kia là ai mà có thể bác bỏ luận thuyết của Thế Tôn? Trái lại, chính Thế Tôn sẽ bác bỏ luận thuyết của Saccaka Nigaṇṭhaputta!”"
+    },
+    {
+      "finding_id": "R1-14",
+      "seg_id": "mn35:1.2, mn35:6.5",
+      "source": "R1-BLIND",
+      "severity": "INFO",
+      "category": "proper_noun_policy",
+      "issue": "'kūṭāgārasālā' dịch nhất quán 'giảng đường có nóc nhọn' (1.2 từ TM, đồng bộ 6.5); Hiến pháp v1.1.0-LOCKED chưa khóa tên địa danh này.",
+      "decision": "REJECTED",
+      "rationale": "Không chỉnh sửa chính văn vì đúng nguyên nghĩa, nhất quán nội tại và khớp TM mn35:1.2; ghi nhận kiến nghị chuẩn hóa 'Kūṭāgārasālā' vào các phiên bản từ điển tương lai trong philological_notes.",
+      "before": "ở Đại Lâm, trong giảng đường có nóc nhọn",
+      "after": "ở Đại Lâm, trong giảng đường có nóc nhọn"
+    },
+    {
+      "finding_id": "R1-15",
+      "seg_id": "mn35:2.1",
+      "source": "R1-BLIND",
+      "severity": "INFO",
+      "category": "lexical_nuance",
+      "issue": "Gợi ý cân nhắc trau chuốt 'bhassappavādako' ('người ưa tranh luận') thành 'nhà biện luận / người giỏi tranh luận'.",
+      "decision": "REJECTED",
+      "rationale": "Không phải lỗi nghĩa; cách dịch 'người ưa tranh luận, tự xưng là bậc trí giả' đã rõ ràng, tự nhiên và khớp đúng ngữ cảnh tự phụ của Saccaka ở các câu liền sau (2.3–2.5). Ghi nhận sắc thái 'pavādaka' trong philological_notes.",
+      "before": "người ưa tranh luận, tự xưng là bậc trí giả",
+      "after": "người ưa tranh luận, tự xưng là bậc trí giả"
+    },
+    {
+      "finding_id": "R1-16",
+      "seg_id": "mn35:10.7",
+      "source": "R1-BLIND",
+      "severity": "INFO",
+      "category": "conciseness",
+      "issue": "Cụm 'con người cá nhân này' (dịch kép 'purisa' + 'puggala') hơi nặng/lặp ý.",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên 'con người cá nhân này' để bảo toàn đúng cặp danh từ ghép đồng nghĩa 'purisapuggalo' trong nguyên bản Pāli (mn35:10.7 chỉ được sửa cụm hô cách 'này Tôn giả Gotama' → 'thưa Tôn giả Gotama' theo R1-07).",
+      "before": "con người cá nhân này",
+      "after": "con người cá nhân này"
+    },
+    {
+      "finding_id": "R1-17",
+      "seg_id": "mn35:10.2, mn35:11.6, mn35:13.13",
+      "source": "R1-BLIND",
+      "severity": "INFO",
+      "category": "style_and_nuance",
+      "issue": "Ba gợi ý văn phong: (1) 10.2 thêm '—' trước 'Thế Tôn đáp.'; (2) 11.6 'nibbeṭhehi' → 'gỡ rối / biện minh'; (3) 13.13 'kẻ ấy' → 'người ấy'.",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên cả 3 phân đoạn: (1) tại 10.2 không tự thêm gạch ngang dài '—' khi nguyên bản Pāli không có (tuân thủ quy tắc chống lạm dụng '—' của Hiến pháp v1.1.0-LOCKED); (2) tại 11.6 'giải thích lập luận của mình đi' sáng nghĩa và tự nhiên; (3) tại 13.13 'đầu của kẻ ấy sẽ vỡ tan thành bảy mảnh.' khớp nguyên văn liên kinh với dn3_b01 (dn3:1.20.12).",
+      "before": "10.2: Thế Tôn đáp. | 11.6: giải thích lập luận của mình đi | 13.13: kẻ ấy",
+      "after": "10.2: Thế Tôn đáp. | 11.6: giải thích lập luận của mình đi | 13.13: kẻ ấy"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "mn35:0.1–1.2, mn35:6.5",
+      "note": "Khung mở đầu Cūḷasaccakasutta tại Vesālī (Tỳ-xá-ly), Đại Lâm (Mahāvana), giảng đường có nóc nhọn (Kūṭāgārasālā). Khóa cứng mẫu evam_me_sutam ('Tôi đã nghe như vầy:', lược '—' của mn35:1.1) và đồng bộ 'giảng đường có nóc nhọn' ở mn35:6.5 với TM mn35:1.2 (bác bỏ R1-14; kiến nghị ghi nhận Kūṭāgārasālā trong lần rà soát từ điển tiếp theo)."
+    },
+    {
+      "seg_id": "mn35:2.1–2.2, mn35:8.1–8.2",
+      "note": "Đồng nhất đại từ trần thuật ngôi thứ ba chỉ Saccaka là 'ông' xuyên suốt cả 8 phân đoạn (2.1, 2.2, 3.3, 3.4, 5.2, 7.2, 8.1, 8.2): chấp nhận R1-01 sửa 'anh' → 'ông' tại mn35:8.2 và chấp nhận R1-08 sửa 'Ông ta' → 'Ông' tại mn35:2.2. Hai phân đoạn này được kế thừa từ tm_matches.json ở bước T1 nhưng T2 hiệu chỉnh cục bộ cho MN 35 và CẤM ghi đè ngược lên TM dùng chung. Tại mn35:2.1 giữ 'bhassappavādako' = 'người ưa tranh luận' (ghi nhận nghĩa gốc 'nhà biện luận/tranh luận', bác bỏ R1-15)."
+    },
+    {
+      "seg_id": "mn35:3.2, mn35:4.1–4.8",
+      "note": "Cuộc gặp giữa Saccaka và Tôn giả Assaji: sửa R1-11 ('quanh Tỳ-xá-ly' → 'tại Tỳ-xá-ly' bám sát định sở cách 'vesāliyaṁ', không tự thêm 'thành'), sửa R1-12 ('đáng tiếc' → 'chẳng hay chút nào' sát sắc thái 'du-' của 'dussutaṁ', tương xứng 'pāpakā diṭṭhigatā' tại 4.8). Tóm lược lời dạy về 5 uẩn (rūpa, vedanā, saññā, saṅkhārā, viññāṇa) vô thường, vô ngã và hai câu kệ 'Sabbe saṅkhārā aniccā, sabbe dhammā anattā' chuẩn xác 100% ở cả 4.3–4.5 và 9.6–9.8."
+    },
+    {
+      "seg_id": "mn35:4.1, 4.7, 4.8, 7.3–7.4, 9.2, 9.4, 10.1–12.12",
+      "note": "Phân tầng kính ngữ và thống nhất 'bho / bhavaṁ': theo chuẩn toàn kho Trung Bộ Kinh (mn4_b01, mn7_b01, mn27_b02, mn30_b01), 'bho gotama' được thống nhất là 'Thưa/thưa Tôn giả Gotama' (sửa 10.1, 10.3, 10.5, 10.7 khớp 11.3, 11.7, 12.5, 12.7, 12.12) và 'bho assaji' là 'Thưa/thưa Tôn giả Assaji' (4.1, 4.7), phân biệt rõ với 'bhante' ('bạch Thế Tôn'). Riêng mn35:9.4 (R1-02) bỏ cụm 'Này Tôn giả Gotama,' tự thêm vì Pāli mở trực tiếp bằng chủ cách tôn kính 'bhavaṁ gotamo', chấm dứt lặp kép danh xưng; giữ 'Tôn giả Gotama' / 'Tôn giả Gotama ấy' tại 4.8, 7.3 (TM), 7.4 (TM) và 9.2."
+    },
+    {
+      "seg_id": "mn35:5.4–5.11",
+      "note": "Bốn ví dụ khiêu chiến của Saccaka trước hội 500 người Licchavī: (1) mn35:5.4 sửa R1-09 bỏ 'của ông ta' (không có 'tassa') và chuẩn xác hóa 'eḷakaṁ' → 'con cừu đực lông dài' (dict_lookup: ram/male goat); (2) mn35:5.6 sửa R1-03 'tấm sàng lớn' → 'tấm phên đan lớn' cho 'soṇḍikākiḷañjaṁ' (chiếu/phên đan nghề nấu rượu, tách khỏi 'vālaṁ' ở 5.8) và 'các góc' → 'góc' (định sở cách số ít 'kaṇṇe'); (3) mn35:5.8–5.9 sửa R1-10 'tay nấu rượu' + 'góc' cho 'soṇḍikādhutto ... kaṇṇe' và sửa R1-04 'đập tan' → 'đập sạch' để đối xứng tuyệt đối 'nipphoṭeyya / nipphoṭessāmi'; (4) mn35:5.10–5.11 bảo toàn hình ảnh voi 60 tuổi chơi trò giặt gai ('sāṇadhovikaṁ')."
+    },
+    {
+      "seg_id": "mn35:6.2, mn35:6.4",
+      "note": "Lời bàn tán hai phe Licchavī: sửa R1-13 tách câu hỏi tu từ ('...?') và câu khẳng định đối nghịch ('Trái lại, ...!') trên cả hai phân đoạn song đối 6.2 và 6.4, nâng độ mạch lạc tiếng Việt trong khi giữ nguyên 1 cặp ngoặc kép cong mỗi phân đoạn và số lượng 'năm trăm' (pañcamattehi licchavisatehi, 6.5)."
+    },
+    {
+      "seg_id": "mn35:9.2, mn35:10.2, mn35:10.7, mn35:11.6",
+      "note": "Phân tích ngữ pháp và từ nguyên: sửa R1-05 tại mn35:9.2 'một điểm nhất định' → 'một điểm nào đó' bảo toàn sắc thái bất định 'kiñcideva desaṁ', bổ sung 'cho tôi' ứng với 'me' và dùng 'để giải đáp câu hỏi' ('pañhassa veyyākaraṇāya'). Tại mn35:10.7 giữ giải sandhi 'rūpattāyaṁ..viññāṇattāyaṁ' ('có tự ngã là... đặt nền tảng trên... tạo ra phước hay phi phước') và giữ cặp đồng nghĩa 'con người cá nhân này' ('purisapuggalo', bác bỏ R1-16). Bác bỏ R1-17 tại 10.2 (không tự thêm '—' ngoài Pāli) và 11.6 ('giải thích lập luận của mình đi' rõ nghĩa)."
+    },
+    {
+      "seg_id": "mn35:12.3–12.12, mn35:13.3–13.13",
+      "note": "Luận chứng quyền hành ('vaso'): giữ nhất quán 3 quyền (xử tử/phạt tiền/trục xuất, đúng nghĩa 'jāpetāyaṁ' = phạt tiền), tên riêng chuẩn Hiến pháp (Pasenadi nước Kiều-tát-la, Ajātasattu nước Ma-kiệt-đà con bà Vedehī), cộng hòa quý tộc 'các liên minh, các hội đoàn này— tức là—dân Vajjī, dân Malla—' và sandhi 'vattituñca marahati'. Sửa R1-06 tại 13.4 và 13.9 ('chớ như thế này' → 'chớ như thế kia') giúp rành mạch hai trạng thái đối lập khả ý vs bất khả ý của 'evaṁ ... evaṁ'. Tại 13.13 giữ 'đầu của kẻ ấy sẽ vỡ tan thành bảy mảnh.' khớp liên kinh dn3_b01 (dn3:1.20.12)."
+    },
+    {
+      "seg_id": "Hậu kiểm hình thức 95 đoạn & Code Gate 2",
+      "note": "Khớp 95/95 khóa và đúng thứ tự pali_root.json; ngoặc kép cong 25/25 (dq_diff=0), ngoặc đơn cong 7/7 (sq_diff=0), 0 ngoặc thẳng, 0 ngoặc tròn/vuông, 0 lỗi lồng ngoặc, 0 en-dash, 0 ellipsis, 0 ETH 'Ð' (U+00D0), 0 khoảng trắng thừa, 0 sanh/nhứt/Tỳ-kheo/Tì-kheo, 0 từ nối kiểu AI. Gạch ngang dài '—': 8 (pali có 9 trên 8 đoạn; chỉ lược 1 dấu tại mn35:1.1 đúng mẫu khóa evam_me_sutam). Tổng chỉnh sửa T2: 19 phân đoạn (5 ACCEPTED, 8 MODIFIED, 4 REJECTED). Gate 1 có 0 cảnh báo. SHA-256: bf8de54be5584c9b9d7aa09081dfe8232b49782c1e8716553920610bf5766622."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "mn35:2.2, mn35:8.2",
+      "minh_chau": "8.2: sau khi nói lên những lời chào hỏi thân hữu ấy, liền ngồi xuống một bên (TM: Ông ta / anh)",
+      "new_vi": "2.2: Ông thường tuyên bố giữa hội chúng tại Tỳ-xá-ly lời nói như sau: | 8.2: Sau khi trao đổi những lời chào hỏi thân hữu, đáng ghi nhớ, ông ngồi xuống một bên.",
+      "reason": "T2 chấp nhận R1-01 (MAJOR) & R1-08 (MINOR): đồng nhất đại từ ngôi thứ ba chỉ Saccaka là 'ông' toàn lô. KHÔNG ghi đè TM dùng chung (tm_matches.json)."
+    },
+    {
+      "seg_id": "mn35:3.2",
+      "minh_chau": "thường hay ngao du thiên hạ (T1: tản bộ quanh Tỳ-xá-ly)",
+      "new_vi": "Trong khi đang đi bộ qua lại, tản bộ tại Tỳ-xá-ly, Saccaka Nigaṇṭhaputta trông thấy Tôn giả Assaji từ xa đi tới.",
+      "reason": "T2 điều chỉnh R1-11 (MINOR): bám sát định sở cách 'vesāliyaṁ', không tự thêm 'thành'."
+    },
+    {
+      "seg_id": "mn35:4.1, 4.7, 10.1, 10.3, 10.5, 10.7",
+      "minh_chau": "Này Assaji / thất vọng / Này Gotama (T1: Này/này Tôn giả Assaji, Này/này Tôn giả Gotama, đáng tiếc)",
+      "new_vi": "4.1, 4.7: Thưa/thưa Tôn giả Assaji; 4.7: Thật chẳng hay chút nào khi phải nghe | 10.1, 10.3, 10.5, 10.7: Thưa/thưa Tôn giả Gotama",
+      "reason": "T2 điều chỉnh R1-07 & R1-12 (MINOR): thống nhất 'bho' = 'Thưa/thưa Tôn giả ...' theo chuẩn toàn kho MN (mn4, mn7, mn27, mn30), tách khỏi 'bhante' = 'bạch Thế Tôn'; sát sắc thái 'dussutaṁ'."
+    },
+    {
+      "seg_id": "mn35:5.4, 5.6, 5.8, 5.9",
+      "minh_chau": "con dê đực / thùng rượu lớn / kẻ nghiện rượu sống phóng đãng (T1: của ông ta, con cừu, tấm sàng lớn, các góc, người pha rượu, đập tan)",
+      "new_vi": "5.4: một vị đệ tử danh tiếng là Tỷ-kheo Assaji ... con cừu đực lông dài | 5.6: tấm phên đan lớn ... nắm lấy góc | 5.8: tay nấu rượu ... nắm lấy góc | 5.9: đập sạch",
+      "reason": "T2 chấp nhận R1-04 (MODERATE), điều chỉnh R1-03 (MODERATE), R1-09 & R1-10 (MINOR): bỏ 'của ông ta', sửa giống đực 'eḷakaṁ', phân biệt 'kiḷañja' với 'vālaṁ', định sở cách số ít 'kaṇṇe', gợi sắc thái 'dhutta' và đồng nhất 'nipphoṭeyya/nipphoṭessāmi'."
+    },
+    {
+      "seg_id": "mn35:6.2, mn35:6.4",
+      "minh_chau": "Làm sao Sa-môn Gotama có thể bác bỏ... (T1: ghép câu hỏi và khẳng định bằng 1 dấu '?')",
+      "new_vi": "6.2: “...được? Trái lại, chính Saccaka Nigaṇṭhaputta sẽ bác bỏ luận thuyết của Sa-môn Gotama!” | 6.4: “...Thế Tôn? Trái lại, chính Thế Tôn sẽ bác bỏ luận thuyết của Saccaka Nigaṇṭhaputta!”",
+      "reason": "T2 điều chỉnh R1-13 (MINOR): tách câu hỏi tu từ và mệnh đề đối nghịch ở cả hai đoạn song đối, giữ nguyên 1 cặp ngoặc kép cong mỗi đoạn."
+    },
+    {
+      "seg_id": "mn35:9.2, mn35:9.4",
+      "minh_chau": "9.2: một câu hỏi / 9.4: SC 21 ghi nhầm 'Sa-môn Gotama' (T1: một điểm nhất định; lặp kép 'Này Tôn giả Gotama, Tôn giả Gotama')",
+      "new_vi": "9.2: “Tôi muốn hỏi Tôn giả Gotama về một điểm nào đó, nếu Tôn giả Gotama dành cho tôi cơ hội để giải đáp câu hỏi.” | 9.4: “Tôn giả Gotama huấn luyện các đệ tử như thế nào, và phần lớn lời giáo huấn của Tôn giả Gotama đối với các đệ tử có nội dung như thế nào?”",
+      "reason": "T2 điều chỉnh R1-05 (MINOR) & chấp nhận R1-02 (MODERATE): sát phiếm định 'kiñcideva desaṁ', tặng cách 'me', bỏ 'Này Tôn giả Gotama,' tự thêm gây lặp kép."
+    },
+    {
+      "seg_id": "mn35:13.4, mn35:13.9",
+      "minh_chau": "sắc của tôi phải như thế này, sắc của tôi không phải như thế này (T1: hãy như thế này, chớ như thế này)",
+      "new_vi": "rằng sắc của tôi hãy như thế này, sắc của tôi chớ như thế kia?”",
+      "reason": "T2 chấp nhận R1-06 (MINOR): phân biệt rõ hai trạng thái đối lập của uy quyền đối với sắc uẩn trong tiếng Việt."
+    },
+    {
+      "seg_id": "mn35:1.2, 2.1, 6.5, 10.2, 10.7, 11.6, 13.13",
+      "minh_chau": "Giảng đường Trùng Các / người ấy...",
+      "new_vi": "Giữ nguyên T1 (trừ hô cách 'thưa Tôn giả Gotama' ở 10.7)",
+      "reason": "T2 bác bỏ R1-14, R1-15, R1-16, R1-17 (INFO): giữ chuẩn TM 1.2/6.5, 'người ưa tranh luận', cặp 'purisapuggala', không tự thêm '—' ở 10.2, và 'kẻ ấy' ở 13.13 khớp dn3_b01 dn3:1.20.12."
+    }
+  ]
+}

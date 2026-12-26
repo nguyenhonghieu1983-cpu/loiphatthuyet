@@ -1,0 +1,377 @@
+{
+  "batch_id": "sn3_b03",
+  "phase": "phase4_02",
+  "final_sha256": "5487c092c1e2702c6677d4ade0bfc1c286b239fcce462caba1f923f7d5f31e3e",
+  "summary": {
+    "total_r1": 12,
+    "accepted": 9,
+    "modified": 2,
+    "rejected": 1,
+    "high": 0,
+    "medium": 3,
+    "low": 9,
+    "gate1_warnings_reviewed": 1,
+    "gate1_warnings_resolved": 1,
+    "gate2_warnings_reviewed": 1,
+    "gate2_warnings_explained": [
+      {
+        "seg_id": "sn3.12:2.3",
+        "check": "NEGATION_REVIEW",
+        "explanation": "Dương tính giả: trong câu Pāli MS ‘Yathā no bhagavā byākarissati tathā naṁ dhāressāmā”ti.’, tiểu từ ‘no’ là dạng rút gọn (enclitic) của đại từ nhân xưng ngôi thứ nhất số nhiều ‘amhākaṁ/asmākaṁ’ (tặng/đối/sở hữu cách = ‘cho chúng ta’), không phải tiểu từ phủ định (‘không’). Bản dịch ghi đúng ‘cho chúng ta’ (còn ‘naṁ’ = điều ấy được thu gọn tự nhiên vào ‘như thế ấy’)."
+      }
+    ],
+    "segments_total": 128,
+    "segments_modified": 16,
+    "modified_seg_ids": [
+      "sn3.11:2.1",
+      "sn3.11:7.1",
+      "sn3.11:9.2",
+      "sn3.11:9.4",
+      "sn3.12:2.1",
+      "sn3.12:4.4",
+      "sn3.12:5.3",
+      "sn3.12:6.3",
+      "sn3.12:7.3",
+      "sn3.12:8.3",
+      "sn3.12:12.1",
+      "sn3.12:12.2",
+      "sn3.13:3.3",
+      "sn3.13:4.3",
+      "sn3.13:5.3",
+      "sn3.13:6.2"
+    ],
+    "final_sha256": "5487c092c1e2702c6677d4ade0bfc1c286b239fcce462caba1f923f7d5f31e3e",
+    "quote_balance": {
+      "double_curly": "24/24 (diff=0, min=0, max=2)",
+      "single_curly": "8/8 (diff=0, min=0, max=1)",
+      "parens": "8/8 (diff=0, min=0, max=1)",
+      "straight_double": 0,
+      "straight_single": 0
+    },
+    "hygiene_check": {
+      "bad_eth_D": 0,
+      "html_tags": 0,
+      "em_dash": 1,
+      "pali_em_dash": 1,
+      "sanh": 0,
+      "nhut": 0,
+      "ty_kheo_wrong": 0,
+      "ai_cliches": 0
+    },
+    "cross_nikaya_sync": {
+      "sn3_11_vs_ud6_2": "Giữ nguyên văn ‘Lúc bấy giờ, vào buổi chiều, Thế Tôn từ chỗ độc cư thiền tịnh đứng dậy và ngồi tại gian cổng phía ngoài.’ ở sn3.11:1.2 khớp đồng bộ với ud6.2:1.3 (ud_b10_final.json), tm_matches.json và nhóm sn3.4–3.6:1.3 / mn121:2.1 / ud5.2:1.3."
+    },
+    "philological_notes_count": 10,
+    "diff_notes_updates_count": 11,
+    "gate2_passed": true,
+    "gate2_hard_errors": 0,
+    "gate2_warnings": 1
+  },
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "seg_id": "sn3.12:2.1",
+      "affected_segs": [
+        "sn3.12:2.1"
+      ],
+      "severity": "MEDIUM",
+      "category": "syntax_cross_segment",
+      "pali_evidence": "Atha kho rājā pasenadi kosalo te rājāno etadavoca:",
+      "issue": "Nối tiếp với sn3.12:1.14 (“Khi các vị vua ấy không thể thuyết phục lẫn nhau,”), câu này mở bằng “rồi vua Pasenadi xứ Kiều-tát-la nói với các vị vua ấy:” tạo cấu trúc lặp liên từ “Khi ..., rồi ...” gượng gạo, sai tự nhiên tiếng Việt (nguyên bản Pāli dùng cấu trúc tương quan “yato ... atha kho ...” có dấu chấm phân câu, trong đó “atha kho” mở mệnh đề chính chứ không dịch cơ học thành “rồi” sau “Khi”).",
+      "decision": "ACCEPTED",
+      "rationale": "Trong cấu trúc tương quan Pāli ‘yato ... atha kho ...’, ‘atha kho’ mở mệnh đề chính; bỏ chữ ‘rồi’ dư thừa giúp loại bỏ lỗi lặp liên từ ‘Khi ..., rồi ...’ mà vẫn giữ liền mạch cú pháp với dấu phẩy cuối sn3.12:1.14.",
+      "before": "rồi vua Pasenadi xứ Kiều-tát-la nói với các vị vua ấy:",
+      "after": "vua Pasenadi xứ Kiều-tát-la nói với các vị vua ấy:"
+    },
+    {
+      "id": "R1-02",
+      "seg_id": "sn3.13:3.3",
+      "affected_segs": [
+        "sn3.13:3.3"
+      ],
+      "severity": "MEDIUM",
+      "category": "semantic_nuance",
+      "pali_evidence": "Tanukassa bhavanti vedanā,",
+      "issue": "Câu “Tanukassa bhavanti vedanā,” dịch là “Các cảm thọ trở nên nhẹ nhàng,”. Tính từ “tanuka” (từ “tanu” + “-ka”) mang nghĩa định lượng là mỏng, nhỏ, ít, giảm bớt (ám chỉ cảm thọ nặng nề/khó chịu giảm bớt khi ăn tiết độ); từ “nhẹ nhàng” trong tiếng Việt thiên về sắc thái êm ái/dễ chịu, dễ lệch nhẹ nghĩa gốc. Ngoài ra đại từ “assa” (“của người ấy”) được ngầm hiểu từ câu 3.1.",
+      "decision": "ACCEPTED",
+      "rationale": "Tính từ ‘tanuka’ (tanu + -ka) mang nghĩa định lượng là mỏng, ít, giảm nhẹ (trái ngược hoàn toàn lỗi ‘cảm thọ mạnh’ ở HTMC); thay ‘nhẹ nhàng’ bằng ‘người ấy giảm nhẹ’ vừa chuẩn sắc thái suy giảm vừa khôi phục đại từ ‘assa’ (‘của người ấy’) và bảo toàn thuật ngữ khóa ‘cảm thọ’ (vedanā).",
+      "before": "Các cảm thọ trở nên nhẹ nhàng,",
+      "after": "Các cảm thọ người ấy giảm nhẹ,"
+    },
+    {
+      "id": "R1-03",
+      "seg_id": "sn3.13:5.3",
+      "affected_segs": [
+        "sn3.13:5.3"
+      ],
+      "severity": "MEDIUM",
+      "category": "semantic_nuance",
+      "pali_evidence": "Tanukassa bhavanti vedanā,",
+      "issue": "Câu kệ lặp lại nguyên văn sn3.13:3.3 (“Tanukassa bhavanti vedanā,”) nên có cùng độ lệch sắc thái ở từ “nhẹ nhàng” đối với “tanuka” (nghĩa gốc: mỏng, ít, giảm bớt). Cần chỉnh đồng bộ khớp tuyệt đối với sn3.13:3.3.",
+      "decision": "ACCEPTED",
+      "rationale": "Đồng bộ nguyên văn tuyệt đối với sn3.13:3.3 cho cùng câu kệ lặp lại ‘Tanukassa bhavanti vedanā,’.",
+      "before": "Các cảm thọ trở nên nhẹ nhàng,",
+      "after": "Các cảm thọ người ấy giảm nhẹ,"
+    },
+    {
+      "id": "R1-04",
+      "seg_id": "sn3.11:1.2",
+      "affected_segs": [
+        "sn3.11:1.2"
+      ],
+      "severity": "LOW",
+      "category": "slight_addition",
+      "pali_evidence": "Tena kho pana samayena bhagavā sāyanhasamayaṁ paṭisallānā vuṭṭhito bahidvārakoṭṭhake nisinno hoti.",
+      "issue": "“paṭisallānā vuṭṭhito” được dịch là “từ chỗ độc cư thiền tịnh đứng dậy”. Nghĩa gốc của “paṭisallāna” là sự độc cư / tĩnh cư / rút lui yên tĩnh, không chứa thành tố “jhāna” (thiền). Dù “độc cư thiền tịnh” là lối dịch truyền thống quen thuộc, xét sát nguyên bản Pāli thì thêm “thiền tịnh” là bổ sung nhẹ.",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên ‘từ chỗ độc cư thiền tịnh đứng dậy’ để bảo toàn khóa đồng bộ nguyên văn liên tạng với bản song song ud6.2:1.3 (ud_b10_final.json), khớp tm_matches.json và nhất quán hệ thống thuật ngữ ‘paṭisallāna’ đã nghiệm thu trong SN 3 (sn3.4–3.6:1.3), MN (mn121:2.1) và Ud (ud5.2:1.3). Trong văn cảnh Nikāya, ‘paṭisallāna’ chỉ sự rút lui tĩnh cư để hành thiền buổi chiều nên ‘độc cư thiền tịnh’ là lối dịch chuẩn mực và không thêm ý ngoài kinh.",
+      "before": "Lúc bấy giờ, vào buổi chiều, Thế Tôn từ chỗ độc cư thiền tịnh đứng dậy và ngồi tại gian cổng phía ngoài.",
+      "after": "Lúc bấy giờ, vào buổi chiều, Thế Tôn từ chỗ độc cư thiền tịnh đứng dậy và ngồi tại gian cổng phía ngoài."
+    },
+    {
+      "id": "R1-05",
+      "seg_id": "sn3.11:2.1",
+      "affected_segs": [
+        "sn3.11:2.1"
+      ],
+      "severity": "LOW",
+      "category": "register_and_fidelity",
+      "pali_evidence": "Tena kho pana samayena satta ca jaṭilā satta ca nigaṇṭhā satta ca acelakā satta ca ekasāṭakā satta ca paribbājakā parūḷhakacchanakhalomā khārivividhamādāya bhagavato avidūre atikkamanti.",
+      "issue": "“khārivividhamādāya” được dịch là “mang theo đòn gánh lỉnh kỉnh các vật dụng”. Từ “lỉnh kỉnh” mang sắc thái khẩu ngữ miêu tả không có trong nguyên bản Pāli và hơi kém trang nghiêm so với văn phong kinh điển (khāri = quang gánh/tải hàng; dạng MS “vividha” = đủ loại/đa dạng đồ dùng).",
+      "decision": "ACCEPTED",
+      "rationale": "Loại bỏ từ khẩu ngữ ‘lỉnh kỉnh’ không có trong nguyên bản Pāli; thay bằng ‘mang theo quang gánh đủ loại vật dụng’ trang nghiêm, sát cả ‘khāri’ (quang gánh/gióng gánh đồ) lẫn dạng MS ‘vividha’ (đủ loại).",
+      "before": "Lúc bấy giờ, có bảy đạo sĩ bện tóc, bảy vị Nigaṇṭha, bảy đạo sĩ lõa thể, bảy đạo sĩ mặc một tấm y và bảy vị du sĩ, với lông nách, móng tay và lông thân mọc dài, mang theo đòn gánh lỉnh kỉnh các vật dụng, đi ngang qua cách Thế Tôn không xa.",
+      "after": "Lúc bấy giờ, có bảy đạo sĩ bện tóc, bảy vị Nigaṇṭha, bảy đạo sĩ lõa thể, bảy đạo sĩ mặc một tấm y và bảy vị du sĩ, với lông nách, móng tay và lông thân mọc dài, mang theo quang gánh đủ loại vật dụng, đi ngang qua cách Thế Tôn không xa."
+    },
+    {
+      "id": "R1-06",
+      "seg_id": "sn3.11:7.1",
+      "affected_segs": [
+        "sn3.11:7.1"
+      ],
+      "severity": "LOW",
+      "category": "vietnamese_phrasing",
+      "pali_evidence": "Ete, bhante, mama purisā carā ocarakā janapadaṁ ocaritvā āgacchanti.",
+      "issue": "“janapadaṁ ocaritvā āgacchanti” dịch là “sau khi đi do thám khắp vùng đất nước nay trở về”. Cụm “khắp vùng đất nước” ghép “vùng” và “đất nước” nghe hơi lủng củng, dư ý cho danh từ đơn “janapadaṁ” (xứ, vùng lãnh thổ, các vùng quê).",
+      "decision": "ACCEPTED",
+      "rationale": "Lược bỏ chữ ‘vùng’ dư thừa trong ‘khắp vùng đất nước’ thành ‘khắp đất nước’, gọn mượt tự nhiên và khớp sát danh từ đơn ‘janapadaṁ’.",
+      "before": "Bạch Thế Tôn, những người ấy là thám tử, người dò la của con, sau khi đi do thám khắp vùng đất nước nay trở về.",
+      "after": "Bạch Thế Tôn, những người ấy là thám tử, người dò la của con, sau khi đi do thám khắp đất nước nay trở về."
+    },
+    {
+      "id": "R1-07",
+      "seg_id": "sn3.11:9.2",
+      "affected_segs": [
+        "sn3.11:9.2"
+      ],
+      "severity": "LOW",
+      "category": "verse_diction",
+      "pali_evidence": "Na vissase ittaradassanena;",
+      "issue": "“Na vissase ittaradassanena;” dịch là “Chớ vội đặt tin bởi cái nhìn thoáng chốc;”. Cụm “đặt tin” rút gọn từ “đặt niềm tin” nên hơi gượng và thiếu tự nhiên trong tiếng Việt thơ kệ.",
+      "decision": "MODIFIED",
+      "rationale": "Tiếp thu việc sửa cụm gượng ‘đặt tin’ thành ‘tin’, nhưng điều chỉnh gợi ý R1 từ ‘qua’ sang ‘theo’ để tránh lặp giới từ ‘qua’ với dòng kệ kề trước sn3.11:9.1 (‘qua sắc tướng dung hình’), đồng thời giữ ‘cái nhìn thoáng chốc’ trung tính sát ‘ittaradassanena’.",
+      "before": "Chớ vội đặt tin bởi cái nhìn thoáng chốc;",
+      "after": "Chớ vội tin theo cái nhìn thoáng chốc;"
+    },
+    {
+      "id": "R1-08",
+      "seg_id": "sn3.11:9.4",
+      "affected_segs": [
+        "sn3.11:9.4"
+      ],
+      "severity": "LOW",
+      "category": "omission_minor",
+      "pali_evidence": "Asaññatā lokamimaṁ caranti.",
+      "issue": "“Asaññatā lokamimaṁ caranti.” dịch là “Kẻ không tự chế vẫn đi lại ở đời.”. Lược nhẹ đại từ chỉ định “imaṁ” (này) trong “lokamimaṁ” (đời này / thế gian này) và chưa thể hiện rõ số nhiều “asaññatā”.",
+      "decision": "MODIFIED",
+      "rationale": "Tiếp thu việc khôi phục số nhiều ‘Những kẻ’ (asaññatā) và đại từ chỉ định ‘đời này’ (lokamimaṁ), song giữ nguyên ‘không tự chế’ để đối xứng trực tiếp với ‘bậc khéo tự chế’ (susaññatānaṁ) ở 9.3 thay vì nén thành ‘vô chế’ kém tự nhiên như gợi ý R1; viết ‘đi lại đời này’ để tránh va chạm ngữ nghĩa với thành ngữ ‘đi đời’.",
+      "before": "Kẻ không tự chế vẫn đi lại ở đời.",
+      "after": "Những kẻ không tự chế đi lại đời này."
+    },
+    {
+      "id": "R1-09",
+      "seg_id": "sn3.12:4.4",
+      "affected_segs": [
+        "sn3.12:4.4",
+        "sn3.12:5.3",
+        "sn3.12:6.3",
+        "sn3.12:7.3",
+        "sn3.12:8.3"
+      ],
+      "severity": "LOW",
+      "category": "term_distinction",
+      "pali_evidence": "Te tassa rūpā paramā honti.",
+      "issue": "Trong SN 3.12, cả “agga” (sn3.12:1.3, 1.5–1.13, 3.3–3.14, 4.1) lẫn “parama” (sn3.12:4.4, 5.3, 6.3, 7.3, 8.3) đều dịch trùng là “tối thượng” (bên cạnh “anuttara” = “vô thượng”). Chấp nhận được về nghĩa rộng, song phân biệt hai thuật ngữ gốc sẽ chính xác hơn.",
+      "decision": "ACCEPTED",
+      "rationale": "Phân biệt rạch ròi bộ ba tính từ cực cấp trong SN 3.12: ‘agga’ = ‘tối thượng’ (1.3–4.1), ‘parama’ = ‘tối cao’ (4.4, 5.3, 6.3, 7.3, 8.3), và ‘anuttara’ = ‘vô thượng’ (4.5, 5.4, 6.4, 7.4, 8.4). Áp dụng đồng bộ trên cả 5 đoạn 4.4, 5.3, 6.3, 7.3, 8.3.",
+      "before": "sn3.12:4.4: Đối với người ấy, những sắc đó là tối thượng. | sn3.12:5.3: …tiếng… | sn3.12:6.3: …hương… | sn3.12:7.3: …vị… | sn3.12:8.3: …xúc…",
+      "after": "sn3.12:4.4: Đối với người ấy, những sắc đó là tối cao. | sn3.12:5.3: …tiếng… | sn3.12:6.3: …hương… | sn3.12:7.3: …vị… | sn3.12:8.3: …xúc…"
+    },
+    {
+      "id": "R1-10",
+      "seg_id": "sn3.12:12.2",
+      "affected_segs": [
+        "sn3.12:12.1",
+        "sn3.12:12.2"
+      ],
+      "severity": "LOW",
+      "category": "register_and_phrasing",
+      "pali_evidence": "Atha kho te pañca rājāno candanaṅgalikaṁ upāsakaṁ pañcahi uttarāsaṅgehi acchādesuṁ. | Atha kho candanaṅgaliko upāsako tehi pañcahi uttarāsaṅgehi bhagavantaṁ acchādesīti.",
+      "issue": "“tehi pañcahi uttarāsaṅgehi bhagavantaṁ acchādesīti” dịch là “Rồi cư sĩ Candanaṅgalika lại lấy năm tấm thượng y ấy khoác lên mình Thế Tôn.”. Dù dịch sát “acchādesi” và đối xứng với sn3.12:12.1, dùng “khoác lên mình Thế Tôn” nghe hơi suồng sã trong văn phong kính cẩn hướng về Đức Phật.",
+      "decision": "ACCEPTED",
+      "rationale": "Đổi ‘khoác lên mình’ sang động từ kinh điển kính cẩn ‘đắp lên’ cho ‘uttarāsaṅga’ + ‘acchādeti’ ở cả sn3.12:12.1 (‘đắp lên cho cư sĩ Candanaṅgalika’) và sn3.12:12.2 (‘đắp lên Thế Tôn’), bảo toàn đối xứng nguyên văn hai câu kết kinh.",
+      "before": "sn3.12:12.1: Rồi năm vị vua ấy khoác lên mình cư sĩ Candanaṅgalika năm tấm thượng y. | sn3.12:12.2: Rồi cư sĩ Candanaṅgalika lại lấy năm tấm thượng y ấy khoác lên mình Thế Tôn.",
+      "after": "sn3.12:12.1: Rồi năm vị vua ấy đắp lên cho cư sĩ Candanaṅgalika năm tấm thượng y. | sn3.12:12.2: Rồi cư sĩ Candanaṅgalika lại lấy năm tấm thượng y ấy đắp lên Thế Tôn."
+    },
+    {
+      "id": "R1-11",
+      "seg_id": "sn3.13:4.3",
+      "affected_segs": [
+        "sn3.13:4.3"
+      ],
+      "severity": "LOW",
+      "category": "vietnamese_phrasing_and_register",
+      "pali_evidence": "“ehi tvaṁ, tāta sudassana, bhagavato santike imaṁ gāthaṁ pariyāpuṇitvā mama bhattābhihāre bhattābhihāre bhāsa.",
+      "issue": "Câu “ehi tvaṁ, tāta sudassana, ... mama bhattābhihāre bhattābhihāre bhāsa.” dịch là “Này Sudassana thân mến, ngươi hãy đến bên Thế Tôn học thuộc kỹ bài kệ này, rồi mỗi lần cơm được dọn lên cho ta, mỗi lần ấy đều hãy đọc lên.”. Cụm “mỗi lần ..., mỗi lần ấy đều hãy đọc lên” lặp hơi nặng và khuyết tân ngữ trực tiếp “bài kệ ấy”; đồng thời cách gọi ấm áp “thân mến” (tāta) đi cùng đại từ xa cách “ngươi” hơi vênh sắc thái xưng hô.",
+      "decision": "ACCEPTED",
+      "rationale": "Gọt lặp ‘mỗi lần ..., mỗi lần ấy’, bổ sung tân ngữ ‘bài kệ ấy’ và lược đại từ ‘ngươi’ đứng kề ‘thân mến’ để xóa xung đột sắc thái mà không tự gán quan hệ thân tộc (‘con’/‘cháu’) vốn không có trong nguyên bản Pāli MS; giữ ‘cho ngươi’ ở 4.4 để bảo toàn tôn ti vua–bề tôi (‘ta’/‘te’).",
+      "before": "“Này Sudassana thân mến, ngươi hãy đến bên Thế Tôn học thuộc kỹ bài kệ này, rồi mỗi lần cơm được dọn lên cho ta, mỗi lần ấy đều hãy đọc lên.",
+      "after": "“Này Sudassana thân mến, hãy đến bên Thế Tôn học thuộc kỹ bài kệ này, rồi mỗi khi cơm được dọn lên cho ta, đều hãy đọc bài kệ ấy lên."
+    },
+    {
+      "id": "R1-12",
+      "seg_id": "sn3.13:6.2",
+      "affected_segs": [
+        "sn3.13:6.2"
+      ],
+      "severity": "LOW",
+      "category": "word_repetition",
+      "pali_evidence": "Atha kho rājā pasenadi kosalo aparena samayena susallikhitagatto pāṇinā gattāni anumajjanto tāyaṁ velāyaṁ imaṁ udānaṁ udānesi:",
+      "issue": "“susallikhitagatto pāṇinā gattāni anumajjanto” dịch là “khi thân thể đã trở nên thon gọn, vua Pasenadi xứ Kiều-tát-la lấy tay vuốt nhẹ thân thể và chân tay”. Lặp từ “thân thể” hai lần trong cùng một câu, và cụm “thân thể và chân tay” hơi thừa từ cho số nhiều “gattāni” (các chi phần / thân mình / tay chân).",
+      "decision": "ACCEPTED",
+      "rationale": "Khử lặp từ ‘thân thể’ hai lần trong cùng câu và chuyển số nhiều ‘gattāni’ thành ‘khắp tay chân’ gọn gàng, sát nghĩa (dict_lookup: plural = ‘the limbs of the body’).",
+      "before": "Rồi một thời gian sau, khi thân thể đã trở nên thon gọn, vua Pasenadi xứ Kiều-tát-la lấy tay vuốt nhẹ thân thể và chân tay, ngay lúc ấy liền thốt lên lời cảm hứng này:",
+      "after": "Rồi một thời gian sau, khi thân thể đã trở nên thon gọn, vua Pasenadi xứ Kiều-tát-la lấy tay vuốt nhẹ khắp tay chân, ngay lúc ấy liền thốt lên lời cảm hứng này:"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "sn3.11:0.2, 1.1–1.2",
+      "topic": "Nhan đề Dutiyavagga, chính tả địa danh và đồng bộ liên tạng SN 3.11 ↔ Ud 6.2",
+      "note": "Bám sát nhan đề Pāli MS ‘2. Dutiyavagga’ (‘2. Phẩm Thứ Hai’) cho cả 3 kinh (không theo ‘Childless’ ở EN Sujato). Bảo toàn dấu phụ ‘Pubbārāma’ và ‘Migāramātupāsāda’ (mẹ của Migāra). Tại 1.2, giữ nguyên văn ‘từ chỗ độc cư thiền tịnh đứng dậy’ (R1-04 REJECTED) nhằm khóa đồng bộ liên tạng với bản song song ud6.2:1.3 (ud_b10_final.json), tm_matches.json và hệ thống thuật ngữ ‘paṭisallāna’ trong SN 3 / MN / Ud."
+    },
+    {
+      "seg_id": "sn3.11:2.1–2.4, 3.1",
+      "topic": "Hiệu đính parūḷhakacchanakhalomā, khārivividhamādāya và phục hồi lược đoạn xướng tên 3 lần",
+      "note": "Đảm bảo đủ 5 nhóm × 7 vị (tổng 35) xuyên suốt 2.1, 2.2 và 3.1, chuẩn hóa dấu phụ ‘Nigaṇṭha’. Hiệu đính lỗi ‘lớn như cây lau’ của HTMC cho ‘parūḷhakacchanakhalomā’ (lông nách, móng tay và lông thân mọc dài). R1-05 thay khẩu ngữ ‘lỉnh kỉnh’ bằng ‘mang theo quang gánh đủ loại vật dụng’ sát ‘khārivividhamādāya’. Phục hồi câu lược …pe… ở 2.3 khớp ‘tikkhattuṁ nāmaṁ sāvesi’ (3 lần)."
+    },
+    {
+      "seg_id": "sn3.11:3.2, 5.1–5.4, 6.3–6.8",
+      "topic": "Câu khẳng định ở 3.2, hiệu đính ittaraṁ và phục hồi 6 đoạn lặp 6.3–6.8",
+      "note": "Nguyên bản MS ‘ye te ... ete tesaṁ aññatarā”ti’ là câu khẳng định (không phải câu hỏi như HTMC). Hiệu đính lỗi nghiêm trọng ‘ittaraṁ’ (thoáng chốc, ngắn ngủi) bị HTMC nhầm với ‘itara’ (khác); giữ khóa ‘giới hạnh’ (sīla) và ‘tác ý’ (manasikarotā). Phục hồi trọn vẹn 6 phân đoạn 6.3–6.8 cùng ngoặc kép lồng 3 tầng chuẩn mực tại 6.4 (double max=2, single max=1, diff=0/0)."
+    },
+    {
+      "seg_id": "sn3.11:7.1–7.3, 9.1–10.4",
+      "topic": "Từ vựng janapadaṁ, nhịp kệ 9.2/9.4 và hợp từ parivārachannā",
+      "note": "R1-06 gọt ‘khắp vùng đất nước’ → ‘khắp đất nước’ cho ‘janapadaṁ’. Ở 7.3 khóa ‘năm dục trưởng dưỡng’ (pañca kāmaguṇā) đồng bộ SN 3.12. R1-07/08 hiệu chỉnh kệ 9.2 (‘Chớ vội tin theo cái nhìn thoáng chốc;’, tránh lặp ‘qua’ ở 9.1) và 9.4 (‘Những kẻ không tự chế đi lại đời này.’, phục hồi số nhiều ‘asaññatā’ và ‘imaṁ’, tránh thành ngữ ‘đi đời’ và giữ đối xứng ‘tự chế’ với 9.3). Câu 10.3 giữ sát ‘parivārachannā’ (ẩn sau đoàn tùy tùng)."
+    },
+    {
+      "seg_id": "sn3.12:1.14–2.4",
+      "topic": "Cú pháp tương quan yato ... atha kho ... và cảnh báo dương tính giả ‘no’",
+      "note": "R1-01 (MEDIUM) xóa chữ ‘rồi’ đầu sn3.12:2.1 để khử lỗi lặp liên từ ‘Khi ..., rồi ...’ (dịch từ cặp tương quan Pāli ‘yato ... atha kho ...’). Cảnh báo NEGATION_REVIEW ở sn3.12:2.3 là dương tính giả: ‘no’ trong ‘Yathā no bhagavā byākarissati’ là đại từ nhân xưng rút gọn ngôi 1 số nhiều (= ‘cho chúng ta’), không phải tiểu từ phủ định. Giữ đối xứng ‘mārisā’ (số nhiều ở 2.2) và ‘mārisā”ti’ (sandhi mārisa + iti, số ít ở 2.4)."
+    },
+    {
+      "seg_id": "sn3.12:3.2–3.13, 4.1–8.4",
+      "topic": "Phục hồi lược đoạn 5 giác quan và tách ba cấp tính từ agga / parama / anuttara",
+      "note": "Phục hồi trọn vẹn 12 đoạn lặp câu hỏi (3.2–3.13) và 12 đoạn giải đáp về tiếng, hương, vị (5.1–7.4) bị HTMC/Sujato lược. R1-09 phân biệt rạch ròi ba tính từ cực cấp: ‘agga’ = ‘tối thượng’ (1.3–4.1), ‘parama’ = ‘tối cao’ (4.4, 5.3, 6.3, 7.3, 8.3), và ‘anuttara’ = ‘vô thượng’ (4.5, 5.4, 6.4, 7.4, 8.4)."
+    },
+    {
+      "seg_id": "sn3.12:9.1–12.2",
+      "topic": "Chính tả Candanaṅgalika / Aṅgīrasa, nghĩa kokanadaṁ và nghi lễ đắp thượng y",
+      "note": "Chuẩn hóa dấu phụ MS ‘Candanaṅgalika’ xuyên suốt 6 phân đoạn và khôi phục danh hiệu ‘Aṅgīrasa’ (11.3, HTMC viết cụt ‘Angira’). Dịch đúng ‘kokanadaṁ’ là ‘sen đỏ’ (chính xác hơn ‘pink lotus’ ở Sujato) và ‘avītagandhaṁ’ là ‘hương chưa phai’. R1-10 nâng văn phong kính cẩn cho ‘uttarāsaṅgehi acchādesuṁ/acchādesi’: đổi ‘khoác lên mình’ → ‘đắp lên cho’ (12.1) và ‘đắp lên’ (12.2), giữ nguyên đối xứng ‘năm vị vua’ ↔ ‘năm tấm thượng y’."
+    },
+    {
+      "seg_id": "sn3.13:1.2–2.1",
+      "topic": "Đơn vị đo doṇapākakuraṁ và hiệu đính lỗi dịch ngược mahassāsī",
+      "note": "Dịch sát ‘doṇapākakuraṁ’ (‘cả một đấu cơm nấu’, ứng với nhan đề ‘Doṇapākasutta’ = ‘Kinh Một Đấu Cơm’), khôi phục lượng từ bị HTMC làm mờ. Hiệu đính lỗi nặng ‘mahassāsī’ (mahā + assāsa + -in = ‘thở hổn hển nặng nề’) bị HTMC nhầm với ‘assāda’ thành ‘no đủ, thỏa thích’ tại cả 1.3 và 2.1."
+    },
+    {
+      "seg_id": "sn3.13:3.3, 5.3",
+      "topic": "Hiệu đính trọng yếu tanukassa bhavanti vedanā (R1-02 & R1-03 MEDIUM)",
+      "note": "Bản HTMC đảo ngược nghĩa thành ‘cảm thọ mạnh’. Tính từ ‘tanuka’ (tanu + -ka) mang nghĩa định lượng là mỏng, nhỏ, ít, suy giảm, ghép đại từ ‘assa’ (của người ấy). Bản T2 chỉnh đồng bộ cả 3.3 lẫn 5.3 thành ‘Các cảm thọ người ấy giảm nhẹ,’ — khắc phục sắc thái êm ái của ‘nhẹ nhàng’ ở T1, khôi phục ‘assa’ và khóa chặt thuật ngữ ‘cảm thọ’ (vedanā)."
+    },
+    {
+      "seg_id": "sn3.13:4.1–4.5, 6.1–6.4",
+      "topic": "Không thêm từ chú giải cho Sudassana, xưng hô tāta, đơn vị cổ và dấu gạch ngang MS",
+      "note": "Giữ nguyên ‘sudassano māṇavo’ (‘chàng thanh niên Sudassana’, không tự chèn ‘Bà-la-môn’ ngoài MS) và giữ đơn vị cổ ‘kahāpaṇa’ (4.4), ‘nāḷika’ (6.1). R1-11 gọt câu 4.3, bổ sung ‘bài kệ ấy’ và bỏ ‘ngươi’ kề ‘thân mến’ (không tự gán thân tộc ‘con’/‘cháu’ ngoài MS). R1-12 xóa lặp ‘thân thể’ và dịch số nhiều ‘gattāni’ thành ‘khắp tay chân’ (6.2). Dấu ‘—’ duy nhất ở 6.3 khớp 1–1 nguyên bản MS ‘anukampi—’."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "sn3.11:2.1",
+      "t1_rendering": "mang theo đòn gánh lỉnh kỉnh các vật dụng,",
+      "final_rendering": "mang theo quang gánh đủ loại vật dụng,",
+      "reason": "R1-05 (ACCEPTED): bỏ khẩu ngữ ‘lỉnh kỉnh’, sát ‘khāri’ (quang gánh) và dạng MS ‘vividha’ (đủ loại)."
+    },
+    {
+      "seg_id": "sn3.11:7.1",
+      "t1_rendering": "sau khi đi do thám khắp vùng đất nước nay trở về.",
+      "final_rendering": "sau khi đi do thám khắp đất nước nay trở về.",
+      "reason": "R1-06 (ACCEPTED): bỏ chữ ‘vùng’ dư thừa cho danh từ đơn ‘janapadaṁ’."
+    },
+    {
+      "seg_id": "sn3.11:9.2",
+      "t1_rendering": "Chớ vội đặt tin bởi cái nhìn thoáng chốc;",
+      "final_rendering": "Chớ vội tin theo cái nhìn thoáng chốc;",
+      "reason": "R1-07 (MODIFIED): sửa cụm gượng ‘đặt tin’ → ‘tin’, dùng ‘theo’ tránh lặp ‘qua’ ở 9.1."
+    },
+    {
+      "seg_id": "sn3.11:9.4",
+      "t1_rendering": "Kẻ không tự chế vẫn đi lại ở đời.",
+      "final_rendering": "Những kẻ không tự chế đi lại đời này.",
+      "reason": "R1-08 (MODIFIED): khôi phục số nhiều ‘asaññatā’ và ‘imaṁ’ (‘đời này’), giữ đối xứng ‘không tự chế’ với 9.3, tránh thành ngữ ‘đi đời’."
+    },
+    {
+      "seg_id": "sn3.12:2.1",
+      "t1_rendering": "rồi vua Pasenadi xứ Kiều-tát-la nói với các vị vua ấy:",
+      "final_rendering": "vua Pasenadi xứ Kiều-tát-la nói với các vị vua ấy:",
+      "reason": "R1-01 MEDIUM (ACCEPTED): bỏ ‘rồi’ lặp sau ‘Khi’ của 1.14, đúng cấu trúc ‘yato ... atha kho ...’."
+    },
+    {
+      "seg_id": "sn3.12:4.4, 5.3, 6.3, 7.3, 8.3",
+      "t1_rendering": "Đối với người ấy, những [sắc/tiếng/hương/vị/xúc] đó là tối thượng.",
+      "final_rendering": "Đối với người ấy, những [sắc/tiếng/hương/vị/xúc] đó là tối cao.",
+      "reason": "R1-09 (ACCEPTED): tách ‘parama’ (‘tối cao’) khỏi ‘agga’ (‘tối thượng’) và ‘anuttara’ (‘vô thượng’) trên cả 5 đoạn."
+    },
+    {
+      "seg_id": "sn3.12:12.1–12.2",
+      "t1_rendering": "khoác lên mình cư sĩ Candanaṅgalika ... / khoác lên mình Thế Tôn.",
+      "final_rendering": "đắp lên cho cư sĩ Candanaṅgalika ... / đắp lên Thế Tôn.",
+      "reason": "R1-10 (ACCEPTED): nâng văn phong kính cẩn cho ‘uttarāsaṅgehi acchādeti’, giữ đối xứng hai câu."
+    },
+    {
+      "seg_id": "sn3.13:3.3",
+      "t1_rendering": "Các cảm thọ trở nên nhẹ nhàng,",
+      "final_rendering": "Các cảm thọ người ấy giảm nhẹ,",
+      "reason": "R1-02 MEDIUM (ACCEPTED): chuẩn hóa nghĩa định lượng ‘tanuka’ + khôi phục ‘assa’ + giữ khóa ‘cảm thọ’."
+    },
+    {
+      "seg_id": "sn3.13:4.3",
+      "t1_rendering": "“Này Sudassana thân mến, ngươi hãy đến bên Thế Tôn học thuộc kỹ bài kệ này, rồi mỗi lần cơm được dọn lên cho ta, mỗi lần ấy đều hãy đọc lên.",
+      "final_rendering": "“Này Sudassana thân mến, hãy đến bên Thế Tôn học thuộc kỹ bài kệ này, rồi mỗi khi cơm được dọn lên cho ta, đều hãy đọc bài kệ ấy lên.",
+      "reason": "R1-11 (ACCEPTED): khử lặp ‘mỗi lần’, thêm ‘bài kệ ấy’, bỏ ‘ngươi’ kề ‘thân mến’ mà không tự thêm quan hệ thân tộc."
+    },
+    {
+      "seg_id": "sn3.13:5.3",
+      "t1_rendering": "Các cảm thọ trở nên nhẹ nhàng,",
+      "final_rendering": "Các cảm thọ người ấy giảm nhẹ,",
+      "reason": "R1-03 MEDIUM (ACCEPTED): đồng bộ tuyệt đối câu kệ lặp lại với sn3.13:3.3."
+    },
+    {
+      "seg_id": "sn3.13:6.2",
+      "t1_rendering": "lấy tay vuốt nhẹ thân thể và chân tay,",
+      "final_rendering": "lấy tay vuốt nhẹ khắp tay chân,",
+      "reason": "R1-12 (ACCEPTED): khử lặp từ ‘thân thể’ và dịch gọn số nhiều ‘gattāni’."
+    }
+  ]
+}

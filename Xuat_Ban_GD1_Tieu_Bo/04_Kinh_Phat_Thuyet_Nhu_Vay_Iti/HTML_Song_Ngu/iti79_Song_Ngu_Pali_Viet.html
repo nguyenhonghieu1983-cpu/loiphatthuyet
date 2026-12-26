@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iti 79 — Kinh Suy Thoái (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Iti 79 · Kinh Suy Thoái</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti78_Song_Ngu_Pali_Viet.html">&larr; Iti 78</a> · <a class="nav-link" href="iti80_Song_Ngu_Pali_Viet.html">Iti 80 &rarr;</a></div>
+    <h1 class="doc-title">Iti 79 — Kinh Suy Thoái</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Parihānasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Phật Thuyết Như Vậy (Itivuttaka) — Chương Ba Pháp (Tikanipāta) — Phẩm Thứ Ba (Tatiyavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 35 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-iti79:0.1"><div class="vi-line"><span class="seg-id">iti79:0.1</span> Kinh Phật Thuyết Như Vậy 79</div><div class="pali-line">Itivuttaka 79</div></div><div class="seg seg-para" id="seg-iti79:0.2"><div class="vi-line"><span class="seg-id">iti79:0.2</span> Chương Ba Pháp</div><div class="pali-line">Tikanipāta</div></div><div class="seg seg-para" id="seg-iti79:0.3"><div class="vi-line"><span class="seg-id">iti79:0.3</span> Phẩm Thứ Ba</div><div class="pali-line">Tatiyavagga</div></div><div class="seg seg-h1" id="seg-iti79:0.4"><div class="vi-line"><span class="seg-id">iti79:0.4</span> Kinh Suy Thoái</div><div class="pali-line">Parihānasutta</div></div><div class="seg seg-para" id="seg-iti79:1.1"><div class="vi-line"><span class="seg-id">iti79:1.1</span> Điều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, tôi đã nghe như vậy:</div><div class="pali-line">Vuttañhetaṁ bhagavatā vuttamarahatāti me sutaṁ:</div></div><div class="seg seg-para" id="seg-iti79:2.1"><div class="vi-line"><span class="seg-id">iti79:2.1</span> “Này các Tỷ-kheo, có ba pháp này đưa đến sự suy thoái cho vị Tỷ-kheo hữu học.</div><div class="pali-line">“Tayome, bhikkhave, dhammā sekhassa bhikkhuno parihānāya saṁvattanti.</div></div><div class="seg seg-para" id="seg-iti79:2.2"><div class="vi-line"><span class="seg-id">iti79:2.2</span> Thế nào là ba?</div><div class="pali-line">Katame tayo?</div></div><div class="seg seg-para" id="seg-iti79:2.3"><div class="vi-line"><span class="seg-id">iti79:2.3</span> Ở đây, này các Tỷ-kheo, vị Tỷ-kheo hữu học ưa thích công việc, thích thú công việc, đam mê sự ưa thích công việc;</div><div class="pali-line">Idha, bhikkhave, sekho bhikkhu kammārāmo hoti, kammarato, kammārāmatamanuyutto;</div></div><div class="seg seg-para" id="seg-iti79:2.4"><div class="vi-line"><span class="seg-id">iti79:2.4</span> ưa thích nói chuyện, thích thú nói chuyện, đam mê sự ưa thích nói chuyện;</div><div class="pali-line">bhassārāmo hoti, bhassarato, bhassārāmatamanuyutto;</div></div><div class="seg seg-para" id="seg-iti79:2.5"><div class="vi-line"><span class="seg-id">iti79:2.5</span> ưa thích ngủ nghỉ, thích thú ngủ nghỉ, đam mê sự ưa thích ngủ nghỉ.</div><div class="pali-line">niddārāmo hoti, niddārato, niddārāmatamanuyutto.</div></div><div class="seg seg-para" id="seg-iti79:2.6"><div class="vi-line"><span class="seg-id">iti79:2.6</span> Này các Tỷ-kheo, chính ba pháp này đưa đến sự suy thoái cho vị Tỷ-kheo hữu học.</div><div class="pali-line">Ime kho, bhikkhave, tayo dhammā sekhassa bhikkhuno parihānāya saṁvattanti.</div></div><div class="seg seg-para" id="seg-iti79:3.1"><div class="vi-line"><span class="seg-id">iti79:3.1</span> Này các Tỷ-kheo, có ba pháp này đưa đến sự không suy thoái cho vị Tỷ-kheo hữu học.</div><div class="pali-line">Tayome, bhikkhave, dhammā sekhassa bhikkhuno aparihānāya saṁvattanti.</div><div class="diff-note"><strong>Đối chiếu (iti79:3.1):</strong> Đối chiếu HT. Thích Minh Châu: Này các Tỷ-kheo, có ba pháp này không đưa đến tổn giảm cho Tỷ-kheo hữu học. — Dịch sát cấu trúc aparihānāya saṁvattanti (&#x27;đưa đến sự không suy thoái&#x27;), thống nhất thuật ngữ &#x27;suy thoái&#x27; với nhan đề Kinh Suy Thoái.</div></div><div class="seg seg-para" id="seg-iti79:3.2"><div class="vi-line"><span class="seg-id">iti79:3.2</span> Thế nào là ba?</div><div class="pali-line">Katame tayo?</div></div><div class="seg seg-para" id="seg-iti79:3.3"><div class="vi-line"><span class="seg-id">iti79:3.3</span> Ở đây, này các Tỷ-kheo, vị Tỷ-kheo hữu học không ưa thích công việc, không thích thú công việc, không đam mê sự ưa thích công việc;</div><div class="pali-line">Idha, bhikkhave, sekho bhikkhu na kammārāmo hoti, na kammarato, na kammārāmatamanuyutto;</div></div><div class="seg seg-para" id="seg-iti79:3.4"><div class="vi-line"><span class="seg-id">iti79:3.4</span> không ưa thích nói chuyện, không thích thú nói chuyện, không đam mê sự ưa thích nói chuyện;</div><div class="pali-line">na bhassārāmo hoti, na bhassarato, na bhassārāmatamanuyutto;</div></div><div class="seg seg-para" id="seg-iti79:3.5"><div class="vi-line"><span class="seg-id">iti79:3.5</span> không ưa thích ngủ nghỉ, không thích thú ngủ nghỉ, không đam mê sự ưa thích ngủ nghỉ.</div><div class="pali-line">na niddārāmo hoti, na niddārato, na niddārāmatamanuyutto.</div></div><div class="seg seg-para" id="seg-iti79:3.6"><div class="vi-line"><span class="seg-id">iti79:3.6</span> Này các Tỷ-kheo, chính ba pháp này đưa đến sự không suy thoái cho vị Tỷ-kheo hữu học.”</div><div class="pali-line">Ime kho, bhikkhave, tayo dhammā sekhassa bhikkhuno aparihānāya saṁvattantī”ti.</div></div><div class="seg seg-para" id="seg-iti79:3.7"><div class="vi-line"><span class="seg-id">iti79:3.7</span> Thế Tôn đã nói lên ý nghĩa này.</div><div class="pali-line">Etamatthaṁ bhagavā avoca.</div></div><div class="seg seg-para" id="seg-iti79:3.8"><div class="vi-line"><span class="seg-id">iti79:3.8</span> Tại đây, điều này được nói đến như sau:</div><div class="pali-line">Tatthetaṁ iti vuccati:</div></div><div class="seg seg-verse" id="seg-iti79:4.1"><div class="vi-line"><span class="seg-id">iti79:4.1</span> “Ưa thích công việc, ưa thích nói chuyện,</div><div class="pali-line">“Kammārāmo bhassārāmo,</div></div><div class="seg seg-verse" id="seg-iti79:4.2"><div class="vi-line"><span class="seg-id">iti79:4.2</span> Ưa thích ngủ nghỉ lại còn trạo cử;</div><div class="pali-line">Niddārāmo ca uddhato;</div></div><div class="seg seg-verse" id="seg-iti79:4.3"><div class="vi-line"><span class="seg-id">iti79:4.3</span> Vị Tỷ-kheo như vậy không có khả năng</div><div class="pali-line">Abhabbo tādiso bhikkhu,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti79:4.4"><div class="vi-line"><span class="seg-id">iti79:4.4</span> Chứng đắc Bồ-đề tối thượng.</div><div class="pali-line">Phuṭṭhuṁ sambodhimuttamaṁ.</div></div><div class="seg seg-verse" id="seg-iti79:5.1"><div class="vi-line"><span class="seg-id">iti79:5.1</span> Vì vậy, hãy là người ít công việc,</div><div class="pali-line">Tasmā hi appakiccassa,</div><div class="phil-note"><strong>Ngữ văn học (iti79:5.1):</strong> Kinh Suy Thoái (Parihānasutta, Iti 79) bảo toàn đầy đủ ba nấc tăng tiến &#x27;-ārāma / -rata / -ārāmatam-anuyutta&#x27; trong văn xuôi (2.3–2.5, 3.3–3.5). Ở bài kệ, ba hiệu đính ngữ văn then chốt gồm: (1) tách hòa âm &#x27;appakiccassa = appakicco + assa&#x27; (khả năng cách ngôi ba của atthi: &#x27;hãy là người ít công việc&#x27;, không rơi vào bẫy sở hữu cách của từ điển tự động); (2) tách bạch &#x27;appamiddho&#x27; (middha = buồn ngủ/thụy miên, Iti-a II.67 gloss là &#x27;appaniddo&#x27;) khỏi &#x27;thīna&#x27; (hôn trầm); (3) lược từ thêm thừa &#x27;quả vị&#x27; trong &#x27;sambodhimuttamaṁ&#x27; và khôi phục trọn vẹn kệ tóm tắt Phẩm Thứ Ba (Tassuddānaṁ, iti79:7.0–7.4).</div><div class="diff-note"><strong>Đối chiếu (iti79:5.1):</strong> Đối chiếu HT. Thích Minh Châu: Do vậy, đối vị ấy, Cần phải ít công việc, — Hiệu đính tách từ Pāli theo chú giải: appakiccassa = appakicco + assa (khả năng cách của động từ atthi: &#x27;hãy là người ít công việc&#x27;), không phải sở hữu cách &#x27;đối vị ấy&#x27;.</div></div><div class="seg seg-verse" id="seg-iti79:5.2"><div class="vi-line"><span class="seg-id">iti79:5.2</span> Ít buồn ngủ, không trạo cử;</div><div class="pali-line">Appamiddho anuddhato;</div><div class="diff-note"><strong>Đối chiếu (iti79:5.2):</strong> Đối chiếu HT. Thích Minh Châu: Phải ít sự nằm ngủ, Không được có tháo động, — Sửa lỗi chính tả &#x27;tháo động&#x27; thành thuật ngữ chuẩn &#x27;trạo cử&#x27; (anuddhato) và dịch đúng appamiddho là &#x27;ít buồn ngủ&#x27; (phân biệt rạch ròi middha = buồn ngủ/thụy miên với thīna = hôn trầm, khớp giải thích appaniddo của Chú giải Iti-a).</div></div><div class="seg seg-verse" id="seg-iti79:5.3"><div class="vi-line"><span class="seg-id">iti79:5.3</span> Vị Tỷ-kheo như vậy có khả năng</div><div class="pali-line">Bhabbo so tādiso bhikkhu,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti79:5.4"><div class="vi-line"><span class="seg-id">iti79:5.4</span> Chứng đắc Bồ-đề tối thượng.”</div><div class="pali-line">Phuṭṭhuṁ sambodhimuttaman”ti.</div></div><div class="seg seg-para" id="seg-iti79:6.1"><div class="vi-line"><span class="seg-id">iti79:6.1</span> Ý nghĩa này cũng được Thế Tôn nói đến, tôi đã nghe như vậy.</div><div class="pali-line">Ayampi attho vutto bhagavatā, iti me sutanti.</div></div><div class="seg seg-para" id="seg-iti79:6.2"><div class="vi-line"><span class="seg-id">iti79:6.2</span> Bài thứ mười.</div><div class="pali-line">Dasamaṁ.</div></div><div class="seg seg-para" id="seg-iti79:6.3"><div class="vi-line"><span class="seg-id">iti79:6.3</span> Phẩm Thứ Ba.</div><div class="pali-line">Tatiyo vaggo.</div></div><div class="seg seg-para" id="seg-iti79:7.0"><div class="vi-line"><span class="seg-id">iti79:7.0</span> Kệ tóm tắt phẩm này:</div><div class="pali-line">Tassuddānaṁ</div><div class="diff-note"><strong>Đối chiếu (iti79:7.0):</strong> Đối chiếu HT. Thích Minh Châu: (Lược bỏ toàn bộ kệ kết phẩm và kệ tóm tắt Tassuddānaṁ) — Khôi phục trọn vẹn phần kết bài, kết phẩm (6.2–6.3) và kệ Tassuddānaṁ (7.0–7.4) theo Mahāsaṅgīti, bỏ chữ &#x27;pháp&#x27; thừa ở &#x27;sắc&#x27; (7.1) và &#x27;hay tan rã&#x27; (7.3) để đồng bộ hoàn toàn với nhan đề các bài kinh trong Phẩm Thứ Ba.</div></div><div class="seg seg-verse" id="seg-iti79:7.1"><div class="vi-line"><span class="seg-id">iti79:7.1</span> Hai bài kiến, xuất ly, cùng sắc,</div><div class="pali-line">Dve diṭṭhī nissaraṇaṁ rūpaṁ,</div></div><div class="seg seg-verse" id="seg-iti79:7.2"><div class="vi-line"><span class="seg-id">iti79:7.2</span> Người con, cùng đám mây không mưa;</div><div class="pali-line">putto avuṭṭhikena ca;</div></div><div class="seg seg-verse" id="seg-iti79:7.3"><div class="vi-line"><span class="seg-id">iti79:7.3</span> An lạc, hay tan rã, cùng giới,</div><div class="pali-line">Sukhā ca bhiduro dhātu,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti79:7.4"><div class="vi-line"><span class="seg-id">iti79:7.4</span> Với suy thoái, tất cả mười bài.</div><div class="pali-line">parihānena te dasāti.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti78_Song_Ngu_Pali_Viet.html">&larr; Iti 78</a> · <a class="nav-link" href="iti80_Song_Ngu_Pali_Viet.html">Iti 80 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>Kinh 79. Phật Thuyết Như Vậy (79) — Parihānasutta</h2><p>- **Mã kinh:** `ITI 79` (*Parihānasutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Phật Thuyết Như Vậy (Itivuttaka)<br>- **Phẩm / Chương:** Chương Ba - Ba Pháp · Phẩm III<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [ITI 79 — *Parihānasutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/04_Kinh_Phat_Thuyet_Nhu_Vay_iti/iti79_Parihanasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/iti79](https://suttacentral.net/iti79)</p><p>---</p><p>Ðiều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, và tôi đã được nghe:</p><p>Này các Tỷ-kheo, có ba pháp này đưa đến tổn giảm cho Tỷ-kheo hữu học. Thế nào là ba? Ở đây, này các Tỷ-kheo, Tỷ-kheo hữu học ưa thích công việc, thích thú công việc, đam mê ưa thích công việc; ưa thích nói chuyện, thích thú nói chuyện, đam mê ưa thích nói chuyện; ưa thích nằm ngủ, thích thú nằm ngủ, đam mê ưa thích nằm ngủ. Này các Tỷ-kheo, có ba pháp này đưa đến sự tổn giảm cho Tỷ-kheo hữu học.</p><p>Này các Tỷ-kheo, có ba pháp này không đưa đến tổn giảm cho Tỷ-kheo hữu học. Thế nào là ba? Ở đây, này các Tỷ-kheo, Tỷ-kheo hữu học không ưa thích công việc, không thích thú công việc, không đam mê ưa thích công việc; không ưa thích nói chuyện, không thích thú nói chuyện, không đam mê ưa thích nói chuyện; không ưa thích nằm ngủ, không thích thú nằm ngủ, không đam mê ưa thích nằm ngủ. Này các Tỷ-kheo, có ba pháp này không đưa đến tổn giảm cho Tỷ-kheo hữu học.</p><p>Thế Tôn đã nói lên ý nghĩa này. Ở đây, điều này được nói đến.</p><p>&gt; Tỷ-kheo thích công việc,<br>&gt; Thích thú trong nói chuyện,<br>&gt; Và ưa thích nằm ngủ,<br>&gt; Sống dao động trạo cử;<br>&gt; Vị Tỷ-kheo như vậy,<br>&gt; Không thể nào chứng ngộ,<br>&gt; Chứng Bồ-đề tối thượng,<br>&gt; Do vậy, đối vị ấy,<br>&gt; Cần phải ít công việc,<br>&gt; Phải ít sự nằm ngủ,<br>&gt; Không được có tháo động,<br>&gt; Vị Tỷ-kheo như vậy,<br>&gt; Mới có thể chứng được,<br>&gt; Chứng tối thượng Bồ-đề.</p><p>Ý nghĩa này được Thế Tôn nói đến và tôi đã được nghe.</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb14-ptnv2.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb14-ptnv2.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

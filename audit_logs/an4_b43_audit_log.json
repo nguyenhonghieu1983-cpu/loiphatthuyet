@@ -1,0 +1,480 @@
+{
+  "batch_id": "an4_b43",
+  "role": "T2",
+  "sutta_range": "an4.254–an4.263",
+  "vagga": "26. Abhiññāvagga (Phẩm Thắng Trí)",
+  "sutta_titles": [
+    "an4.254: Kinh Thắng Trí (Abhiññāsutta)",
+    "an4.255: Kinh Tìm Cầu (Pariyesanāsutta)",
+    "an4.256: Kinh Nhiếp Pháp (Saṅgahavatthusutta)",
+    "an4.257: Kinh Mālukyaputta (Mālukyaputtasutta)",
+    "an4.258: Kinh Gia Đình (Kulasutta)",
+    "an4.259: Kinh Con Ngựa Thuần Chủng Thứ Nhất (Paṭhamaājānīyasutta)",
+    "an4.260: Kinh Con Ngựa Thuần Chủng Thứ Hai (Dutiyaājānīyasutta)",
+    "an4.261: Kinh Lực (Balasutta)",
+    "an4.262: Kinh Rừng (Araññasutta)",
+    "an4.263: Kinh Nghiệp (Kammasutta)"
+  ],
+  "segment_count": 168,
+  "final_sha256": "7c4bc5f81be1f5489c182aed79b22c862a6ae53582747e24d2236696558ffc44",
+  "r1_summary": {
+    "total_findings": 16,
+    "by_severity": {
+      "HIGH": 0,
+      "MEDIUM": 2,
+      "LOW": 9,
+      "INFO": 5
+    },
+    "gate1_warnings_reviewed": 0
+  },
+  "t2_summary": {
+    "total_adjudications": 16,
+    "decision_counts": {
+      "ACCEPTED": 13,
+      "MODIFIED": 3,
+      "REJECTED": 0
+    },
+    "edited_segments_count": 29,
+    "config_sync_required": [
+      {
+        "seg_id": "an4.256:0.3",
+        "old_title": "Kinh Bốn Nhiếp Sự",
+        "new_title": "Kinh Nhiếp Pháp"
+      }
+    ]
+  },
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "seg_id": "an4.256:0.3",
+      "severity": "MEDIUM",
+      "category": "terminology_consistency",
+      "decision": "ACCEPTED",
+      "reason": "Nguyên bản Pāli là Saṅgahavatthusutta (không có từ số catu 'Bốn'). Đổi tiêu đề 'Kinh Bốn Nhiếp Sự' thành 'Kinh Nhiếp Pháp' để khớp tuyệt đối với chính văn an4.256:1.1, 1.4 ('bốn nhiếp pháp'), kệ Uddāna an4.263:3.2 ('Nhiếp pháp') và tiền lệ đã khóa trong bộ AN 4 (an4.32:0.3 'Kinh Nhiếp Pháp', an4.40:8.1 'Nhiếp Pháp', an4.153:1.3 'nhiếp pháp lực'). Ghi nhận yêu cầu điều phối viên đồng bộ config.py.",
+      "applied_segs": [
+        "an4.256:0.3"
+      ],
+      "final_text": "Kinh Nhiếp Pháp"
+    },
+    {
+      "id": "R1-02",
+      "seg_id": "an4.259:1.3, 2.3, 6.1, 6.3; an4.260:1.3, 2.3, 6.1, 6.3",
+      "severity": "MEDIUM",
+      "category": "terminology_precision",
+      "decision": "MODIFIED",
+      "reason": "Hợp từ ārohapariṇāhasampanno gồm āroha (chiều cao, tầm vóc) và pariṇāha (bề ngang, chu vi nở nang). Chấp thuận bổ sung yếu tố 'tầm vóc' bị mờ trong 'đầy đủ sự cân đối', nhưng chọn cụm gọn 'đầy đủ tầm vóc cân đối' (thay vì 'đầy đủ tầm vóc và sự cân đối' bị lặp từ 'và' ở 1.3/2.3) để đồng bộ 100% nguyên văn tiền lệ an3.140:2.2–2.4, 3.2 (an3_b30_final.json).",
+      "applied_segs": [
+        "an4.259:1.3",
+        "an4.259:2.3",
+        "an4.259:6.1",
+        "an4.259:6.3",
+        "an4.260:1.3",
+        "an4.260:2.3",
+        "an4.260:6.1",
+        "an4.260:6.3"
+      ],
+      "final_text": "đầy đủ tầm vóc cân đối"
+    },
+    {
+      "id": "R1-03",
+      "seg_id": "an4.257:3.3-3.6",
+      "severity": "LOW",
+      "category": "grammar_particle",
+      "decision": "ACCEPTED",
+      "reason": "Nguyên bản MS có tiểu từ lựa chọn vā ('hoặc') ở cả bốn mệnh đề (cīvarahetu vā, piṇḍapātahetu vā, senāsanahetu vā, itibhavābhavahetu vā). Bổ sung 'hoặc' trước 'do nhân' ở cả bốn phân đoạn để bảo toàn sắc thái liệt kê các duyên lựa chọn.",
+      "applied_segs": [
+        "an4.257:3.3",
+        "an4.257:3.4",
+        "an4.257:3.5",
+        "an4.257:3.6"
+      ],
+      "final_text": "Này Mālukyaputta, hoặc do nhân ... mà khát ái sinh khởi ở vị Tỷ-kheo mỗi khi khởi lên."
+    },
+    {
+      "id": "R1-04",
+      "seg_id": "an4.257:2.1-2.4",
+      "severity": "LOW",
+      "category": "consistency_and_nuance",
+      "decision": "ACCEPTED",
+      "reason": "Chấp thuận cả ba tinh chỉnh ngữ văn: (a) thống nhất saṅkhittena là 'ngắn gọn' ở 2.3 (khớp 2.1 và 2.4); (b) đổi mahallako từ 'bậc trưởng lão' (dễ gợi phẩm trật tăng lạp thera) thành 'cao niên', khớp chuỗi 'già yếu, lớn tuổi, cao niên' ở tiền lệ an3.51:1.1; (c) tách rõ sắc thái thời điểm của tiểu từ idāni thành 'trong việc này, bây giờ Ta còn nói gì đến...'.",
+      "applied_segs": [
+        "an4.257:2.2",
+        "an4.257:2.3"
+      ],
+      "final_text": "“Này Mālukyaputta, trong việc này, bây giờ Ta còn nói gì đến các Tỷ-kheo trẻ, / khi mà chính thầy đã già yếu, lớn tuổi, cao niên, lại thỉnh cầu Như Lai giáo giới ngắn gọn?”"
+    },
+    {
+      "id": "R1-05",
+      "seg_id": "an4.257:3.8",
+      "severity": "LOW",
+      "category": "orthography_and_style",
+      "decision": "ACCEPTED",
+      "reason": "Chấp thuận (a) chuẩn hóa chính tả phổ thông 'gốc cây thốt nốt' cho tālāvatthukatā (ghi chú đề xuất rà đồng bộ ngược an4.195:11.13), và (b) đổi 'nhờ chánh quán triệt ngã mạn' thành 'nhờ chân chánh thấu triệt ngã mạn' cho sammā mānābhisamayā, vừa chuẩn cú pháp tiếng Việt vừa khớp 100% nguyên văn tiền lệ an4.177:6.1, iti53:2.8 và mn20:8.13.",
+      "applied_segs": [
+        "an4.257:3.8"
+      ],
+      "final_text": "bị làm cho như gốc cây thốt nốt ... và nhờ chân chánh thấu triệt ngã mạn mà đã chấm dứt khổ đau’.”"
+    },
+    {
+      "id": "R1-06",
+      "seg_id": "an4.257:3.1, 3.3-3.7",
+      "severity": "LOW",
+      "category": "style_readability",
+      "decision": "MODIFIED",
+      "reason": "Chấp thuận mục tiêu gọn hóa cụm uppajjamānā uppajjati (phân từ hiện tại đi kèm động từ hữu hạn nhấn mạnh sự khởi sinh thực tế), nhưng tinh chỉnh giới từ từ 'nơi vị Tỷ-kheo' thành 'ở vị Tỷ-kheo' để triệt tiêu hoàn toàn việc lặp chữ 'nơi' trong cùng câu ở 3.1 và 3.7, đồng thời đồng bộ cả 3.3–3.6.",
+      "applied_segs": [
+        "an4.257:3.1",
+        "an4.257:3.3",
+        "an4.257:3.4",
+        "an4.257:3.5",
+        "an4.257:3.6",
+        "an4.257:3.7"
+      ],
+      "final_text": "khát ái sinh khởi ở vị Tỷ-kheo mỗi khi khởi lên."
+    },
+    {
+      "id": "R1-07",
+      "seg_id": "an4.257:4.2",
+      "severity": "LOW",
+      "category": "syntax_clarity",
+      "decision": "ACCEPTED",
+      "reason": "Bảo toàn cặp dấu gạch ngang '—...—' theo đúng ranh giới Bilara MS và làm sáng trực tiếp quan hệ đồng vị của tính từ trung tánh tadanuttaraṁ (tad + anuttaraṁ) bổ nghĩa cho brahmacariyapariyosānaṁ.",
+      "applied_segs": [
+        "an4.257:4.2"
+      ],
+      "final_text": "Rồi Tôn giả Mālukyaputta sống một mình, viễn ly, không phóng dật, nhiệt tâm, kiên quyết; chẳng bao lâu—mục đích tối thượng mà vì đó các thiện nam tử chân chánh xuất gia, rời bỏ gia đình sống không gia đình—ngay trong hiện tại, vị ấy tự mình bằng thắng trí chứng ngộ, chứng đạt và an trú cứu cánh của Phạm hạnh ấy."
+    },
+    {
+      "id": "R1-08",
+      "seg_id": "an4.259:6.2; an4.260:6.2",
+      "severity": "LOW",
+      "category": "compound_structure",
+      "decision": "ACCEPTED",
+      "reason": "Trong hợp từ cīvarapiṇḍapātasenāsanagilānapaccayabhesajjaparikkhārānaṁ, parikkhāra là danh từ chung 'các vật dụng/tư cụ' bao trùm cả bốn món. Bỏ 'và vật dụng' bị lặp ở cuối để giữ đúng bốn món tư cụ và sát hình thái gilānapaccayabhesajja ('dược phẩm trị bệnh').",
+      "applied_segs": [
+        "an4.259:6.2",
+        "an4.260:6.2"
+      ],
+      "final_text": "Ở đây, này các Tỷ-kheo, vị Tỷ-kheo là người nhận được các vật dụng gồm y áo, đồ ăn khất thực, sàng tọa và dược phẩm trị bệnh."
+    },
+    {
+      "id": "R1-09",
+      "seg_id": "an4.255:1.1, 1.7, 2.1, 2.7",
+      "severity": "LOW",
+      "category": "literal_nuance",
+      "decision": "ACCEPTED",
+      "reason": "Nguyên bản Pāli dùng catasso anariyapariyesanā / ariyapariyesanā (không có danh từ dhammā). Đổi 'bốn pháp (phi) Thánh cầu' thành 'bốn sự (phi) Thánh cầu' để sát nguyên văn Pāli và tránh gán thêm danh từ phân loại không có trong gốc.",
+      "applied_segs": [
+        "an4.255:1.1",
+        "an4.255:1.7",
+        "an4.255:2.1",
+        "an4.255:2.7"
+      ],
+      "final_text": "bốn sự phi Thánh cầu / bốn sự Thánh cầu"
+    },
+    {
+      "id": "R1-10",
+      "seg_id": "an4.263:1.1, 1.3, 1.4, 2.3",
+      "severity": "LOW",
+      "category": "terminology_register",
+      "decision": "MODIFIED",
+      "reason": "Chấp thuận (a) đổi diṭṭhiyā từ 'quan điểm' sang 'kiến' ('kiến có lỗi' / 'kiến không lỗi') ở 1.3 và 2.3 cho chuẩn mực thuật ngữ giáo pháp (khớp vi_allowed_variants mục ditthi trong Hiến pháp v1.1.0-LOCKED và Kinh Kiến an4.222). Từ chối ý (b) đổi apuññaṁ sang 'phi phước' ở 1.1 và 1.4 vì câu song hành trực tiếp an4.222:1.1, 1.4 và an4.223:1.1 (an4_b40) đã khóa 'tạo ra nhiều điều vô phước'; giữ 'điều vô phước' để đảm bảo nhất quán nội bộ AN 4.",
+      "applied_segs": [
+        "an4.263:1.3",
+        "an4.263:2.3"
+      ],
+      "final_text": "Thân nghiệp có lỗi, khẩu nghiệp có lỗi, ý nghiệp có lỗi, kiến có lỗi— / Thân nghiệp không lỗi, khẩu nghiệp không lỗi, ý nghiệp không lỗi, kiến không lỗi—"
+    },
+    {
+      "id": "R1-11",
+      "seg_id": "an4.263:3.1-3.4",
+      "severity": "LOW",
+      "category": "uddana_capitalization",
+      "decision": "ACCEPTED",
+      "reason": "Đồng bộ quy cách viết hoa kệ tóm tắt Uddāna theo đúng chuẩn lô kề trước an4_b40 (an4.220:3.1–3.4, an4.231:2.1–2.4): chỉ viết hoa chữ đầu dòng và danh từ riêng Mālukyaputta.",
+      "applied_segs": [
+        "an4.263:3.3",
+        "an4.263:3.4"
+      ],
+      "final_text": "Gia đình, hai ngựa thuần, / Lực, rừng cùng với nghiệp."
+    },
+    {
+      "id": "R1-12",
+      "seg_id": "an4.257:0.3, 1.1, 2.2, 3.1, 3.3-3.8, 4.1, 4.2, 4.4; an4.263:3.2",
+      "severity": "INFO",
+      "category": "proper_noun_ms_fidelity",
+      "decision": "ACCEPTED",
+      "reason": "Xác nhận cả 16/16 lượt xuất hiện danh hiệu Tôn giả trong lô (15 lượt ở an4.257 và 1 lượt ở Uddāna an4.263:3.2) đều bảo toàn tuyệt đối chính tả Mahāsaṅgīti 'Mālukyaputta' (không có ṅ như dị bản Māluṅkyaputta); ghi nhận học thuật trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "Mālukyaputta (giữ nguyên 16/16 lượt)"
+    },
+    {
+      "id": "R1-13",
+      "seg_id": "an4.257:3.6",
+      "severity": "INFO",
+      "category": "philological_note",
+      "decision": "ACCEPTED",
+      "reason": "Giữ nguyên chính văn 'do nhân sinh hữu này hay sinh hữu khác' cho itibhavābhavahetu (theo cách đọc truyền thống Chú giải iti-bhava-bhava) và ghi nhận cách phân tích hình thái thứ hai (iti-bhava-abhava) trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "do nhân sinh hữu này hay sinh hữu khác"
+    },
+    {
+      "id": "R1-14",
+      "seg_id": "an4.254:1.3-1.6, 2.1, 2.3, 3.1, 3.3, 4.1, 4.3, 5.1, 5.3",
+      "severity": "INFO",
+      "category": "grammar_note",
+      "decision": "ACCEPTED",
+      "reason": "Giữ nguyên 'bằng thắng trí' cho abhiññā (đồng bộ tm_matches.json và an4.185/232/233); ghi nhận phân tích hình thái kép giữa bất biến quá khứ phân từ (absolutive) và công cụ cách rút gọn danh từ nữ tánh abhiññā (< abhiññāya) trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "bằng thắng trí"
+    },
+    {
+      "id": "R1-15",
+      "seg_id": "an4.256:1.3",
+      "severity": "INFO",
+      "category": "philological_note",
+      "decision": "ACCEPTED",
+      "reason": "Giữ thuật ngữ Tứ nhiếp pháp truyền thống 'đồng sự' cho samānattatā (đồng bộ tm_matches.json và an4.32:1.3); ghi nhận nghĩa từ nguyên samāna + atta + tā ('bình đẳng tâm / đối xử bình đẳng') trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "Bố thí, ái ngữ, lợi hành, đồng sự—"
+    },
+    {
+      "id": "R1-16",
+      "seg_id": "an4.263:2.6",
+      "severity": "INFO",
+      "category": "structure_note",
+      "decision": "ACCEPTED",
+      "reason": "Giữ nguyên 'Phẩm Thắng Trí là phẩm thứ sáu.' theo đúng văn bản MS 'Abhiññāvaggo chaṭṭho.' (phẩm thứ 6 trong Nhóm Năm Mươi thứ năm của Tăng Chi Bộ Bốn Pháp); giải thích cấu trúc đánh số trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "Phẩm Thắng Trí là phẩm thứ sáu."
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "an4.254:1.3–1.6, 2.1, 2.3, 3.1, 3.3, 4.1, 4.3, 5.1, 5.3",
+      "term": "abhiññā (pariññeyyā / pahātabbā / bhāvetabbā / sacchikātabbā)",
+      "note": "Trong ngữ pháp Pāli, abhiññā thường là bất biến quá khứ phân từ (absolutive của abhijānāti, abhi + √ñā + ya: 'sau khi thắng tri'), song cũng có thể hiểu là dạng công cụ cách rút gọn từ danh từ nữ tánh abhiññā (< abhiññāya: 'bằng thắng trí'). Bản dịch giữ 'bằng thắng trí' để bảo đảm tự nhiên tiếng Việt, khớp tiêu đề Kinh Thắng Trí và đồng bộ tiền lệ an4.185, an4.232–233 (R1-14)."
+    },
+    {
+      "seg_id": "an4.255:1.1, 1.3–1.7, 2.1, 2.3–2.7",
+      "term": "pariyesanā, -yeva & anuttaraṁ yogakkhemaṁ nibbānaṁ",
+      "note": "Pāli dùng catasso anariyapariyesanā / ariyapariyesanā (giống cái số nhiều, không kèm dhammā) nên điều chỉnh thành 'bốn sự phi Thánh cầu / bốn sự Thánh cầu' (R1-09). Các đoạn 1.3–1.6 bảo toàn tiểu từ nhấn mạnh -yeva ('chỉ') và -dhamma ('mang bản chất'); đoạn 2.3–2.6 dịch chính xác yogakkhema là 'an ổn khỏi các ách' (loại bỏ chữ 'khổ' thừa trong bản HTMC cũ)."
+    },
+    {
+      "seg_id": "an4.256:0.3, 1.1, 1.3, 1.4",
+      "term": "Saṅgahavatthusutta & samānattatā",
+      "note": "Tên kinh Pāli không có từ số catu, đồng thời thân bài (1.1, 1.4), Uddāna (an4.263:3.2) và các tiền lệ AN 4 (an4.32, an4.40, an4.153) đều khóa 'nhiếp pháp', nên chuẩn hóa tiêu đề thành 'Kinh Nhiếp Pháp' (R1-01). Về thuật ngữ samānattatā, chính văn giữ truyền thống 'đồng sự' (khớp an4.32:1.3), còn nghĩa từ nguyên samāna (bình đẳng) + atta (tự thân/tâm) + -tā sát với 'tâm bình đẳng / đối xử bình đẳng không thiên vị' (R1-15)."
+    },
+    {
+      "seg_id": "an4.257:0.3, 1.1, 2.2, 3.1, 3.3–3.8, 4.1, 4.2, 4.4; an4.263:3.2",
+      "term": "Chính tả Mahāsaṅgīti: Mālukyaputta",
+      "note": "Toàn bộ 16 lượt xuất hiện tên Tôn giả (15 lượt trong an4.257 và 1 lượt trong Uddāna an4.263:3.2) đều tuân thủ nghiêm ngặt chính tả nguyên bản Mahāsaṅgīti là Mālukyaputta (không có âm mũi ṅ), khác với dị bản Māluṅkyaputta ở một số ấn bản PTS/BJT và bản tiếng Anh Sujato (R1-12). Tên kinh sửa lặp nghĩa 'Con của' (vì -putta đã nằm trong danh xưng)."
+    },
+    {
+      "seg_id": "an4.257:2.1–2.4",
+      "term": "ettha idāni; jiṇṇo vuddho mahallako; saṅkhittena; appeva nāma",
+      "note": "Tách rõ sắc thái hiện tại của tiểu từ idāni ('trong việc này, bây giờ'). Chuỗi tính từ chỉ tuổi tác jiṇṇo vuddho mahallako được hiệu đính từ 'bậc trưởng lão' (nhầm với thera chỉ tăng lạp) về 'già yếu, lớn tuổi, cao niên' đồng bộ an3.51:1.1. Thống nhất saṅkhittena là 'ngắn gọn' cả ở 2.1, 2.3 và 2.4 (R1-04). Bảo toàn mệnh đề khôi phục 'desetu sugato...' và sắc thái khiêm tốn của appeva nāma + optative ('may ra con có thể')."
+    },
+    {
+      "seg_id": "an4.257:3.1, 3.3–3.7",
+      "term": "vā, uppajjamānā uppajjati & itibhavābhavahetu",
+      "note": "Khôi phục tiểu từ lựa chọn vā ('hoặc') ở cả bốn mệnh đề 3.3–3.6 (R1-03) và tinh gọn cấu trúc điệp động từ uppajjamānā uppajjati thành 'sinh khởi ở vị Tỷ-kheo mỗi khi khởi lên' nhằm khử lặp giới từ 'nơi' (R1-06). Riêng hợp từ itibhavābhavahetu giữ 'do nhân sinh hữu này hay sinh hữu khác' (đọc theo Chú giải iti-bhava-bhava, tiếp nối các cõi hiện hữu); về mặt hình thái iti + bhava + abhava còn có thể phân tích là 'hiện hữu như thế này hay không hiện hữu / thành và bại' (R1-13)."
+    },
+    {
+      "seg_id": "an4.257:3.8, 4.2",
+      "term": "tālāvatthukatā, sammā mānābhisamayā & tadanuttaraṁ",
+      "note": "Chuẩn hóa chính tả phổ thông 'gốc cây thốt nốt' cho tālāvatthukatā (cây cọ Borassus flabellifer không mọc lại khi chặt ngọn; ghi nhận đề xuất đồng bộ ngược an4.195:11.13 ở khâu tổng rà soát). Sửa 'chánh quán triệt' thành 'nhờ chân chánh thấu triệt ngã mạn' cho cách xuất xứ sammā mānābhisamayā, khớp nguyên văn an4.177:6.1, iti53:2.8, mn20:8.13 (R1-05). Tại 4.2, làm gọn mệnh đề giữa cặp gạch ngang '—...—' để nối thông quan hệ đồng vị tadanuttaraṁ brahmacariyapariyosānaṁ (R1-07)."
+    },
+    {
+      "seg_id": "an4.258:1.1–2.4",
+      "term": "jiṇṇaṁ, ādhipacce ṭhapenti & đại từ catūhi / imehi catūhi",
+      "note": "Bảo toàn phân biệt tinh tế giữa đại từ chỉ hồi đáp 'bốn nguyên nhân ấy' (1.1, 2.1: catūhi ṭhānehi) và 'bốn nguyên nhân này' (1.4, 2.4: imehi catūhi ṭhānehi). Hiệu đính jiṇṇaṁ trong bối cảnh tài sản gia đình thành 'cái đã cũ hỏng' (thay 'già yếu') và ādhipacce ṭhapenti thành 'nắm quyền chủ quản' (thay 'địa vị tối thắng')."
+    },
+    {
+      "seg_id": "an4.259:1.3, 2.3, 6.1–6.3; an4.260:1.3, 2.3, 6.1–6.3",
+      "term": "ārohapariṇāhasampanno & gilānapaccayabhesajjaparikkhāra",
+      "note": "Hợp từ ārohapariṇāha gồm āroha (chiều cao, tầm vóc) và pariṇāha (bề ngang, chu vi nở nang); chỉnh thành 'đầy đủ tầm vóc cân đối' vừa gói trọn ẩn dụ thể hình tuấn mã (ứng với việc nhận đủ tư cụ nuôi thân ở 6.2), vừa đồng bộ verbatim an3.140:2.2–2.4, 3.2 (R1-02). Tại 6.2, chỉnh bỏ lặp từ 'vật dụng' thành 'các vật dụng gồm y áo, đồ ăn khất thực, sàng tọa và dược phẩm trị bệnh' phản ánh đúng cấu trúc bốn tư cụ (R1-08)."
+    },
+    {
+      "seg_id": "an4.262:1.3, 2.3; an4.263:1.1–3.4",
+      "term": "elamūga, diṭṭhiyā, apuññaṁ, Abhiññāvaggo chaṭṭho & Uddāna",
+      "note": "Khôi phục paññavā hoti ở an4.262:2.3 và giữ 'ngớ ngẩn' cho elamūga (u mê, chậm hiểu) thay vì tật 'câm ngọng'. Ở an4.263:1.3, 2.3, nâng cấp 'quan điểm' lên 'kiến' ('kiến có lỗi' / 'kiến không lỗi') chuẩn Hiến pháp và khớp an4.222; giữ 'điều vô phước' (1.1, 1.4) để đồng bộ bài song song an4.222–223 dù an1.130–139 cũng có dùng 'phi phước' (R1-10). Câu kết 'Abhiññāvaggo chaṭṭho.' ghi 'phẩm thứ sáu' vì đếm trong Nhóm Năm Mươi thứ năm (từ Phẩm 21 Sappurisavagga đến Phẩm 26 Abhiññāvagga) của Tăng Chi Bộ Bốn Pháp (R1-16). Kệ Uddāna đồng bộ quy cách viết hoa giống an4.220 và an4.231 (R1-11)."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an4.255:1.1",
+      "minh_chau": "có bốn pháp phi Thánh cầu này. (T1 giữ 'pháp' từ hành văn HTMC)",
+      "new_vi": "“Này các Tỷ-kheo, có bốn sự phi Thánh cầu này.",
+      "reason": "R1-09 ACCEPTED: Pāli 'catasso anariyapariyesanā' không có danh từ dhammā; đổi 'pháp' thành 'sự' sát nguyên bản."
+    },
+    {
+      "seg_id": "an4.255:1.7",
+      "minh_chau": "đây là bốn pháp phi Thánh cầu ấy. (T1 giữ 'pháp')",
+      "new_vi": "Này các Tỷ-kheo, đây là bốn sự phi Thánh cầu ấy.",
+      "reason": "R1-09 ACCEPTED: đồng bộ bỏ 'pháp' không có trong Pāli 'catasso anariyapariyesanā'."
+    },
+    {
+      "seg_id": "an4.255:2.1",
+      "minh_chau": "có bốn pháp Thánh cầu này. (T1 giữ 'pháp')",
+      "new_vi": "Này các Tỷ-kheo, có bốn sự Thánh cầu này.",
+      "reason": "R1-09 ACCEPTED: Pāli 'catasso ariyapariyesanā' không có danh từ dhammā; đổi 'pháp' thành 'sự'."
+    },
+    {
+      "seg_id": "an4.255:2.7",
+      "minh_chau": "đây là bốn pháp Thánh cầu ấy.” (T1 giữ 'pháp')",
+      "new_vi": "Này các Tỷ-kheo, đây là bốn sự Thánh cầu ấy.”",
+      "reason": "R1-09 ACCEPTED: đồng bộ bỏ 'pháp' không có trong Pāli 'catasso ariyapariyesanā'."
+    },
+    {
+      "seg_id": "an4.256:0.3",
+      "minh_chau": "Kinh Bốn Nhiếp Sự (T1 giữ tiêu đề bộ cũ)",
+      "new_vi": "Kinh Nhiếp Pháp",
+      "reason": "R1-01 ACCEPTED: Pāli 'Saṅgahavatthusutta' không có chữ 'Bốn'; đồng bộ thân bài an4.256:1.1, 1.4, Uddāna an4.263:3.2 và an4.32:0.3."
+    },
+    {
+      "seg_id": "an4.257:2.2",
+      "minh_chau": "ngay trong việc này Ta còn nói gì đến các Tỷ-kheo trẻ, (T1 dịch gộp 'ettha idāni')",
+      "new_vi": "“Này Mālukyaputta, trong việc này, bây giờ Ta còn nói gì đến các Tỷ-kheo trẻ,",
+      "reason": "R1-04 ACCEPTED: tách rõ tiểu từ thời điểm 'idāni' ('bây giờ') trong cụm 'ettha idāni'."
+    },
+    {
+      "seg_id": "an4.257:2.3",
+      "minh_chau": "đã già yếu, lớn tuổi, bậc trưởng lão, lại thỉnh cầu Như Lai giáo giới vắn tắt?” (T1)",
+      "new_vi": "khi mà chính thầy đã già yếu, lớn tuổi, cao niên, lại thỉnh cầu Như Lai giáo giới ngắn gọn?”",
+      "reason": "R1-04 ACCEPTED: đổi 'bậc trưởng lão' (mahallako) thành 'cao niên' khớp an3.51:1.1 và thống nhất saṅkhittena là 'ngắn gọn' (khớp 2.1, 2.4)."
+    },
+    {
+      "seg_id": "an4.257:3.1",
+      "minh_chau": "nơi mà khát ái sinh khởi nơi vị Tỷ-kheo khi nó phát sinh. (T1)",
+      "new_vi": "“Này Mālukyaputta, có bốn nguồn sinh khởi khát ái này, nơi mà khát ái sinh khởi ở vị Tỷ-kheo mỗi khi khởi lên.",
+      "reason": "R1-06 MODIFIED: khử lặp từ 'nơi' và làm gọn cấu trúc 'uppajjamānā uppajjati'."
+    },
+    {
+      "seg_id": "an4.257:3.3",
+      "minh_chau": "do nhân y áo mà khát ái sinh khởi nơi vị Tỷ-kheo khi nó phát sinh. (T1; HTMC lược bỏ)",
+      "new_vi": "Này Mālukyaputta, hoặc do nhân y áo mà khát ái sinh khởi ở vị Tỷ-kheo mỗi khi khởi lên.",
+      "reason": "R1-03 ACCEPTED & R1-06 MODIFIED: bổ sung tiểu từ 'vā' ('hoặc') và đồng bộ khử lặp 'nơi' + gọn hóa 'uppajjamānā uppajjati'."
+    },
+    {
+      "seg_id": "an4.257:3.4",
+      "minh_chau": "do nhân đồ ăn khất thực mà khát ái sinh khởi nơi vị Tỷ-kheo khi nó phát sinh. (T1; HTMC lược bằng '…')",
+      "new_vi": "Này Mālukyaputta, hoặc do nhân đồ ăn khất thực mà khát ái sinh khởi ở vị Tỷ-kheo mỗi khi khởi lên.",
+      "reason": "R1-03 ACCEPTED & R1-06 MODIFIED: bổ sung tiểu từ 'vā' ('hoặc') và đồng bộ cụm 'sinh khởi ở vị Tỷ-kheo mỗi khi khởi lên'."
+    },
+    {
+      "seg_id": "an4.257:3.5",
+      "minh_chau": "do nhân sàng tọa mà khát ái sinh khởi nơi vị Tỷ-kheo khi nó phát sinh. (T1; HTMC lược bằng '…')",
+      "new_vi": "Này Mālukyaputta, hoặc do nhân sàng tọa mà khát ái sinh khởi ở vị Tỷ-kheo mỗi khi khởi lên.",
+      "reason": "R1-03 ACCEPTED & R1-06 MODIFIED: bổ sung tiểu từ 'vā' ('hoặc') và đồng bộ cụm 'sinh khởi ở vị Tỷ-kheo mỗi khi khởi lên'."
+    },
+    {
+      "seg_id": "an4.257:3.6",
+      "minh_chau": "do nhân sinh hữu này hay sinh hữu khác mà khát ái sinh khởi nơi vị Tỷ-kheo khi nó phát sinh. (T1; HTMC ghi 'sanh hữu')",
+      "new_vi": "Này Mālukyaputta, hoặc do nhân sinh hữu này hay sinh hữu khác mà khát ái sinh khởi ở vị Tỷ-kheo mỗi khi khởi lên.",
+      "reason": "R1-03 ACCEPTED & R1-06 MODIFIED: bổ sung tiểu từ 'vā' ('hoặc') và đồng bộ cụm 'sinh khởi ở vị Tỷ-kheo mỗi khi khởi lên'."
+    },
+    {
+      "seg_id": "an4.257:3.7",
+      "minh_chau": "nơi mà khát ái sinh khởi nơi vị Tỷ-kheo khi nó phát sinh. (T1)",
+      "new_vi": "Này Mālukyaputta, đây là bốn nguồn sinh khởi khát ái ấy, nơi mà khát ái sinh khởi ở vị Tỷ-kheo mỗi khi khởi lên.",
+      "reason": "R1-06 MODIFIED: khử lặp từ 'nơi' và đồng bộ cụm 'sinh khởi ở vị Tỷ-kheo mỗi khi khởi lên'."
+    },
+    {
+      "seg_id": "an4.257:3.8",
+      "minh_chau": "như thân cây tala ... chơn chánh minh kiến kiêu mạn (T1: 'gốc cây thốt-lốt ... nhờ chánh quán triệt ngã mạn')",
+      "new_vi": "Khi nào, này Mālukyaputta, khát ái của vị Tỷ-kheo được đoạn trừ, bị cắt đứt tận gốc rễ, bị làm cho như gốc cây thốt nốt, bị làm cho không còn hiện hữu, và mang bản chất không thể sinh khởi trong tương lai, thì vị ấy, này Mālukyaputta, được gọi là ‘vị Tỷ-kheo đã chặt đứt khát ái, đã tháo gỡ kiết sử, và nhờ chân chánh thấu triệt ngã mạn mà đã chấm dứt khổ đau’.”",
+      "reason": "R1-05 ACCEPTED: chuẩn chính tả 'thốt nốt' và đồng bộ 'nhờ chân chánh thấu triệt ngã mạn' với an4.177:6.1, iti53:2.8, mn20:8.13."
+    },
+    {
+      "seg_id": "an4.257:4.2",
+      "minh_chau": "chẳng bao lâu—mục đích mà vì đó các thiện nam tử chân chánh xuất gia, rời bỏ gia đình sống không gia đình, chính là mục đích vô thượng ấy—ngay trong hiện tại, vị ấy tự mình bằng thắng trí chứng ngộ, chứng đạt và an trú cứu cánh của Phạm hạnh. (T1)",
+      "new_vi": "Rồi Tôn giả Mālukyaputta sống một mình, viễn ly, không phóng dật, nhiệt tâm, kiên quyết; chẳng bao lâu—mục đích tối thượng mà vì đó các thiện nam tử chân chánh xuất gia, rời bỏ gia đình sống không gia đình—ngay trong hiện tại, vị ấy tự mình bằng thắng trí chứng ngộ, chứng đạt và an trú cứu cánh của Phạm hạnh ấy.",
+      "reason": "R1-07 ACCEPTED: nối sáng rõ quan hệ đồng vị 'tadanuttaraṁ brahmacariyapariyosānaṁ' trong khi bảo toàn cặp dấu '—' của Bilara MS."
+    },
+    {
+      "seg_id": "an4.259:1.3",
+      "minh_chau": "đầy đủ sự cân đối. (T1 dịch ārohapariṇāhasampanno)",
+      "new_vi": "Ở đây, này các Tỷ-kheo, con ngựa thuần chủng hiền thiện của nhà vua đầy đủ sắc đẹp, đầy đủ sức mạnh, đầy đủ tốc lực và đầy đủ tầm vóc cân đối.",
+      "reason": "R1-02 MODIFIED: bảo toàn nghĩa kép āroha + pariṇāha và đồng bộ nguyên văn tiền lệ an3.140:2.2–2.4, 3.2."
+    },
+    {
+      "seg_id": "an4.259:2.3",
+      "minh_chau": "đầy đủ sự cân đối. (T1 dịch ārohapariṇāhasampanno)",
+      "new_vi": "Ở đây, này các Tỷ-kheo, vị Tỷ-kheo đầy đủ sắc đẹp, đầy đủ sức mạnh, đầy đủ tốc lực và đầy đủ tầm vóc cân đối.",
+      "reason": "R1-02 MODIFIED: đồng bộ 'đầy đủ tầm vóc cân đối' theo an3.140."
+    },
+    {
+      "seg_id": "an4.259:6.1",
+      "minh_chau": "thế nào là vị Tỷ-kheo đầy đủ sự cân đối? (T1)",
+      "new_vi": "Và này các Tỷ-kheo, thế nào là vị Tỷ-kheo đầy đủ tầm vóc cân đối?",
+      "reason": "R1-02 MODIFIED: đồng bộ 'đầy đủ tầm vóc cân đối' theo an3.140."
+    },
+    {
+      "seg_id": "an4.259:6.2",
+      "minh_chau": "dược phẩm trị bệnh. (T1: 'các vật dụng gồm y áo, đồ ăn khất thực, sàng tọa, dược phẩm và vật dụng trị bệnh.')",
+      "new_vi": "Ở đây, này các Tỷ-kheo, vị Tỷ-kheo là người nhận được các vật dụng gồm y áo, đồ ăn khất thực, sàng tọa và dược phẩm trị bệnh.",
+      "reason": "R1-08 ACCEPTED: khử lặp từ 'vật dụng' trong hợp từ 'gilānapaccayabhesajjaparikkhārānaṁ', giữ đúng 4 tư cụ."
+    },
+    {
+      "seg_id": "an4.259:6.3",
+      "minh_chau": "như vậy là vị Tỷ-kheo đầy đủ sự cân đối. (T1)",
+      "new_vi": "Này các Tỷ-kheo, như vậy là vị Tỷ-kheo đầy đủ tầm vóc cân đối.",
+      "reason": "R1-02 MODIFIED: đồng bộ 'đầy đủ tầm vóc cân đối' theo an3.140."
+    },
+    {
+      "seg_id": "an4.260:1.3",
+      "minh_chau": "(HTMC lược toàn bài; T1: 'đầy đủ sự cân đối.')",
+      "new_vi": "Ở đây, này các Tỷ-kheo, con ngựa thuần chủng hiền thiện của nhà vua đầy đủ sắc đẹp, đầy đủ sức mạnh, đầy đủ tốc lực và đầy đủ tầm vóc cân đối.",
+      "reason": "R1-02 MODIFIED: đồng bộ 'đầy đủ tầm vóc cân đối' theo an3.140."
+    },
+    {
+      "seg_id": "an4.260:2.3",
+      "minh_chau": "(HTMC lược toàn bài; T1: 'đầy đủ sự cân đối.')",
+      "new_vi": "Ở đây, này các Tỷ-kheo, vị Tỷ-kheo đầy đủ sắc đẹp, đầy đủ sức mạnh, đầy đủ tốc lực và đầy đủ tầm vóc cân đối.",
+      "reason": "R1-02 MODIFIED: đồng bộ 'đầy đủ tầm vóc cân đối' theo an3.140."
+    },
+    {
+      "seg_id": "an4.260:6.1",
+      "minh_chau": "(HTMC lược toàn bài; T1: 'đầy đủ sự cân đối?')",
+      "new_vi": "Và này các Tỷ-kheo, thế nào là vị Tỷ-kheo đầy đủ tầm vóc cân đối?",
+      "reason": "R1-02 MODIFIED: đồng bộ 'đầy đủ tầm vóc cân đối' theo an3.140."
+    },
+    {
+      "seg_id": "an4.260:6.2",
+      "minh_chau": "(HTMC lược toàn bài; T1: 'các vật dụng gồm y áo, đồ ăn khất thực, sàng tọa, dược phẩm và vật dụng trị bệnh.')",
+      "new_vi": "Ở đây, này các Tỷ-kheo, vị Tỷ-kheo là người nhận được các vật dụng gồm y áo, đồ ăn khất thực, sàng tọa và dược phẩm trị bệnh.",
+      "reason": "R1-08 ACCEPTED: khử lặp từ 'vật dụng' trong hợp từ 'gilānapaccayabhesajjaparikkhārānaṁ', giữ đúng 4 tư cụ."
+    },
+    {
+      "seg_id": "an4.260:6.3",
+      "minh_chau": "(HTMC lược toàn bài; T1: 'đầy đủ sự cân đối.')",
+      "new_vi": "Này các Tỷ-kheo, như vậy là vị Tỷ-kheo đầy đủ tầm vóc cân đối.",
+      "reason": "R1-02 MODIFIED: đồng bộ 'đầy đủ tầm vóc cân đối' theo an3.140."
+    },
+    {
+      "seg_id": "an4.263:1.3",
+      "minh_chau": "khẩu nghiệp có tội, ... tri kiến có tội. (T1: 'quan điểm có lỗi—')",
+      "new_vi": "Thân nghiệp có lỗi, khẩu nghiệp có lỗi, ý nghiệp có lỗi, kiến có lỗi—",
+      "reason": "R1-10 MODIFIED: đổi 'quan điểm' thành 'kiến' cho chuẩn Hiến pháp (mục ditthi) và khớp an4.222; giữ 'điều vô phước' ở 1.1."
+    },
+    {
+      "seg_id": "an4.263:2.3",
+      "minh_chau": "ngữ nghiệp không có tội, ... tri kiến không có tội. (T1: 'quan điểm không lỗi—')",
+      "new_vi": "Thân nghiệp không lỗi, khẩu nghiệp không lỗi, ý nghiệp không lỗi, kiến không lỗi—",
+      "reason": "R1-10 MODIFIED: đổi 'quan điểm' thành 'kiến' đối xứng 1.3; giữ 'điều vô phước' ở 1.4."
+    },
+    {
+      "seg_id": "an4.263:3.3",
+      "minh_chau": "(Không có kệ tóm tắt phẩm trong HTMC SuttaCentral; T1: 'Gia đình, hai Ngựa thuần,')",
+      "new_vi": "Gia đình, hai ngựa thuần,",
+      "reason": "R1-11 ACCEPTED: đồng bộ chuẩn viết hoa Uddāna theo an4_b40 (an4.220, an4.231)."
+    },
+    {
+      "seg_id": "an4.263:3.4",
+      "minh_chau": "(Không có kệ tóm tắt phẩm trong HTMC SuttaCentral; T1: 'Lực, Rừng cùng với Nghiệp.')",
+      "new_vi": "Lực, rừng cùng với nghiệp.",
+      "reason": "R1-11 ACCEPTED: đồng bộ chuẩn viết hoa Uddāna theo an4_b40 (an4.220, an4.231)."
+    }
+  ]
+}

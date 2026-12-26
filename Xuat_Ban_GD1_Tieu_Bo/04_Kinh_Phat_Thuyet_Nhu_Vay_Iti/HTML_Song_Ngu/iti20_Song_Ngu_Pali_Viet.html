@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iti 20 — Kinh Tâm Ô Nhiễm (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Iti 20 · Kinh Tâm Ô Nhiễm</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti19_Song_Ngu_Pali_Viet.html">&larr; Iti 19</a> · <a class="nav-link" href="iti21_Song_Ngu_Pali_Viet.html">Iti 21 &rarr;</a></div>
+    <h1 class="doc-title">Iti 20 — Kinh Tâm Ô Nhiễm</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Paduṭṭhacittasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Phật Thuyết Như Vậy (Itivuttaka) — Chương Một Pháp (Ekakanipāta) — Phẩm Thứ Hai (Dutiyavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 32 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-iti20:0.1"><div class="vi-line"><span class="seg-id">iti20:0.1</span> Kinh Phật Thuyết Như Vậy 20</div><div class="pali-line">Itivuttaka 20</div></div><div class="seg seg-para" id="seg-iti20:0.2"><div class="vi-line"><span class="seg-id">iti20:0.2</span> Chương Một Pháp</div><div class="pali-line">Ekakanipāta</div></div><div class="seg seg-para" id="seg-iti20:0.3"><div class="vi-line"><span class="seg-id">iti20:0.3</span> Phẩm Thứ Hai</div><div class="pali-line">Dutiyavagga</div></div><div class="seg seg-h1" id="seg-iti20:0.4"><div class="vi-line"><span class="seg-id">iti20:0.4</span> Kinh Tâm Ác Uế</div><div class="pali-line">Paduṭṭhacittasutta</div><div class="phil-note"><strong>Ngữ văn học (iti20:0.4):</strong> &#x27;Paduṭṭhacitta&#x27;, &#x27;cetopadosa&#x27; và &#x27;padūsita&#x27; đều xuất phát từ động căn &#x27;pa + √dus&#x27; (Skt. pra + √duṣ: trở nên hư hỏng, hư hoại, nhiễm độc bởi ác ý và sân hận — cùng gốc với &#x27;dosa&#x27; sân). Trong cấu trúc kinh điển Itivuttaka, bài Iti 20 (&#x27;Paduṭṭhacittasutta&#x27;) lập thành cặp tương phản trực tiếp với Iti 21 (&#x27;Pasannacittasutta&#x27;, tâm tịnh tín). Dịch thống nhất là &#x27;tâm ác uế&#x27; giúp tách bạch rõ với &#x27;saṅkiliṭṭhacitta&#x27; (tâm ô nhiễm nói chung) và làm nổi bật sức nặng nhân quả đọa địa ngục.</div></div><div class="seg seg-para" id="seg-iti20:1.1"><div class="vi-line"><span class="seg-id">iti20:1.1</span> Điều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, tôi đã nghe như vậy:</div><div class="pali-line">Vuttañhetaṁ bhagavatā vuttamarahatāti me sutaṁ:</div></div><div class="seg seg-para" id="seg-iti20:2.1"><div class="vi-line"><span class="seg-id">iti20:2.1</span> “Này các Tỷ-kheo, ở đây, Ta lấy tâm thấu suốt tâm của một người có tâm ác uế và rõ biết như sau:</div><div class="pali-line">“Idhāhaṁ, bhikkhave, ekaccaṁ puggalaṁ paduṭṭhacittaṁ evaṁ cetasā ceto paricca pajānāmi:</div><div class="phil-note"><strong>Ngữ văn học (iti20:2.1):</strong> Công thức tha tâm thông &#x27;cetasā ceto paricca pajānāmi&#x27; (lấy tâm mình bao quát/phân định tâm người khác mà rõ biết; &#x27;paricca&#x27; là bất biến phân từ của pari + √i / pari + √cid) chỉ sự quán sát trực tiếp một cá nhân cụ thể (&#x27;ekaccaṁ puggalaṁ&#x27;, đối ứng với &#x27;ayaṁ puggalo&#x27; = người này ở 20:2.2 và 20:4.2), khác với danh từ khái quát &#x27;tathāvidho&#x27; (hạng người như vậy) ở 20:5.2.</div></div><div class="seg seg-para" id="seg-iti20:2.2"><div class="vi-line"><span class="seg-id">iti20:2.2</span> ‘Nếu người này mạng chung ngay vào thời điểm này, thì chắc chắn rơi vào địa ngục, như thể bị mang đến đặt xuống vậy.’</div><div class="pali-line">‘imamhi cāyaṁ samaye puggalo kālaṁ kareyya yathābhataṁ nikkhitto evaṁ niraye’.</div><div class="phil-note"><strong>Ngữ văn học (iti20:2.2):</strong> Thành ngữ nổi tiếng &#x27;yathābhataṁ nikkhitto evaṁ niraye&#x27; gồm &#x27;yathā&#x27; (như thể) + &#x27;ābhata&#x27; (quá khứ phân từ của ā + √bhar: được mang đến) + &#x27;nikkhitta&#x27; (quá khứ phân từ của ni + √khip: được đặt xuống). Chính bài kệ đi kèm ở 20:5.1 (&#x27;yathā haritvā nikkhipeyya&#x27;: như thể bị mang đến rồi đặt xuống) đóng vai trò chú giải nội văn bác bỏ lối hiểu nhầm &#x27;yathābhataṁ&#x27; thành &#x27;tương xứng&#x27;.</div><div class="diff-note"><strong>Đối chiếu (iti20:2.2):</strong> Đối chiếu HT. Thích Minh Châu: và nếu trong thời gian này, người này mạng chung, như vậy tương xứng người này bị rơi vào địa ngục. — Hiệu đính thành ngữ Pāli &#x27;yathābhataṁ nikkhitto evaṁ niraye&#x27; (được bài kệ 20:5.1 giải thích trực tiếp là &#x27;yathā haritvā nikkhipeyya&#x27;: như thể mang đến rồi đặt xuống), thay vì dịch &#x27;tương xứng&#x27; ở bản HT. Thích Minh Châu.</div></div><div class="seg seg-para" id="seg-iti20:2.3"><div class="vi-line"><span class="seg-id">iti20:2.3</span> Vì nhân duyên gì?</div><div class="pali-line">Taṁ kissa hetu?</div></div><div class="seg seg-para" id="seg-iti20:2.4"><div class="vi-line"><span class="seg-id">iti20:2.4</span> Này các Tỷ-kheo, bởi vì tâm của người ấy ác uế.</div><div class="pali-line">Cittaṁ hissa, bhikkhave, paduṭṭhaṁ.</div></div><div class="seg seg-para" id="seg-iti20:2.5"><div class="vi-line"><span class="seg-id">iti20:2.5</span> Chính như vậy, này các Tỷ-kheo, do nhân tâm ác uế mà ở đây một số chúng sinh, sau khi thân hoại mạng chung, phải sinh vào cõi dữ, ác thú, đọa xứ, địa ngục.”</div><div class="pali-line">Cetopadosahetu kho pana, bhikkhave, evam’idhekacce sattā kāyassa bhedā paraṁ maraṇā apāyaṁ duggatiṁ vinipātaṁ nirayaṁ upapajjantī”ti.</div><div class="diff-note"><strong>Đối chiếu (iti20:2.5):</strong> Đối chiếu HT. Thích Minh Châu: Này các Tỷ-kheo, vì nhân tâm ác ý, như vậy ở đây một số loài hữu tình su khi thân hoại mạng chung bị sanh vào cõi ác, ác thú, đọa xứ, địa ngục. — Sửa lỗi đánh máy &#x27;su khi&#x27; thành &#x27;sau khi&#x27;, &#x27;sanh&#x27; thành &#x27;sinh&#x27;, phục hồi tiểu từ &#x27;kho pana ... evaṁ&#x27; (&#x27;Chính như vậy&#x27;) và thống nhất thuật ngữ &#x27;paduṭṭhacitta / cetopadosa&#x27; thành &#x27;tâm ác uế&#x27; (phân biệt với &#x27;saṅkiliṭṭhacitta&#x27; ô nhiễm) trên toàn bài Iti 20.</div></div><div class="seg seg-para" id="seg-iti20:2.6"><div class="vi-line"><span class="seg-id">iti20:2.6</span> Thế Tôn đã nói lên ý nghĩa này.</div><div class="pali-line">Etamatthaṁ bhagavā avoca.</div></div><div class="seg seg-para" id="seg-iti20:2.7"><div class="vi-line"><span class="seg-id">iti20:2.7</span> Tại đây, điều này được nói đến như sau:</div><div class="pali-line">Tatthetaṁ iti vuccati:</div></div><div class="seg seg-verse" id="seg-iti20:3.1"><div class="vi-line"><span class="seg-id">iti20:3.1</span> “Sau khi rõ biết tâm ác uế</div><div class="pali-line">“Paduṭṭhacittaṁ ñatvāna,</div></div><div class="seg seg-verse" id="seg-iti20:3.2"><div class="vi-line"><span class="seg-id">iti20:3.2</span> Của một người nào ở nơi đây,</div><div class="pali-line">ekaccaṁ idha puggalaṁ;</div></div><div class="seg seg-verse" id="seg-iti20:3.3"><div class="vi-line"><span class="seg-id">iti20:3.3</span> Đức Phật tuyên thuyết ý nghĩa này</div><div class="pali-line">Etamatthañca byākāsi,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti20:3.4"><div class="vi-line"><span class="seg-id">iti20:3.4</span> Ở ngay trước mặt các Tỷ-kheo.</div><div class="pali-line">buddho bhikkhūna santike.</div></div><div class="seg seg-verse" id="seg-iti20:4.1"><div class="vi-line"><span class="seg-id">iti20:4.1</span> Nếu ngay vào chính thời điểm này,</div><div class="pali-line">Imamhi cāyaṁ samaye,</div></div><div class="seg seg-verse" id="seg-iti20:4.2"><div class="vi-line"><span class="seg-id">iti20:4.2</span> Người này đi đến lúc mạng chung;</div><div class="pali-line">kālaṁ kayirātha puggalo;</div></div><div class="seg seg-verse" id="seg-iti20:4.3"><div class="vi-line"><span class="seg-id">iti20:4.3</span> Tất sẽ sinh vào chốn địa ngục,</div><div class="pali-line">Nirayaṁ upapajjeyya,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti20:4.4"><div class="vi-line"><span class="seg-id">iti20:4.4</span> Bởi tâm người ấy đã ác uế.</div><div class="pali-line">cittaṁ hissa padūsitaṁ.</div></div><div class="seg seg-verse" id="seg-iti20:5.1"><div class="vi-line"><span class="seg-id">iti20:5.1</span> Như thể bị mang đến đặt xuống,</div><div class="pali-line">Yathā haritvā nikkhipeyya,</div></div><div class="seg seg-verse" id="seg-iti20:5.2"><div class="vi-line"><span class="seg-id">iti20:5.2</span> Hạng người như vậy cũng như thế;</div><div class="pali-line">evamevaṁ tathāvidho;</div></div><div class="seg seg-verse" id="seg-iti20:5.3"><div class="vi-line"><span class="seg-id">iti20:5.3</span> Quả thật do nhân tâm ác uế,</div><div class="pali-line">Cetopadosahetu hi,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti20:5.4"><div class="vi-line"><span class="seg-id">iti20:5.4</span> Chúng sinh đi đến cõi ác thú.”</div><div class="pali-line">sattā gacchanti duggatin”ti.</div></div><div class="seg seg-para" id="seg-iti20:6.1"><div class="vi-line"><span class="seg-id">iti20:6.1</span> Ý nghĩa này cũng được Thế Tôn nói đến, tôi đã nghe như vậy.</div><div class="pali-line">Ayampi attho vutto bhagavatā, iti me sutanti.</div></div><div class="seg seg-para" id="seg-iti20:6.2"><div class="vi-line"><span class="seg-id">iti20:6.2</span> Bài thứ mười.</div><div class="pali-line">Dasamaṁ.</div></div><div class="seg seg-para" id="seg-iti20:6.3"><div class="vi-line"><span class="seg-id">iti20:6.3</span> Phẩm Thứ Hai.</div><div class="pali-line">Dutiyo vaggo.</div></div><div class="seg seg-para" id="seg-iti20:7.0"><div class="vi-line"><span class="seg-id">iti20:7.0</span> Kệ tóm tắt phẩm này:</div><div class="pali-line">Tassuddānaṁ</div><div class="diff-note"><strong>Đối chiếu (iti20:7.0):</strong> Đối chiếu HT. Thích Minh Châu: (Lược bỏ hoàn toàn kết phẩm và kệ tóm tắt Uddāna) — Bổ sung đầy đủ các đoạn kết bài (iti11:4.2..iti20:6.2), kết phẩm (iti20:6.3) và kệ tóm tắt Uddāna (iti20:7.0..7.4) có trong nguyên bản Bilara Pāli nhưng không có trong bản HT. Thích Minh Châu.</div></div><div class="seg seg-verse" id="seg-iti20:7.1"><div class="vi-line"><span class="seg-id">iti20:7.1</span> Si, Phẫn nộ, tiếp đến Gièm pha,</div><div class="pali-line">Moho kodho atha makkho,</div></div><div class="seg seg-verse" id="seg-iti20:7.2"><div class="vi-line"><span class="seg-id">iti20:7.2</span> Vô minh, Khát ái, hai Hữu học;</div><div class="pali-line">Vijjā taṇhā sekhaduve ca;</div></div><div class="seg seg-verse" id="seg-iti20:7.3"><div class="vi-line"><span class="seg-id">iti20:7.3</span> Phá Tăng, Hòa hợp cùng Con người,</div><div class="pali-line">Bhedo sāmaggipuggalo,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti20:7.4"><div class="vi-line"><span class="seg-id">iti20:7.4</span> Ấy được gọi là Phẩm Thứ Hai.</div><div class="pali-line">Vaggamāhu dutiyanti vuccatīti.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti19_Song_Ngu_Pali_Viet.html">&larr; Iti 19</a> · <a class="nav-link" href="iti21_Song_Ngu_Pali_Viet.html">Iti 21 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>Kinh 20. Phật Thuyết Như Vậy (20) — Paduṭṭhacittasutta</h2><p>- **Mã kinh:** `ITI 20` (*Paduṭṭhacittasutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Phật Thuyết Như Vậy (Itivuttaka)<br>- **Phẩm / Chương:** Chương Một - Một Pháp · Phẩm II<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [ITI 20 — *Paduṭṭhacittasutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/04_Kinh_Phat_Thuyet_Nhu_Vay_iti/iti20_Padutthacittasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/iti20](https://suttacentral.net/iti20)</p><p>---</p><p>Ðiều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, và tôi đã được nghe:</p><p>Ở đây này các Tỷ-kheo, với tâm của Ta, Ta rõ biết tâm của một người ác ý như vậy, và nếu trong thời gian này, người này mạng chung, như vậy tương xứng người này bị rơi vào địa ngục. Vì cớ sao? Này các Tỷ-kheo, vì tâm người ấy ác ý. Này các Tỷ-kheo, vì nhân tâm ác ý, như vậy ở đây một số loài hữu tình su khi thân hoại mạng chung bị sanh vào cõi ác, ác thú, đọa xứ, địa ngục.</p><p>Thế Tôn đã nói lên ý nghĩa này. Ở đây, điều này được nói đến.</p><p>&gt; Biết được tâm ác ý,<br>&gt; Của hạng người ở đời,<br>&gt; Ðức Phật giữa Tỷ-kheo,<br>&gt; Ðã nói ý nghĩa này.<br>&gt; Chính trong thời gian này,<br>&gt; Người ấy bị mạng chung,<br>&gt; Sẽ bị sanh địa ngục,<br>&gt; Vì tâm nó ác độc,<br>&gt; Tùy theo lấy những gì,<br>&gt; Tương xứng bị rơi xuống,<br>&gt; Như vậy được tương xứng,<br>&gt; Do nhân tâm ác ý,<br>&gt; Chúng sanh đi ác thú.</p><p>Ý nghĩa này đã được Thế Tôn nói đến và tôi đã được nghe.</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb14-ptnv1.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb14-ptnv1.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

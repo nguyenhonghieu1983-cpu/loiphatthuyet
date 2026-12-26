@@ -1,0 +1,380 @@
+{
+  "batch_id": "mn90_b01",
+  "phase": "phase3_09",
+  "sha256_final": "2a0f0e6567f5f392852eb412452c33683a95de1c52201a49d08664260515a904",
+  "final_sha256": "2a0f0e6567f5f392852eb412452c33683a95de1c52201a49d08664260515a904",
+  "gate1_warnings_resolved": 0,
+  "summary": {
+    "total_findings": 11,
+    "accepted": 9,
+    "modified": 1,
+    "rejected": 1,
+    "gate1_warnings_resolved": 0,
+    "t2_extra_refinements": 0,
+    "gate2_hard_errors": 0,
+    "gate2_warnings": 0,
+    "philological_notes_count": 9,
+    "segments_total": 172,
+    "segments_modified": 19,
+    "final_sha256": "2a0f0e6567f5f392852eb412452c33683a95de1c52201a49d08664260515a904",
+    "final_sha256_short12": "2a0f0e6567f5",
+    "modified_segment_ids": [
+      "mn90:2.4",
+      "mn90:2.6",
+      "mn90:2.10",
+      "mn90:3.2",
+      "mn90:4.1",
+      "mn90:4.5",
+      "mn90:4.8",
+      "mn90:5.4",
+      "mn90:7.2",
+      "mn90:11.5",
+      "mn90:11.6",
+      "mn90:11.8",
+      "mn90:11.10",
+      "mn90:11.12",
+      "mn90:13.5",
+      "mn90:13.6",
+      "mn90:14.1",
+      "mn90:14.2",
+      "mn90:14.23"
+    ],
+    "quote_balance": {
+      "double_curly": "60/60",
+      "single_curly": "15/15",
+      "parens": "15/15",
+      "dq_diff": 0,
+      "dq_min_depth": 0,
+      "dq_max_depth": 1,
+      "dq_end_depth": 0,
+      "sq_diff": 0,
+      "sq_min_depth": 0,
+      "sq_max_depth": 1,
+      "sq_end_depth": 0,
+      "paren_diff": 0,
+      "paren_min_depth": 0,
+      "paren_max_depth": 1,
+      "paren_end_depth": 0,
+      "straight_quotes": 0,
+      "guillemets": 0,
+      "double_sq_closing": 0,
+      "nesting_errors": 0,
+      "em_dash_vi": 15,
+      "em_dash_pali": 16,
+      "ascii_ellipsis": 0,
+      "u00d0": 0,
+      "non_nfc": 0,
+      "hidden_chars": 0,
+      "double_spaces": 0,
+      "bad_dialect": 0,
+      "html": 0,
+      "square_brackets": 0
+    }
+  },
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "finding_id": "R1-01",
+      "seg_id": "mn90:4.8",
+      "affected_segs": [
+        "mn90:4.8"
+      ],
+      "source": "R1",
+      "severity": "B",
+      "category": "fidelity_addition",
+      "issue": "Bản dịch thêm hô ngữ 'bạch Thế Tôn,' không có trong nguyên bản Pāli MS của đoạn mn90:4.8 (khác với mn90:3.5 và mn90:4.2 vốn có ', bhante,'). Đây là lỗi thừa chữ nhỏ do chép lại mẫu câu 3.5/4.2.",
+      "pali_evidence": "somā ca bhaginī sakulā ca bhaginī bhagavato pāde sirasā vandati, appābādhaṁ appātaṅkaṁ lahuṭṭhānaṁ balaṁ phāsuvihāraṁ pucchatī’”ti.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn lỗi B (fidelity_addition). Đối chiếu máy toàn bộ 172 đoạn xác nhận duy nhất mn90:4.8 lệch số lượng 'bhante' (Pāli=0, VI T1=1). Khác với mn90:3.5 và mn90:4.2 vốn có ', bhante,', nguyên bản MS mn90:4.8 nối tiếp trực tiếp sau dấu '—' của mn90:4.7 và mở đầu bằng 'somā ca bhaginī'. Lược bỏ 'bạch Thế Tôn, ' và giữ chữ thường đầu câu 'hai chị em Somā...' để khớp 1-1 nguyên bản và bảo toàn lồng ngoặc kép/nháy đơn.",
+      "before": "bạch Thế Tôn, hai chị em Somā và Sakulā cúi đầu đảnh lễ chân Thế Tôn, hỏi thăm Thế Tôn có ít bệnh, ít đau ốm, nhẹ nhàng nhanh nhẹn, khỏe mạnh, sống an lạc.’”",
+      "after": "hai chị em Somā và Sakulā cúi đầu đảnh lễ chân Thế Tôn, hỏi thăm Thế Tôn có ít bệnh, ít đau ốm, nhẹ nhàng nhanh nhẹn, khỏe mạnh, sống an lạc.’”"
+    },
+    {
+      "id": "R1-02",
+      "finding_id": "R1-02",
+      "seg_id": "mn90:2.6",
+      "affected_segs": [
+        "mn90:2.6",
+        "mn90:2.10"
+      ],
+      "source": "R1",
+      "severity": "C",
+      "category": "idiom_nuance",
+      "issue": "Dịch tiểu từ 'kira' là 'nghe nói' hợp lý ở mn90:3.2 và mn90:4.5 (lời hai chị em nghe tin), nhưng ở mn90:2.6 (đích thân vua dặn sứ giả) và mn90:2.10 (sứ giả chuyển thẳng lệnh vua) lại mang sắc thái tin đồn thiếu tự nhiên.",
+      "pali_evidence": "‘ajja kira, bhante, rājā pasenadi kosalo pacchābhattaṁ bhuttapātarāso bhagavantaṁ dassanāya upasaṅkamissatī’”ti.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Trong 'dict_lookup.json', 'kira' gồm cả nghĩa xác nhận/trình bày ('indeed, truly; really') lẫn nghĩa nghe nói ('so they say'). Tại mn90:2.6 (nhà vua trực tiếp dặn sứ giả) và mn90:2.10 (sứ giả chuyển thẳng lời vua), dùng 'nghe nói' nghe như tin đồn và lệch với 'en_sujato.json' ('will come to see you today') cũng như bản HTMC. Đổi 'nghe nói hôm nay' thành 'hôm nay' tại mn90:2.6 và mn90:2.10 (đồng thời áp dụng kết hợp R1-03), và giữ nguyên 'Nghe nói hôm nay' tại mn90:3.2 và mn90:4.5 (nơi có động từ 'Assosuṁ kho').",
+      "before": "‘Bạch Thế Tôn, nghe nói hôm nay vua Pasenadi nước Kiều-tát-la sau khi dùng bữa sáng xong sẽ đến yết kiến Thế Tôn.’”",
+      "after": "‘Bạch Thế Tôn, hôm nay vua Pasenadi nước Kiều-tát-la, sau bữa ăn, khi đã dùng bữa sáng xong, sẽ đến yết kiến Thế Tôn.’”"
+    },
+    {
+      "id": "R1-03",
+      "finding_id": "R1-03",
+      "seg_id": "mn90:2.6",
+      "affected_segs": [
+        "mn90:2.6",
+        "mn90:2.10",
+        "mn90:3.2",
+        "mn90:4.1",
+        "mn90:4.5"
+      ],
+      "source": "R1",
+      "severity": "C",
+      "category": "terminology_nuance",
+      "issue": "Cụm dịch 'sau khi dùng bữa sáng xong' mới chuyển tải rõ 'bhuttapātarāso' (đã dùng bữa sáng), còn lược mờ sắc thái thời điểm của 'pacchābhattaṁ' (sau bữa ăn / buổi chiều, theo từ điển Pāli-Anh).",
+      "pali_evidence": "pacchābhattaṁ bhuttapātarāso",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn và chọn phương án bảo toàn cả hai vế của MS khớp với hệ thống thuật ngữ 'canonical_tm.json' của dự án (toàn bộ 5/5 mục mẫu 'pacchābhattaṁ' trong TM đều dịch 'sau bữa ăn' / 'sau buổi ăn', không dịch 'buổi chiều' để tránh chỏi nghĩa khi đặt liền 'bữa sáng'). Chuẩn hóa đồng bộ cả 5 phân đoạn (mn90:2.6, 2.10, 3.2, 4.1, 4.5) thành 'sau bữa ăn, khi đã dùng bữa sáng xong,'.",
+      "before": "sau khi dùng bữa sáng xong (tại mn90:2.6, 2.10, 3.2, 4.1, 4.5)",
+      "after": ", sau bữa ăn, khi đã dùng bữa sáng xong, (áp dụng đồng bộ tại mn90:2.6, 2.10, 3.2, 4.1, 4.5)"
+    },
+    {
+      "id": "R1-04",
+      "finding_id": "R1-04",
+      "seg_id": "mn90:2.4",
+      "affected_segs": [
+        "mn90:2.4"
+      ],
+      "source": "R1",
+      "severity": "C",
+      "category": "punctuation_consistency",
+      "issue": "Dấu chấm phẩy đặt bên trong ngoặc đơn đóng (;’) không khớp cấu trúc Pāli MS (pucchatī’ti;) và không nhất quán với chính bản dịch tại mn90:5.4, mn90:5.5 ('có thể có’;') và mn90:10.9 ('Thế Tôn’;').",
+      "pali_evidence": "appābādhaṁ appātaṅkaṁ lahuṭṭhānaṁ balaṁ phāsuvihāraṁ pucchatī’ti;",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Chuyển dấu chấm phẩy ra ngoài dấu nháy đơn đóng ('an lạc;’' -> 'an lạc’;') tại mn90:2.4 để khớp nguyên bản MS 'pucchatī’ti;', nhất quán với mn90:5.4, 5.5, 10.9 cũng như phán quyết R1-08 tại mn88:4.3 trong cùng pha phase3_09.",
+      "before": "‘Bạch Thế Tôn, vua Pasenadi nước Kiều-tát-la cúi đầu đảnh lễ chân Thế Tôn, hỏi thăm Thế Tôn có ít bệnh, ít đau ốm, nhẹ nhàng nhanh nhẹn, khỏe mạnh, sống an lạc;’",
+      "after": "‘Bạch Thế Tôn, vua Pasenadi nước Kiều-tát-la cúi đầu đảnh lễ chân Thế Tôn, hỏi thăm Thế Tôn có ít bệnh, ít đau ốm, nhẹ nhàng nhanh nhẹn, khỏe mạnh, sống an lạc’;"
+    },
+    {
+      "id": "R1-05",
+      "finding_id": "R1-05",
+      "seg_id": "mn90:5.4",
+      "affected_segs": [
+        "mn90:5.4"
+      ],
+      "source": "R1",
+      "severity": "C",
+      "category": "terminology_nuance",
+      "issue": "Cụm 'hợp pháp' dịch 'sahadhammiko' dễ gây hiểu nhầm sang pháp luật thế tục; đồng thời 'không để có' hơi thêm sắc thái chủ ý so với nguyên bản chỉ nêu trạng thái khách quan.",
+      "pali_evidence": "na ca koci sahadhammiko vādānuvādo gārayhaṁ ṭhānaṁ āgacchatī”ti?",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn và chọn phương án sát từ nguyên 'saha-dhamma' là 'hợp với Pháp' (tránh sắc thái luật pháp thế tục của 'hợp pháp', nhất quán với 8/8 mục mẫu 'sahadhammiko vādānuvādo' trong 'canonical_tm.json' vốn đều dịch 'đúng pháp' / 'hợp lý'), đồng thời bỏ 'để' để chuyển thành 'không có một lời chất vấn hợp với Pháp nào' phản ánh đúng động từ trần thuật 'āgacchati'.",
+      "before": "và không để có một lời chất vấn hợp pháp nào dẫn đến chỗ đáng bị chê trách chăng?”",
+      "after": "và không có một lời chất vấn hợp với Pháp nào dẫn đến chỗ đáng bị chê trách chăng?”"
+    },
+    {
+      "id": "R1-06",
+      "finding_id": "R1-06",
+      "seg_id": "mn90:7.2",
+      "affected_segs": [
+        "mn90:7.2"
+      ],
+      "source": "R1",
+      "severity": "C",
+      "category": "vietnamese_style",
+      "issue": "Kết hợp từ 'gọi ... rằng:' hơi sượng trong tiếng Việt tự nhiên.",
+      "pali_evidence": "“ehi tvaṁ, ambho purisa, mama vacanena sañjayaṁ brāhmaṇaṁ ākāsagottaṁ āmantehi:",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Thêm động từ dẫn lời 'và nhắn rằng:' ('gọi Bà-la-môn Sañjaya thuộc dòng họ Ākāsa và nhắn rằng:') giúp câu tiếng Việt tự nhiên, trang trọng và tương ứng với cụm 'và nhắn thưa rằng:' ở mn90:2.9 mà vẫn bảo toàn động từ 'gọi' cho 'āmantehi'.",
+      "before": "“Này anh kia, hãy nhân danh ta gọi Bà-la-môn Sañjaya thuộc dòng họ Ākāsa rằng:",
+      "after": "“Này anh kia, hãy nhân danh ta gọi Bà-la-môn Sañjaya thuộc dòng họ Ākāsa và nhắn rằng:"
+    },
+    {
+      "id": "R1-07",
+      "finding_id": "R1-07",
+      "seg_id": "mn90:11.6",
+      "affected_segs": [
+        "mn90:11.6",
+        "mn90:11.8",
+        "mn90:11.10"
+      ],
+      "source": "R1",
+      "severity": "C",
+      "category": "terminology_nuance",
+      "issue": "Diễn đạt 'đang huấn luyện ... chưa được huấn luyện' trong cùng mệnh đề gây vướng nghĩa nhẹ; 'damma' là đối tượng cần thuần luyện/huấn luyện, và 'godammā' cụ thể hơn là bò đực non/cần thuần luyện.",
+      "pali_evidence": "dve hatthidammā vā assadammā vā godammā vā adantā avinītā.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn và áp dụng đồng bộ cả 3 phân đoạn (mn90:11.6, 11.8, 11.10). Trong 'dict_lookup.json', 'godamma' là 'a bullock to be tamed; a young bullock' và gốc '-damma' mang nghĩa đối tượng cần được thuần luyện/huấn luyện. Đổi thành 'voi cần huấn luyện', 'ngựa cần huấn luyện', 'bò đực cần huấn luyện' giúp loại bỏ xung đột nghĩa giữa 'đang huấn luyện' và 'chưa được huấn luyện', đồng thời sát nghĩa gốc hơn.",
+      "before": "hai con voi đang huấn luyện, hay hai con ngựa đang huấn luyện, hay hai con bò đang huấn luyện (tại mn90:11.6, 11.8, 11.10)",
+      "after": "hai con voi cần huấn luyện, hay hai con ngựa cần huấn luyện, hay hai con bò đực cần huấn luyện (tại mn90:11.6, 11.8, 11.10)"
+    },
+    {
+      "id": "R1-08",
+      "finding_id": "R1-08",
+      "seg_id": "mn90:11.5",
+      "affected_segs": [
+        "mn90:11.5",
+        "mn90:11.12"
+      ],
+      "source": "R1",
+      "severity": "C",
+      "category": "vietnamese_style",
+      "issue": "Tại mn90:11.5 hơi lặp danh từ 'sự ... về sự'. Tại mn90:11.12 cấu trúc bị động 'phải đạt được bởi người...' mang dấu ấn dịch sát từ tiếng Anh.",
+      "pali_evidence": "padhānavemattataṁ vadāmi. / yaṁ taṁ saddhena pattabbaṁ",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận hoàn toàn đề xuất tại mn90:11.5 ('sự sai biệt trong tinh cần.'). Tại mn90:11.12, tiếp nhận phê bình rằng 'phải đạt được bởi người...' mang hơi hướng dịch bị động, nhưng điều chỉnh đề xuất 'nhờ người ... mới đạt được' của R1 vì từ 'nhờ' gợi nghĩa hưởng lợi từ người khác thay vì chính người ấy là tác thể đạt được ('saddhena pattabbaṁ', dụng cách chỉ tác nhân của phân từ tương lai bị động). Sửa thành 'điều gì vốn phải là người có lòng tin, ít bệnh tật, không gian trá, không giả dối, tinh tấn khởi phát và có trí tuệ mới đạt được,' — tự nhiên trong tiếng Việt, bỏ bị động 'bởi', và giữ đúng chủ thể đạt chứng.",
+      "before": "mn90:11.5: sự sai biệt về sự tinh cần. | mn90:11.12: điều gì phải đạt được bởi người có lòng tin, ít bệnh tật, không gian trá, không giả dối, tinh tấn khởi phát và có trí tuệ,",
+      "after": "mn90:11.5: sự sai biệt trong tinh cần. | mn90:11.12: điều gì vốn phải là người có lòng tin, ít bệnh tật, không gian trá, không giả dối, tinh tấn khởi phát và có trí tuệ mới đạt được,"
+    },
+    {
+      "id": "R1-09",
+      "finding_id": "R1-09",
+      "seg_id": "mn90:13.5",
+      "affected_segs": [
+        "mn90:13.5",
+        "mn90:13.6",
+        "mn90:14.2",
+        "mn90:14.23"
+      ],
+      "source": "R1",
+      "severity": "C",
+      "category": "vietnamese_style",
+      "issue": "Cụm 'những chư Thiên' xuất hiện 9 lần (13.5 x1, 13.6 x4, 14.2 x2, 14.23 x2) bị thừa lượng từ số nhiều vì 'chư' vốn đã chỉ số nhiều. Riêng câu cuối mn90:14.23 ('đến cả thấy được ... họ cũng còn không thể') hơi vướng trật tự cú pháp.",
+      "pali_evidence": "te, bhante, devā / ye te, mahārāja, devā sabyābajjhā te devā",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Rà soát máy xác nhận đúng 9/9 lần xuất hiện 'những chư Thiên' trong T1 (13.5 x1, 13.6 x4, 14.2 x2, 14.23 x2) và không còn sót ở bất kỳ đoạn nào khác. Chuẩn hóa toàn bộ 9 lần thành 'chư Thiên' (tự nhiên, thống nhất với 13.2, 14.16–14.22, 17.8), đồng thời sắp lại trật tự cú pháp tại mn90:14.23 theo đề xuất của R1 ('họ cũng còn không thể thấy được chư Thiên không não hại, sẽ không quay lại trạng thái này; huống chi...').",
+      "before": "những chư Thiên (9 lần tại mn90:13.5, 13.6, 14.2, 14.23); mn90:14.23: ... đến cả thấy được những chư Thiên không não hại, sẽ không quay lại trạng thái này, họ cũng còn không thể;",
+      "after": "chư Thiên (0 lần 'những chư' còn sót); mn90:14.23: “Cũng vậy, này tướng quân, chư Thiên nào còn não hại, sẽ quay lại trạng thái này, họ cũng còn không thể thấy được chư Thiên không não hại, sẽ không quay lại trạng thái này; huống chi lại đánh bật hay trục xuất các vị ấy ra khỏi chỗ ấy?”"
+    },
+    {
+      "id": "R1-10",
+      "finding_id": "R1-10",
+      "seg_id": "mn90:14.1",
+      "affected_segs": [
+        "mn90:14.1"
+      ],
+      "source": "R1",
+      "severity": "C",
+      "category": "vietnamese_style",
+      "issue": "Cụm 'Khi được nói như vậy' hơi cứng do dịch sát cấu trúc bị động tuyệt đối cách (locative absolute).",
+      "pali_evidence": "Evaṁ vutte, viṭaṭūbho senāpati bhagavantaṁ etadavoca:",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Đổi 'Khi được nói như vậy,' sang 'Khi nghe nói vậy,' giúp lời văn tự nhiên, tránh cấu trúc bị động dịch sát locative absolute mà không tự ý thêm danh từ 'Thế Tôn' ngoài nguyên bản.",
+      "before": "Khi được nói như vậy, tướng quân Viṭaṭūbha thưa với Thế Tôn:",
+      "after": "Khi nghe nói vậy, tướng quân Viṭaṭūbha thưa với Thế Tôn:"
+    },
+    {
+      "id": "R1-11",
+      "finding_id": "R1-11",
+      "seg_id": "mn90:19.5",
+      "affected_segs": [
+        "mn90:19.5"
+      ],
+      "source": "R1",
+      "severity": "C",
+      "category": "title_cross_check",
+      "issue": "Nghĩa gốc Pāli của 'dhammacetiya' là đài tưởng niệm/bảo tháp Pháp, còn 'Pháp Trang Nghiêm' là tên quen thuộc theo truyền thống HT. Thích Minh Châu; cần kiểm tra chéo cho khớp tuyệt đối với tiêu đề MN 89 trong toàn dự án.",
+      "pali_evidence": "Dhammacetiyasuttañca,",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên văn bản T1 tại mn90:19.5 (bác bỏ sửa đổi tiêu đề). Kiểm tra chéo toàn bộ 10 tựa kinh thuộc Phẩm Nhà Vua (Rājavagga, MN 81–90) trong kho bản dịch xác nhận 'mn89_b01_t1.json' ('mn89:0.2') và 'batches/mn89_b01/meta.json' đều chốt tựa chuẩn 'Kinh Pháp Trang Nghiêm' (theo truyền thống HT. Thích Minh Châu); 9 tựa còn lại (Ghaṭikāra, Raṭṭhapāla, Maghadeva, Madhurā, Vương tử Bồ-đề, Aṅgulimāla, Ái Sinh, Bāhitika, Kaṇṇakatthala) cũng khớp hoàn toàn với 'mn81_b01_final.json' đến 'mn88_b01_final.json' và 'mn90:0.2'. Nghĩa từ nguyên 'dhammacetiya' (đài tưởng niệm/bảo tháp/biểu tượng tôn kính Pháp) được ghi chú tại philological_notes.",
+      "before": "Và kinh Pháp Trang Nghiêm (Dhammacetiyasutta),",
+      "after": "Và kinh Pháp Trang Nghiêm (Dhammacetiyasutta),"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "mn90:1.2, 6.1–6.3 & 16.2–16.7",
+      "note": "Chuẩn hóa 100% chính tả danh từ riêng theo nguyên bản Mahāsaṅgīti và Hiến pháp v1.1.0-LOCKED: ‘Uruññā’ (khác ‘Ujunna’ trong HTMC và ‘Ujuññā’ trong EN Sujato), ‘Vườn Nai’ (‘migadāye’), ‘Kaṇṇakatthala’, ‘nước Kiều-tát-la’, ‘Viṭaṭūbha’ (khác ‘Vidudabha’ / ‘Viḍūḍabha’), ‘Bà-la-môn Sañjaya thuộc dòng họ Ākāsa’ và hai chị em ‘Somā’, ‘Sakulā’ (khôi phục trường âm ā). Riêng tại mn90:7.3 và 7.5, hô ngữ ‘bhante’ hướng về Bà-la-môn Sañjaya nên dịch đúng vai thoại là ‘Thưa Ngài’ (không dịch máy móc ‘bạch Thế Tôn’)."
+    },
+    {
+      "seg_id": "mn90:2.4, 2.6, 2.10, 3.2, 4.1, 4.5 & 4.8 (R1-01, R1-02, R1-03, R1-04)",
+      "note": "Hiệu đính cụm thăm hỏi và thời điểm yết kiến: (1) Xóa ‘bạch Thế Tôn, ’ thừa tại mn90:4.8 (ACCEPTED R1-01, lỗi B) vì MS không có ‘bhante’ (khác 3.5 và 4.2); (2) Chuyển dấu chấm phẩy ra ngoài nháy đơn đóng tại 2.4 (‘an lạc’;’, ACCEPTED R1-04) khớp MS ‘pucchatī’ti;’ và đồng bộ với 5.4, 5.5, 10.9 cùng mn88:4.3; (3) Phân biệt sắc thái tiểu từ ‘kira’: bỏ ‘nghe nói’ tại 2.6 và 2.10 (lệnh trực tiếp của vua, ACCEPTED R1-02), giữ ‘Nghe nói’ tại 3.2 và 4.5 (‘Assosuṁ kho’); (4) Khôi phục đầy đủ hai vế ‘pacchābhattaṁ bhuttapātarāso’ = ‘sau bữa ăn, khi đã dùng bữa sáng xong’ tại 5 phân đoạn (ACCEPTED R1-03, khớp 5/5 mẫu ‘pacchābhattaṁ’ = ‘sau bữa ăn’ trong ‘canonical_tm.json’)."
+    },
+    {
+      "seg_id": "mn90:3.3, 4.6 & 7.2 (R1-06)",
+      "note": "Hiệu đính ‘bhattābhihāre’ thành ‘lúc bữa ăn đang được dọn lên’ (sửa lỗi ‘tại phòng ăn’ trong HTMC) và đại từ ‘amhākampi’ của hai chị em nhà vua thành ‘cũng nhân danh chúng tôi’ (giữ tiểu từ ‘-pi’ và bỏ ‘chúng thiếp’ sai vai vế). Tại 7.2, chấp nhận R1-06 chỉnh ‘gọi ... rằng:’ thành ‘gọi Bà-la-môn Sañjaya thuộc dòng họ Ākāsa và nhắn rằng:’ thuận tự nhiên tiếng Việt."
+    },
+    {
+      "seg_id": "mn90:5.3–5.5 & 8.4–8.7 (R1-05)",
+      "note": "Phân biệt rạch ròi hai mệnh đề về toàn tri: lời đồn bị Đức Thế Tôn bác bỏ ở 5.3–5.5 (‘sabbaññū sabbadassāvī aparisesaṁ ñāṇadassanaṁ paṭijānissati’ — ‘bậc toàn tri, toàn kiến, sẽ tự nhận có tri kiến trọn vẹn không dư sót’, giữ thì tương lai ‘paṭijānissati’ và tránh lẫn với công thức ‘jānatā passatā’ — Bậc Biết, Bậc Thấy) so với lời xác nhận thực sự ở 8.5–8.7 (‘sakideva sabbaṁ ñassati, sabbaṁ dakkhiti’ — ‘sẽ cùng một lúc biết hết thảy, thấy hết thảy’). Tại 5.4, chấp nhận R1-05 sửa ‘không để có một lời chất vấn hợp pháp nào’ thành ‘không có một lời chất vấn hợp với Pháp nào’ bám sát ‘sahadhammiko’ (nhất quán với 8/8 mục ‘canonical_tm.json’)."
+    },
+    {
+      "seg_id": "mn90:9.2–10.18",
+      "note": "Chuẩn hóa bốn giai cấp ‘Sát-đế-lỵ, Bà-la-môn, Phệ-xá và Thủ-đà-la’ (sửa lỗi lược âm ‘Sát-đế-lị’, ‘Thủ-đà’ trong HTMC); hiệu đính 9.8 đúng 4 phép cung kính của hợp từ ‘abhivādanapaccuṭṭhānaañjalikammasāmīcikammāni’; giữ đối lập ‘điều thuộc đời hiện tại’ (‘diṭṭhadhammikaṁ’) / ‘điều thuộc đời sau’ (‘samparāyikaṁ’) ở 10.1–10.2; thống nhất ‘năm chi tinh cần’ (‘pañca padhāniyaṅgāni’), giữ nguyên văn chuỗi ân đức TM ở 10.9 (không chèn thêm ‘Vô Thượng Sĩ’) và chính tả toàn dân ‘sinh diệt’, ‘chân chánh’ ở 10.13."
+    },
+    {
+      "seg_id": "mn90:11.5–11.12 (R1-07 & R1-08)",
+      "note": "Dụ về thuần luyện và 6 cặp đối lập tinh cần: chấp nhận R1-07 đổi ‘voi/ngựa/bò đang huấn luyện’ sang ‘voi/ngựa/bò đực cần huấn luyện’ tại 11.6, 11.8, 11.10 (khớp ‘dict_lookup.json’: ‘godamma’ = bò đực non/cần thuần luyện, bỏ xung đột nghĩa với ‘chưa được huấn luyện’); giữ ‘dantakāraṇaṁ’ = ‘công việc của loài thuần hóa’, ‘dantabhūmiṁ’ = ‘địa vị của loài thuần hóa’ và đủ 6 cặp đối lập tại 11.12 (bổ sung ‘lười biếng’/‘kusīto’ và ‘kém trí tuệ’/‘duppañño’ bị HTMC lược mất). Với R1-08 (MODIFIED): chấp nhận ‘sự sai biệt trong tinh cần.’ tại 11.5, và đổi bị động ‘bởi’ tại 11.12 thành ‘vốn phải là người ... mới đạt được,’ (tránh dùng ‘nhờ’ sai sắc thái dụng cách tác nhân ‘saddhena’)."
+    },
+    {
+      "seg_id": "mn90:12.7–12.14",
+      "note": "Khắc phục lỗi nghiêm trọng của bản số hóa HTMC [SC 39] lặp hai lần ‘cây sāla’: phục nguyên đủ 4 loại củi nguyên bản Mahāsaṅgīti — 12.7 ‘sākakaṭṭhaṁ’ (củi khô cây tếch, sāka), 12.8 ‘sālakaṭṭhaṁ’ (củi khô cây sa-la, sāla), 12.9 ‘ambakaṭṭhaṁ’ (củi khô cây xoài), 12.10 ‘udumbarakaṭṭhaṁ’ (củi khô cây sung, udumbara) — làm sáng tỏ ẩn dụ ‘không có bất kỳ sự sai biệt nào giữa giải thoát với giải thoát’."
+    },
+    {
+      "seg_id": "mn90:13.5–15.10 (R1-09 & R1-10)",
+      "note": "Thẩm định phần đối thoại về chư Thiên/Phạm thiên: chấp nhận R1-09 bỏ 9/9 lượng từ thừa ‘những’ trong ‘những chư Thiên’ (13.5 x1, 13.6 x4, 14.2 x2, 14.23 x2 → ‘chư Thiên’) và sắp lại trật tự cú pháp câu cuối 14.23; chấp nhận R1-10 đổi ‘Khi được nói như vậy,’ (14.1) thành ‘Khi nghe nói vậy,’. Bảo toàn ‘quay lại trạng thái này’ (‘āgantāro itthattaṁ’), ‘còn não hại’ / ‘không não hại’ (‘sabyābajjhā’ / ‘abyābajjhā’), câu phủ định đối xứng bị HTMC lược bằng ‘…’ tại 14.14, danh hiệu chuẩn ‘chư Thiên cõi Đao Lợi’ (‘devā tāvatiṁsā’), phép chơi chữ ‘Ānando vata bho, ānandarūpo vata bho’ tại 15.4 và tiền tố ‘adhi-’ ở ‘chư Thiên tối thượng’ (17.8) / ‘Phạm thiên tối thượng’ (17.10)."
+    },
+    {
+      "seg_id": "mn90:18.2–19.6 (R1-11) & kiểm toán cơ học 172/172 đoạn",
+      "note": "Phục nguyên trọn vẹn kết kinh (18.2), kết Phẩm 4 Rājavagga (18.3) và kệ Tassuddānaṁ 10 tên kinh (19.0–19.6) bị HTMC lược bỏ. Đối chiếu chéo toàn bộ 10 tựa kinh MN 81–90 với kho bản dịch (‘mn81_b01_final.json’–‘mn88_b01_final.json’, ‘mn89_b01_t1.json’, ‘mn89_b01/meta.json’): cả 10 tựa đều khớp tuyệt đối, riêng mn90:19.5 (REJECTED R1-11) giữ chuẩn ‘Kinh Pháp Trang Nghiêm (Dhammacetiyasutta)’ đồng bộ với ‘mn89:0.2’ (ghi nhận nghĩa gốc từ nguyên ‘dhammacetiya’ = đài tưởng niệm/bảo tháp/biểu tượng tôn kính Pháp). Hậu kiểm cơ học 172/172 đoạn: Gate 2 PASS (hard_errors=0, warnings=0), SHA-256 2a0f0e6567f5, DQ=60/60 (diff=0, min=0, max=1, end=0), SQ=15/15 (diff=0, min=0, max=1, end=0), PR=15/15 (diff=0, min=0, max=1, end=0), nest_err=0, straight=0, guillemets=0, dbl_sq=0, em_dash VI/Pāli=15/16 (chênh 1 tại mn90:1.1 ‘Evaṁ me sutaṁ—’ → ‘:’ theo Hiến pháp), ascii_ell=0, U+00D0=0, non_nfc=0, hidden=0, double_spaces=0, dialect=0, HTML=0, square_brackets=0, ‘những chư’=0."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "mn90:2.4",
+      "minh_chau": "… lạc trú không (không đóng ngoặc đơn chuẩn; T1: … sống an lạc;’)",
+      "new_vi": "‘Bạch Thế Tôn, vua Pasenadi nước Kiều-tát-la cúi đầu đảnh lễ chân Thế Tôn, hỏi thăm Thế Tôn có ít bệnh, ít đau ốm, nhẹ nhàng nhanh nhẹn, khỏe mạnh, sống an lạc’;",
+      "reason": "Chấp nhận R1-04: chuyển dấu chấm phẩy ra ngoài dấu nháy đơn đóng ('an lạc’;') khớp MS 'pucchatī’ti;' và nhất quán với mn90:5.4, 5.5, 10.9, mn88:4.3."
+    },
+    {
+      "seg_id": "mn90:2.6",
+      "minh_chau": "… hôm nay vua Pasenadi nước Kosala, sau buổi ăn sáng, sẽ đến yết kiến Thế Tôn. (T1: nghe nói hôm nay ... sau khi dùng bữa sáng xong)",
+      "new_vi": "‘Bạch Thế Tôn, hôm nay vua Pasenadi nước Kiều-tát-la, sau bữa ăn, khi đã dùng bữa sáng xong, sẽ đến yết kiến Thế Tôn.’”",
+      "reason": "Chấp nhận R1-02 (bỏ 'nghe nói' tại 2.6, 2.10; giữ tại 3.2, 4.5) & R1-03 (khôi phục 'sau bữa ăn' cho 'pacchābhattaṁ' tại 2.6, 2.10, 3.2, 4.1, 4.5 khớp TM)."
+    },
+    {
+      "seg_id": "mn90:4.8",
+      "minh_chau": "“Bạch Thế Tôn, hai chị Soma và Sakula … (T1 thêm thừa 'bạch Thế Tôn,')",
+      "new_vi": "hai chị em Somā và Sakulā cúi đầu đảnh lễ chân Thế Tôn, hỏi thăm Thế Tôn có ít bệnh, ít đau ốm, nhẹ nhàng nhanh nhẹn, khỏe mạnh, sống an lạc.’”",
+      "reason": "Chấp nhận R1-01 (lỗi B): xóa hô ngữ 'bạch Thế Tôn, ' không có trong nguyên bản Pāli MS của đoạn mn90:4.8."
+    },
+    {
+      "seg_id": "mn90:5.4",
+      "minh_chau": "… những ai nói hợp pháp, đúng pháp sẽ không có cơ hội để chỉ trích hay không? (T1: không để có một lời chất vấn hợp pháp nào)",
+      "new_vi": "Bạch Thế Tôn, những ai đã nói như vậy: ‘Sa-môn Gotama đã nói—không có vị Sa-môn hay Bà-la-môn nào là bậc toàn tri, toàn kiến, sẽ tự nhận có tri kiến trọn vẹn không dư sót; sự tình ấy không thể có’; bạch Thế Tôn, có phải những người ấy nói đúng lời Thế Tôn đã nói, không vu khống Thế Tôn bằng điều không có thật, giải thích đúng thuận theo Pháp, và không có một lời chất vấn hợp với Pháp nào dẫn đến chỗ đáng bị chê trách chăng?”",
+      "reason": "Chấp nhận R1-05: đổi 'không để có ... hợp pháp' thành 'không có một lời chất vấn hợp với Pháp nào' bám sát 'sahadhammiko' và tránh nghĩa luật pháp thế tục."
+    },
+    {
+      "seg_id": "mn90:7.2",
+      "minh_chau": "… bảo với Bà-la-môn Sanjaya thuộc dòng họ Akasa: (T1: gọi ... rằng:)",
+      "new_vi": "“Này anh kia, hãy nhân danh ta gọi Bà-la-môn Sañjaya thuộc dòng họ Ākāsa và nhắn rằng:",
+      "reason": "Chấp nhận R1-06: đổi 'gọi ... rằng:' sang 'gọi ... và nhắn rằng:' tự nhiên hơn trong tiếng Việt."
+    },
+    {
+      "seg_id": "mn90:11.5",
+      "minh_chau": "… sự sai biệt trong tinh cần. (T1: sự sai biệt về sự tinh cần.)",
+      "new_vi": "“Này Đại vương, trong trường hợp ấy, Ta nói đến sự sai biệt trong tinh cần.",
+      "reason": "Chấp nhận phần đầu R1-08: bỏ lặp danh từ 'sự ... về sự'."
+    },
+    {
+      "seg_id": "mn90:11.6",
+      "minh_chau": "… những con voi/ngựa/bò đáng được điều phục … (T1: đang huấn luyện, ... bò đang huấn luyện; 3 đoạn 11.6, 11.8, 11.10)",
+      "new_vi": "Ví như, này Đại vương, có hai con voi cần huấn luyện, hay hai con ngựa cần huấn luyện, hay hai con bò đực cần huấn luyện đã được khéo thuần hóa, khéo huấn luyện; và hai con voi cần huấn luyện, hay hai con ngựa cần huấn luyện, hay hai con bò đực cần huấn luyện chưa được thuần hóa, chưa được huấn luyện.",
+      "reason": "Chấp nhận R1-07: chuẩn hóa 'voi/ngựa/bò đực cần huấn luyện' tại cả 3 phân đoạn (11.6, 11.8, 11.10) khớp 'godamma' và hết vướng nghĩa."
+    },
+    {
+      "seg_id": "mn90:11.12",
+      "minh_chau": "[HTMC lược 2 cặp đối lập cuối] (T1: điều gì phải đạt được bởi người ...)",
+      "new_vi": "“Cũng vậy, này Đại vương, điều gì vốn phải là người có lòng tin, ít bệnh tật, không gian trá, không giả dối, tinh tấn khởi phát và có trí tuệ mới đạt được, thì nói rằng người không có lòng tin, nhiều bệnh tật, gian trá, giả dối, lười biếng và kém trí tuệ sẽ đạt được điều ấy—sự tình ấy không thể có.”",
+      "reason": "Điều chỉnh phần hai R1-08 (MODIFIED): khử cấu trúc bị động 'bởi' mà tránh dùng 'nhờ' sai sắc thái dụng cách tác nhân 'saddhena'."
+    },
+    {
+      "seg_id": "mn90:13.5",
+      "minh_chau": "… chư Thiên ấy … (T1 dùng thừa 'những chư Thiên' 9 lần tại 13.5, 13.6, 14.2, 14.23)",
+      "new_vi": "“Bạch Thế Tôn, không rõ chư Thiên ấy sẽ quay lại trạng thái này hay không quay lại trạng thái này?”",
+      "reason": "Chấp nhận R1-09: bỏ 9/9 lượng từ thừa 'những' trong 'những chư Thiên' và sắp lại cú pháp câu cuối mn90:14.23."
+    },
+    {
+      "seg_id": "mn90:14.1",
+      "minh_chau": "Khi được nghe nói vậy, tướng quân Vidudabha bạch Thế Tôn (T1: Khi được nói như vậy,)",
+      "new_vi": "Khi nghe nói vậy, tướng quân Viṭaṭūbha thưa với Thế Tôn:",
+      "reason": "Chấp nhận R1-10: tự nhiên hóa cấu trúc tuyệt đối cách 'Evaṁ vutte,'."
+    },
+    {
+      "seg_id": "mn90:19.5",
+      "minh_chau": "[HTMC lược toàn bộ kệ Tassuddānaṁ]",
+      "new_vi": "Và kinh Pháp Trang Nghiêm (Dhammacetiyasutta),",
+      "reason": "Từ chối sửa đổi R1-11 (REJECTED): kiểm tra chéo xác nhận đồng bộ 100% với tiêu đề chuẩn 'Kinh Pháp Trang Nghiêm' tại mn89:0.2 ('mn89_b01_t1.json', 'meta.json'); ghi nhận nghĩa gốc 'dhammacetiya' ở philological_notes."
+    }
+  ]
+}

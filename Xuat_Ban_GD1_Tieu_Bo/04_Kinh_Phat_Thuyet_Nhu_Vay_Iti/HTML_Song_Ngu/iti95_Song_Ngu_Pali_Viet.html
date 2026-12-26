@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iti 95 — Kinh Ba Loại Dục Sinh (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Iti 95 · Kinh Ba Loại Dục Sinh</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti94_Song_Ngu_Pali_Viet.html">&larr; Iti 94</a> · <a class="nav-link" href="iti96_Song_Ngu_Pali_Viet.html">Iti 96 &rarr;</a></div>
+    <h1 class="doc-title">Iti 95 — Kinh Ba Loại Dục Sinh</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Kāmūpapattisutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Phật Thuyết Như Vậy (Itivuttaka) — Chương Ba Pháp (Tikanipāta) — Phẩm Thứ Năm (Pañcamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 31 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-iti95:0.1"><div class="vi-line"><span class="seg-id">iti95:0.1</span> Kinh Phật Thuyết Như Vậy 95</div><div class="pali-line">Itivuttaka 95</div></div><div class="seg seg-para" id="seg-iti95:0.2"><div class="vi-line"><span class="seg-id">iti95:0.2</span> Chương Ba Pháp</div><div class="pali-line">Tikanipāta</div></div><div class="seg seg-para" id="seg-iti95:0.3"><div class="vi-line"><span class="seg-id">iti95:0.3</span> Phẩm Thứ Năm</div><div class="pali-line">Pañcamavagga</div></div><div class="seg seg-h1" id="seg-iti95:0.4"><div class="vi-line"><span class="seg-id">iti95:0.4</span> Kinh Dục Sinh</div><div class="pali-line">Kāmūpapattisutta</div><div class="diff-note"><strong>Đối chiếu (iti95:0.4):</strong> Đối chiếu HT. Thích Minh Châu: (Kinh Dục sanh / không có tiêu đề tách biệt) — Sát tuyệt đối tiêu đề Pāli Kāmūpapattisutta (không bổ sung số từ ngoài nguyên bản) và thống nhất chính tả “sinh”.</div></div><div class="seg seg-para" id="seg-iti95:1.1"><div class="vi-line"><span class="seg-id">iti95:1.1</span> Điều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, tôi đã nghe như vậy:</div><div class="pali-line">Vuttañhetaṁ bhagavatā vuttamarahatāti me sutaṁ:</div></div><div class="seg seg-para" id="seg-iti95:2.1"><div class="vi-line"><span class="seg-id">iti95:2.1</span> “Này các Tỷ-kheo, có ba loại dục sinh này.</div><div class="pali-line">“Tisso imā, bhikkhave, kāmūpapattiyo.</div></div><div class="seg seg-para" id="seg-iti95:2.2"><div class="vi-line"><span class="seg-id">iti95:2.2</span> Thế nào là ba?</div><div class="pali-line">Katamā tisso?</div></div><div class="seg seg-para" id="seg-iti95:2.3"><div class="vi-line"><span class="seg-id">iti95:2.3</span> Những chúng sinh có dục lạc hiện sẵn, chư Thiên cõi Hóa Lạc, và chư Thiên cõi Tha Hóa Tự Tại—</div><div class="pali-line">Paccupaṭṭhitakāmā, nimmānaratino, paranimmitavasavattino—</div><div class="phil-note"><strong>Ngữ văn học (iti95:2.3):</strong> Trong Kāmūpapattisutta (Iti 95, chuẩn hóa tiêu đề thành “Kinh Dục Sinh” sát Pāli không thêm số từ), danh sách ba loại dục sinh gồm paccupaṭṭhitakāmā (những chúng sinh có dục lạc hiện sẵn), nimmānaratino (chư Thiên cõi Hóa Lạc) và paranimmitavasavattino (chư Thiên cõi Tha Hóa Tự Tại). Bản dịch chuẩn hóa đúng danh xưng hai cõi trời Dục giới theo bảng proper_noun_canonical_map của Hiến pháp v1.1.0-LOCKED, đồng thời khắc phục cách dịch mờ nghĩa “chấp nhận” ở bản cũ (vasavattin = tự tại chi phối).</div><div class="diff-note"><strong>Đối chiếu (iti95:2.3):</strong> Đối chiếu HT. Thích Minh Châu: Dục đối với sự vật hiện tại, sự thích thú đối với sự vật mình tạo ra, sự chấp nhận sự vật do người khác tạo ra. — Chuẩn hóa đúng danh xưng hai cõi trời Dục giới theo Hiến pháp v1.1.0-LOCKED (nimmānaratino = cõi Hóa Lạc; paranimmitavasavattino = cõi Tha Hóa Tự Tại) và sửa sắc thái vasavattino (tự tại chi phối, không phải chỉ là &#x27;chấp nhận&#x27;).</div></div><div class="seg seg-para" id="seg-iti95:2.4"><div class="vi-line"><span class="seg-id">iti95:2.4</span> này các Tỷ-kheo, đây là ba loại dục sinh ấy.”</div><div class="pali-line">imā kho, bhikkhave, tisso kāmūpapattiyo”ti.</div></div><div class="seg seg-para" id="seg-iti95:2.5"><div class="vi-line"><span class="seg-id">iti95:2.5</span> Thế Tôn đã nói lên ý nghĩa này.</div><div class="pali-line">Etamatthaṁ bhagavā avoca.</div></div><div class="seg seg-para" id="seg-iti95:2.6"><div class="vi-line"><span class="seg-id">iti95:2.6</span> Tại đây, điều này được nói đến như sau:</div><div class="pali-line">Tatthetaṁ iti vuccati:</div></div><div class="seg seg-verse" id="seg-iti95:3.1"><div class="vi-line"><span class="seg-id">iti95:3.1</span> “Những chúng sinh thụ hưởng dục lạc hiện sẵn,</div><div class="pali-line">“Paccupaṭṭhitakāmā ca,</div></div><div class="seg seg-verse" id="seg-iti95:3.2"><div class="vi-line"><span class="seg-id">iti95:3.2</span> Và chư Thiên cõi Tha Hóa Tự Tại;</div><div class="pali-line">ye devā vasavattino;</div></div><div class="seg seg-verse" id="seg-iti95:3.3"><div class="vi-line"><span class="seg-id">iti95:3.3</span> Cùng chư Thiên cõi Hóa Lạc,</div><div class="pali-line">Nimmānaratino devā,</div></div><div class="seg seg-verse" id="seg-iti95:3.4"><div class="vi-line"><span class="seg-id">iti95:3.4</span> Và mọi hạng thọ dụng dục lạc khác;</div><div class="pali-line">ye caññe kāmabhogino;</div></div><div class="seg seg-verse" id="seg-iti95:3.5"><div class="vi-line"><span class="seg-id">iti95:3.5</span> Sinh hữu thế này rồi thế khác,</div><div class="pali-line">Itthabhāvaññathābhāvaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti95:3.6"><div class="vi-line"><span class="seg-id">iti95:3.6</span> Đều chẳng vượt thoát vòng luân hồi.</div><div class="pali-line">saṁsāraṁ nātivattare.</div><div class="diff-note"><strong>Đối chiếu (iti95:3.6):</strong> Đối chiếu HT. Thích Minh Châu: (bị lược sót trong bản dịch kệ) — Phục hồi câu kệ saṁsāraṁ nātivattare bị lược sót trong bản HT. Thích Minh Châu.</div></div><div class="seg seg-verse" id="seg-iti95:4.1"><div class="vi-line"><span class="seg-id">iti95:4.1</span> Biết rõ nỗi nguy hại này</div><div class="pali-line">Etamādīnavaṁ ñatvā,</div><div class="diff-note"><strong>Đối chiếu (iti95:4.1):</strong> Đối chiếu HT. Thích Minh Châu: Thái độ người Hiền trí, — Phục hồi đầy đủ Etamādīnavaṁ ñatvā kāmabhogesu (biết rõ nỗi nguy hại này nơi sự hưởng dục), bỏ dấu phẩy cuối 4.1 để tránh bổ ngữ lơ lửng và bỏ lặp từ “dục lạc” giữa 4.2 và 4.3.</div></div><div class="seg seg-verse" id="seg-iti95:4.2"><div class="vi-line"><span class="seg-id">iti95:4.2</span> Nơi sự hưởng dục, bậc hiền trí;</div><div class="pali-line">kāmabhogesu paṇḍito;</div><div class="phil-note"><strong>Ngữ văn học (iti95:4.2):</strong> Cụm Etamādīnavaṁ ñatvā / kāmabhogesu paṇḍito gắn định sở cách số nhiều kāmabhogesu (từ danh từ kāmabhoga = sự hưởng dục, không phải kāmabhogin = người hưởng dục như tra cứu tự động gán) trực tiếp vào etamādīnavaṁ (“nỗi nguy hại này nơi sự hưởng dục”). Động từ pariccaje ở iti95:4.3 là nguyện vọng cách ngôi 3 số ít (optative 3sg: “hãy từ bỏ”), cần phân biệt với hình thái quá khứ bất định pariccaji mà bảng tra tự động nhận nhầm.</div></div><div class="seg seg-verse" id="seg-iti95:4.3"><div class="vi-line"><span class="seg-id">iti95:4.3</span> Hãy từ bỏ tất cả mọi dục lạc,</div><div class="pali-line">Sabbe pariccaje kāme,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti95:4.4"><div class="vi-line"><span class="seg-id">iti95:4.4</span> Cả dục chư Thiên lẫn dục loài người.</div><div class="pali-line">ye dibbā ye ca mānusā.</div></div><div class="seg seg-verse" id="seg-iti95:5.1"><div class="vi-line"><span class="seg-id">iti95:5.1</span> Dòng gắn chặt vào điều khả ái, ngọt ngào,</div><div class="pali-line">Piyarūpasātagadhitaṁ,</div><div class="phil-note"><strong>Ngữ văn học (iti95:5.1):</strong> Điểm ngữ pháp trọng yếu của khổ kệ 5 Iti 95 nằm ở đối cách số ít giống đực Piyarūpasātagadhitaṁ: quá khứ phân từ gadhitaṁ (√gadh = buộc chặt, gắn chặt) hợp cách chặt chẽ với tân ngữ sotaṁ duraccayaṁ (“dòng chảy khó vượt qua”) ở iti95:5.2, tuyệt đối không bổ nghĩa cho chủ ngữ số nhiều (parinibbanti, accaguṁ ở 5.3–5.4). Diễn dịch thành “Dòng gắn chặt vào điều khả ái, ngọt ngào, / Chặt đứt dòng chảy khó vượt qua ấy;” bảo toàn đúng quan hệ ngữ pháp và tránh gán nhầm trạng thái bị trói buộc cho bậc chứng nhập Niết-bàn.</div><div class="diff-note"><strong>Đối chiếu (iti95:5.1):</strong> Đối chiếu HT. Thích Minh Châu: Bị trói buộc đáng ưa, / Ái lạc thật khả ái, / Cắt đứt dòng khó vượt, — Thể hiện chính xác đối cách số ít Piyarūpasātagadhitaṁ bổ nghĩa trực tiếp cho sotaṁ duraccayaṁ (“dòng chảy”), tránh hiểu nhầm thành bậc giải thoát đang bị trói buộc.</div></div><div class="seg seg-verse" id="seg-iti95:5.2"><div class="vi-line"><span class="seg-id">iti95:5.2</span> Chặt đứt dòng chảy khó vượt qua ấy;</div><div class="pali-line">chetvā sotaṁ duraccayaṁ;</div></div><div class="seg seg-verse" id="seg-iti95:5.3"><div class="vi-line"><span class="seg-id">iti95:5.3</span> Họ chứng nhập Niết-bàn không dư sót,</div><div class="pali-line">Asesaṁ parinibbanti,</div><div class="diff-note"><strong>Đối chiếu (iti95:5.3):</strong> Đối chiếu HT. Thích Minh Châu: Họ làm cho lắng dịu, Không có vật dư thừa, — Dịch chuẩn xác động từ Asesaṁ parinibbanti (chứng nhập Niết-bàn hoàn toàn không dư sót).</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti95:5.4"><div class="vi-line"><span class="seg-id">iti95:5.4</span> Hoàn toàn vượt thoát mọi khổ đau.</div><div class="pali-line">asesaṁ dukkhamaccaguṁ.</div></div><div class="seg seg-verse" id="seg-iti95:6.1"><div class="vi-line"><span class="seg-id">iti95:6.1</span> Những bậc thấy Thánh pháp, thông đạt trí tuệ,</div><div class="pali-line">Ariyaddasā vedaguno,</div><div class="phil-note"><strong>Ngữ văn học (iti95:6.1):</strong> Hợp từ Ariyaddasā (ariya + dasa) có nghĩa gốc là “những bậc thấy điều cao thượng / thấy Thánh pháp” (NCPED: seeing what belongs to the noble ones, what is noble). Dù chú giải Paramatthadīpanī diễn rộng thành ariyasaccadassino, bản chánh kinh dịch là “thấy Thánh pháp” để không đưa yếu tố sacca ngoài nguyên văn và giữ phân tách rạch ròi với thuật ngữ khóa cứng ariyasacca = “Thánh đế”.</div><div class="diff-note"><strong>Đối chiếu (iti95:6.1):</strong> Đối chiếu HT. Thích Minh Châu: Bậc Thấy Thánh, thông tuệ, — Dịch chuẩn ariyaddasā (thấy Thánh pháp / điều cao thượng) mà không đưa thành tố sacca (“đế”) ngoài nguyên bản, phân biệt với thuật ngữ khóa cứng ariyasacca.</div></div><div class="seg seg-verse" id="seg-iti95:6.2"><div class="vi-line"><span class="seg-id">iti95:6.2</span> Bậc hiền trí liễu tri chân chánh;</div><div class="pali-line">sammadaññāya paṇḍitā;</div></div><div class="seg seg-verse" id="seg-iti95:6.3"><div class="vi-line"><span class="seg-id">iti95:6.3</span> Thắng tri sự đoạn tận tái sinh,</div><div class="pali-line">Jātikkhayamabhiññāya,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti95:6.4"><div class="vi-line"><span class="seg-id">iti95:6.4</span> Không còn đi đến hữu tái sinh nữa.”</div><div class="pali-line">nāgacchanti punabbhavan”ti.</div></div><div class="seg seg-para" id="seg-iti95:7.1"><div class="vi-line"><span class="seg-id">iti95:7.1</span> Ý nghĩa này cũng được Thế Tôn nói đến, tôi đã nghe như vậy.</div><div class="pali-line">Ayampi attho vutto bhagavatā, iti me sutanti.</div></div><div class="seg seg-para" id="seg-iti95:7.2"><div class="vi-line"><span class="seg-id">iti95:7.2</span> Bài thứ sáu.</div><div class="pali-line">Chaṭṭhaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti94_Song_Ngu_Pali_Viet.html">&larr; Iti 94</a> · <a class="nav-link" href="iti96_Song_Ngu_Pali_Viet.html">Iti 96 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>Kinh 95. Phật Thuyết Như Vậy (95) — Kāmūpapattisutta</h2><p>- **Mã kinh:** `ITI 95` (*Kāmūpapattisutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Phật Thuyết Như Vậy (Itivuttaka)<br>- **Phẩm / Chương:** Chương Ba - Ba Pháp · Phẩm V<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [ITI 95 — *Kāmūpapattisutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/04_Kinh_Phat_Thuyet_Nhu_Vay_iti/iti95_Kamupapattisutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/iti95](https://suttacentral.net/iti95)</p><p>---</p><p>Này các Tỷ-kheo, có ba sanh khởi của dục. Thế nào là ba? Dục đối với sự vật hiện tại, sự thích thú đối với sự vật mình tạo ra, sự chấp nhận sự vật do người khác tạo ra. Này các Tỷ-kheo, có ba sanh khởi này của dục.</p><p>&gt; Những ai có lòng dục,<br>&gt; Ðối sự vật hiện tại,<br>&gt; Và các loại chư Thiên,<br>&gt; Chi phối các sự vật<br>&gt; Do người khác tạo ra,<br>&gt; Chư thiên ưa thích thú,<br>&gt; Ðối sự vật mình tạo,<br>&gt; Cùng các chúng sanh khác,<br>&gt; Thọ dụng các loại dục.<br>&gt; Thái độ người Hiền trí,<br>&gt; Ðối thọ dụng các dục,<br>&gt; Trong đời này đời khác,<br>&gt; Từ bỏ tất cả dục,<br>&gt; Dầu thuộc về chư Thiên<br>&gt; Và dục thuộc loài Người.<br>&gt; Những ai được chặt đứt<br>&gt; Dòng nước khó vượt qua,<br>&gt; Sự say đắm sự vật,<br>&gt; Thân ái và tốt đẹp,<br>&gt; Họ làm cho lắng dịu,<br>&gt; Không có vật dư thừa,<br>&gt; Họ vượt qua đau khổ,<br>&gt; Không còn chút dư tàn,<br>&gt; Những bậc Thánh đã thấy.<br>&gt; Bậc trí tuệ hiểu biết,<br>&gt; Là những bậc Hiền trí,<br>&gt; Thấy được nhờ chánh trí.<br>&gt; Do họ thắng tri được<br>&gt; Sự diệt tận của sanh,<br>&gt; Nên họ không đi đến,<br>&gt; Sanh đi rồi sanh lại.</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb14-ptnv2.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb14-ptnv2.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

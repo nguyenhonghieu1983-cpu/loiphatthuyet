@@ -1,0 +1,163 @@
+{
+  "batch_id": "an11_b01",
+  "phase": "phase5_22",
+  "role": "T2",
+  "uids": [
+    "an11.1",
+    "an11.2",
+    "an11.3",
+    "an11.4",
+    "an11.5"
+  ],
+  "sutta_range": "an11.1..an11.5",
+  "label": "AN 11.1–11.5 Phẩm 1 (Nissayavagga) 1/2 (175 đoạn)",
+  "segment_count": 175,
+  "t1_sha256": "af9e10c29236a26f9d0877bdd976af2e23eb76e35c1f127fa32214901319f6bf",
+  "final_sha256": "36e8258d12af658efb11ea8f38a347b1f864bbe502c995baf32094f22dc34791",
+  "gate1_note": "Gate 1 PASS (hard_errors=0, warnings=0, t1_sha256=af9e10c29236a26f9d0877bdd976af2e23eb76e35c1f127fa32214901319f6bf).",
+  "gate1_warning_resolutions": [],
+  "r1_total_findings": 8,
+  "decision_counts": {
+    "ACCEPTED": 3,
+    "MODIFIED": 0,
+    "REJECTED": 5
+  },
+  "edits_count": 2,
+  "edited_segments_count": 2,
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "seg_id": "an11.2:0.3",
+      "severity": "M",
+      "category": "terminology",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn đổi 'Kinh Không Cần Tác Ý' → 'Kinh Không Cần Khởi Ý'. Từ điển v1.1.0-LOCKED khóa cứng 'tác ý' dành riêng cho manasikāra / manasi-karoti (hướng tâm chú ý), còn cetanā (gốc √cit, tư/ý chí khởi phát) phải tách biệt rạch ròi. Đồng thời phương án 'Kinh Không Cần Khởi Ý' đồng bộ 100% với cả 10 phân đoạn chính văn an11.2:1.1–10.1 ('không cần phải khởi ý rằng:') lẫn nhan đề an10.2:0.3 của cùng bài Cetanākaraṇīyasutta trong an10_b01_final.json và config.py. Dù hợp từ Pāli Cetanākaraṇīyasutta không có tiếp đầu ngữ phủ định na-/a-, thêm 'Không' phản ánh chính xác điệp khúc cốt lõi na cetanāya karaṇīyaṁ trong thân kinh. Không dùng ngoặc đơn trong :0.3. Đề nghị phiên điều phối đồng bộ vi_title_canon cho an11.2 trong config.py.",
+      "applied_change": "an11.2:0.3: 'Kinh Không Cần Tác Ý' → 'Kinh Không Cần Khởi Ý' (cần đồng bộ config.py)."
+    },
+    {
+      "id": "R1-02",
+      "seg_id": "an11.3:4.3",
+      "severity": "M",
+      "category": "omission",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn. Nguyên bản Pāli Mahāsaṅgīti tại an11.3:4.3 ghi tường minh 'avippaṭisāre sati avippaṭisārasampannassa upanisasampannaṁ hoti …pe…' (chỉ lược danh từ 'pāmojjaṁ', khác an11.4:5.3 và an11.5:4.3 vốn giữ đủ 'pāmojjaṁ'). Bản T1 lược mất vị ngữ 'upanisasampannaṁ hoti' tại 4.3 và để dấu phẩy lửng trước '… (lược) …'. Phương án R1 đề xuất ('cận y được thành tựu … (lược) …') bảo toàn nguyên vẹn vị ngữ 'upanisasampannaṁ hoti' ngay tại 4.3 đúng nguyên văn MS mà không tự bịa thêm 'pāmojjaṁ' ('hoan hỷ'), loại bỏ dấu phẩy lửng, và bảo toàn câu kết 4.4 ('cận y của giải thoát tri kiến được thành tựu.”') cân xứng hoàn toàn với 5 phân đoạn peyyāla còn lại (an11.3:2.4, 11.4:3.4, 11.4:5.4, 11.5:2.4, 11.5:4.4).",
+      "applied_change": "an11.3:4.3: 'khi có sự không hối tiếc, đối với người thành tựu sự không hối tiếc, … (lược) …' → 'khi có sự không hối tiếc, đối với người thành tựu sự không hối tiếc, cận y được thành tựu … (lược) …'."
+    },
+    {
+      "id": "R1-03",
+      "seg_id": "an11.2:5.2",
+      "severity": "L",
+      "category": "grammar",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ đề xuất đổi 5 câu ngôi thứ nhất (an11.2:5.2, 7.2, 8.2, 9.2, 10.2) từ '‘Mong rằng ta …’' sang '‘Ta hãy …’'. Về hình thái học Pāli, mệnh lệnh thức ngôi thứ nhất số ít trùng dạng hoàn toàn với thì hiện tại ngôi thứ nhất số ít (-āmi / -omi: vediyāmi, jānāmi passāmi, nibbindāmi, virajjāmi, sacchikaromi). Do đó việc đổi đuôi từ -tu (1.2, 2.2, 3.2, 4.2, 6.2) sang -āmi/-omi chủ yếu do chuyển chủ ngữ ngữ pháp (từ các pháp 'không hối tiếc/hoan hỷ/hỷ/thân/tâm' ở ngôi 3 sang chính hành giả ở ngôi 1), không phải chuyển khỏi sắc thái nguyện ước/cetanā. Cách dịch '‘Mong rằng ta …’' vừa tránh âm hưởng tự cổ vũ hơi gượng của 'Ta hãy …' trong câu phủ định ý muốn, vừa giữ nhịp song song của cả 10 nguyện ước và đồng bộ 100% với bản nghiệm thu an10_b01_final.json (an10.2:1.14, 1.20, 1.23, 1.26) cũng như EN Sujato ('May I …').",
+      "applied_change": "Giữ nguyên '‘Mong rằng ta …’' tại an11.2:5.2, 7.2, 8.2, 9.2, 10.2."
+    },
+    {
+      "id": "R1-04",
+      "seg_id": "an11.2:1.1",
+      "severity": "L",
+      "category": "terminology",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ đề xuất thay 'khởi ý' bằng 'khởi chủ ý' hoặc 'dụng ý' trên 10 phân đoạn an11.2:1.1–10.1. Cụm 'không cần phải khởi ý rằng:' đã tách biệt hoàn toàn với thuật ngữ khóa cứng manasikāra ('tác ý'), tránh sắc thái toan tính của 'dụng ý' (thường tương ứng payutta / abhisañcetayita) và tránh nhầm thị giác giữa 'chủ ý' với 'chú ý'. Đồng thời sau khi sửa R1-01, 'khởi ý' đồng bộ 100% với tiêu đề mới an11.2:0.3 ('Kinh Không Cần Khởi Ý'), với bản nghiệm thu an10_b01_final.json (9 đoạn an10.2:1.1–1.25) và với cách dịch ceteti = 'khởi ý' (an3.53).",
+      "applied_change": "Giữ nguyên 'không cần phải khởi ý rằng:' tại an11.2:1.1–10.1."
+    },
+    {
+      "id": "R1-05",
+      "seg_id": "an11.1:0.1",
+      "severity": "I",
+      "category": "structure",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ theo quy ước khóa cứng tiêu đề cấp Nipāta đã áp dụng nhất quán cho Tăng Chi Bộ (an9_b16 giữ 'Tăng Chi Bộ 9', an10_b01 F05 giữ 'Tăng Chi Bộ 10'): trường :0.1 giữ 'Tăng Chi Bộ 11' không gắn số hiệu bài kinh .1–.5. Số hiệu từng kinh được bảo toàn đầy đủ qua khóa Bilara (an11.1:0.1–an11.5:0.1) và dòng nguyên bản Pāli song ngữ.",
+      "applied_change": "Giữ nguyên 'Tăng Chi Bộ 11' tại an11.1:0.1–an11.5:0.1."
+    },
+    {
+      "id": "R1-06",
+      "seg_id": "an11.1:1.2",
+      "severity": "I",
+      "category": "proper_noun",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên 'Anāthapiṇḍika' tại an11.1:1.2 để đồng bộ 100% với an10.1:1.2 (an10_b01_final.json), Bộ nhớ Dịch và thông lệ áp đảo toàn kho nghiệm thu (361 lần 'Anāthapiṇḍika' so với 16 lần 'Cấp Cô Độc'). Không tự ý sửa đổi từ điển khóa v1.1.0-LOCKED giữa lô; ghi nhận kiến nghị của R1 để bổ sung mục 'Anāthapiṇḍika' minh thị vào danh sách pali_diacritic_preserved của proper_noun_canonical_map ở đợt nâng cấp từ điển kế tiếp.",
+      "applied_change": "Giữ nguyên 'Anāthapiṇḍika' tại an11.1:1.2."
+    },
+    {
+      "id": "R1-07",
+      "seg_id": "an11.3:1.1",
+      "severity": "I",
+      "category": "syntax",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận ghi nhận kiểm chứng của R1 (không phải lỗi). Toàn bộ 30 đoạn phủ định (hatūpaniso/ā/aṁ) và 30 đoạn khẳng định (upanisasampanno/ā/aṁ) chính văn cùng các đoạn nhắc lại sau ví dụ cây trong an11.3–an11.5 đều được hậu kiểm bằng đối chiếu cú pháp bahubbīhi và kiểm tra đối xứng liên kinh: bảo toàn chính xác quan hệ nhân quả và phân biệt rõ samādhi ('định' ở an11.1–11.2) với sammāsamādhi ('chánh định' ở an11.3–11.5).",
+      "applied_change": "Giữ nguyên (xác nhận kiểm chứng chính xác, không phát sinh chỉnh sửa)."
+    },
+    {
+      "id": "R1-08",
+      "seg_id": "an11.2:1.3",
+      "severity": "I",
+      "category": "style",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ đề xuất phổ thông hóa thành 'Quy luật tự nhiên là vậy'. Cụm 'Pháp nhĩ là vậy, này các Tỷ-kheo:' (Dhammatā esā, bhikkhave:) bảo toàn đúng sắc thái giáo lý trang nghiêm của dhammatā (sự vận hành theo pháp tính/nhân duyên, không đơn thuần là quy luật vật lý tự nhiên), giữ nhất quán với hiến pháp văn phong v1.1.0-LOCKED và đồng bộ 100% với bản nghiệm thu an10_b01_final.json (an10.2:1.3–1.27).",
+      "applied_change": "Giữ nguyên 'Pháp nhĩ là vậy, này các Tỷ-kheo:' tại an11.2:1.3–10.3."
+    }
+  ],
+  "edits_applied": [
+    {
+      "seg_id": "an11.2:0.3",
+      "finding_ids": [
+        "R1-01"
+      ],
+      "before": "Kinh Không Cần Tác Ý",
+      "after": "Kinh Không Cần Khởi Ý",
+      "reason": "Tách rạch ròi cetanā (√cit, tư/ý chí khởi phát) khỏi thuật ngữ khóa cứng v1.1.0-LOCKED manasikāra = 'tác ý', đồng bộ 100% với chính văn an11.2:1.1–10.1 ('không cần phải khởi ý rằng:') và với nhan đề an10.2:0.3 (Cetanākaraṇīyasutta) trong an10_b01_final.json và config.py."
+    },
+    {
+      "seg_id": "an11.3:4.3",
+      "finding_ids": [
+        "R1-02"
+      ],
+      "before": "khi có sự không hối tiếc, đối với người thành tựu sự không hối tiếc, … (lược) …",
+      "after": "khi có sự không hối tiếc, đối với người thành tựu sự không hối tiếc, cận y được thành tựu … (lược) …",
+      "reason": "Bảo toàn vị ngữ tường minh 'upanisasampannaṁ hoti' ngay tại an11.3:4.3 đúng nguyên bản Pāli MS mà không tự bịa thêm 'pāmojjaṁ' (bị lược ngay trước …pe… trong MS), bỏ dấu phẩy lửng trước … (lược) … để đồng nhất với các câu peyyāla song hành (an11.3:2.3, 11.4:3.3, 11.4:5.3, 11.5:2.3, 11.5:4.3), và giữ an11.3:4.4 cân xứng ('cận y của giải thoát tri kiến được thành tựu.”')."
+    }
+  ],
+  "philological_notes": [
+    "Khóa cấu trúc Bilara 1–1 và chuẩn tiêu đề cấp Nipāta/Vagga/Sutta (175 phân đoạn; R1-01, R1-05): Đủ đúng 175 khóa an11.1:0.1–an11.5:4.5 đúng thứ tự pali_root.json. Trường :0.1 khóa 'Tăng Chi Bộ 11' đồng bộ an9_b16/an10_b01; :0.2 là '1. Phẩm Sở Y' (nissaya = sở y, tách biệt rõ với upanisa = cận y ở an11.3–11.5); các tiêu đề :0.3 tuyệt đối không chứa ngoặc đơn. Riêng an11.2:0.3 đổi sang 'Kinh Không Cần Khởi Ý' (cần đồng bộ config.py).",
+    "Phân tách rạch ròi cetanā với manasikāra theo v1.1.0-LOCKED (an11.2:0.3, 1.1–10.1; R1-01, R1-04): Từ điển khóa cứng 'tác ý' dành riêng cho manasikāra / manasi-karoti (hướng tâm chú ý). Tại AN 11.2, cetanā (√cit, tư/ý chí khởi phát) được thống nhất 100% là 'khởi ý' trên cả tiêu đề 'Kinh Không Cần Khởi Ý' lẫn cả 10 điệp khúc 'không cần phải khởi ý rằng:' (na cetanāya karaṇīyaṁ), đồng bộ tuyệt đối với an10_b01_final.json (an10.2:0.3, 1.1–1.25) và an3.53 (ceteti = 'khởi ý'), tránh sắc thái toan tính của 'dụng ý' và tránh nhầm thị giác giữa 'chủ ý' với 'chú ý'.",
+    "Lưu ý dị biệt thuật ngữ liên Nipāta giữa AN 10 và AN 11 (an11.1–11.5): Tại AN 11, chuỗi pháp số gồm 11 chi (tách 'nibbidā' = 'nhàm chán' và 'virāga' = 'ly tham' thành 2 bước riêng, thay vì gộp chung như AN 10). Đồng thời lô an11_b01 dùng pāmojja = 'hoan hỷ', pīti = 'hỷ', yathābhūtañāṇadassana = 'tri kiến đúng như thật' (ăn khớp động từ 'biết và thấy đúng như thật' ở an11.2:7.2–8.3) và upanisa = 'cận y' (tách bạch 'nissaya' = 'sở y' ở :0.2). Ghi nhận sự khác biệt có chủ đích này so với an10_b01 ('hân hoan'/'hoan hỷ', 'như thật tri kiến', 'y chỉ') để lưu ý khi tổng biên tập liên bộ.",
+    "Cú pháp bahubbīhi của hatūpanisa / upanisasampanna và phân biệt samādhi vs sammāsamādhi (an11.1–11.5; R1-07): Trong an11.3–11.5, hai hợp từ bahubbīhi hatūpaniso/ā/aṁ và upanisasampanno/ā/aṁ hợp giống với chi pháp đứng sau (danh cách); cách dịch 'cận y của [X] bị hủy hoại / được thành tựu' bảo toàn trọn vẹn chiều nhân quả và triệt tiêu mơ hồ cú pháp. Bản dịch cũng giữ chính xác sự thay đổi từ nguyên bản MS: an11.1–11.2 dùng samādhi ('định'), còn an11.3–11.5 dùng sammāsamādhi ('chánh định').",
+    "Dị biệt vi mô của nguyên bản Pāli MS tại an11.3:4.3 và bảo toàn vị ngữ trước … (lược) … (R1-02): MS an11.3:4.3 ghi 'avippaṭisāre sati avippaṭisārasampannassa upanisasampannaṁ hoti …pe…' (khuyết danh từ 'pāmojjaṁ', khác an11.4:5.3 và an11.5:4.3 vẫn ghi đủ 'pāmojjaṁ'). T2 sửa thành 'khi có sự không hối tiếc, đối với người thành tựu sự không hối tiếc, cận y được thành tựu … (lược) …' để bảo toàn nguyên văn vị ngữ 'upanisasampannaṁ hoti' tại 4.3 mà không bịa thêm 'hoan hỷ', bỏ dấu phẩy lửng và giữ 4.4 cân xứng với các câu kết peyyāla khác. Toàn bộ 10 ký hiệu …pe… trong lô đều Việt hóa thành '… (lược) …' (0 …pe… thô).",
+    "Hình thái học động từ ngôi 1 số ít trong mệnh đề trích dẫn cetanā (an11.2:5.2, 7.2, 8.2, 9.2, 10.2; R1-03): Đính chính cách diễn đạt trong diff_notes ban đầu ('hiện tại ngôi 1'). Trong ngữ pháp Pāli, hình thái mệnh lệnh thức ngôi thứ nhất số ít đồng dạng với thì hiện tại ngôi thứ nhất số ít (-āmi / -omi: vediyāmi, jānāmi passāmi, nibbindāmi, virajjāmi, sacchikaromi). Sự chuyển từ -tu (1.2, 2.2, 3.2, 4.2, 6.2) sang -āmi/-omi bắt nguồn từ việc đổi chủ ngữ ngữ pháp sang chính hành giả, vẫn biểu đạt nội dung nguyện ước (cetanā). Giữ đồng loạt '‘Mong rằng ta …’' khớp nhịp toàn kinh và khớp an10_b01_final.json.",
+    "Cấu trúc cú pháp genitive vs nominative và sắc thái Dhammatā esā (an11.2:1.3–10.3; R1-08): Ở các câu mệnh đề yaṁ trong an11.2, bản dịch tuân thủ chặt sự chuyển đổi cách sở hữu/tặng (sīlavato ... avippaṭisāro uppajjati / sukhino cittaṁ samādhiyati → 'đối với người ...') sang danh cách chủ động (passaddhakāyo sukhaṁ vediyati, samāhito ... jānāti passati, nibbinno virajjati, viratto ... sacchikaroti → bỏ 'đối với'). Giữ nguyên 'Pháp nhĩ là vậy, này các Tỷ-kheo:' để bảo toàn chiều sâu giáo lý của dhammatā. Đồng thời ghi nhận MS an11.2:2.3 dùng 'uppajjati' ('sinh khởi'), khác 'jāyati' ('nảy sinh') ở an10.2:1.6.",
+    "Định sở tuyệt đối sati / asati và cảnh báo lỗi dict_lookup.json (an11.3–11.5): Các cặp 'avippaṭisāre asati / sati' xuyên suốt an11.3–11.5 là cấu trúc định sở tuyệt đối của phân từ hiện tại động từ atthi (√as: hiện hữu), dịch đúng là 'khi không có' / 'khi có'. Cảnh báo kỹ thuật: dữ liệu tra từ động dict_lookup.json gán nhầm 'asati' = 'eats; enjoys' (√as: ăn) và 'sati' = 'mindfulness' (từ đồng âm); bản dịch đã hoàn toàn tránh lỗi này.",
+    "Ví dụ cái cây bốn tầng, tiểu từ -pi, danh từ riêng Anāthapiṇḍika và khôi phục bản HTMC (an11.1–11.5; R1-06): Bảo toàn chuỗi 4 lớp giải phẫu papaṭikā → taco → pheggu → sāro ('lớp vỏ ngoài → lớp vỏ trong → giác cây → lõi cây') và nhấn đúng 'Ngay cả lớp vỏ ngoài' cho papaṭikāpi + na ở 3 ví dụ phủ định (an11.3:2.1, 11.4:3.1, 11.5:2.1). Khôi phục trọn vẹn công thức mở đầu AN 11.1 (sửa lỗi 'lợi ý gì', 'Ðịnh' U+00D0, 'có ý nghĩa gì như thật tri kiến') và khôi phục đầy đủ toàn bộ 4 kinh AN 11.2–11.5 vốn bị bản HTMC tỉnh lược thành 1 dòng dẫn chiếu. Giữ 'Anāthapiṇḍika' tại an11.1:1.2 (kiến nghị bổ sung minh thị vào v1.2)."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an11.2:0.3",
+      "update": "Cập nhật từ T2 (R1-01): đổi 'Kinh Không Cần Tác Ý' → 'Kinh Không Cần Khởi Ý' để tách cetanā khỏi thuật ngữ khóa cứng manasikāra = 'tác ý' và đồng bộ 100% với an11.2:1.1–10.1 cũng như an10.2:0.3 (an10_b01_final.json và config.py). Đề nghị phiên điều phối đồng bộ vi_title_canon cho an11.2 trong config.py."
+    },
+    {
+      "seg_id": "an11.3:4.3",
+      "update": "Cập nhật từ T2 (R1-02): đổi 'khi có sự không hối tiếc, đối với người thành tựu sự không hối tiếc, … (lược) …' → 'khi có sự không hối tiếc, đối với người thành tựu sự không hối tiếc, cận y được thành tựu … (lược) …' nhằm bảo toàn vị ngữ tường minh 'upanisasampannaṁ hoti' đúng nguyên văn MS trước …pe… mà không bịa thêm 'pāmojjaṁ', bỏ dấu phẩy lửng và giữ 4.4 cân xứng."
+    },
+    {
+      "seg_id": "an11.2:5.2, 7.2, 8.2, 9.2, 10.2",
+      "update": "Đính chính chú giải ngữ pháp từ T2 (R1-03): thay vì gọi đơn thuần là 'hiện tại ngôi 1', ghi nhận chính xác sự đồng dạng hình thái trong tiếng Pāli giữa mệnh lệnh thức ngôi 1 số ít và hiện tại ngôi 1 số ít (-āmi/-omi); giữ nguyên khuôn '‘Mong rằng ta …’' đồng bộ an10_b01_final.json."
+    },
+    {
+      "seg_id": "an11.1:0.1–11.5:0.1; an11.1:1.2; an11.2:1.1–10.3; an11.3:1.1",
+      "update": "Khóa nguyên từ T2 (R1-04..R1-08): giữ 'Tăng Chi Bộ 11', 'Anāthapiṇḍika' (kiến nghị bổ sung vào pali_diacritic_preserved ở đợt cập nhật từ điển sau), 'không cần phải khởi ý rằng:', 'Pháp nhĩ là vậy, này các Tỷ-kheo:', và xác nhận cấu trúc bahubbīhi của chuỗi cận y + phân biệt samādhi/sammāsamādhi."
+    }
+  ],
+  "gate2_status": "PASS",
+  "gate2_report": {
+    "batch_id": "an11_b01",
+    "gate": 2,
+    "target_file": "g:\\My Drive\\Phật pháp\\Lời Phật thuyết\\Dich_Chuan_Pali_Viet\\batches\\an11_b01\\an11_b01_final.json",
+    "segment_count": 175,
+    "sha256": "36e8258d12af658efb11ea8f38a347b1f864bbe502c995baf32094f22dc34791",
+    "passed": true,
+    "hard_error_count": 0,
+    "warning_count": 0,
+    "hard_errors": [],
+    "warnings": []
+  }
+}

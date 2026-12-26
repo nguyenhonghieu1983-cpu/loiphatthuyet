@@ -1,0 +1,638 @@
+{
+  "batch_id": "an10_b45",
+  "role": "T2_ADJUDICATOR_CLEAN_CONTEXT",
+  "uids": [
+    "an10.219",
+    "an10.220",
+    "an10.221",
+    "an10.222",
+    "an10.223"
+  ],
+  "sutta_range": "an10.219..an10.223",
+  "label": "AN 10.219–10.223 Kết Phẩm 21 & Phẩm 22 (Sāmaññavagga) phần đầu (149 đoạn)",
+  "segment_count": 149,
+  "glossary_version": "1.1.0-LOCKED",
+  "header_lock_verification": {
+    "an10.219:0.1": "Tăng Chi Bộ 10",
+    "an10.219:0.2": "21. Phẩm Thân Do Nghiệp Sinh",
+    "an10.219:0.3": "Kinh Thân Do Nghiệp Sinh",
+    "an10.220:0.1": "Tăng Chi Bộ 10",
+    "an10.220:0.2": "21. Phẩm Thân Do Nghiệp Sinh",
+    "an10.220:0.3": "Kinh Hành Phi Pháp",
+    "an10.221:0.1": "Tăng Chi Bộ 10",
+    "an10.221:0.2": "22. Phẩm Tương Đồng",
+    "an10.221:0.3": "Kinh Mười Pháp",
+    "an10.222:0.1": "Tăng Chi Bộ 10",
+    "an10.222:0.2": "22. Phẩm Tương Đồng",
+    "an10.222:0.3": "Kinh Hai Mươi Pháp",
+    "an10.223:0.1": "Tăng Chi Bộ 10",
+    "an10.223:0.2": "22. Phẩm Tương Đồng",
+    "an10.223:0.3": "Kinh Ba Mươi Pháp",
+    "title_0_3_changed": false,
+    "pure_vietnamese_no_parens": true
+  },
+  "t1_sha256": "dd34183a92c58a268fde6e260da83a21c7456b238549f52f5dbb95713206d033",
+  "final_sha256": "74a1d7d1b571c127238ab26ed0fb6617774bce996af07d6d9a15d1f6b88dda14",
+  "gate1_note": "Gate 1 PASS (hard_errors=0, warnings=0, t1_sha256=dd34183a92c58a268fde6e260da83a21c7456b238549f52f5dbb95713206d033); không có cảnh báo cần giải tỏa.",
+  "gate1_warning_resolutions": [],
+  "r1_total_findings": 18,
+  "r1_severity_counts": {
+    "H": 1,
+    "M": 2,
+    "L": 8,
+    "I": 7
+  },
+  "decision_counts": {
+    "ACCEPTED": 16,
+    "MODIFIED": 2,
+    "REJECTED": 0
+  },
+  "changed_segments_count": 37,
+  "edits_count": 37,
+  "edited_segments_count": 37,
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "seg_id": "an10.219:1.1, an10.219:1.3",
+      "severity": "H",
+      "category": "terminology_collision",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: sañcetanikānaṁ kammānaṁ bắt nguồn từ sañcetanā/cetanā (chủ ý), khác hoàn toàn với manasikāra (tác ý — bị khóa cứng trong Từ điển v1.1.0-LOCKED, id: sammamanasikara, và xuất hiện ngay ở an10.220:3.3: sādhukaṁ manasi karohi -> 'khéo tác ý'). Đổi sang 'có chủ ý' đồng bộ 100% với an10.217–218 ở lô an10_b44.",
+      "applied_change": "an10.219:1.1, 1.3: 'các nghiệp có tác ý' -> 'các nghiệp có chủ ý'."
+    },
+    {
+      "id": "R1-02",
+      "seg_id": "an10.219:2.1, an10.219:7.4",
+      "severity": "M",
+      "category": "terminology_nuance",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận: giữ 'lìa bỏ sân hận' cho vigatabyāpādo (đồng bộ byāpannacitto/byāpāda ở an10.221–223) và đổi abyāpajjena từ 'không sân hận' sang 'không não hại'. Lựa chọn 'không não hại' khớp 39 mục đã khóa trong canonical_tm.json cho abyābajjha/abyāpajja và tránh trùng với 'không ác hại' đã dùng cho appaduṭṭhamanasaṅkappo ở an10.217:30.1.",
+      "applied_change": "an10.219:2.1, 7.4: 'không oán hận, không sân hận' -> 'không oán hận, không não hại'."
+    },
+    {
+      "id": "R1-03",
+      "seg_id": "an10.220:1.4, 2.2, 4.1–4.3, 5.1–5.2, 6.1–6.2, 7.1–7.3, 8.1–8.3, 9.1–9.2, 10.1–10.2, 11.1–11.3 (22 đoạn)",
+      "severity": "M",
+      "category": "semantic_clarity",
+      "decision": "MODIFIED",
+      "rationale": "Hiệu chỉnh theo đúng cặp thuật ngữ đã khóa trong canonical_tm.json (kinh song song trực tiếp MN 41 Sāleyyakasutta, 18 lượt 'hành phi pháp, hành bất chánh' và 13 lượt 'hành đúng pháp, hành chánh trực'). Tiếp thu đề xuất 'hành phi pháp / hành đúng pháp' của R1 nhưng giữ liên từ 'và' (phù hợp an10.220:5.2 tách rời adhammacariyā visamacariyā) và chuẩn hóa vế sau là 'hành bất chánh / hành chánh trực' thay vì 'chánh đáng / ngay thẳng', vừa loại bỏ hoàn toàn nhầm lẫn sang bình đẳng xã hội vừa khớp tiêu đề an10.220:0.3 ('Kinh Hành Phi Pháp').",
+      "applied_change": "22 đoạn an10.220: 'phi pháp hành và bất bình đẳng hành' -> 'hành phi pháp và hành bất chánh'; 'pháp hành và bình đẳng hành' -> 'hành đúng pháp và hành chánh trực'."
+    },
+    {
+      "id": "R1-04",
+      "seg_id": "an10.219:2.1, an10.219:7.4",
+      "severity": "L",
+      "category": "lexical_precision",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận đổi mahaggatena từ 'cao thượng' sang 'rộng lớn' (cùng vipulena = 'quảng đại', appamāṇena = 'vô lượng'), bám sát từ nguyên mahat+gata và khớp từ vựng công thức bốn vô lượng tâm trong canonical_tm.json, tránh pha lẫn sắc thái phẩm hạnh đạo đức của paṇīta/ariya/uttama.",
+      "applied_change": "an10.219:2.1, 7.4: 'quảng đại, cao thượng, vô lượng' -> 'quảng đại, rộng lớn, vô lượng'."
+    },
+    {
+      "id": "R1-05",
+      "seg_id": "an10.219:1.1, an10.219:1.3",
+      "severity": "L",
+      "category": "nuance_fidelity",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận đổi 'Ta cũng không nói rằng' sang 'Ta quả thật không nói rằng' để chuyển tải rõ sắc thái phủ định xác quyết của Na tvevāhaṁ (na tu eva ahaṁ), và lược chữ 'lại' thừa ở 1.1 để hai câu 1.1 và 1.3 khớp hoàn toàn cụm katānaṁ upacitānaṁ ('đã làm, đã tích tập').",
+      "applied_change": "an10.219:1.1: 'đã tích tập lại' -> 'đã tích tập'; an10.219:1.3: 'Ta cũng không nói rằng' -> 'Ta quả thật không nói rằng'."
+    },
+    {
+      "id": "R1-06",
+      "seg_id": "an10.219:4.2, an10.219:9.2",
+      "severity": "L",
+      "category": "extra_word",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận lược bỏ chữ 'còn' vì nguyên bản Pāli (api nu kho pāpakammaṁ kareyyā”ti?) không có puna hay tāva; bỏ 'còn' tránh ngụ ý đứa trẻ vốn dĩ đang làm nghiệp ác.",
+      "applied_change": "an10.219:4.2, 9.2: 'liệu nó có còn làm nghiệp ác không?”' -> 'liệu nó có làm nghiệp ác không?”'."
+    },
+    {
+      "id": "R1-07",
+      "seg_id": "an10.219:6.3, an10.219:11.3",
+      "severity": "L",
+      "category": "semantic_clarity",
+      "decision": "MODIFIED",
+      "rationale": "Làm rõ nghĩa bahubbīhi cittantaro (Mp giải cittaṁ antare assa, tương phản trực tiếp với thân xác không mang theo được ở 6.2/11.2) nhưng giữ động từ sở hữu 'có tâm' thay vì 'lấy tâm' và không đổi sang 'tâm thức' để tránh nhầm với thuật ngữ viññāṇa.",
+      "applied_change": "an10.219:6.3, 11.3: 'có tâm ở bên trong.' -> 'có tâm làm phần cốt lõi bên trong.'."
+    },
+    {
+      "id": "R1-08",
+      "seg_id": "an10.220:1.4, 2.2, 7.3, 11.3",
+      "severity": "L",
+      "category": "vietnamese_syntax",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận bỏ cụm treo 'như vậy,' sau chữ 'mà' do dịch sát mặt chữ evam’idhekacce sattā, giúp câu tiếng Việt mạch lạc, tự nhiên và khớp chuẩn cú pháp MN 41 trong canonical_tm.json (vẫn giữ mở đầu 'Như vậy, này Bà-la-môn,' tương ứng chữ Evaṁ đầu câu ở 7.3 và 11.3).",
+      "applied_change": "an10.220:1.4, 2.2, 7.3, 11.3: 'mà như vậy, một số chúng sinh ở đây,' -> 'mà một số chúng sinh ở đây,'."
+    },
+    {
+      "id": "R1-09",
+      "seg_id": "an10.220:5.2, 6.2, 7.2, 9.2, 10.2, 11.2",
+      "severity": "L",
+      "category": "nuance_fidelity",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận đổi 'có' sang 'là' ở 6 câu kết sau peyyāla (evaṁ kho, brāhmaṇa, tividhā/catubbidhā ... hoti) để phân biệt giọng tổng kết với 6 câu khai đề liệt kê tại 4.1–4.3 và 8.1–8.3, đồng bộ cấu trúc MN 41 trong canonical_tm.json.",
+      "applied_change": "an10.220:5.2, 6.2, 7.2, 9.2, 10.2, 11.2: 'này Bà-la-môn, có ba/bốn loại' -> 'này Bà-la-môn, là ba/bốn loại'."
+    },
+    {
+      "id": "R1-10",
+      "seg_id": "an10.222:2.11",
+      "severity": "L",
+      "category": "punctuation_consistency",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận bỏ dấu phẩy dư trước chữ 'và' để đồng bộ 100% với 19 câu song song còn lại (1.3–1.12, 2.3–2.10, 2.12).",
+      "applied_change": "an10.222:2.11: 'có tâm không sân hận, và khích lệ' -> 'có tâm không sân hận và khích lệ'."
+    },
+    {
+      "id": "R1-11",
+      "seg_id": "an10.221:1.1, 1.4, an10.222:1.1, 1.13, an10.223:1.1, 1.13",
+      "severity": "L",
+      "category": "register_consistency",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận thống nhất sắc thái tiêu cực 'bị mang đến, bị đặt vào địa ngục' trên cả 6 phân đoạn niraye, khớp canonical_tm.json (64 mục yathābhataṁ nikkhitto) và tương phản rạch ròi với 'được mang đến, được đặt lên thiên giới' ở vế sagge.",
+      "applied_change": "6 đoạn (an10.221:1.1, 1.4; an10.222:1.1, 1.13; an10.223:1.1, 1.13): 'như thể được mang đến, bị đặt vào địa ngục' -> 'như thể bị mang đến, bị đặt vào địa ngục'."
+    },
+    {
+      "id": "R1-12",
+      "seg_id": "an10.219:0.2, 0.3, 6.5, 11.5, an10.220:0.2, 12.4",
+      "severity": "I",
+      "category": "philology_verified",
+      "decision": "ACCEPTED",
+      "rationale": "Xác nhận karajakāya dịch nhất quán là 'Thân Do Nghiệp Sinh / thân do nghiệp sinh' (chính tả 'sinh' đúng Hiến pháp v1.1.0-LOCKED, tránh 'sanh').",
+      "applied_change": "Giữ nguyên 6 vị trí karajakāya."
+    },
+    {
+      "id": "R1-13",
+      "seg_id": "an10.219:2.1, an10.219:7.4",
+      "severity": "I",
+      "category": "philology_verified",
+      "decision": "ACCEPTED",
+      "rationale": "Xác nhận sabbattatāya ('đối với tất cả như chính mình'), vipulena ('quảng đại'), appamāṇena ('vô lượng'), averena ('không oán hận') chuẩn xác theo công thức bốn vô lượng tâm; riêng mahaggatena và abyāpajjena đã được cập nhật theo R1-04 và R1-02.",
+      "applied_change": "Giữ nguyên 4 cụm đã kiểm chứng (phần mahaggatena, abyāpajjena sửa ở R1-04, R1-02)."
+    },
+    {
+      "id": "R1-14",
+      "seg_id": "an10.220:1.3, 2.1, 3.1, 3.2, 3.4, 12.1, 12.2",
+      "severity": "I",
+      "category": "register_verified",
+      "decision": "ACCEPTED",
+      "rationale": "Xác nhận phân biệt đúng xưng hô kính trọng của Bà-la-môn ('Tôn giả Gotama / Tôn giả' cho bho gotama / bhoto gotamassa / bhavaṁ gotamo / bho) với lời Tỷ-kheo ('bạch Thế Tôn' cho bhante ở an10.219), giữ khóa cứng bhagavā = 'Thế Tôn' và bảo toàn nhân danh 'Gotama' theo proper_noun_canonical_map.",
+      "applied_change": "Giữ nguyên toàn bộ xưng hô trong an10.220."
+    },
+    {
+      "id": "R1-15",
+      "seg_id": "an10.220:12.4",
+      "severity": "I",
+      "category": "structure_verified",
+      "decision": "ACCEPTED",
+      "rationale": "Xác nhận Karajakāyavaggo paṭhamo = 'Phẩm Thân Do Nghiệp Sinh là phẩm thứ nhất.' (phẩm đầu của tụng phẩm thứ năm trong AN 10, gắn thẻ <p class='endvagga'> trong html_tpl.json Bilara, dùng 'nhất' chuẩn Hiến pháp).",
+      "applied_change": "Giữ nguyên an10.220:12.4."
+    },
+    {
+      "id": "R1-16",
+      "seg_id": "an10.221:0.2–0.3, an10.222:0.2–0.3, an10.223:0.2–0.3",
+      "severity": "I",
+      "category": "header_and_homonym",
+      "decision": "ACCEPTED",
+      "rationale": "Xác nhận :0.2 = '22. Phẩm Tương Đồng' (Sāmaññavagga, khớp ngữ cảnh không đề cập đời sống sa-môn và đối chiếu EN Sujato 'Similarity') và 3 tiêu đề biên tập :0.3 thuần Việt không ngoặc đơn ('Kinh Mười Pháp', 'Kinh Hai Mươi Pháp', 'Kinh Ba Mươi Pháp') tương ứng ký hiệu '~' trong Bilara Pāli.",
+      "applied_change": "Giữ nguyên :0.2 và :0.3 của an10.221–223."
+    },
+    {
+      "id": "R1-17",
+      "seg_id": "an10.221..an10.223 (toàn bộ 69 phân đoạn)",
+      "severity": "I",
+      "category": "structural_and_mechanical_verified",
+      "decision": "ACCEPTED",
+      "rationale": "Kiểm toán bằng mã Python xác nhận chính xác 10 / 20 / 30 pháp ở cả hai vế địa ngục và thiên giới (an10.221: 10/10; an10.222: 10x2=20 ở 1.3–1.12 và 2.3–2.12; an10.223: 10x3=30 ở 1.3–1.12 và 2.3–2.12), dịch chuẩn veramaṇiyā ca samanuñño hoti ('tán thành việc từ bỏ ...') ở 2.3–2.9 và không tự thêm 'từ bỏ' ở 2.10–2.12; tuân thủ 100% Hiến pháp v1.1.0-LOCKED.",
+      "applied_change": "Giữ nguyên cấu trúc và nội dung liệt kê (chỉ áp dụng sửa sắc thái R1-11 và dấu phẩy R1-10)."
+    },
+    {
+      "id": "R1-18",
+      "seg_id": "an10.219:0.1, an10.220:0.1",
+      "severity": "I",
+      "category": "header_minor",
+      "decision": "ACCEPTED",
+      "rationale": "Xác nhận khóa cứng :0.1 = 'Tăng Chi Bộ 10' trên cả 5 kinh an10.219..223 theo khuôn mẫu thống nhất toàn bộ AN 10 (không thêm hậu tố '.219' / '.220').",
+      "applied_change": "Giữ nguyên :0.1 = 'Tăng Chi Bộ 10' trên cả 5 kinh."
+    }
+  ],
+  "edits_applied": [
+    {
+      "seg_id": "an10.219:1.1",
+      "finding_ids": [
+        "R1-01",
+        "R1-05"
+      ],
+      "before": "“Này các Tỷ-kheo, Ta không nói rằng các nghiệp có tác ý đã làm, đã tích tập lại có thể chấm dứt mà không phải cảm thọ kết quả;",
+      "after": "“Này các Tỷ-kheo, Ta không nói rằng các nghiệp có chủ ý đã làm, đã tích tập có thể chấm dứt mà không phải cảm thọ kết quả;",
+      "reason": "Đổi 'có tác ý' -> 'có chủ ý' cho sañcetanikānaṁ kammānaṁ (tránh đụng độ thuật ngữ khóa manasikāra = tác ý ở an10.220:3.3, đồng bộ an10.217–218 ở an10_b44) và bỏ chữ 'lại' dư để thống nhất 'đã tích tập' với 1.3."
+    },
+    {
+      "seg_id": "an10.219:1.3",
+      "finding_ids": [
+        "R1-01",
+        "R1-05"
+      ],
+      "before": "Này các Tỷ-kheo, Ta cũng không nói rằng có thể chấm dứt khổ đau mà không phải cảm thọ kết quả của các nghiệp có tác ý đã làm, đã tích tập.",
+      "after": "Này các Tỷ-kheo, Ta quả thật không nói rằng có thể chấm dứt khổ đau mà không phải cảm thọ kết quả của các nghiệp có chủ ý đã làm, đã tích tập.",
+      "reason": "Đổi 'có tác ý' -> 'có chủ ý' cho sañcetanikānaṁ kammānaṁ và chỉnh 'Ta cũng không nói rằng' -> 'Ta quả thật không nói rằng' theo sắc thái nhấn mạnh Na tvevāhaṁ."
+    },
+    {
+      "seg_id": "an10.219:2.1",
+      "finding_ids": [
+        "R1-02",
+        "R1-04"
+      ],
+      "before": "Vị Thánh đệ tử ấy, này các Tỷ-kheo, như vậy lìa bỏ tham lam, lìa bỏ sân hận, không si mê, tỉnh giác, chánh niệm, với tâm câu hữu với từ, biến mãn một phương rồi an trú; cũng vậy phương thứ hai, cũng vậy phương thứ ba, cũng vậy phương thứ tư. Như vậy phía trên, phía dưới, bề ngang, khắp mọi nơi, đối với tất cả như chính mình, vị ấy biến mãn toàn thể thế giới với tâm câu hữu với từ, quảng đại, cao thượng, vô lượng, không oán hận, không sân hận rồi an trú.",
+      "after": "Vị Thánh đệ tử ấy, này các Tỷ-kheo, như vậy lìa bỏ tham lam, lìa bỏ sân hận, không si mê, tỉnh giác, chánh niệm, với tâm câu hữu với từ, biến mãn một phương rồi an trú; cũng vậy phương thứ hai, cũng vậy phương thứ ba, cũng vậy phương thứ tư. Như vậy phía trên, phía dưới, bề ngang, khắp mọi nơi, đối với tất cả như chính mình, vị ấy biến mãn toàn thể thế giới với tâm câu hữu với từ, quảng đại, rộng lớn, vô lượng, không oán hận, không não hại rồi an trú.",
+      "reason": "Tách bạch vigatabyāpādo ('lìa bỏ sân hận') với abyāpajjena ('không não hại', đồng bộ 39 lượt canonical_tm và tách khỏi appaduṭṭha = không ác hại ở an10.217:30.1); đổi mahaggatena từ 'cao thượng' -> 'rộng lớn'."
+    },
+    {
+      "seg_id": "an10.219:4.2",
+      "finding_ids": [
+        "R1-06"
+      ],
+      "before": "Nếu đứa trẻ này, từ thuở nhỏ trở đi, tu tập tâm giải thoát bằng tâm từ, liệu nó có còn làm nghiệp ác không?”",
+      "after": "Nếu đứa trẻ này, từ thuở nhỏ trở đi, tu tập tâm giải thoát bằng tâm từ, liệu nó có làm nghiệp ác không?”",
+      "reason": "Bỏ chữ 'còn' không có trong nguyên bản Pāli (api nu kho pāpakammaṁ kareyyā”ti?)."
+    },
+    {
+      "seg_id": "an10.219:6.3",
+      "finding_ids": [
+        "R1-07"
+      ],
+      "before": "Này các Tỷ-kheo, con người phải chết này có tâm ở bên trong.",
+      "after": "Này các Tỷ-kheo, con người phải chết này có tâm làm phần cốt lõi bên trong.",
+      "reason": "Làm sáng nghĩa bahubbīhi cittantaro (cittaṁ antare assa, đối chiếu Mp) trong tương quan đối lập với thân xác không mang theo được ở 6.2; giữ động từ sở hữu 'có tâm', không đổi sang 'tâm thức' để tránh nhầm với viññāṇa."
+    },
+    {
+      "seg_id": "an10.219:7.4",
+      "finding_ids": [
+        "R1-02",
+        "R1-04"
+      ],
+      "before": "Như vậy phía trên, phía dưới, bề ngang, khắp mọi nơi, đối với tất cả như chính mình, vị ấy biến mãn toàn thể thế giới với tâm câu hữu với xả, quảng đại, cao thượng, vô lượng, không oán hận, không sân hận rồi an trú.",
+      "after": "Như vậy phía trên, phía dưới, bề ngang, khắp mọi nơi, đối với tất cả như chính mình, vị ấy biến mãn toàn thể thế giới với tâm câu hữu với xả, quảng đại, rộng lớn, vô lượng, không oán hận, không não hại rồi an trú.",
+      "reason": "Đổi abyāpajjena từ 'không sân hận' -> 'không não hại' và mahaggatena từ 'cao thượng' -> 'rộng lớn' đồng bộ với 2.1."
+    },
+    {
+      "seg_id": "an10.219:9.2",
+      "finding_ids": [
+        "R1-06"
+      ],
+      "before": "Nếu đứa trẻ này, từ thuở nhỏ trở đi, tu tập tâm giải thoát bằng tâm xả, liệu nó có còn làm nghiệp ác không?”",
+      "after": "Nếu đứa trẻ này, từ thuở nhỏ trở đi, tu tập tâm giải thoát bằng tâm xả, liệu nó có làm nghiệp ác không?”",
+      "reason": "Bỏ chữ 'còn' không có trong nguyên bản Pāli đồng bộ với 4.2."
+    },
+    {
+      "seg_id": "an10.219:11.3",
+      "finding_ids": [
+        "R1-07"
+      ],
+      "before": "Này các Tỷ-kheo, con người phải chết này có tâm ở bên trong.",
+      "after": "Này các Tỷ-kheo, con người phải chết này có tâm làm phần cốt lõi bên trong.",
+      "reason": "Làm sáng nghĩa cittantaro đồng bộ với 6.3."
+    },
+    {
+      "seg_id": "an10.220:1.4",
+      "finding_ids": [
+        "R1-03",
+        "R1-08"
+      ],
+      "before": "“Này Bà-la-môn, do nhân phi pháp hành và bất bình đẳng hành mà như vậy, một số chúng sinh ở đây, khi thân hoại mạng chung, bị tái sinh vào cõi dữ, ác thú, đọa xứ, địa ngục.”",
+      "after": "“Này Bà-la-môn, do nhân hành phi pháp và hành bất chánh mà một số chúng sinh ở đây, khi thân hoại mạng chung, bị tái sinh vào cõi dữ, ác thú, đọa xứ, địa ngục.”",
+      "reason": "Đổi cặp 'phi pháp hành và bất bình đẳng hành / pháp hành và bình đẳng hành' -> 'hành phi pháp và hành bất chánh / hành đúng pháp và hành chánh trực' (đồng bộ canonical_tm MN 41, tránh hiểu nhầm sang bình đẳng xã hội và khớp tiêu đề an10.220:0.3); bỏ cấu trúc treo 'như vậy,' (evam’idhekacce)"
+    },
+    {
+      "seg_id": "an10.220:2.2",
+      "finding_ids": [
+        "R1-03",
+        "R1-08"
+      ],
+      "before": "“Này Bà-la-môn, do nhân pháp hành và bình đẳng hành mà như vậy, một số chúng sinh ở đây, khi thân hoại mạng chung, được tái sinh vào thiện thú, thiên giới.”",
+      "after": "“Này Bà-la-môn, do nhân hành đúng pháp và hành chánh trực mà một số chúng sinh ở đây, khi thân hoại mạng chung, được tái sinh vào thiện thú, thiên giới.”",
+      "reason": "Đổi cặp 'phi pháp hành và bất bình đẳng hành / pháp hành và bình đẳng hành' -> 'hành phi pháp và hành bất chánh / hành đúng pháp và hành chánh trực' (đồng bộ canonical_tm MN 41, tránh hiểu nhầm sang bình đẳng xã hội và khớp tiêu đề an10.220:0.3); bỏ cấu trúc treo 'như vậy,' (evam’idhekacce)"
+    },
+    {
+      "seg_id": "an10.220:4.1",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "“Này Bà-la-môn, có ba loại phi pháp hành và bất bình đẳng hành về thân;",
+      "after": "“Này Bà-la-môn, có ba loại hành phi pháp và hành bất chánh về thân;",
+      "reason": "Đổi cặp 'phi pháp hành và bất bình đẳng hành / pháp hành và bình đẳng hành' -> 'hành phi pháp và hành bất chánh / hành đúng pháp và hành chánh trực' (đồng bộ canonical_tm MN 41, tránh hiểu nhầm sang bình đẳng xã hội và khớp tiêu đề an10.220:0.3)"
+    },
+    {
+      "seg_id": "an10.220:4.2",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "có bốn loại phi pháp hành và bất bình đẳng hành về lời;",
+      "after": "có bốn loại hành phi pháp và hành bất chánh về lời;",
+      "reason": "Đổi cặp 'phi pháp hành và bất bình đẳng hành / pháp hành và bình đẳng hành' -> 'hành phi pháp và hành bất chánh / hành đúng pháp và hành chánh trực' (đồng bộ canonical_tm MN 41, tránh hiểu nhầm sang bình đẳng xã hội và khớp tiêu đề an10.220:0.3)"
+    },
+    {
+      "seg_id": "an10.220:4.3",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "và có ba loại phi pháp hành và bất bình đẳng hành về ý.",
+      "after": "và có ba loại hành phi pháp và hành bất chánh về ý.",
+      "reason": "Đổi cặp 'phi pháp hành và bất bình đẳng hành / pháp hành và bình đẳng hành' -> 'hành phi pháp và hành bất chánh / hành đúng pháp và hành chánh trực' (đồng bộ canonical_tm MN 41, tránh hiểu nhầm sang bình đẳng xã hội và khớp tiêu đề an10.220:0.3)"
+    },
+    {
+      "seg_id": "an10.220:5.1",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "Và này Bà-la-môn, thế nào là ba loại phi pháp hành và bất bình đẳng hành về thân?…",
+      "after": "Và này Bà-la-môn, thế nào là ba loại hành phi pháp và hành bất chánh về thân?…",
+      "reason": "Đổi cặp 'phi pháp hành và bất bình đẳng hành / pháp hành và bình đẳng hành' -> 'hành phi pháp và hành bất chánh / hành đúng pháp và hành chánh trực' (đồng bộ canonical_tm MN 41, tránh hiểu nhầm sang bình đẳng xã hội và khớp tiêu đề an10.220:0.3)"
+    },
+    {
+      "seg_id": "an10.220:5.2",
+      "finding_ids": [
+        "R1-03",
+        "R1-09"
+      ],
+      "before": "Như vậy, này Bà-la-môn, có ba loại phi pháp hành và bất bình đẳng hành về thân.",
+      "after": "Như vậy, này Bà-la-môn, là ba loại hành phi pháp và hành bất chánh về thân.",
+      "reason": "Đổi cặp 'phi pháp hành và bất bình đẳng hành / pháp hành và bình đẳng hành' -> 'hành phi pháp và hành bất chánh / hành đúng pháp và hành chánh trực' (đồng bộ canonical_tm MN 41, tránh hiểu nhầm sang bình đẳng xã hội và khớp tiêu đề an10.220:0.3); đổi 'có' -> 'là' ở câu kết sau peyyāla"
+    },
+    {
+      "seg_id": "an10.220:6.1",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "Và này Bà-la-môn, thế nào là bốn loại phi pháp hành và bất bình đẳng hành về lời?…",
+      "after": "Và này Bà-la-môn, thế nào là bốn loại hành phi pháp và hành bất chánh về lời?…",
+      "reason": "Đổi cặp 'phi pháp hành và bất bình đẳng hành / pháp hành và bình đẳng hành' -> 'hành phi pháp và hành bất chánh / hành đúng pháp và hành chánh trực' (đồng bộ canonical_tm MN 41, tránh hiểu nhầm sang bình đẳng xã hội và khớp tiêu đề an10.220:0.3)"
+    },
+    {
+      "seg_id": "an10.220:6.2",
+      "finding_ids": [
+        "R1-03",
+        "R1-09"
+      ],
+      "before": "Như vậy, này Bà-la-môn, có bốn loại phi pháp hành và bất bình đẳng hành về lời.",
+      "after": "Như vậy, này Bà-la-môn, là bốn loại hành phi pháp và hành bất chánh về lời.",
+      "reason": "Đổi cặp 'phi pháp hành và bất bình đẳng hành / pháp hành và bình đẳng hành' -> 'hành phi pháp và hành bất chánh / hành đúng pháp và hành chánh trực' (đồng bộ canonical_tm MN 41, tránh hiểu nhầm sang bình đẳng xã hội và khớp tiêu đề an10.220:0.3); đổi 'có' -> 'là' ở câu kết sau peyyāla"
+    },
+    {
+      "seg_id": "an10.220:7.1",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "Và này Bà-la-môn, thế nào là ba loại phi pháp hành và bất bình đẳng hành về ý?…",
+      "after": "Và này Bà-la-môn, thế nào là ba loại hành phi pháp và hành bất chánh về ý?…",
+      "reason": "Đổi cặp 'phi pháp hành và bất bình đẳng hành / pháp hành và bình đẳng hành' -> 'hành phi pháp và hành bất chánh / hành đúng pháp và hành chánh trực' (đồng bộ canonical_tm MN 41, tránh hiểu nhầm sang bình đẳng xã hội và khớp tiêu đề an10.220:0.3)"
+    },
+    {
+      "seg_id": "an10.220:7.2",
+      "finding_ids": [
+        "R1-03",
+        "R1-09"
+      ],
+      "before": "Như vậy, này Bà-la-môn, có ba loại phi pháp hành và bất bình đẳng hành về ý.",
+      "after": "Như vậy, này Bà-la-môn, là ba loại hành phi pháp và hành bất chánh về ý.",
+      "reason": "Đổi cặp 'phi pháp hành và bất bình đẳng hành / pháp hành và bình đẳng hành' -> 'hành phi pháp và hành bất chánh / hành đúng pháp và hành chánh trực' (đồng bộ canonical_tm MN 41, tránh hiểu nhầm sang bình đẳng xã hội và khớp tiêu đề an10.220:0.3); đổi 'có' -> 'là' ở câu kết sau peyyāla"
+    },
+    {
+      "seg_id": "an10.220:7.3",
+      "finding_ids": [
+        "R1-03",
+        "R1-08"
+      ],
+      "before": "Như vậy, này Bà-la-môn, do nhân phi pháp hành và bất bình đẳng hành mà như vậy, một số chúng sinh ở đây, khi thân hoại mạng chung, bị tái sinh vào cõi dữ, ác thú, đọa xứ, địa ngục.",
+      "after": "Như vậy, này Bà-la-môn, do nhân hành phi pháp và hành bất chánh mà một số chúng sinh ở đây, khi thân hoại mạng chung, bị tái sinh vào cõi dữ, ác thú, đọa xứ, địa ngục.",
+      "reason": "Đổi cặp 'phi pháp hành và bất bình đẳng hành / pháp hành và bình đẳng hành' -> 'hành phi pháp và hành bất chánh / hành đúng pháp và hành chánh trực' (đồng bộ canonical_tm MN 41, tránh hiểu nhầm sang bình đẳng xã hội và khớp tiêu đề an10.220:0.3); bỏ cấu trúc treo 'như vậy,' (evam’idhekacce)"
+    },
+    {
+      "seg_id": "an10.220:8.1",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "Này Bà-la-môn, có ba loại pháp hành và bình đẳng hành về thân;",
+      "after": "Này Bà-la-môn, có ba loại hành đúng pháp và hành chánh trực về thân;",
+      "reason": "Đổi cặp 'phi pháp hành và bất bình đẳng hành / pháp hành và bình đẳng hành' -> 'hành phi pháp và hành bất chánh / hành đúng pháp và hành chánh trực' (đồng bộ canonical_tm MN 41, tránh hiểu nhầm sang bình đẳng xã hội và khớp tiêu đề an10.220:0.3)"
+    },
+    {
+      "seg_id": "an10.220:8.2",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "có bốn loại pháp hành và bình đẳng hành về lời;",
+      "after": "có bốn loại hành đúng pháp và hành chánh trực về lời;",
+      "reason": "Đổi cặp 'phi pháp hành và bất bình đẳng hành / pháp hành và bình đẳng hành' -> 'hành phi pháp và hành bất chánh / hành đúng pháp và hành chánh trực' (đồng bộ canonical_tm MN 41, tránh hiểu nhầm sang bình đẳng xã hội và khớp tiêu đề an10.220:0.3)"
+    },
+    {
+      "seg_id": "an10.220:8.3",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "và có ba loại pháp hành và bình đẳng hành về ý.",
+      "after": "và có ba loại hành đúng pháp và hành chánh trực về ý.",
+      "reason": "Đổi cặp 'phi pháp hành và bất bình đẳng hành / pháp hành và bình đẳng hành' -> 'hành phi pháp và hành bất chánh / hành đúng pháp và hành chánh trực' (đồng bộ canonical_tm MN 41, tránh hiểu nhầm sang bình đẳng xã hội và khớp tiêu đề an10.220:0.3)"
+    },
+    {
+      "seg_id": "an10.220:9.1",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "Và này Bà-la-môn, thế nào là ba loại pháp hành và bình đẳng hành về thân?…",
+      "after": "Và này Bà-la-môn, thế nào là ba loại hành đúng pháp và hành chánh trực về thân?…",
+      "reason": "Đổi cặp 'phi pháp hành và bất bình đẳng hành / pháp hành và bình đẳng hành' -> 'hành phi pháp và hành bất chánh / hành đúng pháp và hành chánh trực' (đồng bộ canonical_tm MN 41, tránh hiểu nhầm sang bình đẳng xã hội và khớp tiêu đề an10.220:0.3)"
+    },
+    {
+      "seg_id": "an10.220:9.2",
+      "finding_ids": [
+        "R1-03",
+        "R1-09"
+      ],
+      "before": "Như vậy, này Bà-la-môn, có ba loại pháp hành và bình đẳng hành về thân.",
+      "after": "Như vậy, này Bà-la-môn, là ba loại hành đúng pháp và hành chánh trực về thân.",
+      "reason": "Đổi cặp 'phi pháp hành và bất bình đẳng hành / pháp hành và bình đẳng hành' -> 'hành phi pháp và hành bất chánh / hành đúng pháp và hành chánh trực' (đồng bộ canonical_tm MN 41, tránh hiểu nhầm sang bình đẳng xã hội và khớp tiêu đề an10.220:0.3); đổi 'có' -> 'là' ở câu kết sau peyyāla"
+    },
+    {
+      "seg_id": "an10.220:10.1",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "Và này Bà-la-môn, thế nào là bốn loại pháp hành và bình đẳng hành về lời?…",
+      "after": "Và này Bà-la-môn, thế nào là bốn loại hành đúng pháp và hành chánh trực về lời?…",
+      "reason": "Đổi cặp 'phi pháp hành và bất bình đẳng hành / pháp hành và bình đẳng hành' -> 'hành phi pháp và hành bất chánh / hành đúng pháp và hành chánh trực' (đồng bộ canonical_tm MN 41, tránh hiểu nhầm sang bình đẳng xã hội và khớp tiêu đề an10.220:0.3)"
+    },
+    {
+      "seg_id": "an10.220:10.2",
+      "finding_ids": [
+        "R1-03",
+        "R1-09"
+      ],
+      "before": "Như vậy, này Bà-la-môn, có bốn loại pháp hành và bình đẳng hành về lời.",
+      "after": "Như vậy, này Bà-la-môn, là bốn loại hành đúng pháp và hành chánh trực về lời.",
+      "reason": "Đổi cặp 'phi pháp hành và bất bình đẳng hành / pháp hành và bình đẳng hành' -> 'hành phi pháp và hành bất chánh / hành đúng pháp và hành chánh trực' (đồng bộ canonical_tm MN 41, tránh hiểu nhầm sang bình đẳng xã hội và khớp tiêu đề an10.220:0.3); đổi 'có' -> 'là' ở câu kết sau peyyāla"
+    },
+    {
+      "seg_id": "an10.220:11.1",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "Và này Bà-la-môn, thế nào là ba loại pháp hành và bình đẳng hành về ý?…",
+      "after": "Và này Bà-la-môn, thế nào là ba loại hành đúng pháp và hành chánh trực về ý?…",
+      "reason": "Đổi cặp 'phi pháp hành và bất bình đẳng hành / pháp hành và bình đẳng hành' -> 'hành phi pháp và hành bất chánh / hành đúng pháp và hành chánh trực' (đồng bộ canonical_tm MN 41, tránh hiểu nhầm sang bình đẳng xã hội và khớp tiêu đề an10.220:0.3)"
+    },
+    {
+      "seg_id": "an10.220:11.2",
+      "finding_ids": [
+        "R1-03",
+        "R1-09"
+      ],
+      "before": "Như vậy, này Bà-la-môn, có ba loại pháp hành và bình đẳng hành về ý.",
+      "after": "Như vậy, này Bà-la-môn, là ba loại hành đúng pháp và hành chánh trực về ý.",
+      "reason": "Đổi cặp 'phi pháp hành và bất bình đẳng hành / pháp hành và bình đẳng hành' -> 'hành phi pháp và hành bất chánh / hành đúng pháp và hành chánh trực' (đồng bộ canonical_tm MN 41, tránh hiểu nhầm sang bình đẳng xã hội và khớp tiêu đề an10.220:0.3); đổi 'có' -> 'là' ở câu kết sau peyyāla"
+    },
+    {
+      "seg_id": "an10.220:11.3",
+      "finding_ids": [
+        "R1-03",
+        "R1-08"
+      ],
+      "before": "Như vậy, này Bà-la-môn, do nhân pháp hành và bình đẳng hành mà như vậy, một số chúng sinh ở đây, khi thân hoại mạng chung, được tái sinh vào thiện thú, thiên giới.”",
+      "after": "Như vậy, này Bà-la-môn, do nhân hành đúng pháp và hành chánh trực mà một số chúng sinh ở đây, khi thân hoại mạng chung, được tái sinh vào thiện thú, thiên giới.”",
+      "reason": "Đổi cặp 'phi pháp hành và bất bình đẳng hành / pháp hành và bình đẳng hành' -> 'hành phi pháp và hành bất chánh / hành đúng pháp và hành chánh trực' (đồng bộ canonical_tm MN 41, tránh hiểu nhầm sang bình đẳng xã hội và khớp tiêu đề an10.220:0.3); bỏ cấu trúc treo 'như vậy,' (evam’idhekacce)"
+    },
+    {
+      "seg_id": "an10.221:1.1",
+      "finding_ids": [
+        "R1-11"
+      ],
+      "before": "“Này các Tỷ-kheo, người thành tựu mười pháp thì như thể được mang đến, bị đặt vào địa ngục như vậy.",
+      "after": "“Này các Tỷ-kheo, người thành tựu mười pháp thì như thể bị mang đến, bị đặt vào địa ngục như vậy.",
+      "reason": "Thống nhất sắc thái tiêu cực 'bị mang đến, bị đặt vào địa ngục' (khớp canonical_tm yathābhataṁ nikkhitto evaṁ niraye)."
+    },
+    {
+      "seg_id": "an10.221:1.4",
+      "finding_ids": [
+        "R1-11"
+      ],
+      "before": "thành tựu mười pháp này, này các Tỷ-kheo, người ấy như thể được mang đến, bị đặt vào địa ngục như vậy.",
+      "after": "thành tựu mười pháp này, này các Tỷ-kheo, người ấy như thể bị mang đến, bị đặt vào địa ngục như vậy.",
+      "reason": "Thống nhất sắc thái tiêu cực 'bị mang đến, bị đặt vào địa ngục' (khớp canonical_tm yathābhataṁ nikkhitto evaṁ niraye)."
+    },
+    {
+      "seg_id": "an10.222:1.1",
+      "finding_ids": [
+        "R1-11"
+      ],
+      "before": "“Này các Tỷ-kheo, người thành tựu hai mươi pháp thì như thể được mang đến, bị đặt vào địa ngục như vậy.",
+      "after": "“Này các Tỷ-kheo, người thành tựu hai mươi pháp thì như thể bị mang đến, bị đặt vào địa ngục như vậy.",
+      "reason": "Thống nhất sắc thái tiêu cực 'bị mang đến, bị đặt vào địa ngục' (khớp canonical_tm yathābhataṁ nikkhitto evaṁ niraye)."
+    },
+    {
+      "seg_id": "an10.222:1.13",
+      "finding_ids": [
+        "R1-11"
+      ],
+      "before": "thành tựu hai mươi pháp này, này các Tỷ-kheo, người ấy như thể được mang đến, bị đặt vào địa ngục như vậy.",
+      "after": "thành tựu hai mươi pháp này, này các Tỷ-kheo, người ấy như thể bị mang đến, bị đặt vào địa ngục như vậy.",
+      "reason": "Thống nhất sắc thái tiêu cực 'bị mang đến, bị đặt vào địa ngục' (khớp canonical_tm yathābhataṁ nikkhitto evaṁ niraye)."
+    },
+    {
+      "seg_id": "an10.222:2.11",
+      "finding_ids": [
+        "R1-10"
+      ],
+      "before": "tự mình có tâm không sân hận, và khích lệ người khác không sân hận;",
+      "after": "tự mình có tâm không sân hận và khích lệ người khác không sân hận;",
+      "reason": "Bỏ dấu phẩy thừa trước chữ 'và', đồng bộ 19 câu song song còn lại trong an10.222."
+    },
+    {
+      "seg_id": "an10.223:1.1",
+      "finding_ids": [
+        "R1-11"
+      ],
+      "before": "“Này các Tỷ-kheo, người thành tựu ba mươi pháp thì như thể được mang đến, bị đặt vào địa ngục như vậy.",
+      "after": "“Này các Tỷ-kheo, người thành tựu ba mươi pháp thì như thể bị mang đến, bị đặt vào địa ngục như vậy.",
+      "reason": "Thống nhất sắc thái tiêu cực 'bị mang đến, bị đặt vào địa ngục' (khớp canonical_tm yathābhataṁ nikkhitto evaṁ niraye)."
+    },
+    {
+      "seg_id": "an10.223:1.13",
+      "finding_ids": [
+        "R1-11"
+      ],
+      "before": "thành tựu ba mươi pháp này, này các Tỷ-kheo, người ấy như thể được mang đến, bị đặt vào địa ngục như vậy.",
+      "after": "thành tựu ba mươi pháp này, này các Tỷ-kheo, người ấy như thể bị mang đến, bị đặt vào địa ngục như vậy.",
+      "reason": "Thống nhất sắc thái tiêu cực 'bị mang đến, bị đặt vào địa ngục' (khớp canonical_tm yathābhataṁ nikkhitto evaṁ niraye)."
+    }
+  ],
+  "philological_notes": [
+    "Khóa cấu trúc Bilara 1–1 & chuẩn tiêu đề (an10.219..223; R1-16, R1-18): Đủ 149/149 khóa đúng thứ tự Mahāsaṅgīti (42+38+11+29+29); :0.1 = 'Tăng Chi Bộ 10' (5/5); :0.2 = '21. Phẩm Thân Do Nghiệp Sinh' (2/2) và '22. Phẩm Tương Đồng' (3/3); cả 5 tiêu đề :0.3 thuần Việt, 0 ngoặc đơn.",
+    "Xử lý triệt để đụng độ thuật ngữ khóa sañcetanika vs manasikāra (an10.219:1.1, 1.3 vs an10.220:3.3; R1-01, R1-05): Đổi sañcetanikānaṁ kammānaṁ từ 'tác ý' -> 'có chủ ý', đồng bộ 100% với an10.217–218 (an10_b44) và để duy nhất 1 lượt 'tác ý' trong toàn lô tại an10.220:3.3 (sādhukaṁ manasi karohi -> 'khéo tác ý') theo Từ điển v1.1.0-LOCKED (id: sammamanasikara). Chuẩn hóa Na tvevāhaṁ -> 'Ta quả thật không nói rằng' và thống nhất 'đã tích tập' ở cả 1.1 và 1.3.",
+    "Tách bạch ngữ nghĩa vigatabyāpādo vs abyāpajjena & mahaggatena (an10.219:2.1, 7.4; R1-02, R1-04): Giữ 'lìa bỏ sân hận' cho vigatabyāpādo (nhất quán byāpannacitto/byāpāda ở an10.221–223) và sửa abyāpajjena -> 'không não hại' (khớp 39 lượt canonical_tm, tách khỏi appaduṭṭha = 'không ác hại' ở an10.217:30.1). Sửa mahaggatena từ 'cao thượng' -> 'rộng lớn' (khớp công thức bốn vô lượng tâm trong TM; lưu ý nghĩa kỹ thuật 'đại hành' trong thiền quán).",
+    "Chuẩn hóa thuật ngữ adhammacariyāvisamacariyā / dhammacariyāsamacariyā theo MN 41 (an10.220, 22 đoạn; R1-03, R1-08, R1-09): Thay 'phi pháp hành và bất bình đẳng hành / pháp hành và bình đẳng hành' bằng 'hành phi pháp và hành bất chánh / hành đúng pháp và hành chánh trực' (đồng bộ canonical_tm MN 41 và tiêu đề an10.220:0.3, loại bỏ hiểu nhầm sang bình đẳng xã hội). Bỏ 'như vậy,' treo ở 1.4, 2.2, 7.3, 11.3 và đổi 'có' -> 'là' ở 6 câu kết peyyāla (5.2, 6.2, 7.2, 9.2, 10.2, 11.2).",
+    "Định nghĩa từ nguyên học cittantaro & lược từ dư 'còn' (an10.219:4.2, 6.3, 9.2, 11.3; R1-06, R1-07): Theo chú giải Mp (cittaṁ antare assa), sửa cittantaro ayaṁ macco thành 'con người phải chết này có tâm làm phần cốt lõi bên trong' (loại bỏ nghĩa đồng âm 'khoảng cách một sát-na tâm' trong dict_lookup, giữ chữ 'tâm' không đổi sang 'tâm thức' để tránh nhầm viññāṇa). Bỏ chữ 'còn' dư ở 4.2/9.2 (api nu kho pāpakammaṁ kareyyā”ti?).",
+    "Đính chính hệ thống lỗi bản số hóa HTMC ở an10.219–220 (R1-12, R1-14): Bảo toàn đầy đủ thời kỳ thứ ba 'apare vā pariyāye' và chữ 'khổ đau' (dukkhassantakiriyaṁ) ở 219:1.2–1.3; sửa chủ thể-khách thể câu 219:6.2/11.2 ('thân này không phải là thứ có thể mang theo khi ra đi') và lỗi in 'con đường' thay 'con người' ở 219:6.3; giữ đúng xưng hô 'Tôn giả Gotama / Tôn giả' (bho gotama/bhoto gotamassa) tránh bẫy lemmatizer dict_lookup ('bhoti: Dear Madam'), bỏ chữ 'cõi đời này' thừa ở 220:2.1/2.2/11.3 và sửa gọi nhầm 'Tỷ-kheo' thành 'Bà-la-môn' ở 220:5.1.",
+    "Bảo toàn colophon kết Phẩm 21 & giải thích homonym Sāmaññavagga (an10.220:12.3–12.4, an10.221–223:0.2–0.3; R1-15, R1-16): Xác nhận từ html_tpl.json gốc Bilara câu 'Karajakāyavaggo paṭhamo.' gắn thẻ <p class='endvagga'> ('phẩm thứ nhất' của tập năm mươi kinh thứ năm, dù số thứ tự liên tục là 21); chọn '22. Phẩm Tương Đồng' cho Sāmaññavagga (samāna+ya, khớp ngữ cảnh không nhắc samaṇa và EN Sujato 'Similarity') kèm 3 tiêu đề biên tập thuần Việt không ngoặc đơn tương ứng '~'.",
+    "Kiểm chứng đối xứng pháp số 10 / 20 / 30 & văn phong yathābhataṁ (an10.221..223; R1-10, R1-11, R1-17): Xác nhận đủ 10 pháp (an10.221:1.3, 2.3), 20 pháp (an10.222:1.3–1.12, 2.3–2.12), 30 pháp (an10.223:1.3–1.12, 2.3–2.12); giữ chuẩn veramaṇiyā ca samanuñño hoti ('tán thành việc từ bỏ ...', sửa lỗi HTMC dịch 'không tùy thuận'); thống nhất 'bị mang đến, bị đặt vào địa ngục' (6 đoạn niraye) đối lập 'được mang đến, được đặt lên thiên giới' (6 đoạn sagge); bỏ dấu phẩy dư ở an10.222:2.11.",
+    "Chuẩn hóa dấu câu & gạch ngang dài (toàn lô 5 kinh): Bảo toàn 21/21 cặp ngoặc kép cong “” (diff=0/0 từng kinh và khớp 1–1 Pāli MS), 4/4 cặp ngoặc đơn cong ‘’ (khớp trích dẫn nội bộ trong an10.219; 6 dấu ’ thêm ở Pāli MS là dấu tỉnh lược m’idhekacce / evam’idhekacce tại an10.220), 6/6 dấu gạch ngang dài '—' khớp Pāli MS (an10.221–223), 0 ngoặc thẳng, 0 ngoặc đơn (), 0 en-dash, 0 sót …pe….",
+    "Hậu kiểm vệ sinh văn bản & Code Gate 2: Chuẩn Unicode NFC 100%, 0 ký tự ẩn/vô hình, 0 khoảng trắng kép, 0 lỗi chính tả/phương ngữ Hiến pháp v1.1.0-LOCKED (sanh, nhứt, Tỳ-kheo, Tì-kheo, Tỷ kheo, A la hán, Niết bàn, Ð), 0 từ nối AI, 0 utm_source."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an10.219:1.1, 1.3",
+      "update": "Cập nhật từ T2 (R1-01, R1-05): sửa 'có tác ý' -> 'có chủ ý' (chấm dứt đụng độ khóa manasikāra = tác ý ở an10.220:3.3, đồng bộ an10.217–218 lô an10_b44), 'đã tích tập lại' (1.1) -> 'đã tích tập', và 'Ta cũng không nói rằng' (1.3) -> 'Ta quả thật không nói rằng'."
+    },
+    {
+      "seg_id": "an10.219:2.1, 7.4",
+      "update": "Cập nhật từ T2 (R1-02, R1-04): sửa abyāpajjena từ 'không sân hận' -> 'không não hại' (tách bạch vigatabyāpādo = 'sân hận', khớp 39 lượt canonical_tm) và sửa mahaggatena từ 'cao thượng' -> 'rộng lớn'."
+    },
+    {
+      "seg_id": "an10.219:4.2, 6.3, 9.2, 11.3",
+      "update": "Cập nhật từ T2 (R1-06, R1-07): bỏ chữ 'còn' thừa ở 4.2/9.2; chỉnh 6.3/11.3 từ 'có tâm ở bên trong.' -> 'có tâm làm phần cốt lõi bên trong.' (theo chú giải Mp)."
+    },
+    {
+      "seg_id": "an10.220:1.4, 2.2, 4.1–11.3",
+      "update": "Cập nhật từ T2 (R1-03, R1-08, R1-09): đổi cặp 'phi pháp hành và bất bình đẳng hành / pháp hành và bình đẳng hành' -> 'hành phi pháp và hành bất chánh / hành đúng pháp và hành chánh trực' (đồng bộ canonical_tm MN 41); bỏ 'như vậy,' treo ở 1.4, 2.2, 7.3, 11.3; đổi 'có' -> 'là' ở 5.2, 6.2, 7.2, 9.2, 10.2, 11.2."
+    },
+    {
+      "seg_id": "an10.221:1.1, 1.4, an10.222:1.1, 1.13, 2.11, an10.223:1.1, 1.13",
+      "update": "Cập nhật từ T2 (R1-10, R1-11): thống nhất 'bị mang đến, bị đặt vào địa ngục' trên cả 6 đoạn niraye và bỏ dấu phẩy dư trước 'và' ở an10.222:2.11."
+    },
+    {
+      "seg_id": "an10.219..223:0.1–0.3, an10.220:12.4",
+      "update": "Xác nhận giữ nguyên (R1-12..R1-18): khóa cứng :0.1 = 'Tăng Chi Bộ 10', :0.2 = '21. Phẩm Thân Do Nghiệp Sinh' / '22. Phẩm Tương Đồng', :0.3 thuần Việt không ngoặc đơn, xác nhận Karajakāyavaggo paṭhamo gắn <p class='endvagga'> trong html_tpl.json và đủ 10/20/30 pháp."
+    }
+  ],
+  "quote_balance_final": {
+    "straight_double": 0,
+    "straight_single": 0,
+    "parens_open": 0,
+    "parens_close": 0,
+    "curly_double_open": 21,
+    "curly_double_close": 21,
+    "curly_single_open": 4,
+    "curly_single_close": 4,
+    "em_dash": 6,
+    "pali_em_dash": 6,
+    "en_dash": 0,
+    "ascii_ellipsis": 0,
+    "per_sutta": {
+      "an10.219": "dbl=9/9, sgl=4/4, pali_dbl=9/9, em=0/0",
+      "an10.220": "dbl=9/9, sgl=0/0, pali_dbl=9/9, em=0/0",
+      "an10.221": "dbl=1/1, sgl=0/0, pali_dbl=1/1, em=2/2",
+      "an10.222": "dbl=1/1, sgl=0/0, pali_dbl=1/1, em=2/2",
+      "an10.223": "dbl=1/1, sgl=0/0, pali_dbl=1/1, em=2/2"
+    }
+  },
+  "gate2_status": "PASS",
+  "gate2_report": {
+    "batch_id": "an10_b45",
+    "gate": 2,
+    "target_file": "g:\\My Drive\\Phật pháp\\Lời Phật thuyết\\Dich_Chuan_Pali_Viet\\batches\\an10_b45\\an10_b45_final.json",
+    "segment_count": 149,
+    "sha256": "74a1d7d1b571c127238ab26ed0fb6617774bce996af07d6d9a15d1f6b88dda14",
+    "passed": true,
+    "hard_error_count": 0,
+    "warning_count": 0,
+    "hard_errors": [],
+    "warnings": []
+  }
+}

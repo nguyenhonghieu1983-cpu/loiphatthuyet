@@ -1,0 +1,605 @@
+{
+  "batch_id": "an4_b03",
+  "phase": "phase5_05",
+  "sutta_range": "an4.11–an4.17",
+  "sutta_titles": [
+    "AN 4.11 — Kinh Hành (Carasutta)",
+    "AN 4.12 — Kinh Giới (Sīlasutta)",
+    "AN 4.13 — Kinh Chánh Cần (Padhānasutta)",
+    "AN 4.14 — Kinh Thu Thúc (Saṁvarasutta)",
+    "AN 4.15 — Kinh Thi Thiết (Paññattisutta)",
+    "AN 4.16 — Kinh Trí Tế Nhị (Sokhummasutta)",
+    "AN 4.17 — Kinh Thiên Vị Thứ Nhất (Paṭhamaagatisutta)"
+  ],
+  "segment_count": 184,
+  "final_sha256": "cad7038179ca0cdc7b37762882d95eb7ace22f3917109be786298a60b5958865",
+  "r1_summary": {
+    "total_findings": 29,
+    "by_severity": {
+      "HIGH": 0,
+      "MEDIUM": 3,
+      "LOW": 17,
+      "INFO": 9
+    },
+    "critical_focus": "Không có lỗi HIGH; sửa triệt để 3 lỗi MEDIUM (asallīnaṁ ở an4.12:2.1–5.1, cetosamathasāmīciṁ ở an4.12:8.1–8.2, bhaddakaṁ samādhinimittaṁ ở an4.14:4.2), xử lý tinh gọn 17 mục LOW và 9 mục INFO, đối chiếu chéo canonical_tm.json, config.py và 00_TU_DIEN_THUAT_NGU_CHUAN.json v1.1.0-LOCKED."
+  },
+  "t2_summary": {
+    "verdict_counts": {
+      "ACCEPTED": 23,
+      "MODIFIED": 0,
+      "REJECTED": 6
+    },
+    "edited_segments_count": 47,
+    "edited_segments": [
+      "an4.11:1.1",
+      "an4.11:1.2",
+      "an4.11:1.3",
+      "an4.11:2.1",
+      "an4.11:2.2",
+      "an4.11:2.3",
+      "an4.11:3.1",
+      "an4.11:3.2",
+      "an4.11:3.3",
+      "an4.11:4.1",
+      "an4.11:4.2",
+      "an4.11:4.3",
+      "an4.11:5.1",
+      "an4.11:5.2",
+      "an4.11:5.3",
+      "an4.11:6.1",
+      "an4.11:6.2",
+      "an4.11:6.3",
+      "an4.11:7.1",
+      "an4.11:7.2",
+      "an4.11:7.3",
+      "an4.11:8.1",
+      "an4.11:8.2",
+      "an4.11:8.3",
+      "an4.11:9.4",
+      "an4.12:1.1",
+      "an4.12:1.2",
+      "an4.12:2.1",
+      "an4.12:3.1",
+      "an4.12:4.1",
+      "an4.12:5.1",
+      "an4.12:7.3",
+      "an4.12:7.4",
+      "an4.12:8.1",
+      "an4.12:8.2",
+      "an4.12:8.4",
+      "an4.13:1.6",
+      "an4.14:1.6",
+      "an4.14:1.10",
+      "an4.14:1.12",
+      "an4.14:2.5",
+      "an4.14:4.2",
+      "an4.14:5.4",
+      "an4.14:5.6",
+      "an4.15:1.7",
+      "an4.15:1.8",
+      "an4.16:3.1"
+    ],
+    "quote_balance": {
+      "double": "7/7",
+      "single": "13/13",
+      "nesting_errors": 0,
+      "per_sutta": {
+        "an4.11": {
+          "double": "1/1",
+          "single": "8/8"
+        },
+        "an4.12": {
+          "double": "1/1",
+          "single": "5/5"
+        },
+        "an4.13": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.14": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.15": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.16": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.17": {
+          "double": "1/1",
+          "single": "0/0"
+        }
+      }
+    },
+    "hygiene_clean": true,
+    "em_dash_balance": "4/4",
+    "em_dash_note": "Khớp 1-1 tuyệt đối 4/4 dấu gạch ngang dài (—) với nguyên bản Pāli Mahāsaṅgīti (an4.15:1.3, 1.5, 1.7 và an4.17:1.3).",
+    "ms_variants_locked": [
+      "Caravagga",
+      "Carasutta",
+      "Sīlasutta",
+      "Pātimokkha",
+      "Padhānasutta",
+      "Saṁvarasutta",
+      "Paññattisutta",
+      "Rāhu",
+      "Mandhātā",
+      "Sokhummasutta",
+      "Paṭhamaagatisutta"
+    ]
+  },
+  "known_gate_false_positives": [
+    {
+      "check": "SINGLE_QUOTE_COUNT",
+      "seg_id": "an4.12:8.3",
+      "reason": "Bản dịch thêm 1 cặp ngoặc đơn cong cân bằng (‘Bậc luôn luôn kiên trì chuyên chú’,) để biểu thị rõ tiểu từ trích dẫn -ti trong Pāli 'Satataṁ pahitattoti'. Cân bằng toàn lô là 13/13 so với 12/12 trong Pāli (diff=0/0 từng bài)."
+    }
+  ],
+  "adjudications": [
+    {
+      "id": "F01",
+      "seg_id": "an4.12:2.1",
+      "severity": "MEDIUM",
+      "category": "LEXICAL_ACCURACY",
+      "verdict": "ACCEPTED",
+      "reason": "Chấp thuận đổi 'không thụ động' → 'không trì trệ' trên cả 4 đoạn song song an4.12:2.1–5.1 để diễn đạt sát nghĩa asallīnaṁ (phủ định của sallīna, saṁ + √lī: chùng xuống, trì trệ, rụt rè), tránh lệch sang sắc thái passive.",
+      "applied_segs": [
+        "an4.12:2.1",
+        "an4.12:3.1",
+        "an4.12:4.1",
+        "an4.12:5.1"
+      ],
+      "final_text": "Này các Tỷ-kheo, nếu một Tỷ-kheo khi đang đi mà tham và sân đã không còn, hôn trầm thụy miên … trạo hối … nghi đã được đoạn trừ, tinh tấn được khởi phát không trì trệ, niệm được an trú không quên lãng, thân được khinh an không bị kích động, tâm được định tĩnh nhất tâm, thì dù đang đi, vị Tỷ-kheo như vậy được gọi là ‘nhiệt tâm, biết sợ tội lỗi, thường xuyên và liên tục khởi phát tinh tấn, kiên trì chuyên chú’. / Này các Tỷ-kheo, nếu một Tỷ-kheo khi đang đứng mà tham và sân đã không còn, hôn trầm thụy miên … trạo hối … nghi đã được đoạn trừ, tinh tấn được khởi phát không trì trệ, niệm được an trú không quên lãng, thân được khinh an không bị kích động, tâm được định tĩnh nhất tâm, thì dù đang đứng, vị Tỷ-kheo như vậy được gọi là ‘nhiệt tâm, biết sợ tội lỗi, thường xuyên và liên tục khởi phát tinh tấn, kiên trì chuyên chú’. (và 2 đoạn song song)"
+    },
+    {
+      "id": "F02",
+      "seg_id": "an4.12:8.1",
+      "severity": "MEDIUM",
+      "category": "LEXICAL_AND_SYNTAX",
+      "verdict": "ACCEPTED",
+      "reason": "Chấp thuận sửa sāmīciṁ thành 'pháp hành đúng đắn' (không dịch thành 'con đường' dễ lẫn magga/paṭipadā) và khôi phục liên kết đối cách sikkhamānaṁ … bhikkhuṁ tathāvidhaṁ qua 8.1–8.4; đồng thời tinh chỉnh 8.2 thành 'Và luôn luôn có niệm;' (khớp sadā sataṁ và F22).",
+      "applied_segs": [
+        "an4.12:8.1",
+        "an4.12:8.2"
+      ],
+      "final_text": "Học tập pháp hành đúng đắn đưa đến an tịnh tâm, / Và luôn luôn có niệm;"
+    },
+    {
+      "id": "F03",
+      "seg_id": "an4.14:4.2",
+      "severity": "MEDIUM",
+      "category": "LEXICAL_ACCURACY",
+      "verdict": "ACCEPTED",
+      "reason": "Chấp thuận đổi 'định tướng hiền thiện đã sinh' → 'định tướng tốt đẹp đã sinh' (bhaddakaṁ samādhinimittaṁ), khớp 100% tiền lệ đã chốt trong TM (bhadrakaṁ samādhinimittaṁ) và phù hợp ngữ cảnh 5 tưởng tử thi bất tịnh.",
+      "applied_segs": [
+        "an4.14:4.2"
+      ],
+      "final_text": "Ở đây, này các Tỷ-kheo, vị Tỷ-kheo hộ trì định tướng tốt đẹp đã sinh: tưởng bộ xương, tưởng xác trùng ăn, tưởng xác bầm xanh, tưởng xác nứt nẻ, tưởng xác sưng phồng."
+    },
+    {
+      "id": "F04",
+      "seg_id": "an4.11:1.1",
+      "severity": "LOW",
+      "category": "SYNTAX_AND_STYLE",
+      "verdict": "ACCEPTED",
+      "reason": "Chấp thuận khử lặp 'nếu … nếu …' trên cả 8 cặp đoạn an4.11:1.1–8.2, làm rõ lực nhượng bộ của cepi bằng 'ngay cả khi' ở câu .1 và nối mượt 'và vị Tỷ-kheo ấy…' (1.2–4.2) / 'nhưng vị Tỷ-kheo ấy…' (5.2–8.2).",
+      "applied_segs": [
+        "an4.11:1.1",
+        "an4.11:1.2",
+        "an4.11:2.1",
+        "an4.11:2.2",
+        "an4.11:3.1",
+        "an4.11:3.2",
+        "an4.11:4.1",
+        "an4.11:4.2",
+        "an4.11:5.1",
+        "an4.11:5.2",
+        "an4.11:6.1",
+        "an4.11:6.2",
+        "an4.11:7.1",
+        "an4.11:7.2",
+        "an4.11:8.1",
+        "an4.11:8.2"
+      ],
+      "final_text": "“Này các Tỷ-kheo, ngay cả khi một Tỷ-kheo đang đi mà khởi lên dục tầm, sân tầm hay hại tầm, / và vị Tỷ-kheo ấy chấp nhận tầm tư ấy, không từ bỏ, không xua tan, không chấm dứt, không làm cho đi đến không hiện hữu, (và 14 đoạn song song)"
+    },
+    {
+      "id": "F05",
+      "seg_id": "an4.11:1.3",
+      "severity": "LOW",
+      "category": "NATURALNESS",
+      "verdict": "ACCEPTED",
+      "reason": "Chấp thuận đổi 'liên tục thường hằng' → 'thường xuyên và liên tục' trên cả 12 đoạn song song (an4.11:1.3–8.3, an4.12:2.1–5.1), tự nhiên hơn trong tiếng Việt hiện đại mà vẫn giữ đủ cặp từ nhấn mạnh satataṁ samitaṁ.",
+      "applied_segs": [
+        "an4.11:1.3",
+        "an4.11:2.3",
+        "an4.11:3.3",
+        "an4.11:4.3",
+        "an4.11:5.3",
+        "an4.11:6.3",
+        "an4.11:7.3",
+        "an4.11:8.3",
+        "an4.12:2.1",
+        "an4.12:3.1",
+        "an4.12:4.1",
+        "an4.12:5.1"
+      ],
+      "final_text": "thì này các Tỷ-kheo, dù đang đi, vị Tỷ-kheo như vậy được gọi là ‘không nhiệt tâm, không biết sợ tội lỗi, thường xuyên và liên tục biếng nhác, tinh tấn hạ liệt’. / thì này các Tỷ-kheo, dù đang đứng, vị Tỷ-kheo như vậy được gọi là ‘không nhiệt tâm, không biết sợ tội lỗi, thường xuyên và liên tục biếng nhác, tinh tấn hạ liệt’. (và 10 đoạn song song)"
+    },
+    {
+      "id": "F06",
+      "seg_id": "an4.11:9.4",
+      "severity": "LOW",
+      "category": "TERMINOLOGY_PRECISION",
+      "verdict": "ACCEPTED",
+      "reason": "Chấp thuận đổi 'Bất thiện, hệ lụy đến đời sống tại gia.' → 'Xấu ác, gắn liền với đời sống tại gia.', tách bạch pāpaka với akusala và giữ đúng sắc thái trung tính hơn của gehanissitaṁ.",
+      "applied_segs": [
+        "an4.11:9.4"
+      ],
+      "final_text": "Xấu ác, gắn liền với đời sống tại gia."
+    },
+    {
+      "id": "F07",
+      "seg_id": "an4.12:1.1",
+      "severity": "LOW",
+      "category": "INTERNAL_CONSISTENCY",
+      "verdict": "ACCEPTED",
+      "reason": "Chấp thuận thống nhất sampanna thành 'đầy đủ' (bỏ Hán-Việt cổ 'cụ túc' lệch với 'đầy đủ oai nghi và hành xứ') và đổi saṁvarasaṁvutā thành 'thu thúc với sự phòng hộ' để đồng bộ thuật ngữ saṁvara với an4.14.",
+      "applied_segs": [
+        "an4.12:1.1",
+        "an4.12:1.2"
+      ],
+      "final_text": "“Này các Tỷ-kheo, hãy sống đầy đủ giới hạnh, đầy đủ giới bổn Pātimokkha, hãy sống thu thúc với sự phòng hộ của giới bổn Pātimokkha, đầy đủ oai nghi và hành xứ, thấy sự nguy hiểm ngay trong những lỗi nhỏ nhặt nhất, hãy thọ trì và học tập trong các học giới. / Này các Tỷ-kheo, khi các ông sống đầy đủ giới hạnh, đầy đủ giới bổn Pātimokkha, sống thu thúc với sự phòng hộ của giới bổn Pātimokkha, đầy đủ oai nghi và hành xứ, thấy sự nguy hiểm ngay trong những lỗi nhỏ nhặt nhất, thọ trì và học tập trong các học giới, thì còn có điều gì cần phải làm thêm nữa?"
+    },
+    {
+      "id": "F08",
+      "seg_id": "an4.12:1.2",
+      "severity": "LOW",
+      "category": "GRAMMAR_ASPECT",
+      "verdict": "ACCEPTED",
+      "reason": "Chấp thuận bỏ chữ 'đã' ('khi các ông đã sống' → 'khi các ông sống') để giữ đúng thể hiện tại tiếp diễn của hai phân từ viharataṁ và sikkhataṁ.",
+      "applied_segs": [
+        "an4.12:1.2"
+      ],
+      "final_text": "Này các Tỷ-kheo, khi các ông sống đầy đủ giới hạnh, đầy đủ giới bổn Pātimokkha, sống thu thúc với sự phòng hộ của giới bổn Pātimokkha, đầy đủ oai nghi và hành xứ, thấy sự nguy hiểm ngay trong những lỗi nhỏ nhặt nhất, thọ trì và học tập trong các học giới, thì còn có điều gì cần phải làm thêm nữa?"
+    },
+    {
+      "id": "F09",
+      "seg_id": "an4.12:2.1",
+      "severity": "LOW",
+      "category": "GRAMMAR_AND_PRECISION",
+      "verdict": "ACCEPTED",
+      "reason": "Chấp thuận đổi 'tham và sân đã tiêu trừ' → 'tham và sân đã không còn' (sát nội động từ vigato hoti, khớp TM) và 'không thất niệm' → 'không quên lãng' (sát asammuṭṭhā, tránh lặp âm 'niệm', khớp TM).",
+      "applied_segs": [
+        "an4.12:2.1",
+        "an4.12:3.1",
+        "an4.12:4.1",
+        "an4.12:5.1"
+      ],
+      "final_text": "Này các Tỷ-kheo, nếu một Tỷ-kheo khi đang đi mà tham và sân đã không còn, hôn trầm thụy miên … trạo hối … nghi đã được đoạn trừ, tinh tấn được khởi phát không trì trệ, niệm được an trú không quên lãng, thân được khinh an không bị kích động, tâm được định tĩnh nhất tâm, thì dù đang đi, vị Tỷ-kheo như vậy được gọi là ‘nhiệt tâm, biết sợ tội lỗi, thường xuyên và liên tục khởi phát tinh tấn, kiên trì chuyên chú’. / Này các Tỷ-kheo, nếu một Tỷ-kheo khi đang đứng mà tham và sân đã không còn, hôn trầm thụy miên … trạo hối … nghi đã được đoạn trừ, tinh tấn được khởi phát không trì trệ, niệm được an trú không quên lãng, thân được khinh an không bị kích động, tâm được định tĩnh nhất tâm, thì dù đang đứng, vị Tỷ-kheo như vậy được gọi là ‘nhiệt tâm, biết sợ tội lỗi, thường xuyên và liên tục khởi phát tinh tấn, kiên trì chuyên chú’. (và 2 đoạn song song)"
+    },
+    {
+      "id": "F10",
+      "seg_id": "an4.12:7.3",
+      "severity": "LOW",
+      "category": "GRAMMAR_ALIGNMENT",
+      "verdict": "ACCEPTED",
+      "reason": "Chấp thuận ghép lại đúng cú pháp sở hữu cách song hành dhammānaṁ, khandhānaṁ → udayabbayaṁ và bỏ động từ 'Thấy' dư: 'Quán sát sâu kỹ sự sinh diệt / Của các pháp, của các uẩn;', nối mạch tự nhiên sang 8.1–8.4.",
+      "applied_segs": [
+        "an4.12:7.3",
+        "an4.12:7.4"
+      ],
+      "final_text": "Quán sát sâu kỹ sự sinh diệt / Của các pháp, của các uẩn;"
+    },
+    {
+      "id": "F11",
+      "seg_id": "an4.12:8.4",
+      "severity": "LOW",
+      "category": "STYLE_AND_PUNCTUATION",
+      "verdict": "ACCEPTED",
+      "reason": "Chấp thuận lược bỏ 'là thế' trùng ý với 'như vậy' tại an4.12:8.4; giữ cặp ngoặc đơn cong cân bằng ‘…’ ở an4.12:8.3 để biểu thị tiểu từ trích dẫn -ti (ghi nhận trong known_gate_false_positives).",
+      "applied_segs": [
+        "an4.12:8.4"
+      ],
+      "final_text": "Người ta gọi vị Tỷ-kheo như vậy.”"
+    },
+    {
+      "id": "F12",
+      "seg_id": "an4.13:1.6",
+      "severity": "LOW",
+      "category": "NATURALNESS",
+      "verdict": "ACCEPTED",
+      "reason": "Chấp thuận đổi 'không quên mất, tăng trưởng, quảng đại,' → 'không mai một, tăng trưởng, dồi dào,', chính xác hơn cho asammosāya và vepullāya trong tiếng Việt hiện đại.",
+      "applied_segs": [
+        "an4.13:1.6"
+      ],
+      "final_text": "để các pháp thiện đã sinh được an trú, không mai một, tăng trưởng, dồi dào, tu tập và viên mãn, vị ấy phát khởi ý muốn, nỗ lực, khởi phát tinh tấn, sách tấn tâm và kiên trì phấn đấu."
+    },
+    {
+      "id": "F13",
+      "seg_id": "an4.14:1.6",
+      "severity": "LOW",
+      "category": "LEXICAL_NUANCE",
+      "verdict": "ACCEPTED",
+      "reason": "Chấp thuận đổi 'đạt được sự thu thúc' → 'đi vào sự thu thúc' tại cả 1.6 (nhãn căn) và 1.12 (ý căn), sát nghĩa saṁvaraṁ āpajjati (bắt đầu/giữ gìn thực hành thu thúc).",
+      "applied_segs": [
+        "an4.14:1.6",
+        "an4.14:1.12"
+      ],
+      "final_text": "Nếu vì nguyên nhân nào mà khi vị ấy sống không thu thúc nhãn căn, các pháp ác, bất thiện là tham lam và ưu phiền có thể tuôn chảy vào vị ấy, thì vị ấy thực hành để thu thúc nhãn căn ấy, hộ trì nhãn căn, đi vào sự thu thúc nơi nhãn căn. / nếu vì nguyên nhân nào mà khi vị ấy sống không thu thúc ý căn, các pháp ác, bất thiện là tham lam và ưu phiền có thể tuôn chảy vào vị ấy, thì vị ấy thực hành để thu thúc ý căn ấy, hộ trì ý căn, đi vào sự thu thúc nơi ý căn."
+    },
+    {
+      "id": "F14",
+      "seg_id": "an4.14:1.10",
+      "severity": "LOW",
+      "category": "STYLE_REPETITION",
+      "verdict": "ACCEPTED",
+      "reason": "Chấp thuận rút gọn 'khi thân xúc chạm xúc trần …' → 'khi thân chạm xúc trần …' để khử lặp âm 'xúc', vẫn bảo toàn thuật ngữ 'xúc trần' (phoṭṭhabba) và không dùng từ cấm 'cảm xúc'.",
+      "applied_segs": [
+        "an4.14:1.10"
+      ],
+      "final_text": "khi thân chạm xúc trần …"
+    },
+    {
+      "id": "F15",
+      "seg_id": "an4.14:2.5",
+      "severity": "LOW",
+      "category": "NATURALNESS",
+      "verdict": "ACCEPTED",
+      "reason": "Chấp thuận sắp xếp lại trật tự câu thành 'mỗi khi có bất kỳ pháp ác, bất thiện nào sinh khởi, vị ấy đều không chấp nhận, mà từ bỏ…', mượt tự nhiên mà giữ đúng lực phân phối uppannuppanne.",
+      "applied_segs": [
+        "an4.14:2.5"
+      ],
+      "final_text": "mỗi khi có bất kỳ pháp ác, bất thiện nào sinh khởi, vị ấy đều không chấp nhận, mà từ bỏ, xua tan, chấm dứt, làm cho đi đến không hiện hữu."
+    },
+    {
+      "id": "F16",
+      "seg_id": "an4.14:5.4",
+      "severity": "LOW",
+      "category": "REGISTER_AND_TONE",
+      "verdict": "ACCEPTED",
+      "reason": "Chấp thuận nâng ngữ vực 'Bà con Mặt Trời' → 'bậc Quyến thuộc Mặt Trời', trang nghiêm đúng Hiến pháp dịch thuật và khớp tiền lệ TM.",
+      "applied_segs": [
+        "an4.14:5.4"
+      ],
+      "final_text": "Được bậc Quyến thuộc Mặt Trời thuyết giảng;"
+    },
+    {
+      "id": "F17",
+      "seg_id": "an4.14:5.6",
+      "severity": "LOW",
+      "category": "GRAMMAR_MOOD",
+      "verdict": "ACCEPTED",
+      "reason": "Chấp thuận đổi 'Sẽ chứng đạt' → 'Có thể chứng đạt' để phản ánh đúng nguyện cách (optative ngôi 3 số ít) của động từ pāpuṇe.",
+      "applied_segs": [
+        "an4.14:5.6"
+      ],
+      "final_text": "Có thể chứng đạt đoạn tận khổ đau.”"
+    },
+    {
+      "id": "F18",
+      "seg_id": "an4.15:1.7",
+      "severity": "LOW",
+      "category": "STYLE_REPETITION",
+      "verdict": "ACCEPTED",
+      "reason": "Chấp thuận đổi 'quyền lực tối thắng' → 'quyền uy', khử lặp sắc thái 'tối' với 'Tối thượng' và đồng bộ trực tiếp với câu kệ 2.3.",
+      "applied_segs": [
+        "an4.15:1.7"
+      ],
+      "final_text": "Tối thượng trong các vị có quyền uy, này các Tỷ-kheo, tức là—"
+    },
+    {
+      "id": "F19",
+      "seg_id": "an4.16:0.3",
+      "severity": "LOW",
+      "category": "ADDITION_AND_CONSISTENCY",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên tiêu đề khóa config.py 'Kinh Trí Tế Nhị (Sokhummasutta)' (0.3) và giữ nhất quán 'trí tế nhị' trong văn xuôi 1.1–1.15 theo truyền thống Chú giải (ñāṇasokhumma); giữ 'sự tế nhị của sắc' ở kệ 2.1 sát Rūpasokhummataṁ ñatvā. Ghi chú minh bạch nghĩa gốc sokhumma trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "Kinh Trí Tế Nhị (Sokhummasutta)"
+    },
+    {
+      "id": "F20",
+      "seg_id": "an4.16:3.1",
+      "severity": "LOW",
+      "category": "NATURALNESS",
+      "verdict": "ACCEPTED",
+      "reason": "Chấp thuận đổi 'Vị Tỷ-kheo ấy thật thấy chân chánh,' → 'Vị Tỷ-kheo ấy quả là bậc thấy chân chánh,', trôi chảy và tôn lên tiểu từ nhấn mạnh ve cùng danh từ sammaddaso.",
+      "applied_segs": [
+        "an4.16:3.1"
+      ],
+      "final_text": "Vị Tỷ-kheo ấy quả là bậc thấy chân chánh,"
+    },
+    {
+      "id": "F21",
+      "seg_id": "an4.11:0.3",
+      "severity": "INFO",
+      "category": "TERMINOLOGY_NOTE",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên tên phẩm '2. Phẩm Hành (Caravagga)' và tiêu đề 'Kinh Hành (Carasutta)' đã khóa trong config.py; ghi chú rõ trong philological_notes để tránh nhầm với saṅkhāra (hành uẩn) hoặc caṅkama (kinh hành).",
+      "applied_segs": [],
+      "final_text": "Kinh Hành (Carasutta)"
+    },
+    {
+      "id": "F22",
+      "seg_id": "an4.12:8.2",
+      "severity": "INFO",
+      "category": "TERMINOLOGY_NOTE",
+      "verdict": "ACCEPTED",
+      "reason": "Đã đồng bộ sửa an4.12:8.2 (cùng F02) thành 'Và luôn luôn có niệm;', bám sát tuyệt đối sadā sataṁ mà không thêm tiền tố sammā-.",
+      "applied_segs": [
+        "an4.12:8.2"
+      ],
+      "final_text": "Và luôn luôn có niệm;"
+    },
+    {
+      "id": "F23",
+      "seg_id": "an4.13:0.3",
+      "severity": "INFO",
+      "category": "TITLE_NOTE",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên tiêu đề khóa config.py 'Kinh Chánh Cần (Padhānasutta)' phản ánh trọn nội dung cattāri sammappadhānāni; ghi nhận tựa Pāli rút gọn Padhānasutta trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "Kinh Chánh Cần (Padhānasutta)"
+    },
+    {
+      "id": "F24",
+      "seg_id": "an4.14:2.3",
+      "severity": "INFO",
+      "category": "ELLIPSIS_MARKER",
+      "verdict": "ACCEPTED",
+      "reason": "Giữ nguyên quy ước rút gọn '…pe…' → '…' đồng bộ toàn lô (an4.14:1.7–1.10, 2.3–2.4, 3.3–3.7) và thống nhất với các lô đã chốt trước đó (an3_b32 F10).",
+      "applied_segs": [],
+      "final_text": "sân tầm đã sinh …"
+    },
+    {
+      "id": "F25",
+      "seg_id": "an4.14:4.2",
+      "severity": "INFO",
+      "category": "LEXICAL_NOTE",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên 'tưởng xác nứt nẻ' ngắn gọn, chuẩn mực (kế thừa HTMC); ghi nhận sắc thái giải phẫu gốc 'bị xẻ đứt / nứt toác' (vicchiddaka, khớp tiền lệ TM 'nứt toác') trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "Ở đây, này các Tỷ-kheo, vị Tỷ-kheo hộ trì định tướng tốt đẹp đã sinh: tưởng bộ xương, tưởng xác trùng ăn, tưởng xác bầm xanh, tưởng xác nứt nẻ, tưởng xác sưng phồng."
+    },
+    {
+      "id": "F26",
+      "seg_id": "an4.15:0.3",
+      "severity": "INFO",
+      "category": "TERMINOLOGY_NOTE",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên tiêu đề khóa config.py 'Kinh Thi Thiết (Paññattisutta)' và thuật ngữ truyền thống 'thi thiết tối thượng' ở 1.1, 1.10; ghi chú nghĩa hiện đại 'tuyên bố/xác lập tối thượng' trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "Kinh Thi Thiết (Paññattisutta)"
+    },
+    {
+      "id": "F27",
+      "seg_id": "an4.15:1.8",
+      "severity": "INFO",
+      "category": "INTERNAL_CONSISTENCY",
+      "verdict": "ACCEPTED",
+      "reason": "Chấp thuận mở rộng 'Ác ma.' → 'Ma vương Ác ma.', phản ánh đủ hai từ gốc māro pāpimā, nối mạch trực tiếp với 'Ma vương' ở 1.9, 2.3 và khớp tiền lệ TM chiếm ưu thế (32+ lượt).",
+      "applied_segs": [
+        "an4.15:1.8"
+      ],
+      "final_text": "Ma vương Ác ma."
+    },
+    {
+      "id": "F28",
+      "seg_id": "an4.17:1.3",
+      "severity": "INFO",
+      "category": "TERMINOLOGY_NOTE",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên 'Đi theo lối thiên vị vì dục' để đồng bộ 100% 6/6 tiền lệ chandāgatiṁ gacchati đã chốt trong TM; ghi chú phân biệt rõ chanda (thiên ái/ưa thích trong agati) với kāma (dục lạc) và chanda (ý muốn) ở an4.13:1.3.",
+      "applied_segs": [],
+      "final_text": "Đi theo lối thiên vị vì dục, đi theo lối thiên vị vì sân, đi theo lối thiên vị vì si, đi theo lối thiên vị vì sợ hãi—"
+    },
+    {
+      "id": "F29",
+      "seg_id": "an4.17:2.4",
+      "severity": "INFO",
+      "category": "LEXICAL_NOTE",
+      "verdict": "ACCEPTED",
+      "reason": "Xác nhận giữ nguyên 'Như vầng trăng trong tuần trăng khuyết.”', tự nhiên, chuẩn xác về văn học lẫn nghĩa gốc kāḷapakkheva candimā.",
+      "applied_segs": [],
+      "final_text": "Như vầng trăng trong tuần trăng khuyết.”"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "an4.11:1.1–8.3",
+      "term": "cepi / anātāpī anottāpī / satataṁ samitaṁ / evaṁbhūto",
+      "note": "Triển khai đầy đủ cả 4 oai nghi (đi, đứng, ngồi, nằm khi còn thức) ở chiều tiêu cực lẫn tích cực theo nguyên bản Mahāsaṅgīti (bản HTMC lược bằng '…'). T2 làm rõ lực nhượng bộ cepi ('ngay cả khi') và khử lặp 'nếu … nếu …' (F04), đổi 'liên tục thường hằng' → 'thường xuyên và liên tục' cho cặp đồng nghĩa satataṁ samitaṁ (F05), đồng thời giữ 'không biết sợ tội lỗi' tách bạch ottappa với hiri (tàm/xấu hổ)."
+    },
+    {
+      "seg_id": "an4.11:9.4–11.6",
+      "term": "pāpakaṁ gehanissitaṁ / kummaggappaṭipanno / mohaneyyesu / vitakkūpasame",
+      "note": "Đổi 'Bất thiện, hệ lụy đến đời sống tại gia.' → 'Xấu ác, gắn liền với đời sống tại gia.' (F06) để tách pāpaka khỏi akusala và tránh nặng nghĩa từ 'hệ lụy'. Sửa lỗi HTMC 'ác đạo' (dễ nhầm duggati) thành 'đường tà' (kummagga), phục hồi tân ngữ số nhiều 'mohaneyyesu', giữ trật tự MS 'caraṁ vā tiṭṭhaṁ vā' ở 11.1 (lưu ý bản Sujato đảo thành 'standing or walking'), và chuẩn hóa 'Bồ-đề'."
+    },
+    {
+      "seg_id": "an4.12:0.3, 1.1–1.2",
+      "term": "Sīlasutta / sampanna / pātimokkhasaṁvarasaṁvutā / viharataṁ",
+      "note": "Sửa tiêu đề HTMC trùng 'Chế Ngự' với an4.14 thành tiêu đề khóa config.py 'Kinh Giới (Sīlasutta)' và chuẩn hóa dấu phụ MS 'Pātimokkha'. Thống nhất sampanna thành 'đầy đủ' (bỏ Hán-Việt 'cụ túc'), đồng bộ saṁvara thành 'thu thúc' như an4.14 (F07), và bỏ 'đã' để phản ánh đúng hiện tại phân từ tiếp diễn viharataṁ, sikkhataṁ (F08)."
+    },
+    {
+      "seg_id": "an4.12:2.1–5.1",
+      "term": "abhijjhābyāpādo vigato hoti / asallīnaṁ / asammuṭṭhā / asāraddho",
+      "note": "Sửa lỗi giáo lý nghiêm trọng trong HTMC vốn ghi 'tham, sân, si': MS chỉ có hai triền cái đầu abhijjhābyāpādo (tham và sân), không có si (moha); giữ nguyên dấu lược '…' của MS. T2 đổi 'đã tiêu trừ' → 'đã không còn' (nội động từ vigato hoti, khớp TM), 'không thụ động' → 'không trì trệ' (asallīnaṁ = không chùng xuống/trì trệ; F01), và 'không thất niệm' → 'không quên lãng' (asammuṭṭhā, tránh lặp 'niệm', khớp TM; F09)."
+    },
+    {
+      "seg_id": "an4.12:6.2–8.4",
+      "term": "acche / yāvatājagatogati / samavekkhitā / cetosamathasāmīciṁ / sadā sataṁ",
+      "note": "Cảnh báo lỗi tra cứu từ điển máy ở dict_lookup.json gán nhầm 'acche -> accha (clear/bear)': thực tế acche là dạng thi ca của √ās ('ngồi'). Sửa HTMC hiểu nhầm jagatogati thành 'sanh thú' (và khử 'sanh'). Sửa cú pháp 7.3–7.4 để hai sở hữu cách dhammānaṁ, khandhānaṁ cùng bổ nghĩa udayabbayaṁ (F10), đổi sāmīciṁ thành 'pháp hành đúng đắn' nối liền đối cách sikkhamānaṁ … bhikkhuṁ tathāvidhaṁ (F02), bỏ 'chánh' ngoài nguyên văn ở sadā sataṁ (F22), và lược 'là thế' dư ở 8.4 (F11)."
+    },
+    {
+      "seg_id": "an4.13:0.3, 1.3–2.4",
+      "term": "Padhānasutta / asammosāya / vepullāya / asitā / tusitā / anejā",
+      "note": "Giữ tiêu đề khóa config.py 'Kinh Chánh Cần (Padhānasutta)' dù tựa Pāli rút gọn không có tiền tố sammā- (bác F23). Phục hồi đủ 5 động từ phấn đấu kể cả padahati và đổi 'không quên mất, tăng trưởng, quảng đại' → 'không mai một, tăng trưởng, dồi dào' (F12). Cảnh báo dict_lookup.json gán nhầm 'asitā -> asita (sickle/eating)': đúng là a + sita ('không chấp trước'). Khôi phục anejā ('bất động') và sửa lỗi HTMC 'ly dục vọng' (gốc là tusitā = an vui)."
+    },
+    {
+      "seg_id": "an4.14:1.6–5.6",
+      "term": "saṁvaraṁ āpajjati / uppannuppanne / bhaddakaṁ samādhinimittaṁ / vicchiddaka / ādiccabandhu / pāpuṇe",
+      "note": "Đổi 'đạt được sự thu thúc' → 'đi vào sự thu thúc' (F13), khử lặp âm 'xúc chạm xúc trần' → 'chạm xúc trần' (F14), trau chuốt câu phân phối uppannuppanne (F15), và giữ quy ước '…pe…' → '…' (F24). Lược tướng thứ 6 (vipubbaka) do HTMC tự thêm ngoài MS (chỉ có 5 tưởng tử thi); sửa 'hiền thiện' → 'tốt đẹp' cho bhaddakaṁ khớp TM (F03); ghi nhận vicchiddaka mang sắc thái 'bị xẻ đứt/nứt toác' (bác F25). Nâng ngữ vực 'bậc Quyến thuộc Mặt Trời' (F16) và sửa nguyện cách optative pāpuṇe ('Có thể chứng đạt', bác bỏ chú giải sai 'aorist pāpuṇi' trong dict_lookup.json; F17)."
+    },
+    {
+      "seg_id": "an4.15:0.3, 1.3–2.4",
+      "term": "Paññattisutta / attabhāvīnaṁ / ādhipateyyānaṁ / māro pāpimā / jalaṁ",
+      "note": "Giữ tiêu đề khóa config.py 'Kinh Thi Thiết (Paññattisutta)' (ghi nhận nghĩa tuyên bố/xác lập tối thượng; bác F26). Chuẩn hóa dấu phụ MS 'Rāhu', 'Mandhātā' và giữ đúng 3 dấu '—' theo MS; đổi 'quyền lực tối thắng' → 'quyền uy' (F18) và 'Ác ma.' → 'Ma vương Ác ma.' phản ánh đủ māro pāpimā khớp 32+ lượt TM (F27). Cảnh báo dict_lookup.json gán nhầm 'jalaṁ -> jala (water)': đúng là phân từ hiện tại của jalati ('chói sáng'). Phân biệt rạch ròi tathāgato ('Như Lai') ở 1.9 và buddho ('Đức Phật') ở 3.4."
+    },
+    {
+      "seg_id": "an4.16:0.3, 1.1–3.1",
+      "term": "sokhumma / parato / dukkhato / sammaddaso",
+      "note": "Giữ tiêu đề khóa config.py 'Kinh Trí Tế Nhị (Sokhummasutta)' và nhất quán 'trí tế nhị' ở 1.1–1.15 theo Chú giải (ñāṇasokhumma), đồng thời lưu ý danh từ gốc sokhumma không chứa yếu tố ñāṇa/paññā và được dịch sát nghĩa 'sự tế nhị của sắc' ở kệ 2.1 (bác F19). Khôi phục trọn vẹn mục tưởng (1.9–1.11) bị HTMC lược; sửa lỗi giáo lý HTMC 'biến khác / Là không' thành 'xa lạ / Là khổ đau' (parato, dukkhato — cảnh báo dict_lookup.json gán nhầm dukkhato → dukkhatā). Sửa 3.1 thành 'Vị Tỷ-kheo ấy quả là bậc thấy chân chánh,' (F20)."
+    },
+    {
+      "seg_id": "an4.17:0.3–2.4; Caravagga",
+      "term": "Carasutta / agati / chandāgati / kāḷapakkheva candimā",
+      "note": "Giữ nguyên tên phẩm '2. Phẩm Hành (Caravagga)' và kinh 'Kinh Hành (Carasutta)' khóa trong config.py (phân biệt cara = vận hành cả 4 oai nghi với saṅkhāra và caṅkama; bác F21). Sửa lỗi giáo lý HTMC nhầm agati ('lối đi thiên vị') thành 'sanh thú' (gati). Giữ 'vì dục' khớp 6/6 tiền lệ TM chandāgatiṁ gacchati nhưng phân biệt rõ chanda (thiên ái/ưa thích trong agati) với kāma (dục lạc) và chanda (ý muốn) ở an4.13:1.3 (bác F28). Bảo toàn khác biệt trật tự MS giữa văn xuôi 1.3 (dục, sân, si, sợ hãi) và kệ 2.1 (dục, sân, sợ hãi, si); giữ 'tuần trăng khuyết' (F29)."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an4.11:1.1–8.3",
+      "update": "Đổi cấu trúc 'nếu … nếu …' → 'ngay cả khi … và/nhưng vị Tỷ-kheo ấy …' (F04 ACCEPTED) và 'liên tục thường hằng' → 'thường xuyên và liên tục' (F05 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.11:9.4",
+      "update": "Đổi 'Bất thiện, hệ lụy đến đời sống tại gia.' → 'Xấu ác, gắn liền với đời sống tại gia.' (F06 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.12:1.1–1.2",
+      "update": "Thống nhất 'cụ túc' → 'đầy đủ', 'chế ngự với sự phòng hộ' → 'thu thúc với sự phòng hộ' (F07 ACCEPTED), và bỏ 'đã' trước phân từ hiện tại ở 1.2 (F08 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.12:2.1–5.1",
+      "update": "Đổi 'đã tiêu trừ' → 'đã không còn', 'không thụ động' → 'không trì trệ' (F01 ACCEPTED), 'không thất niệm' → 'không quên lãng' (F09 ACCEPTED), và 'liên tục thường hằng' → 'thường xuyên và liên tục' (F05 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.12:7.3–8.4",
+      "update": "Sửa cú pháp 7.3–7.4 bỏ 'Thấy' dư (F10 ACCEPTED); đổi 8.1–8.2 thành 'Học tập pháp hành đúng đắn đưa đến an tịnh tâm, / Và luôn luôn có niệm;' (F02, F22 ACCEPTED); bỏ 'là thế' dư ở 8.4 (F11 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.13:1.6",
+      "update": "Đổi 'không quên mất, tăng trưởng, quảng đại,' → 'không mai một, tăng trưởng, dồi dào,' (F12 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.14:1.6, 1.10, 1.12, 2.5",
+      "update": "Đổi 'đạt được sự thu thúc' → 'đi vào sự thu thúc' ở 1.6, 1.12 (F13 ACCEPTED); 'xúc chạm xúc trần' → 'chạm xúc trần' ở 1.10 (F14 ACCEPTED); trau chuốt câu phân phối uppannuppanne ở 2.5 (F15 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.14:4.2, 5.4, 5.6",
+      "update": "Đổi 'định tướng hiền thiện đã sinh' → 'định tướng tốt đẹp đã sinh' (F03 ACCEPTED); 'Bà con Mặt Trời' → 'bậc Quyến thuộc Mặt Trời' (F16 ACCEPTED); 'Sẽ chứng đạt' → 'Có thể chứng đạt' theo nguyện cách pāpuṇe (F17 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.15:1.7–1.8",
+      "update": "Đổi 'quyền lực tối thắng' → 'quyền uy' (F18 ACCEPTED) và 'Ác ma.' → 'Ma vương Ác ma.' (F27 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.16:3.1",
+      "update": "Đổi 'Vị Tỷ-kheo ấy thật thấy chân chánh,' → 'Vị Tỷ-kheo ấy quả là bậc thấy chân chánh,' (F20 ACCEPTED)."
+    }
+  ]
+}

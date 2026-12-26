@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iti 56 — Kinh Ba Lậu Hoặc Thứ Nhất (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Iti 56 · Kinh Ba Lậu Hoặc Thứ Nhất</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti55_Song_Ngu_Pali_Viet.html">&larr; Iti 55</a> · <a class="nav-link" href="iti57_Song_Ngu_Pali_Viet.html">Iti 57 &rarr;</a></div>
+    <h1 class="doc-title">Iti 56 — Kinh Ba Lậu Hoặc Thứ Nhất</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Paṭhamaāsavasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Phật Thuyết Như Vậy (Itivuttaka) — Chương Ba Pháp (Tikanipāta) — Phẩm Thứ Nhất (Paṭhamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 21 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-iti56:0.1"><div class="vi-line"><span class="seg-id">iti56:0.1</span> Kinh Phật Thuyết Như Vậy 56</div><div class="pali-line">Itivuttaka 56</div></div><div class="seg seg-para" id="seg-iti56:0.2"><div class="vi-line"><span class="seg-id">iti56:0.2</span> Chương Ba Pháp</div><div class="pali-line">Tikanipāta</div></div><div class="seg seg-para" id="seg-iti56:0.3"><div class="vi-line"><span class="seg-id">iti56:0.3</span> Phẩm Thứ Nhất</div><div class="pali-line">Paṭhamavagga</div></div><div class="seg seg-h1" id="seg-iti56:0.4"><div class="vi-line"><span class="seg-id">iti56:0.4</span> Kinh Ba Lậu Hoặc Thứ Nhất</div><div class="pali-line">Paṭhamaāsavasutta</div></div><div class="seg seg-para" id="seg-iti56:1.1"><div class="vi-line"><span class="seg-id">iti56:1.1</span> Điều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, tôi đã nghe như vậy:</div><div class="pali-line">Vuttañhetaṁ bhagavatā vuttamarahatāti me sutaṁ:</div></div><div class="seg seg-para" id="seg-iti56:2.1"><div class="vi-line"><span class="seg-id">iti56:2.1</span> “Này các Tỷ-kheo, có ba lậu hoặc này.</div><div class="pali-line">“Tayome, bhikkhave, āsavā.</div></div><div class="seg seg-para" id="seg-iti56:2.2"><div class="vi-line"><span class="seg-id">iti56:2.2</span> Thế nào là ba?</div><div class="pali-line">Katame tayo?</div></div><div class="seg seg-para" id="seg-iti56:2.3"><div class="vi-line"><span class="seg-id">iti56:2.3</span> Dục lậu, hữu lậu, vô minh lậu.</div><div class="pali-line">Kāmāsavo, bhavāsavo, avijjāsavo—</div></div><div class="seg seg-para" id="seg-iti56:2.4"><div class="vi-line"><span class="seg-id">iti56:2.4</span> Này các Tỷ-kheo, đây là ba lậu hoặc.”</div><div class="pali-line">ime kho, bhikkhave, tayo āsavā”ti.</div></div><div class="seg seg-para" id="seg-iti56:2.5"><div class="vi-line"><span class="seg-id">iti56:2.5</span> Thế Tôn đã nói lên ý nghĩa này.</div><div class="pali-line">Etamatthaṁ bhagavā avoca.</div></div><div class="seg seg-para" id="seg-iti56:2.6"><div class="vi-line"><span class="seg-id">iti56:2.6</span> Tại đây, điều này được nói đến như sau:</div><div class="pali-line">Tatthetaṁ iti vuccati:</div></div><div class="seg seg-verse" id="seg-iti56:3.1"><div class="vi-line"><span class="seg-id">iti56:3.1</span> “Định tĩnh và tỉnh giác,</div><div class="pali-line">“Samāhito sampajāno,</div></div><div class="seg seg-verse" id="seg-iti56:3.2"><div class="vi-line"><span class="seg-id">iti56:3.2</span> Chánh niệm, đệ tử Phật;</div><div class="pali-line">sato buddhassa sāvako;</div></div><div class="seg seg-verse" id="seg-iti56:3.3"><div class="vi-line"><span class="seg-id">iti56:3.3</span> Tuệ tri các lậu hoặc,</div><div class="pali-line">Āsave ca pajānāti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti56:3.4"><div class="vi-line"><span class="seg-id">iti56:3.4</span> Cùng nguồn sinh lậu hoặc.</div><div class="pali-line">āsavānañca sambhavaṁ.</div></div><div class="seg seg-verse" id="seg-iti56:4.1"><div class="vi-line"><span class="seg-id">iti56:4.1</span> Và nơi chúng đoạn diệt,</div><div class="pali-line">Yattha cetā nirujjhanti,</div><div class="diff-note"><strong>Đối chiếu (iti56:4.1):</strong> Đối chiếu HT. Thích Minh Châu: Ở đây tâm được diệt, — Hiệu đính lỗi đọc nhầm &#x27;cetā&#x27; (ca + etā = và các lậu hoặc ấy) thành &#x27;tâm&#x27;, đồng bộ tuyệt đối công thức kệ với Iti 52 và Iti 54.</div></div><div class="seg seg-verse" id="seg-iti56:4.2"><div class="vi-line"><span class="seg-id">iti56:4.2</span> Cùng đường đưa đến đoạn tận;</div><div class="pali-line">maggañca khayagāminaṁ;</div></div><div class="seg seg-verse" id="seg-iti56:4.3"><div class="vi-line"><span class="seg-id">iti56:4.3</span> Tỷ-kheo nhờ lậu hoặc đoạn tận,</div><div class="pali-line">Āsavānaṁ khayā bhikkhu,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti56:4.4"><div class="vi-line"><span class="seg-id">iti56:4.4</span> Hết đói khát, hoàn toàn tịch diệt.”</div><div class="pali-line">nicchāto parinibbuto”ti.</div></div><div class="seg seg-para" id="seg-iti56:5.1"><div class="vi-line"><span class="seg-id">iti56:5.1</span> Ý nghĩa này cũng được Thế Tôn nói đến, tôi đã nghe như vậy.</div><div class="pali-line">Ayampi attho vutto bhagavatā, iti me sutanti.</div></div><div class="seg seg-para" id="seg-iti56:5.2"><div class="vi-line"><span class="seg-id">iti56:5.2</span> Bài thứ bảy.</div><div class="pali-line">Sattamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti55_Song_Ngu_Pali_Viet.html">&larr; Iti 55</a> · <a class="nav-link" href="iti57_Song_Ngu_Pali_Viet.html">Iti 57 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>Kinh 56. Phật Thuyết Như Vậy (56) — Paṭhamaāsavasutta</h2><p>- **Mã kinh:** `ITI 56` (*Paṭhamaāsavasutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Phật Thuyết Như Vậy (Itivuttaka)<br>- **Phẩm / Chương:** Chương Ba - Ba Pháp · Phẩm I<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [ITI 56 — *Paṭhamaāsavasutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/04_Kinh_Phat_Thuyet_Nhu_Vay_iti/iti56_Pathamaasavasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/iti56](https://suttacentral.net/iti56)</p><p>---</p><p>Ðiều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, và tôi đã được nghe:</p><p>Này các Tỷ-kheo, có ba lậu hoặc này. Thế nào là ba? Dục lậu, hữu lậu, vô minh lậu. Này các Tỷ-kheo, có ba lậu hoặc này.</p><p>Thế Tôn đã nói lên ý nghĩa này. Ở đây, điều này được nói đến.</p><p>&gt; Ðịnh tĩnh và tỉnh giác<br>&gt; Chánh niệm đệ tử Phật,<br>&gt; Quán tri các lậu hoặc,<br>&gt; Và hiện hữu lậu hoặc,<br>&gt; Ở đây tâm được diệt,<br>&gt; Và con đường đến diệt,<br>&gt; Tỷ-kheo đã diệt tận,<br>&gt; Các loại lậu hoặc ấy,<br>&gt; Không còn có ước muốn,<br>&gt; Ðược lắng dịu, tịch tịnh.</p><p>Ý nghĩa này được Thế Tôn nói đến và tôi đã được nghe.</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb14-ptnv2.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb14-ptnv2.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

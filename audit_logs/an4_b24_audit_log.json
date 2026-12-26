@@ -1,0 +1,362 @@
+{
+  "batch_id": "an4_b24",
+  "phase": "phase5_06",
+  "sutta_range": "an4.131–an4.140",
+  "sutta_titles": [
+    "an4.131: Kinh Kiết Sử (Saṁyojanasutta)",
+    "an4.132: Kinh Biện Tài (Paṭibhānasutta)",
+    "an4.133: Kinh Nhanh Trí (Ugghaṭitaññūsutta)",
+    "an4.134: Kinh Quả Của Nỗ Lực (Uṭṭhānaphalasutta)",
+    "an4.135: Kinh Có Lỗi (Sāvajjasutta)",
+    "an4.136: Kinh Giới Thứ Nhất (Paṭhamasīlasutta)",
+    "an4.137: Kinh Giới Thứ Hai (Dutiyasīlasutta)",
+    "an4.138: Kinh Viễn Ly (Nikaṭṭhasutta)",
+    "an4.139: Kinh Người Thuyết Pháp (Dhammakathikasutta)",
+    "an4.140: Kinh Người Tranh Biện (Vādīsutta)"
+  ],
+  "segment_count": 163,
+  "final_sha256": "28c30d3c70f6d31b0cb5ddcd981d6968be21936ef76ec7faf7a34ed0d4a7ea49",
+  "r1_summary": {
+    "total_findings": 11,
+    "by_severity": {
+      "HIGH": 1,
+      "MEDIUM": 0,
+      "LOW": 4,
+      "INFO": 6
+    },
+    "critical_focus": "1 lỗi HIGH dịch sai tiêu đề an4.138:0.3 Nikaṭṭhasutta (R1-01); 4 mục LOW (sahita/asahita an4.139:1.3 R1-02, phủ định kép an4.132:1.6 R1-03, viết hoa danh hiệu Thánh an4.131 R1-04, khẩu ngữ xảy ra chuyện an4.140:1.8 R1-05); 6 mục INFO (R1-06..R1-11)."
+  },
+  "t2_summary": {
+    "verdict_counts": {
+      "ACCEPTED": 8,
+      "MODIFIED": 2,
+      "REJECTED": 1
+    },
+    "edited_segments_count": 23,
+    "edited_segments": [
+      "an4.131:5.2",
+      "an4.131:7.2",
+      "an4.132:1.6",
+      "an4.138:0.3",
+      "an4.138:1.5",
+      "an4.138:2.2",
+      "an4.138:3.2",
+      "an4.138:4.1",
+      "an4.138:4.2",
+      "an4.138:4.4",
+      "an4.138:5.2",
+      "an4.139:1.3",
+      "an4.139:1.5",
+      "an4.139:2.1",
+      "an4.139:2.3",
+      "an4.139:3.1",
+      "an4.139:3.3",
+      "an4.139:4.1",
+      "an4.139:4.3",
+      "an4.139:4.4",
+      "an4.140:1.6",
+      "an4.140:1.7",
+      "an4.140:1.8"
+    ],
+    "philological_notes_count": 9,
+    "quote_balance": {
+      "double": "10/10",
+      "single": "0/0",
+      "nesting_errors": 0,
+      "by_sutta": {
+        "an4.131": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.132": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.133": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.134": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.135": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.136": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.137": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.138": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.139": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.140": {
+          "double": "1/1",
+          "single": "0/0"
+        }
+      }
+    },
+    "hygiene_clean": true,
+    "em_dash_balance": "3/3",
+    "em_dash_note": "Bảo toàn đúng 3/3 dấu gạch ngang dài (—) theo nguyên bản Pāli MS tại an4.132:1.6, an4.133:1.3, an4.134:1.6.",
+    "ms_variants_locked": [
+      "Puggalavagga",
+      "Saṁyojanasutta",
+      "Paṭibhānasutta",
+      "Ugghaṭitaññūsutta",
+      "Uṭṭhānaphalasutta",
+      "Sāvajjasutta",
+      "Paṭhamasīlasutta",
+      "Dutiyasīlasutta",
+      "Nikaṭṭhasutta",
+      "Dhammakathikasutta",
+      "Vādīsutta",
+      "Akaniṭṭha"
+    ]
+  },
+  "known_gate_false_positives": [],
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "seg_id": "an4.138:0.3",
+      "severity": "HIGH",
+      "category": "title_mistranslation",
+      "verdict": "ACCEPTED",
+      "reason": "Sửa tiêu đề dịch sai từ “Kinh Gần Gũi Và Xa Lìa” thành “Kinh Viễn Ly” theo đúng nguyên bản đơn từ Nikaṭṭhasutta, khớp 100% với thân kinh (an4.138:1.3–5.4 đều dịch nikaṭṭha là “viễn ly”), kệ Uddāna (an4.140:2.4: “Viễn Ly”), và bản config.py đã được điều phối viên cập nhật.",
+      "applied_segs": [
+        "an4.138:0.3"
+      ],
+      "final_text": "Kinh Viễn Ly"
+    },
+    {
+      "id": "R1-02",
+      "seg_id": "an4.139:1.3",
+      "severity": "LOW",
+      "category": "lexical_precision",
+      "verdict": "MODIFIED",
+      "reason": "Chấp nhận bỏ cụm “đến vấn đề” (không có trong gốc Pāli sahita/asahita và hơi khẩu ngữ) trên cả 4 đoạn an4.139:1.3, 2.1, 3.1, 4.1. Thay vì để lửng “nói ít và không liên hệ”, bổ sung “nói điều” thành “nói ít và nói điều không liên hệ;” / “nói ít nhưng nói điều liên hệ;” để trọn câu tiếng Việt và đồng bộ 100% với “điều liên hệ và không liên hệ” ở an4.139:1.4, 2.2, 3.2, 4.2, không thêm từ bình giải ngoài gốc.",
+      "applied_segs": [
+        "an4.139:1.3",
+        "an4.139:2.1",
+        "an4.139:3.1",
+        "an4.139:4.1"
+      ],
+      "final_text": "Ở đây, này các Tỷ-kheo, có một người thuyết pháp nói ít và nói điều không liên hệ;"
+    },
+    {
+      "id": "R1-03",
+      "seg_id": "an4.132:1.6",
+      "severity": "LOW",
+      "category": "negation_nuance",
+      "verdict": "ACCEPTED",
+      "reason": "Khôi phục cấu trúc phủ định kép neva ... na ... thành “người không có biện tài thích đáng, cũng không có biện tài lưu loát—”, đối xứng với an4.134:1.6 và loại bỏ cách hiểu nhầm là vẫn có biện tài nhưng kém. Giữ nguyên dấu “—” cuối câu theo đúng Pāli MS.",
+      "applied_segs": [
+        "an4.132:1.6"
+      ],
+      "final_text": "người không có biện tài thích đáng, cũng không có biện tài lưu loát—"
+    },
+    {
+      "id": "R1-04",
+      "seg_id": "an4.131:6.2",
+      "severity": "LOW",
+      "category": "capitalization_consistency",
+      "verdict": "ACCEPTED",
+      "reason": "Thống nhất quy tắc viết hoa danh hiệu các hạng Thánh sau chữ “vị” trên an4.131:5.2, 6.2, 7.2 theo đa số tuyệt đối trong canonical_tm.json: “Nhất lai” (50/58 lượt), “Thượng lưu” (6/7 lượt), “Trung gian” (6/6 lượt), và “Bát-niết-bàn” (33/58 lượt, giữ gạch nối chuẩn). Riêng an4.131:6.2 đã đúng “Thượng lưu” nên chỉ chỉnh 5.2 và 7.2.",
+      "applied_segs": [
+        "an4.131:5.2",
+        "an4.131:7.2"
+      ],
+      "final_text": "Đối với vị Trung gian Bát-niết-bàn."
+    },
+    {
+      "id": "R1-05",
+      "seg_id": "an4.140:1.8",
+      "severity": "LOW",
+      "category": "register_style",
+      "verdict": "ACCEPTED",
+      "reason": "Thay cụm khẩu ngữ “xảy ra chuyện” bằng “để” (“...không có khả năng nào để một người thành tựu bốn vô ngại giải lại bị cạn kiệt về ý nghĩa hay về lời văn.”) đúng văn phong trang nghiêm của Hiến pháp và tiền lệ canonical_tm.json cho mẫu câu aṭṭhānametaṁ ... anavakāso yaṁ.",
+      "applied_segs": [
+        "an4.140:1.8"
+      ],
+      "final_text": "Này các Tỷ-kheo, không có trường hợp nào, không có khả năng nào để một người thành tựu bốn vô ngại giải lại bị cạn kiệt về ý nghĩa hay về lời văn.”"
+    },
+    {
+      "id": "R1-06",
+      "seg_id": "an4.133:0.3",
+      "severity": "INFO",
+      "category": "title_nuance",
+      "verdict": "REJECTED",
+      "reason": "Không chỉnh sửa (applied_segs rỗng): giữ nguyên tiêu đề khóa trong config.py “Kinh Nhanh Trí” đồng bộ với kệ Uddāna an4.140:2.2 (“Nhanh Trí”); nghĩa sát từ nguyên ugghaṭitaññū đã được diễn đạt đầy đủ ngay tại thân kinh an4.133:1.3 (“Người vừa nghe tóm tắt liền hiểu”).",
+      "applied_segs": [],
+      "final_text": "Kinh Nhanh Trí"
+    },
+    {
+      "id": "R1-07",
+      "seg_id": "an4.138:1.5",
+      "severity": "INFO",
+      "category": "conjunction_symmetry",
+      "verdict": "ACCEPTED",
+      "reason": "Bổ sung liên từ “và” tương ứng cặp ca ... ca trong anikaṭṭhakāyo ca anikaṭṭhacitto ca tại an4.138:1.5, 4.1, 4.4 (“thân không viễn ly và tâm không viễn ly”) để đối xứng hoàn toàn với an4.138:1.6, 5.1, 5.4 (“thân viễn ly và tâm viễn ly”).",
+      "applied_segs": [
+        "an4.138:1.5",
+        "an4.138:4.1",
+        "an4.138:4.4"
+      ],
+      "final_text": "thân không viễn ly và tâm không viễn ly;"
+    },
+    {
+      "id": "R1-08",
+      "seg_id": "an4.138:2.2",
+      "severity": "INFO",
+      "category": "lexical_precision",
+      "verdict": "MODIFIED",
+      "reason": "Giữ nguyên động từ “thường lui tới” / “không lui tới” cho paṭisevati (khớp 5/6 tiền lệ canonical_tm.json cho công thức araññavanapatthāni pantāni senāsanāni paṭisevati và đúng nghĩa “frequents”), nhưng sắp lại trật tự arañña–vanapattha từ “chốn hoang dã, rừng sâu” thành “nơi rừng rậm, chốn hoang dã” trên cả 4 đoạn an4.138:2.2, 3.2, 4.2, 5.2.",
+      "applied_segs": [
+        "an4.138:2.2",
+        "an4.138:3.2",
+        "an4.138:4.2",
+        "an4.138:5.2"
+      ],
+      "final_text": "Ở đây, này các Tỷ-kheo, có một hạng người thường lui tới các trú xứ xa vắng nơi rừng rậm, chốn hoang dã."
+    },
+    {
+      "id": "R1-09",
+      "seg_id": "an4.139:4.4",
+      "severity": "INFO",
+      "category": "consistency",
+      "verdict": "ACCEPTED",
+      "reason": "Đồng bộ đại từ cận chỉ ime kho từ “đó là” sang “đây là” tại an4.139:4.4 và an4.140:1.7 để thống nhất 10/10 kinh trong Phẩm 14 (an4.131–138 đều dùng “đây là”).",
+      "applied_segs": [
+        "an4.139:4.4",
+        "an4.140:1.7"
+      ],
+      "final_text": "Này các Tỷ-kheo, đây là bốn hạng người thuyết pháp.”"
+    },
+    {
+      "id": "R1-10",
+      "seg_id": "an4.139:1.5",
+      "severity": "INFO",
+      "category": "particle_nuance",
+      "verdict": "ACCEPTED",
+      "reason": "Làm rõ sắc thái nhấn mạnh của tiểu từ eva trong dhammakathikotveva bằng “kể đúng là người thuyết pháp” trên cả 4 đoạn an4.139:1.5, 2.3, 3.3, 4.3, giữ nguyên tính trung lập cho cả bốn trường hợp hội chúng.",
+      "applied_segs": [
+        "an4.139:1.5",
+        "an4.139:2.3",
+        "an4.139:3.3",
+        "an4.139:4.3"
+      ],
+      "final_text": "Này các Tỷ-kheo, người thuyết pháp như vậy được hội chúng như vậy kể đúng là người thuyết pháp."
+    },
+    {
+      "id": "R1-11",
+      "seg_id": "an4.140:1.6",
+      "severity": "INFO",
+      "category": "punctuation",
+      "verdict": "ACCEPTED",
+      "reason": "Thêm dấu phẩy trước “cũng không” để ngắt rõ hai vế phủ định đối xứng nevatthato no byañjanato, đồng bộ nhịp câu với an4.134:1.6 và an4.140:1.3–1.4.",
+      "applied_segs": [
+        "an4.140:1.6"
+      ],
+      "final_text": "này các Tỷ-kheo, có người tranh biện không bị cạn kiệt về ý nghĩa, cũng không về lời văn."
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "an4.131:0.2–0.3..an4.140:0.2–0.3",
+      "term": "14. Puggalavagga / Nikaṭṭhasutta (config.py)",
+      "note": "Giữ nguyên tiêu đề phẩm :0.2 = “14. Phẩm Hạng Người” và 10 tiêu đề kinh :0.3 đồng bộ config.py; đặc biệt sửa an4.138:0.3 từ “Kinh Gần Gũi Và Xa Lìa” thành “Kinh Viễn Ly” theo đúng đơn từ Nikaṭṭhasutta, thân kinh và kệ Uddāna (R1-01)."
+    },
+    {
+      "seg_id": "an4.131:5.2, 6.2, 7.2, 8.2",
+      "term": "Sakadāgāmissa / Uddhaṁsotassa akaniṭṭhagāmino / Antarāparinibbāyissa / Arahato",
+      "note": "Chuẩn hóa viết hoa sau chữ “vị” khớp đa số canonical_tm.json: “Nhất lai” (50/58), “Thượng lưu” (6/7), “Trung gian Bát-niết-bàn” (6/6 Trung gian; 33/58 Bát-niết-bàn có gạch nối), giữ “cõi Sắc Cứu Kính” cho Akaniṭṭha và “bậc A-la-hán” (R1-04). Bảo toàn đầy đủ các đoạn lặp 5.3, 6.3, 7.3, 8.3 vốn bị lược ở HTMC/EN."
+    },
+    {
+      "seg_id": "an4.132:1.3–1.7",
+      "term": "yuttappaṭibhāno / muttappaṭibhāno / neva ... na ...—",
+      "note": "Thống nhất paṭibhāna là “biện tài” khớp tiêu đề Kinh Biện Tài; sửa an4.132:1.6 sang phủ định kép đầy đủ “người không có biện tài thích đáng, cũng không có biện tài lưu loát—” (R1-03), giữ nguyên dấu “—” và chữ thường “này” ở đầu an4.132:1.7 đúng Pāli MS."
+    },
+    {
+      "seg_id": "an4.133:0.3, 1.3–1.4",
+      "term": "ugghaṭitaññū / vipañcitaññū / neyyo / padaparamo",
+      "note": "Giữ tiêu đề “Kinh Nhanh Trí” khóa theo config.py và Uddāna (R1-06); trong chính văn bảo lưu cách dịch chuẩn bốn hạng căn cơ (“người vừa nghe tóm tắt liền hiểu, người nghe giảng giải chi tiết mới hiểu, người cần được dẫn dắt, người chỉ dừng ở lời chữ—”)."
+    },
+    {
+      "seg_id": "an4.134:1.1–1.7",
+      "term": "uṭṭhānaphalūpajīvī / kammaphalūpajīvī",
+      "note": "Bảo lưu trật tự tứ cú chuẩn Pāli MS (khắc phục lỗi đảo mệnh đề của HTMC ở 1.3–1.4), giữ hô ngữ “Này các Tỷ-kheo” ở 1.1 và dấu “—” nối câu ở 1.6 sang chữ hoa “Này” ở 1.7."
+    },
+    {
+      "seg_id": "an4.135:1.3–5.4; an4.136–an4.137",
+      "term": "sāvajja / anavajja / sīlādhipateyya",
+      "note": "Đồng bộ “có lỗi / không lỗi” khớp Kinh Có Lỗi và bảo toàn trọn vẹn các đoạn tách 3.2–3.4, 4.2–4.4 của an4.135; giữ hiệu đính “tôn trọng ..., lấy ... làm chủ đạo” cho garu / adhipateyya trong an4.137 (tránh lỗi “tốt thượng” ở HTMC)."
+    },
+    {
+      "seg_id": "an4.138:1.5, 2.2, 3.2, 4.1–4.4, 5.2",
+      "term": "anikaṭṭhakāyo ca anikaṭṭhacitto ca / araññavanapatthāni paṭisevati",
+      "note": "Thêm “và” để phục hồi thế đối xứng ca ... ca tại 1.5, 4.1, 4.4 (R1-07). Giữ “lui tới” cho paṭisevati khớp 5/6 tiền lệ TM nhưng sắp lại đúng thứ tự gốc “nơi rừng rậm, chốn hoang dã” cho arañña–vanapattha tại 2.2, 3.2, 4.2, 5.2 (R1-08)."
+    },
+    {
+      "seg_id": "an4.139:1.3–4.4",
+      "term": "sahita / asahita / dhammakathikotveva saṅkhaṁ gacchati / ime kho",
+      "note": "Bỏ cụm khẩu ngữ “đến vấn đề” và thống nhất “nói điều [không] liên hệ” khớp “điều liên hệ và không liên hệ” ở các câu hội chúng (R1-02); làm rõ tiểu từ nhấn mạnh eva thành “kể đúng là người thuyết pháp” (R1-10); đồng bộ “đây là” tại 4.4 (R1-09)."
+    },
+    {
+      "seg_id": "an4.140:1.6–1.8, 1.10, 2.0–2.4",
+      "term": "pariyādānaṁ gacchati / atthato / aṭṭhānametaṁ anavakāso / Uddāna 10 kinh",
+      "note": "Thêm dấu phẩy đối xứng trước “cũng không” ở 1.6 (R1-11), đồng bộ “đây là” ở 1.7 (R1-09), bỏ khẩu ngữ “xảy ra chuyện” sang “để” ở 1.8 (R1-05). Bảo lưu cách hiểu đúng xuất cách atthato = “về ý nghĩa” và trọn vẹn dòng kết Phẩm 14 cùng 4 dòng kệ Uddāna đếm đủ 10 kinh khớp 100% tiêu đề config.py (kể cả “Viễn Ly”)."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an4.131:5.2, 7.2",
+      "update": "Chuẩn hóa viết hoa danh hiệu theo đa số TM: “Nhất Lai” → “Nhất lai”, “Trung gian Bát-Niết-bàn” → “Trung gian Bát-niết-bàn”, đồng bộ với “Thượng lưu” ở 6.2 (R1-04 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.132:1.6",
+      "update": "Sửa phủ định kép thành “người không có biện tài thích đáng, cũng không có biện tài lưu loát—” (R1-03 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.138:0.3",
+      "update": "Sửa tiêu đề từ “Kinh Gần Gũi Và Xa Lìa” → “Kinh Viễn Ly” đồng bộ config.py, thân kinh và kệ Uddāna (R1-01 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.138:1.5, 4.1, 4.4",
+      "update": "Thêm liên từ “và” theo cặp ca ... ca: “thân không viễn ly và tâm không viễn ly” (R1-07 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.138:2.2, 3.2, 4.2, 5.2",
+      "update": "Giữ “thường lui tới / không lui tới” khớp TM và sắp lại trật tự arañña–vanapattha thành “nơi rừng rậm, chốn hoang dã.” (R1-08 MODIFIED)."
+    },
+    {
+      "seg_id": "an4.139:1.3, 2.1, 3.1, 4.1",
+      "update": "Bỏ “đến vấn đề”, sửa thành “nói điều liên hệ” / “nói điều không liên hệ” đồng bộ với 1.4, 2.2, 3.2, 4.2 (R1-02 MODIFIED)."
+    },
+    {
+      "seg_id": "an4.139:1.5, 2.3, 3.3, 4.3",
+      "update": "Làm rõ tiểu từ eva: “kể là người thuyết pháp.” → “kể đúng là người thuyết pháp.” (R1-10 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.139:4.4; an4.140:1.7",
+      "update": "Đồng bộ đại từ cận chỉ ime kho: “đó là” → “đây là” thống nhất 10/10 kinh Phẩm 14 (R1-09 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.140:1.6",
+      "update": "Thêm dấu phẩy trước “cũng không”: “...về ý nghĩa, cũng không về lời văn.” (R1-11 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.140:1.8",
+      "update": "Đổi khẩu ngữ “xảy ra chuyện” → “để” bảo đảm văn phong trang nghiêm (R1-05 ACCEPTED)."
+    }
+  ]
+}

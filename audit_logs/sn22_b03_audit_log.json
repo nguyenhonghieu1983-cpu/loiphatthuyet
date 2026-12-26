@@ -1,0 +1,623 @@
+{
+  "batch_id": "sn22_b03",
+  "role": "T2",
+  "phase": "phase4_09",
+  "uids": [
+    "sn22.7",
+    "sn22.8",
+    "sn22.9",
+    "sn22.10",
+    "sn22.11"
+  ],
+  "summary_counts": {
+    "total_r1": 13,
+    "accepted": 8,
+    "modified": 2,
+    "rejected": 3,
+    "high": 1,
+    "medium": 4,
+    "low": 8,
+    "gate1_warnings_total": 0,
+    "gate1_warnings_explained": 0,
+    "segments_total": 153,
+    "segments_modified": 41,
+    "philological_notes_count": 10,
+    "diff_notes_updates_count": 51
+  },
+  "config_title_sync_recommendations": [
+    {
+      "uid": "sn22.7",
+      "config_line": 4341,
+      "old_title": "Kinh Chấp Thủ Và Xao Động (1)",
+      "new_title": "Kinh Xao Động Do Chấp Thủ"
+    },
+    {
+      "uid": "sn22.8",
+      "config_line": 4342,
+      "old_title": "Kinh Chấp Thủ Và Xao Động (2)",
+      "new_title": "Kinh Xao Động Do Chấp Thủ (2)"
+    },
+    {
+      "uid": "sn22.9",
+      "config_line": 4343,
+      "old_title": "Kinh Ba Thời Là Vô Thường",
+      "new_title": "Kinh Vô Thường Trong Ba Thời"
+    },
+    {
+      "uid": "sn22.10",
+      "config_line": 4344,
+      "old_title": "Kinh Ba Thời Là Khổ",
+      "new_title": "Kinh Khổ Trong Ba Thời"
+    },
+    {
+      "uid": "sn22.11",
+      "config_line": 4345,
+      "old_title": "Kinh Ba Thời Là Vô Ngã",
+      "new_title": "Kinh Vô Ngã Trong Ba Thời"
+    }
+  ],
+  "adjudications": [
+    {
+      "id": "F01",
+      "seg_id": "sn22.7:9.6",
+      "severity": "HIGH",
+      "category": "pali_grammar_absolutive",
+      "decision": "ACCEPTED",
+      "reason": "Trong nguyên bản Mahāsaṅgīti, ‘anupādā aparitassanaṁ’ là 2 từ tách rời: bất biến phân từ phủ định ‘anupādā’ (= anupādāya, không chấp thủ / do không chấp thủ) bổ nghĩa cho danh từ trung tính số ít cách chủ ‘aparitassanaṁ’ (sự không xao động). Bản T1 dịch đẳng lập ‘không chấp thủ và không xao động’ làm sai loại từ và mất quan hệ nhân quả vốn vừa xuất hiện ngay câu trước sn22.7:9.5 (‘anupādāya ca na paritassati’).",
+      "affected_segments": [
+        "sn22.7:9.6"
+      ],
+      "final_vi": "Như vậy, này các Tỷ-kheo, là không xao động do không chấp thủ.”"
+    },
+    {
+      "id": "F02",
+      "seg_id": "sn22.7:0.3",
+      "severity": "MEDIUM",
+      "category": "pali_compound_syntax",
+      "decision": "ACCEPTED",
+      "reason": "Thành tố ‘upādā-’ / ‘anupādā-’ trong ‘upādāparitassanā’ / ‘anupādāaparitassanā’ là dạng rút gọn của bất biến phân từ ‘upādāya’ / ‘anupādāya’, không phải danh từ ‘upādāna’. Đổi nhất loạt từ kiểu ghép đẳng lập sang ‘xao động do chấp thủ’ / ‘không xao động do không chấp thủ’ trên cả 12 đoạn (giữ viết thường ‘và này…’ ở sn22.8:1.4 theo MS), bảo toàn quan hệ nhân quả trong thân kinh SN 22.7. Đề nghị đồng bộ config.py dòng 4341–4342.",
+      "affected_segments": [
+        "sn22.7:0.3",
+        "sn22.7:1.2",
+        "sn22.7:2.1",
+        "sn22.7:5.6",
+        "sn22.7:6.1",
+        "sn22.8:0.3",
+        "sn22.8:1.2",
+        "sn22.8:1.4",
+        "sn22.8:1.14",
+        "sn22.8:2.1",
+        "sn22.8:2.11",
+        "sn22.11:2.4"
+      ],
+      "final_vi": "Kinh Xao Động Do Chấp Thủ"
+    },
+    {
+      "id": "F03",
+      "seg_id": "sn22.9:0.3",
+      "severity": "MEDIUM",
+      "category": "title_semantic_shift",
+      "decision": "ACCEPTED",
+      "reason": "Bỏ hệ từ ‘Là’ để tránh biến ‘Ba Thời’ (kālattaya) thành chủ ngữ của ‘Vô Thường’; nội dung kinh dạy năm uẩn thuộc ba thời là vô thường. Khớp chuẩn ‘Kālattayaaniccasutta’ và đề nghị đồng bộ config.py dòng 4343.",
+      "affected_segments": [
+        "sn22.9:0.3"
+      ],
+      "final_vi": "Kinh Vô Thường Trong Ba Thời"
+    },
+    {
+      "id": "F04",
+      "seg_id": "sn22.10:0.3",
+      "severity": "MEDIUM",
+      "category": "title_semantic_shift",
+      "decision": "ACCEPTED",
+      "reason": "Tương tự F03: bỏ hệ từ ‘Là’ để tránh biến ‘Ba Thời’ thành chủ ngữ của ‘Khổ’; nội dung kinh dạy năm uẩn thuộc ba thời là khổ. Đề nghị đồng bộ config.py dòng 4344.",
+      "affected_segments": [
+        "sn22.10:0.3"
+      ],
+      "final_vi": "Kinh Khổ Trong Ba Thời"
+    },
+    {
+      "id": "F05",
+      "seg_id": "sn22.11:0.3",
+      "severity": "MEDIUM",
+      "category": "title_semantic_shift",
+      "decision": "ACCEPTED",
+      "reason": "Tương tự F03: bỏ hệ từ ‘Là’ để tránh biến ‘Ba Thời’ thành chủ ngữ của ‘Vô Ngã’; nội dung kinh dạy năm uẩn thuộc ba thời là vô ngã. Đề nghị đồng bộ config.py dòng 4345.",
+      "affected_segments": [
+        "sn22.11:0.3"
+      ],
+      "final_vi": "Kinh Vô Ngã Trong Ba Thời"
+    },
+    {
+      "id": "F06",
+      "seg_id": "sn22.7:2.6",
+      "severity": "LOW",
+      "category": "compound_nuance",
+      "decision": "MODIFIED",
+      "reason": "Chấp nhận tách rõ danh từ số nhiều ‘dhammasamuppādā’ thành ‘những sự sinh khởi của các pháp’ (khớp PED và chú giải), bỏ từ chỉ định ‘ấy’ thừa để đồng nhất với đoạn .5 phía trước, và đồng bộ F07 (‘xao động’). Tuy nhiên hiệu chỉnh gợi ý của R1 để tránh lặp chữ ‘sinh’ (‘những sự sinh khởi… phát sinh từ’): dùng cụm xen giữa dấu phẩy ‘, bắt nguồn từ việc xoay chuyển theo sự biến hoại của [uẩn],’ vừa diễn rõ thành tố ‘-jā’ vừa neo chặt phạm vi bổ nghĩa cho cả hai chủ ngữ số nhiều ‘paritassanā’ và ‘dhammasamuppādā’.",
+      "affected_segments": [
+        "sn22.7:2.6",
+        "sn22.7:3.4",
+        "sn22.7:4.5",
+        "sn22.7:5.4",
+        "sn22.7:6.6",
+        "sn22.7:7.4",
+        "sn22.7:8.6",
+        "sn22.7:9.4"
+      ],
+      "final_vi": "Những sự xao động và những sự sinh khởi của các pháp, bắt nguồn từ việc xoay chuyển theo sự biến hoại của sắc, xâm chiếm và trụ lại trong tâm vị ấy."
+    },
+    {
+      "id": "F07",
+      "seg_id": "sn22.7:2.7",
+      "severity": "LOW",
+      "category": "terminology_consistency",
+      "decision": "ACCEPTED",
+      "reason": "Đồng bộ gốc từ ‘paritassanā’ / ‘paritassati’ thành ‘xao động’ xuyên suốt cả 16 đoạn thân kinh (khớp tựa đề, câu mở/đóng SN 22.7–22.8 và tiền lệ snp4.4:4.2), loại bỏ dịch kép ‘lo âu, xao động’ cho một từ Pāli đơn lẻ.",
+      "affected_segments": [
+        "sn22.7:2.6",
+        "sn22.7:2.7",
+        "sn22.7:3.4",
+        "sn22.7:3.5",
+        "sn22.7:4.5",
+        "sn22.7:4.6",
+        "sn22.7:5.4",
+        "sn22.7:5.5",
+        "sn22.7:6.6",
+        "sn22.7:6.7",
+        "sn22.7:7.4",
+        "sn22.7:7.5",
+        "sn22.7:8.6",
+        "sn22.7:8.7",
+        "sn22.7:9.4",
+        "sn22.7:9.5"
+      ],
+      "final_vi": "Do tâm bị xâm chiếm, vị ấy trở nên sợ hãi, phiền muộn, lưu luyến, và do chấp thủ mà xao động."
+    },
+    {
+      "id": "F08",
+      "seg_id": "sn22.7:1.3",
+      "severity": "LOW",
+      "category": "lexical_echo",
+      "decision": "REJECTED",
+      "reason": "Bảo toàn công thức TM đã khóa toàn kho ‘Hãy lắng nghe điều ấy, khéo tác ý, Ta sẽ giảng.”’ (tm_matches.json; đồng bộ sn12.1:1.8, sn12.2:1.3, sn12.3:1.3, sn12.20:1.3, sn12.33:1.3, sn12.34:1.3, sn12.43:1.3). Động từ ‘bhāsissāmi’ (√bhās: nói/giảng thuyết) trong công thức mở bài không gây sai ngữ pháp hay sai nghĩa thực chất; thay đổi cục bộ sẽ phá vỡ nhất quán TM.",
+      "affected_segments": [
+        "sn22.7:1.3"
+      ],
+      "final_vi": "Hãy lắng nghe điều ấy, khéo tác ý, Ta sẽ giảng.”"
+    },
+    {
+      "id": "F09",
+      "seg_id": "sn22.7:2.1",
+      "severity": "LOW",
+      "category": "connective_consistency",
+      "decision": "ACCEPTED",
+      "reason": "Khôi phục liên từ ‘ca’ trong ‘Kathañca’ (sn22.7:2.1 -> ‘“Và này…’) và ‘kathañca’ (sn22.8:1.4 -> ‘và này…’, giữ viết thường đầu đoạn sau ‘…pe…’ của MS) để đối xứng hoàn chỉnh với sn22.7:6.1 và sn22.8:2.1.",
+      "affected_segments": [
+        "sn22.7:2.1",
+        "sn22.8:1.4"
+      ],
+      "final_vi": "“Và này các Tỷ-kheo, thế nào là xao động do chấp thủ?"
+    },
+    {
+      "id": "F10",
+      "seg_id": "sn22.7:0.2",
+      "severity": "LOW",
+      "category": "formatting_gloss",
+      "decision": "REJECTED",
+      "reason": "Bảo toàn quy ước định dạng tiêu đề phẩm (:0.2) thống nhất toàn bộ Saṁyutta Nikāya đã khóa: ‘Phẩm 1: Phẩm Nakulapitā (Nakulapituvagga)’ (khớp sn22.3–22.6, sn13.1–13.11, sn14.1–14.10, và sn21.7–21.12 được khóa tường minh trong sn21_b02_audit_log). Tương tự, giữ ‘(Nakulapituvagga)’ ở sn22.11:1.16 khớp tiền lệ sn21.12:5.8 (‘Thiên thứ hai là Thiên Nhân Duyên (Nidānavagga).’).",
+      "affected_segments": [
+        "sn22.7:0.2",
+        "sn22.8:0.2",
+        "sn22.9:0.2",
+        "sn22.10:0.2",
+        "sn22.11:0.2",
+        "sn22.11:1.16"
+      ],
+      "final_vi": "Phẩm 1: Phẩm Nakulapitā (Nakulapituvagga)"
+    },
+    {
+      "id": "F11",
+      "seg_id": "sn22.9:1.3",
+      "severity": "LOW",
+      "category": "punctuation_vi",
+      "decision": "ACCEPTED",
+      "reason": "Đổi dấu chấm thành dấu chấm hỏi (?) cho cả 7 câu hỏi tu từ ‘ko pana vādo paccuppannassa / paccuppannānaṁ’ (‘còn nói gì đến … hiện tại?’) theo chuẩn dấu câu nghi vấn tiếng Việt hiện đại của Hiến pháp v1.1.0-LOCKED.",
+      "affected_segments": [
+        "sn22.9:1.3",
+        "sn22.9:1.10",
+        "sn22.9:1.15",
+        "sn22.10:1.3",
+        "sn22.10:1.11",
+        "sn22.11:1.3",
+        "sn22.11:1.11"
+      ],
+      "final_vi": "còn nói gì đến sắc hiện tại?"
+    },
+    {
+      "id": "F12",
+      "seg_id": "sn22.11:2.4",
+      "severity": "LOW",
+      "category": "uddana_consistency",
+      "decision": "MODIFIED",
+      "reason": "Chấp nhận yêu cầu thống nhất nguyên tắc đặt tên trong kệ tóm tắt Uddāna, nhưng không chuyển toàn bộ sang từ ghép Pāli như gợi ý của R1; thay vào đó áp dụng quy ước xuyên suốt kho SN (sn1.20:29, sn12.70:30, snp1.12:16) và Hiến pháp ‘Đúng và Quen thuộc’: giữ nguyên tên riêng nhân danh/địa danh Pāli có dấu phụ MS (‘Nakulapitā, Devadaha’, ‘Hāliddikāni’) và dịch nghĩa tất cả tên kinh theo chủ đề sang tiếng Việt khớp sn22.5–22.11 (‘Định và Tĩnh Mặc,’ ở 2.3; ‘hai kinh Xao Động Do Chấp Thủ;’ ở 2.4 kết hợp F02; ‘quá khứ, vị lai và hiện tại,’ ở 2.5 viết thường sau dấu chấm phẩy).",
+      "affected_segments": [
+        "sn22.11:2.3",
+        "sn22.11:2.4",
+        "sn22.11:2.5"
+      ],
+      "final_vi": "hai kinh Xao Động Do Chấp Thủ;"
+    },
+    {
+      "id": "F13",
+      "seg_id": "sn22.11:2.6",
+      "severity": "LOW",
+      "category": "uddana_nuance",
+      "decision": "REJECTED",
+      "reason": "Bảo toàn công thức TM đã khóa ‘nhờ đó mà phẩm này được gọi tên.’ (tm_matches.json; đồng bộ sn1.10:5.6, gần với sn12.50:6.6). Từ nguyên ‘pavuccati’ (pa + √vac, bị động: được gọi / được xướng là) trong kệ tóm tắt mang nghĩa quy nạp bộ bài kinh cấu thành phẩm; không có sai ngữ pháp thực chất. Ghi chú ngữ văn giải thích thêm rằng tên phẩm được đặt theo kinh mở đầu ‘Nakulapituvagga’.",
+      "affected_segments": [
+        "sn22.11:2.6"
+      ],
+      "final_vi": "nhờ đó mà phẩm này được gọi tên."
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "sn22.7:0.3, 1.2, 2.1, 5.6, 6.1, 9.6; sn22.8:0.3, 1.2, 1.4, 1.14, 2.1, 2.11",
+      "note": "Phân định ngữ pháp then chốt của SN 22.7–22.8 (F01, F02, F07): tại sn22.7:9.6, nguyên bản MS tách 2 từ ‘anupādā aparitassanaṁ’ (bất biến phân từ phủ định ‘anupādā’ = ‘anupādāya’ bổ nghĩa cho danh từ trung tính số ít cách chủ ‘aparitassanaṁ’); tương tự trong các từ ghép ‘upādāparitassanā’ / ‘anupādāaparitassanā’, thành tố đầu ‘upādā-’ / ‘anupādā-’ là dạng rút gọn của bất biến phân từ chỉ nguyên nhân (‘do chấp thủ’ / ‘do không chấp thủ’), không phải danh từ đẳng lập ‘upādāna’. Đổi nhất loạt sang ‘xao động do chấp thủ’ / ‘không xao động do không chấp thủ’, thống nhất ‘paritassanā/paritassati’ là ‘xao động’ (tách biệt với ‘upāyāsa’ = ‘não’ ở SN 22.8) và đề nghị đồng bộ config.py dòng 4341–4342."
+    },
+    {
+      "seg_id": "sn22.7:0.2, 1.3, 1.5, 2.5, 5.3; sn22.11:1.16, 2.0, 2.6",
+      "note": "Nguyên tắc bảo toàn TM và quy ước toàn kho (F08, F10, F13): giữ nguyên 6/6 chuỗi khóa trong tm_matches.json gồm ‘Ta sẽ giảng.”’ (sn22.7:1.3, ứng ‘bhāsissāmi’ đồng bộ SN 12), ‘Thế Tôn thuyết giảng như sau:’ (1.5), hai câu thức tùy chuyển (2.5, 5.3), ‘Kệ tóm tắt phẩm này:’ (2.0) và ‘nhờ đó mà phẩm này được gọi tên.’ (2.6, ứng ‘pavuccati’, đồng bộ sn1.10:5.6; lưu ý tên phẩm được lấy từ bài kinh đầu ‘Nakulapituvagga’). Giữ định dạng ‘Phẩm 1: Phẩm Nakulapitā (Nakulapituvagga)’ tại cả 5 khóa :0.2 (khớp sn22.3–6, sn13, sn14, sn21) và dòng kết phẩm 1.16 (khớp sn21.12:5.8)."
+    },
+    {
+      "seg_id": "sn22.7:2.2, 6.2",
+      "note": "Hiệu đính từ nguyên ‘avinīto’ / ‘suvinīto’ (vi + √nī = không được huấn luyện / khéo được huấn luyện, phân biệt với ‘bhāvita’ = ‘tu tập’ trong bản HTMC); khóa thuật ngữ ‘kẻ phàm phu’ (puthujjana) theo Hiến pháp v1.1.0-LOCKED; loại bỏ ký tự Unicode Eth lỗi mã hóa ‘Ð’ (U+00D0) trong ‘Ða văn’ của bản cũ."
+    },
+    {
+      "seg_id": "sn22.7:2.6, 3.4, 4.5, 5.4, 6.6, 7.4, 8.6, 9.4",
+      "note": "Giải phẫu cú pháp câu ‘Tassa rūpavipariṇāmānuparivattijā paritassanā dhammasamuppādā cittaṁ pariyādāya tiṭṭhanti’ (F06 MODIFIED, F07): tách rõ 2 chủ ngữ số nhiều đi kèm động từ ‘tiṭṭhanti’ là ‘những sự xao động’ (paritassanā) và ‘những sự sinh khởi của các pháp’ (dhammasamuppādā, khớp PED ‘an arising of dhammas’). Thành tố ‘-jā’ được diễn bằng cụm xen giữa hai dấu phẩy ‘, bắt nguồn từ việc xoay chuyển theo sự biến hoại của [uẩn],’ vừa tránh lặp chữ ‘sinh’ vừa neo rõ phạm vi bổ nghĩa cho cả hai chủ ngữ, đồng thời lược chữ ‘ấy’ thừa để song song với đoạn .5 và khử hoàn toàn phương ngữ ‘sanh’."
+    },
+    {
+      "seg_id": "sn22.7:2.7, 3.5, 4.6, 5.5, 6.7, 7.5, 8.7, 9.5",
+      "note": "Hiệu đính bộ ba tính từ tâm lý trong HTMC và đồng bộ ‘paritassati’ (F07): ‘uttāsavā’ là ‘sợ hãi’ (loại bỏ ‘khủng bố’ lệch nghĩa hiện đại và xóa chú thích lỗi dấu ‘(uttàsavà)’ ở 3.5), ‘vighātavā’ là ‘phiền muộn’ (tránh ‘chướng ngại’), ‘apekkhavā’ là ‘lưu luyến’ (tạo sợi dây đồng gốc từ trực tiếp với ‘anapekkho’ = ‘không lưu luyến’ ở SN 22.9–22.11), và thống nhất ‘upādāya ca paritassati’ -> ‘và do chấp thủ mà xao động’ (phủ định: ‘và do không chấp thủ nên không xao động’)."
+    },
+    {
+      "seg_id": "sn22.7:2.1, 6.1; sn22.8:1.4, 2.1",
+      "note": "Khôi phục tiểu từ liên kết ‘ca’ trong câu hỏi chuyển ý ‘Kathañca’ / ‘kathañca’ (F09): bổ sung ‘Và’ ở sn22.7:2.1 và ‘và’ ở sn22.8:1.4 (giữ chữ thường vì sn22.8:1.3 kết thúc bằng dấu lược ‘…pe…’ và MS viết thường ‘kathañca’), bảo đảm tính đối xứng tuyệt đối với sn22.7:6.1 và sn22.8:2.1."
+    },
+    {
+      "seg_id": "sn22.7:8.1–8.3",
+      "note": "Bảo toàn cấu trúc bản gốc Mahāsaṅgīti (Bilara): trong chuỗi phủ định hành uẩn (saṅkhārā), MS đặt vế ‘na attani vā saṅkhāre, na saṅkhāresu vā attānaṁ.’ tại 8.2 trước ‘na saṅkhāravantaṁ vā attānaṁ;’ tại 8.3 (đảo trật tự so với 2.3/4.2/6.3). Bản dịch phục hồi đủ 4 vế bị HTMC lược, giữ nguyên khóa 1–1 mà không hoán vị dòng, đồng thời chỉnh dấu câu tiếng Việt (phẩy ở 8.2, chấm kết câu ở 8.3) cho thuận cú pháp."
+    },
+    {
+      "seg_id": "sn22.8:1.3, 1.7, 1.13, 2.4, 2.5–2.7, 2.10",
+      "note": "Trung thực với dị bản Mahāsaṅgīti và chuẩn hóa dấu câu SN 22.8: không thêm câu ‘Bhagavā etadavoca:’ mà HTMC tự chèn tại sn22.8:1.3; giữ quan hệ nhân quả cách tùng ‘-vipariṇāmaññathābhāvā’ và chính tả toàn dân ‘sinh khởi’; sửa lỗi thừa dấu chấm ‘.”.’ cùng ký tự ‘Ð’ ở sn22.8:2.5; cân bằng ngoặc đơn cong ‘…’ tại các đoạn lược 1.8–1.10 và 2.5–2.7 (sn22.8 đạt dq=1/1, sq=10/10)."
+    },
+    {
+      "seg_id": "sn22.9:0.3, 1.3–1.6, 1.10, 1.15; sn22.10:0.3, 1.3, 1.11; sn22.11:0.3, 1.3–1.4, 1.11–1.12",
+      "note": "Sửa nhan đề và khôi phục trọn vẹn nhóm kinh Ba Thời (F03–F05, F11): bỏ hệ từ ‘Là’ trong ba tựa đề ‘Kālattaya-’ để chủ thể ‘vô thường / khổ / vô ngã’ thuộc về năm uẩn chứ không phải ‘ba thời’ (đề nghị đồng bộ config.py dòng 4343–4345); dùng dấu chấm hỏi (?) cho 7 câu hỏi tu từ ‘ko pana vādo…’; phục hồi động từ ‘paṭipanno hoti’ (‘thực hành hướng đến’) và vế ‘Evaṁ passaṁ, bhikkhave,’ bị HTMC lược ở sn22.11:1.4 và 1.12; dịch ‘nibbidāya’ là ‘nhàm chán’ trong sáng."
+    },
+    {
+      "seg_id": "sn22.11:1.15–2.6",
+      "note": "Phục hồi dòng kết kinh (‘Sattamaṁ’..‘Ekādasamaṁ’), dòng kết phẩm (‘Nakulapituvaggo paṭhamo’) và trọn bộ kệ tóm tắt 6 dòng (‘Tassuddānaṁ’) bị HTMC lược bỏ hoàn toàn. Theo phán quyết F12 (MODIFIED), thống nhất quy tắc ‘Đúng và Quen thuộc’ xuyên suốt kho SN: giữ nguyên 3 danh từ riêng nhân danh/địa danh theo dấu phụ MS (‘Nakulapitā’, ‘Devadaha’, ‘Hāliddikāni’) và dịch nghĩa các tên kinh chủ đề sang tiếng Việt khớp sn22.5–22.11 (‘Định và Tĩnh Mặc,’; ‘hai kinh Xao Động Do Chấp Thủ;’; ‘quá khứ, vị lai và hiện tại,’ viết thường nối tiếp dấu chấm phẩy)."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "sn22.7:0.3",
+      "minh_chau": "22.7. Chấp Thủ Và Ưu Não",
+      "new_vi": "Kinh Xao Động Do Chấp Thủ",
+      "reason": "T2 chấp thuận F02: đổi ‘Kinh Chấp Thủ Và Xao Động’ -> ‘Kinh Xao Động Do Chấp Thủ’ (upādā- là bất biến phân từ rút gọn, phân biệt ‘paritassanā’ với ‘upāyāsa’); đề nghị đồng bộ config.py dòng 4341."
+    },
+    {
+      "seg_id": "sn22.7:1.2",
+      "minh_chau": "(đối chiếu từ T1: “Này các Tỷ-kheo, Ta sẽ giảng cho các ông về sự chấp thủ và xao động, cũng như sự không chấp thủ và không xao động.)",
+      "new_vi": "“Này các Tỷ-kheo, Ta sẽ giảng cho các ông về sự xao động do chấp thủ, cũng như sự không xao động do không chấp thủ.",
+      "reason": "T2 chấp thuận F02: phản ánh quan hệ nhân quả của ‘upādāparitassanañca … anupādāaparitassanañca’."
+    },
+    {
+      "seg_id": "sn22.7:2.1",
+      "minh_chau": "(đối chiếu từ T1: “Này các Tỷ-kheo, thế nào là chấp thủ và xao động?)",
+      "new_vi": "“Và này các Tỷ-kheo, thế nào là xao động do chấp thủ?",
+      "reason": "T2 chấp thuận F02 và F09: khôi phục liên từ ‘ca’ (‘Và’) và sửa ‘upādāparitassanā’ -> ‘xao động do chấp thủ’."
+    },
+    {
+      "seg_id": "sn22.7:2.6",
+      "minh_chau": "Các pháp ưu não sanh khởi do thức tùy chuyển theo sự biến hoại của sắc sau khi xâm nhập tâm và an trú.",
+      "new_vi": "Những sự xao động và những sự sinh khởi của các pháp, bắt nguồn từ việc xoay chuyển theo sự biến hoại của sắc, xâm chiếm và trụ lại trong tâm vị ấy.",
+      "reason": "T2 áp dụng F06 (MODIFIED) và F07 (ACCEPTED): tách rõ ‘những sự sinh khởi của các pháp’ (dhammasamuppādā), dùng cụm xen ‘, bắt nguồn từ…,’ tránh lặp chữ ‘sinh’ và bỏ ‘ấy’ thừa, đồng bộ ‘xao động’ (paritassanā)."
+    },
+    {
+      "seg_id": "sn22.7:2.7",
+      "minh_chau": "Do tâm bị xâm chiếm nên khủng bố, chướng ngại, khát vọng được sanh khởi và ưu não.",
+      "new_vi": "Do tâm bị xâm chiếm, vị ấy trở nên sợ hãi, phiền muộn, lưu luyến, và do chấp thủ mà xao động.",
+      "reason": "T2 chấp thuận F07: đồng bộ ‘paritassati’ -> ‘xao động’ (bỏ dịch kép ‘lo âu, xao động’)."
+    },
+    {
+      "seg_id": "sn22.7:3.4",
+      "minh_chau": "(đối chiếu từ T1: Những sự lo âu, xao động và các pháp phát sinh từ việc xoay chuyển theo sự biến hoại của thọ ấy xâm chiếm và trụ lại trong tâm vị ấy.)",
+      "new_vi": "Những sự xao động và những sự sinh khởi của các pháp, bắt nguồn từ việc xoay chuyển theo sự biến hoại của thọ, xâm chiếm và trụ lại trong tâm vị ấy.",
+      "reason": "T2 áp dụng F06 (MODIFIED) và F07 (ACCEPTED): tách rõ ‘những sự sinh khởi của các pháp’ (dhammasamuppādā), dùng cụm xen ‘, bắt nguồn từ…,’ tránh lặp chữ ‘sinh’ và bỏ ‘ấy’ thừa, đồng bộ ‘xao động’ (paritassanā)."
+    },
+    {
+      "seg_id": "sn22.7:3.5",
+      "minh_chau": "(đối chiếu từ T1: Do tâm bị xâm chiếm, vị ấy trở nên sợ hãi, phiền muộn, lưu luyến, và do chấp thủ mà lo âu, xao động.)",
+      "new_vi": "Do tâm bị xâm chiếm, vị ấy trở nên sợ hãi, phiền muộn, lưu luyến, và do chấp thủ mà xao động.",
+      "reason": "T2 chấp thuận F07: đồng bộ ‘paritassati’ -> ‘xao động’ (bỏ dịch kép ‘lo âu, xao động’)."
+    },
+    {
+      "seg_id": "sn22.7:4.5",
+      "minh_chau": "(đối chiếu từ T1: Những sự lo âu, xao động và các pháp phát sinh từ việc xoay chuyển theo sự biến hoại của các hành ấy xâm chiếm và trụ lại trong tâm vị ấy.)",
+      "new_vi": "Những sự xao động và những sự sinh khởi của các pháp, bắt nguồn từ việc xoay chuyển theo sự biến hoại của các hành, xâm chiếm và trụ lại trong tâm vị ấy.",
+      "reason": "T2 áp dụng F06 (MODIFIED) và F07 (ACCEPTED): tách rõ ‘những sự sinh khởi của các pháp’ (dhammasamuppādā), dùng cụm xen ‘, bắt nguồn từ…,’ tránh lặp chữ ‘sinh’ và bỏ ‘ấy’ thừa, đồng bộ ‘xao động’ (paritassanā)."
+    },
+    {
+      "seg_id": "sn22.7:4.6",
+      "minh_chau": "(đối chiếu từ T1: Do tâm bị xâm chiếm, vị ấy trở nên sợ hãi, phiền muộn, lưu luyến, và do chấp thủ mà lo âu, xao động.)",
+      "new_vi": "Do tâm bị xâm chiếm, vị ấy trở nên sợ hãi, phiền muộn, lưu luyến, và do chấp thủ mà xao động.",
+      "reason": "T2 chấp thuận F07: đồng bộ ‘paritassati’ -> ‘xao động’ (bỏ dịch kép ‘lo âu, xao động’)."
+    },
+    {
+      "seg_id": "sn22.7:5.4",
+      "minh_chau": "(đối chiếu từ T1: Những sự lo âu, xao động và các pháp phát sinh từ việc xoay chuyển theo sự biến hoại của thức ấy xâm chiếm và trụ lại trong tâm vị ấy.)",
+      "new_vi": "Những sự xao động và những sự sinh khởi của các pháp, bắt nguồn từ việc xoay chuyển theo sự biến hoại của thức, xâm chiếm và trụ lại trong tâm vị ấy.",
+      "reason": "T2 áp dụng F06 (MODIFIED) và F07 (ACCEPTED): tách rõ ‘những sự sinh khởi của các pháp’ (dhammasamuppādā), dùng cụm xen ‘, bắt nguồn từ…,’ tránh lặp chữ ‘sinh’ và bỏ ‘ấy’ thừa, đồng bộ ‘xao động’ (paritassanā)."
+    },
+    {
+      "seg_id": "sn22.7:5.5",
+      "minh_chau": "(đối chiếu từ T1: Do tâm bị xâm chiếm, vị ấy trở nên sợ hãi, phiền muộn, lưu luyến, và do chấp thủ mà lo âu, xao động.)",
+      "new_vi": "Do tâm bị xâm chiếm, vị ấy trở nên sợ hãi, phiền muộn, lưu luyến, và do chấp thủ mà xao động.",
+      "reason": "T2 chấp thuận F07: đồng bộ ‘paritassati’ -> ‘xao động’ (bỏ dịch kép ‘lo âu, xao động’)."
+    },
+    {
+      "seg_id": "sn22.7:5.6",
+      "minh_chau": "(đối chiếu từ T1: Như vậy, này các Tỷ-kheo, là chấp thủ và xao động.)",
+      "new_vi": "Như vậy, này các Tỷ-kheo, là xao động do chấp thủ.",
+      "reason": "T2 chấp thuận F02: đồng bộ ‘upādāparitassanā’ -> ‘xao động do chấp thủ’."
+    },
+    {
+      "seg_id": "sn22.7:6.1",
+      "minh_chau": "(đối chiếu từ T1: Và này các Tỷ-kheo, thế nào là không chấp thủ và không xao động?)",
+      "new_vi": "Và này các Tỷ-kheo, thế nào là không xao động do không chấp thủ?",
+      "reason": "T2 chấp thuận F02: đồng bộ ‘anupādāaparitassanā’ -> ‘không xao động do không chấp thủ’."
+    },
+    {
+      "seg_id": "sn22.7:6.6",
+      "minh_chau": "(đối chiếu từ T1: Những sự lo âu, xao động và các pháp phát sinh từ việc xoay chuyển theo sự biến hoại của sắc ấy không xâm chiếm và trụ lại trong tâm vị ấy.)",
+      "new_vi": "Những sự xao động và những sự sinh khởi của các pháp, bắt nguồn từ việc xoay chuyển theo sự biến hoại của sắc, không xâm chiếm và trụ lại trong tâm vị ấy.",
+      "reason": "T2 áp dụng F06 (MODIFIED) và F07 (ACCEPTED): tách rõ ‘những sự sinh khởi của các pháp’ (dhammasamuppādā), dùng cụm xen ‘, bắt nguồn từ…,’ tránh lặp chữ ‘sinh’ và bỏ ‘ấy’ thừa, đồng bộ ‘xao động’ (paritassanā)."
+    },
+    {
+      "seg_id": "sn22.7:6.7",
+      "minh_chau": "(đối chiếu từ T1: Do tâm không bị xâm chiếm, vị ấy không sợ hãi, không phiền muộn, không lưu luyến, và do không chấp thủ nên không lo âu, xao động.)",
+      "new_vi": "Do tâm không bị xâm chiếm, vị ấy không sợ hãi, không phiền muộn, không lưu luyến, và do không chấp thủ nên không xao động.",
+      "reason": "T2 chấp thuận F07: đồng bộ ‘paritassati’ -> ‘xao động’ (bỏ dịch kép ‘lo âu, xao động’)."
+    },
+    {
+      "seg_id": "sn22.7:7.4",
+      "minh_chau": "(đối chiếu từ T1: Những sự lo âu, xao động và các pháp phát sinh từ việc xoay chuyển theo sự biến hoại của thọ ấy không xâm chiếm và trụ lại trong tâm vị ấy.)",
+      "new_vi": "Những sự xao động và những sự sinh khởi của các pháp, bắt nguồn từ việc xoay chuyển theo sự biến hoại của thọ, không xâm chiếm và trụ lại trong tâm vị ấy.",
+      "reason": "T2 áp dụng F06 (MODIFIED) và F07 (ACCEPTED): tách rõ ‘những sự sinh khởi của các pháp’ (dhammasamuppādā), dùng cụm xen ‘, bắt nguồn từ…,’ tránh lặp chữ ‘sinh’ và bỏ ‘ấy’ thừa, đồng bộ ‘xao động’ (paritassanā)."
+    },
+    {
+      "seg_id": "sn22.7:7.5",
+      "minh_chau": "(đối chiếu từ T1: Do tâm không bị xâm chiếm, vị ấy không sợ hãi, không phiền muộn, không lưu luyến, và do không chấp thủ nên không lo âu, xao động.)",
+      "new_vi": "Do tâm không bị xâm chiếm, vị ấy không sợ hãi, không phiền muộn, không lưu luyến, và do không chấp thủ nên không xao động.",
+      "reason": "T2 chấp thuận F07: đồng bộ ‘paritassati’ -> ‘xao động’ (bỏ dịch kép ‘lo âu, xao động’)."
+    },
+    {
+      "seg_id": "sn22.7:8.6",
+      "minh_chau": "(đối chiếu từ T1: Những sự lo âu, xao động và các pháp phát sinh từ việc xoay chuyển theo sự biến hoại của các hành ấy không xâm chiếm và trụ lại trong tâm vị ấy.)",
+      "new_vi": "Những sự xao động và những sự sinh khởi của các pháp, bắt nguồn từ việc xoay chuyển theo sự biến hoại của các hành, không xâm chiếm và trụ lại trong tâm vị ấy.",
+      "reason": "T2 áp dụng F06 (MODIFIED) và F07 (ACCEPTED): tách rõ ‘những sự sinh khởi của các pháp’ (dhammasamuppādā), dùng cụm xen ‘, bắt nguồn từ…,’ tránh lặp chữ ‘sinh’ và bỏ ‘ấy’ thừa, đồng bộ ‘xao động’ (paritassanā)."
+    },
+    {
+      "seg_id": "sn22.7:8.7",
+      "minh_chau": "(đối chiếu từ T1: Do tâm không bị xâm chiếm, vị ấy không sợ hãi, không phiền muộn, không lưu luyến, và do không chấp thủ nên không lo âu, xao động.)",
+      "new_vi": "Do tâm không bị xâm chiếm, vị ấy không sợ hãi, không phiền muộn, không lưu luyến, và do không chấp thủ nên không xao động.",
+      "reason": "T2 chấp thuận F07: đồng bộ ‘paritassati’ -> ‘xao động’ (bỏ dịch kép ‘lo âu, xao động’)."
+    },
+    {
+      "seg_id": "sn22.7:9.4",
+      "minh_chau": "(đối chiếu từ T1: Những sự lo âu, xao động và các pháp phát sinh từ việc xoay chuyển theo sự biến hoại của thức ấy không xâm chiếm và trụ lại trong tâm vị ấy.)",
+      "new_vi": "Những sự xao động và những sự sinh khởi của các pháp, bắt nguồn từ việc xoay chuyển theo sự biến hoại của thức, không xâm chiếm và trụ lại trong tâm vị ấy.",
+      "reason": "T2 áp dụng F06 (MODIFIED) và F07 (ACCEPTED): tách rõ ‘những sự sinh khởi của các pháp’ (dhammasamuppādā), dùng cụm xen ‘, bắt nguồn từ…,’ tránh lặp chữ ‘sinh’ và bỏ ‘ấy’ thừa, đồng bộ ‘xao động’ (paritassanā)."
+    },
+    {
+      "seg_id": "sn22.7:9.5",
+      "minh_chau": "(đối chiếu từ T1: Do tâm không bị xâm chiếm, vị ấy không sợ hãi, không phiền muộn, không lưu luyến, và do không chấp thủ nên không lo âu, xao động.)",
+      "new_vi": "Do tâm không bị xâm chiếm, vị ấy không sợ hãi, không phiền muộn, không lưu luyến, và do không chấp thủ nên không xao động.",
+      "reason": "T2 chấp thuận F07: đồng bộ ‘paritassati’ -> ‘xao động’ (bỏ dịch kép ‘lo âu, xao động’)."
+    },
+    {
+      "seg_id": "sn22.7:9.6",
+      "minh_chau": "(đối chiếu từ T1: Như vậy, này các Tỷ-kheo, là không chấp thủ và không xao động.”)",
+      "new_vi": "Như vậy, này các Tỷ-kheo, là không xao động do không chấp thủ.”",
+      "reason": "T2 chấp thuận F01 (HIGH): sửa ‘anupādā aparitassanaṁ’ (2 từ tách rời: bất biến phân từ phủ định + danh từ trung tính) thành ‘không xao động do không chấp thủ’."
+    },
+    {
+      "seg_id": "sn22.8:0.3",
+      "minh_chau": "(đối chiếu từ T1: Kinh Chấp Thủ Và Xao Động (2))",
+      "new_vi": "Kinh Xao Động Do Chấp Thủ (2)",
+      "reason": "T2 chấp thuận F02: đổi ‘Kinh Chấp Thủ Và Xao Động (2)’ -> ‘Kinh Xao Động Do Chấp Thủ (2)’; đề nghị đồng bộ config.py dòng 4342."
+    },
+    {
+      "seg_id": "sn22.8:1.2",
+      "minh_chau": "(đối chiếu từ T1: “Này các Tỷ-kheo, Ta sẽ giảng cho các ông về sự chấp thủ và xao động, cũng như sự không chấp thủ và không xao động.)",
+      "new_vi": "“Này các Tỷ-kheo, Ta sẽ giảng cho các ông về sự xao động do chấp thủ, cũng như sự không xao động do không chấp thủ.",
+      "reason": "T2 chấp thuận F02: đồng bộ ‘upādāparitassanañca … anupādāaparitassanañca’."
+    },
+    {
+      "seg_id": "sn22.8:1.4",
+      "minh_chau": "(đối chiếu từ T1: này các Tỷ-kheo, thế nào là chấp thủ và xao động?)",
+      "new_vi": "và này các Tỷ-kheo, thế nào là xao động do chấp thủ?",
+      "reason": "T2 chấp thuận F02 và F09: khôi phục liên từ ‘ca’ (‘và’, giữ viết thường sau ‘…pe…’ MS) và sửa ‘upādāparitassanā’ -> ‘xao động do chấp thủ’."
+    },
+    {
+      "seg_id": "sn22.8:1.14",
+      "minh_chau": "(đối chiếu từ T1: Như vậy, này các Tỷ-kheo, là chấp thủ và xao động.)",
+      "new_vi": "Như vậy, này các Tỷ-kheo, là xao động do chấp thủ.",
+      "reason": "T2 chấp thuận F02: đồng bộ ‘upādāparitassanā’ -> ‘xao động do chấp thủ’."
+    },
+    {
+      "seg_id": "sn22.8:2.1",
+      "minh_chau": "(đối chiếu từ T1: Và này các Tỷ-kheo, thế nào là không chấp thủ và không xao động?)",
+      "new_vi": "Và này các Tỷ-kheo, thế nào là không xao động do không chấp thủ?",
+      "reason": "T2 chấp thuận F02: đồng bộ ‘anupādāaparitassanā’ -> ‘không xao động do không chấp thủ’."
+    },
+    {
+      "seg_id": "sn22.8:2.11",
+      "minh_chau": "(đối chiếu từ T1: Như vậy, này các Tỷ-kheo, là không chấp thủ và không xao động.”)",
+      "new_vi": "Như vậy, này các Tỷ-kheo, là không xao động do không chấp thủ.”",
+      "reason": "T2 chấp thuận F02: đồng bộ ‘anupādāaparitassanā’ -> ‘không xao động do không chấp thủ’."
+    },
+    {
+      "seg_id": "sn22.9:0.3",
+      "minh_chau": "(đối chiếu từ T1: Kinh Ba Thời Là Vô Thường)",
+      "new_vi": "Kinh Vô Thường Trong Ba Thời",
+      "reason": "T2 chấp thuận F03: bỏ hệ từ ‘Là’, đổi thành ‘Kinh Vô Thường Trong Ba Thời’; đề nghị đồng bộ config.py dòng 4343."
+    },
+    {
+      "seg_id": "sn22.9:1.3",
+      "minh_chau": "(đối chiếu từ T1: còn nói gì đến sắc hiện tại.)",
+      "new_vi": "còn nói gì đến sắc hiện tại?",
+      "reason": "T2 chấp thuận F11: bổ sung dấu chấm hỏi (?) cho câu hỏi tu từ ‘ko pana vādo…’."
+    },
+    {
+      "seg_id": "sn22.9:1.10",
+      "minh_chau": "(đối chiếu từ T1: còn nói gì đến các hành hiện tại.)",
+      "new_vi": "còn nói gì đến các hành hiện tại?",
+      "reason": "T2 chấp thuận F11: bổ sung dấu chấm hỏi (?) cho câu hỏi tu từ ‘ko pana vādo…’."
+    },
+    {
+      "seg_id": "sn22.9:1.15",
+      "minh_chau": "(đối chiếu từ T1: còn nói gì đến thức hiện tại.)",
+      "new_vi": "còn nói gì đến thức hiện tại?",
+      "reason": "T2 chấp thuận F11: bổ sung dấu chấm hỏi (?) cho câu hỏi tu từ ‘ko pana vādo…’."
+    },
+    {
+      "seg_id": "sn22.10:0.3",
+      "minh_chau": "(đối chiếu từ T1: Kinh Ba Thời Là Khổ)",
+      "new_vi": "Kinh Khổ Trong Ba Thời",
+      "reason": "T2 chấp thuận F04: bỏ hệ từ ‘Là’, đổi thành ‘Kinh Khổ Trong Ba Thời’; đề nghị đồng bộ config.py dòng 4344."
+    },
+    {
+      "seg_id": "sn22.10:1.3",
+      "minh_chau": "(đối chiếu từ T1: còn nói gì đến sắc hiện tại.)",
+      "new_vi": "còn nói gì đến sắc hiện tại?",
+      "reason": "T2 chấp thuận F11: bổ sung dấu chấm hỏi (?) cho câu hỏi tu từ ‘ko pana vādo…’."
+    },
+    {
+      "seg_id": "sn22.10:1.11",
+      "minh_chau": "(đối chiếu từ T1: còn nói gì đến thức hiện tại.)",
+      "new_vi": "còn nói gì đến thức hiện tại?",
+      "reason": "T2 chấp thuận F11: bổ sung dấu chấm hỏi (?) cho câu hỏi tu từ ‘ko pana vādo…’."
+    },
+    {
+      "seg_id": "sn22.11:0.3",
+      "minh_chau": "(đối chiếu từ T1: Kinh Ba Thời Là Vô Ngã)",
+      "new_vi": "Kinh Vô Ngã Trong Ba Thời",
+      "reason": "T2 chấp thuận F05: bỏ hệ từ ‘Là’, đổi thành ‘Kinh Vô Ngã Trong Ba Thời’; đề nghị đồng bộ config.py dòng 4345."
+    },
+    {
+      "seg_id": "sn22.11:1.3",
+      "minh_chau": "(đối chiếu từ T1: còn nói gì đến sắc hiện tại.)",
+      "new_vi": "còn nói gì đến sắc hiện tại?",
+      "reason": "T2 chấp thuận F11: bổ sung dấu chấm hỏi (?) cho câu hỏi tu từ ‘ko pana vādo…’."
+    },
+    {
+      "seg_id": "sn22.11:1.11",
+      "minh_chau": "(đối chiếu từ T1: còn nói gì đến thức hiện tại.)",
+      "new_vi": "còn nói gì đến thức hiện tại?",
+      "reason": "T2 chấp thuận F11: bổ sung dấu chấm hỏi (?) cho câu hỏi tu từ ‘ko pana vādo…’."
+    },
+    {
+      "seg_id": "sn22.11:2.3",
+      "minh_chau": "(đối chiếu từ T1: Samādhi và Paṭisallāṇa,)",
+      "new_vi": "Định và Tĩnh Mặc,",
+      "reason": "T2 hiệu chỉnh theo F12 (MODIFIED): dịch tên kinh chủ đề ‘Samādhipaṭisallāṇā’ thành ‘Định và Tĩnh Mặc,’ khớp sn22.5–22.6 và quy ước kệ tóm tắt SN."
+    },
+    {
+      "seg_id": "sn22.11:2.4",
+      "minh_chau": "(đối chiếu từ T1: hai kinh Chấp Thủ Và Xao Động;)",
+      "new_vi": "hai kinh Xao Động Do Chấp Thủ;",
+      "reason": "T2 chấp thuận F02 và F12 (MODIFIED): đồng bộ ‘hai kinh Xao Động Do Chấp Thủ;’ khớp tựa đề sn22.7–22.8."
+    },
+    {
+      "seg_id": "sn22.11:2.5",
+      "minh_chau": "(đối chiếu từ T1: Quá khứ, vị lai và hiện tại,)",
+      "new_vi": "quá khứ, vị lai và hiện tại,",
+      "reason": "T2 hiệu chỉnh theo F12 (MODIFIED): viết thường đầu dòng sau dấu chấm phẩy ‘quá khứ, vị lai và hiện tại,’."
+    },
+    {
+      "seg_id": "sn22.7:1.1",
+      "minh_chau": "Nhân duyên ở *Sāvatthi* …",
+      "new_vi": "Nhân duyên tại Xá-vệ.",
+      "reason": "Chuẩn hóa địa danh theo Hiến pháp v1.1.0-LOCKED (Sāvatthī -> Xá-vệ) và bỏ dấu ba chấm thừa không có trong nguyên bản Mahāsaṅgīti. Áp dụng đồng bộ cho sn22.8–sn22.11."
+    },
+    {
+      "seg_id": "sn22.7:2.2",
+      "minh_chau": "kẻ vô văn phàm phu không thấy rõ các bậc Thánh, không thuần thục pháp các bậc Thánh, không tu tập pháp các bậc Thánh, không thấy rõ các bậc Chân nhân, không thuần thục pháp các bậc Chân nhân, không tu tập pháp các bậc Chân nhân",
+      "new_vi": "Ở đây, này các Tỷ-kheo, kẻ phàm phu vô văn không thấy các bậc Thánh, không thuần thục pháp của các bậc Thánh, không được huấn luyện trong pháp của các bậc Thánh, không thấy các bậc Chân nhân, không thuần thục pháp của các bậc Chân nhân, không được huấn luyện trong pháp của các bậc Chân nhân,",
+      "reason": "Hiệu đính nghĩa từ 'avinīto' (vi + nī = không được huấn luyện/rèn luyện, không phải 'không tu tập' = bhāvita) và thống nhất thuật ngữ khóa 'kẻ phàm phu' (puthujjana). Áp dụng đối xứng cho 'suvinīto' -> 'khéo được huấn luyện' ở sn22.7:6.2."
+    },
+    {
+      "seg_id": "sn22.7:6.2",
+      "minh_chau": "vị Ða văn Thánh đệ tử thấy rõ các bậc Thánh, thuần thục pháp các bậc Thánh, khéo tu tập pháp các bậc Thánh",
+      "new_vi": "Ở đây, này các Tỷ-kheo, vị Thánh đệ tử đa văn thấy các bậc Thánh, thuần thục pháp của các bậc Thánh, khéo được huấn luyện trong pháp của các bậc Thánh, thấy các bậc Chân nhân, thuần thục pháp của các bậc Chân nhân, khéo được huấn luyện trong pháp của các bậc Chân nhân,",
+      "reason": "Loại bỏ ký tự lỗi Unicode ETH 'Ð' (U+00D0), thống nhất văn phong 'vị Thánh đệ tử đa văn' và sửa 'suvinīto' thành 'khéo được huấn luyện' (đối xứng với 'avinīto' ở 2.2)."
+    },
+    {
+      "seg_id": "sn22.7:8.1",
+      "minh_chau": "Không quán các hành như là tự ngã …",
+      "new_vi": "Vị ấy không quán tưởng … không quán các hành là tự ngã, [8.2] không quán các hành ở trong tự ngã, không quán tự ngã ở trong các hành, [8.3] không quán tự ngã có các hành.",
+      "reason": "Phục hồi đủ 4 vế phủ định 1–1 từ Mahāsaṅgīti (từ sn22.7:8.1 đến 8.3; riêng bản gốc MS đảo vị trí câu 'na attani vā saṅkhāre, na saṅkhāresu vā attānaṁ.' lên 8.2 trước 'na saṅkhāravantaṁ vā attānaṁ;' ở 8.3, bản dịch giữ đúng khóa MS mà không hoán vị dòng)."
+    },
+    {
+      "seg_id": "sn22.8:1.3",
+      "minh_chau": "… Thế Tôn nói như sau:",
+      "new_vi": "Hãy lắng nghe điều ấy …",
+      "reason": "Sát nguyên bản Mahāsaṅgīti: sn22.8 không có câu 'Bhagavā etadavoca:' (bản HT. Minh Châu tự bổ sung)."
+    },
+    {
+      "seg_id": "sn22.8:1.7",
+      "minh_chau": "Vị này khi sắc ấy biến hoại, đổi khác, khởi lên sầu, bi, khổ, ưu, não.",
+      "new_vi": "Do sắc ấy biến hoại và đổi khác, sầu, bi, khổ, ưu, não sinh khởi nơi vị ấy.",
+      "reason": "Chuẩn hóa chính tả 'sinh khởi' theo Hiến pháp v1.1.0-LOCKED và dịch sát quan hệ nguyên nhân 'tassa rūpavipariṇāmaññathābhāvā'. Áp dụng đồng bộ cho sn22.8:1.13, 2.4, 2.10."
+    },
+    {
+      "seg_id": "sn22.8:2.5",
+      "minh_chau": "… quán thọ: “Ðây không phải của tôi.”.",
+      "new_vi": "Quán thọ ‘đây không phải của tôi’ …",
+      "reason": "Sửa lỗi đánh máy thừa dấu chấm (.”.), loại bỏ ký tự lỗi 'Ð' (U+00D0), chuẩn hóa ngoặc đơn uốn cong cân bằng và đồng bộ giữa các đoạn 1.8–1.10 và 2.5–2.7."
+    },
+    {
+      "seg_id": "sn22.9:1.4",
+      "minh_chau": "Thấy vậy, này các Tỷ-kheo, bậc Ða văn Thánh đệ tử đối với sắc quá khứ không tiếc nuối (anapekkha), đối với sắc vị lai không hoan hỷ, đối với sắc hiện tại hướng đến yếm ly, ly tham, đoạn diệt.",
+      "new_vi": "Thấy vậy, này các Tỷ-kheo, vị Thánh đệ tử đa văn không lưu luyến đối với sắc quá khứ; [1.5] không hoan hỷ đối với sắc vị lai; [1.6] và thực hành hướng đến nhàm chán, ly tham, đoạn diệt đối với sắc hiện tại.",
+      "reason": "Loại bỏ ký tự lỗi 'Ð' và chú thích Pāli lồng trong chính văn; đồng nhất 'anapekkho' với 'apekkhavā' ('lưu luyến') ở SN 22.7; phục hồi động từ 'paṭipanno hoti' ('thực hành hướng đến') và dùng 'nhàm chán' trong sáng cho 'nibbidāya'. Áp dụng đồng bộ cho SN 22.9–22.11."
+    },
+    {
+      "seg_id": "sn22.11:1.4",
+      "minh_chau": "Vị Ða văn Thánh đệ tử đối với sắc quá khứ không tiếc nuối",
+      "new_vi": "Thấy vậy, này các Tỷ-kheo, vị Thánh đệ tử đa văn không lưu luyến đối với sắc quá khứ;",
+      "reason": "Phục hồi vế 'Evaṁ passaṁ, bhikkhave,' ('Thấy vậy, này các Tỷ-kheo,') bị bản HT. Minh Châu lược sót ở cả sn22.11:1.4 và sn22.11:1.12; loại bỏ ký tự lỗi 'Ð' (U+00D0)."
+    },
+    {
+      "seg_id": "sn22.11:1.15",
+      "minh_chau": "(bản HT. Minh Châu lược toàn bộ dòng kết kinh, kết phẩm và kệ tóm tắt phẩm 1)",
+      "new_vi": "Thứ mười một. [1.16] Phẩm Nakulapitā (Nakulapituvagga) là phẩm thứ nhất. [2.0–2.6] Kệ tóm tắt phẩm này: Nakulapitā, Devadaha, cùng hai kinh Hāliddikāni; Định và Tĩnh Mặc, hai kinh Xao Động Do Chấp Thủ; quá khứ, vị lai và hiện tại, nhờ đó mà phẩm này được gọi tên.",
+      "reason": "T2 cập nhật chuỗi tóm tắt theo F12 (MODIFIED) và F02; giữ nguyên các dòng kết kinh, kết phẩm và TM 2.0/2.6."
+    }
+  ],
+  "gate2_summary": {
+    "passed": true,
+    "segments": 153,
+    "hard_errors": 0,
+    "warnings": 0,
+    "target_file": "g:\\My Drive\\Phật pháp\\Lời Phật thuyết\\Dich_Chuan_Pali_Viet\\batches\\sn22_b03\\sn22_b03_final.json",
+    "sha256": "d921d47bf16b4cbadfb7e6a0544a714767f4685cdd7108fc0ca4e2823ee5a0a8"
+  },
+  "sha256_final": "d921d47bf16b4cbadfb7e6a0544a714767f4685cdd7108fc0ca4e2823ee5a0a8"
+}

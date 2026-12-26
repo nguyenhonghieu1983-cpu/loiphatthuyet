@@ -1,0 +1,628 @@
+{
+  "batch_id": "an9_b04",
+  "phase": "phase5_18",
+  "role": "T2_ADJUDICATOR_CLEAN_CONTEXT",
+  "uids": [
+    "an9.11",
+    "an9.12",
+    "an9.13"
+  ],
+  "sutta_range": "AN 9.11–9.13",
+  "label": "AN 9.11–9.13 Phẩm 2 (Sīhanādavagga, phần 1/2) (168 đoạn)",
+  "segment_count": 168,
+  "t1_sha256": "0398fbca61322dcd7aaca292dc47bcc8c473ff9ed7caad995cfb7664430d5025",
+  "final_sha256": "d3a7fa568e35d55f66958813019a6d575245bcb50bd27260d0eefa2fa3d6d8a7",
+  "gate1_note": "Gate 1 PASS (hard_errors=0, warnings=0, t1_sha256=0398fbca61322dcd7aaca292dc47bcc8c473ff9ed7caad995cfb7664430d5025).",
+  "gate1_warnings_adjudicated": [],
+  "r1_total_findings": 20,
+  "decision_counts": {
+    "ACCEPTED": 9,
+    "MODIFIED": 4,
+    "REJECTED": 7
+  },
+  "edited_segments_count": 43,
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "key": "an9.12:6.4",
+      "severity": "MEDIUM",
+      "category": "alignment_empty_pali",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận: khóa ‘an9.12:6.4’ để rỗng trong JSON Pāli Mahāsaṅgīti do Bilara tách riêng câu kết tỉnh lược của hạng người thứ ba (‘asaṅkhāraparinibbāyī’ ở 6.3, tương ứng EN Sujato ‘This is the third individual …’). Bọc ngoặc vuông ‘[Này Xá-lợi-phất, đây là hạng người thứ ba …]’ giúp tách bạch rõ phần biên tập khôi phục tỉnh lược với nguyên văn Pāli, bảo đảm đủ 9 hạng và không phạm lỗi EMPTY_SEGMENT ở Gate 2.",
+      "applied_change": "an9.12:6.4: ‘Này Xá-lợi-phất, đây là hạng người thứ ba …’ → ‘[Này Xá-lợi-phất, đây là hạng người thứ ba …]’."
+    },
+    {
+      "id": "R1-02",
+      "key": "an9.12:6.6",
+      "severity": "MEDIUM",
+      "category": "alignment_empty_pali",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận: cùng bản chất với R1-01 — khóa ‘an9.12:6.6’ để rỗng trong MS (tương ứng hạng thứ tư ‘sasaṅkhāraparinibbāyī’ ở 6.5 và EN Sujato ‘This is the fourth individual …’). Bọc ngoặc vuông đồng bộ hoàn toàn với 6.2 (#2) và 6.4 (#3).",
+      "applied_change": "an9.12:6.6: ‘Này Xá-lợi-phất, đây là hạng người thứ tư …’ → ‘[Này Xá-lợi-phất, đây là hạng người thứ tư …]’."
+    },
+    {
+      "id": "R1-03",
+      "key": "an9.13:3.1 (và 17 đoạn song song: 1.3, 2.1, 4.1–8.1, 10.1–18.1, 20.1)",
+      "severity": "MEDIUM",
+      "category": "nuance_and_case",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: trong kết cấu ‘yaṁ kammaṁ …, taṁ me kammaṁ … hotū’, chữ ‘được’ trong ‘mong rằng nghiệp ấy ta được cảm thọ’ mang sắc thái tiếp nhận điều thuận lợi, gây gượng và lệch nghĩa rõ rệt tại ‘dukkhavedanīyaṁ’ (‘ta được cảm thọ là khổ’ ở 3.1 và 13.1), đồng thời phá vỡ đối xứng giữa 9.1/19.1 (‘không phải cảm thọ’) và 10.1/20.1 (‘được cảm thọ’). Áp dụng phương án gọn thứ hai do R1 nêu trên trọn bộ 18 phân đoạn: ‘mong rằng nghiệp ấy ta phải cảm thọ’.",
+      "applied_change": "18 đoạn (an9.13:1.3, 2.1, 3.1, 4.1, 5.1, 6.1, 7.1, 8.1, 10.1, 11.1, 12.1, 13.1, 14.1, 15.1, 16.1, 17.1, 18.1, 20.1): ‘mong rằng nghiệp ấy ta được cảm thọ’ → ‘mong rằng nghiệp ấy ta phải cảm thọ’."
+    },
+    {
+      "id": "R1-04",
+      "key": "an9.11:0.1",
+      "severity": "LOW",
+      "category": "header_omission",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ vì ràng buộc khóa cứng hệ thống của Tăng Chi Bộ 9: trường ‘:0.1’ được cố định là ‘Tăng Chi Bộ 9’ (không thêm chỉ số bài kinh ‘.11’), đồng bộ tuyệt đối với an9_b01 (an9.1–9.3) và an9_b02 (an9.4–9.5).",
+      "applied_change": "Không sửa văn bản (giữ nguyên ‘Tăng Chi Bộ 9’)."
+    },
+    {
+      "id": "R1-05",
+      "key": "an9.12:0.1",
+      "severity": "LOW",
+      "category": "header_omission",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ vì ràng buộc khóa cứng ‘:0.1 = Tăng Chi Bộ 9’ (không thêm ‘.12’), đồng nhất toàn bộ Tăng Chi Bộ 9.",
+      "applied_change": "Không sửa văn bản (giữ nguyên ‘Tăng Chi Bộ 9’)."
+    },
+    {
+      "id": "R1-06",
+      "key": "an9.13:0.1",
+      "severity": "LOW",
+      "category": "header_omission",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ vì ràng buộc khóa cứng ‘:0.1 = Tăng Chi Bộ 9’ (không thêm ‘.13’), đồng nhất toàn bộ Tăng Chi Bộ 9.",
+      "applied_change": "Không sửa văn bản (giữ nguyên ‘Tăng Chi Bộ 9’)."
+    },
+    {
+      "id": "R1-07",
+      "key": "an9.13:0.3",
+      "severity": "LOW",
+      "category": "added_word_title",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ vì ràng buộc khóa cứng config.py (dòng 9684: (‘an9.13’, ‘AN 9.13’, ‘an9’, ‘2. Sīhanādavagga’, ‘Koṭṭhikasutta’, ‘Kinh Tôn Giả Koṭṭhika’)), tuân thủ đúng tiền lệ bác bỏ tương tự ở an9.3:0.3 (R1-04) và an9.4:0.3 (F09); bảo toàn dấu phụ chuẩn MS ‘Koṭṭhika’.",
+      "applied_change": "Không sửa văn bản (giữ nguyên ‘Kinh Tôn Giả Koṭṭhika’)."
+    },
+    {
+      "id": "R1-08",
+      "key": "an9.11:1.10",
+      "severity": "LOW",
+      "category": "pronoun_register",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận một phần: đổi đại từ ‘ngươi’ → ‘ông’ để đồng bộ với cách Thế Tôn gọi Tôn giả Xá-lợi-phất (1.5) và vị Tỷ-kheo vu khống (13.4–13.5). Tuy nhiên giữ cụm ‘nhân danh Ta’ cho ‘mama vacanena’ vì đây là thành ngữ dịch kinh nhất quán đã khóa trong hệ thống AN (đối chiếu an4.159:1.4, an7.22:2.2).",
+      "applied_change": "an9.11:1.10: ‘ngươi hãy đến và nhân danh Ta’ → ‘ông hãy đến và nhân danh Ta’."
+    },
+    {
+      "id": "R1-09",
+      "key": "an9.11:4.1, 5.1, 6.1, 7.1, 8.1",
+      "severity": "LOW",
+      "category": "phrasing_calque",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: cấu trúc ‘cả đồ sạch lẫn đồ dơ’ tự nhiên, trong sáng hơn lối phỏng dịch ‘đồ sạch cũng [V] đồ dơ’ mà vẫn bảo toàn trọn vẹn cặp tiểu từ bao gồm ‘sucimpi … asucimpi’ trong cả năm ví dụ (đất, nước, lửa, gió, giẻ lau).",
+      "applied_change": "an9.11:4.1–8.1: ‘đổ/rửa/đốt/thổi qua/lau đồ sạch cũng … đồ dơ’ → ‘đổ/rửa/đốt/thổi qua/lau cả đồ sạch lẫn đồ dơ’."
+    },
+    {
+      "id": "R1-10",
+      "key": "an9.12:4.1, 11.1",
+      "severity": "LOW",
+      "category": "lexical_precision",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận: tính từ Pāli ‘abyattā’ chỉ sự thiếu thông hiểu, không tinh thông/am tường giáo pháp, không phải ‘không thông minh’ theo nghĩa nhanh trí đời thường. Chỉnh đồng bộ sang ‘không thông suốt’ tại cả an9.12:4.1 và 11.1.",
+      "applied_change": "an9.12:4.1 và 11.1: ‘không thông minh’ → ‘không thông suốt’."
+    },
+    {
+      "id": "R1-11",
+      "key": "an9.12:5.4",
+      "severity": "LOW",
+      "category": "inline_gloss_addition",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận việc bỏ chú giải ngoặc đơn trong chánh văn cho ‘antarāparinibbāyī’ (tránh tự thêm diễn giải hậu kỳ ngay trong câu kinh). Đồng thời điều chỉnh phương án chính theo đúng chuẩn đã khóa tại AN 7 (an7.16:3.2, an7.19:3.2, an7.55:2.5, an7.95:3.2) là ‘là bậc Trung gian Bát-niết-bàn.’ thay vì giữ cụm dài ‘ở nửa đầu thọ mạng’.",
+      "applied_change": "an9.12:5.4: ‘là bậc Bát-niết-bàn ở nửa đầu thọ mạng (trung gian Bát-niết-bàn).’ → ‘là bậc Trung gian Bát-niết-bàn.’."
+    },
+    {
+      "id": "R1-12",
+      "key": "an9.12:6.2",
+      "severity": "LOW",
+      "category": "ellipsis_inconsistency",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận: bổ sung câu đánh số trong ngoặc vuông ‘[Này Xá-lợi-phất, đây là hạng người thứ hai …]’ ngay sau dấu tỉnh lược ‘…’ ở cuối an9.12:6.2 (khớp tương ứng EN Sujato ‘This is the second individual …’ nằm trong 6.2), tạo sự đồng bộ tuyệt đối giữa cả 3 hạng tỉnh lược #2 (6.2), #3 (6.4) và #4 (6.6).",
+      "applied_change": "an9.12:6.2: ‘là bậc Bát-niết-bàn sau nửa thọ mạng …’ → ‘là bậc Bát-niết-bàn sau nửa thọ mạng … [Này Xá-lợi-phất, đây là hạng người thứ hai …]’."
+    },
+    {
+      "id": "R1-13",
+      "key": "an9.12:7.2, 8.2, 9.2",
+      "severity": "LOW",
+      "category": "capitalization_consistency",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận thống nhất quy tắc viết hoa, nhưng điều chỉnh theo chuẩn chữ hoa đầu cụm (sentence-case) đã khóa của Tăng Chi Bộ 7–9 (đối chiếu an9.5:4.7 ‘bậc Dự lưu, bậc Nhất lai, bậc Bất lai’ và an7.16/7.55 ‘Trung gian/Vô hành/Hữu hành Bát-niết-bàn’) thay vì viết hoa cả hai âm tiết (‘Nhất Lai / Nhất Chủng / Gia Gia’).",
+      "applied_change": "an9.12:7.2: ‘bậc Nhất Lai;’ → ‘bậc Nhất lai;’; 8.2: ‘bậc nhất chủng;’ → ‘bậc Nhất chủng;’; 9.2: ‘bậc gia gia;’ → ‘bậc Gia gia;’."
+    },
+    {
+      "id": "R1-14",
+      "key": "an9.12:11.3",
+      "severity": "LOW",
+      "category": "slight_addition",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận: bổ sung ‘nơi Ta’ giúp làm rõ chủ thể của động từ ‘paṭibhāsi’ (khởi hiện nơi tâm Thế Tôn để thuyết), khớp cấu trúc đã dùng ở an9.4:3.3 (‘hiện khởi nơi chúng con’).",
+      "applied_change": "an9.12:11.3: ‘chưa từng khởi hiện để thuyết cho các Tỷ-kheo’ → ‘chưa từng khởi hiện nơi Ta để thuyết cho các Tỷ-kheo’."
+    },
+    {
+      "id": "R1-15",
+      "key": "an9.13:21.2",
+      "severity": "LOW",
+      "category": "speaker_clarity",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ việc chèn thêm cặp ngoặc đơn lồng cho từng lượt hỏi/đáp trong khối an9.13:21.1–21.9: các câu 21.3, 21.5 và 21.6 đã sử dụng ngoặc đơn ‘…’ cho bốn Thánh đế (‘Đây là khổ’, ‘Đây là khổ tập’, ‘Đây là khổ diệt’, ‘Đây là con đường đưa đến khổ diệt’), nếu lồng thêm ngoặc đơn sẽ gây chồng cấp ngoặc. Giữ nguyên cặp ngoặc kép duy nhất chuẩn Mahāsaṅgīti (mở ở 21.1, đóng ở 21.9); dấu hỏi cuối 21.2 và phân đoạn Bilara đã đủ phân biệt lượt vấn đáp giả định.",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "R1-16",
+      "key": "an9.11:4.1 (lặp 5.1–8.1)",
+      "severity": "INFO",
+      "category": "orthography_register",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên ‘phẩn uế’ (chữ Hán 糞穢 tương ứng ‘gūthagata’): chính tả hoàn toàn chuẩn xác theo từ điển tiếng Việt và bảo toàn văn phong kinh điển trang nghiêm, đồng bộ trên cả năm đoạn 4.1–8.1.",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "R1-17",
+      "key": "an9.11:9.1",
+      "severity": "INFO",
+      "category": "slight_explication",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận lược bỏ ‘xin ăn’ (bổ sung ngoài mặt chữ ‘kaḷopihattho’) thành ‘tay cầm chiếc giỏ’ cho sát nguyên bản Pāli hơn; giữ nguyên ‘cái bát đựng mỡ’ ở an9.11:12.1 (‘medakathālikā’) vì tự nhiên và quen thuộc trong truyền thống dịch ví dụ Nikāya Việt ngữ.",
+      "applied_change": "an9.11:9.1: ‘tay cầm giỏ xin ăn’ → ‘tay cầm chiếc giỏ’."
+    },
+    {
+      "id": "R1-18",
+      "key": "an9.11:13.2, 13.4",
+      "severity": "INFO",
+      "category": "lexical_repetition",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận: khử lặp âm tiết ‘si’ trong ‘ngu si, si mê, bất thiện’ bằng ‘ngu dại, mê muội, bất thiện’, dịch sát hơn ba tính từ ‘yathābālaṁ yathāmūḷhaṁ yathāakusalaṁ’ và đồng bộ cả câu thú lỗi (13.2) lẫn câu xác nhận của Thế Tôn (13.4).",
+      "applied_change": "an9.11:13.2 và 13.4: ‘như kẻ ngu si, si mê, bất thiện’ → ‘như kẻ ngu dại, mê muội, bất thiện’."
+    },
+    {
+      "id": "R1-19",
+      "key": "an9.12:1.2, 3.1; an9.13:1.1, 1.2",
+      "severity": "INFO",
+      "category": "internal_consistency",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: đồng bộ an9.12:3.1 theo an9.12:1.2 (‘cầm bát và y’, đúng trật tự từ ghép ‘pattacīvara’ và tránh lặp chữ ‘y’ sát sau ‘đắp y’); đồng bộ ‘sammodi / sammodanīyaṁ’ ở an9.13:1.1–1.2 từ ‘thân mật’ sang ‘thân hữu’ cho nhất quán với an9.12:1.6–1.7, 3.5–3.6.",
+      "applied_change": "an9.12:3.1: ‘mang theo y bát’ → ‘cầm bát và y’; an9.13:1.1–1.2: ‘thân mật’ → ‘thân hữu’."
+    },
+    {
+      "id": "R1-20",
+      "key": "an9.13:21.1",
+      "severity": "INFO",
+      "category": "omitted_enclitic",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên lối diễn đạt phổ quát tự nhiên tiếng Việt ở an9.13:21.1–21.8: tiểu từ lệ thuộc ‘assa’ (‘đối với một người / đối với vị ấy’) trong ‘khvassa’ / ‘panassāvuso’ mang tính phiếm chỉ, nếu lặp lại 7 lần trong 9 câu ngắn sẽ khiến mạch văn nặng nề. Ghi nhận đặc điểm ngữ pháp này trong philological_notes.",
+      "applied_change": "Không sửa văn bản."
+    }
+  ],
+  "edits_applied": [
+    {
+      "seg_id": "an9.11:1.10",
+      "finding_ids": [
+        "R1-08"
+      ],
+      "before": "“Này Tỷ-kheo, ngươi hãy đến và nhân danh Ta gọi Xá-lợi-phất:",
+      "after": "“Này Tỷ-kheo, ông hãy đến và nhân danh Ta gọi Xá-lợi-phất:",
+      "reason": "Thống nhất đại từ ‘ông’ (khớp 1.5 và 13.4–13.5); giữ ‘nhân danh Ta’ cho ‘mama vacanena’ theo tiền lệ AN 4.159, AN 7.22."
+    },
+    {
+      "seg_id": "an9.11:4.1",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Ví như, bạch Thế Tôn, trên mặt đất, người ta đổ đồ sạch cũng đổ đồ dơ, đổ phẩn uế, đổ nước tiểu, đổ nước bọt, đổ mủ, đổ máu; nhưng mặt đất không vì thế mà khó chịu, hổ thẹn hay ghê tởm.",
+      "after": "Ví như, bạch Thế Tôn, trên mặt đất, người ta đổ cả đồ sạch lẫn đồ dơ, đổ phẩn uế, đổ nước tiểu, đổ nước bọt, đổ mủ, đổ máu; nhưng mặt đất không vì thế mà khó chịu, hổ thẹn hay ghê tởm.",
+      "reason": "Chỉnh cấu trúc ‘sucimpi … asucimpi’ cho tự nhiên tiếng Việt hơn."
+    },
+    {
+      "seg_id": "an9.11:5.1",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Ví như, bạch Thế Tôn, trong nước, người ta rửa đồ sạch cũng rửa đồ dơ, rửa phẩn uế … nước tiểu … nước bọt … mủ … máu; nhưng nước không vì thế mà khó chịu, hổ thẹn hay ghê tởm.",
+      "after": "Ví như, bạch Thế Tôn, trong nước, người ta rửa cả đồ sạch lẫn đồ dơ, rửa phẩn uế … nước tiểu … nước bọt … mủ … máu; nhưng nước không vì thế mà khó chịu, hổ thẹn hay ghê tởm.",
+      "reason": "Chỉnh cấu trúc ‘sucimpi … asucimpi’ cho tự nhiên tiếng Việt hơn."
+    },
+    {
+      "seg_id": "an9.11:6.1",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Ví như, bạch Thế Tôn, lửa đốt đồ sạch cũng đốt đồ dơ, đốt phẩn uế … nước tiểu … nước bọt … mủ … máu; nhưng lửa không vì thế mà khó chịu, hổ thẹn hay ghê tởm.",
+      "after": "Ví như, bạch Thế Tôn, lửa đốt cả đồ sạch lẫn đồ dơ, đốt phẩn uế … nước tiểu … nước bọt … mủ … máu; nhưng lửa không vì thế mà khó chịu, hổ thẹn hay ghê tởm.",
+      "reason": "Chỉnh cấu trúc ‘sucimpi … asucimpi’ cho tự nhiên tiếng Việt hơn."
+    },
+    {
+      "seg_id": "an9.11:7.1",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Ví như, bạch Thế Tôn, gió thổi qua đồ sạch cũng thổi qua đồ dơ, thổi qua phẩn uế … nước tiểu … nước bọt … mủ … máu; nhưng gió không vì thế mà khó chịu, hổ thẹn hay ghê tởm.",
+      "after": "Ví như, bạch Thế Tôn, gió thổi qua cả đồ sạch lẫn đồ dơ, thổi qua phẩn uế … nước tiểu … nước bọt … mủ … máu; nhưng gió không vì thế mà khó chịu, hổ thẹn hay ghê tởm.",
+      "reason": "Chỉnh cấu trúc ‘sucimpi … asucimpi’ cho tự nhiên tiếng Việt hơn."
+    },
+    {
+      "seg_id": "an9.11:8.1",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Ví như, bạch Thế Tôn, mảnh giẻ lau chùi lau đồ sạch cũng lau đồ dơ, lau phẩn uế … nước tiểu … nước bọt … mủ … máu; nhưng mảnh giẻ lau chùi không vì thế mà khó chịu, hổ thẹn hay ghê tởm.",
+      "after": "Ví như, bạch Thế Tôn, mảnh giẻ lau chùi lau cả đồ sạch lẫn đồ dơ, lau phẩn uế … nước tiểu … nước bọt … mủ … máu; nhưng mảnh giẻ lau chùi không vì thế mà khó chịu, hổ thẹn hay ghê tởm.",
+      "reason": "Chỉnh cấu trúc ‘sucimpi … asucimpi’ cho tự nhiên tiếng Việt hơn."
+    },
+    {
+      "seg_id": "an9.11:9.1",
+      "finding_ids": [
+        "R1-17"
+      ],
+      "before": "Ví như, bạch Thế Tôn, cậu bé Chiên-đà-la hay cô bé Chiên-đà-la tay cầm giỏ xin ăn, mặc mảnh vải rách, khi bước vào làng hay thị trấn chỉ khởi tâm khiêm hạ mà bước vào.",
+      "after": "Ví như, bạch Thế Tôn, cậu bé Chiên-đà-la hay cô bé Chiên-đà-la tay cầm chiếc giỏ, mặc mảnh vải rách, khi bước vào làng hay thị trấn chỉ khởi tâm khiêm hạ mà bước vào.",
+      "reason": "Lược bỏ ‘xin ăn’ bổ sung ngoài mặt chữ Pāli ‘kaḷopihattho’."
+    },
+    {
+      "seg_id": "an9.11:13.2",
+      "finding_ids": [
+        "R1-18"
+      ],
+      "before": "“Bạch Thế Tôn, con đã lầm lỗi như kẻ ngu si, si mê, bất thiện khi vu khống Tôn giả Xá-lợi-phất bằng lời không đúng sự thật, trống rỗng, dối trá, bịa đặt.",
+      "after": "“Bạch Thế Tôn, con đã lầm lỗi như kẻ ngu dại, mê muội, bất thiện khi vu khống Tôn giả Xá-lợi-phất bằng lời không đúng sự thật, trống rỗng, dối trá, bịa đặt.",
+      "reason": "Khử lặp âm tiết ‘si’ cho ‘yathābālaṁ yathāmūḷhaṁ yathāakusalaṁ’."
+    },
+    {
+      "seg_id": "an9.11:13.4",
+      "finding_ids": [
+        "R1-18"
+      ],
+      "before": "“Quả thật, này Tỷ-kheo, ông đã lầm lỗi như kẻ ngu si, si mê, bất thiện khi vu khống Xá-lợi-phất bằng lời không đúng sự thật, trống rỗng, dối trá, bịa đặt.",
+      "after": "“Quả thật, này Tỷ-kheo, ông đã lầm lỗi như kẻ ngu dại, mê muội, bất thiện khi vu khống Xá-lợi-phất bằng lời không đúng sự thật, trống rỗng, dối trá, bịa đặt.",
+      "reason": "Khử lặp âm tiết ‘si’ cho ‘yathābālaṁ yathāmūḷhaṁ yathāakusalaṁ’."
+    },
+    {
+      "seg_id": "an9.11:14.5",
+      "finding_ids": [
+        "HARMONIZE-AN9"
+      ],
+      "before": "Bài kinh thứ nhất.",
+      "after": "Kinh thứ nhất.",
+      "reason": "Đồng bộ công thức kết kinh với AN 9.1–9.5 (‘Kinh thứ ….’)."
+    },
+    {
+      "seg_id": "an9.12:11.7",
+      "finding_ids": [
+        "HARMONIZE-AN9"
+      ],
+      "before": "Bài kinh thứ hai.",
+      "after": "Kinh thứ hai.",
+      "reason": "Đồng bộ công thức kết kinh với AN 9.1–9.5 (‘Kinh thứ ….’)."
+    },
+    {
+      "seg_id": "an9.13:21.10",
+      "finding_ids": [
+        "HARMONIZE-AN9"
+      ],
+      "before": "Bài kinh thứ ba.",
+      "after": "Kinh thứ ba.",
+      "reason": "Đồng bộ công thức kết kinh với AN 9.1–9.5 (‘Kinh thứ ….’)."
+    },
+    {
+      "seg_id": "an9.12:3.1",
+      "finding_ids": [
+        "R1-19"
+      ],
+      "before": "“Bạch Thế Tôn, ở đây vào buổi sáng, con đắp y, mang theo y bát, đi vào Xá-vệ để khất thực.",
+      "after": "“Bạch Thế Tôn, ở đây vào buổi sáng, con đắp y, cầm bát và y, đi vào Xá-vệ để khất thực.",
+      "reason": "Đồng bộ với an9.12:1.2 và trật tự ‘pattacīvara’, tránh lặp chữ ‘y’ sau ‘đắp y’."
+    },
+    {
+      "seg_id": "an9.13:1.1",
+      "finding_ids": [
+        "R1-19"
+      ],
+      "before": "Bấy giờ, Tôn giả Mahākoṭṭhika đi đến chỗ Tôn giả Xá-lợi-phất; sau khi đến, vị ấy chào hỏi thân mật với Tôn giả Xá-lợi-phất.",
+      "after": "Bấy giờ, Tôn giả Mahākoṭṭhika đi đến chỗ Tôn giả Xá-lợi-phất; sau khi đến, vị ấy chào hỏi thân hữu với Tôn giả Xá-lợi-phất.",
+      "reason": "Đồng bộ dịch ‘sammodi / sammodanīyaṁ’ với an9.12:1.6–1.7, 3.5–3.6."
+    },
+    {
+      "seg_id": "an9.13:1.2",
+      "finding_ids": [
+        "R1-19"
+      ],
+      "before": "Sau khi trao đổi những lời chào hỏi thân mật và đáng ghi nhớ, vị ấy ngồi xuống một bên. Ngồi xuống một bên, Tôn giả Mahākoṭṭhika nói với Tôn giả Xá-lợi-phất:",
+      "after": "Sau khi trao đổi những lời chào hỏi thân hữu và đáng ghi nhớ, vị ấy ngồi xuống một bên. Ngồi xuống một bên, Tôn giả Mahākoṭṭhika nói với Tôn giả Xá-lợi-phất:",
+      "reason": "Đồng bộ dịch ‘sammodi / sammodanīyaṁ’ với an9.12:1.6–1.7, 3.5–3.6."
+    },
+    {
+      "seg_id": "an9.12:4.1",
+      "finding_ids": [
+        "R1-10"
+      ],
+      "before": "“Này Xá-lợi-phất, các du sĩ ngoại đạo kia là những kẻ ngu si, không thông minh, sao họ có thể biết được người còn dư y là ‘còn dư y’, hay biết được người không còn dư y là ‘không còn dư y’?",
+      "after": "“Này Xá-lợi-phất, các du sĩ ngoại đạo kia là những kẻ ngu si, không thông suốt, sao họ có thể biết được người còn dư y là ‘còn dư y’, hay biết được người không còn dư y là ‘không còn dư y’?",
+      "reason": "Dịch sát ‘abyattā’ (thiếu thông hiểu, không am tường giáo pháp)."
+    },
+    {
+      "seg_id": "an9.12:11.1",
+      "finding_ids": [
+        "R1-10"
+      ],
+      "before": "Này Xá-lợi-phất, các du sĩ ngoại đạo kia là những kẻ ngu si, không thông minh, sao họ có thể biết được người còn dư y là ‘còn dư y’, hay biết được người không còn dư y là ‘không còn dư y’?",
+      "after": "Này Xá-lợi-phất, các du sĩ ngoại đạo kia là những kẻ ngu si, không thông suốt, sao họ có thể biết được người còn dư y là ‘còn dư y’, hay biết được người không còn dư y là ‘không còn dư y’?",
+      "reason": "Dịch sát ‘abyattā’ (thiếu thông hiểu, không am tường giáo pháp)."
+    },
+    {
+      "seg_id": "an9.12:5.4",
+      "finding_ids": [
+        "R1-11"
+      ],
+      "before": "Vị ấy, do đoạn tận năm hạ phần kiết sử, là bậc Bát-niết-bàn ở nửa đầu thọ mạng (trung gian Bát-niết-bàn).",
+      "after": "Vị ấy, do đoạn tận năm hạ phần kiết sử, là bậc Trung gian Bát-niết-bàn.",
+      "reason": "Bỏ ngoặc đơn chú giải trong chánh văn và đồng bộ với chuẩn AN 7.16, 7.19, 7.55 (‘Trung gian Bát-niết-bàn’)."
+    },
+    {
+      "seg_id": "an9.12:6.2",
+      "finding_ids": [
+        "R1-12"
+      ],
+      "before": "Vị ấy, do đoạn tận năm hạ phần kiết sử, là bậc Bát-niết-bàn sau nửa thọ mạng …",
+      "after": "Vị ấy, do đoạn tận năm hạ phần kiết sử, là bậc Bát-niết-bàn sau nửa thọ mạng … [Này Xá-lợi-phất, đây là hạng người thứ hai …]",
+      "reason": "Đồng bộ quy ước ngoặc vuông khôi phục câu đánh số tỉnh lược ‘…pe…’ cho cả 3 hạng #2 (6.2), #3 (6.4), #4 (6.6)."
+    },
+    {
+      "seg_id": "an9.12:6.4",
+      "finding_ids": [
+        "R1-01"
+      ],
+      "before": "Này Xá-lợi-phất, đây là hạng người thứ ba …",
+      "after": "[Này Xá-lợi-phất, đây là hạng người thứ ba …]",
+      "reason": "Bọc ngoặc vuông rõ rệt cho phần khôi phục tỉnh lược trên khóa Pāli rỗng ‘an9.12:6.4’, giữ đủ 9 hạng."
+    },
+    {
+      "seg_id": "an9.12:6.6",
+      "finding_ids": [
+        "R1-02"
+      ],
+      "before": "Này Xá-lợi-phất, đây là hạng người thứ tư …",
+      "after": "[Này Xá-lợi-phất, đây là hạng người thứ tư …]",
+      "reason": "Bọc ngoặc vuông rõ rệt cho phần khôi phục tỉnh lược trên khóa Pāli rỗng ‘an9.12:6.6’, giữ đủ 9 hạng."
+    },
+    {
+      "seg_id": "an9.12:7.2",
+      "finding_ids": [
+        "R1-13"
+      ],
+      "before": "Vị ấy, do đoạn tận ba kiết sử, do tham, sân, si mỏng nhẹ, là bậc Nhất Lai; chỉ trở lại thế giới này một lần nữa rồi chấm dứt khổ đau.",
+      "after": "Vị ấy, do đoạn tận ba kiết sử, do tham, sân, si mỏng nhẹ, là bậc Nhất lai; chỉ trở lại thế giới này một lần nữa rồi chấm dứt khổ đau.",
+      "reason": "Thống nhất viết hoa chữ đầu theo chuẩn an9.5:4.7 và AN 7–9."
+    },
+    {
+      "seg_id": "an9.12:8.2",
+      "finding_ids": [
+        "R1-13"
+      ],
+      "before": "Vị ấy, do đoạn tận ba kiết sử, là bậc nhất chủng; chỉ sinh ra đúng một hữu làm người rồi chấm dứt khổ đau.",
+      "after": "Vị ấy, do đoạn tận ba kiết sử, là bậc Nhất chủng; chỉ sinh ra đúng một hữu làm người rồi chấm dứt khổ đau.",
+      "reason": "Thống nhất viết hoa chữ đầu đồng bộ với ‘Nhất lai’, ‘Gia gia’."
+    },
+    {
+      "seg_id": "an9.12:9.2",
+      "finding_ids": [
+        "R1-13"
+      ],
+      "before": "Vị ấy, do đoạn tận ba kiết sử, là bậc gia gia; sau khi rong ruổi, luân chuyển qua hai hay ba gia đình, vị ấy chấm dứt khổ đau.",
+      "after": "Vị ấy, do đoạn tận ba kiết sử, là bậc Gia gia; sau khi rong ruổi, luân chuyển qua hai hay ba gia đình, vị ấy chấm dứt khổ đau.",
+      "reason": "Thống nhất viết hoa chữ đầu đồng bộ với ‘Nhất lai’, ‘Nhất chủng’."
+    },
+    {
+      "seg_id": "an9.12:11.3",
+      "finding_ids": [
+        "R1-14"
+      ],
+      "before": "Cho đến nay, này Xá-lợi-phất, pháp môn này chưa từng khởi hiện để thuyết cho các Tỷ-kheo, Tỷ-kheo-ni, nam cư sĩ, nữ cư sĩ.",
+      "after": "Cho đến nay, này Xá-lợi-phất, pháp môn này chưa từng khởi hiện nơi Ta để thuyết cho các Tỷ-kheo, Tỷ-kheo-ni, nam cư sĩ, nữ cư sĩ.",
+      "reason": "Làm rõ chủ thể nhận thức ‘nơi Ta’ cho động từ ‘paṭibhāsi’."
+    },
+    {
+      "seg_id": "an9.13:1.3",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "“Này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: ‘Phàm nghiệp nào phải cảm thọ trong hiện tại, mong rằng nghiệp ấy ta được cảm thọ trong đời sau’?”",
+      "after": "“Này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: ‘Phàm nghiệp nào phải cảm thọ trong hiện tại, mong rằng nghiệp ấy ta phải cảm thọ trong đời sau’?”",
+      "reason": "Sửa ‘được’ thành ‘phải’ (bỏ sắc thái thuận lợi sai lệch, đặc biệt ở ‘dukkhavedanīyaṁ’ 3.1/13.1; đối xứng 9.1/19.1 ↔ 10.1/20.1)."
+    },
+    {
+      "seg_id": "an9.13:2.1",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "“Thế thì, này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: ‘Phàm nghiệp nào phải cảm thọ trong đời sau, mong rằng nghiệp ấy ta được cảm thọ trong hiện tại’?”",
+      "after": "“Thế thì, này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: ‘Phàm nghiệp nào phải cảm thọ trong đời sau, mong rằng nghiệp ấy ta phải cảm thọ trong hiện tại’?”",
+      "reason": "Sửa ‘được’ thành ‘phải’ (bỏ sắc thái thuận lợi sai lệch, đặc biệt ở ‘dukkhavedanīyaṁ’ 3.1/13.1; đối xứng 9.1/19.1 ↔ 10.1/20.1)."
+    },
+    {
+      "seg_id": "an9.13:3.1",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "“Này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: ‘Phàm nghiệp nào phải cảm thọ là lạc, mong rằng nghiệp ấy ta được cảm thọ là khổ’?”",
+      "after": "“Này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: ‘Phàm nghiệp nào phải cảm thọ là lạc, mong rằng nghiệp ấy ta phải cảm thọ là khổ’?”",
+      "reason": "Sửa ‘được’ thành ‘phải’ (bỏ sắc thái thuận lợi sai lệch, đặc biệt ở ‘dukkhavedanīyaṁ’ 3.1/13.1; đối xứng 9.1/19.1 ↔ 10.1/20.1)."
+    },
+    {
+      "seg_id": "an9.13:4.1",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "“Thế thì, này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: ‘Phàm nghiệp nào phải cảm thọ là khổ, mong rằng nghiệp ấy ta được cảm thọ là lạc’?”",
+      "after": "“Thế thì, này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: ‘Phàm nghiệp nào phải cảm thọ là khổ, mong rằng nghiệp ấy ta phải cảm thọ là lạc’?”",
+      "reason": "Sửa ‘được’ thành ‘phải’ (bỏ sắc thái thuận lợi sai lệch, đặc biệt ở ‘dukkhavedanīyaṁ’ 3.1/13.1; đối xứng 9.1/19.1 ↔ 10.1/20.1)."
+    },
+    {
+      "seg_id": "an9.13:5.1",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "“Này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: ‘Phàm nghiệp nào phải cảm thọ khi chín muồi, mong rằng nghiệp ấy ta được cảm thọ khi chưa chín muồi’?”",
+      "after": "“Này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: ‘Phàm nghiệp nào phải cảm thọ khi chín muồi, mong rằng nghiệp ấy ta phải cảm thọ khi chưa chín muồi’?”",
+      "reason": "Sửa ‘được’ thành ‘phải’ (bỏ sắc thái thuận lợi sai lệch, đặc biệt ở ‘dukkhavedanīyaṁ’ 3.1/13.1; đối xứng 9.1/19.1 ↔ 10.1/20.1)."
+    },
+    {
+      "seg_id": "an9.13:6.1",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "“Thế thì, này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: ‘Phàm nghiệp nào phải cảm thọ khi chưa chín muồi, mong rằng nghiệp ấy ta được cảm thọ khi chín muồi’?”",
+      "after": "“Thế thì, này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: ‘Phàm nghiệp nào phải cảm thọ khi chưa chín muồi, mong rằng nghiệp ấy ta phải cảm thọ khi chín muồi’?”",
+      "reason": "Sửa ‘được’ thành ‘phải’ (bỏ sắc thái thuận lợi sai lệch, đặc biệt ở ‘dukkhavedanīyaṁ’ 3.1/13.1; đối xứng 9.1/19.1 ↔ 10.1/20.1)."
+    },
+    {
+      "seg_id": "an9.13:7.1",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "“Này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: ‘Phàm nghiệp nào phải cảm thọ nhiều, mong rằng nghiệp ấy ta được cảm thọ ít’?”",
+      "after": "“Này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: ‘Phàm nghiệp nào phải cảm thọ nhiều, mong rằng nghiệp ấy ta phải cảm thọ ít’?”",
+      "reason": "Sửa ‘được’ thành ‘phải’ (bỏ sắc thái thuận lợi sai lệch, đặc biệt ở ‘dukkhavedanīyaṁ’ 3.1/13.1; đối xứng 9.1/19.1 ↔ 10.1/20.1)."
+    },
+    {
+      "seg_id": "an9.13:8.1",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "“Thế thì, này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: ‘Phàm nghiệp nào phải cảm thọ ít, mong rằng nghiệp ấy ta được cảm thọ nhiều’?”",
+      "after": "“Thế thì, này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: ‘Phàm nghiệp nào phải cảm thọ ít, mong rằng nghiệp ấy ta phải cảm thọ nhiều’?”",
+      "reason": "Sửa ‘được’ thành ‘phải’ (bỏ sắc thái thuận lợi sai lệch, đặc biệt ở ‘dukkhavedanīyaṁ’ 3.1/13.1; đối xứng 9.1/19.1 ↔ 10.1/20.1)."
+    },
+    {
+      "seg_id": "an9.13:10.1",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "“Thế thì, này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: ‘Phàm nghiệp nào không phải cảm thọ, mong rằng nghiệp ấy ta được cảm thọ’?”",
+      "after": "“Thế thì, này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: ‘Phàm nghiệp nào không phải cảm thọ, mong rằng nghiệp ấy ta phải cảm thọ’?”",
+      "reason": "Sửa ‘được’ thành ‘phải’ (bỏ sắc thái thuận lợi sai lệch, đặc biệt ở ‘dukkhavedanīyaṁ’ 3.1/13.1; đối xứng 9.1/19.1 ↔ 10.1/20.1)."
+    },
+    {
+      "seg_id": "an9.13:11.1",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "“Khi được hỏi: ‘Này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: phàm nghiệp nào phải cảm thọ trong hiện tại, mong rằng nghiệp ấy ta được cảm thọ trong đời sau?’, Hiền giả trả lời: ‘Không phải vậy, này Hiền giả.’",
+      "after": "“Khi được hỏi: ‘Này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: phàm nghiệp nào phải cảm thọ trong hiện tại, mong rằng nghiệp ấy ta phải cảm thọ trong đời sau?’, Hiền giả trả lời: ‘Không phải vậy, này Hiền giả.’",
+      "reason": "Sửa ‘được’ thành ‘phải’ (bỏ sắc thái thuận lợi sai lệch, đặc biệt ở ‘dukkhavedanīyaṁ’ 3.1/13.1; đối xứng 9.1/19.1 ↔ 10.1/20.1)."
+    },
+    {
+      "seg_id": "an9.13:12.1",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "Khi được hỏi: ‘Thế thì, này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: phàm nghiệp nào phải cảm thọ trong đời sau, mong rằng nghiệp ấy ta được cảm thọ trong hiện tại?’, Hiền giả trả lời: ‘Không phải vậy, này Hiền giả.’",
+      "after": "Khi được hỏi: ‘Thế thì, này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: phàm nghiệp nào phải cảm thọ trong đời sau, mong rằng nghiệp ấy ta phải cảm thọ trong hiện tại?’, Hiền giả trả lời: ‘Không phải vậy, này Hiền giả.’",
+      "reason": "Sửa ‘được’ thành ‘phải’ (bỏ sắc thái thuận lợi sai lệch, đặc biệt ở ‘dukkhavedanīyaṁ’ 3.1/13.1; đối xứng 9.1/19.1 ↔ 10.1/20.1)."
+    },
+    {
+      "seg_id": "an9.13:13.1",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "Khi được hỏi: ‘Này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: phàm nghiệp nào phải cảm thọ là lạc, mong rằng nghiệp ấy ta được cảm thọ là khổ?’, Hiền giả trả lời: ‘Không phải vậy, này Hiền giả.’",
+      "after": "Khi được hỏi: ‘Này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: phàm nghiệp nào phải cảm thọ là lạc, mong rằng nghiệp ấy ta phải cảm thọ là khổ?’, Hiền giả trả lời: ‘Không phải vậy, này Hiền giả.’",
+      "reason": "Sửa ‘được’ thành ‘phải’ (bỏ sắc thái thuận lợi sai lệch, đặc biệt ở ‘dukkhavedanīyaṁ’ 3.1/13.1; đối xứng 9.1/19.1 ↔ 10.1/20.1)."
+    },
+    {
+      "seg_id": "an9.13:14.1",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "Khi được hỏi: ‘Thế thì, này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: phàm nghiệp nào phải cảm thọ là khổ, mong rằng nghiệp ấy ta được cảm thọ là lạc?’, Hiền giả trả lời: ‘Không phải vậy, này Hiền giả.’",
+      "after": "Khi được hỏi: ‘Thế thì, này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: phàm nghiệp nào phải cảm thọ là khổ, mong rằng nghiệp ấy ta phải cảm thọ là lạc?’, Hiền giả trả lời: ‘Không phải vậy, này Hiền giả.’",
+      "reason": "Sửa ‘được’ thành ‘phải’ (bỏ sắc thái thuận lợi sai lệch, đặc biệt ở ‘dukkhavedanīyaṁ’ 3.1/13.1; đối xứng 9.1/19.1 ↔ 10.1/20.1)."
+    },
+    {
+      "seg_id": "an9.13:15.1",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "Khi được hỏi: ‘Này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: phàm nghiệp nào phải cảm thọ khi chín muồi, mong rằng nghiệp ấy ta được cảm thọ khi chưa chín muồi?’, Hiền giả trả lời: ‘Không phải vậy, này Hiền giả.’",
+      "after": "Khi được hỏi: ‘Này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: phàm nghiệp nào phải cảm thọ khi chín muồi, mong rằng nghiệp ấy ta phải cảm thọ khi chưa chín muồi?’, Hiền giả trả lời: ‘Không phải vậy, này Hiền giả.’",
+      "reason": "Sửa ‘được’ thành ‘phải’ (bỏ sắc thái thuận lợi sai lệch, đặc biệt ở ‘dukkhavedanīyaṁ’ 3.1/13.1; đối xứng 9.1/19.1 ↔ 10.1/20.1)."
+    },
+    {
+      "seg_id": "an9.13:16.1",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "Khi được hỏi: ‘Thế thì, này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: phàm nghiệp nào phải cảm thọ khi chưa chín muồi, mong rằng nghiệp ấy ta được cảm thọ khi chín muồi?’, Hiền giả trả lời: ‘Không phải vậy, này Hiền giả.’",
+      "after": "Khi được hỏi: ‘Thế thì, này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: phàm nghiệp nào phải cảm thọ khi chưa chín muồi, mong rằng nghiệp ấy ta phải cảm thọ khi chín muồi?’, Hiền giả trả lời: ‘Không phải vậy, này Hiền giả.’",
+      "reason": "Sửa ‘được’ thành ‘phải’ (bỏ sắc thái thuận lợi sai lệch, đặc biệt ở ‘dukkhavedanīyaṁ’ 3.1/13.1; đối xứng 9.1/19.1 ↔ 10.1/20.1)."
+    },
+    {
+      "seg_id": "an9.13:17.1",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "Khi được hỏi: ‘Này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: phàm nghiệp nào phải cảm thọ nhiều, mong rằng nghiệp ấy ta được cảm thọ ít?’, Hiền giả trả lời: ‘Không phải vậy, này Hiền giả.’",
+      "after": "Khi được hỏi: ‘Này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: phàm nghiệp nào phải cảm thọ nhiều, mong rằng nghiệp ấy ta phải cảm thọ ít?’, Hiền giả trả lời: ‘Không phải vậy, này Hiền giả.’",
+      "reason": "Sửa ‘được’ thành ‘phải’ (bỏ sắc thái thuận lợi sai lệch, đặc biệt ở ‘dukkhavedanīyaṁ’ 3.1/13.1; đối xứng 9.1/19.1 ↔ 10.1/20.1)."
+    },
+    {
+      "seg_id": "an9.13:18.1",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "Khi được hỏi: ‘Thế thì, này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: phàm nghiệp nào phải cảm thọ ít, mong rằng nghiệp ấy ta được cảm thọ nhiều?’, Hiền giả trả lời: ‘Không phải vậy, này Hiền giả.’",
+      "after": "Khi được hỏi: ‘Thế thì, này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: phàm nghiệp nào phải cảm thọ ít, mong rằng nghiệp ấy ta phải cảm thọ nhiều?’, Hiền giả trả lời: ‘Không phải vậy, này Hiền giả.’",
+      "reason": "Sửa ‘được’ thành ‘phải’ (bỏ sắc thái thuận lợi sai lệch, đặc biệt ở ‘dukkhavedanīyaṁ’ 3.1/13.1; đối xứng 9.1/19.1 ↔ 10.1/20.1)."
+    },
+    {
+      "seg_id": "an9.13:20.1",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "Khi được hỏi: ‘Thế thì, này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: phàm nghiệp nào không phải cảm thọ, mong rằng nghiệp ấy ta được cảm thọ?’, Hiền giả trả lời: ‘Không phải vậy, này Hiền giả.’",
+      "after": "Khi được hỏi: ‘Thế thì, này Hiền giả Xá-lợi-phất, có phải đời sống Phạm hạnh được sống nơi Thế Tôn với mục đích: phàm nghiệp nào không phải cảm thọ, mong rằng nghiệp ấy ta phải cảm thọ?’, Hiền giả trả lời: ‘Không phải vậy, này Hiền giả.’",
+      "reason": "Sửa ‘được’ thành ‘phải’ (bỏ sắc thái thuận lợi sai lệch, đặc biệt ở ‘dukkhavedanīyaṁ’ 3.1/13.1; đối xứng 9.1/19.1 ↔ 10.1/20.1)."
+    }
+  ],
+  "philological_notes": [
+    "Khóa cấu trúc mở đầu & nhan đề Phẩm 2 phần 1/2 (an9.11–an9.13; R1-04–R1-07): Bảo toàn trọn vẹn 168/168 khóa Bilara khớp 1–1 Mahāsaṅgīti (an9.11: 59 đoạn, an9.12: 57 đoạn, an9.13: 52 đoạn), giữ chặt khóa cứng config.py: :0.1 = ‘Tăng Chi Bộ 9’ (bác bỏ thêm số bài .11/.12/.13), :0.2 = ‘2. Phẩm Sư Tử Hống’, an9.11:0.3 = ‘Kinh Sư Tử Hống’, an9.12:0.3 = ‘Kinh Còn Dư Y’ (sửa lỗi ngược nghĩa ‘Không Có Dư Y’ ở bản HTMC) và an9.13:0.3 = ‘Kinh Tôn Giả Koṭṭhika’ (bảo toàn dấu phụ MS ‘Koṭṭhika’, ‘Mahākoṭṭhika’ và tên chuẩn ‘Xá-lợi-phất’).",
+    "Hiệu đính lời thú lỗi, trích dẫn và hô ngữ trong AN 9.11 (an9.11:1.10, 13.2–13.4, 14.3–14.4; R1-08, R1-18): Chuẩn hóa đại từ ‘ngươi’ → ‘ông’ tại 1.10 để thống nhất với 1.5 và 13.4–13.5 nhưng giữ ‘nhân danh Ta’ (‘mama vacanena’, khớp an4.159, an7.22); khử lặp âm tiết ‘si’ trong ‘yathābālaṁ yathāmūḷhaṁ yathāakusalaṁ’ → ‘như kẻ ngu dại, mê muội, bất thiện’ (13.2, 13.4); giữ hiệu đính ‘asatā’ = ‘không đúng sự thật’ (sửa lỗi HTMC ‘không ý thức’) và bảo toàn cấu trúc trích dẫn ngôi ba lịch sự ‘so āyasmā’ ở 14.3–14.4.",
+    "Chuẩn hóa hệ thống chín ví dụ tu tâm và từ vựng đời thường AN 9.11 (an9.11:2.1, 4.1–12.2; R1-09, R1-16, R1-17): Hiệu chỉnh ‘sucimpi … asucimpi’ sang ‘cả đồ sạch lẫn đồ dơ’ tại năm ví dụ đầu (4.1–8.1), giữ danh từ Hán-Việt kinh điển ‘phẩn uế’ (gūthagata) và lược chữ ‘xin ăn’ dư ở ‘kaḷopihattho’ → ‘tay cầm chiếc giỏ’ (9.1), trong khi bảo toàn các thuật ngữ hình ảnh chuẩn mực ‘avāpuraṇaṁ’ (‘chìa khóa’), ‘rajoharaṇaṁ’ (‘mảnh giẻ lau chùi’), ‘usabho chinnavisāṇo’ (‘con bò đực bị cắt sừng’) và ‘medakathālikā’ (‘cái bát đựng mỡ’).",
+    "Khắc phục lỗi dịch cấu trúc tu từ bác bỏ ‘Ke ca … ke ca’ và từ ‘abyattā’ (an9.12:4.1, 11.1; R1-10): Bảo toàn hiệu đính cấu trúc bác bỏ ‘Ke ca … ke ca … jānissanti’ (sửa nhầm lẫn ‘một số … một số …’ của bản HTMC), đồng thời chỉnh ‘abyattā’ từ ‘không thông minh’ thành ‘không thông suốt’ để truyền đạt chính xác ý thiếu am tường, không có năng lực phân biệt pháp học.",
+    "Quy ước ngoặc vuông khôi phục tỉnh lược cho đủ 9 hạng người hữu dư y (an9.12:5.1–10.3; R1-01, R1-02, R1-12): Mahāsaṅgīti để rỗng hai khóa an9.12:6.4 và 6.6 và gói câu kết của hạng #2 trong ‘…pe…’ ở cuối 6.2. Đặt ngoặc vuông nhất quán cho cả ba hạng tỉnh lược: 6.2 bổ sung ‘[Này Xá-lợi-phất, đây là hạng người thứ hai …]’, 6.4 ghi ‘[Này Xá-lợi-phất, đây là hạng người thứ ba …]’ và 6.6 ghi ‘[Này Xá-lợi-phất, đây là hạng người thứ tư …]’, vừa minh bạch ranh giới biên tập với Pāli gốc vừa giữ trọn vẹn 9/9 hạng từ thứ nhất đến thứ chín và không phạm EMPTY_SEGMENT.",
+    "Đồng bộ thuật ngữ và viết hoa Thánh vị trong AN 9.12 với AN 7–9 (an9.12:5.4–10.2; R1-11, R1-13): Bỏ chú giải ngoặc đơn trong chánh văn cho ‘antarāparinibbāyī’ và thống nhất theo AN 7 (an7.16, 7.19, 7.55) là ‘bậc Trung gian Bát-niết-bàn.’ (kề cạnh ‘Bát-niết-bàn sau nửa thọ mạng’ cho ‘upahaccaparinibbāyī’, ‘Vô hành Bát-niết-bàn’, ‘Hữu hành Bát-niết-bàn’ và ‘Thượng lưu hướng đến cõi Sắc Cứu Cánh’); thống nhất kiểu viết hoa chữ đầu cụm cho ba Thánh vị tiếp theo (‘bậc Nhất lai’, ‘bậc Nhất chủng’, ‘bậc Gia gia’, khớp an9.5:4.7) và giữ mô tả trực diện ‘bậc tối đa bảy lần’ cho ‘sattakkhattuparamo’.",
+    "Chủ thể nhận thức ‘paṭibhāsi’ và đồng bộ công thức giao tiếp AN 9.12–9.13 (an9.12:1.2, 3.1, 11.3; an9.13:1.1–1.2; R1-14, R1-19): Bổ sung ‘nơi Ta’ tại 11.3 (‘pháp môn này chưa từng khởi hiện nơi Ta để thuyết cho…’) làm rõ động từ ‘paṭibhāsi’ (khớp an9.4:3.3); chỉnh ‘mang theo y bát’ → ‘cầm bát và y’ tại an9.12:3.1 (đúng trật tự ‘pattacīvara’, khớp 1.2) và thống nhất ‘sammodi / sammodanīyaṁ’ thành ‘thân hữu’ ở an9.13:1.1–1.2 (khớp an9.12:1.6–1.7, 3.5–3.6).",
+    "Hiệu đính sắc thái ‘ta me kammaṁ … hotu’ và trật tự cặp hỏi trong AN 9.13 (an9.13:1.3–20.1; R1-03): Thay ‘được cảm thọ’ thành ‘phải cảm thọ’ trên cả 18 phân đoạn hỏi và nhắc lại (đặc biệt khắc phục độ gượng ‘được cảm thọ là khổ’ ở ‘dukkhavedanīyaṁ’ 3.1/13.1 và lập lại thế đối xứng hoàn toàn giữa 9.1/19.1 và 10.1/20.1); giữ vững hiệu đính ‘chín muồi / chưa chín muồi’ (sửa lỗi in ‘thuần phục’ ở HTMC) và đúng thứ tự cặp ‘vedanīyaṁ → avedanīyaṁ’ (9.1) rồi ‘avedanīyaṁ → vedanīyaṁ’ (10.1) của MS.",
+    "Cấu trúc vấn đáp tự thuyết, tiểu từ ‘assa’, đồng bộ kết kinh và kiểm toán hình thức (an9.13:21.1–21.10; an9.11:14.5; an9.12:11.7; R1-15, R1-20): Giữ cặp ngoặc kép duy nhất chuẩn MS trong khối 21.1–21.9 (tránh chồng cấp ngoặc đơn với trích dẫn bốn Thánh đế ở 21.3–21.6) và giữ mạch phổ quát tiếng Việt thay vì lặp 7 lần tiểu từ phiếm chỉ ‘assa’; chủ động đồng bộ ba dòng kết kinh MS (‘Paṭhamaṁ/Dutiyaṁ/Tatiyaṁ’) thành ‘Kinh thứ nhất/hai/ba.’ khớp an9_b01–b02. Hậu kiểm toàn lô sạch 0 lỗi chính tả ‘sinh/nhất/Tỷ-kheo’, 0 ký tự Ð/HTML/ngoặc thẳng/gạch ngang dài/AI clichés, ngoặc cong cân bằng tuyệt đối (“/” = 41/41, ‘/’ = 44/44, [/] = 3/3, độ sâu cuối = 0/0)."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an9.11:1.10, 4.1-8.1, 9.1, 13.2, 13.4, 14.5",
+      "update": "Cập nhật theo R1-08 (MODIFIED), R1-09, R1-17 (MODIFIED), R1-18 và đồng bộ kết kinh AN 9: đổi ‘ngươi’ → ‘ông’ (giữ ‘nhân danh Ta’); sửa ‘cả đồ sạch lẫn đồ dơ’ (4.1–8.1); lược ‘xin ăn’ (9.1); sửa ‘ngu dại, mê muội, bất thiện’ (13.2, 13.4); chỉnh ‘Bài kinh thứ nhất.’ → ‘Kinh thứ nhất.’ (14.5). Bác bỏ R1-04 (giữ :0.1 = ‘Tăng Chi Bộ 9’) và R1-16 (giữ ‘phẩn uế’)."
+    },
+    {
+      "seg_id": "an9.12:3.1, 4.1, 5.4, 6.2, 6.4, 6.6, 7.2-9.2, 11.1, 11.3, 11.7",
+      "update": "Cập nhật theo R1-01, R1-02, R1-10, R1-11 (MODIFIED), R1-12, R1-13 (MODIFIED), R1-14, R1-19 và đồng bộ kết kinh: bọc ngoặc vuông nhất quán cho 3 hạng tỉnh lược #2 (6.2), #3 (6.4), #4 (6.6) đủ 9/9 hạng; chuẩn hóa ‘Trung gian Bát-niết-bàn.’ (bỏ chú giải ngoặc đơn); thống nhất viết hoa ‘Nhất lai / Nhất chủng / Gia gia’; sửa ‘không thông suốt’ (4.1, 11.1), ‘nơi Ta’ (11.3), ‘cầm bát và y’ (3.1) và ‘Kinh thứ hai.’ (11.7). Bác bỏ R1-05."
+    },
+    {
+      "seg_id": "an9.13:0.3, 1.1-1.2, 1.3-20.1, 21.1-21.10",
+      "update": "Cập nhật theo R1-03 và R1-19: sửa 18 phân đoạn ‘mong rằng nghiệp ấy ta được cảm thọ’ → ‘mong rằng nghiệp ấy ta phải cảm thọ’; đồng bộ ‘thân mật’ → ‘thân hữu’ (1.1–1.2); chỉnh ‘Kinh thứ ba.’ (21.10). Bác bỏ R1-06 (:0.1 = ‘Tăng Chi Bộ 9’), R1-07 (giữ khóa cứng config.py ‘Kinh Tôn Giả Koṭṭhika’), R1-15 (giữ cặp ngoặc MS duy nhất ở 21.1–21.9) và R1-20 (giữ câu phổ quát không lặp ‘assa’)."
+    }
+  ],
+  "gate2_status": "PASS (hard_errors=0, warnings=0, sha256=d3a7fa568e35d55f66958813019a6d575245bcb50bd27260d0eefa2fa3d6d8a7)",
+  "gate2_report": {
+    "passed": true,
+    "segment_count": 168,
+    "hard_error_count": 0,
+    "warning_count": 0,
+    "sha256": "d3a7fa568e35d55f66958813019a6d575245bcb50bd27260d0eefa2fa3d6d8a7"
+  }
+}

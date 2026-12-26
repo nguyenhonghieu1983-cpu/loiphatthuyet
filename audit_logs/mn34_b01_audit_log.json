@@ -1,0 +1,310 @@
+{
+  "batch_id": "mn34_b01",
+  "final_sha256": "6913ecc8dc676a37e9c03830441b76ff00739fd575a8233756d94435dfa5303a",
+  "summary": {
+    "total_findings": 15,
+    "accepted": 9,
+    "modified": 1,
+    "rejected": 5,
+    "gate1_warnings_total": 0,
+    "gate1_warnings_false_positive": 0,
+    "philological_notes_count": 9,
+    "segments_modified": 10,
+    "modified_segment_ids": [
+      "mn34:3.1",
+      "mn34:3.4",
+      "mn34:5.3",
+      "mn34:5.7",
+      "mn34:5.12",
+      "mn34:7.1",
+      "mn34:8.2",
+      "mn34:9.1",
+      "mn34:12.12",
+      "mn34:12.14"
+    ],
+    "mandatory_tm_sync_segments": [],
+    "quote_balance": {
+      "double_curly": "4/4 (diff=0; khớp 1-1 pali_root.json trên từng phân đoạn)",
+      "single_curly": "0/0 (diff=0; khớp 1-1 pali_root.json trên từng phân đoạn)",
+      "parens": "0/0",
+      "brackets": "0/0",
+      "straight_quotes": 0,
+      "em_dashes": "0 (pali_root.json có 1 tại mn34:1.1, lược theo mẫu khóa cứng evam_me_sutam)",
+      "en_dashes": 0,
+      "ellipses": 0,
+      "eth_char_u00d0": 0,
+      "nesting_errors": 0
+    }
+  },
+  "gate1_warning_resolutions": [],
+  "adjudications": [
+    {
+      "finding_id": "F01",
+      "seg_id": "mn34:12.14",
+      "source": "R1-BLIND",
+      "severity": "MAJOR",
+      "category": "accuracy_semantics_tense",
+      "issue": "T1 dịch 'pattattha' thành 'Hướng' (chịu ảnh hưởng từ bản tiếng Anh tham chiếu 'set your heart on sanctuary!' đọc theo hướng patthetha), làm lệch nghĩa đạt tới/chứng đắc của căn patta (pa+√āp).",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Văn bản gốc Mahāsaṅgīti ghi rõ 'pattattha' (hai chữ t, không có e), cùng gốc patta (< pa+√āp) với 'sampattaṁ' (12.5), 'appattaṁ' (12.6) và 'nibbānapattiyā' (12.10). Dù hiểu 'pattattha' là cấu trúc hoàn thành ngôi 2 số nhiều 'patta + attha' ('các vị đã đạt') hay sắc thái khuyến tấn song hành với 'hotha' (12.13, 'hãy đạt'), động từ chuẩn phải là 'đạt', không phải 'hướng'. Sửa thành 'Đạt an ổn, Tỷ-kheo!”' vừa giữ đúng 5 tiếng, vừa bảo toàn 'khemaṁ', không bồi đắp 'Niết-bàn', giữ nguyên khóa 'Tỷ-kheo' và khớp cặp ngoặc cong '”' với '“' ở 12.3 (dq_diff=0, sq_diff=0).",
+      "before": "Hướng an ổn, Tỷ-kheo!”",
+      "after": "Đạt an ổn, Tỷ-kheo!”"
+    },
+    {
+      "finding_id": "F02",
+      "seg_id": "mn34:3.1",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "punctuation_consistency",
+      "issue": "Thiếu dấu phẩy sau 'Rồi', không đồng nhất với các câu có hô ngữ 'này các Tỷ-kheo,' trong cùng bài kinh.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Thêm dấu phẩy sau 'Rồi' để khớp mẫu câu Pāli 'Atha kho, bhikkhave,' và đồng nhất 100% với các hô ngữ khác trong MN 34 ('Thuở xưa, này các Tỷ-kheo,', 'Bởi vì, này các Tỷ-kheo,', 'Cũng vậy, này các Tỷ-kheo,', 'Ví như, này các Tỷ-kheo,', 'Còn Ta, này các Tỷ-kheo,').",
+      "before": "Rồi này các Tỷ-kheo, đàn bò tụ lại thành vòng tròn giữa dòng sông Gaṅgā và ngay tại đó đã lâm vào cảnh tai họa khốn cùng.",
+      "after": "Rồi, này các Tỷ-kheo, đàn bò tụ lại thành vòng tròn giữa dòng sông Gaṅgā và ngay tại đó đã lâm vào cảnh tai họa khốn cùng."
+    },
+    {
+      "finding_id": "F03",
+      "seg_id": "mn34:3.4",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "accuracy_quantifier",
+      "issue": "'có những' làm nhẹ sắc thái lượng từ quan hệ phổ quát 'ye hi keci' và làm yếu mối tương ứng với 'tesaṁ' ở vế sau.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Đổi 'có những Sa-môn hay Bà-la-môn' thành 'bất cứ những Sa-môn hay Bà-la-môn nào' để chuyển tải chính xác lượng từ phổ quát 'ye hi keci' và đồng bộ liên kinh với mn11_b01_final.json ('bất cứ những Sa-môn hay Bà-la-môn nào').",
+      "before": "Cũng vậy, này các Tỷ-kheo, có những Sa-môn hay Bà-la-môn không thiện xảo về đời này,",
+      "after": "Cũng vậy, này các Tỷ-kheo, bất cứ những Sa-môn hay Bà-la-môn nào không thiện xảo về đời này,"
+    },
+    {
+      "finding_id": "F04",
+      "seg_id": "mn34:5.12",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "accuracy_quantifier",
+      "issue": "Cùng mẫu câu đối xứng với mn34:3.4: 'có những' làm nhẹ lượng từ phổ quát 'ye hi keci'.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn để giữ đối xứng tuyệt đối với mn34:3.4 và đồng bộ liên kinh với mn11_b01_final.json.",
+      "before": "Cũng vậy, này các Tỷ-kheo, có những Sa-môn hay Bà-la-môn thiện xảo về đời này,",
+      "after": "Cũng vậy, này các Tỷ-kheo, bất cứ những Sa-môn hay Bà-la-môn nào thiện xảo về đời này,"
+    },
+    {
+      "finding_id": "F05",
+      "seg_id": "mn34:5.7",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "syntax_clarity",
+      "issue": "Tách dấu phẩy và lặp 'những con' trong 'những con bê nhỏ, những con gầy yếu' dễ gây hiểu nhầm thành hai nhóm bê khác nhau, trong khi 'kisābalake' bổ nghĩa trực tiếp cho 'vacchake' và ứng với một hạng Thánh giả duy nhất (Dự lưu ở 9.2).",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Gộp gọn thành 'những con bê nhỏ gầy yếu.' để đúng cấu trúc bổ nghĩa tính từ–danh từ của 'vacchake kisābalake' (khác với cặp đực/cái 'vacchatare vacchatariyo' ở 5.5) và bảo toàn phép ẩn dụ 1-1 ứng với bậc Dự lưu.",
+      "before": "Tiếp đến, người ấy lùa qua những con bê nhỏ, những con gầy yếu.",
+      "after": "Tiếp đến, người ấy lùa qua những con bê nhỏ gầy yếu."
+    },
+    {
+      "finding_id": "F06",
+      "seg_id": "mn34:9.1",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "syntax_clarity",
+      "issue": "Đồng dạng với mn34:5.7: lặp ', những con' làm loãng quan hệ tính từ–danh từ của 'vacchakā kisābalakā'.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn để đồng bộ tuyệt đối với mn34:5.7.",
+      "before": "Ví như, này các Tỷ-kheo, những con bê nhỏ, những con gầy yếu ấy đã cắt ngang dòng sông Gaṅgā, sang đến bờ bên kia an toàn;",
+      "after": "Ví như, này các Tỷ-kheo, những con bê nhỏ gầy yếu ấy đã cắt ngang dòng sông Gaṅgā, sang đến bờ bên kia an toàn;"
+    },
+    {
+      "finding_id": "F07",
+      "seg_id": "mn34:12.3..mn34:12.14",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "verse_prosody",
+      "issue": "Khổ 1 ('sau/bày/đến/tới') và khổ 3 ('cắt/tan/hỷ/kheo') không hiệp vần; 12.5–12.6 cùng kết thúc bằng thanh sắc ('đến/tới').",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên cấu trúc 12 dòng ngũ ngôn sát nghĩa gốc Pāli (riêng 12.12 sửa theo F15 và 12.14 sửa theo F01). Không ép vần tại khổ 1 vì sẽ làm lệch các cặp từ nguyên cốt lõi như 'paro loko' ('đời sau') và đối lập phủ định 'sampattaṁ / appattaṁ' ('với đến / chẳng tới'). Khổ 2 đã hiệp vần tự nhiên ('gian/bàn'), khổ 3 đạt thế đối thanh trắc–bằng–trắc–bằng đều đặn ('cắt/tan/hỷ/kheo') sau khi sửa F01 và F15.",
+      "before": "12.3–12.14: giữ nhịp ngũ ngôn bám sát Pāli (đã sửa F01 ở 12.14 và F15 ở 12.12)",
+      "after": "12.3–12.14: giữ nguyên khổ 1–2 và 12.11, 12.13 (sửa 12.12 theo F15, 12.14 theo F01)"
+    },
+    {
+      "finding_id": "F08",
+      "seg_id": "mn34:1.6",
+      "source": "R1-BLIND",
+      "severity": "INFO",
+      "category": "terminology_consistency",
+      "issue": "'Thế Tôn thuyết giảng như sau:' thêm chữ 'giảng' so với nguyên động từ 'etadavoca'.",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên tuyệt đối để khớp 100% mục khóa bộ nhớ dịch thuật tm_matches.json (mn34:1.6) và đồng bộ liên kinh với các lô Trung Bộ đã khóa (mn10_b01, mn11_b01, mn14_b01, mn16_b01, mn17_b01).",
+      "before": "Thế Tôn thuyết giảng như sau:",
+      "after": "Thế Tôn thuyết giảng như sau:"
+    },
+    {
+      "finding_id": "F09",
+      "seg_id": "mn34:3.1",
+      "source": "R1-BLIND",
+      "severity": "INFO",
+      "category": "lexicon_nuance",
+      "issue": "R1 nêu tùy chọn đổi 'tụ lại thành vòng tròn' thành 'quẩn lại thành vòng tròn' hoặc 'xoay vòng tụ lại' để tăng động tính trong dòng sông xiết.",
+      "decision": "REJECTED",
+      "rationale": "Giữ 'tụ lại thành vòng tròn' vì bám sát đúng mục từ trong dict_lookup.json ('āmaṇḍaliyā: a (rough) circle; a group'), không tự thêm động tính 'xoay vòng' hay 'quẩn lại' ngoài nguyên văn (mn34:3.1 chỉ sửa dấu phẩy theo F02). Ghi nhận sắc thái ngữ cảnh dòng chảy xiết trong philological_notes.",
+      "before": "tụ lại thành vòng tròn",
+      "after": "tụ lại thành vòng tròn"
+    },
+    {
+      "finding_id": "F10",
+      "seg_id": "mn34:5.3",
+      "source": "R1-BLIND",
+      "severity": "INFO",
+      "category": "lexicon_nuance",
+      "issue": "'damma' (động tính từ khả năng của √dam) mang nghĩa 'cần/có thể thuần luyện'; chữ 'dễ' trong 'dễ thuần luyện' là diễn giải nhẹ.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận phương án của R1: đổi 'dễ thuần luyện' thành 'có thể thuần luyện' để bám sát nghĩa khả năng của động tính từ 'damma', loại bỏ từ 'dễ' ngoài mặt chữ Pāli và vẫn tự nhiên khi áp dụng vào ẩn dụ bậc thánh ở mn34:7.1–7.2.",
+      "before": "Tiếp đến, người ấy lùa qua những con bò khỏe mạnh, những con bò dễ thuần luyện.",
+      "after": "Tiếp đến, người ấy lùa qua những con bò khỏe mạnh, những con bò có thể thuần luyện."
+    },
+    {
+      "finding_id": "F11",
+      "seg_id": "mn34:7.1",
+      "source": "R1-BLIND",
+      "severity": "INFO",
+      "category": "lexicon_nuance",
+      "issue": "Đồng dạng với mn34:5.3.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận để đồng bộ tuyệt đối với mn34:5.3.",
+      "before": "Ví như, này các Tỷ-kheo, những con bò khỏe mạnh, những con bò dễ thuần luyện ấy đã cắt ngang dòng sông Gaṅgā, sang đến bờ bên kia an toàn;",
+      "after": "Ví như, này các Tỷ-kheo, những con bò khỏe mạnh, những con bò có thể thuần luyện ấy đã cắt ngang dòng sông Gaṅgā, sang đến bờ bên kia an toàn;"
+    },
+    {
+      "finding_id": "F12",
+      "seg_id": "mn34:6.2",
+      "source": "R1-BLIND",
+      "severity": "INFO",
+      "category": "number_precision",
+      "issue": "'parikkhīṇabhavasaṁyojanā' thiếu lượng từ số nhiều 'các' trước 'kiết sử'; đồng thời cả khīṇa và parikkhīṇa cùng dùng 'đoạn tận'.",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên 'đã đoạn tận kiết sử trói buộc vào hữu,' vì trong hợp từ bahubbīhi 'parikkhīṇabhavasaṁyojanā', thành tố 'bhavasaṁyojana' là thân từ khái quát không đánh dấu số (tương ứng cách dùng 'hữu kiết sử' ở mn1_b01, mn22_b02), không buộc phải thêm 'các'. Cách dịch lặp 'đoạn tận' cho cả 'khīṇa' và 'parikkhīṇa' giữ nhịp trang nghiêm và đúng nghĩa dứt sạch.",
+      "before": "đã đoạn tận kiết sử trói buộc vào hữu,",
+      "after": "đã đoạn tận kiết sử trói buộc vào hữu,"
+    },
+    {
+      "finding_id": "F13",
+      "seg_id": "mn34:8.2",
+      "source": "R1-BLIND",
+      "severity": "INFO",
+      "category": "grammar_nuance",
+      "issue": "'tanuttā' là danh từ trừu tượng biến cách xuất xứ ('sự mỏng nhẹ / suy giảm'); chữ 'làm' trong 'do làm suy giảm' hơi thêm chủ ý tác động.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận phương án của R1: đổi 'do làm suy giảm tham, sân, si,' thành 'do tham, sân, si mỏng nhẹ,' để bám sát nghĩa danh từ trừu tượng xuất xứ trong dict_lookup.json ('tanutta: thinness; diminution; reduction'), bỏ chữ 'làm' không có trong gốc và đồng bộ hoàn toàn với mn6_b01_final.json ('do tham, sân, si mỏng nhẹ').",
+      "before": "do làm suy giảm tham, sân, si,",
+      "after": "do tham, sân, si mỏng nhẹ,"
+    },
+    {
+      "finding_id": "F14",
+      "seg_id": "mn34:10.2",
+      "source": "R1-BLIND",
+      "severity": "INFO",
+      "category": "capitalization_consistency",
+      "issue": "Viết thường 'tùy pháp hành, tùy tín hành' trong khi 'Nhất lai' (8.2) và 'Dự lưu' (9.2) được viết hoa.",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên chữ thường 'bậc tùy pháp hành, tùy tín hành;' để đồng bộ liên kinh với mn22_b02_final.json ('tùy pháp hành hay bậc tùy tín hành'). Về mặt quy ước biên tập, 'Nhất lai' và 'Dự lưu' viết hoa như danh xưng quả vị Thánh, còn 'tùy pháp hành, tùy tín hành' là đặc tính tu tập hướng quả nên viết thường vẫn chuẩn xác và trang nghiêm.",
+      "before": "bậc tùy pháp hành, tùy tín hành;",
+      "after": "bậc tùy pháp hành, tùy tín hành;"
+    },
+    {
+      "finding_id": "F15",
+      "seg_id": "mn34:12.9..mn34:12.12",
+      "source": "R1-BLIND",
+      "severity": "INFO",
+      "category": "verse_compression",
+      "issue": "12.9 thêm 'rộng' cho 'vivaṭaṁ'; 12.10 nén 'khemaṁ nibbānapattiyā' nên lược 'để'; 12.12 'Vỡ nát' hơi gắt khi đi liền sau 'Dòng' (sotaṁ) ở 12.11.",
+      "decision": "MODIFIED",
+      "rationale": "Giữ nguyên 12.9 ('Mở rộng cửa bất tử,') và 12.10 ('An ổn đạt Niết-bàn.') vì cả hai đều tròn 5 tiếng và 12.10 bảo toàn đủ cả ba nghĩa cốt lõi khema, nibbāna, pattiyā (nếu thêm 'để' sẽ vỡ thể ngũ ngôn). Riêng 12.12 điều chỉnh 'Vỡ nát và tiêu tan;' thành 'Phá hủy và tiêu tan;' để khớp sát nghĩa 'demolished; destroyed' của 'viddhastaṁ' (dict_lookup.json), tránh hình ảnh vật rắn vỡ nát khi nối với 'Dòng Ác ma', không lặp từ 'tan' và giữ đúng thế đối thanh T-B-T-B ('cắt/tan/hỷ/kheo').",
+      "before": "12.9: Mở rộng cửa bất tử, | 12.10: An ổn đạt Niết-bàn. | 12.12: Vỡ nát và tiêu tan;",
+      "after": "12.9: Mở rộng cửa bất tử, | 12.10: An ổn đạt Niết-bàn. | 12.12: Phá hủy và tiêu tan;"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "mn34:0.1–1.6, mn34:12.1, mn34:12.15",
+      "note": "Khung mở và kết Cūḷagopālakasutta (bài kinh thứ tư của Mahāyamakavagga): giữ nguyên 7/7 mục tm_matches.json (gồm cả mn34:1.6 'Thế Tôn thuyết giảng như sau:' sau khi bác bỏ F08, và mn34:1.1 lược '—' theo mẫu khóa cứng evam_me_sutam). Giữ đúng dấu phụ Pāli cho Vajjī, Ukkacelā, sông Gaṅgā và dùng Ma-kiệt-đà, Ma vương / Ác ma theo Hiến pháp v1.1.0-LOCKED; khôi phục dòng kết mn34:12.15 và đọc chuẩn 'catutthaṁ' = 'bài kinh thứ tư' (tránh bẫy từ điển 'for a fourth time')."
+    },
+    {
+      "seg_id": "mn34:2.1, mn34:3.1–3.3, mn34:4.1, mn34:5.11",
+      "note": "Bối cảnh người chăn bò xứ Ma-kiệt-đà: 'saradasamaye' = 'tiết mùa thu' (mùa ngay sau mùa mưa, không dịch 'mùa gặt hái' như bản cũ); 'uttaraṁ tīraṁ suvidehānaṁ' = 'bờ phía bắc của dân Suvideha' (khôi phục 'phía bắc' và dạng sở hữu số nhiều). Tại mn34:3.1, chấp nhận F02 thêm dấu phẩy ('Rồi, này các Tỷ-kheo,') cho đồng nhất hô ngữ; bác bỏ F09 giữ 'tụ lại thành vòng tròn' sát mục từ dict_lookup.json ('āmaṇḍaliyā: a (rough) circle; a group'), dù trong ngữ cảnh nước xiết có thể gợi sắc thái xoay quẩn."
+    },
+    {
+      "seg_id": "mn34:3.4, mn34:5.12, mn34:11.1",
+      "note": "Lượng từ phổ quát và cặp pháp số: chấp nhận F03 và F04, đổi 'có những' thành 'bất cứ những Sa-môn hay Bà-la-môn nào' để phản ánh đúng lực khái quát của 'ye hi keci' (liên kết chặt với 'tesaṁ' ở vế sau) và đồng bộ 100% với mn11_b01_final.json. Bảo toàn thuật ngữ đối xứng 'không thiện xảo về / thiện xảo về' (akusalā / kusalā + sở hữu cách), 'cảnh giới của Ma vương / không thuộc Ma vương', 'cảnh giới của Tử thần / không thuộc Tử thần' và 'bất lợi và đau khổ / lợi ích và an lạc'."
+    },
+    {
+      "seg_id": "mn34:5.1–5.3, mn34:6.1, mn34:7.1",
+      "note": "Nhóm bò thứ nhất và thứ hai: bảo toàn đủ 3 phẩm từ 'những con bò đực, những con bò cha, những con dẫn đàn' ('usabhā gopitaro gopariṇāyakā', không lược mất 'gopitaro' và không nhầm với 'gopati'). Tại nhóm thứ hai ('balavagāvo dammagāvo'), chấp nhận F10 và F11, đổi 'dễ thuần luyện' thành 'có thể thuần luyện' để sát nghĩa động tính từ khả năng 'damma' (√dam), bỏ sắc thái diễn giải 'dễ' ngoài mặt chữ Pāli."
+    },
+    {
+      "seg_id": "mn34:5.5–5.9, mn34:8.1, mn34:9.1, mn34:10.1",
+      "note": "Nhóm bê lớn, bê nhỏ và bê sơ sinh: giữ phân biệt đực/cái ở 'vacchatare vacchatariyo' ('những con bê đực lớn, những con bê cái lớn'). Tách đúng sandhi 'kisa + abalaka' = 'gầy yếu' (không dịch sai thành 'còn bú' như bản cũ) và chấp nhận F05, F06 gộp gọn 'những con bê nhỏ gầy yếu' để giữ đúng quan hệ bổ nghĩa cho một nhóm duy nhất tương ứng bậc Dự lưu. Ở mn34:5.9 và 10.1, 'mātugoravakena vuyhamāno' = 'nhờ tiếng rống của bò mẹ mà được đưa theo' (đúng gốc go-ravaka và bị động của vahati)."
+    },
+    {
+      "seg_id": "mn34:6.2, mn34:7.2, mn34:8.2, mn34:9.2, mn34:10.2",
+      "note": "Đối chiếu 4 hạng Thánh giả và 2 hạng hành giả: bảo toàn đối lập thì 'pāraṅgatā' (6.2: 'đã sang đến bờ bên kia an toàn') với 'pāraṁ gamissanti' (7.2–10.2: 'cũng sẽ... sang đến bờ bên kia an toàn'); không tự chèn danh xưng 'Bất lai' ở 7.2 và sửa đúng xuất xứ cách 'tasmā lokā' = 'từ thế giới ấy'. Bác bỏ F12 (giữ 'kiết sử trói buộc vào hữu' cho hợp từ không đánh dấu số 'bhavasaṁyojana'), chấp nhận F13 tại 8.2 ('do tham, sân, si mỏng nhẹ,' sát 'tanuttā' và khớp mn6_b01_final.json), và bác bỏ F14 tại 10.2 (giữ chữ thường 'tùy pháp hành, tùy tín hành' khớp mn22_b02_final.json và đúng trật tự Pāli)."
+    },
+    {
+      "seg_id": "mn34:12.3–12.12",
+      "note": "Phân tích hai khổ kệ đầu và dòng 12.11–12.12: bác bỏ F07 để ưu tiên bảo toàn đối xứng từ nguyên Pāli ('đời sau', 'với đến / chẳng tới' cho 'sampattaṁ / appattaṁ') hơn là ép vần; ghi nhận 'jānatā' = 'Bậc Biết' và 'sambuddhena' = 'Bậc Chánh Giác'. Điều chỉnh F15 (MODIFIED): giữ 12.9 ('Mở rộng cửa bất tử,') và 12.10 ('An ổn đạt Niết-bàn.', đủ cả khema, nibbāna và pattiyā trong 5 tiếng), riêng 12.12 sửa 'Vỡ nát và tiêu tan;' → 'Phá hủy và tiêu tan;' sát 'viddhastaṁ' (dict_lookup: 'demolished; destroyed') và hợp mạch hình ảnh 'Dòng Ác ma bị cắt'."
+    },
+    {
+      "seg_id": "mn34:12.13–12.14",
+      "note": "Phán quyết trọng yếu F01 về 'pattattha' (MAJOR): Mahāsaṅgīti chép 'Khemaṁ pattattha bhikkhavo”ti.' (double 'tt', không có nguyên âm 'e'). Hình thái này thuộc căn 'patta' (< pa+√āp: đạt được, chứng đắc), cùng họ từ với 'sampattaṁ' (12.5), 'appattaṁ' (12.6) và 'nibbānapattiyā' (12.10). Cách dịch 'Hướng' của T1 (theo ghi chú diff_notes cũ bám bản tiếng Anh 'set your heart on sanctuary!') phản ánh cách đọc dị bản/chú giải 'patthetha' (< pattheti: hướng nguyện, mong ước) chứ không phải mặt chữ Mahāsaṅgīti. Về ngữ pháp, 'pattattha' có thể phân tích là 'patta + attha' ('các vị đã đạt') hoặc mang sắc thái khuyến tấn song hành với 'hotha' ở 12.13 ('hãy đạt'); do đó sửa dứt điểm thành 'Đạt an ổn, Tỷ-kheo!”' (đúng 5 tiếng, không tự thêm 'Niết-bàn')."
+    },
+    {
+      "seg_id": "Hậu kiểm hình thức 52 đoạn & Code Gate 2",
+      "note": "Đối chiếu toàn vẹn 52/52 khóa khớp pali_root.json: ngoặc kép cong '4/4' (dq_diff=0, khớp từng phân đoạn), ngoặc đơn cong '0/0' (sq_diff=0), 0 ngoặc thẳng, 0 ngoặc tròn/vuông, 0 lỗi lồng ngoặc, 0 en-dash, 0 ETH 'Ð' (U+00D0), 0 khoảng trắng kép, 0 sanh/nhứt/Tỳ-kheo/Tì-kheo/A la hán, 0 từ nối kiểu AI. Gạch ngang dài '—': 0 (pali có 1 ở mn34:1.1, lược theo mẫu khóa evam_me_sutam). Tất cả 12 dòng kệ mn34:12.3–12.14 chuẩn 5 tiếng/dòng. Tổng phán quyết T2: 15 findings (9 ACCEPTED, 1 MODIFIED, 5 REJECTED), 10 phân đoạn chỉnh sửa. Gate 1: 0 cảnh báo. Code Gate 2: PASS (hard_errors=0, warnings=0). SHA-256: 6913ecc8dc676a37e9c03830441b76ff00739fd575a8233756d94435dfa5303a."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "mn34:3.1",
+      "minh_chau": "xô nhau tụ lại (T1: Rồi này các Tỷ-kheo, ... tụ lại thành vòng tròn)",
+      "new_vi": "Rồi, này các Tỷ-kheo, đàn bò tụ lại thành vòng tròn giữa dòng sông Gaṅgā và ngay tại đó đã lâm vào cảnh tai họa khốn cùng.",
+      "reason": "T2 chấp nhận F02 (thêm dấu phẩy sau 'Rồi' cho nhất quán hô ngữ); bác bỏ F09 (giữ 'tụ lại thành vòng tròn' sát dict_lookup.json)."
+    },
+    {
+      "seg_id": "mn34:3.4, mn34:5.12",
+      "minh_chau": "(diff_notes không trích riêng 'ye hi keci' | T1: có những Sa-môn hay Bà-la-môn)",
+      "new_vi": "bất cứ những Sa-môn hay Bà-la-môn nào không thiện xảo / thiện xảo",
+      "reason": "T2 chấp nhận F03 và F04: phản ánh chuẩn lượng từ phổ quát 'ye hi keci' và đồng bộ liên kinh với mn11_b01_final.json."
+    },
+    {
+      "seg_id": "mn34:5.3, mn34:7.1",
+      "minh_chau": "bò đực (thu hẹp balavagāvo dammagāvo | T1: những con bò dễ thuần luyện)",
+      "new_vi": "những con bò khỏe mạnh, những con bò có thể thuần luyện (ấy)",
+      "reason": "T2 chấp nhận F10 và F11: sát động tính từ khả năng 'damma' (√dam), bỏ từ diễn giải 'dễ' ngoài mặt chữ Pāli."
+    },
+    {
+      "seg_id": "mn34:5.7, mn34:9.1",
+      "minh_chau": "bò con còn bú (dịch sai kisābalake | T1: những con bê nhỏ, những con gầy yếu)",
+      "new_vi": "những con bê nhỏ gầy yếu (ấy)",
+      "reason": "T2 chấp nhận F05 và F06: gộp tính từ bổ nghĩa 'kisābalake' trực tiếp cho 'vacchake', tránh tách nhầm một hạng ẩn dụ thành hai nhóm."
+    },
+    {
+      "seg_id": "mn34:8.2",
+      "minh_chau": "(diff_notes không trích riêng 'tanuttā' | T1: do làm suy giảm tham, sân, si,)",
+      "new_vi": "do tham, sân, si mỏng nhẹ,",
+      "reason": "T2 chấp nhận F13: sát danh từ trừu tượng xuất xứ 'tanuttā' (dict_lookup.json), bỏ chữ 'làm' và đồng bộ với mn6_b01_final.json."
+    },
+    {
+      "seg_id": "mn34:12.12",
+      "minh_chau": "(diff_notes không trích riêng 'viddhastaṁ' | T1: Vỡ nát và tiêu tan;)",
+      "new_vi": "Phá hủy và tiêu tan;",
+      "reason": "T2 điều chỉnh F15 (MODIFIED): sát 'viddhastaṁ' ('demolished; destroyed'), tránh sắc thái vật rắn vỡ nát sau 'Dòng Ác ma', giữ nhịp 5 tiếng và T-B-T-B."
+    },
+    {
+      "seg_id": "mn34:12.14",
+      "minh_chau": "tự thêm 'Niết-bàn' và tách '(Này các Tỷ-kheo)' xuống dòng riêng (theo diff_notes | T1: Hướng an ổn, Tỷ-kheo!”)",
+      "new_vi": "Đạt an ổn, Tỷ-kheo!”",
+      "reason": "T2 chấp nhận F01 (MAJOR), đính chính ghi chú diff_notes cũ: Mahāsaṅgīti ghi 'pattattha' (< patta, pa+√āp: đạt được), không phải 'patthetha' ('set your heart on' của bản tiếng Anh); giữ 5 tiếng và không bồi đắp 'Niết-bàn'."
+    },
+    {
+      "seg_id": "mn34:1.6, mn34:6.2, mn34:10.2, mn34:12.3–12.10",
+      "minh_chau": "10.2: giữ thứ tự tùy pháp hành, tùy tín hành; 12.10: lược dịch 'pattiyā' (1.6, 6.2 không trích riêng trong diff_notes)",
+      "new_vi": "Giữ nguyên bản T1",
+      "reason": "T2 bác bỏ F08 (khớp tm_matches.json), F12 (hợp từ không đánh dấu số), F14 (khớp mn22_b02_final.json) và F07 (ưu tiên bảo toàn đối lập từ nguyên Pāli hơn ép vần)."
+    }
+  ]
+}

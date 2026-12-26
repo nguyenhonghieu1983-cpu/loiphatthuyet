@@ -1,0 +1,232 @@
+{
+  "batch_id": "sn38_b02",
+  "phase": "phase4_16",
+  "uids": [
+    "sn38.10",
+    "sn38.11",
+    "sn38.12",
+    "sn38.13",
+    "sn38.14",
+    "sn38.15",
+    "sn38.16"
+  ],
+  "glossary_version": "1.1.0-LOCKED",
+  "summary_counts": {
+    "total_r1": 9,
+    "total_r1_findings": 6,
+    "total_r1_info": 3,
+    "total_gate1_warnings": 0,
+    "total_adjudications": 9,
+    "accepted": 4,
+    "modified": 2,
+    "rejected": 3,
+    "critical": 0,
+    "major": 1,
+    "medium": 1,
+    "minor": 4,
+    "info": 3,
+    "segments_total": 123,
+    "segments_modified": 11,
+    "propagated_edits": 3,
+    "titles_0_2_modified": 0,
+    "titles_0_3_modified": 1
+  },
+  "propagated_consistency_edits": [
+    {
+      "rule": "R1-001 (Sakkāya title-body-uddāna harmonization)",
+      "seg_ids": [
+        "sn38.15:0.3"
+      ],
+      "summary": "Cập nhật tiêu đề sn38.15:0.3 từ ‘Thân Kiến’ sang ‘Hữu Thân’ khớp config.py PHASE4_SUTTAS đã hiệu đính (TITLE_DIFFS=0), đồng bộ 100% với thân kinh sn38.15:1.1–1.12 và kệ tóm tắt sn38.16:2.6."
+    },
+    {
+      "rule": "R1-003 (vuccati opening harmonization with sn38_b01)",
+      "seg_ids": [
+        "sn38.10:1.1",
+        "sn38.11:1.1",
+        "sn38.12:1.1",
+        "sn38.13:1.1",
+        "sn38.14:1.1",
+        "sn38.15:1.1"
+      ],
+      "summary": "Đồng bộ câu mở đầu bị động vô nhân xưng vuccati ở cả 6 kinh sn38.10–sn38.15 từ ‘được gọi là như vậy.’ sang ‘người ta nói như vậy.’, khớp 100% với toàn bộ 7 câu vuccati đã khóa trong sn38_b01 và canonical_tm.json."
+    },
+    {
+      "rule": "R1-006 / R1-007 (uddāna cross-batch harmonization with sn38_b01)",
+      "seg_ids": [
+        "sn38.16:2.1",
+        "sn38.16:2.2",
+        "sn38.16:2.3"
+      ],
+      "summary": "Đồng bộ kệ tóm tắt uddāna với sn38_b01 và nguyên bản Pāli: 2.1 thêm ‘và’ cho arahattañca và khớp ‘A-la-hán quả’ (sn38.2), 2.2 sửa ‘Bậc thuyết pháp’ → ‘Người nói đúng Pháp’ (sn38.3), 2.3 sửa ‘An ủi, an ủi tối thượng’ → ‘An ổn, an ổn tối thượng’ (sn38.5–38.6)."
+    }
+  ],
+  "adjudications": [
+    {
+      "id": "R1-001",
+      "seg_id": "sn38.15:0.3",
+      "severity": "HIGH",
+      "category": "terminology_doctrinal_mismatch",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Điều phối đã cập nhật config.py (PHASE4_SUTTAS dòng 5063) vi_title_canon sang ‘Kinh Câu Hỏi Về Hữu Thân (Sakkāyapañhāsutta)’, bảo đảm TITLE_DIFFS=0. Về giáo lý, sakkāya (sat + kāya, ‘hữu thân’) được định nghĩa ngay tại sn38.15:1.3–1.5 là năm thủ uẩn (pañcupādānakkhandhā), đối tượng cần liễu tri (pariññāya), khác hẳn sakkāyadiṭṭhi (‘thân kiến’, tà kiến chấp ngã cần đoạn tận). Bản sửa đồng bộ 100% giữa tiêu đề 0.3, thân kinh 1.1–1.12 và kệ tóm tắt sn38.16:2.6.",
+      "before": "Kinh Câu Hỏi Về Thân Kiến (Sakkāyapañhāsutta)",
+      "after": "Kinh Câu Hỏi Về Hữu Thân (Sakkāyapañhāsutta)"
+    },
+    {
+      "id": "R1-002",
+      "seg_id": "sn38.10:1.13, sn38.11:1.13, sn38.12:1.13, sn38.13:1.13, sn38.14:1.13, sn38.15:1.13",
+      "severity": "MEDIUM",
+      "category": "idiom_and_syntax",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ để giữ khóa đồng bộ liên lô và TM đã chốt. Lô sn38_b01 (mục R1-006 MODIFIED) đã thẩm định cấu trúc Pāli alaṁ + tặng cách (appamādāya) theo Chú giải Spk (alaṁ = yuttaṁ, kallaṁ, anucchavikaṁ = thích đáng, đủ xứng đáng) và chốt câu kết trong canonical_tm.json / tm_matches.json là ‘Và thật xứng đáng, này Hiền giả Xá-lợi-phất, để không phóng dật.”’. Trong mạch văn ngay sau lời tán thán con đường/đạo lộ (1.12), cách diễn đạt này nối tiếp tự nhiên với ‘con đường/đạo lộ tốt đẹp ấy’ và giữ thống nhất tuyệt đối cho cả 15 bài kinh song song của SN 38 (sn38.1–sn38.15).",
+      "before": "Và thật xứng đáng, này Hiền giả Xá-lợi-phất, để không phóng dật.”",
+      "after": "Và thật xứng đáng, này Hiền giả Xá-lợi-phất, để không phóng dật.”"
+    },
+    {
+      "id": "R1-003",
+      "seg_id": "sn38.10:1.1, sn38.11:1.1, sn38.12:1.1, sn38.13:1.1, sn38.14:1.1, sn38.15:1.1",
+      "severity": "LOW",
+      "category": "translation_naturalness_and_addition",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận nhận định của R1 rằng ‘được gọi là như vậy’ hơi cứng cho bị động vô nhân xưng vuccati, nhưng lược bỏ chữ ‘vẫn’ không có từ đối ứng trong Pāli ở phương án thứ hai của R1 để chốt ‘người ta nói như vậy.’. Cách sửa này vừa tự nhiên trong tiếng Việt vừa khớp từng ký tự với toàn bộ 7 câu mở đầu vuccati đã khóa trong sn38_b01 (sn38.1, 38.2, 38.5, 38.6, 38.7, 38.8, 38.9) và canonical_tm.json.",
+      "before": "“‘Khát ái, khát ái’, này Hiền giả Xá-lợi-phất, được gọi là như vậy. (và 5 câu tương ứng: Bộc lưu, Chấp thủ, Hữu, Khổ, Hữu thân)",
+      "after": "“‘Khát ái, khát ái’, này Hiền giả Xá-lợi-phất, người ta nói như vậy. (và 5 câu tương ứng: Bộc lưu, Chấp thủ, Hữu, Khổ, Hữu thân)"
+    },
+    {
+      "id": "R1-004",
+      "seg_id": "sn38.10:0.3, sn38.10:1.1, sn38.10:1.2, sn38.10:1.3, sn38.10:1.5, sn38.10:1.6, sn38.10:1.7, sn38.10:1.8, sn38.10:1.9, sn38.10:1.11, sn38.10:1.12, sn38.16:2.5",
+      "severity": "LOW",
+      "category": "internal_consistency",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên khóa cứng tiêu đề sn38.10:0.3 (‘Kinh Câu Hỏi Về Ái (Taṇhāpañhāsutta)’) khớp config.py PHASE4_SUTTAS để bảo đảm TITLE_DIFFS=0. Cả ‘ái’ và ‘khát ái’ đều thuộc vi_allowed_variants của mục tanha trong Hiến pháp v1.1.0-LOCKED: tiêu đề và kệ tóm tắt (sn38.16:2.5) dùng gọn ‘Ái’, trong khi thân kinh (1.1–1.12) dùng ‘khát ái’ giữ đầy đủ từ nguyên ‘cơn khát’ (taṇhā) và hài hòa với ‘dục ái, hữu ái, phi hữu ái’ (1.4).",
+      "before": "sn38.10:0.3: Kinh Câu Hỏi Về Ái (Taṇhāpañhāsutta) | 1.1–1.12: khát ái | sn38.16:2.5: Ái",
+      "after": "sn38.10:0.3: Kinh Câu Hỏi Về Ái (Taṇhāpañhāsutta) | 1.1–1.12: khát ái | sn38.16:2.5: Ái"
+    },
+    {
+      "id": "R1-005",
+      "seg_id": "sn38.16:1.4, sn38.16:1.5, sn38.16:1.6",
+      "severity": "LOW",
+      "category": "lexical_nuance",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên ‘hoan hỷ’ / ‘người đã hoan hỷ’ theo đa số tiền lệ đã khóa trong canonical_tm.json (hơn 12 lượt dịch abhirati / abhirata / anabhirati là ‘hoan hỷ’ / ‘không hoan hỷ’, như abhiratā brahmacariye = ‘hoan hỷ trong Phạm hạnh’, anabhiratiṁ vinodetvā abhiratiṁ uppādeyyaṁ = ‘xua tan sự không hoan hỷ và làm phát sinh sự hoan hỷ’). Đồng thời ‘xuất gia là điều khó làm’ (1.2) → ‘hoan hỷ là điều khó làm’ (1.4) giữ đối xứng gọn gàng của văn kinh và không thêm bổ ngữ ngoài nguyên bản Pāli. Sắc thái ‘vui thích, thỏa lòng gắn bó’ (trái với anabhirati, khác pīti/muditā) được ghi rõ trong philological_notes.",
+      "before": "hoan hỷ / người đã hoan hỷ",
+      "after": "hoan hỷ / người đã hoan hỷ"
+    },
+    {
+      "id": "R1-006",
+      "seg_id": "sn38.16:2.0, sn38.16:2.1, sn38.16:2.2, sn38.16:2.3, sn38.16:2.4, sn38.16:2.5, sn38.16:2.6",
+      "severity": "LOW",
+      "category": "uddana_faithfulness_and_punctuation",
+      "decision": "MODIFIED",
+      "rationale": "Tiếp thu điểm (3) ở sn38.16:2.1: sửa ‘Niết-bàn, quả A-la-hán,’ thành ‘Niết-bàn và A-la-hán quả,’ để phản ánh liên từ ca trong arahattañca và khớp thuật ngữ ‘A-la-hán quả’ đã khóa ở sn38.2. Giữ nguyên điểm (1) sn38.16:2.0 ‘Kệ tóm tắt phẩm này:’ theo khóa canonical_tm.json / tm_matches.json (khớp sn37.34:3.0 ngay sau ‘Tương Ưng Nữ Nhân kết thúc.’, và SN 38 chỉ có duy nhất 1 phẩm). Giữ nguyên điểm (2) viết hoa đầu mỗi dòng kệ (<blockquote class=’uddanagatha’>) theo thể thức kệ tóm tắt tiếng Việt (khớp sn37.34:3.1–3.4).",
+      "before": "sn38.16:2.0: Kệ tóm tắt phẩm này: | sn38.16:2.1: Niết-bàn, quả A-la-hán, | 2.2–2.6: viết hoa đầu dòng",
+      "after": "sn38.16:2.0: Kệ tóm tắt phẩm này: | sn38.16:2.1: Niết-bàn và A-la-hán quả, | 2.2–2.6: giữ viết hoa đầu dòng kệ (xem thêm R1-007 cho 2.2–2.3)"
+    },
+    {
+      "id": "R1-007",
+      "seg_id": "sn38.16:2.2, sn38.16:2.3",
+      "severity": "INFO",
+      "category": "cross_batch_consistency",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận rà soát đối chiếu liên lô với sn38_b01_final.json và cập nhật đồng bộ ngay trong T2: (a) dhammavādī (sn38.16:2.2) sửa ‘Bậc thuyết pháp’ → ‘Người nói đúng Pháp’ khớp sn38.3:0.3 & 1.1–1.2; (b) assāso paramassāso (sn38.16:2.3) sửa ‘An ủi, an ủi tối thượng’ → ‘An ổn, an ổn tối thượng’ khớp sn38.5:0.3, 1.4–1.10 & sn38.6:0.3, 1.4–1.10. Xác nhận thêm 2.4 ‘Cảm thọ, lậu hoặc, vô minh;’ dùng biến thể hợp lệ ‘cảm thọ’ (vedanā) trong Hiến pháp v1.1.0-LOCKED và khớp ‘lậu hoặc’ (sn38.8), ‘vô minh’ (sn38.9).",
+      "before": "sn38.16:2.2: Bậc thuyết pháp, vì mục đích gì; | sn38.16:2.3: An ủi, an ủi tối thượng,",
+      "after": "sn38.16:2.2: Người nói đúng Pháp, vì mục đích gì; | sn38.16:2.3: An ổn, an ổn tối thượng,"
+    },
+    {
+      "id": "R1-008",
+      "seg_id": "sn38.16:1.7",
+      "severity": "INFO",
+      "category": "grammar_nuance",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận tinh chỉnh theo sắc thái nguyện cách (optative) của động từ Pāli assā: đổi ‘sẽ thành’ sang ‘có thể thành’ (‘có thể thành bậc A-la-hán sau bao lâu?’), sát hình thái ngữ pháp Pāli hơn đồng thời thuận tai tự nhiên trong tiếng Việt (tương đồng cách dịch của HTMC tại đoạn này).",
+      "before": "“Nhưng này Hiền giả, một Tỷ-kheo thực hành đúng pháp và tùy pháp sẽ thành bậc A-la-hán sau bao lâu?”",
+      "after": "“Nhưng này Hiền giả, một Tỷ-kheo thực hành đúng pháp và tùy pháp có thể thành bậc A-la-hán sau bao lâu?”"
+    },
+    {
+      "id": "R1-009",
+      "seg_id": "sn38.10:1.10, sn38.11:1.10, sn38.12:1.4, sn38.12:1.10, sn38.13:1.10, sn38.14:1.10, sn38.15:1.5, sn38.15:1.10",
+      "severity": "INFO",
+      "category": "minor_consistency_and_ellipsis",
+      "decision": "ACCEPTED",
+      "rationale": "Xác nhận cả 4 điểm kiểm tra kỹ thuật của R1: (1) giữ nguyên 6 dòng TM khóa ‘chánh kiến … chánh định.’ (1.10) khớp 1–1 nguyên bản MS và 8 dòng song song ở sn38_b01, không rò chữ ‘pe’; (2) giữ dấu phẩy đã khôi phục giữa diṭṭhupādānaṁ và sīlabbatupādānaṁ ở sn38.12:1.4; (3) giữ ‘năm thủ uẩn này’ ở sn38.15:1.5 bám sát đại từ ime trong Pāli (khớp đối xứng với 1.3 ‘Pañcime’); (4) giữ hô ngữ số ít ‘này Hiền giả’ cho āvuso trong hội thoại 1–1, nhất quán với sn38_b01.",
+      "before": "Giữ nguyên (các dòng tỉnh lược 1.10, dấu phẩy sn38.12:1.4, ‘năm thủ uẩn này’ sn38.15:1.5, và hô ngữ ‘này Hiền giả’).",
+      "after": "Giữ nguyên (không cần chỉnh sửa)."
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "sn38.10–sn38.16:0.1–0.3",
+      "note": "Khóa cứng 0.1 ‘Tương Ưng Bộ 38.10..38.16’, tên phẩm 0.2 ‘1. Phẩm Jambukhādaka’ và trọn 7/7 tiêu đề 0.3 khớp tuyệt đối config.py PHASE4_SUTTAS (TITLE_DIFFS=0), bao gồm sửa lỗi dấu huyền ‘Upàdànam’ của HTMC thành ‘Upādānapañhāsutta’ và cập nhật sn38.15:0.3 sang ‘Hữu Thân’ (R1-001). Giữ gọn ‘Ái’ trong tiêu đề sn38.10:0.3 và kệ sn38.16:2.5 (biến thể hợp lệ của tanha trong v1.1.0-LOCKED), còn thân kinh dùng ‘khát ái’ giữ sắc thái từ nguyên (R1-004)."
+    },
+    {
+      "seg_id": "sn38.15:0.3, 1.1–1.5; sn38.16:2.6",
+      "note": "Hiệu đính giáo lý trọng yếu (R1-001): phân biệt rạch ròi sakkāya (sat + kāya = ‘hữu thân’, hiện hữu thân/năm thủ uẩn, là đối tượng cần liễu tri — pariññāya) với sakkāyadiṭṭhi (‘thân kiến’, tà kiến chấp hữu thân là ngã cần đoạn tận). Khôi phục thành tố ‘thủ’ (upādānakkhandhā = ‘năm thủ uẩn’) bị lược ở sn38.15:1.3 trong bản HTMC, giữ TM khóa 5 thủ uẩn không thêm ‘và’ (1.4), và giữ sát đại từ ime = ‘năm thủ uẩn này’ (1.5) đối xứng với Pañcime (1.3)."
+    },
+    {
+      "seg_id": "sn38.10–sn38.12 vs sn38.13–sn38.15 (pahānāya / pariññāya)",
+      "note": "Bảo toàn chính xác ranh giới giáo lý trong toàn bộ 36 phân đoạn mục đích: 18/18 lượt pahānāya ở sn38.10–38.12 (khát ái, bộc lưu, chấp thủ) dịch ‘để đoạn tận’ (đính chính bản dịch Anh tham chiếu của Sujato dịch nhầm cả ba bài sang ‘completely understanding’); 18/18 lượt pariññāya ở sn38.13–38.15 (hữu, khổ tính, hữu thân) dịch ‘để liễu tri’ (hiệu đính HTMC dịch nhầm ‘đoạn tận’ ở sn38.13:1.6–1.7 và tự mâu thuẫn hỏi ‘liễu tri’/đáp ‘đoạn tận’ ở sn38.14:1.7)."
+    },
+    {
+      "seg_id": "sn38.10–sn38.15:1.1 (vuccati)",
+      "note": "Đồng bộ liên lô (R1-003 MODIFIED): chuyển câu mở đầu bị động vô nhân xưng vuccati từ ‘được gọi là như vậy.’ sang ‘người ta nói như vậy.’, bỏ chữ ‘vẫn’ ngoài Pāli và khớp từng ký tự với cả 7 câu mở đầu vuccati đã khóa trong sn38_b01 (sn38.1, 38.2, 38.5, 38.6, 38.7, 38.8, 38.9) và canonical_tm.json. Đồng thời Việt hóa *Sāriputta* thành ‘Xá-lợi-phất’, loại dấu ‘:’ thừa đầu dòng bản số hóa HTMC và chuẩn hóa ngoặc lồng “'…'”."
+    },
+    {
+      "seg_id": "sn38.10–sn38.15:1.13 (Alañca panāvuso sāriputta, appamādāya)",
+      "note": "Cơ sở bác bỏ R1-002 để bảo toàn TM khóa liên lô: câu tán thán kết bài đã được lô sn38_b01 (R1-006 MODIFIED) thẩm định và khóa vào canonical_tm.json là ‘Và thật xứng đáng, này Hiền giả Xá-lợi-phất, để không phóng dật.”’ (theo Chú giải Spk giải thích alaṁ là yuttaṁ, kallaṁ, anucchavikaṁ = thích đáng, đủ xứng đáng). Nối liền sau câu 1.12 khen ngợi con đường/đạo lộ tốt đẹp, câu kết vẫn giữ rõ mạch nghĩa và đảm bảo thống nhất tuyệt đối cả 15 bài kinh sn38.1–sn38.15."
+    },
+    {
+      "seg_id": "sn38.10:1.4; sn38.11:1.3; sn38.12:1.4; sn38.13:1.5; sn38.14:1.3–1.4",
+      "note": "Chuẩn hóa pháp số và chính tả: vibhavataṇhā dịch ‘phi hữu ái’ theo TM khóa (thay ‘vô hữu ái’ của HTMC); sửa lỗi đảo chữ ‘này dục bộc lưu, Hiền giả’ ở sn38.11:1.3; khôi phục dấu phẩy thiếu trong Bilara Pāli giữa diṭṭhupādānaṁ và sīlabbatupādānaṁ ở sn38.12:1.4; khôi phục số từ ‘ba’ (tayo bhavā) ở sn38.13:1.5; chuẩn hóa ‘khổ tánh’ → ‘khổ tính’ (dukkhatā) ở sn38.14. Toàn bộ 1.8–1.13 được dịch đủ thay cho dẫn chiếu rút gọn của HTMC, giữ TM khóa ‘chánh kiến … chánh định.’ (1.10)."
+    },
+    {
+      "seg_id": "sn38.16:1.1–1.8 (dhammavinaye, abhirati, assā, bhikkhu)",
+      "note": "Dịch dhammavinaye là ‘Pháp và Luật này’ tránh lẫn nghĩa pháp luật thế tục; sửa mã hóa Eth ‘Ð’ (U+00D0) thành ‘Đ’ (U+0110) của HTMC ở 1.3–1.4; khôi phục danh từ ‘Tỷ-kheo’ (bhikkhu) thay cho ‘một người’ ở 1.7; phản ánh sắc thái nguyện cách (optative) của assā bằng ‘có thể thành’ (R1-008). Riêng abhirati / abhiratena (R1-005 REJECTED) mang nghĩa vui thích, thỏa lòng gắn bó (trái anabhirati, khác pīti/muditā); giữ ‘hoan hỷ’ / ‘người đã hoan hỷ’ để khớp hơn 12 tiền lệ đã khóa trong canonical_tm.json và thế đối xứng gọn với ‘xuất gia’ (1.2)."
+    },
+    {
+      "seg_id": "sn38.16:1.10, 2.0–2.7 (samattaṁ & uddāna)",
+      "note": "Khôi phục trọn vẹn câu kết ‘Tương Ưng Jambukhādaka kết thúc.’ và kệ tóm tắt uddāna 2.0–2.7 không có trong bản vi_minh_chau_ref.md. Giữ ‘Kệ tóm tắt phẩm này:’ (TM khóa, khớp sn37.34:3.0) và viết hoa đầu dòng kệ theo thể thức uddānagāthā. Đồng bộ chặt với sn38_b01 và Pāli: 2.1 ‘Niết-bàn và A-la-hán quả,’ (phản ánh arahattañca và sn38.2), 2.2 ‘Người nói đúng Pháp, vì mục đích gì;’ (sn38.3–38.4), 2.3 ‘An ổn, an ổn tối thượng,’ (sn38.5–38.6; lưu ý từ nguyên assāsa = ā + √śvas, khuây khỏa/an tâm/an ổn)."
+    },
+    {
+      "seg_id": "Kiểm chứng toàn lô sn38_b02",
+      "note": "Toàn lô 123/123 phân đoạn khớp 1–1 khóa pali_root.json, mã hóa UTF-8 NFC, TITLE_DIFFS=0 so với config.py PHASE4_SUTTAS, cân bằng ngoặc cong tuyệt đối ‘“/”’ và ‘‘/’’ (diff=0/0), 0 ngoặc thẳng, 0 Ð/sanh/nhứt/Tỳ-kheo/…pe…/cảm xúc/AI clichés. Đại từ āvuso trong hội thoại 1–1 dịch thống nhất ‘này Hiền giả’ (số ít)."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "sn38.15:0.3",
+      "minh_chau": "# 38.15. Có Thân (Sakkāya) (T1 để ‘Thân Kiến’ theo config cũ)",
+      "new_vi": "Kinh Câu Hỏi Về Hữu Thân (Sakkāyapañhāsutta)",
+      "reason": "R1-001 ACCEPTED: config.py đã cập nhật sang ‘Hữu Thân’, khớp chính xác nghĩa sakkāya (năm thủ uẩn) ở thân kinh 1.1–1.12 và kệ sn38.16:2.6 (TITLE_DIFFS=0)."
+    },
+    {
+      "seg_id": "sn38.10:1.1; 38.11:1.1; 38.12:1.1; 38.13:1.1; 38.14:1.1; 38.15:1.1",
+      "minh_chau": "…này Hiền giả *Sāriputta*, được nói đến như vậy. (T1: ‘được gọi là như vậy.’)",
+      "new_vi": "“‘[Pháp số], [pháp số]’, này Hiền giả Xá-lợi-phất, người ta nói như vậy.",
+      "reason": "R1-003 MODIFIED: lược ‘vẫn’, giữ tự nhiên tiếng Việt cho vuccati và đồng bộ 100% với 7 câu mở đầu của sn38_b01 trong canonical_tm.json."
+    },
+    {
+      "seg_id": "sn38.10:1.13; 38.11:1.13; 38.12:1.13; 38.13:1.13; 38.14:1.13; 38.15:1.13",
+      "minh_chau": "(HTMC rút gọn phần lớn ở 38.10–38.15)",
+      "new_vi": "Và thật xứng đáng, này Hiền giả Xá-lợi-phất, để không phóng dật.” (giữ nguyên)",
+      "reason": "R1-002 REJECTED: giữ khóa đồng bộ liên lô với sn38_b01 (R1-006 MODIFIED) trong canonical_tm.json / tm_matches.json."
+    },
+    {
+      "seg_id": "sn38.16:1.7",
+      "minh_chau": "…một người đã thực hành đúng pháp và tùy pháp có thể thành vị A-la-hán?",
+      "new_vi": "“Nhưng này Hiền giả, một Tỷ-kheo thực hành đúng pháp và tùy pháp có thể thành bậc A-la-hán sau bao lâu?”",
+      "reason": "R1-008 ACCEPTED: giữ khôi phục ‘Tỷ-kheo’/‘bậc A-la-hán’ và đổi ‘sẽ thành’ → ‘có thể thành’ bám sát nguyện cách (optative) assā."
+    },
+    {
+      "seg_id": "sn38.16:2.1; 38.16:2.2; 38.16:2.3",
+      "minh_chau": "(không có trong vi_minh_chau_ref.md)",
+      "new_vi": "Niết-bàn và A-la-hán quả, / Người nói đúng Pháp, vì mục đích gì; / An ổn, an ổn tối thượng,",
+      "reason": "R1-006 MODIFIED + R1-007 ACCEPTED: phản ánh liên từ ca (arahattañca) và đồng bộ thuật ngữ trực tiếp với sn38.2, sn38.3–38.4, sn38.5–38.6 trong sn38_b01_final.json."
+    },
+    {
+      "seg_id": "sn38.10:0.3; sn38.16:1.4–1.6; sn38.16:2.0; 6 dòng 1.10; sn38.12:1.4; sn38.15:1.5",
+      "minh_chau": "(xem sn38_b02_diff_notes.json)",
+      "new_vi": "Giữ nguyên ‘Ái’ (0.3, 2.5), ‘hoan hỷ’ (1.4–1.6), ‘Kệ tóm tắt phẩm này:’ (2.0), ‘chánh kiến … chánh định.’ (1.10), dấu phẩy sn38.12:1.4 và ‘năm thủ uẩn này’ (sn38.15:1.5).",
+      "reason": "R1-004, R1-005 REJECTED (khóa config.py & 12+ tiền lệ TM cho abhirati) và R1-009 ACCEPTED (xác nhận các điểm đạt chuẩn)."
+    }
+  ]
+}

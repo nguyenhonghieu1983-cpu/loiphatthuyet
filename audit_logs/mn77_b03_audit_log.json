@@ -1,0 +1,281 @@
+{
+  "batch_id": "mn77_b03",
+  "summary": {
+    "total_findings": 8,
+    "accepted": 6,
+    "modified": 1,
+    "rejected": 1,
+    "t2_extra_refinements": 1,
+    "gate1_warnings_total": 0,
+    "gate1_warnings_false_positive": 0,
+    "gate2_hard_errors": 0,
+    "gate2_warnings": 0,
+    "philological_notes_count": 9,
+    "segments_total": 106,
+    "segments_modified": 8,
+    "final_sha256": "fe0f2d523e62ce1eadfa6a877eca2b7bc5c1e4e75aaec224a158f291ce0aadde",
+    "final_sha256_short12": "fe0f2d523e62",
+    "modified_segment_ids": [
+      "mn77:26.1",
+      "mn77:29.5",
+      "mn77:31.1",
+      "mn77:31.5",
+      "mn77:34.1",
+      "mn77:35.1",
+      "mn77:37.1",
+      "mn77:38.1"
+    ],
+    "cross_sutta_sync_recommendations": [
+      "Đồng bộ khi ghép toàn kinh MN 77 (mn77_b01 + mn77_b02 + mn77_b03): (1) động từ ‘mānenti’ trong công thức ‘sakkaronti garuṁ karonti mānenti pūjenti’ đã dùng ‘quý kính’ tại b01 (6.16–8.4) và b03 (37.1, 38.1) — cần đồng bộ b02 (hiện dùng ‘kính lễ’ tại 9.1–14.11) sang ‘quý kính’; (2) viết hoa nhan đề mn77:0.2 (‘Đại kinh Sakuludāyi’ → ‘Đại Kinh Sakuludāyi’) để khớp tuyệt đối config.py vi_title_canon và dòng kết mn77:38.4; (3) điệp khúc ‘Tatra ca pana me sāvakā bahū abhiññāvosānapāramippattā viharanti’ (‘Và trong pháp hành ấy, có rất nhiều đệ tử của Ta an trú sau khi đạt đến sự viên mãn tối hậu của thắng trí’ ở b02 vs ‘Và ở nơi ấy, có nhiều đệ tử của Ta an trú sau khi đạt đến sự viên mãn cứu cánh của thắng trí’ ở b03 — thống nhất ‘nhiều’ cho ‘bahū’ và ‘viên mãn cứu cánh’ hoặc ‘viên mãn tối hậu’ toàn bài).",
+      "Ghi nhận chuẩn hóa chữ hoa/thường và biến cách gốc -in: ‘Sakuludāyī’ (chủ cách số ít MS trong văn xuôi, b01 & b03:38.3) vs ‘Sakuludāyi’ (thân hợp từ Mahāsakuludāyisutta và nhan đề chuẩn config.py cho MN 77/MN 79). Đề xuất giữ nguyên quy ước này khi dịch mn79_b01–b02 (‘Tiểu Kinh Sakuludāyi’ / ‘du sĩ Sakuludāyī’)."
+    ],
+    "quote_balance": {
+      "double_curly": "0/1",
+      "single_curly": "30/30",
+      "parens": "1/1",
+      "pali_double_curly": "0/1",
+      "pali_single_curly": "30/30",
+      "dq_diff": -1,
+      "dq_min_depth": -1,
+      "dq_max_depth": 0,
+      "dq_end_depth": -1,
+      "dq_close_seg": "mn77:38.1",
+      "sq_diff": 0,
+      "sq_min_depth": 0,
+      "sq_max_depth": 1,
+      "sq_end_depth": 0,
+      "paren_diff": 0,
+      "paren_min_depth": 0,
+      "paren_max_depth": 1,
+      "paren_end_depth": 0,
+      "straight_quotes": 0,
+      "guillemets": 0,
+      "double_sq_closing": 0,
+      "nesting_errors": 0,
+      "em_dash_vi": 8,
+      "em_dash_pali": 8,
+      "ascii_ellipsis": 0,
+      "u00d0": 0,
+      "non_nfc": 0,
+      "hidden_chars": 0,
+      "double_spaces": 0,
+      "bad_dialect": 0,
+      "html": 0,
+      "square_brackets": 0
+    }
+  },
+  "gate1_warning_resolutions": [],
+  "adjudications": [
+    {
+      "finding_id": "F01",
+      "seg_id": "mn77:38.4",
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "MS_SPELLING_INTERNAL_CONSISTENCY",
+      "issue": "Trong tên tiếng Việt của kinh, danh từ riêng viết ngắn là 'Sakuludāyi', không nhất quán với 'Sakuludāyī' (ī dài) ngay ở mn77:38.3 ('Du sĩ Sakuludāyī') và 'Udāyī' ở mn77:25.1–38.1.",
+      "pali_evidence": "mn77:38.3: Attamano sakuludāyī paribbājako bhagavato bhāsitaṁ abhinandīti. | mn77:38.4: Mahāsakuludāyisuttaṁ niṭṭhitaṁ sattamaṁ.",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ đề xuất đổi ‘Sakuludāyi’ thành ‘Sakuludāyī’ trong nhan đề kinh vì lý do kép về ngữ pháp Pāli và quy chuẩn hệ thống: (1) Theo biến cách danh từ thân -in trong Pāli, nhân danh ‘sakuludāyin-’ có chủ cách số ít đuôi dài ‘-ī’ (‘sakuludāyī’ tại mn77:38.3 và mn77_b01:2.2–5.10), hô cách số ít đuôi ngắn ‘-i’ (‘udāyi’ tại mn77:25.1–38.1; riêng dạng đứng độc lập ‘Udāyī’ được audit_gate.py khóa thống nhất theo thân chủ cách tại dòng 1366 nhằm tránh lệch chính tả với các bộ trước), và thân hợp từ đuôi ngắn ‘-i’ (‘Mahāsakuludāyisuttaṁ’ tại mn77:38.4). (2) Nhan đề ‘Đại Kinh Sakuludāyi’ tại mn77:38.4 khớp chính xác 100% với vi_title_canon = \"Đại Kinh Sakuludāyi\" trong config.py (dòng 2078, đối xứng với MN 79 vi_title_canon = \"Tiểu Kinh Sakuludāyi\" dòng 2080) và đồng bộ dạng ‘Sakuludāyi’ của mn77:0.2 (chỉ ghi chú đề xuất đồng bộ chữ hoa ‘Kinh’ ở mn77:0.2 khi ghép toàn kinh). Giữ nguyên ‘Sakuludāyī’ (ī dài) tại mn77:38.3 đúng chủ cách MS và ‘Đại Kinh Sakuludāyi (Mahāsakuludāyisutta)’ tại mn77:38.4.",
+      "before": "Đại Kinh Sakuludāyi (Mahāsakuludāyisutta), bài thứ bảy, kết thúc.",
+      "after": "Đại Kinh Sakuludāyi (Mahāsakuludāyisutta), bài thứ bảy, kết thúc."
+    },
+    {
+      "finding_id": "F02",
+      "seg_id": "mn77:34.1",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "LEXICAL_CONSISTENCY_DEMONSTRATIVE",
+      "issue": "Từ chỉ định 'amutra' thứ hai (song song với 'amuṁ gāmaṁ' = 'làng nọ' ở mn77:34.2) được dịch lỏng thành 'ở chỗ khác', đồng thời đại từ nơi chốn trượt từ 'nơi' sang 'chỗ' ngay trong cùng công thức song song.",
+      "pali_evidence": "‘amutrāsiṁ evaṁnāmo evaṅgotto evaṁvaṇṇo evamāhāro evaṁsukhadukkhappaṭisaṁvedī evamāyupariyanto, so tato cuto amutra udapādiṁ; tatrāpāsiṁ evaṁnāmo evaṅgotto evaṁvaṇṇo evamāhāro evaṁsukhadukkhappaṭisaṁvedī evamāyupariyanto, so tato cuto idhūpapanno’ti.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Trong Pāli, đại từ chỉ định xa ‘amutra’ (phó từ nơi chốn của amu-, song song với ‘amuṁ gāmaṁ’ = ‘làng nọ’ ở mn77:34.2) mang nghĩa ‘nơi kia / nơi nọ’, khác với ‘aññatra’ (‘chỗ khác’). Chỉnh thống nhất một hệ từ ‘nơi’ xuyên suốt cả công thức: ‘Ở nơi kia … Chết từ nơi ấy, ta tái sinh ở nơi nọ; tại nơi ấy ta cũng có … Chết từ nơi ấy, ta tái sinh tại đây.’",
+      "before": "Lại nữa, này Udāyī, Ta đã thuyết giảng con đường thực hành cho các đệ tử, và khi thực hành theo con đường ấy, các đệ tử của Ta nhớ lại nhiều đời sống quá khứ, tức là — một đời, hai đời, ba đời, bốn đời, năm đời, mười đời, hai mươi đời, ba mươi đời, bốn mươi đời, năm mươi đời, một trăm đời, một ngàn đời, một trăm ngàn đời, nhiều hoại kiếp, nhiều thành kiếp, nhiều hoại kiếp và thành kiếp: ‘Ở nơi kia, ta có tên như thế này, dòng họ như thế này, dung sắc như thế này, thức ăn như thế này, cảm thọ khổ lạc như thế này, tuổi thọ đến mức như thế này. Chết từ nơi ấy, ta tái sinh ở chỗ khác; tại chỗ ấy ta cũng có tên như thế này, dòng họ như thế này, dung sắc như thế này, thức ăn như thế này, cảm thọ khổ lạc như thế này, tuổi thọ đến mức như thế này. Chết từ chỗ ấy, ta tái sinh tại đây.’ Như vậy, với đầy đủ chi tiết và đại cương, vị ấy nhớ lại nhiều đời sống quá khứ.",
+      "after": "Lại nữa, này Udāyī, Ta đã thuyết giảng con đường thực hành cho các đệ tử, và khi thực hành theo con đường ấy, các đệ tử của Ta nhớ lại nhiều đời sống quá khứ, tức là — một đời, hai đời, ba đời, bốn đời, năm đời, mười đời, hai mươi đời, ba mươi đời, bốn mươi đời, năm mươi đời, một trăm đời, một ngàn đời, một trăm ngàn đời, nhiều hoại kiếp, nhiều thành kiếp, nhiều hoại kiếp và thành kiếp: ‘Ở nơi kia, ta có tên như thế này, dòng họ như thế này, dung sắc như thế này, thức ăn như thế này, cảm thọ khổ lạc như thế này, tuổi thọ đến mức như thế này. Chết từ nơi ấy, ta tái sinh ở nơi nọ; tại nơi ấy ta cũng có tên như thế này, dòng họ như thế này, dung sắc như thế này, thức ăn như thế này, cảm thọ khổ lạc như thế này, tuổi thọ đến mức như thế này. Chết từ nơi ấy, ta tái sinh tại đây.’ Như vậy, với đầy đủ chi tiết và đại cương, vị ấy nhớ lại nhiều đời sống quá khứ."
+    },
+    {
+      "finding_id": "F03",
+      "seg_id": "mn77:35.1",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "STYLE_PLEONASM",
+      "issue": "'cõi đọa xứ' hơi trùng nghĩa vì 'xứ' đã mang nghĩa cõi/nơi.",
+      "pali_evidence": "te kāyassa bhedā paraṁ maraṇā apāyaṁ duggatiṁ vinipātaṁ nirayaṁ upapannā;",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Thành tố ‘xứ’ (處) trong ‘đọa xứ’ (apāya) đã hàm nghĩa chốn/cõi, nên ‘cõi đọa xứ’ bị lặp nghĩa không cần thiết. Lược chữ ‘cõi’ trước ‘đọa xứ’ để giữ cấu trúc bốn danh từ gọn, sắc nét đúng nguyên bản Pāli (‘đọa xứ, ác thú, hiểm xứ, địa ngục’); giữ nguyên ‘cõi thiện thú, cõi trời’ vì là cụm chuẩn quen thuộc trong văn học Nikāya tiếng Việt.",
+      "before": "… sau khi thân hoại mạng chung, họ tái sinh vào cõi đọa xứ, ác thú, hiểm xứ, địa ngục.",
+      "after": "… sau khi thân hoại mạng chung, họ tái sinh vào đọa xứ, ác thú, hiểm xứ, địa ngục."
+    },
+    {
+      "finding_id": "F04",
+      "seg_id": "mn77:37.1, mn77:38.1",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "LEXICAL_PRECISION",
+      "issue": "'mānenti' (từ gốc √man) mang nghĩa quý kính, kính trọng, chưa hàm ý lễ bái thân/khẩu như 'kính lễ' (dễ lẫn với 'vandanti' / 'abhivādenti').",
+      "pali_evidence": "sakkaronti garuṁ karonti mānenti pūjenti, sakkatvā garuṁ katvā upanissāya viharanti.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Theo từ nguyên và NCPED, ‘mānenti’ (gốc √man: honoring, revering, thinking highly) biểu thị tâm thế quý kính, đánh giá cao, không mang nghĩa hành lễ bằng thân/khẩu như ‘vandanti’ hay ‘abhivādenti’. Đổi ‘kính lễ’ thành ‘quý kính’ tại cả mn77:37.1 và mn77:38.1 còn khôi phục 100% sự thống nhất nội bộ với mn77_b01 (6.16–8.4 đều dùng ‘cung kính, tôn trọng, quý kính, cúng dường’); ghi nhận đề xuất đồng bộ mn77_b02 trong cross_sutta_sync_recommendations.",
+      "before": "[37.1] Này Udāyī, đây là pháp thứ năm, nhờ đó các đệ tử của Ta cung kính, tôn trọng, kính lễ và cúng dường Ta, sau khi cung kính và tôn trọng thì sống nương tựa vào Ta. || [38.1] Này Udāyī, đây là năm pháp, nhờ đó các đệ tử cung kính, tôn trọng, kính lễ và cúng dường Ta, sau khi cung kính và tôn trọng thì sống nương tựa vào Ta.”",
+      "after": "[37.1] Này Udāyī, đây là pháp thứ năm, nhờ đó các đệ tử của Ta cung kính, tôn trọng, quý kính và cúng dường Ta, sau khi cung kính và tôn trọng thì sống nương tựa vào Ta. || [38.1] Này Udāyī, đây là năm pháp, nhờ đó các đệ tử cung kính, tôn trọng, quý kính và cúng dường Ta, sau khi cung kính và tôn trọng thì sống nương tựa vào Ta.”",
+      "related_seg_ids": [
+        "mn77:38.1"
+      ]
+    },
+    {
+      "finding_id": "F05",
+      "seg_id": "mn77:31.1, mn77:31.5",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "COMPOUND_ORDER_FIDELITY",
+      "issue": "Hợp từ 'ummujjanimujjaṁ' xếp 'ummujja' (trồi lên) trước 'nimujja' (lặn xuống), còn bản dịch đảo ngược thứ tự và thêm nhẹ cụm 'giữa lòng đất' thay cho 'pathaviyāpi'.",
+      "pali_evidence": "pathaviyāpi ummujjanimujjaṁ karonti, seyyathāpi udake;",
+      "decision": "MODIFIED",
+      "rationale": "Tiếp thu xác đáng việc tiết chế phần thêm chữ ‘giữa lòng đất’ → ‘trong đất’ (sát định vị cách ‘pathaviyāpi’, không có ‘majjhe’/‘antara’ trong gốc), đồng thời đổi ‘độn thổ’ (dễ mang sắc thái truyện thuật số) sang ‘lặn xuống’ để ăn khớp trực tiếp với ví dụ ‘seyyathāpi udake’ (‘như ở trong nước’) và từ nguyên ni-√majj. Về thứ tự động tác, điều chỉnh giữ trật tự logic tự nhiên ‘lặn xuống và trồi lên’ (như NCPED ‘diving in and emerging’, EN Sujato ‘diving in and out’ và truyền thống Việt ngữ ‘độn thổ, trồi lên’), vì trong hợp từ đẳng lập (dvanda) Pāli dạng ‘ummujjanimujjaṁ’ thường đặt âm tiết mở đầu bằng nguyên âm ngắn ‘u-’ lên trước theo luật nhịp âm chứ không nhằm mô tả trật tự thời gian bắt buộc. Áp dụng đồng bộ cho cả mn77:31.1 và mn77:31.5.",
+      "before": "[31.1] … độn thổ và trồi lên giữa lòng đất như ở trong nước; || [31.5] … độn thổ và trồi lên giữa lòng đất như ở trong nước;",
+      "after": "[31.1] … lặn xuống và trồi lên trong đất như ở trong nước; || [31.5] … lặn xuống và trồi lên trong đất như ở trong nước;",
+      "related_seg_ids": [
+        "mn77:31.5"
+      ]
+    },
+    {
+      "finding_id": "F06",
+      "seg_id": "mn77:29.5",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "STYLE_NATURALNESS",
+      "issue": "Ở câu miêu tả ví dụ khách quan ngoài lời quán sát trực tiếp (mn77:29.5), dịch sát 'idaṁ' là 'này' ('có sợi chỉ này được xâu vào') nghe hơi cứng.",
+      "pali_evidence": "tatridaṁ suttaṁ āvutaṁ nīlaṁ vā pītaṁ vā lohitaṁ vā odātaṁ vā paṇḍusuttaṁ vā.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Ở câu dẫn cảnh khách quan mn77:29.5 (chưa bước vào lời quán sát trực tiếp), đại từ chỉ định ‘idaṁ’ trong ‘tatridaṁ suttaṁ āvutaṁ’ giữ vai trò giới thiệu đối tượng mới nên dịch ‘có một sợi chỉ được xâu vào’ tự nhiên, mượt mà (khớp sắc thái EN Sujato ‘with a thread of…’), trong khi ở mn77:29.8 (bên trong ngoặc đơn lời quán sát trực tiếp) vẫn giữ nguyên ‘có sợi chỉ này được xâu vào’ để đúng lời chỉ trỏ trực tiếp và khớp nguyên văn chuỗi TM.",
+      "before": "và xuyên qua viên ngọc ấy có sợi chỉ này được xâu vào, hoặc màu xanh, hoặc màu vàng, hoặc màu đỏ, hoặc màu trắng, hoặc sợi chỉ màu vàng nhạt.",
+      "after": "và xuyên qua viên ngọc ấy có một sợi chỉ được xâu vào, hoặc màu xanh, hoặc màu vàng, hoặc màu đỏ, hoặc màu trắng, hoặc sợi chỉ màu vàng nhạt."
+    },
+    {
+      "finding_id": "F07",
+      "seg_id": "mn77:33.12, mn77:33.30",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "TERMINOLOGY_CLARITY_NOTE",
+      "issue": "'tâm hữu thượng' đúng thuật ngữ Hán-Việt kinh điển (有上 = còn có cái cao hơn / chưa phải tối thượng), nhưng độc giả phổ thông dễ hiểu nhầm thành 'cao thượng'.",
+      "pali_evidence": "sauttaraṁ vā cittaṁ ‘sauttaraṁ cittan’ti pajānanti, anuttaraṁ vā cittaṁ ‘anuttaraṁ cittan’ti pajānanti;",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận nguyên văn khuyến nghị của R1: giữ nguyên thuật ngữ pháp số chuẩn ‘tâm hữu thượng’ trong chính văn ở cả mn77:33.12 và mn77:33.30 để bảo toàn cặp đối xứng kinh điển ‘hữu thượng / vô thượng’ (sauttara / anuttara), đồng thời ghi rõ chú thích ngữ văn giải nghĩa sa-uttara (有上 = còn có pháp vượt trên, chưa phải tối thượng) trong philological_notes phục vụ biên tập chú thích bản in.",
+      "before": "tâm hữu thượng thì tuệ tri là ‘tâm hữu thượng’,",
+      "after": "tâm hữu thượng thì tuệ tri là ‘tâm hữu thượng’,",
+      "related_seg_ids": [
+        "mn77:33.30"
+      ]
+    },
+    {
+      "finding_id": "F08",
+      "seg_id": "mn77:25.2, mn77:25.3, mn77:25.5",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "GRAMMAR_NUANCE",
+      "issue": "'vivekajaṁ' bao gồm sự viễn ly cả dục lẫn các bất thiện pháp, và 'vivicceva' có tiểu từ nhấn mạnh 'eva' (ly hẳn các dục).",
+      "pali_evidence": "vivicceva kāmehi vivicca akusalehi dhammehi savitakkaṁ savicāraṁ vivekajaṁ pītisukhaṁ paṭhamaṁ jhānaṁ upasampajja viharati.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận nguyên văn khuyến nghị của R1: giữ nguyên cụm kinh điển ‘hỷ lạc do ly dục sinh’ trong chính văn tại mn77:25.2, 25.3, 25.5 để bảo toàn nguyên văn chuỗi TM mn77:25.3 và chuẩn pháp số Việt ngữ quen thuộc, đồng thời bổ sung ghi chú ngữ văn về tiểu từ nhấn mạnh ‘eva’ trong ‘vivicceva’ và phạm vi nghĩa rộng hơn của ‘vivekajaṁ’ (sinh từ sự viễn ly cả các dục lẫn các bất thiện pháp) vào philological_notes.",
+      "before": "Ở đây, này Udāyī, vị Tỷ-kheo ly dục, ly các bất thiện pháp, chứng và trú thiền thứ nhất, có tầm, có tứ, có hỷ lạc do ly dục sinh.",
+      "after": "Ở đây, này Udāyī, vị Tỷ-kheo ly dục, ly các bất thiện pháp, chứng và trú thiền thứ nhất, có tầm, có tứ, có hỷ lạc do ly dục sinh.",
+      "related_seg_ids": [
+        "mn77:25.3",
+        "mn77:25.5"
+      ]
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "mn77:25.1–28.5 (F08, T2 chỉnh thêm 26.1 — bốn tầng thiền, ‘vivekajaṁ’, ‘vūpasamā’ & khôi phục phủ định ‘na’ 26.3)",
+      "note": "Trong công thức sơ thiền (25.2, 25.3, 25.5), giữ nguyên cụm kinh điển ‘hỷ lạc do ly dục sinh’ (khớp TM 25.3), đồng thời lưu ý sắc thái Pāli: ‘vivicceva’ (vivicca + eva) nhấn mạnh sự ly hẳn các dục, và ‘vivekajaṁ’ bao hàm sự viễn ly cả các dục lẫn các bất thiện pháp. Tại mn77:26.1 (chỉnh thêm T2), sửa ‘do lắng dịu tầm và tứ’ thành ‘do tầm và tứ lắng dịu’ đúng tính nội động của danh từ xuất xứ cách ‘vitakkavicārānaṁ vūpasamā’ và đồng bộ mn76:43.1. Tại 26.3 bảo toàn hiệu đính trọng yếu phủ định ‘na’ (‘devo ca na kālena kālaṁ sammā dhāraṁ anuppaveccheyya’ → ‘và trời cũng không ban mưa đều đặn đúng thời’, khắc phục lỗi dịch ngược ở bản HT. Thích Minh Châu SC 45) và tính từ ‘gambhīro’ (hồ nước sâu)."
+    },
+    {
+      "seg_id": "mn77:28.5–36.4 (điệp ngữ ‘abhiññāvosānapāramippattā’)",
+      "note": "Điệp ngữ ‘Tatra ca pana me sāvakā bahū abhiññāvosānapāramippattā viharanti’ (9 lần tại 28.5, 29.12, 30.12, 31.6, 32.4, 33.36, 34.4, 35.4, 36.4) được thống nhất dịch là ‘Và ở nơi ấy, có nhiều đệ tử của Ta an trú sau khi đạt đến sự viên mãn cứu cánh của thắng trí’, bám sát lượng từ ‘bahū’ (nhiều, không phải ‘phần đông’ ở bản cũ SC 47–55). Ghi nhận khác biệt câu chữ nhẹ với mn77_b02 (‘rất nhiều … tối hậu’) để đồng bộ toàn kinh khi xuất bản."
+    },
+    {
+      "seg_id": "mn77:29.1–29.11 (F06 — ví dụ ngọc lưu ly & phân biệt câu dẫn khách quan vs trích dẫn trực tiếp)",
+      "note": "Bảo toàn trọn vẹn 5 chuỗi TM (29.2, 29.6, 29.8, 29.10, 29.11). Riêng câu dẫn cảnh khách quan mn77:29.5 điều chỉnh ‘có sợi chỉ này được xâu vào’ → ‘có một sợi chỉ được xâu vào’ cho tự nhiên khi không nằm trong ngoặc đơn chỉ trỏ, trong khi mn77:29.8 giữ nguyên ‘có sợi chỉ này được xâu vào’ đúng ngữ khí trực tiếp của người cầm ngọc quán sát và đúng nguyên văn TM."
+    },
+    {
+      "seg_id": "mn77:30.1–30.10 (ví dụ thân do ý tạo & từ nguyên ‘karaṇḍa’)",
+      "note": "Giữ nguyên ‘nhấc con rắn ra khỏi cái giỏ đựng rắn’ cho ‘ahiṁ karaṇḍā uddhareyya’ (30.8, 30.10) theo nghĩa chính từ vựng Pāli (NCPED: ‘a covered box or basket of bamboo’) và chuỗi TM 30.10, đồng thời ghi nhận cách hiểu của truyền thống chú giải (và bản HT. Thích Minh Châu SC 49 / EN Sujato) coi ‘karaṇḍa’ là ‘xác rắn / slough’. Bảo toàn chính tả Pāli đủ dấu phụ cho ‘muñja’ (30.2, 30.4)."
+    },
+    {
+      "seg_id": "mn77:31.1–31.5 (F05 — thần túc thông, ‘ummujjanimujjaṁ’ & ‘brahmalokāpi kāyena vasaṁ vattenti’)",
+      "note": "Chỉnh ‘độn thổ và trồi lên giữa lòng đất’ → ‘lặn xuống và trồi lên trong đất’ (31.1, 31.5), bỏ phần thêm chữ ‘giữa lòng’ để sát ‘pathaviyāpi’ và dùng ‘lặn xuống’ tương xứng ‘như ở trong nước’. Ghi nhận hợp từ đẳng lập (dvanda) ‘ummujjanimujjaṁ’ xếp ‘ummujja’ (trồi lên) trước ‘nimujja’ (lặn xuống) theo nhịp âm Pāli, còn bản Việt giữ trật tự thao tác tự nhiên ‘lặn xuống và trồi lên’ (như NCPED/EN Sujato). Bảo toàn hiệu đính ‘yāva brahmalokāpi kāyena vasaṁ vattenti’ → ‘thậm chí dùng thân này chi phối cho đến tận cõi Phạm thiên’."
+    },
+    {
+      "seg_id": "mn77:32.1–32.3 & mn77:35.2 (khôi phục 2 ví dụ gốc Mahāsaṅgīti bị chép lẫn từ DN 2 trong SC)",
+      "note": "Bảo toàn trọn vẹn 2 hiệu đính cấu trúc trọng yếu so với bản HT. Thích Minh Châu: (1) tại 32.2 khôi phục ví dụ người thổi tù và vỏ ốc có sức mạnh (‘balavā saṅkhadhamo appakasireneva cātuddisā viññāpeyya’) thay cho ví dụ tiếng trống/loa/xập xỏa/kiểng (chép lẫn từ DN 2 ở SC 51); (2) tại 35.2 khôi phục ví dụ hai ngôi nhà có cửa ra vào (‘dve agārā sadvārā’) và đủ 4 hành động (đi vào, đi ra, đi tới đi lui, đi dạo qua lại) thay cho ví dụ tòa lầu có thượng đài giữa ngã tư đường (chép lẫn từ DN 2 ở SC 54)."
+    },
+    {
+      "seg_id": "mn77:33.1–33.35 (F07 — tha tâm thông: ‘saṅkhitta / vikkhitta’ & ‘sauttara / anuttara’)",
+      "note": "Giữ cặp ‘tâm co rút / tâm tán loạn’ (saṅkhittaṁ / vikkhittaṁ, 33.8–33.9), chính xác hơn ‘chuyên chú’ của bản cũ (SC 52 dễ nhầm với samāhita). Giữ thuật ngữ kinh điển ‘tâm hữu thượng’ (sauttaraṁ, 33.12, 33.30) đối lập ‘tâm vô thượng’ (anuttaraṁ, 33.13, 33.31) và khuyến nghị chú thích rõ nghĩa từ nguyên sa-uttara (有上 = còn có pháp vượt trên, chưa phải tối thượng) để độc giả phổ thông khỏi hiểu nhầm là ‘cao thượng’. Bảo toàn đối xứng 1–1 các dấu lược ‘…’ ở 33.21–33.34."
+    },
+    {
+      "seg_id": "mn77:34.1–36.2 (F02, F03 — túc mạng thông, thiên nhãn thông & hẻm núi có hồ nước)",
+      "note": "Tại 34.1 bảo toàn dãy số chuẩn Pāli MS (1, 2, 3, 4, 5, 10, 20, 30, 40, 50, 100, 1.000, 100.000 — bỏ mục dư ‘hai trăm đời’ ở SC 53), dịch đúng ‘evaṁvaṇṇo evamāhāro’ (dung sắc, thức ăn), ghi nhận biến thể số ít ‘anussarati’ cuối 34.1 vs số nhiều ‘anussaranti’ ở 34.3, và thống nhất hệ đại từ chỉ định ‘nơi kia / nơi ấy / nơi nọ / nơi ấy / tại đây’ ứng đúng ‘amutra … tato … amutra … tatrā … tato … idha’. Tại 35.1 bỏ ‘cõi’ lặp nghĩa trước ‘đọa xứ’. Tại 36.2 bảo toàn hiệu đính ‘pabbatasaṅkhepe udakarahado … tīre ṭhito’ → ‘trong một hẻm núi có hồ nước … đứng trên bờ hồ ấy’ (khắc phục ‘dãy núi lớn / bờ sông’ ở SC 55)."
+    },
+    {
+      "seg_id": "mn77:37.1–38.4 & kiểm toán cơ học 106/106 đoạn (F04, F01, đóng ngoặc ranh giới DQ=-1)",
+      "note": "Tại 37.1 và 38.1 đổi ‘kính lễ’ → ‘quý kính’ cho ‘mānenti’ (√man), khớp 100% mn77_b01. Tại 38.3 giữ ‘Sakuludāyī’ (chủ cách số ít MS, đuôi -ī dài); tại 38.4 giữ ‘Đại Kinh Sakuludāyi (Mahāsakuludāyisutta)’ khớp tuyệt đối config.py vi_title_canon và thân hợp từ MS (bác bỏ F01 có giải trình). Hậu kiểm 106/106 đoạn: Gate 2 PASS (0 lỗi cứng, 0 cảnh báo mềm), 11/11 TM nguyên văn, DQ=0/1 (diff=-1, min=-1, max=0, end=-1; đóng duy nhất tại mn77:38.1 nối lời Thế Tôn mở từ mn77_b02), SQ=30/30 (khớp Pāli 30/30, diff=0, min=0, max=1), PR=1/1 (diff=0), nesting_errors=0, straight=0, guillemets=0, double_sq=0, em_dash VI/Pāli=8/8, ascii_ellipsis=0, U+00D0=0, non_nfc=0, hidden_chars=0, double_spaces=0, bad_dialect=0, html=0, square_brackets=0."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "mn77:25.2, 25.3, 25.5",
+      "minh_chau": "hỷ lạc do ly dục sanh (SC 44); T1: hỷ lạc do ly dục sinh",
+      "new_vi": "hỷ lạc do ly dục sinh (giữ nguyên TM + bổ sung chú thích ngữ văn)",
+      "reason": "Chấp nhận khuyến nghị F08: bảo toàn cụm kinh điển khớp TM 25.3 và ghi chú sắc thái nhấn mạnh ‘vivicceva’ và phạm vi nghĩa rộng của ‘vivekajaṁ’ (viễn ly cả dục lẫn bất thiện pháp)."
+    },
+    {
+      "seg_id": "mn77:26.1",
+      "minh_chau": "diệt tầm và tứ (SC 45); T1: do lắng dịu tầm và tứ",
+      "new_vi": "do tầm và tứ lắng dịu",
+      "reason": "T2 tinh chỉnh bổ sung: đúng sắc thái nội động của danh từ xuất xứ cách ‘vitakkavicārānaṁ vūpasamā’ và đồng bộ mn76:43.1."
+    },
+    {
+      "seg_id": "mn77:29.5",
+      "minh_chau": "một sợi dây được xâu qua hòn ngọc ấy (SC 48); T1: có sợi chỉ này được xâu vào",
+      "new_vi": "có một sợi chỉ được xâu vào",
+      "reason": "Chấp nhận F06: tự nhiên hóa lời dẫn cảnh khách quan ngoài ngoặc đơn; giữ nguyên ‘có sợi chỉ này được xâu vào’ tại mn77:29.8 trong lời quán sát trực tiếp và khớp TM."
+    },
+    {
+      "seg_id": "mn77:31.1, 31.5",
+      "minh_chau": "độn thổ, trồi lên ngang qua đất liền (SC 50); T1: độn thổ và trồi lên giữa lòng đất",
+      "new_vi": "lặn xuống và trồi lên trong đất như ở trong nước;",
+      "reason": "Điều chỉnh F05: bỏ chữ thêm ‘giữa lòng’ sát ‘pathaviyāpi’, đổi ‘độn thổ’ sang ‘lặn xuống’ tương xứng ‘như ở trong nước’, giữ trật tự tự nhiên ‘lặn xuống và trồi lên’ và ghi chú nhịp âm dvanda Pāli ‘ummujjanimujjaṁ’."
+    },
+    {
+      "seg_id": "mn77:33.12, 33.30",
+      "minh_chau": "Tâm chưa vô thượng (SC 52); T1: tâm hữu thượng",
+      "new_vi": "tâm hữu thượng (giữ nguyên chính văn + bổ sung chú thích ngữ văn)",
+      "reason": "Chấp nhận khuyến nghị F07: bảo toàn pháp số chuẩn ‘hữu thượng / vô thượng’ và ghi rõ nghĩa sa-uttara (有上 = còn có pháp vượt trên, chưa phải tối thượng)."
+    },
+    {
+      "seg_id": "mn77:34.1",
+      "minh_chau": "tại chỗ kia … tại chỗ nọ … tại chỗ ấy … tại chỗ nọ (SC 53); T1: ở nơi kia … ở chỗ khác; tại chỗ ấy … từ chỗ ấy",
+      "new_vi": "ở nơi kia … ở nơi nọ; tại nơi ấy … từ nơi ấy, ta tái sinh tại đây.",
+      "reason": "Chấp nhận F02: thống nhất hệ đại từ chỉ định nơi chốn ‘nơi’ và dịch đúng ‘amutra’ thứ hai là ‘nơi nọ’ (song song ‘amuṁ gāmaṁ’ = ‘làng nọ’ ở 34.2)."
+    },
+    {
+      "seg_id": "mn77:35.1",
+      "minh_chau": "cõi dữ, ác thú, đọa xứ, địa ngục (SC 54); T1: cõi đọa xứ, ác thú, hiểm xứ, địa ngục",
+      "new_vi": "đọa xứ, ác thú, hiểm xứ, địa ngục.",
+      "reason": "Chấp nhận F03: bỏ chữ ‘cõi’ lặp nghĩa trước ‘đọa xứ’."
+    },
+    {
+      "seg_id": "mn77:37.1, 38.1",
+      "minh_chau": "cung kính, tôn trọng, kính lễ, cúng dường (SC 56–57); T1: kính lễ",
+      "new_vi": "cung kính, tôn trọng, quý kính và cúng dường",
+      "reason": "Chấp nhận F04: sát nghĩa ‘mānenti’ (√man, không phải lễ bái thân/khẩu) và đồng bộ 100% với mn77_b01 (6.16–8.4)."
+    },
+    {
+      "seg_id": "mn77:38.4",
+      "minh_chau": "T1: Đại Kinh Sakuludāyi (Mahāsakuludāyisutta), bài thứ bảy, kết thúc.",
+      "new_vi": "Đại Kinh Sakuludāyi (Mahāsakuludāyisutta), bài thứ bảy, kết thúc. (giữ nguyên)",
+      "reason": "Bác bỏ F01: khớp tuyệt đối config.py vi_title_canon = ‘Đại Kinh Sakuludāyi’ (MN 79 ‘Tiểu Kinh Sakuludāyi’) và thân hợp từ ngắn ‘-i’ của ‘Mahāsakuludāyisuttaṁ’; riêng nhân danh đứng độc lập chủ cách MS tại 38.3 giữ đuôi dài ‘Sakuludāyī’."
+    }
+  ]
+}

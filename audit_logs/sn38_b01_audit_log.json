@@ -1,0 +1,262 @@
+{
+  "batch_id": "sn38_b01",
+  "phase": "phase4_16",
+  "uids": [
+    "sn38.1",
+    "sn38.2",
+    "sn38.3",
+    "sn38.4",
+    "sn38.5",
+    "sn38.6",
+    "sn38.7",
+    "sn38.8",
+    "sn38.9"
+  ],
+  "glossary_version": "1.1.0-LOCKED",
+  "summary_counts": {
+    "total_r1": 10,
+    "total_r1_findings": 7,
+    "total_r1_info": 3,
+    "total_gate1_warnings": 0,
+    "total_adjudications": 10,
+    "accepted": 6,
+    "modified": 4,
+    "rejected": 0,
+    "critical": 0,
+    "major": 0,
+    "medium": 1,
+    "minor": 6,
+    "info": 3,
+    "segments_total": 146,
+    "segments_modified": 28,
+    "propagated_edits": 3,
+    "titles_0_2_modified": 0,
+    "titles_0_3_modified": 0
+  },
+  "propagated_consistency_edits": [
+    {
+      "rule": "R1-001 (body agentive harmonization)",
+      "seg_ids": [
+        "sn38.5:1.1",
+        "sn38.5:1.2",
+        "sn38.5:1.3",
+        "sn38.6:1.1",
+        "sn38.6:1.2",
+        "sn38.6:1.3"
+      ],
+      "summary": "Đồng bộ phạm trù từ chỉ người (-patto) cho assāsappatto / paramassāsappatto thành 'người đạt sự an ổn' / 'người đạt sự an ổn tối thượng' xuyên suốt sn38.5–38.6 (giữ khóa 0.3 theo config.PHASE4_SUTTAS)."
+    },
+    {
+      "rule": "R1-003 (katamo maggo katamā paṭipadā harmonization)",
+      "seg_ids": [
+        "sn38.1:2.7",
+        "sn38.2:1.7",
+        "sn38.3:2.3",
+        "sn38.4:1.5",
+        "sn38.5:1.6",
+        "sn38.6:1.6",
+        "sn38.7:1.9",
+        "sn38.8:1.8",
+        "sn38.9:1.7"
+      ],
+      "summary": "Đồng bộ câu hỏi thứ hai ở cả 9 bài sang 'thế nào là con đường, thế nào là đạo lộ đưa đến [M] ấy?'."
+    },
+    {
+      "rule": "R1-006 (Alañca panāvuso sāriputta, appamādāya harmonization)",
+      "seg_ids": [
+        "sn38.1:2.12",
+        "sn38.2:1.12",
+        "sn38.3:2.8",
+        "sn38.4:2.5",
+        "sn38.5:1.11",
+        "sn38.6:1.11",
+        "sn38.7:1.14",
+        "sn38.8:1.13",
+        "sn38.9:1.12"
+      ],
+      "summary": "Đồng bộ câu tán thán kết bài ở cả 9 bài sang 'Và thật xứng đáng, này Hiền giả Xá-lợi-phất, để không phóng dật.”'."
+    }
+  ],
+  "adjudications": [
+    {
+      "id": "R1-001",
+      "seg_id": "sn38.5:0.3, sn38.5:1.1, sn38.5:1.2, sn38.5:1.3, sn38.6:0.3, sn38.6:1.1, sn38.6:1.2, sn38.6:1.3",
+      "severity": "MEDIUM",
+      "category": "SEMANTICS_AND_GRAMMAR",
+      "decision": "MODIFIED",
+      "rationale": "Giữ khóa cứng tiêu đề sn38.5:0.3 ('Kinh Đạt Sự An Ổn (Assāsappattasutta)') và sn38.6:0.3 ('Kinh Đạt Sự An Ổn Tối Thượng (Paramassāsappattasutta)') khớp config.PHASE4_SUTTAS để bảo đảm TITLE_DIFFS=0. Đồng thời cập nhật toàn bộ 6 phân đoạn thân kinh (sn38.5:1.1–1.3, sn38.6:1.1–1.3) từ cụm vị ngữ 'đạt sự an ổn' sang danh ngữ chỉ người 'người đạt sự an ổn' / 'người đạt sự an ổn tối thượng' để phản ánh đúng hậu tố nam tính số ít -patto (phân biệt rõ với danh từ trừu tượng assāsassa / paramassāsassa = 'sự an ổn' / 'sự an ổn tối thượng' ở 1.4–1.10) và khớp mẫu câu 'cho đến mức độ nào thì là người …' ở sn16.2:2.1. Sắc thái từ nguyên assāsa (ā + √śvas: thở phào, khuây khỏa, yên lòng, tự tin) đối chiếu khema/passaddhi và lỗi dịch 'điều hòa hơi thở' của HTMC được giải thích đầy đủ trong philological_notes.",
+      "before": "0.3: Kinh Đạt Sự An Ổn (Assāsappattasutta) / Kinh Đạt Sự An Ổn Tối Thượng (Paramassāsappattasutta) | 1.1–1.3: ‘Đạt sự an ổn…’ / cho đến mức nào thì đạt sự an ổn? / …là đạt sự an ổn. (và tương tự sn38.6)",
+      "after": "0.3: (giữ nguyên khớp PHASE4_SUTTAS) | 1.1–1.3: ‘Người đạt sự an ổn…’ / cho đến mức nào thì là người đạt sự an ổn? / …là người đạt sự an ổn. (và ‘người đạt sự an ổn tối thượng’ ở sn38.6:1.1–1.3; kết hợp R1-002 ở 1.3)"
+    },
+    {
+      "id": "R1-002",
+      "seg_id": "sn38.5:1.3, sn38.6:1.3",
+      "severity": "LOW",
+      "category": "PRECISION_AND_READABILITY",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đảo trạng ngữ 'như thật' lên trước động từ ở cả hai đoạn để loại bỏ cụm dễ đọc nhầm 'như thật sự tập khởi', đồng thời thêm dấu phẩy tách mệnh đề phụ ở sn38.6:1.3 ('Tỷ-kheo, sau khi như thật biết rõ …, được giải thoát không chấp thủ,'). Hướng chỉnh khớp tiền lệ đa số toàn kho ('như thật tuệ tri': 56 lượt so với 'tuệ tri như thật': 12 lượt; 'như thật biết rõ': 53 lượt so với 'biết rõ như thật': 39 lượt) và vẫn giữ phân biệt rạch ròi pajānāti ('tuệ tri') với viditvā ('sau khi … biết rõ').",
+      "before": "sn38.5:1.3: …tuệ tri như thật sự tập khởi… | sn38.6:1.3: …khi nào Tỷ-kheo sau khi biết rõ như thật sự tập khởi…",
+      "after": "sn38.5:1.3: …như thật tuệ tri sự tập khởi… | sn38.6:1.3: …khi nào Tỷ-kheo, sau khi như thật biết rõ sự tập khởi…"
+    },
+    {
+      "id": "R1-003",
+      "seg_id": "sn38.1:2.7, sn38.2:1.7, sn38.3:2.3, sn38.4:1.5, sn38.5:1.6, sn38.6:1.6, sn38.7:1.9, sn38.8:1.8, sn38.9:1.7",
+      "severity": "LOW",
+      "category": "SYNTAX_AND_STYLE",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận phương án thứ hai của R1 đồng bộ ở cả 9 bài kinh: đổi 'con đường ấy là gì, đạo lộ ấy là gì đưa đến … ấy?' thành 'thế nào là con đường, thế nào là đạo lộ đưa đến … ấy?'. Cấu trúc này loại bỏ việc lặp ba chữ 'ấy' trong một câu ngắn, bám sát câu hỏi katamo maggo katamā paṭipadā, phân biệt tự nhiên với câu hỏi tồn tại liền trước ('có con đường nào, có đạo lộ nào … không?'), thống nhất nội bộ với loạt câu hỏi 'thế nào là …?' (katamaṁ/katamā/katamo) trong cùng lô, và khớp 42 tiền lệ 'thế nào là con đường' trong kho (như sn12.65:8.1, sn22.44:1.4, 2.1).",
+      "before": "“Nhưng này Hiền giả, con đường ấy là gì, đạo lộ ấy là gì đưa đến [chứng ngộ / đoạn trừ / liễu tri] [đối tượng] ấy?”",
+      "after": "“Nhưng này Hiền giả, thế nào là con đường, thế nào là đạo lộ đưa đến [chứng ngộ / đoạn trừ / liễu tri] [đối tượng] ấy?”"
+    },
+    {
+      "id": "R1-004",
+      "seg_id": "sn38.3:1.4",
+      "severity": "LOW",
+      "category": "NUANCE_AND_PRECISION",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận tinh thần làm rõ hình ảnh sinh học tālāvatthukato và đồng bộ thể bị động với 'đã được đoạn trừ' liền trước, nhưng điều chỉnh từ ngữ 'thân cây ta-la bị chặt cụt' thành 'gốc cây ta-la bị chặt cụt' để khớp nguyên văn 26 tiền lệ SN đã khóa (như sn12.35:5.3, sn22.111:1.3, 1.8) và 20 tiền lệ 'bị cắt đứt tận gốc rễ' (sn22.111:1.3). Đồng thời giữ sát anabhāvaṅkato ('làm cho không còn hiện hữu') và āyatiṁ anuppādadhammo ('có bản chất không sinh khởi trong tương lai') thống nhất cả ba vế tham, sân, si.",
+      "before": "…đã được đoạn trừ, cắt đứt tận gốc rễ, làm cho như gốc cây ta-la, làm cho không còn hiện hữu, có bản chất không sinh khởi trong tương lai…",
+      "after": "…đã được đoạn trừ, bị cắt đứt tận gốc rễ, làm cho như gốc cây ta-la bị chặt cụt, làm cho không còn hiện hữu, có bản chất không sinh khởi trong tương lai…"
+    },
+    {
+      "id": "R1-005",
+      "seg_id": "sn38.9:1.4",
+      "severity": "LOW",
+      "category": "INTERNAL_CONSISTENCY",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận bổ sung chữ 'được' để đồng bộ tuyệt đối động từ bị động vuccati xuyên suốt lô sn38_b01 (sn38.1:2.4 'đây được gọi là Niết-bàn.”', sn38.2:1.4 'đây được gọi là A-la-hán quả.”', sn38.9:1.4 'đây được gọi là vô minh.”'). Lưu ý thêm trong philological_notes rằng các tương đương liên kinh như sn12.2:14.3 và mn9:65.5 dùng dạng gọn 'đây gọi là vô minh', nhưng trong cùng phẩm Jambukhādaka ưu tiên tính nhất quán nội bộ 1–1 của vuccati.",
+      "before": "này Hiền giả, đây gọi là vô minh.”",
+      "after": "này Hiền giả, đây được gọi là vô minh.”"
+    },
+    {
+      "id": "R1-006",
+      "seg_id": "sn38.1:2.12, sn38.2:1.12, sn38.3:2.8, sn38.4:2.5, sn38.5:1.11, sn38.6:1.11, sn38.7:1.14, sn38.8:1.13, sn38.9:1.12",
+      "severity": "LOW",
+      "category": "NUANCE_IDIOM",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận nhận định của R1 rằng 'thật vừa đủ' thiên về định lượng tối thiểu và làm giảm khí sắc tán thán của thành ngữ alaṁ + tặng cách (appamādāya) sau câu 'tốt đẹp thay con đường…'. Tiếp thu lựa chọn 'thật xứng đáng' của R1 nhưng lược bỏ chữ 'sống' không có từ đối ứng trong nguyên bản Pāli ('Alañca panāvuso sāriputta, appamādāyā”ti'), thống nhất cả 9 bài là 'Và thật xứng đáng, này Hiền giả Xá-lợi-phất, để không phóng dật.”' (Spk giải thích alaṁ là yuttaṁ, kallaṁ, anucchavikaṁ = thích đáng, đủ xứng đáng).",
+      "before": "Và thật vừa đủ, này Hiền giả Xá-lợi-phất, để không phóng dật.”",
+      "after": "Và thật xứng đáng, này Hiền giả Xá-lợi-phất, để không phóng dật.”"
+    },
+    {
+      "id": "R1-007",
+      "seg_id": "sn38.1:1.1",
+      "severity": "LOW",
+      "category": "PROPER_NOUN_REDUNDANCY",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận lược bỏ tính từ 'nhỏ' trùng nghĩa với hậu tố giảm nhỏ -gāmaka trong địa danh Pāli Nālakagāmaka, vẫn bảo toàn nguyên vẹn chính tả Pāli chuẩn quốc tế có dấu phụ theo Hiến pháp Thuật ngữ. Ghi rõ sắc thái từ nguyên 'làng nhỏ' của -gāmaka trong philological_notes.",
+      "before": "Một thời, Tôn giả Xá-lợi-phất trú ở xứ Ma-kiệt-đà, tại làng nhỏ Nālakagāmaka.",
+      "after": "Một thời, Tôn giả Xá-lợi-phất trú ở xứ Ma-kiệt-đà, tại làng Nālakagāmaka."
+    },
+    {
+      "id": "R1-008",
+      "seg_id": "sn38.4:1.4",
+      "severity": "INFO",
+      "category": "SOURCE_PUNCTUATION_VERIFICATION",
+      "decision": "ACCEPTED",
+      "rationale": "Xác nhận kiểm chứng mù của R1: dấu '?' cuối câu khẳng định 'Atthi kho, āvuso, maggo…' trong nguyên bản Bilara Mahāsaṅgīti ở sn38.4:1.4 là lỗi dấu câu nguồn (8 bài song song còn lại trong lô đều kết thúc bằng '”ti.'). Giữ nguyên hiệu đính sang '.”' trong bản Việt và ghi chú rõ trong philological_notes.",
+      "before": "“Này Hiền giả, có con đường, có đạo lộ đưa đến liễu tri khổ ấy.”",
+      "after": "“Này Hiền giả, có con đường, có đạo lộ đưa đến liễu tri khổ ấy.”"
+    },
+    {
+      "id": "R1-009",
+      "seg_id": "sn38.1:2.3, sn38.1:2.9, sn38.2:1.3, sn38.2:1.9, sn38.3:1.2, sn38.4:1.1, sn38.4:1.2, sn38.5:1.3, sn38.6:1.3, sn38.7:1.5, sn38.8:1.6, sn38.9:1.3",
+      "severity": "INFO",
+      "category": "TERMINOLOGY_AND_FORMAT_CHECK",
+      "decision": "ACCEPTED",
+      "rationale": "Xác nhận toàn bộ thuật ngữ khóa cứng theo Hiến pháp v1.1.0-LOCKED (Thế Tôn/Sa-môn Gotama, Tỷ-kheo, sáu xúc xứ, thọ, Thánh đạo Tám ngành đủ 8 chi phần ở 38.1:2.9, phân biệt khaya/pahāna/atthaṅgama/nirodha, và aññāṇaṁ = 'sự không biết' khắc phục lỗi NCPED). Giữ 8 dòng tỉnh lược 'chánh kiến … chánh định.' để bảo toàn 1–1 với MS và khớp 37 tiền lệ toàn kho (sn12.27–28).",
+      "before": "Giữ nguyên (các mục thuật ngữ đạt chuẩn v1.1.0-LOCKED và 8 dòng 'chánh kiến … chánh định.').",
+      "after": "Giữ nguyên (không cần chỉnh sửa)."
+    },
+    {
+      "id": "R1-010",
+      "seg_id": "sn38.3:0.3, sn38.3:1.1, sn38.4:1.1, sn38.7:1.5, sn38.8:1.3, sn38.8:1.4",
+      "severity": "INFO",
+      "category": "PUNCTUATION_AND_REGISTER_NOTES",
+      "decision": "MODIFIED",
+      "rationale": "Áp dụng tinh chỉnh dấu hai chấm ':' ở cuối sn38.8:1.3 ('“Này Hiền giả, có ba lậu hoặc này:') vì nguyên bản MS lược câu hỏi trung gian 'Katame tayo?' nên dấu ':' dẫn thẳng sang phần liệt kê ở 38.8:1.4 mạch lạc hơn hẳn dấu '.'. Giữ nguyên các điểm (b)–(d) trong T1: dấu '.' ở sn38.7:1.5 và sn38.8:1.4 trước câu kết 'Này Hiền giả, đây là ba…'; 'người nói đúng Pháp' (khớp tiêu đề 0.3 khóa cứng); 'người khéo đến' (sugatā); 'Phạm hạnh được sống' (sát thể bị động brahmacariyaṁ vussati); và 'người ta nói như vậy' (vuccati).",
+      "before": "sn38.8:1.3: “Này Hiền giả, có ba lậu hoặc này.",
+      "after": "sn38.8:1.3: “Này Hiền giả, có ba lậu hoặc này:"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "sn38.1–sn38.9:0.2–0.3",
+      "note": "Khóa cứng tên phẩm '1. Phẩm Jambukhādaka' (1. Jambukhādakavagga) và trọn 9/9 tiêu đề 0.3 khớp tuyệt đối config.PHASE4_SUTTAS (TITLE_DIFFS=0). Hiệu đính các lỗi chính tả/số hóa/từ nghĩa của bản HTMC: Eth 'Ð' (U+00D0) → 'Đ', dấu huyền 'Assàsa' → 'Assāsa', 'A-La-Hán' → 'A-la-hán quả' (arahatta là danh từ trừu tượng chỉ quả vị), 'Có Cái Gì?' → 'Kinh Mục Đích Là Gì (Kimatthiyasutta)', và lỗi dịch assāsa thành 'điều hòa hơi thở'."
+    },
+    {
+      "seg_id": "sn38.1:1.1–1.3",
+      "note": "Lược chữ 'nhỏ' trùng nghĩa với hậu tố giảm nhỏ -gāmaka trong Nālakagāmaka (R1-007: 'tại làng Nālakagāmaka.', giữ nguyên chính tả Pāli chuẩn quốc tế; từ nguyên -gāmaka nghĩa là 'làng/xóm nhỏ'). Sửa lỗi gõ dấu huyền 'Jambukhàdaka' thành 'Jambukhādaka', đồng bộ 'Xá-lợi-phất'/'Ma-kiệt-đà', và khôi phục sắc thái sāraṇīyaṁ ('và đáng ghi nhớ') mà bản HTMC lược bỏ."
+    },
+    {
+      "seg_id": "sn38.1:2.1–2.12; sn38.2:1.1–1.12",
+      "note": "Phân biệt chuẩn xác khaya ('sự đoạn tận' tham, sân, si ở sn38.1–2) với pahāna ('đoạn trừ' ở sn38.3, 38.8, 38.9). Khôi phục hô ngữ 'Xá-lợi-phất' (āvuso sāriputta) bị HTMC lược ở câu kết sn38.1:2.12, sn38.2:1.12, sn38.4:2.5 và sn38.3:1.1. Ghi đủ 8 chi phần Thánh đạo Tám ngành khóa cứng ở sn38.1:2.9 ('chánh kiến' thay vì 'chánh tri kiến'); 8 bài sau giữ tỉnh lược 'chánh kiến … chánh định.' (37 tiền lệ kho, bỏ ký hiệu 'pe' hợp lệ)."
+    },
+    {
+      "seg_id": "sn38.3:1.1–1.4",
+      "note": "Hiệu đính chính tả cấm 'sanh' và lỗi diễn nghĩa anabhāvaṅkato ('không thể tái sanh' → 'làm cho không còn hiện hữu'), giữ āyatiṁ anuppādadhammo = 'có bản chất không sinh khởi trong tương lai'. Chuẩn hóa bị động 'bị cắt đứt tận gốc rễ, làm cho như gốc cây ta-la bị chặt cụt' (R1-004, khớp 26 tiền lệ SN như sn12.35, sn22.111; hình ảnh tālāvatthukata = cây ta-la bị chặt cụt ngọn/triệt nền đất không còn tái sinh). 'Sugatā' dịch theo truyền thống 'người khéo đến' (hàm ý Thiện thệ/an lạc), 'dhammavādino' đồng bộ tựa khóa 'người nói đúng Pháp'."
+    },
+    {
+      "seg_id": "sn38.4:1.1–1.5",
+      "note": "Bảo toàn tương phản danh hiệu tự nhiên trong đối thoại ngoại đạo: du sĩ Jambukhādaka gọi 'Sa-môn Gotama' (samaṇe gotame), Tôn giả Xá-lợi-phất đáp 'Thế Tôn' (bhagavati, khóa cứng Hiến pháp). Giữ sát bị động 'brahmacariyaṁ vussati' ('Phạm hạnh được sống'). Đặc biệt hiệu đính lỗi dấu '?' cuối câu đáp khẳng định 'Atthi kho, āvuso, maggo…' trong nguồn Bilara Mahāsaṅgīti (sn38.4:1.4) sang dấu chấm '.”' (R1-008, khớp 8/8 bài song song còn lại trong lô)."
+    },
+    {
+      "seg_id": "sn38.5:0.3, 1.1–1.3; sn38.6:0.3, 1.1–1.3",
+      "note": "Hiệu đính trọng yếu (R1-001 + R1-002): assāsa (ā + √śvas) trong assāsappatto (song song SN 35.146 / Anh 'solace') nghĩa là sự thở phào, khuây khỏa, yên lòng, an tâm tự tin — tuyệt đối KHÔNG phải 'điều hòa hơi thở' (bản HTMC), đồng thời lưu ý phân biệt với khema (an ổn/vô úy) và passaddhi (khinh an). Khóa 0.3 theo config.PHASE4_SUTTAS (TITLE_DIFFS=0), còn thân kinh (1.1–1.3) trả lại phạm trù từ chỉ người -patto ('người đạt sự an ổn' / 'người đạt sự an ổn tối thượng'), tách bạch với danh từ trừu tượng 'sự an ổn (tối thượng)' ở 1.4–1.10. Đảo 'như thật' lên trước 'tuệ tri'/'biết rõ' (56 & 53 tiền lệ) tránh đọc vấp 'thật sự', phân biệt rõ pajānāti/viditvā và atthaṅgama ('sự chấm dứt') với nirodha ('sự đoạn diệt')."
+    },
+    {
+      "seg_id": "sn38.1–sn38.9 (katamo maggo katamā paṭipadā)",
+      "note": "Đồng bộ câu hỏi thứ hai ở cả 9 bài (sn38.1:2.7, 38.2:1.7, 38.3:2.3, 38.4:1.5, 38.5:1.6, 38.6:1.6, 38.7:1.9, 38.8:1.8, 38.9:1.7) sang 'Nhưng này Hiền giả, thế nào là con đường, thế nào là đạo lộ đưa đến [chứng ngộ / đoạn trừ / liễu tri] [đối tượng] ấy?' (R1-003), khớp 42 tiền lệ 'thế nào là con đường' (sn12.65, sn22.44), loại bỏ ba chữ 'ấy' lặp trong một câu ngắn và thống nhất với mẫu câu hỏi katamaṁ/katamā/katamo trong toàn lô."
+    },
+    {
+      "seg_id": "sn38.1–sn38.9 (Alañca panāvuso sāriputta, appamādāya)",
+      "note": "Đồng bộ câu tán thán kết thúc cả 9 bài (sn38.1:2.12, 38.2:1.12, 38.3:2.8, 38.4:2.5, 38.5:1.11, 38.6:1.11, 38.7:1.14, 38.8:1.13, 38.9:1.12) sang 'Và thật xứng đáng, này Hiền giả Xá-lợi-phất, để không phóng dật.”' (R1-006). Thành ngữ alaṁ + tặng cách mang nghĩa đủ xứng đáng/thích đáng để phát khởi nỗ lực (Chú giải Spk giải là yuttaṁ, kallaṁ, anucchavikaṁ); bỏ chữ 'vừa' để không bị hiểu lệch sang định lượng tối thiểu, đồng thời không tự thêm động từ 'sống'."
+    },
+    {
+      "seg_id": "sn38.7:1.3–1.6; sn38.8:1.3–1.6",
+      "note": "Khôi phục trọn số từ tisso ('ba thọ') bị HTMC lược ở sn38.7:1.6 và giữ nhất quán 'ba thọ ấy' (etāsaṁ tissannaṁ vedanānaṁ). Tại sn38.8:1.3 đổi dấu chấm cuối câu thành dấu hai chấm ':' (R1-010) do nguyên bản MS lược 'Katame tayo?' và đi thẳng vào liệt kê dục lậu, hữu lậu, vô minh lậu ở 1.4. Giữ nghiêm pahānāya = 'đoạn trừ' ở sn38.8:1.6–1.12 (bản tham chiếu Anh Sujato nhầm thành 'completely understanding'). Khôi phục đầy đủ các đoạn kết bị HTMC rút gọn ở sn38.5–38.9."
+    },
+    {
+      "seg_id": "sn38.9:1.3–1.4; kiểm chứng toàn lô sn38_b01",
+      "note": "Bảo toàn nghĩa phủ định aññāṇaṁ = 'sự không biết' (tránh lỗi thiếu tiền tố phủ định a- của mục từ điển cục bộ NCPED ghi 'knowledge'), phân biệt rạch ròi nirodha ('sự đoạn diệt'), magga ('con đường') và paṭipadā ('đạo lộ'). Đồng bộ bị động vuccati tại sn38.9:1.4 thành 'đây được gọi là vô minh.”' nhất quán với sn38.1:2.4 và sn38.2:1.4 (R1-005; ghi nhận tiền lệ liên kinh sn12.2:14.3, mn9:65.5 dùng dạng gọn 'đây gọi là vô minh'). Toàn lô 146 phân đoạn đạt chuẩn UTF-8 NFC, khớp 1–1 khóa gốc, TITLE_DIFFS=0, cân bằng ngoặc cong 100% cả 9/9 bài (diff=0/0), 0 ngoặc thẳng/Ð/sanh/nhứt/Tỳ-kheo/…pe…/cảm xúc/AI clichés."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "sn38.5:0.3, 1.1–1.3; sn38.6:0.3, 1.1–1.3",
+      "minh_chau": "Ðiều Hòa Hơi Thở (Assàsa) / Ðiều Hòa Hơi Thở Tối Thượng (…như thật tuệ tri… điều hòa hơi thở)",
+      "new_vi": "0.3 giữ khóa 'Kinh Đạt Sự An Ổn (Assāsappattasutta)' / 'Kinh Đạt Sự An Ổn Tối Thượng (Paramassāsappattasutta)'; 1.1–1.3 đổi sang 'người đạt sự an ổn (tối thượng)' và đảo 'như thật tuệ tri' / ', sau khi như thật biết rõ …,'",
+      "reason": "R1-001 MODIFIED + R1-002 ACCEPTED: bảo toàn TITLE_DIFFS=0, trả lại phạm trù từ chỉ người -patto trong thân kinh và tránh đọc vấp 'như thật sự'."
+    },
+    {
+      "seg_id": "sn38.1:2.7; 38.2:1.7; 38.3:2.3; 38.4:1.5; 38.5:1.6; 38.6:1.6; 38.7:1.9; 38.8:1.8; 38.9:1.7",
+      "minh_chau": "(HTMC rút gọn phần lớn ở 38.5–38.9; T1 dùng 'con đường ấy là gì, đạo lộ ấy là gì')",
+      "new_vi": "“Nhưng này Hiền giả, thế nào là con đường, thế nào là đạo lộ đưa đến [chứng ngộ / đoạn trừ / liễu tri] [đối tượng] ấy?”",
+      "reason": "R1-003 ACCEPTED: đồng bộ cú pháp tự nhiên cả 9 bài, tránh lặp 3 chữ 'ấy', khớp 42 tiền lệ 'thế nào là con đường'."
+    },
+    {
+      "seg_id": "sn38.1:2.12; 38.2:1.12; 38.3:2.8; 38.4:2.5; 38.5:1.11; 38.6:1.11; 38.7:1.14; 38.8:1.13; 38.9:1.12",
+      "minh_chau": "Thật là vừa đủ, này Hiền giả, để không phóng dật. (lược Sāriputta ở 38.1, 38.2, 38.4)",
+      "new_vi": "Và thật xứng đáng, này Hiền giả Xá-lợi-phất, để không phóng dật.”",
+      "reason": "R1-006 MODIFIED: khôi phục khí sắc tán thán của alaṁ + tặng cách, bỏ chữ 'vừa' và không thêm động từ 'sống'."
+    },
+    {
+      "seg_id": "sn38.3:1.4",
+      "minh_chau": "…làm cho như thân cây ta-la / làm cho không thể tái sanh…",
+      "new_vi": "…bị cắt đứt tận gốc rễ, làm cho như gốc cây ta-la bị chặt cụt, làm cho không còn hiện hữu, có bản chất không sinh khởi trong tương lai…",
+      "reason": "R1-004 MODIFIED: đồng bộ bị động và làm rõ hình ảnh tālāvatthukato theo 26 tiền lệ SN ('gốc cây ta-la bị chặt cụt')."
+    },
+    {
+      "seg_id": "sn38.1:1.1; sn38.8:1.3; sn38.9:1.4",
+      "minh_chau": "làng Nālaka / có ba lậu hoặc này. / đây gọi là vô minh",
+      "new_vi": "tại làng Nālakagāmaka. / có ba lậu hoặc này: / này Hiền giả, đây được gọi là vô minh.”",
+      "reason": "R1-007 ACCEPTED (lược 'nhỏ' trùng nghĩa -gāmaka), R1-010 MODIFIED (dấu ':' nối trực tiếp 1.4 vì MS lược 'Katame tayo?'), R1-005 ACCEPTED (đồng bộ vuccati với 38.1:2.4 và 38.2:1.4)."
+    },
+    {
+      "seg_id": "sn38.4:1.4; thuật ngữ khóa & 8 dòng tỉnh lược",
+      "minh_chau": "(nguồn Bilara MS in dấu '?' ở 38.4:1.4; NCPED ghi nhầm aññāṇaṁ = 'knowledge')",
+      "new_vi": "Giữ nguyên dấu '.”' ở sn38.4:1.4, giữ chuẩn thuật ngữ v1.1.0-LOCKED, aññāṇaṁ = 'sự không biết', và 8 dòng 'chánh kiến … chánh định.'",
+      "reason": "R1-008 & R1-009 ACCEPTED: xác nhận độ chính xác của hiệu đính nguồn và đối chiếu thuật ngữ."
+    }
+  ]
+}

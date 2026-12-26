@@ -1,0 +1,546 @@
+{
+  "batch_id": "an4_b36",
+  "phase": "phase5_07",
+  "sutta_range": "an4.195–an4.196",
+  "sutta_titles": [
+    "an4.195: Kinh Vappa (Vappasutta)",
+    "an4.196: Kinh Sāḷha (Sāḷhasutta)"
+  ],
+  "segment_count": 160,
+  "final_sha256": "62439b4ed6db717da6fd6433c90e90e75a980a42fcf3d84ffd0c639a93efc7d8",
+  "r1_summary": {
+    "total_findings": 21,
+    "by_severity": {
+      "HIGH": 0,
+      "MEDIUM": 4,
+      "LOW": 14,
+      "INFO": 3
+    },
+    "gate1_warnings_reviewed": 3,
+    "critical_focus": "0 lỗi HIGH; 4 lỗi MEDIUM gồm F01 (samārambha), F02 (kāya/jīvitapariyantikaṁ vedanaṁ), F03 (bhante khi thưa Thế Tôn) và F04 (akkhaṇavedhī); 14 tinh chỉnh LOW (F05–F18); 3 ghi nhận INFO (F19–F21) cùng 3 cảnh báo mềm NEGATION_REVIEW từ đại từ no tại an4.195:4.9, 5.3, 5.6."
+  },
+  "t2_summary": {
+    "total_adjudications": 24,
+    "r1_adjudicated": 21,
+    "gate1_warnings_adjudicated": 3,
+    "decision_counts": {
+      "ACCEPTED": 12,
+      "MODIFIED": 5,
+      "REJECTED": 7
+    },
+    "r1_decision_counts": {
+      "ACCEPTED": 12,
+      "MODIFIED": 5,
+      "REJECTED": 4
+    },
+    "gate1_decision_counts": {
+      "ACCEPTED": 0,
+      "MODIFIED": 0,
+      "REJECTED": 3
+    },
+    "edited_segments_count": 45,
+    "edited_segments": [
+      "an4.195:4.2",
+      "an4.195:5.1",
+      "an4.195:5.2",
+      "an4.195:5.3",
+      "an4.195:5.4",
+      "an4.195:5.5",
+      "an4.195:6.2",
+      "an4.195:6.5",
+      "an4.195:7.2",
+      "an4.195:7.6",
+      "an4.195:8.2",
+      "an4.195:8.6",
+      "an4.195:9.2",
+      "an4.195:9.6",
+      "an4.195:10.8",
+      "an4.195:10.9",
+      "an4.195:11.12",
+      "an4.195:11.13",
+      "an4.195:12.8",
+      "an4.195:12.9",
+      "an4.195:13.2",
+      "an4.195:13.4",
+      "an4.195:13.6",
+      "an4.195:13.7",
+      "an4.196:2.1",
+      "an4.196:2.2",
+      "an4.196:2.3",
+      "an4.196:3.2",
+      "an4.196:3.3",
+      "an4.196:4.2",
+      "an4.196:5.3",
+      "an4.196:5.5",
+      "an4.196:6.1",
+      "an4.196:6.2",
+      "an4.196:7.1",
+      "an4.196:7.2",
+      "an4.196:8.2",
+      "an4.196:9.3",
+      "an4.196:9.5",
+      "an4.196:10.1",
+      "an4.196:10.2",
+      "an4.196:10.6",
+      "an4.196:11.3",
+      "an4.196:11.7",
+      "an4.196:12.1"
+    ],
+    "quote_balance": {
+      "double": "26/26",
+      "single": "15/15",
+      "by_sutta": {
+        "an4.195": {
+          "double": "16/16",
+          "single": "10/10",
+          "diff_double": 0,
+          "diff_single": 0
+        },
+        "an4.196": {
+          "double": "10/10",
+          "single": "5/5",
+          "diff_double": 0,
+          "diff_single": 0
+        }
+      }
+    },
+    "hygiene_clean": true,
+    "em_dash_balance": "2/2",
+    "ms_variants_locked": [
+      "Mahāvagga",
+      "Vappasutta",
+      "Sāḷhasutta",
+      "Sāḷha",
+      "sāla",
+      "Nigaṇṭha",
+      "Nigrodhārāma",
+      "Kūṭāgārasālā",
+      "usīra",
+      "samārambha",
+      "kāyapariyantikaṁ vedanaṁ",
+      "jīvitapariyantikaṁ vedanaṁ",
+      "tapojigucchā",
+      "akkhaṇavedhī",
+      "nesohamasmi"
+    ]
+  },
+  "known_gate_false_positives": [
+    {
+      "check": "NEGATION_REVIEW",
+      "seg_id": "an4.195:4.9",
+      "reason": "Đại từ ngôi 1 số nhiều Pāli no (= amhākaṁ, nghĩa của chúng con), không phải từ phủ định. Regex PALI_NEG_RE của Gate 1 bắt nhầm no làm phát sinh cảnh báo mềm NEGATION_REVIEW."
+    },
+    {
+      "check": "NEGATION_REVIEW",
+      "seg_id": "an4.195:5.3",
+      "reason": "Đại từ ngôi 1 số nhiều Pāli no (siyā no ettha kathāsallāpo = giữa chúng ta có thể có cuộc đàm luận), không phải từ phủ định. Regex PALI_NEG_RE của Gate 1 bắt nhầm no."
+    },
+    {
+      "check": "NEGATION_REVIEW",
+      "seg_id": "an4.195:5.6",
+      "reason": "Đại từ ngôi 1 số nhiều Pāli no (Hotu no ettha kathāsallāpo = xin giữa chúng ta hãy có cuộc đàm luận), không phải từ phủ định. Regex PALI_NEG_RE của Gate 1 bắt nhầm no."
+    }
+  ],
+  "adjudications": [
+    {
+      "id": "F01",
+      "seg_id": "an4.195:6.2, an4.195:7.2, an4.195:8.2",
+      "severity": "MEDIUM",
+      "category": "LEXICAL_SEMANTIC",
+      "decision": "ACCEPTED",
+      "reason": "Sửa sự khởi động thành sự khởi tác ở cả 6 vị trí trong an4.195:6.2, 7.2, 8.2 để tránh trượt nghĩa hiện đại và đồng bộ trực tiếp với bản đã khóa snp_b22_final.json (snp3.12:33.3–35.4) và snp_b27_final.json (snp4.15:19.3) cho samārambha.",
+      "applied_segs": [
+        "an4.195:6.2",
+        "an4.195:7.2",
+        "an4.195:8.2"
+      ],
+      "final_text": "do duyên sự khởi tác về thân / lời nói / ý ... kiêng tránh sự khởi tác về thân / lời nói / ý"
+    },
+    {
+      "id": "F02",
+      "seg_id": "an4.195:10.8, an4.195:12.8",
+      "severity": "MEDIUM",
+      "category": "LEXICAL_SEMANTIC",
+      "decision": "ACCEPTED",
+      "reason": "Sửa cảm thọ tận cùng của thân / mạng sống thành cảm thọ chấm dứt cùng với thân / mạng sống ở cả an4.195:10.8 và 12.8, khớp nghĩa từ điển dict_lookup.json (co-terminus with / coming to an end with) và nối mạch tự nhiên với câu kế tiếp 10.9/12.9; ghi nhận song song với mn140_b02_final.json (mn140:24.4) trong philological_notes.",
+      "applied_segs": [
+        "an4.195:10.8",
+        "an4.195:12.8"
+      ],
+      "final_text": "Khi cảm thọ một cảm thọ chấm dứt cùng với thân, vị ấy biết rõ: ‘Tôi đang cảm thọ một cảm thọ chấm dứt cùng với thân.’ Khi cảm thọ một cảm thọ chấm dứt cùng với mạng sống, vị ấy biết rõ: ‘Tôi đang cảm thọ một cảm thọ chấm dứt cùng với mạng sống.’"
+    },
+    {
+      "id": "F03",
+      "seg_id": "an4.195:5.3, 5.4, 5.5, 6.5, 7.6, 8.6, 9.6, 13.2, 13.4, 13.6, 13.7; an4.196:2.1, 2.3, 5.3, 5.5, 9.3, 9.5",
+      "severity": "MEDIUM",
+      "category": "REGISTER_ADDRESS",
+      "decision": "MODIFIED",
+      "reason": "Chấp thuận đổi ngữ vực bhante khi Vappa và Sāḷha thưa trực tiếp với Thế Tôn (vẫn giữ thưa Tôn giả khi Vappa nói với Tôn giả Đại Mục-kiền-liên tại 2.3–2.4, 4.6–4.7). Chốt dùng bạch Thế Tôn ở 15 chỗ (5.3, 5.5, 6.5, 7.6, 8.6, 9.6, 13.2, 13.4, 13.6, vế đầu 13.7; an4.196:2.1, 5.3, 5.5, 9.3, 9.5), và tinh chỉnh thành bạch Ngài tại 3 chỗ đứng cùng câu với bhagavā/bhagavato/bhagavantaṁ (an4.195:5.4, vế hai 13.7, an4.196:2.3) để giữ khóa cứng Thế Tôn cho bhagavā mà không lặp từ.",
+      "applied_segs": [
+        "an4.195:5.3",
+        "an4.195:5.4",
+        "an4.195:5.5",
+        "an4.195:6.5",
+        "an4.195:7.6",
+        "an4.195:8.6",
+        "an4.195:9.6",
+        "an4.195:13.2",
+        "an4.195:13.4",
+        "an4.195:13.6",
+        "an4.195:13.7",
+        "an4.196:2.1",
+        "an4.196:2.3",
+        "an4.196:5.3",
+        "an4.196:5.5",
+        "an4.196:9.3",
+        "an4.196:9.5"
+      ],
+      "final_text": "bạch Thế Tôn (15 chỗ) | bạch Ngài (an4.195:5.4, vế hai 13.7, an4.196:2.3)"
+    },
+    {
+      "id": "F04",
+      "seg_id": "an4.196:10.6, an4.196:12.1",
+      "severity": "MEDIUM",
+      "category": "LEXICAL_SEMANTIC",
+      "decision": "MODIFIED",
+      "reason": "Chấp thuận bỏ từ tinh xác thiếu tự nhiên, nhưng không đưa lớp chú giải như chớp vào chính văn. Chốt người bắn trúng đích tại cả an4.196:10.6 và 12.1 để đồng bộ 100% với bản đã khóa an4_b31_final.json (an4.181:1.3, 1.7, 4.1, 4.3) và an3_b30_final.json (an3.133:1.3–3.3), ghi đủ thảo luận từ nguyên ākhana-vedhin và a-khaṇa trong philological_notes.",
+      "applied_segs": [
+        "an4.196:10.6",
+        "an4.196:12.1"
+      ],
+      "final_text": "Là người bắn xa, người bắn trúng đích, và người phá tan được khối lớn. | Ví như, này Sāḷha, chiến sĩ là người bắn trúng đích;"
+    },
+    {
+      "id": "F05",
+      "seg_id": "an4.195:2.1, an4.195:4.3, an4.195:9.2",
+      "severity": "LOW",
+      "category": "TERMINOLOGY_NUANCE",
+      "decision": "REJECTED",
+      "reason": "Giữ nguyên do vô minh ly tham, minh sinh khởi để bảo toàn thống nhất liên Nikāya với các bản đã khóa mn43_b01_final.json (mn43:17.2), sn12_b04_final.json (sn12.15:3.7, 17:5.7) và sn22_b25_final.json (sn22.90:9.16); giải thích rõ sắc thái virāga = phai nhạt/ly diệt khi đi cùng avijjā trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "do vô minh ly tham, minh sinh khởi"
+    },
+    {
+      "id": "F06",
+      "seg_id": "an4.195:4.2, an4.195:5.1",
+      "severity": "LOW",
+      "category": "PUNCTUATION",
+      "decision": "ACCEPTED",
+      "reason": "Bổ sung dấu phẩy đóng cụm đồng vị sau Nigaṇṭha tại an4.195:4.2 và 5.1 để đồng nhất hoàn toàn với an4.195:1.2, 2.6, 4.5, 4.9 và 13.1.",
+      "applied_segs": [
+        "an4.195:4.2",
+        "an4.195:5.1"
+      ],
+      "final_text": "Vappa người dòng Thích-ca, đệ tử của Nigaṇṭha, rằng:"
+    },
+    {
+      "id": "F07",
+      "seg_id": "an4.195:5.2, an4.195:5.4",
+      "severity": "LOW",
+      "category": "OMISSION_MINOR",
+      "decision": "ACCEPTED",
+      "reason": "Khôi phục sắc thái phó từ uttari (thêm, sâu hơn) bằng cách đổi hỏi lại thành hỏi thêm tại an4.195:5.2 và 5.4.",
+      "applied_segs": [
+        "an4.195:5.2",
+        "an4.195:5.4"
+      ],
+      "final_text": "thì ông hỏi thêm chính Ta về điều ấy: | thì con sẽ hỏi thêm chính Thế Tôn về điều ấy:"
+    },
+    {
+      "id": "F08",
+      "seg_id": "an4.195:5.3",
+      "severity": "LOW",
+      "category": "PUNCTUATION_GRAMMAR",
+      "decision": "ACCEPTED",
+      "reason": "Bỏ dấu phẩy thừa ngay sau dấu ngoặc đơn cong đóng (?’ thì) và chỉnh động từ nguyện vọng cách siyā từ sẽ có thành có thể có.",
+      "applied_segs": [
+        "an4.195:5.3"
+      ],
+      "final_text": "‘Bạch Thế Tôn, điều này là thế nào? Ý nghĩa của điều này là gì?’ thì giữa chúng ta có thể có cuộc đàm luận về vấn đề này.”"
+    },
+    {
+      "id": "F09",
+      "seg_id": "an4.195:6.2, an4.195:7.2, an4.195:8.2, an4.195:9.2",
+      "severity": "LOW",
+      "category": "TERMINOLOGY_NUANCE",
+      "decision": "MODIFIED",
+      "reason": "Bỏ động từ thêm gây không có trong Pāli và đổi tổn hại thành não hại sát nghĩa tâm lý của vighāta đi cặp với pariḷāha; chốt chuỗi đẳng lập các lậu hoặc, não hại và nhiệt não trên cả 4 đoạn an4.195:6.2, 7.2, 8.2, 9.2.",
+      "applied_segs": [
+        "an4.195:6.2",
+        "an4.195:7.2",
+        "an4.195:8.2",
+        "an4.195:9.2"
+      ],
+      "final_text": "Các lậu hoặc, não hại và nhiệt não nào sinh khởi ... các lậu hoặc, não hại và nhiệt não ấy không còn nữa."
+    },
+    {
+      "id": "F10",
+      "seg_id": "an4.195:6.3, an4.195:7.4, an4.195:8.4, an4.195:9.4",
+      "severity": "LOW",
+      "category": "TERMINOLOGY_NUANCE",
+      "decision": "REJECTED",
+      "reason": "Giữ nguyên sự bào mòn đúng tm_matches.json ở 7.4/8.4/9.4 và không chèn chú thích trong ngoặc vuông [nghiệp] vào chính văn (câu liền trước 6.3/7.3/8.3/9.3 đã nêu rõ chấm dứt nghiệp cũ). Ghi chú đối chiếu động từ tiêu mòn ở mn14_b01_final.json trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "Đây là sự bào mòn thiết thực hiện tại, có hiệu quả tức thời, đến để mà thấy, có khả năng hướng thượng, được người trí tự mình giác hiểu."
+    },
+    {
+      "id": "F11",
+      "seg_id": "an4.195:10.9, an4.195:12.9",
+      "severity": "LOW",
+      "category": "WORDING_PRECISION",
+      "decision": "ACCEPTED",
+      "reason": "Đổi vượt qua lúc mạng sống chấm dứt thành sau khi mạng sống chấm dứt tại cả 10.9 và 12.9 để bám sát uddhaṁ jīvitapariyādānā (+ cách 5 chỉ mốc thời gian tiếp sau) và tránh hiểu nhầm thành sống sót vượt qua.",
+      "applied_segs": [
+        "an4.195:10.9",
+        "an4.195:12.9"
+      ],
+      "final_text": "‘Sau khi thân hoại, sau khi mạng sống chấm dứt, ngay tại đây tất cả mọi cảm thọ không còn được hoan hỷ sẽ trở nên mát lạnh.’"
+    },
+    {
+      "id": "F12",
+      "seg_id": "an4.195:11.12",
+      "severity": "LOW",
+      "category": "PUNCTUATION",
+      "decision": "ACCEPTED",
+      "reason": "Viết thường chữ đầu làm thành tro rồi tại an4.195:11.12 để đồng bộ với dấu chấm phẩy cuối câu 11.11 trong chuỗi ví dụ liên hoàn 11.3–11.12.",
+      "applied_segs": [
+        "an4.195:11.12"
+      ],
+      "final_text": "làm thành tro rồi, người ấy quạt bay trong gió lớn hoặc thả trôi theo dòng sông chảy xiết."
+    },
+    {
+      "id": "F13",
+      "seg_id": "an4.195:11.13",
+      "severity": "LOW",
+      "category": "WORDING_PRECISION",
+      "decision": "ACCEPTED",
+      "reason": "Đổi làm cho như thân cây thốt-nốt thành làm cho như gốc cây thốt-nốt bị chặt để thể hiện đầy đủ ẩn dụ tālāvatthukatā (cây thốt-nốt mất gốc/đỉnh không thể tái sinh); đối chiếu dn33:3.3.82 trong philological_notes.",
+      "applied_segs": [
+        "an4.195:11.13"
+      ],
+      "final_text": "bóng đổ ấy bị chặt đứt tận gốc, làm cho như gốc cây thốt-nốt bị chặt, bị làm cho không còn hiện hữu, về sau không còn tính chất sinh khởi nữa."
+    },
+    {
+      "id": "F14",
+      "seg_id": "an4.195:13.7",
+      "severity": "LOW",
+      "category": "TERMINOLOGY_CONSISTENCY",
+      "decision": "ACCEPTED",
+      "reason": "Đổi quy ngưỡng thành quy y để thống nhất với thuật ngữ Phật học chuẩn cho saraṇaṁ gata và các bản đã khóa snp_b13_final.json (snp3.5:28.3), dn4_b01_final.json (dn4:6.20).",
+      "applied_segs": [
+        "an4.195:13.7"
+      ],
+      "final_text": "Thật vi diệu thay, bạch Thế Tôn… Bạch Ngài, xin Thế Tôn nhận con làm nam cư sĩ, kể từ hôm nay cho đến trọn đời quy y.”"
+    },
+    {
+      "id": "F15",
+      "seg_id": "an4.196:2.2, an4.196:3.2, an4.196:6.1, an4.196:7.1, an4.196:10.1",
+      "severity": "LOW",
+      "category": "TERMINOLOGY_NUANCE",
+      "decision": "MODIFIED",
+      "reason": "Chấp thuận bỏ nhàm chán (dễ nhầm thành tẻ nhạt), nhưng không dùng yểm ly để tránh lẫn với thuật ngữ tích cực nibbidā (yểm ly trong Thánh đạo). Chốt khổ hạnh và sự ghê tởm (tại 2.2 nối tự nhiên cùng nhờ khổ hạnh và sự ghê tởm) xuyên suốt 5 đoạn, ghi rõ chú giải pāpajigucchā trong philological_notes.",
+      "applied_segs": [
+        "an4.196:2.2",
+        "an4.196:3.2",
+        "an4.196:6.1",
+        "an4.196:7.1",
+        "an4.196:10.1"
+      ],
+      "final_text": "nhờ giới thanh tịnh cùng nhờ khổ hạnh và sự ghê tởm. | (không) chủ trương khổ hạnh và sự ghê tởm, (không) xem khổ hạnh và sự ghê tởm là cốt lõi, (không) bám chặt vào khổ hạnh và sự ghê tởm"
+    },
+    {
+      "id": "F16",
+      "seg_id": "an4.196:3.3, an4.196:6.2, an4.196:7.2, an4.196:10.2",
+      "severity": "LOW",
+      "category": "OMISSION_MINOR",
+      "decision": "ACCEPTED",
+      "reason": "Khôi phục sắc thái tiểu từ pi trong Yepi te bằng Và, này Sāḷha, ... thì họ cũng (không) có khả năng trên cả 4 đoạn an4.196:3.3, 6.2, 7.2, 10.2.",
+      "applied_segs": [
+        "an4.196:3.3",
+        "an4.196:6.2",
+        "an4.196:7.2",
+        "an4.196:10.2"
+      ],
+      "final_text": "Và, này Sāḷha, những Sa-môn và Bà-la-môn nào ... thì họ cũng (không) có khả năng đạt được tri kiến và giác ngộ vô thượng."
+    },
+    {
+      "id": "F17",
+      "seg_id": "an4.196:4.2, an4.196:8.2",
+      "severity": "LOW",
+      "category": "LEXICAL_SEMANTIC",
+      "decision": "ACCEPTED",
+      "reason": "Đổi không cong vẹo thành không tật lỗi tại an4.196:4.2 và 8.2 để tránh lặp nghĩa với ujuṁ (thẳng) ngay trước đó.",
+      "applied_segs": [
+        "an4.196:4.2",
+        "an4.196:8.2"
+      ],
+      "final_text": "Tại đó, người ấy thấy một cây sāla lớn, thẳng, còn non, không tật lỗi."
+    },
+    {
+      "id": "F18",
+      "seg_id": "an4.196:11.3, an4.196:11.7",
+      "severity": "LOW",
+      "category": "PUNCTUATION",
+      "decision": "MODIFIED",
+      "reason": "Vừa viết hoa chữ cái đầu lời quán chiếu trực tiếp (‘Cái này...’) theo đề xuất R1, vừa chỉnh vế nesohamasmi (= na eso ahaṁ asmi) từ cái này không phải là tôi thành tôi không phải là cái này để đồng bộ 100% với an4_b31_final.json (an4.181:3.2, 3.6) và mn28_b01_final.json (mn28:6.8–21.8).",
+      "applied_segs": [
+        "an4.196:11.3",
+        "an4.196:11.7"
+      ],
+      "final_text": "‘Cái này không phải của tôi, tôi không phải là cái này, cái này không phải tự ngã của tôi.’"
+    },
+    {
+      "id": "F19",
+      "seg_id": "an4.195:1.1, an4.195:11.5, an4.196:1.1",
+      "severity": "INFO",
+      "category": "STYLE_GLOSS",
+      "decision": "REJECTED",
+      "reason": "Giữ nguyên (Nigrodhārāma), (usīra) và (Kūṭāgārasālā) để bảo toàn nguyên văn tm_matches.json ở an4.195:1.1, an4.196:1.1 và giúp nhận diện rõ danh từ thực vật học hiếm usīra ở an4.195:11.5.",
+      "applied_segs": [],
+      "final_text": "tại vườn Nigrodha (Nigrodhārāma) | cỏ hương bài (usīra) | giảng đường Trùng Các (Kūṭāgārasālā)"
+    },
+    {
+      "id": "F20",
+      "seg_id": "an4.195:4.9",
+      "severity": "INFO",
+      "category": "PRONOUN_NO",
+      "decision": "REJECTED",
+      "reason": "Giữ nguyên giữa chúng con với Vappa người dòng Thích-ca, đệ tử của Nigaṇṭha, khớp trực tiếp với đại từ số nhiều no (= amhākaṁ) và tương ứng với uttha/vo số nhiều trong câu hỏi trước của Thế Tôn tại 4.1.",
+      "applied_segs": [],
+      "final_text": "Bạch Thế Tôn, đây chính là câu chuyện giữa chúng con với Vappa người dòng Thích-ca, đệ tử của Nigaṇṭha, còn đang dang dở thì Thế Tôn đã đến.”"
+    },
+    {
+      "id": "F21",
+      "seg_id": "an4.195:0.1–an4.196:13.4",
+      "severity": "INFO",
+      "category": "AUDIT_VERIFICATION_PASS",
+      "decision": "ACCEPTED",
+      "reason": "Ghi nhận kết quả xác minh toàn cục của R1; sau toàn bộ 45 đoạn chỉnh sửa T2, mọi bất biến về cực tính no, sáu pháp thường trú, năm uẩn, dấu phụ Sāḷha/sāla/Nigaṇṭha, thuật ngữ khóa v1.1.0-LOCKED, cân bằng ngoặc cong và dấu gạch ngang dài Bilara đều đạt 100%.",
+      "applied_segs": [],
+      "final_text": "PASS 160/160 phân đoạn"
+    },
+    {
+      "id": "G1-W01",
+      "seg_id": "an4.195:4.9",
+      "severity": "INFO",
+      "category": "NEGATION_REVIEW",
+      "decision": "REJECTED",
+      "reason": "Bác bỏ cảnh báo mềm Gate 1 do dương tính giả: no trong Ayaṁ kho no, bhante... là đại từ ngôi 1 số nhiều (= amhākaṁ, của chúng con), không phải từ phủ định. Cực tính câu khẳng định trong bản dịch Việt hoàn toàn chính xác.",
+      "applied_segs": [],
+      "final_text": "Bạch Thế Tôn, đây chính là câu chuyện giữa chúng con với Vappa người dòng Thích-ca, đệ tử của Nigaṇṭha, còn đang dang dở thì Thế Tôn đã đến.”"
+    },
+    {
+      "id": "G1-W02",
+      "seg_id": "an4.195:5.3",
+      "severity": "INFO",
+      "category": "NEGATION_REVIEW",
+      "decision": "REJECTED",
+      "reason": "Bác bỏ cảnh báo mềm Gate 1 do dương tính giả: no trong siyā no ettha kathāsallāpo là đại từ ngôi 1 số nhiều (giữa chúng ta), không phải từ phủ định. Cực tính câu nguyện vọng/giả định (có thể có) hoàn toàn chính xác.",
+      "applied_segs": [],
+      "final_text": "‘Bạch Thế Tôn, điều này là thế nào? Ý nghĩa của điều này là gì?’ thì giữa chúng ta có thể có cuộc đàm luận về vấn đề này.”"
+    },
+    {
+      "id": "G1-W03",
+      "seg_id": "an4.195:5.6",
+      "severity": "INFO",
+      "category": "NEGATION_REVIEW",
+      "decision": "REJECTED",
+      "reason": "Bác bỏ cảnh báo mềm Gate 1 do dương tính giả: no trong Hotu no ettha kathāsallāpo là đại từ ngôi 1 số nhiều (giữa chúng ta), không phải từ phủ định. Cực tính câu thỉnh cầu (Xin giữa chúng ta hãy có...) hoàn toàn chính xác.",
+      "applied_segs": [],
+      "final_text": "Xin giữa chúng ta hãy có cuộc đàm luận về vấn đề này.”"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "an4.195:2.2, 4.4, 4.9, 5.3, 5.6, 6.4–9.6; an4.196:5.3",
+      "term": "Ba chức năng của hạt từ/đại từ no",
+      "note": "Trong lô an4_b36, no xuất hiện với đúng ba chức năng ngữ pháp khác nhau: (1) tiểu từ nghi vấn tương đương nu tại an4.195:2.2, 4.4, 6.4, 7.5, 8.5, 9.5 (Passasi no tvaṁ... → ông có thấy... không?); (2) đại từ ngôi 1 số nhiều enclitic (= amhākaṁ/asmākaṁ) tại an4.195:4.9, 5.3, 5.6 (tác nhân gây 3 cảnh báo dương tính giả NEGATION_REVIEW của Gate 1, đã bác bỏ tại G1-W01..W03); và (3) từ phủ định thực sự trong No hetaṁ, bhante tại an4.195:6.5, 7.6, 8.6, 9.6 và an4.196:5.3 (Bạch Thế Tôn, không.)."
+    },
+    {
+      "seg_id": "an4.195:2.3–2.4, 4.2–4.9, 5.3–5.5, 6.5–9.6, 13.2–13.7; an4.196:2.1–2.3, 5.3–5.5, 9.3–9.5",
+      "term": "Ngữ vực xưng hô bhante vs bhagavā",
+      "note": "Bản T2 phân tầng chuẩn xác: khi Vappa nói với Tôn giả Đại Mục-kiền-liên (2.3–2.4, 4.6–4.7) dùng thưa Tôn giả; khi Vappa hoặc Sāḷha thưa trực tiếp với Thế Tôn (15 chỗ) dùng bạch Thế Tôn; riêng 3 chỗ bhante đứng sát bhagavā/bhagavato/bhagavantaṁ trong cùng một câu (an4.195:5.4, vế hai 13.7, an4.196:2.3) dùng bạch Ngài nhằm tránh lặp chữ Thế Tôn mà vẫn giữ nghiêm ngặt từ điển khóa v1.1.0-LOCKED (bhagavā = Thế Tôn, strict_audit: true). Ghi nhận bản TM cũ tại an4.195:5.5 từng ghi Thưa Tôn giả do lấy từ ngữ cảnh khác."
+    },
+    {
+      "seg_id": "an4.195:6.2, 7.2, 8.2, 9.2",
+      "term": "samārambha / āsavā vighātapariḷāhā",
+      "note": "kāya/vacī/mano-samārambha (saṁ + ā + √rabh) trong tranh luận nghiệp báo với Nigaṇṭha chỉ sự khởi tác/tạo tác mang tính tác nghiệp hoặc tổn hại, không phải khởi động theo nghĩa cơ học hiện đại; chốt sự khởi tác đồng bộ snp3.12:33.3–35.4 và snp4.15:19.3 (F01). Ở cụm āsavā vighātapariḷāhā, bỏ chữ gây tự thêm và dịch vighāta là não hại (thay vì tổn hại) để khớp sắc thái tâm lý đi cặp cùng pariḷāha (nhiệt não) (F09)."
+    },
+    {
+      "seg_id": "an4.195:2.1, 4.3, 9.2",
+      "term": "avijjāvirāgā vijjuppādā",
+      "note": "Khi đi với avijjā, danh từ virāga (vi + rāga, phai màu/lắng tắt) mang nghĩa vô minh phai nhạt, ly diệt chứ không phải vô minh lìa bỏ tham ái. Tuy nhiên T2 giữ nguyên công thức do vô minh ly tham, minh sinh khởi để bảo toàn đồng bộ liên Nikāya với mn43:17.2, sn12.15:3.7, sn12.17:5.7 và sn22.90:9.16 (F05)."
+    },
+    {
+      "seg_id": "an4.195:6.3, 7.4, 8.4, 9.4",
+      "term": "nijjarā (thuật ngữ Kỳ-na giáo)",
+      "note": "Trong học thuyết Nigaṇṭha, nijjarā (Phạn nirjarā) là quá trình làm tiêu mòn/bào mòn nghiệp cũ; Đức Phật dùng lại chính thuật ngữ này để tái định nghĩa sự tiêu mòn thiết thực hiện tại (sandiṭṭhikā, akālikā, ehipassikā, opaneyyikā, paccattaṁ veditabbā viññūhi) thông qua không tạo nghiệp mới và chấm dứt nghiệp cũ khi xúc chạm (phussa phussa). Lô an4_b36 giữ sự bào mòn khớp tm_matches.json ở 7.4/8.4/9.4 (khác sắc thái động từ tiêu mòn ở mn14:17.5–19.5) (F10)."
+    },
+    {
+      "seg_id": "an4.195:10.8–10.9, 12.8–12.9",
+      "term": "kāyapariyantikaṁ / jīvitapariyantikaṁ vedanaṁ; uddhaṁ jīvitapariyādānā",
+      "note": "Hậu tố -pariyantika nghĩa là có giới hạn/chấm dứt cùng với (co-terminous with), không phải tận cùng theo nghĩa cực độ cuối đời; chốt cảm thọ chấm dứt cùng với thân / mạng sống (F02), ghi nhận song song với mn140:24.4 (đi đến giới hạn của thân / mạng sống). Cụm uddhaṁ jīvitapariyādānā (uddhaṁ + cách 5) sửa thành sau khi mạng sống chấm dứt, loại bỏ nghĩa gây nhầm vượt qua lúc (F11); anabhinanditāni sītī bhavissanti giữ sắc thái không còn được hoan hỷ sẽ trở nên mát lạnh."
+    },
+    {
+      "seg_id": "an4.195:11.1–11.13, 13.2–13.7",
+      "term": "tālāvatthukatā; assapaṇiya; sīghasotā; saraṇaṁ gata",
+      "note": "Chuỗi ẩn dụ cây cột gỗ (thūṇa) và cỏ hương bài (usīra) giữ nguyên nhịp dấu chấm phẩy 11.3–11.12 (hạ chữ làm ở 11.12, F12). tālāvatthukatā được làm rõ thành gốc cây thốt-nốt bị chặt (cùng ý ẩn dụ với thân cây thốt-nốt bị chặt tại dn33:3.3.82) (F13). Ở phần hồi quy, bản dịch bảo toàn hiệu đính hai lỗi nặng của bản cũ: assapaṇiya (ngựa để buôn bán, không phải tài sản) và sīghasotā (dòng sông chảy xiết, không phải nước lạnh); đổi quy ngưỡng thành quy y đồng bộ snp3.5:28.3 và dn4:6.20 (F14)."
+    },
+    {
+      "seg_id": "an4.196:2.2, 3.2–3.3, 4.2, 6.1–7.2, 8.2, 10.1–10.2",
+      "term": "tapojigucchā; Yepi te; akukkuccakajātaṁ",
+      "note": "tapojigucchā là lối khổ hạnh đi liền với sự ghê tởm/chê ghét ác pháp (chú giải AA giải là pāpajigucchā). Đổi nhàm chán sang khổ hạnh và sự ghê tởm để tránh trượt nghĩa thành tẻ nhạt và không lẫn với nibbidā (yểm ly trong chánh đạo) (F15). Bổ sung Và ... cũng cho tiểu từ pi trong Yepi te (F16); sửa akukkuccakajātaṁ thành không tật lỗi (tránh lặp ý với ujuṁ = thẳng) (F17)."
+    },
+    {
+      "seg_id": "an4.196:0.3, 4.2, 10.6, 11.3–11.7, 12.1, 13.3",
+      "term": "Sāḷha vs sāla; akkhaṇavedhī; nesohamasmi; avijjākkhandha",
+      "note": "Phân biệt nghiêm ngặt dấu phụ retroflex ḷ trong nhân danh Sāḷha (26 lần) với chữ l thường trong tên cây gỗ sāla (5 lần) và bảo toàn Nigaṇṭha (10 lần). Đối với akkhaṇavedhī, bỏ tinh xác và chốt người bắn trúng đích đồng bộ tuyệt đối với an4.181:1.3, 1.7, 4.1, 4.3 và an3.133:1.3–3.3 (từ nguyên ākhana-vedhin = bắn xuyên đích; truyền thống chú giải AA liên hệ a-khaṇa = không lỡ khoảnh khắc/nhanh như chớp) (F04). Đồng bộ công thức vô ngã nesohamasmi (= na eso ahaṁ asmi) thành ‘Cái này không phải của tôi, tôi không phải là cái này, cái này không phải tự ngã của tôi.’ khớp an4.181 và mn28 (F18); giữ avijjākkhandha là khối vô minh (song song mahā kāya = khối lớn)."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an4.195:4.2, 5.1",
+      "update": "Thêm dấu phẩy đóng cụm đồng vị đệ tử của Nigaṇṭha, rằng: (F06 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.195:5.2, 5.4",
+      "update": "Đổi hỏi lại → hỏi thêm bám sát phó từ uttari (F07 ACCEPTED); tại 5.4 đổi Thưa Tôn giả → Bạch Ngài để tránh lặp Thế Tôn trong cùng câu (F03 MODIFIED)."
+    },
+    {
+      "seg_id": "an4.195:5.3",
+      "update": "Đổi ‘Thưa Tôn giả ...?’ , thì ... sẽ có → ‘Bạch Thế Tôn ...?’ thì ... có thể có (F03 MODIFIED, F08 ACCEPTED; G1-W02 bác bỏ dương tính giả đại từ no)."
+    },
+    {
+      "seg_id": "an4.195:5.5, 6.5, 7.6, 8.6, 9.6, 13.2, 13.4, 13.6, 13.7",
+      "update": "Cập nhật ghi chú TM tại 5.5: đổi bhante khi thưa Thế Tôn từ thưa Tôn giả → bạch Thế Tôn (riêng vế 2 của 13.7 dùng Bạch Ngài giữ khóa cứng Thế Tôn cho bhagavā) (F03 MODIFIED); tại 13.7 đổi quy ngưỡng → quy y (F14 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.195:6.2, 7.2, 8.2, 9.2",
+      "update": "Đổi sự khởi động → sự khởi tác tại 6.2/7.2/8.2 (F01 ACCEPTED); đổi Các lậu hoặc gây tổn hại và nhiệt não → Các lậu hoặc, não hại và nhiệt não ở cả 4 đoạn (F09 MODIFIED). Giữ vô minh ly tham tại 2.1/4.3/9.2 (F05 REJECTED) và sự bào mòn tại 6.3/7.4/8.4/9.4 (F10 REJECTED)."
+    },
+    {
+      "seg_id": "an4.195:10.8, 10.9, 12.8, 12.9",
+      "update": "Đổi cảm thọ tận cùng của thân / mạng sống → cảm thọ chấm dứt cùng với thân / mạng sống (F02 ACCEPTED); đổi vượt qua lúc mạng sống chấm dứt → sau khi mạng sống chấm dứt (F11 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.195:11.12, 11.13",
+      "update": "Viết thường làm thành tro rồi sau dấu chấm phẩy 11.11 (F12 ACCEPTED); đổi như thân cây thốt-nốt → như gốc cây thốt-nốt bị chặt (F13 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.196:2.1, 2.3, 5.3, 5.5, 9.3, 9.5",
+      "update": "Đổi bhante khi Sāḷha thưa Thế Tôn từ thưa Tôn giả → bạch Thế Tôn (riêng 2.3 dùng bạch Ngài đứng trước Thế Tôn) (F03 MODIFIED)."
+    },
+    {
+      "seg_id": "an4.196:2.2, 3.2, 6.1, 7.1, 10.1",
+      "update": "Đổi khổ hạnh nhàm chán → khổ hạnh và sự ghê tởm (tại 2.2: cùng nhờ khổ hạnh và sự ghê tởm) (F15 MODIFIED)."
+    },
+    {
+      "seg_id": "an4.196:3.3, 6.2, 7.2, 10.2, 4.2, 8.2",
+      "update": "Bổ sung Và, này Sāḷha, ... cũng cho Yepi te tại 3.3/6.2/7.2/10.2 (F16 ACCEPTED); đổi không cong vẹo → không tật lỗi tại 4.2/8.2 (F17 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.196:10.6, 11.3, 11.7, 12.1",
+      "update": "Đổi người bắn trúng đích tinh xác → người bắn trúng đích đồng bộ an4.181 và an3.133 (F04 MODIFIED); chuẩn hóa ‘Cái này không phải của tôi, tôi không phải là cái này, cái này không phải tự ngã của tôi.’ tại 11.3 và 11.7 (F18 MODIFIED)."
+    }
+  ]
+}

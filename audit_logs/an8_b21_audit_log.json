@@ -1,0 +1,233 @@
+{
+  "batch_id": "an8_b21",
+  "phase": "phase5_17",
+  "role": "T2_ADJUDICATOR_CLEAN_CONTEXT",
+  "uids": [
+    "an8.56",
+    "an8.57",
+    "an8.58",
+    "an8.59",
+    "an8.60"
+  ],
+  "sutta_range": "AN 8.56–8.60",
+  "label": "AN 8.56–8.60 Kết trọn Phẩm 6 (Gotamīvagga, phần 3/3) (103 đoạn)",
+  "segment_count": 103,
+  "t1_sha256": "8c71ab95e7a1869ebc7ed38976f100672f1d3ff8c011d62e9c5960e92729482d",
+  "final_sha256": "960fa74d0d4fc772013e8c1569c5e37a23ff58c46f5961679ebedd2dd14e2688",
+  "gate1_note": "Gate 1 PASS (hard_errors=0, warnings=0, t1_sha256=8c71ab95e7a1869ebc7ed38976f100672f1d3ff8c011d62e9c5960e92729482d).",
+  "gate1_warnings_adjudicated": [],
+  "r1_total_findings": 8,
+  "decision_counts": {
+    "ACCEPTED": 4,
+    "MODIFIED": 1,
+    "REJECTED": 3
+  },
+  "edited_segments_count": 10,
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "key": "an8.56:3.4, an8.56:4.2",
+      "severity": "MEDIUM",
+      "category": "syntax_grammar",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận cốt lõi chẩn đoán ngữ pháp của R1: câu kệ Pāli ‘Yato ca bhikkhu ātāpī, sampajaññaṁ na riccati. So imaṁ palipathaṁ duggaṁ, atikkamma tathāvidho; Pajaṁ jātijarūpetaṁ, phandamānaṁ avekkhatī”ti.’ là một câu tương quan duy nhất (Yato…So…atikkamma…avekkhati), trong đó dấu chấm cuối 3.4 của MS chỉ là dấu ngắt khổ kệ (śloka stanza break). Nối 3.4 bằng dấu phẩy (‘,’), hạ chữ thường đầu dòng 4.1, bỏ lặp chủ ngữ ‘vị ấy’ ở 4.2 và chuyển bất biến phân từ ‘atikkamma’ thành ‘vượt qua rồi,’. Tinh chỉnh thêm so với gợi ý R1: đổi dấu chấm phẩy (‘;’) cuối 4.2 thành dấu phẩy (‘,’) và hạ chữ thường đầu dòng 4.3 (‘quần chúng rơi vào cảnh sinh già,’) để gắn chặt phân từ hoàn thành ‘vượt qua rồi’ trực tiếp với động từ chính ‘avekkhati’ ở 4.4.",
+      "applied_change": "an8.56:3.4: ‘không buông bỏ sự tỉnh giác.’ → ‘không buông bỏ sự tỉnh giác,’; an8.56:4.1: ‘Đường lầy hiểm trở này,’ → ‘đường lầy hiểm trở này,’; an8.56:4.2: ‘vị ấy, bậc như thế, đã vượt qua;’ → ‘bậc như thế vượt qua rồi,’; an8.56:4.3: ‘Quần chúng rơi vào cảnh sinh già,’ → ‘quần chúng rơi vào cảnh sinh già,’."
+    },
+    {
+      "id": "R1-02",
+      "key": "an8.59:3.1, an8.60:3.1",
+      "severity": "MEDIUM",
+      "category": "lexical_accuracy",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: phân từ hiện tại trung cách ‘yajamānānaṁ’ (từ √yaj = dâng lễ, cúng dường, tế lễ) không chứa danh từ cụ thể ‘tế đàn’ (đàn tế/bàn thờ); việc thêm ‘tế đàn’ vừa dư từ nguyên vừa tạo độ vênh ngữ cảnh với ‘bố thí cho Tăng chúng’ ở 3.4. Đổi đồng bộ cả hai kinh sang ‘Đối với loài người đang dâng lễ cúng dường,’ cho sát nghĩa Pāli và hài hòa toàn khổ kệ.",
+      "applied_change": "an8.59:3.1, an8.60:3.1: ‘Đối với loài người đang cử hành tế đàn,’ → ‘Đối với loài người đang dâng lễ cúng dường,’."
+    },
+    {
+      "id": "R1-03",
+      "key": "an8.57:0.3, an8.58:0.3, an8.60:4.3",
+      "severity": "LOW",
+      "category": "terminology_consistency",
+      "decision": "REJECTED",
+      "rationale": "Bảo toàn khóa cứng nhan đề từ config.py (‘an8.57:0.3 = Kinh Đáng Cúng Dường Thứ Nhất’, ‘an8.58:0.3 = Kinh Đáng Cúng Dường Thứ Hai’) và kệ tóm tắt uddāna tương ứng (‘an8.60:4.3 = Sợ Hãi, hai kinh Đáng Cúng Dường,’) vốn kế thừa nhan đề truyền thống gọn rõ của HT. Thích Minh Châu. Trong chính văn, công thức bốn phẩm tính Tăng bảo (‘āhuneyya / pāhuneyya / dakkhiṇeyya / añjalikaraṇīya’) được giữ nguyên chuẩn khóa toàn kho AN (‘đáng được cung kính dâng lễ, đáng được tiếp đón khoản đãi, đáng được cúng dường, đáng được chắp tay đảnh lễ’) để tách bạch rõ bốn sắc thái từ nguyên. Giải thích rõ trong philological_notes.",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "R1-04",
+      "key": "an8.57:1.4, an8.58:1.4",
+      "severity": "LOW",
+      "category": "lexical_accuracy",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: nguyên bản Pāli tại an8.57:1.4 và an8.58:1.4 chỉ ghi ‘diṭṭhiyā suppaṭividdhā’ (không có tiền tố ‘sammā-’), chỉ giai đoạn thông suốt giáo pháp đã nghe học về mặt lý thuyết/kiến giải (penetrated theoretically / by view), cần phân biệt rạch ròi với chi phần ‘sammādiṭṭhiko’ (‘có chánh kiến’) xuất hiện ngay sau đó ở an8.57:1.6. Chọn phương án ‘khéo thông suốt bằng kiến giải;’ trong gợi ý của R1 để đồng bộ 100% với tiền lệ đã khóa trong Tăng Chi Bộ (an4.191) và không trùng từ ‘tri kiến’ với ‘sammādassanena’ ở an8.57:1.6.",
+      "applied_change": "an8.57:1.4, an8.58:1.4: ‘nghe nhiều …pe… khéo thông suốt bằng chánh kiến;’ → ‘nghe nhiều …pe… khéo thông suốt bằng kiến giải;’."
+    },
+    {
+      "id": "R1-05",
+      "key": "an8.56:2.4",
+      "severity": "LOW",
+      "category": "discourse_reference",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: khôi phục đại từ chỉ định số nhiều ‘ete’ (‘những thứ ấy’) để quy chiếu rõ ràng trở lại cả tám đồng nghĩa của dục đã liệt kê từ 2.1 đến 2.3, loại trừ khả năng đọc nhầm chỉ hai mục cuối ở 2.3 (‘Bùn lầy cùng thai tạng cả hai,’) mới được gọi là các dục.",
+      "applied_change": "an8.56:2.4: ‘đều được gọi là các dục;’ → ‘những thứ ấy đều được gọi là các dục;’."
+    },
+    {
+      "id": "R1-06",
+      "key": "an8.57:1.6",
+      "severity": "INFO",
+      "category": "lexical_nuance",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên ‘có chánh kiến, thành tựu chánh tri kiến;’ cho ‘sammādiṭṭhiko hoti, sammādassanena samannāgato;’ để đồng bộ 100% với tiền lệ đã khóa trong Tăng Chi Bộ (an5.114:6.1), đồng thời giữ văn phong trang nghiêm, tránh lặp từ ‘kiến’ và không còn xung đột với an8.57:1.4 sau khi R1-04 đã đổi sang ‘kiến giải’.",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "R1-07",
+      "key": "an8.58:1.6",
+      "severity": "INFO",
+      "category": "lexical_nuance",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận: ‘āraññiko’ bắt nguồn từ ‘arañña’ (rừng, vùng hoang vắng), không chứa nghĩa ‘núi’; rút gọn ‘sống ở rừng núi’ thành ‘sống ở rừng’ vừa trung thành từ nguyên Pāli vừa đồng bộ 100% với tiền lệ Tăng Chi Bộ (an5.77).",
+      "applied_change": "an8.58:1.6: ‘sống ở rừng núi, tại những trú xứ xa vắng;’ → ‘sống ở rừng, tại những trú xứ xa vắng;’."
+    },
+    {
+      "id": "R1-08",
+      "key": "an8.59:2.4",
+      "severity": "INFO",
+      "category": "grammar_nuance",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên ‘đầy đủ trí tuệ, giới và thiền định.’ cho ‘paññāsīlasamāhito.’. Dù xét hình thái hẹp ‘samāhito’ là quá khứ phân từ (‘định tĩnh/an trú trong định’), truyền thống Chú giải Tăng Chi Bộ (Manorathapūraṇī), bản dịch EN Sujato (‘with wisdom, ethics, and immersion’) và bản HT. Thích Minh Châu (‘Trí tuệ, giới, Thiền định’) đều đọc hợp từ kệ ngắn này theo nghĩa trọn vẹn Tam vô lậu học (giới–định–tuệ). Ghi nhận cấu trúc từ ghép trong philological_notes.",
+      "applied_change": "Không sửa văn bản."
+    }
+  ],
+  "edits_applied": [
+    {
+      "seg_id": "an8.56:2.4",
+      "finding_ids": [
+        "R1-05"
+      ],
+      "before": "đều được gọi là các dục;",
+      "after": "những thứ ấy đều được gọi là các dục;",
+      "reason": "Khôi phục đại từ chỉ định số nhiều 'ete' để quy chiếu rõ toàn bộ 8 đồng nghĩa của dục từ 2.1 đến 2.3."
+    },
+    {
+      "seg_id": "an8.56:3.4",
+      "finding_ids": [
+        "R1-01"
+      ],
+      "before": "không buông bỏ sự tỉnh giác.",
+      "after": "không buông bỏ sự tỉnh giác,",
+      "reason": "Đổi dấu ngắt khổ kệ của MS thành dấu phẩy để nối liền mệnh đề phụ thuộc 'Yato ca...' sang mệnh đề chính 'So...' ở khổ 4."
+    },
+    {
+      "seg_id": "an8.56:4.1",
+      "finding_ids": [
+        "R1-01"
+      ],
+      "before": "Đường lầy hiểm trở này,",
+      "after": "đường lầy hiểm trở này,",
+      "reason": "Hạ chữ thường đầu dòng nối mạch cú pháp từ dấu phẩy cuối an8.56:3.4."
+    },
+    {
+      "seg_id": "an8.56:4.2",
+      "finding_ids": [
+        "R1-01"
+      ],
+      "before": "vị ấy, bậc như thế, đã vượt qua;",
+      "after": "bậc như thế vượt qua rồi,",
+      "reason": "Chuyển bất biến phân từ 'atikkamma' thành mệnh đề phân từ hoàn thành kết bằng dấu phẩy và loại bỏ lặp chủ ngữ 'vị ấy' với 4.4."
+    },
+    {
+      "seg_id": "an8.56:4.3",
+      "finding_ids": [
+        "R1-01"
+      ],
+      "before": "Quần chúng rơi vào cảnh sinh già,",
+      "after": "quần chúng rơi vào cảnh sinh già,",
+      "reason": "Hạ chữ thường đầu dòng nối liền mạch từ phân từ hoàn thành ở 4.2 tới động từ chính 'avekkhati' ở 4.4."
+    },
+    {
+      "seg_id": "an8.57:1.4",
+      "finding_ids": [
+        "R1-04"
+      ],
+      "before": "nghe nhiều …pe… khéo thông suốt bằng chánh kiến;",
+      "after": "nghe nhiều …pe… khéo thông suốt bằng kiến giải;",
+      "reason": "Dịch chính xác 'diṭṭhiyā suppaṭividdhā' (không có tiền tố 'sammā-'), đồng bộ an4.191 và tách bạch rõ với 'sammādiṭṭhiko' ở an8.57:1.6."
+    },
+    {
+      "seg_id": "an8.58:1.4",
+      "finding_ids": [
+        "R1-04"
+      ],
+      "before": "nghe nhiều …pe… khéo thông suốt bằng chánh kiến;",
+      "after": "nghe nhiều …pe… khéo thông suốt bằng kiến giải;",
+      "reason": "Đồng bộ 'diṭṭhiyā suppaṭividdhā' với an8.57:1.4 và an4.191."
+    },
+    {
+      "seg_id": "an8.58:1.6",
+      "finding_ids": [
+        "R1-07"
+      ],
+      "before": "sống ở rừng núi, tại những trú xứ xa vắng;",
+      "after": "sống ở rừng, tại những trú xứ xa vắng;",
+      "reason": "Loại bỏ yếu tố 'núi' không có trong gốc Pāli 'āraññiko' ('arañña'), đồng bộ an5.77."
+    },
+    {
+      "seg_id": "an8.59:3.1",
+      "finding_ids": [
+        "R1-02"
+      ],
+      "before": "Đối với loài người đang cử hành tế đàn,",
+      "after": "Đối với loài người đang dâng lễ cúng dường,",
+      "reason": "Loại bỏ danh từ vật thể 'tế đàn' không có trong phân từ 'yajamānānaṁ' và hài hòa ngữ cảnh bố thí cho Tăng bảo ở 3.4."
+    },
+    {
+      "seg_id": "an8.60:3.1",
+      "finding_ids": [
+        "R1-02"
+      ],
+      "before": "Đối với loài người đang cử hành tế đàn,",
+      "after": "Đối với loài người đang dâng lễ cúng dường,",
+      "reason": "Đồng bộ 'yajamānānaṁ manussānaṁ' với an8.59:3.1."
+    }
+  ],
+  "philological_notes": [
+    "Khóa cấu trúc Bilara 1–1 & tiêu đề Phẩm 6 (an8.56–8.60): Bảo toàn trọn vẹn 103/103 khóa khớp 1–1 với nguyên bản Mahāsaṅgīti; giữ khóa cứng config.py cho :0.1 (‘Tăng Chi Bộ 8’), :0.2 (‘6. Phẩm Gotamī’) và 5 nhan đề kinh (‘Kinh Sợ Hãi’, ‘Kinh Đáng Cúng Dường Thứ Nhất’, ‘Kinh Đáng Cúng Dường Thứ Hai’, ‘Kinh Các Hạng Người Thứ Nhất’, ‘Kinh Các Hạng Người Thứ Hai’), khôi phục đủ dòng kết phẩm ‘Phẩm Gotamī là phẩm thứ nhất.’ (phẩm đầu của Phần năm mươi kinh thứ hai — Dutiyapaṇṇāsaka) và kệ tóm tắt uddāna trọn 10 bài Phẩm 6 (an8.60:4.0–4.4).",
+    "Tám đồng nghĩa của dục & phân từ ‘satto’ trong Kinh Sợ Hãi (an8.56:1.1–2.5; R1-05): Tám danh xưng của dục (bhaya, dukkha, roga, gaṇḍa, salla, saṅga, paṅka, gabbha) được dịch đồng bộ với an6.23, trong đó ‘saṅga’ dịch là ‘sự dính mắc’ nhằm tách bạch rõ với ‘upādāna’ (‘thủ / chấp thủ’). Đoạn an8.56:1.18 hiệu đính triệt để lỗi sao chép ‘sợ hãi’ thành ‘thai tạng’ (gabbha) trong bản HTMC; dòng kệ 2.4 khôi phục đại từ ‘ete’ (‘những thứ ấy’) để quy chiếu đủ cả 8 mục; ở 2.5, ‘satto’ là quá khứ phân từ của √saj (‘dính mắc / vướng mắc’), không phải ‘sattā’ (‘chúng sinh’).",
+    "Cú pháp tương quan ‘Yato ca … So … atikkamma … avekkhati’ và ‘sātarūpena’ (an8.56:3.1–4.4; R1-01): ‘sātarūpena’ nghĩa là ‘điều khả ái/êm ái’ (không phải ‘sắc đẹp’ do đọc tách ‘rūpa’). Toàn bộ an8.56:3.3–4.4 là một câu tương quan duy nhất: dấu chấm sau 3.4 trong Bilara MS là dấu kết khổ kệ, nên chánh văn nối bằng dấu phẩy ở 3.4, giữ bất biến phân từ ‘atikkamma’ dưới dạng mệnh đề phân từ hoàn thành (‘bậc như thế vượt qua rồi,’) nối thẳng tới động từ chính ‘avekkhati’ (‘vị ấy nhìn xuống’) ở 4.4.",
+    "Phân tầng dịch ‘āhuneyya’ giữa nhan đề/uddāna và công thức bốn phẩm tính Tăng bảo (an8.57–8.60; R1-03): Giữ khóa cứng nhan đề ‘Kinh Đáng Cúng Dường Thứ Nhất / Thứ Hai’ theo config.py và kéo theo uddāna an8.60:4.3 để người đọc tra cứu 1–1; trong chính văn bảo toàn chuẩn khóa toàn kho AN cho chuỗi 4 phẩm tính ‘āhuneyya’ (‘đáng được cung kính dâng lễ’ — lễ phẩm mang từ xa đến), ‘pāhuneyya’ (‘đáng được tiếp đón khoản đãi’ — phẩm vật dành cho khách quý), ‘dakkhiṇeyya’ (‘đáng được cúng dường’ — thí vật cầu phước), ‘añjalikaraṇīya’ (‘đáng được chắp tay đảnh lễ’).",
+    "Phân biệt ‘diṭṭhiyā suppaṭividdhā’ và ‘sammādiṭṭhiko / sammādassanena’ (an8.57:1.4, 1.6; an8.58:1.4; R1-04, R1-06): ‘diṭṭhiyā suppaṭividdhā’ không có tiền tố ‘sammā-’, chỉ sự thông hiểu giáo pháp đã học bằng kiến giải/lý thuyết (đồng bộ an4.191: ‘khéo thông suốt bằng kiến giải’), tách bạch với chi phần độc lập thứ tư ‘sammādiṭṭhiko hoti, sammādassanena samannāgato’ (‘có chánh kiến, thành tựu chánh tri kiến’, đồng bộ an5.114:6.1).",
+    "Chính xác từ nguyên ‘āraññiko’ và bảo toàn nguyên bản MS ‘uppannaṁ aratiṁ’ (an8.58:1.6–1.7; R1-07): ‘āraññiko’ bắt nguồn từ ‘arañña’ (rừng, rừng vắng), nên rút gọn thành ‘sống ở rừng, tại những trú xứ xa vắng;’ (đồng bộ an5.77, loại bỏ yếu tố ‘núi’ thừa). Ở an8.58:1.7, vế đầu có cặp đối ‘aratiratisaho’ (‘chế ngự được bất mãn và ưa thích’) còn vế sau MS chỉ ghi ‘uppannaṁ aratiṁ’ (‘sự bất mãn đã sinh khởi’); bản dịch trung thành 100% nguyên bản MS, không tự thêm ‘ưa thích’ vào vế sau như bản EN Sujato.",
+    "Hiệu đính dấu câu in nhầm của Mahāsaṅgīti và khôi phục dòng kệ bị sót ở an8.59 (an8.59:1.1, 2.1, 2.4; R1-08): Khóa an8.59:1.1 trong bản số hóa MS kết bằng dấu chấm hỏi ‘?’ do lỗi in (đối chiếu câu song song an8.60:1.1 kết bằng dấu chấm ‘.’); chánh văn dùng dấu chấm chuẩn ngữ nghĩa trần thuật. Khôi phục trọn vẹn dòng kệ 2.1 (‘Cattāro ca paṭipannā,’) vốn bị lược mất trong bản HTMC. Hợp từ ‘paññāsīlasamāhito’ (an8.59:2.4) có ‘samāhito’ theo hình thái là phân từ ‘định tĩnh’, được giữ dịch theo Tam vô lậu học (‘đầy đủ trí tuệ, giới và thiền định.’) khớp Chú giải Manorathapūraṇī, EN Sujato và HTMC.",
+    "Sắc thái phân từ ‘yajamānānaṁ’ và ‘opadhikaṁ puññaṁ’ (an8.59:3.1–3.3, an8.60:3.1–3.3; R1-02): ‘yajamāna’ (phân từ hiện tại trung cách của √yaj) chỉ người hành lễ dâng cúng/bố thí (chuyển hóa từ ngữ cảnh lễ cúng Vệ-đà sang cúng dường Tăng bảo), không hàm nghĩa danh từ vật thể ‘tế đàn’; đổi thành ‘Đối với loài người đang dâng lễ cúng dường,’ hài hòa với câu kết 3.4. Cụm ‘opadhikaṁ puññaṁ’ (thuộc upadhi — sinh y / nền tảng tái sinh) giữ chuẩn ‘phước đức đưa đến tái sinh’ (khớp Chú giải và truyền thống dịch Việt).",
+    "Bảo toàn dị bản nguyên bản giữa an8.59 và an8.60 cùng hệ thống ký hiệu rút gọn peyyāla (an8.56–8.60): Giữ trọn vẹn toàn bộ ký hiệu ‘…pe…’ theo 1–1 nguyên bản Mahāsaṅgīti (không khai triển dài như EN Sujato và không lược gộp cả kinh như HTMC ở an8.60:1.1–1.4); đồng thời bảo toàn đúng khác biệt câu kệ cuối giữa an8.59:3.4 (‘Saṅghe dinnaṁ’ = ‘bố thí cho Tăng chúng’) và an8.60:3.4 (‘ettha dinnaṁ’ = ‘bố thí nơi đây’)."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an8.56:2.4",
+      "update": "Khôi phục đại từ chỉ định ‘ete’ thành ‘những thứ ấy đều được gọi là các dục;’ (R1-05) để quy chiếu đủ cả 8 đồng nghĩa của dục."
+    },
+    {
+      "seg_id": "an8.56:3.4-4.3",
+      "update": "Hoàn chỉnh cú pháp tương quan ‘Yato ca … So … atikkamma … avekkhati’ (R1-01): nối 3.4 bằng dấu phẩy, hạ chữ thường 4.1 và 4.3, chuyển 4.2 thành mệnh đề phân từ hoàn thành ‘bậc như thế vượt qua rồi,’ bỏ lặp chủ ngữ ‘vị ấy’."
+    },
+    {
+      "seg_id": "an8.57:1.4, an8.58:1.4",
+      "update": "Cập nhật ‘diṭṭhiyā suppaṭividdhā’ từ ‘khéo thông suốt bằng chánh kiến;’ thành ‘khéo thông suốt bằng kiến giải;’ (R1-04), đồng bộ an4.191 và tách bạch với ‘sammādiṭṭhiko’ ở an8.57:1.6."
+    },
+    {
+      "seg_id": "an8.58:1.6",
+      "update": "Rút gọn ‘sống ở rừng núi’ → ‘sống ở rừng’ cho ‘āraññiko’ (R1-07), sát gốc ‘arañña’ và đồng bộ an5.77."
+    },
+    {
+      "seg_id": "an8.59:3.1, an8.60:3.1",
+      "update": "Cập nhật ‘Yajamānānaṁ manussānaṁ’ từ ‘Đối với loài người đang cử hành tế đàn,’ thành ‘Đối với loài người đang dâng lễ cúng dường,’ (R1-02) cho sát từ nguyên và hài hòa với câu 3.4."
+    }
+  ],
+  "gate2_status": "PASS (hard_errors=0, warnings=0, sha256=960fa74d0d4fc772013e8c1569c5e37a23ff58c46f5961679ebedd2dd14e2688)",
+  "gate2_report": {
+    "passed": true,
+    "segment_count": 103,
+    "hard_error_count": 0,
+    "warning_count": 0,
+    "sha256": "960fa74d0d4fc772013e8c1569c5e37a23ff58c46f5961679ebedd2dd14e2688"
+  }
+}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iti 1 — Kinh Tham (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Iti 1 · Kinh Tham</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti2_Song_Ngu_Pali_Viet.html">Iti 2 &rarr;</a></div>
+    <h1 class="doc-title">Iti 1 — Kinh Tham</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Lobhasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Phật Thuyết Như Vậy (Itivuttaka) — Chương Một Pháp (Ekakanipāta) — Phẩm Thứ Nhất (Paṭhamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 20 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-iti1:0.1"><div class="vi-line"><span class="seg-id">iti1:0.1</span> Kinh Phật Thuyết Như Vậy 1</div><div class="pali-line">Itivuttaka 1</div></div><div class="seg seg-para" id="seg-iti1:0.2"><div class="vi-line"><span class="seg-id">iti1:0.2</span> Chương Một Pháp</div><div class="pali-line">Ekakanipāta</div></div><div class="seg seg-para" id="seg-iti1:0.3"><div class="vi-line"><span class="seg-id">iti1:0.3</span> Phẩm Thứ Nhất</div><div class="pali-line">Paṭhamavagga</div></div><div class="seg seg-h1" id="seg-iti1:0.4"><div class="vi-line"><span class="seg-id">iti1:0.4</span> Kinh Tham</div><div class="pali-line">Lobhasutta</div></div><div class="seg seg-para" id="seg-iti1:1.1"><div class="vi-line"><span class="seg-id">iti1:1.1</span> Điều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, tôi đã nghe như vậy:</div><div class="pali-line">Vuttañhetaṁ bhagavatā vuttamarahatāti me sutaṁ:</div><div class="phil-note"><strong>Ngữ văn học (iti1:1.1):</strong> Công thức mở đầu &#x27;Vuttañhetaṁ bhagavatā vuttamarahatāti me sutaṁ:&#x27; gồm sandhi vuttaṁ + hi + etaṁ và vuttaṁ + arahatā + iti; chính cụm trích dẫn &#x27;iti vuttaṁ&#x27; (được nói như vậy) tạo nên nhan đề tập kinh Itivuttaka và được khóa thống nhất trong canonical_tm.json cho cả 112 bài.</div><div class="diff-note"><strong>Đối chiếu (iti1:1.1):</strong> Đối chiếu HT. Thích Minh Châu: Ðiều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, và tôi đã được nghe: — Chuẩn hóa chữ Đ (U+0110 thay cho ký tự Eth Ð U+00D0 do số hóa cũ) và khóa công thức mở đầu chuẩn theo nguyên văn Pāli &#x27;vuttamarahatāti me sutaṁ:&#x27; (giữ sắc thái trích dẫn &#x27;iti&#x27; = &#x27;như vậy&#x27;, áp dụng đồng bộ từ Iti 1 đến Iti 10).</div></div><div class="seg seg-para" id="seg-iti1:2.1"><div class="vi-line"><span class="seg-id">iti1:2.1</span> “Này các Tỷ-kheo, hãy từ bỏ một pháp;</div><div class="pali-line">“Ekadhammaṁ, bhikkhave, pajahatha;</div></div><div class="seg seg-para" id="seg-iti1:2.2"><div class="vi-line"><span class="seg-id">iti1:2.2</span> Ta bảo đảm cho các ông quả vị Bất Lai.</div><div class="pali-line">ahaṁ vo pāṭibhogo anāgāmitāya.</div><div class="phil-note"><strong>Ngữ văn học (iti1:2.2):</strong> &#x27;pāṭibhogo&#x27; (gốc paṭi + √bhuj; NCPED: surety, guarantor) là thuật ngữ pháp lý chỉ người đứng ra bảo lãnh; &#x27;anāgāmitāya&#x27; (tặng cách của danh từ trừu tượng anāgāmitā) chỉ riêng quả vị Bất Lai (không còn trở lại cõi dục giới này), khác với trạng thái chấm dứt mọi tái sinh của bậc A-la-hán.</div><div class="diff-note"><strong>Đối chiếu (iti1:2.2):</strong> Đối chiếu HT. Thích Minh Châu: Ta bảo đảm cho các Thầy không có tái sanh. — Hiệu đính pháp số trọng yếu: Pāli &#x27;anāgāmitāya&#x27; là trạng thái/quả vị Bất Lai (không còn trở lại cõi dục này, tương ứng &#x27;na punāyanti imaṁ lokaṁ&#x27; trong bài kệ), không phải &#x27;không có tái sanh&#x27; nói chung dễ nhầm với quả A-la-hán; đồng thời loại bỏ phương ngữ &#x27;sanh&#x27; (áp dụng cho toàn bộ Iti 1–Iti 6).</div></div><div class="seg seg-para" id="seg-iti1:2.3"><div class="vi-line"><span class="seg-id">iti1:2.3</span> Một pháp ấy là gì?</div><div class="pali-line">Katamaṁ ekadhammaṁ?</div><div class="diff-note"><strong>Đối chiếu (iti1:2.3):</strong> Đối chiếu HT. Thích Minh Châu: Thế nào là một pháp? — Phản ánh sát đại từ nghi vấn chỉ định &#x27;katamaṁ&#x27; (which one) trong ngữ cảnh hỏi chỉ định một pháp cần từ bỏ, đồng bộ cho toàn bộ Iti 1–Iti 6.</div></div><div class="seg seg-para" id="seg-iti1:2.4"><div class="vi-line"><span class="seg-id">iti1:2.4</span> Này các Tỷ-kheo, hãy từ bỏ một pháp là tham;</div><div class="pali-line">Lobhaṁ, bhikkhave, ekadhammaṁ pajahatha;</div></div><div class="seg seg-para" id="seg-iti1:2.5"><div class="vi-line"><span class="seg-id">iti1:2.5</span> Ta bảo đảm cho các ông quả vị Bất Lai.”</div><div class="pali-line">ahaṁ vo pāṭibhogo anāgāmitāyā”ti.</div></div><div class="seg seg-para" id="seg-iti1:2.6"><div class="vi-line"><span class="seg-id">iti1:2.6</span> Thế Tôn đã nói lên ý nghĩa này.</div><div class="pali-line">Etamatthaṁ bhagavā avoca.</div></div><div class="seg seg-para" id="seg-iti1:2.7"><div class="vi-line"><span class="seg-id">iti1:2.7</span> Tại đây, điều này được nói đến như sau:</div><div class="pali-line">Tatthetaṁ iti vuccati:</div><div class="diff-note"><strong>Đối chiếu (iti1:2.7):</strong> Đối chiếu HT. Thích Minh Châu: Ở đây, điều này đã được nói đến. — Thống nhất công thức chuyển tiếp chuẩn cho &#x27;Tatthetaṁ iti vuccati:&#x27; (bản cũ dịch không nhất quán giữa dấu chấm/hai chấm và thì hiện tại/quá khứ rải rác trong Iti 1–Iti 10).</div></div><div class="seg seg-verse" id="seg-iti1:3.1"><div class="vi-line"><span class="seg-id">iti1:3.1</span> “Bởi tham mà tham đắm,</div><div class="pali-line">“Yena lobhena luddhāse,</div><div class="phil-note"><strong>Ngữ văn học (iti1:3.1):</strong> Đuôi &#x27;-āse&#x27; trong luddhāse, duṭṭhāse, mūḷhāse, kuddhāse, makkhāse, mattāse là hình thái chủ cách số nhiều cổ xưa (kế thừa Vedic -āsas), thường kết hợp với danh từ dụng cách cùng gốc (figura etymologica) như &#x27;lobhena luddhāse&#x27; để nhấn mạnh trạng thái bị chính phiền não ấy chi phối.</div></div><div class="seg seg-verse" id="seg-iti1:3.2"><div class="vi-line"><span class="seg-id">iti1:3.2</span> Chúng sinh đọa ác thú;</div><div class="pali-line">sattā gacchanti duggatiṁ;</div></div><div class="seg seg-verse" id="seg-iti1:3.3"><div class="vi-line"><span class="seg-id">iti1:3.3</span> Chánh tri lòng tham ấy,</div><div class="pali-line">Taṁ lobhaṁ sammadaññāya,</div><div class="phil-note"><strong>Ngữ văn học (iti1:3.3):</strong> &#x27;sammadaññāya&#x27; tách thành sammā + aññāya (bất biến quá khứ phân từ của ājānāti, gốc ā + √ñā), mang nghĩa &#x27;sau khi chánh tri / thấu hiểu chân chánh&#x27;, đóng vai trò mệnh đề phụ điều kiện trực tiếp dẫn đến hành động xả ly ở dòng 3.4.</div><div class="diff-note"><strong>Đối chiếu (iti1:3.3):</strong> Đối chiếu HT. Thích Minh Châu: Bậc thiền quán, chánh trí, / Từ bỏ tham ái ấy, — Khôi phục đối ứng ngữ nghĩa 1-1 theo từng phân đoạn Bilara (&#x27;Taṁ lobhaṁ sammadaññāya&#x27; ở 3.3 và &#x27;pajahanti vipassino&#x27; ở 3.4 vốn bị đảo vị trí trong bản cũ), phản ánh đúng động từ quá khứ phân từ bất biến &#x27;sammadaññāya&#x27; (&#x27;Chánh tri&#x27;) và chuẩn hóa &#x27;chúng sinh&#x27; ở 3.2 (áp dụng đồng bộ cho Iti 1–6 và Iti 9–10).</div></div><div class="seg seg-verse" id="seg-iti1:3.4"><div class="vi-line"><span class="seg-id">iti1:3.4</span> Bậc minh sát từ bỏ;</div><div class="pali-line">pajahanti vipassino;</div><div class="phil-note"><strong>Ngữ văn học (iti1:3.4):</strong> &#x27;pajahanti vipassino&#x27;: động từ hiện tại pajahanti (pa + √hā, từ bỏ hoàn toàn) đi với chủ ngữ vipassino (chủ cách số nhiều của vipassin, gốc vi + √dis/pas = bậc thấy rõ đặc tướng vô thường–khổ–vô ngã, bậc minh sát).</div></div><div class="seg seg-verse" id="seg-iti1:3.5"><div class="vi-line"><span class="seg-id">iti1:3.5</span> Từ bỏ, chẳng trở lại</div><div class="pali-line">Pahāya na punāyanti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti1:3.6"><div class="vi-line"><span class="seg-id">iti1:3.6</span> Cõi đời này bao giờ.”</div><div class="pali-line">imaṁ lokaṁ kudācanan”ti.</div></div><div class="seg seg-para" id="seg-iti1:4.1"><div class="vi-line"><span class="seg-id">iti1:4.1</span> Ý nghĩa này cũng được Thế Tôn nói đến, tôi đã nghe như vậy.</div><div class="pali-line">Ayampi attho vutto bhagavatā, iti me sutanti.</div><div class="diff-note"><strong>Đối chiếu (iti1:4.1):</strong> Đối chiếu HT. Thích Minh Châu: Ý nghĩa này được Thế Tôn nói đến, và tôi đã được nghe. — Khôi phục nghĩa của trợ từ &#x27;pi&#x27; (&#x27;cũng&#x27;) trong &#x27;Ayampi attho&#x27; và thống nhất 100% công thức kết thúc cho Iti 1–Iti 10 (bản cũ bỏ sót &#x27;cũng&#x27; và biến thể không đều ở Iti 4 thành &#x27;Ðây là ý nghĩa...&#x27;).</div></div><div class="seg seg-para" id="seg-iti1:4.2"><div class="vi-line"><span class="seg-id">iti1:4.2</span> Bài thứ nhất.</div><div class="pali-line">Paṭhamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti2_Song_Ngu_Pali_Viet.html">Iti 2 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>Kinh 1. Phật Thuyết Như Vậy (1) — Lobhasutta</h2><p>- **Mã kinh:** `ITI 1` (*Lobhasutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Phật Thuyết Như Vậy (Itivuttaka)<br>- **Phẩm / Chương:** Chương Một - Một Pháp · Phẩm I<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [ITI 1 — *Lobhasutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/04_Kinh_Phat_Thuyet_Nhu_Vay_iti/iti1_Lobhasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/iti1](https://suttacentral.net/iti1)</p><p>---</p><p>Ðiều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, và tôi đã được nghe:</p><p>Này các Tỷ-kheo, hãy từ bỏ một pháp. Ta bảo đảm cho các Thầy không có tái sanh. Thế nào là một pháp? Tham, này các Tỷ-kheo, là một pháp, các Thầy hãy từ bỏ! Ta bảo đảm cho các Thầy không có tái sanh.</p><p>Thế Tôn đã nói lên ý nghĩa này. Ở đây, điều này đã được nói đến.</p><p>&gt; Với tham bị tham đắm,<br>&gt; Chúng sanh đi ác thú,<br>&gt; Bậc thiền quán, chánh trí,<br>&gt; Từ bỏ tham ái ấy,<br>&gt; Từ bỏ, không bao giờ<br>&gt; Trở lại tại đời này.</p><p>Ý nghĩa này được Thế Tôn nói đến, và tôi đã được nghe.</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb14-ptnv1.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb14-ptnv1.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

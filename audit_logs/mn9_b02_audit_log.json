@@ -1,0 +1,139 @@
+{
+  "batch_id": "mn9_b02",
+  "final_sha256": "3d8fc65fb849404968d5d005d5405c1fcf89bc5114c33a52ab5b08acb3d287ef",
+  "summary": {
+    "total_findings": 5,
+    "accepted": 2,
+    "modified": 2,
+    "rejected": 1,
+    "philological_notes_count": 9,
+    "segments_modified": 41,
+    "mandatory_tm_sync_segments": []
+  },
+  "adjudications": [
+    {
+      "finding_id": "R1-01",
+      "seg_id": "mn9:68.2",
+      "source": "R1-BLIND",
+      "severity": "minor",
+      "category": "punctuation_quotes",
+      "issue": "Dấu ngoặc kép đóng ” đặt trước trợ từ nghi vấn 'chăng?' (“...đã đi đến diệu pháp này” chăng?), tách phần nghi vấn ra ngoài lời thoại trực tiếp do mô phỏng máy móc vị trí ”ti? trong Pāli. Ngoài ra, 'sammādiṭṭhi hoti' dịch 'có chánh kiến', lệch nhẹ so với 18 đoạn điệp khúc đáp ('là người có chánh kiến').",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn cả hai điểm: (1) đưa trợ từ nghi vấn 'chăng?' vào bên trong ngoặc kép đóng (“...này chăng?”), chấm dứt lỗi mô phỏng máy móc vị trí ”ti? của Pāli và khớp với mn9:9.2, 13.2, 20.2 ở phần đầu kinh; (2) đồng bộ 'sammādiṭṭhi hoti' thành 'là người có chánh kiến' khớp 19/19 phân đoạn điệp khúc trong lô mn9_b02 và phản ánh tường minh động từ 'hoti'.",
+      "before": "“Nhưng thưa Hiền giả, có thể có một pháp môn nào khác, nhờ đó vị Thánh đệ tử có chánh kiến, tri kiến của vị ấy chánh trực, thành tựu lòng tịnh tín bất động nơi Pháp, đã đi đến diệu pháp này” chăng?",
+      "after": "“Nhưng thưa Hiền giả, có thể có một pháp môn nào khác, nhờ đó vị Thánh đệ tử là người có chánh kiến, kiến giải của vị ấy chánh trực, thành tựu lòng tịnh tín bất động nơi Pháp, đã đi đến Diệu pháp này chăng?”"
+    },
+    {
+      "finding_id": "R1-02",
+      "seg_id": "mn9:38.5, mn9:42.5, mn9:46.5, mn9:50.5, mn9:54.9, mn9:58.5, mn9:62.5, mn9:66.2, mn9:70.5",
+      "source": "R1-BLIND",
+      "severity": "minor",
+      "category": "abbreviation_consistency",
+      "issue": "Cả 9 đoạn liệt kê Thánh đạo Tám ngành bỏ mất ký hiệu 'pe' (chỉ viết 'chánh kiến … chánh định.'), không khớp 1–1 với nguyên bản Bilara ('sammādiṭṭhi …pe… sammāsamādhi.') và thiếu nhất quán với 22 đoạn rút gọn khác trong cùng lô (mn9:36.1, 36.2, 39.1, ...) vốn đều giữ nguyên '…pe…'.",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận chẩn đoán thiếu nhất quán ký hiệu lược giảng trong cùng lô, nhưng điều chỉnh hướng thống nhất sang dấu tỉnh lược tiếng Việt thuần '…' thay vì chèn ký hiệu Pāli 'pe' vào 9 đoạn khóa TM (mn9:38.5–70.5). Lý do: (1) bảo toàn 9/9 khóa TM từ tm_matches.json / sn56_11_b01_final.json ('chánh kiến … chánh định.'); (2) đồng bộ trọn bộ MN 9 với mn9_b01 (15/15 đoạn dùng '…', 0 '…pe…'); (3) đồng bộ 23/24 lô đã hoàn thành thuộc MN (MN 1–4, 6–8) và DN 33–34 (chỉ dùng '…', bản song ngữ vẫn hiển thị nguyên văn '…pe…' ở dòng Pāli bên dưới). Đã đổi toàn bộ 22 đoạn '…pe…' còn lại (36.1, 36.2, 39.1, 40.1, 40.2, 43.1, 44.1, 44.2, 47.1, 48.1, 48.2, 51.1, 52.1, 52.2, 55.1, 56.1, 56.2, 59.1, 60.1, 60.2, 64.1, 64.2) thành '…', đạt 31/31 đoạn thống nhất trong lô.",
+      "before": "36.1: ...” …pe… hỏi thêm— | 36.2: ... …pe… | 39.1: ... …pe… chấm dứt khổ đau— | 38.5: chánh kiến … chánh định.",
+      "after": "36.1: ...” … hỏi— | 36.2: ... … | 39.1: ... … chấm dứt khổ đau— | 38.5: chánh kiến … chánh định."
+    },
+    {
+      "finding_id": "R1-03",
+      "seg_id": "mn9:36.1, mn9:40.1, mn9:44.1, mn9:48.1, mn9:52.1, mn9:56.1, mn9:60.1, mn9:64.1",
+      "source": "R1-BLIND",
+      "severity": "info",
+      "category": "pe_boundary_precision",
+      "issue": "Trong '“Sādhāvuso”ti kho …pe… apucchuṁ—', chữ 'thêm' trong 'hỏi thêm—' lấy nghĩa từ 'uttari' vốn nằm bên trong phần rút gọn …pe… (đối chiếu mn9:68.1: 'uttari pañhaṁ apucchuṁ'). Nghĩa đúng ngữ cảnh nhưng vượt nhẹ ranh giới từng đoạn rút gọn.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Đổi 'hỏi thêm—' thành 'hỏi—' tại cả 8 phân đoạn rút gọn (mn9:36.1, 40.1, 44.1, 48.1, 52.1, 56.1, 60.1, 64.1) để giữ đúng ranh giới 1–1 với từng đoạn Bilara Pāli ('apucchuṁ—', vì 'uttari' nằm trong phần lược giảng '…pe…'), đồng thời khớp với mn9_b01 (mn9:24.1, 28.1, 32.1: '… hỏi:') và bảo toàn dấu '—' của Pāli. Riêng mn9:68.1 giữ nguyên 'rồi hỏi thêm' vì nguyên bản Pāli ghi đầy đủ 'uttari pañhaṁ apucchuṁ'.",
+      "before": "“Lành thay, thưa Hiền giả!” …pe… hỏi thêm—",
+      "after": "“Lành thay, thưa Hiền giả!” … hỏi—"
+    },
+    {
+      "finding_id": "R1-04",
+      "seg_id": "mn9:37.3, mn9:39.2, mn9:41.3, mn9:43.2, mn9:45.3, mn9:47.2, mn9:49.3, mn9:51.2, mn9:53.3, mn9:55.2, mn9:57.3, mn9:59.2, mn9:61.3, mn9:63.2, mn9:65.2, mn9:67.2, mn9:68.2, mn9:69.3, mn9:71.2",
+      "source": "R1-BLIND",
+      "severity": "info",
+      "category": "lexical_precision",
+      "issue": "Ba sắc thái nhỏ trong điệp khúc 19 lần (không vi phạm từ cấm trong từ điển khóa v1.1.0): (1) 'diṭṭhi' ở 'ujugatāssa diṭṭhi' dịch 'tri kiến', dễ gợi nhầm với 'ñāṇadassana'; (2) 'aveccappasāda' dịch 'tịnh tín bất động' thiên về cách chú giải ('acalappasāda') hơn nghĩa từ nguyên 'niềm tin xác quyết do thấu hiểu'; (3) 'ettāvatāpi' lược nhẹ tiểu từ 'pi' ('cũng'), và 'Pháp' viết hoa trong khi 'diệu pháp' viết thường.",
+      "decision": "MODIFIED",
+      "rationale": "Điều chỉnh chọn lọc 3/4 tiểu mục trên 19 phân đoạn điệp khúc (18 câu đáp + câu hỏi mn9:68.2): (1) chấp nhận đổi 'tri kiến của vị ấy chánh trực' thành 'kiến giải của vị ấy chánh trực' để sát từ nguyên 'diṭṭhi' và tránh nhầm với 'ñāṇadassana' (khớp góp ý F02 của mn9_b01); (2) giữ nguyên 'thành tựu lòng tịnh tín bất động' cho 'aveccappasādena samannāgato' vì đã khóa 10/10 mục trong canonical_tm.json và nhất quán với mn9_b01 (ghi rõ sắc thái từ nguyên avecca < ava + √i trong philological_notes); (3) khôi phục tiểu từ 'pi' ('cũng') trong 'ettāvatāpi' thành 'cũng chỉ với bấy nhiêu thôi' ở 18 câu đáp; (4) thống nhất viết hoa 'Diệu pháp này' đối xứng với 'Pháp' và khớp mn9_b01 (giữ 'Diệu pháp' thay vì 'Chánh pháp' để tôn trọng truyền thống dịch MN 9).",
+      "before": "37.3: chỉ với bấy nhiêu thôi, này chư Hiền, vị Thánh đệ tử là người có chánh kiến, tri kiến của vị ấy chánh trực, thành tựu lòng tịnh tín bất động nơi Pháp, đã đi đến diệu pháp này.",
+      "after": "37.3: cũng chỉ với bấy nhiêu thôi, này chư Hiền, vị Thánh đệ tử là người có chánh kiến, kiến giải của vị ấy chánh trực, thành tựu lòng tịnh tín bất động nơi Pháp, đã đi đến Diệu pháp này."
+    },
+    {
+      "finding_id": "R1-05",
+      "seg_id": "mn9:71.4",
+      "source": "R1-BLIND",
+      "severity": "info",
+      "category": "lexical_precision",
+      "issue": "'Attamanā ... abhinanduṁ' dịch 'hoan hỷ, tín thọ' theo khuôn kết kinh quen thuộc, nhưng từ nguyên 'abhinandati' mang nghĩa 'vui mừng tán thưởng / hoan hỷ đón nhận' (không hàm nghĩa 'tín'), khác nhẹ với 'abhinanditvā' dịch là 'hoan hỷ' ở mn9:68.1.",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ đề xuất sửa vì mn9:71.4 là phân đoạn khóa nguyên văn trong tm_matches.json ('Các Tỷ-kheo ấy hoan hỷ, tín thọ lời thuyết của Tôn giả Xá-lợi-phất.') và đồng bộ xuyên bộ với khuôn kết kinh Trung Bộ (mn2:22.4, mn3:9-15.14, mn6:20.4). Ghi nhận sắc thái từ nguyên 'abhinandati' ('vui mừng tán thưởng / hoan hỷ đón nhận') trong philological_notes để phân biệt với 'abhinanditvā' ('hoan hỷ') ở mn9:68.1.",
+      "before": "Các Tỷ-kheo ấy hoan hỷ, tín thọ lời thuyết của Tôn giả Xá-lợi-phất.",
+      "after": "Các Tỷ-kheo ấy hoan hỷ, tín thọ lời thuyết của Tôn giả Xá-lợi-phất."
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "mn9:36.1–64.2, mn9:38.5–70.5",
+      "note": "Thống nhất quy ước lược giảng toàn lô: 31/31 phân đoạn có '…pe…' trong Bilara Pāli được chuẩn hóa thành dấu tỉnh lược tiếng Việt thuần '…' (bỏ 'pe' ở 22 đoạn, bảo toàn nguyên văn 9 đoạn khóa TM 'chánh kiến … chánh định.'), khớp với mn9_b01 (15/15 đoạn '…') và 23/24 lô MN/DN 33–34 đã nghiệm thu (R1-02). Đồng thời đổi 'hỏi thêm—' thành 'hỏi—' ở 8 đoạn mn9:36.1–64.1 để giữ ranh giới 1–1 với 'apucchuṁ—', chỉ giữ 'rồi hỏi thêm' tại mn9:68.1 nơi có 'uttari pañhaṁ apucchuṁ' (R1-03)."
+    },
+    {
+      "seg_id": "mn9:37.3–71.2, mn9:68.2",
+      "note": "Hiệu đính điệp khúc 19 lần: tại mn9:68.2 đưa 'chăng?' vào trong ngoặc kép đóng ('…này chăng?”') và đồng bộ 'sammādiṭṭhi hoti' là 'là người có chánh kiến' cho cả 19/19 đoạn (R1-01). Theo R1-04 (MODIFIED), khôi phục tiểu từ 'pi' thành 'cũng chỉ với bấy nhiêu thôi' (18 câu đáp), đổi 'tri kiến' sang 'kiến giải' cho 'diṭṭhi' (phân biệt với 'ñāṇadassana') và viết hoa 'Diệu pháp' đối xứng với 'Pháp'. Bảo toàn 'thành tựu lòng tịnh tín bất động' theo 10/10 mục khóa trong canonical_tm.json, lưu ý từ nguyên 'avecca' (< ava + √i, 'đã thấu hiểu/xác quyết dựa trên trí tuệ', tránh hiểu nhầm sang nghĩa tĩnh tại thuần túy của 'acala')."
+    },
+    {
+      "seg_id": "mn9:36.1–71.2 (đối chiếu mn9_b01)",
+      "note": "Ghi chú khác biệt văn phong nhỏ so với bản T1 chưa chốt của mn9_b01 để ban biên tập cân nhắc khi hợp nhất toàn bài MN 9: (a) 'là người có chánh kiến' (b02, phản ánh rõ 'hoti') vs 'có chánh kiến' (b01); (b) 'cũng chỉ với bấy nhiêu thôi … nơi Pháp' (b02) vs 'cho đến mức độ ấy … đối với Pháp' (b01); (c) dấu '—' bám sát Pāli trong b02 vs dấu ':' trong b01 (mn9:24.1, 26.4); (d) 'sự tập khởi / sự đoạn diệt' (b02) vs 'tập khởi / đoạn diệt' (b01); (e) 'Nhưng' viết hoa đầu đoạn rút gọn .2 (b02) vs 'nhưng' viết thường (b01). Riêng '…', 'hỏi', 'kiến giải' (b02 / F02 b01) và 'Diệu pháp' đã tương thích."
+    },
+    {
+      "seg_id": "mn9:38.2–39.2, mn9:42.2–43.2, mn9:46.2–46.4",
+      "note": "Hiệu đính so với bản điện tử HT. Minh Châu (SuttaCentral): khôi phục chữ 'khởi' bị rơi ở SC 44 ('tập của ái' -> 'ái tập khởi') và chữ 'này' ('imaṁ') bị rơi cuối SC 45; sửa hai lỗi nghiêm trọng ở SC 52 gồm lỗi mất dấu 'sau loại xúc' (-> 'sáu nhóm xúc') và lỗi đảo chiều nhân quả duyên khởi 'có tập khởi từ xúc' (-> 'Do sáu xứ tập khởi nên xúc tập khởi' đúng theo 'saḷāyatanasamudayā phassasamudayo')."
+    },
+    {
+      "seg_id": "mn9:49.2–51.1, mn9:54.2–54.8",
+      "note": "Chuẩn hóa thuật ngữ pháp số theo từ điển khóa v1.1.0: 'saḷāyatana' luôn dịch 'sáu xứ' (thay 'sáu nhập' ở SC 52–56) và xóa lỗi chèn thừa chữ 'hạnh' trong 'diệu hạnh pháp' cuối SC 56. Trong định nghĩa danh sắc (mn9:54.2–54.7), bảo toàn đủ 5 tâm sở của danh ('thọ, tưởng, tư, xúc, tác ý' — 'manasikāro' khóa đúng nhóm 'tác ý', không lẫn với 'anussati') và dịch 'upādāyarūpaṁ' là 'sắc y sinh từ bốn đại chủng' (đúng nghĩa y cứ, tránh hiểu thành tạo tác cứng)."
+    },
+    {
+      "seg_id": "mn9:58.2–62.4, mn9:66.1, mn9:70.2–70.4",
+      "note": "Kiểm chứng đối xứng toàn bộ 9 mắt xích Duyên khởi ngược trong lô (0 đảo chiều nhân quả): thọ→ái (38.4), xúc→thọ (42.4), sáu xứ→xúc (46.4), danh sắc→sáu xứ (50.4), thức→danh sắc (54.8), các hành→thức (58.4), vô minh→các hành (62.4), lậu hoặc→vô minh (66.1), và vô minh→lậu hoặc (70.4). Khóa 'saṅkhārā' là 'các hành' / 'ba hành' (thân hành, ngữ hành, tâm hành) và ba lậu hoặc 'dục lậu, hữu lậu, vô minh lậu' theo tm_matches.json."
+    },
+    {
+      "seg_id": "mn9:63.1, mn9:67.1, mn9:71.1",
+      "note": "Phục hồi trọn vẹn mệnh đề chứng đắc theo nguyên bản Mahāsaṅgīti (bị rút gọn '…' trong SC 68 và SC 72 bản HT. Minh Châu): dịch chuẩn 'sabbaso' ('hoàn toàn'), giữ ngoặc đơn ‘tôi là’ ứng với ‘asmī’ti, dùng chính tả toàn dân 'làm sinh khởi minh' (0 phương ngữ). Ghi nhận 'paṭighānusayaṁ' dịch 'sân tùy miên' theo truyền thống (lưu ý sắc thái nguyên nghĩa 'đối ngại/chống đối ngầm', tương ứng nhận định F06 ở mn9_b01)."
+    },
+    {
+      "seg_id": "mn9:65.4–65.5",
+      "note": "Cảnh báo lỗi cắt gốc / lemmatization nghiêm trọng trong dict_lookup.json (dòng 6): mục 'aññāṇaṁ -> aññāṇa' bị chú giải sai ngược thành '(neuter) knowledge' (nhầm lẫn giữa từ phủ định a- + ñāṇa với ñāṇa / aññā). Đã kiểm chứng trực tiếp nguyên bản Pāli, en_sujato ('Not knowing') và SC 71: cả 4/4 lần xuất hiện 'aññāṇaṁ' tại mn9:65.4 được dịch chuẩn là 'không tuệ tri' (sự không tuệ tri về khổ, tập khởi, đoạn diệt và con đường đưa đến đoạn diệt của khổ). Đồng thời ghi nhận vài lỗi phụ trong dict_lookup.json lô này: 'maggo' gõ nhầm 'oath' thay vì 'path', và các mục để trống nghĩa ('anumoditvā', 'uppādetvā', 'nāmaṁ')."
+    },
+    {
+      "seg_id": "mn9:68.1, mn9:71.3–71.5",
+      "note": "Phân biệt rõ 'abhinanditvā anumoditvā' ('hoan hỷ, tùy hỷ') khi chư Tỷ-kheo tán đồng để hỏi tiếp ở mn9:68.1 với công thức kết kinh khóa TM 'attamanā ... abhinandunti' ('hoan hỷ, tín thọ') ở mn9:71.4 (R1-05 bác bỏ sửa để giữ khóa TM và khuôn MN, lưu ý từ nguyên 'abhinandati' mang nghĩa 'vui mừng đón nhận / tán thưởng'). Phục hồi đầy đủ dòng kết kinh Mahāsaṅgīti 'Sammādiṭṭhisuttaṁ niṭṭhitaṁ navamaṁ.' tại mn9:71.5 (bị lược trong bản điện tử HT. Minh Châu). Hậu kiểm hình thức 115 đoạn: cân bằng ngoặc “/”=19/19, ‘/’=3/3, (/)=1/1 (diff=0/0); Tỷ-kheo=2 (0 Tỳ-kheo, 0 sanh/nhứt/Ð/ngoặc thẳng/HTML/AI clichés)."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "mn9:68.2",
+      "minh_chau": "“Nhưng thưa Hiền giả, có thể có một pháp môn nào khác, nhờ đó vị Thánh đệ tử có chánh kiến, tri kiến của vị ấy chánh trực, thành tựu lòng tịnh tín bất động nơi Pháp, đã đi đến diệu pháp này” chăng? (T1)",
+      "new_vi": "“Nhưng thưa Hiền giả, có thể có một pháp môn nào khác, nhờ đó vị Thánh đệ tử là người có chánh kiến, kiến giải của vị ấy chánh trực, thành tựu lòng tịnh tín bất động nơi Pháp, đã đi đến Diệu pháp này chăng?”",
+      "reason": "T2 chấp nhận R1-01 (minor) và điều chỉnh R1-04 (info): đưa 'chăng?' vào trong ngoặc kép đóng, thống nhất 'là người có chánh kiến' (19/19 đoạn), đổi 'tri kiến' -> 'kiến giải' và viết hoa 'Diệu pháp'."
+    },
+    {
+      "seg_id": "mn9:37.3, 39.2, 41.3, 43.2, 45.3, 47.2, 49.3, 51.2, 53.3, 55.2, 57.3, 59.2, 61.3, 63.2, 65.2, 67.2, 69.3, 71.2 (18 đoạn)",
+      "minh_chau": "chỉ với bấy nhiêu thôi, này chư Hiền, vị Thánh đệ tử là người có chánh kiến, tri kiến của vị ấy chánh trực, thành tựu lòng tịnh tín bất động nơi Pháp, đã đi đến diệu pháp này. (T1)",
+      "new_vi": "cũng chỉ với bấy nhiêu thôi, này chư Hiền, vị Thánh đệ tử là người có chánh kiến, kiến giải của vị ấy chánh trực, thành tựu lòng tịnh tín bất động nơi Pháp, đã đi đến Diệu pháp này.",
+      "reason": "T2 điều chỉnh R1-04 (info): khôi phục 'cũng' cho 'pi' trong 'ettāvatāpi', đổi 'tri kiến' -> 'kiến giải' cho 'diṭṭhi', viết hoa 'Diệu pháp' đối xứng 'Pháp'; giữ 'tịnh tín bất động' theo canonical_tm.json (10/10)."
+    },
+    {
+      "seg_id": "mn9:36.1, 40.1, 44.1, 48.1, 52.1, 56.1, 60.1, 64.1 (8 đoạn)",
+      "minh_chau": "“Lành thay, thưa Hiền giả!” …pe… hỏi thêm— (T1)",
+      "new_vi": "“Lành thay, thưa Hiền giả!” … hỏi—",
+      "reason": "T2 điều chỉnh R1-02 (minor) và chấp nhận R1-03 (info): chuẩn hóa '…pe…' -> '…' và bỏ chữ 'thêm' vượt ranh giới đoạn rút gọn ('apucchuṁ—')."
+    },
+    {
+      "seg_id": "mn9:36.2, 40.2, 44.2, 48.2, 52.2, 56.2, 60.2, 64.2, 39.1, 43.1, 47.1, 51.1, 55.1, 59.1 (14 đoạn)",
+      "minh_chau": "... …pe… ... (T1)",
+      "new_vi": "... … ...",
+      "reason": "T2 điều chỉnh R1-02 (minor): chuẩn hóa toàn bộ 14 đoạn rút gọn còn lại sang dấu tỉnh lược tiếng Việt thuần '…', đạt 31/31 đồng bộ trong lô, khớp mn9_b01 (15/15), tm_matches.json (9/9) và 23/24 lô MN/DN 33–34."
+    }
+  ]
+}

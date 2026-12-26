@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iti 18 — Kinh Phá Hòa Hợp Tăng (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Iti 18 · Kinh Phá Hòa Hợp Tăng</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti17_Song_Ngu_Pali_Viet.html">&larr; Iti 17</a> · <a class="nav-link" href="iti19_Song_Ngu_Pali_Viet.html">Iti 19 &rarr;</a></div>
+    <h1 class="doc-title">Iti 18 — Kinh Phá Hòa Hợp Tăng</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Saṅghabhedasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Phật Thuyết Như Vậy (Itivuttaka) — Chương Một Pháp (Ekakanipāta) — Phẩm Thứ Hai (Dutiyavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 20 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-iti18:0.1"><div class="vi-line"><span class="seg-id">iti18:0.1</span> Kinh Phật Thuyết Như Vậy 18</div><div class="pali-line">Itivuttaka 18</div></div><div class="seg seg-para" id="seg-iti18:0.2"><div class="vi-line"><span class="seg-id">iti18:0.2</span> Chương Một Pháp</div><div class="pali-line">Ekakanipāta</div></div><div class="seg seg-para" id="seg-iti18:0.3"><div class="vi-line"><span class="seg-id">iti18:0.3</span> Phẩm Thứ Hai</div><div class="pali-line">Dutiyavagga</div></div><div class="seg seg-h1" id="seg-iti18:0.4"><div class="vi-line"><span class="seg-id">iti18:0.4</span> Kinh Phá Hòa Hợp Tăng</div><div class="pali-line">Saṅghabhedasutta</div></div><div class="seg seg-para" id="seg-iti18:1.1"><div class="vi-line"><span class="seg-id">iti18:1.1</span> Điều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, tôi đã nghe như vậy:</div><div class="pali-line">Vuttañhetaṁ bhagavatā vuttamarahatāti me sutaṁ:</div></div><div class="seg seg-para" id="seg-iti18:2.1"><div class="vi-line"><span class="seg-id">iti18:2.1</span> “Này các Tỷ-kheo, có một pháp khi sinh khởi ở đời thì sinh khởi đưa đến bất lợi cho nhiều người, bất hạnh cho nhiều người, tổn hại cho nhiều người, bất lợi và đau khổ cho chư Thiên và loài người.</div><div class="pali-line">“Ekadhammo, bhikkhave, loke uppajjamāno uppajjati bahujanāhitāya bahujanāsukhāya bahuno janassa anatthāya ahitāya dukkhāya devamanussānaṁ.</div></div><div class="seg seg-para" id="seg-iti18:2.2"><div class="vi-line"><span class="seg-id">iti18:2.2</span> Một pháp ấy là gì?</div><div class="pali-line">Katamo ekadhammo?</div></div><div class="seg seg-para" id="seg-iti18:2.3"><div class="vi-line"><span class="seg-id">iti18:2.3</span> Phá hòa hợp Tăng.</div><div class="pali-line">Saṅghabhedo.</div></div><div class="seg seg-para" id="seg-iti18:2.4"><div class="vi-line"><span class="seg-id">iti18:2.4</span> Này các Tỷ-kheo, khi chúng Tăng bị chia rẽ, liền xảy ra sự tranh cãi lẫn nhau, mắng nhiếc lẫn nhau, cô lập lẫn nhau và từ bỏ lẫn nhau.</div><div class="pali-line">Saṅghe kho pana, bhikkhave, bhinne aññamaññaṁ bhaṇḍanāni ceva honti, aññamaññaṁ paribhāsā ca honti, aññamaññaṁ parikkhepā ca honti, aññamaññaṁ pariccajanā ca honti.</div><div class="phil-note"><strong>Ngữ văn học (iti18:2.4):</strong> &#x27;Saṅghabheda&#x27; (từ saṅgha + √bhid: phá vỡ, chia rẽ Tăng đoàn) kéo theo chuỗi bốn hệ quả tăng tiến: &#x27;bhaṇḍanāni&#x27; (tranh cãi), &#x27;paribhāsā&#x27; (mắng nhiếc), &#x27;parikkhepā&#x27; (từ pari + √khip: bao vây, rào ngăn, cô lập/tẩy chay lẫn nhau) và &#x27;pariccajanā&#x27; (từ bỏ lẫn nhau). Ở 18:2.5 và 19:2.5, cặp &#x27;appasannā / pasannānaṁ&#x27; (từ pa + √sad: trong sáng, hoan hỷ tin tưởng) chỉ người chưa tịnh tín và người đã tịnh tín; bản dịch trước đây từng dịch nhầm thành &#x27;không hòa hợp / có hòa hợp&#x27;.</div></div><div class="seg seg-para" id="seg-iti18:2.5"><div class="vi-line"><span class="seg-id">iti18:2.5</span> Khi ấy, những người chưa tịnh tín thì không khởi sinh tịnh tín, còn một số người đã tịnh tín thì lại sinh tâm đổi khác.”</div><div class="pali-line">Tattha appasannā ceva nappasīdanti, pasannānañca ekaccānaṁ aññathattaṁ hotī”ti.</div><div class="diff-note"><strong>Đối chiếu (iti18:2.5):</strong> Đối chiếu HT. Thích Minh Châu: Ở tại đấy, những người không hòa hợp, không đi đến hòa hợp và những người có hòa hợp, sự nhất trí đi đến nơi khác. — Hiệu đính sai lệch ngữ nghĩa quan trọng: &#x27;appasannā&#x27; / &#x27;pasannānaṁ&#x27; (từ động từ pasīdati) nghĩa là người chưa tịnh tín / đã tịnh tín, không phải &#x27;không hòa hợp / có hòa hợp&#x27;; &#x27;ekaccānaṁ aññathattaṁ&#x27; là một số người đổi thay tâm ý.</div></div><div class="seg seg-para" id="seg-iti18:2.6"><div class="vi-line"><span class="seg-id">iti18:2.6</span> Thế Tôn đã nói lên ý nghĩa này.</div><div class="pali-line">Etamatthaṁ bhagavā avoca.</div></div><div class="seg seg-para" id="seg-iti18:2.7"><div class="vi-line"><span class="seg-id">iti18:2.7</span> Tại đây, điều này được nói đến như sau:</div><div class="pali-line">Tatthetaṁ iti vuccati:</div></div><div class="seg seg-verse" id="seg-iti18:3.1"><div class="vi-line"><span class="seg-id">iti18:3.1</span> “Đọa vào cõi dữ, chốn địa ngục,</div><div class="pali-line">“Āpāyiko nerayiko,</div></div><div class="seg seg-verse" id="seg-iti18:3.2"><div class="vi-line"><span class="seg-id">iti18:3.2</span> Kẻ phá Tăng lưu lại trọn kiếp;</div><div class="pali-line">Kappaṭṭho saṅghabhedako;</div><div class="phil-note"><strong>Ngữ văn học (iti18:3.2):</strong> Kệ 18:3.1–3.2 liệt kê ba định tính nặng của kẻ phá Tăng (&#x27;saṅghabhedaka&#x27;): &#x27;āpāyika&#x27; (đọa cõi dữ, từ apāya), &#x27;nerayika&#x27; (đọa địa ngục, từ niraya) và &#x27;kappaṭṭha&#x27; (kappa + √ṭhā: lưu lại trọn một kiếp trong địa ngục). Động từ &#x27;padhaṁsati&#x27; (pa + √dhaṁs: rơi rớt, đọa lạc khỏi) ở 18:3.4 đối lập với &#x27;na dhaṁsati&#x27; ở 19:3.4, mang nghĩa mất đi khả năng đạt Niết-bàn (yogakkhemā, xuất xứ cách), hoàn toàn ngược với nghĩa &#x27;vượt thoát&#x27;.</div></div><div class="seg seg-verse" id="seg-iti18:3.3"><div class="vi-line"><span class="seg-id">iti18:3.3</span> Ưa chia phe, trú trong phi pháp,</div><div class="pali-line">Vaggārāmo adhammaṭṭho,</div></div><div class="seg seg-verse" id="seg-iti18:3.4"><div class="vi-line"><span class="seg-id">iti18:3.4</span> Rơi khỏi an ổn thoát ách phược;</div><div class="pali-line">Yogakkhemā padhaṁsati;</div><div class="diff-note"><strong>Đối chiếu (iti18:3.4):</strong> Đối chiếu HT. Thích Minh Châu: Rơi rớt, vượt ra khỏi. / An ổn khỏi khổ ách; — Sửa lỗi dịch &#x27;padhaṁsati&#x27; thành &#x27;vượt ra khỏi&#x27; (ngược nghĩa), sửa lỗi dấu chấm giữa câu ở bản số hóa và lược chữ &#x27;chốn&#x27; không có trong Pāli cho khớp nhịp kệ.</div></div><div class="seg seg-verse" id="seg-iti18:3.5"><div class="vi-line"><span class="seg-id">iti18:3.5</span> Chia rẽ chúng Tăng đang hòa hợp,</div><div class="pali-line">Saṅghaṁ samaggaṁ bhetvāna,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti18:3.6"><div class="vi-line"><span class="seg-id">iti18:3.6</span> Bị thiêu trọn kiếp trong địa ngục.”</div><div class="pali-line">Kappaṁ nirayamhi paccatī”ti.</div></div><div class="seg seg-para" id="seg-iti18:4.1"><div class="vi-line"><span class="seg-id">iti18:4.1</span> Ý nghĩa này cũng được Thế Tôn nói đến, tôi đã nghe như vậy.</div><div class="pali-line">Ayampi attho vutto bhagavatā, iti me sutanti.</div></div><div class="seg seg-para" id="seg-iti18:4.2"><div class="vi-line"><span class="seg-id">iti18:4.2</span> Bài thứ tám.</div><div class="pali-line">Aṭṭhamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti17_Song_Ngu_Pali_Viet.html">&larr; Iti 17</a> · <a class="nav-link" href="iti19_Song_Ngu_Pali_Viet.html">Iti 19 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>Kinh 18. Phật Thuyết Như Vậy (18) — Saṁghabhedasutta</h2><p>- **Mã kinh:** `ITI 18` (*Saṁghabhedasutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Phật Thuyết Như Vậy (Itivuttaka)<br>- **Phẩm / Chương:** Chương Một - Một Pháp · Phẩm II<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [ITI 18 — *Saṅghabhedasutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/04_Kinh_Phat_Thuyet_Nhu_Vay_iti/iti18_Sanghabhedasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/iti18](https://suttacentral.net/iti18)</p><p>---</p><p>Ðiều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, và tôi đã được nghe:</p><p>Này các Tỷ-kheo, có một pháp khởi lên ở đời, khi khởi lên đem lại bất hạnh cho nhiều người, đem lại bất lợi cho nhiều người, đem lại không lợi ích cho nhiều người, đem lại bất hạnh, đau khổ cho chư Thiên và loài Người.</p><p>Thế nào là một pháp? Phá hòa hợp Tăng. Này các Tỷ-kheo, khi chúng Tăng bị phá hoại, thì có những tranh luận với nhau, có những mắng nhiếc lẫn nhau, có những ngăn cách lẫn nhau, có những từ bỏ lẫn nhau. Ở tại đấy, những người không hòa hợp, không đi đến hòa hợp và những người có hòa hợp, sự nhất trí đi đến nơi khác.</p><p>Thế Tôn đã nói lên ý nghĩa này. Ở đây, điều này được nói đến.</p><p>&gt; Bị rơi vào đọa xứ,<br>&gt; Bị rơi vào địa ngục,<br>&gt; Trú đến trọn cả kiếp,<br>&gt; Người phá hòa hợp Tăng.<br>&gt; Ưa thích phá hòa hợp,<br>&gt; An trú trên phi pháp,<br>&gt; Rơi rớt, vượt ra khỏi.<br>&gt; An ổn khỏi khổ ách;<br>&gt; Kẻ phá sự hòa hợp,<br>&gt; Của Tăng chúng hòa hợp,<br>&gt; Bị nung nấu trọn kiếp,<br>&gt; Trong cảnh giới địa ngục.</p><p>Ý nghĩa này được Thế Tôn nói đến và tôi đã được nghe.</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb14-ptnv1.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb14-ptnv1.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

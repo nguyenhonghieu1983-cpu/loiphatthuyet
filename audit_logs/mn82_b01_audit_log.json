@@ -1,0 +1,315 @@
+{
+  "batch_id": "mn82_b01",
+  "final_sha256": "bb1e9776855b18dae0480480f1cf1648e0a7bf91ba4aa44b9f9335337c57c825",
+  "summary": {
+    "total_findings": 11,
+    "accepted": 9,
+    "modified": 1,
+    "rejected": 1,
+    "t2_extra_refinements": 1,
+    "gate2_hard_errors": 0,
+    "gate2_warnings": 0,
+    "philological_notes_count": 10,
+    "segments_total": 156,
+    "segments_modified": 9,
+    "final_sha256": "bb1e9776855b18dae0480480f1cf1648e0a7bf91ba4aa44b9f9335337c57c825",
+    "final_sha256_short12": "bb1e9776855b",
+    "modified_segment_ids": [
+      "mn82:2.2",
+      "mn82:3.1",
+      "mn82:6.9",
+      "mn82:16.3",
+      "mn82:17.4",
+      "mn82:18.4",
+      "mn82:19.7",
+      "mn82:20.1",
+      "mn82:20.2"
+    ],
+    "mandatory_tm_sync_segments": [],
+    "quote_balance": {
+      "double_curly": "36/36",
+      "single_curly": "4/4",
+      "parens": "0/0",
+      "dq_diff": 0,
+      "dq_min_depth": 0,
+      "dq_max_depth": 1,
+      "dq_end_depth": 0,
+      "sq_diff": 0,
+      "sq_min_depth": 0,
+      "sq_max_depth": 1,
+      "sq_end_depth": 0,
+      "paren_diff": 0,
+      "paren_min_depth": 0,
+      "paren_max_depth": 0,
+      "paren_end_depth": 0,
+      "straight_quotes": 0,
+      "guillemets": 0,
+      "double_sq_closing": 0,
+      "nesting_errors": 0,
+      "em_dash_vi": 1,
+      "em_dash_pali": 3,
+      "ascii_ellipsis": 0,
+      "u00d0": 0,
+      "non_nfc": 0,
+      "hidden_chars": 0,
+      "double_spaces": 0,
+      "bad_dialect": 0,
+      "html": 0,
+      "square_brackets": 0
+    }
+  },
+  "adjudications": [
+    {
+      "id": "F01",
+      "finding_id": "F01",
+      "seg_id": "mn82:6.9",
+      "source": "R1",
+      "severity": "HIGH",
+      "category": "semantic_error",
+      "issue": "Cặp tương quan tathā … yathā … là lời khẳng định quyết tâm (“làm theo cách sao cho / làm sao để”), không phải câu hỏi cách thức (kathaṁ). Dịch “con sẽ làm thế nào để …” biến lời cam kết dứt khoát thành câu nghi vấn lửng lơ và lệch với dấu chấm cuối câu.",
+      "pali_evidence": "“Svāhaṁ, bhante, tathā karissāmi yathā maṁ mātāpitaro anujānissanti agārasmā anagāriyaṁ pabbajjāyā”ti.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn lỗi HIGH. Về cú pháp Pāli, cặp tương quan ‘tathā … yathā …’ đi với thì tương lai ‘karissāmi … anujānissanti’ biểu thị lời khẳng định quyết tâm hướng mục tiêu (‘làm sao cho / tìm cách để’), tuyệt đối không mang nghĩa nghi vấn ‘kathaṁ’ (‘như thế nào’). Chọn phương án ‘con sẽ tìm cách để cha mẹ cho phép con…’ (nằm trong gợi ý trực tiếp của R1) để vừa dứt khoát về ngữ điệu trần thuật, vừa hoàn toàn tự nhiên và không thể đọc nhầm thành câu hỏi kể cả khi không nhìn dấu chấm cuối câu.",
+      "before": "“Vậy, bạch Thế Tôn, con sẽ làm thế nào để cha mẹ cho phép con xuất gia, từ bỏ đời sống tại gia, sống không gia đình.”",
+      "after": "“Vậy, bạch Thế Tôn, con sẽ tìm cách để cha mẹ cho phép con xuất gia, từ bỏ đời sống tại gia, sống không gia đình.”"
+    },
+    {
+      "id": "F02",
+      "finding_id": "F02",
+      "seg_id": "mn82:20.1",
+      "source": "R1",
+      "severity": "MEDIUM",
+      "category": "semantic_error",
+      "issue": "Hợp từ hiraññasuvaṇṇa gồm hai thành phần khác nhau: hirañña (bạc / tiền bạc / tiền tệ; dict_lookup.json ghi “gold & money”) và suvaṇṇa (vàng). Dịch “vàng nén và tiền vàng” lặp lại “vàng” ở cả hai vế và làm mất yếu tố bạc/tiền.",
+      "pali_evidence": "mahantaṁ hiraññasuvaṇṇassa puñjaṁ kārāpetvā",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn lỗi MEDIUM. Trong hợp từ đẳng lập (dvanda) ‘hirañña-suvaṇṇa’, ‘suvaṇṇa’ là vàng, còn ‘hirañña’ là tiền bạc/bạc (khớp NCPED ‘gold & money’ và tiền lệ Trường Bộ dn4:6.8, dn5:7.8 đều dịch cặp này là ‘vàng bạc’). Bản T1 dịch ‘vàng nén và tiền vàng’ vừa lặp chữ ‘vàng’ vừa đánh mất thành tố ‘hirañña’ (tiền/bạc). Sửa thành ‘sai chất một đống lớn vàng và tiền bạc,’ sát nguyên bản và tự nhiên tiếng Việt.",
+      "before": "Rồi cha của Tôn giả Raṭṭhapāla, biết Tôn giả Raṭṭhapāla đã nhận lời, liền đi về nhà mình, sai chất một đống lớn vàng nén và tiền vàng, lấy những tấm chiếu sậy che phủ lại, rồi gọi những người vợ cũ của Tôn giả Raṭṭhapāla bảo:",
+      "after": "Rồi cha của Tôn giả Raṭṭhapāla, biết Tôn giả Raṭṭhapāla đã nhận lời, liền đi về nhà mình, sai chất một đống lớn vàng và tiền bạc, lấy những tấm chiếu sậy che phủ lại, rồi gọi những người vợ cũ của Tôn giả Raṭṭhapāla bảo:"
+    },
+    {
+      "id": "F03",
+      "finding_id": "F03",
+      "seg_id": "mn82:3.1",
+      "source": "R1",
+      "severity": "MEDIUM",
+      "category": "style_typo",
+      "issue": "Cụm “chào hỏi thăm” bị ghép dính giữa “chào hỏi” và “hỏi thăm”, không đúng chính tả diễn đạt tiếng Việt tự nhiên.",
+      "pali_evidence": "appekacce bhagavatā saddhiṁ sammodiṁsu, sammodanīyaṁ kathaṁ sāraṇīyaṁ vītisāretvā ekamantaṁ nisīdiṁsu;",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận sửa lỗi dính từ ‘chào hỏi thăm’ → ‘chào hỏi’, đồng thời điều chỉnh thêm vế kế tiếp từ ‘những lời chào hỏi thân thiện, đáng ghi nhớ’ sang ‘những lời thăm hỏi thân thiện, đáng ghi nhớ’ để tránh lặp cụm ‘chào hỏi’ hai lần liền kề và đồng điệu với chuẩn mn78:4.2 (‘những lời thăm hỏi thân hữu đáng ghi nhớ’ cho ‘sammodanīyaṁ kathaṁ sāraṇīyaṁ’).",
+      "before": "Rồi các Bà-la-môn và gia chủ ở Thullakoṭṭhika đi đến chỗ Thế Tôn ở; đến nơi, một số đảnh lễ Thế Tôn rồi ngồi xuống một bên; một số chào hỏi thăm Thế Tôn, sau khi trao đổi những lời chào hỏi thân thiện, đáng ghi nhớ rồi ngồi xuống một bên; một số chắp tay hướng về Thế Tôn rồi ngồi xuống một bên; một số trước mặt Thế Tôn xưng tên và dòng họ rồi ngồi xuống một bên; một số giữ im lặng rồi ngồi xuống một bên.",
+      "after": "Rồi các Bà-la-môn và gia chủ ở Thullakoṭṭhika đi đến chỗ Thế Tôn ở; đến nơi, một số đảnh lễ Thế Tôn rồi ngồi xuống một bên; một số chào hỏi Thế Tôn, sau khi trao đổi những lời thăm hỏi thân thiện, đáng ghi nhớ rồi ngồi xuống một bên; một số chắp tay hướng về Thế Tôn rồi ngồi xuống một bên; một số trước mặt Thế Tôn xưng tên và dòng họ rồi ngồi xuống một bên; một số giữ im lặng rồi ngồi xuống một bên."
+    },
+    {
+      "id": "F04",
+      "finding_id": "F04",
+      "seg_id": "mn82:16.3",
+      "source": "R1",
+      "severity": "LOW",
+      "category": "proper_noun_nuance",
+      "issue": "migacīra là tên riêng lâm viên của vua Korabya ở Thullakoṭṭhika (khác với Migadāya ở Ba-la-nại đã khóa là “Vườn Nai” trong từ điển chuẩn). Dịch trơn thành “vườn nai” làm mờ địa danh riêng Pāli và dễ gây nhầm với Vườn Nai (Isipatana).",
+      "pali_evidence": "rañño korabyassa migacīre.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Giữ ‘vườn nai Migacīra của vua Korabya’ vừa bảo toàn nghĩa gốc ‘miga’ (nai) của ‘migacīra’, vừa giữ nguyên địa danh riêng chuẩn dấu phụ Pāli để phân biệt dứt khoát với ‘Vườn Nai’ (Migadāya ở Ba-la-nại, đã khóa trong Hiến pháp v1.1.0-LOCKED). Đồng thời vẫn giữ chuẩn chính tả Mahāsaṅgīti ‘Korabya’ (thay ‘Koravya’ của bản cũ HTMC).",
+      "before": "Tại nơi ấy, Tôn giả Raṭṭhapāla trú tại Thullakoṭṭhika, trong vườn nai của vua Korabya.",
+      "after": "Tại nơi ấy, Tôn giả Raṭṭhapāla trú tại Thullakoṭṭhika, trong vườn nai Migacīra của vua Korabya."
+    },
+    {
+      "id": "F05",
+      "finding_id": "F05",
+      "seg_id": "mn82:2.2",
+      "source": "R1",
+      "severity": "LOW",
+      "category": "omission",
+      "issue": "Lược mất từ hô gọi bho (“này quý vị / này các bạn”) trong lời các Bà-la-môn và gia chủ trao đổi với nhau.",
+      "pali_evidence": "“samaṇo khalu, bho, gotamo sakyaputto sakyakulā pabbajito",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Hô từ ‘bho’ là yếu tố đối thoại trực tiếp giữa các Bà-la-môn và gia chủ xứ Kuru (cũng được khôi phục trong các tiền lệ song song mn41:2.2 và mn60:2.2 là ‘này quý vị’). Đặt ‘Này quý vị,’ ở đầu câu giúp câu tiếng Việt mạch lạc mà không cắt đôi cụm ‘nghe nói Sa-môn Gotama’.",
+      "before": "“Nghe nói Sa-môn Gotama, người con dòng Sakya, xuất gia từ dòng họ Sakya, khi du hành trong xứ Kuru cùng với đại chúng Tỷ-kheo, nay đã đến Thullakoṭṭhika.",
+      "after": "“Này quý vị, nghe nói Sa-môn Gotama, người con dòng Sakya, xuất gia từ dòng họ Sakya, khi du hành trong xứ Kuru cùng với đại chúng Tỷ-kheo, nay đã đến Thullakoṭṭhika."
+    },
+    {
+      "id": "F06",
+      "finding_id": "F06",
+      "seg_id": "mn82:18.4",
+      "source": "R1",
+      "severity": "LOW",
+      "category": "style_collocation",
+      "issue": "“Tướng mạo” thường chỉ dung mạo/khuôn mặt, không tự nhiên khi đi kèm “giọng nói” (sara); nguyên bản nimitta là dấu hiệu/đặc điểm nhận diện.",
+      "pali_evidence": "hatthānañca pādānañca sarassa ca nimittaṁ aggahesi.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Theo NCPED, ‘nimitta’ là dấu hiệu/đặc điểm nhận biết (‘a sign or mark by which something or someone is recognized’). Đổi ‘tướng mạo’ sang ‘dấu hiệu của’ khiến cụm kết hợp với cả ba yếu tố thị giác và thính giác (‘bàn tay, bàn chân và giọng nói’) chuẩn xác và tự nhiên hơn hẳn.",
+      "before": "Trong khi đổ món cháo để từ tối hôm qua ấy vào bát của Tôn giả Raṭṭhapāla, người nữ tỳ nhận ra tướng mạo bàn tay, bàn chân và giọng nói của Tôn giả.",
+      "after": "Trong khi đổ món cháo để từ tối hôm qua ấy vào bát của Tôn giả Raṭṭhapāla, người nữ tỳ nhận ra dấu hiệu của bàn tay, bàn chân và giọng nói của Tôn giả."
+    },
+    {
+      "id": "F07",
+      "finding_id": "F07",
+      "seg_id": "mn82:17.4",
+      "source": "R1",
+      "severity": "LOW",
+      "category": "nuance_and_consistency",
+      "issue": "(a) Hậu tố khinh miệt -ka trong samaṇakehi mang sắc thái miệt thị/khinh rẻ (“hèn mọn/hạ tiện”), trong khi “rởm” thiên về nghĩa “giả tạo/dởm”; (b) ekaputtako ở 6 đoạn trước (7.6, 7.16, 8.2, 8.15, 10.2, 10.14) đều dịch “đứa con duy nhất”, riêng 17.4 thêm “trai” (“đứa con trai duy nhất”), hơi thiếu nhất quán nội bộ.",
+      "pali_evidence": "“imehi muṇḍakehi samaṇakehi amhākaṁ ekaputtako piyo manāpo pabbājito”ti.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận cả hai điểm. (a) Hậu tố khinh miệt ‘-ka’ trong ‘samaṇakehi’ biểu thị thái độ miệt thị, xem thường (đối chiếu dn3:2.5.4 dịch ‘Sa-môn quèn’, bên cạnh mn50:13.2 dịch ‘Sa-môn rởm’); đổi sang ‘lũ Sa-môn hèn mọn’ lột tả trực diện sắc thái coi khinh của người cha giàu có mà không suy thêm nghĩa ‘giả mạo’. (b) Bỏ chữ ‘trai’ để thống nhất 7/7 lần xuất hiện ‘ekaputtako’ trong lô mn82_b01 là ‘đứa con duy nhất’ (khớp mn82:7.6, 7.16, 8.2, 8.15, 10.2, 10.14).",
+      "before": "“Chính những gã đầu trọc, lũ Sa-môn rởm này đã khiến đứa con trai duy nhất, thân yêu, dễ mến của chúng ta xuất gia!”",
+      "after": "“Chính những gã đầu trọc, lũ Sa-môn hèn mọn này đã khiến đứa con duy nhất, thân yêu, dễ mến của chúng ta xuất gia!”"
+    },
+    {
+      "id": "F08",
+      "finding_id": "F08",
+      "seg_id": "mn82:20.2",
+      "source": "R1",
+      "severity": "LOW",
+      "category": "omission",
+      "issue": "Lược nhẹ động từ gọi etha (“hãy đến đây / lại đây”) ở đầu câu.",
+      "pali_evidence": "“etha tumhe, vadhuyo, yena alaṅkārena alaṅkatā",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Động từ mệnh lệnh ‘etha’ (theo NCPED là từ gọi, kêu lại gần: ‘come! come on!’) là động tác mở đầu lời cha Raṭṭhapāla triệu tập các nàng dâu để bày kế thử tâm Tôn giả. Khôi phục ‘Hãy đến đây,’ ở đầu câu bảo toàn đủ sắc thái hành văn Pāli 1–1.",
+      "before": "“Này các con dâu, hãy tự trang điểm bằng những đồ trang sức nào mà trước đây khi trang điểm như thế các con từng được thiện nam tử Raṭṭhapāla yêu thương, quý mến.”",
+      "after": "“Hãy đến đây, này các con dâu, hãy tự trang điểm bằng những đồ trang sức nào mà trước đây khi trang điểm như thế các con từng được thiện nam tử Raṭṭhapāla yêu thương, quý mến.”"
+    },
+    {
+      "id": "F09",
+      "finding_id": "F09",
+      "seg_id": "mn82:7.8",
+      "source": "R1",
+      "severity": "LOW",
+      "category": "source_marker",
+      "issue": "Bỏ qua ký hiệu (…) đứng đầu câu trong nguyên bản Mahāsaṅgīti (các câu song song 7.18, 8.4, 8.9, 8.17, 8.21 không có ký hiệu này). Cần xác nhận việc bỏ ký hiệu là chủ đích để mạch văn Việt sạch hay cần ghi chú dị bản MS.",
+      "pali_evidence": "(…) Maraṇenapi te mayaṁ akāmakā vinā bhavissāma.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đề nghị của R1: giữ nguyên bản dịch Việt sạch không đưa ký hiệu biên tập nội bộ ‘(…)’ của ấn bản Mahāsaṅgīti vào dòng đọc chính kinh, đồng thời xác nhận rõ trong philological_notes (và diff_notes) sự khác biệt giữa MS (không có câu ‘hãy đến ăn uống vui chơi’ ở 7.8) với bản cũ HTMC [SC 16] có chèn câu đó trước ‘Nếu con có chết…’.",
+      "before": "Ngay cả khi con chết đi, chúng ta cũng sẽ phải lìa xa con ngoài ý muốn.",
+      "after": "Ngay cả khi con chết đi, chúng ta cũng sẽ phải lìa xa con ngoài ý muốn."
+    },
+    {
+      "id": "F10",
+      "finding_id": "F10",
+      "seg_id": "mn82:18.11",
+      "source": "R1",
+      "severity": "LOW",
+      "category": "punctuation_note",
+      "issue": "Nguồn Mahāsaṅgīti đặt dấu hỏi (ti?), trong khi T1 dùng dấu chấm (.) hợp nghĩa trần thuật và khớp với câu song song mn82:18.7 (”ti.). Ghi nhận để biên tập viên xác nhận đây là hiệu đính dấu câu có chủ đích.",
+      "pali_evidence": "‘raṭṭhapālo kira kulaputto anuppatto’”ti?",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đề nghị của R1: xác nhận đây là hiệu đính dấu câu có chủ đích. Cú pháp ‘yagghe, gahapati, jāneyyāsi:’ ở 18.10–18.11 song song tuyệt đối với ‘yaggheyye, jāneyyāsi:’ ở 18.6–18.7 (vốn mang dấu chấm ‘”ti.’) và là câu báo tin có tiểu từ truyền văn ‘kira’ (‘nghe nói’), không phải câu nghi vấn. Giữ dấu chấm ‘.’” ở mn82:18.11 và ghi nhận minh bạch trong philological_notes.",
+      "before": "‘Nghe nói thiện nam tử Raṭṭhapāla đã về đến rồi.’”",
+      "after": "‘Nghe nói thiện nam tử Raṭṭhapāla đã về đến rồi.’”"
+    },
+    {
+      "id": "F11",
+      "finding_id": "F11",
+      "seg_id": "mn82:2.3",
+      "source": "R1",
+      "severity": "LOW",
+      "category": "terminology_nuance",
+      "issue": "bhavant là kính từ xưng hô lịch sự của người tại gia/ngoài Tăng đoàn, khác với āyasmant dùng cho Tỷ-kheo (cũng dịch “Tôn giả” ở các đoạn sau như āyasmā raṭṭhapālo).",
+      "pali_evidence": "Taṁ kho pana bhavantaṁ gotamaṁ evaṁ kalyāṇo kittisaddo abbhuggato:",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ đề nghị đổi ‘Tôn giả Gotama’ sang ‘Ngài Gotama’ ở lô lẻ này để bảo toàn tính thống nhất toàn kho Trung Bộ và Bộ nhớ Dịch thuật: tm_matches.json (mn82:2.3) cùng toàn bộ 4/4 tiền lệ song song đã chốt (mn41:2.3, mn42:2.4, mn60:2.3, mn75:4.2) đều khóa nguyên văn ‘Về Tôn giả Gotama ấy, tiếng đồn tốt đẹp sau đây đã lan truyền rộng khắp:’. Tuy nhiên, T2 ghi nhận rõ sự phân biệt ngữ văn giữa ‘bhavant’ (kính từ lịch sự của giới cư sĩ/Bà-la-môn) và ‘āyasmant’ (tôn xưng Tỷ-kheo) trong philological_notes để tham chiếu khi tổng duyệt toàn bộ Kinh tạng.",
+      "before": "Về Tôn giả Gotama ấy, tiếng đồn tốt đẹp sau đây đã lan truyền rộng khắp:",
+      "after": "Về Tôn giả Gotama ấy, tiếng đồn tốt đẹp sau đây đã lan truyền rộng khắp:"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "mn82:0.2",
+      "note": "Chuẩn hóa 100% chính tả Mahāsaṅgīti và Hiến pháp v1.1.0-LOCKED: ‘Raṭṭhapāla’, ‘Thullakoṭṭhika’, ‘Korabya’ (khắc phục lỗi ‘Raṭṭḥapāla’, ‘Thullakotthita’, ‘Koravya’, chữ lỗi ‘Ð’ U+00D0 và phương ngữ ‘sanh’, ‘nhơn’, ‘chơn chánh’ trong bản số hóa cũ HT. Thích Minh Châu)."
+    },
+    {
+      "seg_id": "mn82:2.2–2.3",
+      "note": "Khôi phục hô từ ‘bho’ (‘Này quý vị,’) ở mn82:2.2 theo lời đối thoại giữa các Bà-la-môn và gia chủ xứ Kuru (đồng điệu mn41:2.2, mn60:2.2; F05). Tại mn82:2.3 giữ nguyên ‘Tôn giả Gotama’ theo tm_matches.json và 4/4 tiền lệ MN (mn41:2.3, mn42:2.4, mn60:2.3, mn75:4.2; F11 REJECTED), đồng thời lưu ý ngữ văn rằng ‘bhavant’ là kính từ lịch sự của giới cư sĩ/ngoài Tăng đoàn, khác về từ loại và sắc thái với tôn xưng xuất gia ‘āyasmant’."
+    },
+    {
+      "seg_id": "mn82:3.1",
+      "note": "Khắc phục lỗi ghép dính từ ‘chào hỏi thăm’ (T1; F03 MODIFIED) và phân biệt rõ cặp ‘sammodiṁsu’ (‘chào hỏi’) với cụm ‘sammodanīyaṁ kathaṁ sāraṇīyaṁ’ (‘những lời thăm hỏi thân thiện, đáng ghi nhớ’), tránh lặp ‘chào hỏi’ hai lần sát nhau và đồng điệu chuẩn mn78:4.2."
+    },
+    {
+      "seg_id": "mn82:6.8–6.9",
+      "note": "Tại mn82:6.8 giữ vững thuật ngữ khóa ‘tathāgatā’ (số nhiều) = ‘chư Như Lai’ (khác EN Sujato ‘Buddhas’). Tại mn82:6.9 hiệu đính lỗi HIGH (F01): cặp tương quan ‘tathā karissāmi yathā …’ là lời khẳng định quyết tâm (‘con sẽ tìm cách để cha mẹ cho phép con…’), không phải câu hỏi cách thức (‘kathaṁ’)."
+    },
+    {
+      "seg_id": "mn82:7.8–7.23",
+      "note": "Xác nhận theo F09 giữ dòng đọc Việt sạch không chèn ký hiệu biên tập nội bộ ‘(…)’ của nguồn Mahāsaṅgīti tại mn82:7.8; ghi nhận bản cũ HTMC [SC 16] chèn đoạn khuyên ‘ăn uống vui chơi’ trước câu ‘Nếu con có chết…’ còn MS không có. Dịch đầy đủ 1–1 các đoạn lặp mn82:7.12–7.19 (EN để trống) và cả bảy bữa nhịn ăn ở mn82:7.23 (bản cũ bỏ sót)."
+    },
+    {
+      "seg_id": "mn82:8.12–11.12",
+      "note": "Trung thành tuyệt đối với ranh giới và nội dung MS Pāli: không chèn đoạn ‘cha mẹ đến nhờ bạn bè’ (chỉ có trong EN/HTMC) tại mn82:9.1, không lặp đoạn khuyên ăn chơi tại mn82:11.11–11.12, dịch đầy đủ từng câu ở mn82:8.13, 8.15–8.22 và 10.14–10.18, đồng thời giữ đúng dấu chấm/hỏi của MS ở mn82:8.5, 8.17, 10.5 so với 7.9, 7.19, 8.10, 8.22, 10.10, 10.15, 10.18."
+    },
+    {
+      "seg_id": "mn82:15.3 & 16.3",
+      "note": "Tại mn82:15.3 bảo toàn thuật ngữ khóa ‘manasākāsi’ (nhóm ‘manasikāra’) = ‘tác ý’. Tại mn82:16.3 chấp nhận F04 đổi ‘vườn nai’ thành ‘vườn nai Migacīra của vua Korabya’ để vừa giữ nghĩa gốc ‘miga’ (nai), vừa nêu rõ tên riêng lâm viên tại Thullakoṭṭhika, tránh lẫn với ‘Vườn Nai’ (Migadāya ở Ba-la-nại)."
+    },
+    {
+      "seg_id": "mn82:17.1 & 17.4",
+      "note": "Tại mn82:17.1 giữ đúng thể sai khiến ‘ullikhāpeti’ = ‘đang sai người chải tóc’ (khác bản cũ dịch chủ động). Tại mn82:17.4 chấp nhận F07: đổi ‘Sa-môn rởm’ → ‘lũ Sa-môn hèn mọn’ (sát hậu tố khinh miệt ‘-ka’ trong ‘samaṇakehi’; đối chiếu dn3:2.5.4 ‘Sa-môn quèn’) và bỏ chữ ‘trai’ để thống nhất 7/7 lần ‘ekaputtako’ = ‘đứa con duy nhất’ trong lô."
+    },
+    {
+      "seg_id": "mn82:18.4, 18.11 & 19.5–19.8",
+      "note": "Tại mn82:18.4 đổi ‘tướng mạo’ → ‘dấu hiệu của’ (F06) cho ‘nimitta’ đi với cả bàn tay, bàn chân và giọng nói. Tại mn82:18.11 xác nhận giữ dấu chấm trần thuật (F10) thay vì dấu hỏi ‘ti?’ của MS để khớp ‘yagghe, gahapati, jāneyyāsi:’ và câu song song 18.7. Tại mn82:19.5–19.8 giữ thống nhất ngôi thứ nhất số nhiều (‘mayaṁ’, ‘Agamamha’, ‘alatthamha’, ‘alatthamhā’ = ‘chúng tôi’); riêng 19.7 tinh chỉnh bổ sung T2 ‘nhà của gia chủ, này gia chủ’ → ‘nhà của ông, này gia chủ’ bám sát ‘kho te, gahapati, gehaṁ’ và tránh lặp từ."
+    },
+    {
+      "seg_id": "mn82:20.1–20.2 & kiểm toán cơ học 156/156 đoạn",
+      "note": "Tại mn82:20.1 hiệu đính lỗi MEDIUM (F02): hợp từ ‘hiraññasuvaṇṇa’ (‘gold & money’, đối chiếu dn4:6.8/dn5:7.8 ‘vàng bạc’) sửa từ ‘vàng nén và tiền vàng’ → ‘vàng và tiền bạc’. Tại mn82:20.2 khôi phục động từ gọi ‘etha’ = ‘Hãy đến đây,’ (F08). Hậu kiểm 156/156 đoạn: Gate 2 PASS (0 lỗi cứng, 0 cảnh báo mềm), SHA-256 bb1e9776855b, DQ=36/36 (diff=0, min=0, max=1, end=0), SQ=4/4 (diff=0, min=0, max=1, end=0), PR=0/0 (diff=0), nest_err=0, straight=0, guillemets=0, dbl_sq=0, em_dash VI/Pāli=1/3, ascii_ell=0, U+00D0=0, non_nfc=0, ký tự ẩn=0, double_spaces=0, phương ngữ=0, HTML=0, square_brackets=0."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "mn82:2.2",
+      "minh_chau": "Nghe nói Sa-môn Gotama, người con dòng Sakya, ... (T1 lược mất ‘bho’)",
+      "new_vi": "“Này quý vị, nghe nói Sa-môn Gotama, người con dòng Sakya, xuất gia từ dòng họ Sakya, khi du hành trong xứ Kuru cùng với đại chúng Tỷ-kheo, nay đã đến Thullakoṭṭhika.",
+      "reason": "Chấp nhận F05: khôi phục hô từ ‘bho’ (‘Này quý vị,’), đồng điệu mn41:2.2 và mn60:2.2."
+    },
+    {
+      "seg_id": "mn82:3.1",
+      "minh_chau": "một số chào hỏi thăm Thế Tôn, sau khi trao đổi những lời chào hỏi thân thiện, đáng ghi nhớ rồi ngồi xuống một bên; (T1)",
+      "new_vi": "một số chào hỏi Thế Tôn, sau khi trao đổi những lời thăm hỏi thân thiện, đáng ghi nhớ rồi ngồi xuống một bên;",
+      "reason": "Điều chỉnh F03 (M): xóa lỗi ghép dính ‘chào hỏi thăm’ và tránh lặp ‘chào hỏi’ bằng ‘thăm hỏi’ cho vế ‘sammodanīyaṁ kathaṁ sāraṇīyaṁ’ (đồng điệu mn78:4.2)."
+    },
+    {
+      "seg_id": "mn82:6.9",
+      "minh_chau": "“Vậy, bạch Thế Tôn, con sẽ làm thế nào để cha mẹ cho phép con xuất gia, từ bỏ đời sống tại gia, sống không gia đình.” (T1)",
+      "new_vi": "“Vậy, bạch Thế Tôn, con sẽ tìm cách để cha mẹ cho phép con xuất gia, từ bỏ đời sống tại gia, sống không gia đình.”",
+      "reason": "Chấp nhận F01 (H): cặp tương quan ‘tathā … yathā …’ là lời khẳng định quyết tâm, không phải câu hỏi cách thức (‘kathaṁ’)."
+    },
+    {
+      "seg_id": "mn82:16.3",
+      "minh_chau": "vườn Lộc Uyển của vua Koravya (HTMC) / trong vườn nai của vua Korabya. (T1)",
+      "new_vi": "Tại nơi ấy, Tôn giả Raṭṭhapāla trú tại Thullakoṭṭhika, trong vườn nai Migacīra của vua Korabya.",
+      "reason": "Chấp nhận F04: giữ tên riêng ‘Migacīra’ tránh nhầm với ‘Vườn Nai’ (Migadāya ở Ba-la-nại), bảo toàn chính tả MS ‘Korabya’."
+    },
+    {
+      "seg_id": "mn82:17.4",
+      "minh_chau": "“Chính những gã đầu trọc, lũ Sa-môn rởm này đã khiến đứa con trai duy nhất, thân yêu, dễ mến của chúng ta xuất gia!” (T1)",
+      "new_vi": "“Chính những gã đầu trọc, lũ Sa-môn hèn mọn này đã khiến đứa con duy nhất, thân yêu, dễ mến của chúng ta xuất gia!”",
+      "reason": "Chấp nhận F07: chuẩn hóa sắc thái khinh miệt ‘-ka’ trong ‘samaṇakehi’ và đồng nhất 7/7 lần ‘ekaputtako’ = ‘đứa con duy nhất’."
+    },
+    {
+      "seg_id": "mn82:18.4",
+      "minh_chau": "người nữ tỳ nhận ra tướng mạo bàn tay, bàn chân và giọng nói của Tôn giả. (T1)",
+      "new_vi": "Trong khi đổ món cháo để từ tối hôm qua ấy vào bát của Tôn giả Raṭṭhapāla, người nữ tỳ nhận ra dấu hiệu của bàn tay, bàn chân và giọng nói của Tôn giả.",
+      "reason": "Chấp nhận F06: ‘nimitta’ là dấu hiệu nhận diện, tự nhiên khi đi chung với bàn tay, bàn chân và giọng nói."
+    },
+    {
+      "seg_id": "mn82:19.7",
+      "minh_chau": "Chúng tôi có đến nhà của gia chủ, này gia chủ, nhưng ở đó chúng tôi không nhận được đồ cúng dường, cũng không nhận được lời từ chối; (T1)",
+      "new_vi": "Chúng tôi có đến nhà của ông, này gia chủ, nhưng ở đó chúng tôi không nhận được đồ cúng dường, cũng không nhận được lời từ chối;",
+      "reason": "Tinh chỉnh bổ sung T2: bám sát ‘kho te, gahapati, gehaṁ’ (‘te’ = của ông) và tránh lặp từ ‘gia chủ’ hai lần sát nhau."
+    },
+    {
+      "seg_id": "mn82:20.1",
+      "minh_chau": "sai chất một đống lớn vàng nén và tiền vàng (T1)",
+      "new_vi": "Rồi cha của Tôn giả Raṭṭhapāla, biết Tôn giả Raṭṭhapāla đã nhận lời, liền đi về nhà mình, sai chất một đống lớn vàng và tiền bạc, lấy những tấm chiếu sậy che phủ lại, rồi gọi những người vợ cũ của Tôn giả Raṭṭhapāla bảo:",
+      "reason": "Chấp nhận F02 (M): hợp từ ‘hiraññasuvaṇṇa’ gồm hai thành phần vàng (‘suvaṇṇa’) và tiền bạc (‘hirañña’), đối chiếu dn4:6.8 và dn5:7.8."
+    },
+    {
+      "seg_id": "mn82:20.2",
+      "minh_chau": "“Này các con dâu, hãy tự trang điểm bằng những đồ trang sức nào... (T1 lược ‘etha’)",
+      "new_vi": "“Hãy đến đây, này các con dâu, hãy tự trang điểm bằng những đồ trang sức nào mà trước đây khi trang điểm như thế các con từng được thiện nam tử Raṭṭhapāla yêu thương, quý mến.”",
+      "reason": "Chấp nhận F08: khôi phục động từ gọi ‘etha’ (‘Hãy đến đây,’) ở đầu câu."
+    }
+  ]
+}

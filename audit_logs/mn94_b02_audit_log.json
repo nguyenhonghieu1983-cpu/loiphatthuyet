@@ -1,0 +1,456 @@
+{
+  "batch_id": "mn94_b02",
+  "phase": "phase3_10",
+  "sha256_final": "31253bf5c1762aa2437975baf89ba40ce87be4f7b9f14cb6d40d51920bb38116",
+  "final_sha256": "31253bf5c1762aa2437975baf89ba40ce87be4f7b9f14cb6d40d51920bb38116",
+  "gate1_warnings_resolved": [],
+  "summary": {
+    "total_findings": 16,
+    "high_findings": 1,
+    "medium_findings": 5,
+    "low_findings": 10,
+    "accepted": 6,
+    "modified": 9,
+    "rejected": 1,
+    "gate1_warnings_resolved": 0,
+    "gate2_hard_errors": 0,
+    "gate2_warnings": 0,
+    "philological_notes_count": 9,
+    "segments_total": 103,
+    "segments_modified": 15,
+    "final_sha256": "31253bf5c1762aa2437975baf89ba40ce87be4f7b9f14cb6d40d51920bb38116",
+    "final_sha256_short12": "31253bf5c176",
+    "modified_segment_ids": [
+      "mn94:14.1",
+      "mn94:16.2",
+      "mn94:16.6",
+      "mn94:18.2",
+      "mn94:18.8",
+      "mn94:21.3",
+      "mn94:23.1",
+      "mn94:24.1",
+      "mn94:25.1",
+      "mn94:26.2",
+      "mn94:27.2",
+      "mn94:29.3",
+      "mn94:31.3",
+      "mn94:33.1",
+      "mn94:33.4"
+    ],
+    "quote_balance": {
+      "double_curly": "12/13",
+      "single_curly": "14/14",
+      "parens": "1/1",
+      "dq_diff": -1,
+      "dq_min_depth": -1,
+      "dq_max_depth": 0,
+      "dq_end_depth": -1,
+      "dq_cross_batch_note": "Đóng ngoặc kép nối từ lời thuyết mở ở mn94:10.1 (mn94_b01) tại cuối mn94:30.2 (DQ_end=-1).",
+      "sq_diff": 0,
+      "sq_min_depth": 0,
+      "sq_max_depth": 1,
+      "sq_end_depth": 0,
+      "paren_diff": 0,
+      "paren_min_depth": 0,
+      "paren_max_depth": 1,
+      "paren_end_depth": 0,
+      "straight_quotes": 0,
+      "guillemets": 0,
+      "double_sq_closing": 0,
+      "nesting_errors": 0,
+      "em_dash_vi": 1,
+      "em_dash_pali": 1,
+      "ascii_ellipsis": 0,
+      "u00d0": 0,
+      "non_nfc": 0,
+      "hidden_chars": 0,
+      "double_spaces": 0,
+      "bad_dialect": 0,
+      "html": 0,
+      "square_brackets": 0
+    }
+  },
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "finding_id": "R1-01",
+      "seg_id": "mn94:33.4",
+      "affected_segs": [
+        "mn94:33.4"
+      ],
+      "source": "R1",
+      "severity": "HIGH",
+      "category": "pronoun_scope",
+      "issue": "Đại từ ‘no’ (amhākaṁ, ngôi thứ nhất số nhiều loại trừ người nghe) chỉ riêng Tôn giả Udena và chúng Tăng, không bao gồm Bà-la-môn Ghoṭamukha. Dịch ‘chúng ta’ (bao hàm người nghe) làm sai phạm vi giới luật, như thể Ghoṭamukha cũng bị cấm nhận vàng bạc.",
+      "pali_evidence": "Na kho no, brāhmaṇa, kappati jātarūparajataṁ paṭiggahetun”ti.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn lỗi HIGH nghiêm trọng về phạm vi đại từ. Trong ‘Na kho no, brāhmaṇa, kappati jātarūparajataṁ paṭiggahetun’ti’, ‘no’ (= amhākaṁ) là đại từ ngôi thứ nhất số nhiều loại trừ người nghe, chỉ riêng Tôn giả Udena và Tăng đoàn Tỷ-kheo (đối chiếu giới luật tại mn94:16.12), tuyệt đối không bao gồm Bà-la-môn Ghoṭamukha; phải dịch là ‘chúng tôi’ thay vì ‘chúng ta’. Đồng thời cập nhật diff_notes_updates cho mn94:33.4.",
+      "before": "“Này Bà-la-môn, chúng ta không được phép nhận vàng và bạc.”",
+      "after": "“Này Bà-la-môn, chúng tôi không được phép nhận vàng và bạc.”"
+    },
+    {
+      "id": "R1-02",
+      "finding_id": "R1-02",
+      "seg_id": "mn94:22.2",
+      "affected_segs": [
+        "mn94:22.2",
+        "mn94:23.1",
+        "mn94:24.1",
+        "mn94:25.1"
+      ],
+      "source": "R1",
+      "severity": "MEDIUM",
+      "category": "consistency",
+      "issue": "Không nhất quán công thức Tứ thiền ngay trong lô: đoạn 22.2 viết ‘chứng và trú thiền thứ nhất’ và ‘hỷ và lạc’, trong khi 23.1–25.1 viết ‘chứng đạt và an trú Thiền thứ hai/ba/tư’ và 23.1 viết ‘hỷ lạc’ cho cùng nguyên bản ‘upasampajja viharati’, ‘jhānaṁ’, ‘pītisukhaṁ’.",
+      "pali_evidence": "pītisukhaṁ paṭhamaṁ jhānaṁ upasampajja viharati.",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận yêu cầu thống nhất công thức Tứ thiền theo phương án thứ hai của R1 (và đồng bộ với bản đã duyệt mn51:20.2–23.1): giữ nguyên mẫu ‘chứng và trú thiền thứ nhất ... hỷ và lạc’ tại mn94:22.2, đồng loạt hạ chữ ‘thiền’ và đổi ‘chứng đạt và an trú’ -> ‘chứng và trú’ ở mn94:23.1–25.1, đồng thời thống nhất ‘hỷ và lạc’ cho hợp từ dvandva ‘pītisukhaṁ’ tại mn94:23.1.",
+      "before": "ly dục, ly các bất thiện pháp, vị ấy chứng và trú thiền thứ nhất, có tầm, có tứ, với hỷ và lạc do viễn ly sinh.",
+      "after": "ly dục, ly các bất thiện pháp, vị ấy chứng và trú thiền thứ nhất, có tầm, có tứ, với hỷ và lạc do viễn ly sinh."
+    },
+    {
+      "id": "R1-03",
+      "finding_id": "R1-03",
+      "seg_id": "mn94:21.3",
+      "affected_segs": [
+        "mn94:21.3"
+      ],
+      "source": "R1",
+      "severity": "MEDIUM",
+      "category": "omission_consistency",
+      "issue": "Lược mất thành tố ‘pāṇa’ (‘chúng sinh’) và giới từ ‘vì’, khiến cụm ‘thương xót lợi ích’ thiếu tự nhiên trong tiếng Việt; đồng thời lệch với chính câu tương ứng ở 15.8 (‘sống thương xót vì lợi ích của tất cả chúng sinh và các loài hữu tình’).",
+      "pali_evidence": "sabbapāṇabhūtahitānukampī",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Khôi phục thành tố ‘pāṇa’ (‘chúng sinh’) và giới từ ‘vì’ giúp câu tiếng Việt tự nhiên, đầy đủ nghĩa của hợp từ ‘sabbapāṇabhūtahitānukampī’ và khớp nguyên văn với mn94:15.8.",
+      "before": "từ bỏ sân hận và ác ý, vị ấy sống với tâm không sân hận, thương xót lợi ích của tất cả loài hữu tình, thanh lọc tâm sạch khỏi sân hận và ác ý;",
+      "after": "từ bỏ sân hận và ác ý, vị ấy sống với tâm không sân hận, thương xót vì lợi ích của tất cả chúng sinh và các loài hữu tình, thanh lọc tâm sạch khỏi sân hận và ác ý;"
+    },
+    {
+      "id": "R1-04",
+      "finding_id": "R1-04",
+      "seg_id": "mn94:18.2",
+      "affected_segs": [
+        "mn94:18.2"
+      ],
+      "source": "R1",
+      "severity": "MEDIUM",
+      "category": "grammar_precision",
+      "issue": "Hai lỗi cú pháp/độ chính xác: (1) ‘abhijjhādomanassā’ là đồng vị trực tiếp với ‘pāpakā akusalā dhammā’, thêm chữ ‘như’ biến đồng vị thành ví dụ minh họa; (2) ‘tassa’ quy chiếu về nhãn căn (‘cakkhundriyaṁ’) nhưng ‘thu thúc điều ấy’ dễ hiểu nhầm là thu thúc ‘nguyên nhân’ hoặc ‘các ác pháp’.",
+      "pali_evidence": "abhijjhādomanassā pāpakā akusalā dhammā anvāssaveyyuṁ tassa saṁvarāya paṭipajjati",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận cả hai hiệu đính ngữ pháp của R1: (1) chuyển ‘abhijjhādomanassā’ về đúng quan hệ đồng vị với ‘pāpakā akusalā dhammā’ (bỏ ‘như’); (2) làm rõ đại từ quy chiếu ‘tassa’ là ‘nhãn căn ấy’ thay cho ‘điều ấy’ mơ hồ. Điều chỉnh nhẹ dấu phẩy trước mệnh đề chính thành dấu chấm phẩy (‘tràn vào vị ấy; vị ấy thực hành...’) để mạch câu sáng rõ và tránh va nhịp ‘vị ấy, vị ấy’.",
+      "before": "Bởi nguyên nhân nào mà nếu để nhãn căn không được thu thúc thì các ác bất thiện pháp như tham dục và ưu phiền sẽ tràn vào vị ấy, vị ấy thực hành thu thúc điều ấy, hộ trì nhãn căn, đạt được sự thu thúc nơi nhãn căn.",
+      "after": "Bởi nguyên nhân nào mà nếu để nhãn căn không được thu thúc thì tham dục và ưu phiền, là những ác bất thiện pháp, sẽ tràn vào vị ấy; vị ấy thực hành để thu thúc nhãn căn ấy, hộ trì nhãn căn, đạt được sự thu thúc nơi nhãn căn."
+    },
+    {
+      "id": "R1-05",
+      "finding_id": "R1-05",
+      "seg_id": "mn94:18.8",
+      "affected_segs": [
+        "mn94:18.8"
+      ],
+      "source": "R1",
+      "severity": "MEDIUM",
+      "category": "grammar_precision",
+      "issue": "Cùng hai lỗi như đoạn 18.2: thêm ‘như’ làm biến quan hệ đồng vị thành liệt kê ví dụ, và ‘thu thúc điều ấy’ mơ hồ đối tượng quy chiếu (‘manindriyaṁ’, ý căn).",
+      "pali_evidence": "abhijjhādomanassā pāpakā akusalā dhammā anvāssaveyyuṁ tassa saṁvarāya paṭipajjati",
+      "decision": "MODIFIED",
+      "rationale": "Áp dụng đồng bộ 100% với R1-04 (mn94:18.2) cho ý căn (‘manindriyaṁ’): sửa đồng vị ‘tham dục và ưu phiền, là những ác bất thiện pháp’, quy chiếu tường minh ‘ý căn ấy’, và dùng dấu chấm phẩy trước ‘vị ấy thực hành’ để tránh va nhịp ‘vị ấy, vị ấy’.",
+      "before": "Bởi nguyên nhân nào mà nếu để ý căn không được thu thúc thì các ác bất thiện pháp như tham dục và ưu phiền sẽ tràn vào vị ấy, vị ấy thực hành thu thúc điều ấy, hộ trì ý căn, đạt được sự thu thúc nơi ý căn.",
+      "after": "Bởi nguyên nhân nào mà nếu để ý căn không được thu thúc thì tham dục và ưu phiền, là những ác bất thiện pháp, sẽ tràn vào vị ấy; vị ấy thực hành để thu thúc ý căn ấy, hộ trì ý căn, đạt được sự thu thúc nơi ý căn."
+    },
+    {
+      "id": "R1-06",
+      "finding_id": "R1-06",
+      "seg_id": "mn94:31.3",
+      "affected_segs": [
+        "mn94:31.3"
+      ],
+      "source": "R1",
+      "severity": "MEDIUM",
+      "category": "naturalness_syntax",
+      "issue": "Cụm ‘để nghĩ rằng’ sai logic diễn đạt tiếng Việt (người ta thắp đèn không phải ‘để nghĩ rằng’ mà ‘với ý nghĩ rằng’ / ‘để’). Nguyên bản Pāli chỉ dùng tiểu từ ‘iti’ mang nghĩa mục đích/ý định, không có động từ chỉ hành động nghĩ.",
+      "pali_evidence": "andhakāre vā telapajjotaṁ dhāreyya ‘cakkhumanto rūpāni dakkhantī’ti",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Thay ‘để nghĩ rằng’ sai logic bằng ‘với ý nghĩ rằng’ diễn đạt chính xác sắc thái mục đích/ý định của tiểu từ ‘iti’ trong Pāli mà vẫn tự nhiên trong tiếng Việt; giữ nguyên ‘đèn dầu’ (‘telapajjotaṁ’) và ‘bằng nhiều cách’ (‘anekapariyāyena’).",
+      "before": "Thưa Tôn giả Udena, như người dựng đứng lại vật bị úp xuống, hay mở ra vật bị che kín, hay chỉ đường cho người lạc lối, hay thắp đèn dầu trong bóng tối để nghĩ rằng ‘những ai có mắt sẽ thấy được các sắc’; cũng vậy, Pháp đã được Tôn giả Udena trình bày bằng nhiều cách.",
+      "after": "Thưa Tôn giả Udena, như người dựng đứng lại vật bị úp xuống, hay mở ra vật bị che kín, hay chỉ đường cho người lạc lối, hay thắp đèn dầu trong bóng tối với ý nghĩ rằng ‘những ai có mắt sẽ thấy được các sắc’; cũng vậy, Pháp đã được Tôn giả Udena trình bày bằng nhiều cách."
+    },
+    {
+      "id": "R1-07",
+      "finding_id": "R1-07",
+      "seg_id": "mn94:14.1",
+      "affected_segs": [
+        "mn94:14.1"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "grammar_nuance",
+      "issue": "Về mặt cú pháp Pāli, ‘anuttaro’ là tính từ bổ nghĩa cho ‘purisadammasārathi’ (một danh hiệu ghép: bậc vô thượng điều ngự trượng phu); bản dịch tách đôi theo truyền thống thập hiệu Hán-Việt. Chấp nhận được theo truyền thống, ghi chú để lưu ý đồng bộ toàn bộ kinh.",
+      "pali_evidence": "anuttaro purisadammasārathi",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận hợp nhất ‘anuttaro purisadammasārathi’ thành một danh hiệu đúng cú pháp Pāli và đồng bộ với các bản đã duyệt trong dự án (mn51:12.1, dn2:40.1, mn92:2.4, mn92:8.5); lược chữ ‘bậc’ thừa trong gợi ý của R1 vì đầu chuỗi liệt kê đã có ‘là bậc A-la-hán, ...’.",
+      "before": "Ở đây, này Bà-la-môn, Như Lai xuất hiện ở đời, là bậc A-la-hán, Chánh Đẳng Giác, Minh Hạnh Túc, Thiện Thệ, Thế Gian Giải, Vô Thượng Sĩ, Điều Ngự Trượng Phu, Thiên Nhân Sư, Đức Phật, Thế Tôn.",
+      "after": "Ở đây, này Bà-la-môn, Như Lai xuất hiện ở đời, là bậc A-la-hán, Chánh Đẳng Giác, Minh Hạnh Túc, Thiện Thệ, Thế Gian Giải, Vô Thượng Điều Ngự Trượng Phu, Thiên Nhân Sư, Đức Phật, Thế Tôn."
+    },
+    {
+      "id": "R1-08",
+      "finding_id": "R1-08",
+      "seg_id": "mn94:16.2",
+      "affected_segs": [
+        "mn94:16.2"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "lexical_precision",
+      "issue": "‘gāmadhammā’ nghĩa đen là ‘pháp của làng quê / thôn dã pháp’ (phép đối lập với đời sống xuất gia nơi thanh vắng); dịch ‘pháp của người thế tục’ hơi khái quát hóa.",
+      "pali_evidence": "virato methunā gāmadhammā.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận sửa ‘pháp của người thế tục’ thành ‘pháp thông tục nơi làng quê’ để bảo toàn sắc thái nguyên từ ‘gāmadhammā’ (đối lập giữa lối sống xuất gia viễn ly ‘ārācārī’ với tập tục tầm thường nơi làng mạc), sát nghĩa hơn bản khái quát hóa.",
+      "before": "Vị ấy từ bỏ phi phạm hạnh, sống đời phạm hạnh, sống viễn ly, tránh xa dâm dục, pháp của người thế tục.",
+      "after": "Vị ấy từ bỏ phi phạm hạnh, sống đời phạm hạnh, sống viễn ly, tránh xa dâm dục, pháp thông tục nơi làng quê."
+    },
+    {
+      "id": "R1-09",
+      "finding_id": "R1-09",
+      "seg_id": "mn94:16.6",
+      "affected_segs": [
+        "mn94:16.6"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "addition_gloss",
+      "issue": "Từ ‘mạch lạc’ là thêm vào diễn giải, không có từ tương đương trực tiếp trong ‘pariyantavatiṁ’ (chỉ nghĩa có giới hạn, có chừng mực, đúng mức).",
+      "pali_evidence": "sāpadesaṁ pariyantavatiṁ atthasaṁhitaṁ.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận lược bỏ từ diễn giải thêm ‘mạch lạc’ không có tương đương trực tiếp trong ‘pariyantavatiṁ’ (chỉ nghĩa có giới hạn, có chừng mực), bám chặt kỷ luật trung thành nguyên bản của dự án.",
+      "before": "Vị ấy từ bỏ lời nói phù phiếm, tránh xa lời nói phù phiếm; nói đúng thời, nói đúng sự thật, nói điều lợi ích, nói đúng Pháp, nói đúng Luật; nói lời đáng lưu giữ, đúng lúc, có căn cứ, mạch lạc có chừng mực và gắn liền với mục đích.",
+      "after": "Vị ấy từ bỏ lời nói phù phiếm, tránh xa lời nói phù phiếm; nói đúng thời, nói đúng sự thật, nói điều lợi ích, nói đúng Pháp, nói đúng Luật; nói lời đáng lưu giữ, đúng lúc, có căn cứ, có chừng mực và gắn liền với mục đích."
+    },
+    {
+      "id": "R1-10",
+      "finding_id": "R1-10",
+      "seg_id": "mn94:23.1",
+      "affected_segs": [
+        "mn94:23.1"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "grammar_nuance",
+      "issue": "‘vūpasamā’ là danh từ chỉ sự lắng dịu tự thân (không mang hình thái sai khiến); thêm ‘làm’ tạo sắc thái tác ý chủ động không có trong nguyên bản. Cụm ‘một trạng thái’ cũng hơi đệm thừa.",
+      "pali_evidence": "Vitakkavicārānaṁ vūpasamā ajjhattaṁ sampasādanaṁ",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận sửa danh từ không sai khiến ‘vūpasamā’ thành ‘Do tầm và tứ lắng dịu’ (bỏ ‘làm’) và lược cụm đệm ‘một trạng thái’; đồng thời áp dụng chuẩn đồng bộ Tứ thiền từ R1-02 (‘chứng và trú thiền thứ hai’, ‘với hỷ và lạc do định sinh’).",
+      "before": "Do làm lắng dịu tầm và tứ, vị ấy chứng đạt và an trú Thiền thứ hai, một trạng thái nội tĩnh, nhất tâm, không tầm, không tứ, với hỷ lạc do định sinh.",
+      "after": "Do tầm và tứ lắng dịu, vị ấy chứng và trú thiền thứ hai, nội tĩnh, nhất tâm, không tầm, không tứ, với hỷ và lạc do định sinh."
+    },
+    {
+      "id": "R1-11",
+      "finding_id": "R1-11",
+      "seg_id": "mn94:24.1",
+      "affected_segs": [
+        "mn94:24.1"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "lexical_register",
+      "issue": "‘ācikkhanti’ nghĩa thông thường là ‘nói / chỉ rõ / mô tả’, dịch ‘tuyên thuyết’ hơi nâng sắc thái quá mức (gần với ‘deseti/pavedeti’). Trong dấu nháy đơn cũng thêm chữ ‘vị’ không có ở Pāli.",
+      "pali_evidence": "yaṁ taṁ ariyā ācikkhanti: ‘upekkhako satimā sukhavihārī’ti",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận hạ sắc thái ‘tuyên thuyết rằng’ -> ‘gọi là’ cho động từ ‘ācikkhanti’ (khớp mn51:22.1) và bỏ chữ ‘vị’ tự thêm trong ‘upekkhako satimā sukhavihārī’; đồng thời áp dụng chuẩn đồng bộ Tứ thiền từ R1-02 (‘chứng và trú thiền thứ ba’).",
+      "before": "Do ly hỷ, vị ấy trú xả, chánh niệm, tỉnh giác, cảm thọ niềm lạc nơi thân; vị ấy chứng đạt và an trú Thiền thứ ba, trạng thái mà các bậc Thánh tuyên thuyết rằng: ‘vị trú xả, chánh niệm, sống an lạc’.",
+      "after": "Do ly hỷ, vị ấy trú xả, chánh niệm, tỉnh giác, cảm thọ niềm lạc nơi thân; vị ấy chứng và trú thiền thứ ba, trạng thái mà các bậc Thánh gọi là: ‘trú xả, chánh niệm, sống an lạc’."
+    },
+    {
+      "id": "R1-12",
+      "finding_id": "R1-12",
+      "seg_id": "mn94:26.2",
+      "affected_segs": [
+        "mn94:26.2"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "punctuation_naturalness",
+      "issue": "Dấu gạch ngang dài ‘—’ bám sát đúng ký hiệu trong Bilara Pāli (được Hiến pháp cho phép), nhưng cách viết liền ‘tức là—một đời’ hơi gượng theo quy tắc dấu câu tiếng Việt.",
+      "pali_evidence": "seyyathidaṁ—ekampi jātiṁ",
+      "decision": "MODIFIED",
+      "rationale": "Chọn phương án thứ hai của R1 (‘tức là — một đời’): giữ dấu gạch ngang dài đúng như ‘seyyathidaṁ—’ trong nguyên bản Bilara Mahāsaṅgīti (khớp Hiến pháp v1.1.0-LOCKED và lý do tại diff_notes.json), nhưng thêm khoảng trắng theo quy cách chính tả tiếng Việt để tránh cách viết dính ‘tức là—một’ và tránh dùng hai dấu hai chấm trong cùng một câu dài.",
+      "before": "Vị ấy nhớ lại nhiều đời sống quá khứ khác nhau, tức là—một đời, hai đời, ba đời, bốn đời, năm đời, mười đời, hai mươi đời, ba mươi đời, bốn mươi đời, năm mươi đời, một trăm đời, một ngàn đời, một trăm ngàn đời; nhiều hoại kiếp, nhiều thành kiếp, nhiều hoại thành kiếp: ‘Tại chỗ kia, ta có tên như thế này, dòng họ như thế này, dung sắc như thế này, ăn uống như thế này, cảm thọ lạc khổ như thế này, giới hạn tuổi thọ như thế này. Chết từ chỗ kia, ta tái sinh tại chỗ nọ. Tại chỗ nọ, ta cũng có tên như thế này, dòng họ như thế này, dung sắc như thế này, ăn uống như thế này, cảm thọ lạc khổ như thế này, giới hạn tuổi thọ như thế này. Chết từ chỗ nọ, ta tái sinh tại đây.’ Như vậy, vị ấy nhớ lại nhiều đời sống quá khứ khác nhau với đầy đủ hình thái và chi tiết.",
+      "after": "Vị ấy nhớ lại nhiều đời sống quá khứ khác nhau, tức là — một đời, hai đời, ba đời, bốn đời, năm đời, mười đời, hai mươi đời, ba mươi đời, bốn mươi đời, năm mươi đời, một trăm đời, một ngàn đời, một trăm ngàn đời; nhiều hoại kiếp, nhiều thành kiếp, nhiều hoại thành kiếp: ‘Tại chỗ kia, ta có tên như thế này, dòng họ như thế này, dung sắc như thế này, ăn uống như thế này, cảm thọ lạc khổ như thế này, giới hạn tuổi thọ như thế này. Chết từ chỗ kia, ta tái sinh tại chỗ nọ. Tại chỗ nọ, ta cũng có tên như thế này, dòng họ như thế này, dung sắc như thế này, ăn uống như thế này, cảm thọ lạc khổ như thế này, giới hạn tuổi thọ như thế này. Chết từ chỗ nọ, ta tái sinh tại đây.’ Như vậy, vị ấy nhớ lại nhiều đời sống quá khứ khác nhau với đầy đủ hình thái và chi tiết."
+    },
+    {
+      "id": "R1-13",
+      "finding_id": "R1-13",
+      "seg_id": "mn94:27.2",
+      "affected_segs": [
+        "mn94:27.2"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "naturalness_lexical",
+      "issue": "Cụm ‘chốn rơi rớt’ dịch chữ hơi thô, thiếu trang nghiêm trong tiếng Việt cho thuật ngữ ‘vinipāta’.",
+      "pali_evidence": "apāyaṁ duggatiṁ vinipātaṁ nirayaṁ upapannā.",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận bỏ cụm ‘chốn rơi rớt’ thiếu trang nghiêm cho ‘vinipātaṁ’; thay vì cặp lặp gốc từ ‘đọa xứ ... chốn đọa đày’, dùng đúng khuôn kinh điển đã duyệt tại mn93:7.5/7.7/7.9/7.13 (‘cõi dữ, ác thú, đọa xứ, địa ngục’) vừa trang nghiêm vừa tránh lặp chữ ‘đọa’.",
+      "before": "Với thiên nhãn thanh tịnh siêu nhân, vị ấy thấy các chúng sinh đang chết đi và đang tái sinh, kẻ hạ liệt, người cao sang, người đẹp đẽ, kẻ xấu xí, người sinh vào thiện thú, kẻ sinh vào ác thú; vị ấy biết rõ các chúng sinh đi theo nghiệp của họ: ‘Ôi, những chúng sinh này thành tựu thân ác hạnh…, phỉ báng các bậc Thánh, có tà kiến, thực hành theo nghiệp tà kiến; sau khi thân hoại mạng chung, họ tái sinh vào đọa xứ, ác thú, chốn rơi rớt, địa ngục. Còn những chúng sinh này thành tựu thân thiện hạnh…, không phỉ báng các bậc Thánh, có chánh kiến, thực hành theo nghiệp chánh kiến; sau khi thân hoại mạng chung, họ tái sinh vào thiện thú, cõi trời.’ Như vậy, với thiên nhãn thanh tịnh siêu nhân, vị ấy thấy các chúng sinh đang chết đi và đang tái sinh, kẻ hạ liệt, người cao sang, người đẹp đẽ, kẻ xấu xí, người sinh vào thiện thú, kẻ sinh vào ác thú; vị ấy biết rõ các chúng sinh đi theo nghiệp của họ.",
+      "after": "Với thiên nhãn thanh tịnh siêu nhân, vị ấy thấy các chúng sinh đang chết đi và đang tái sinh, kẻ hạ liệt, người cao sang, người đẹp đẽ, kẻ xấu xí, người sinh vào thiện thú, kẻ sinh vào ác thú; vị ấy biết rõ các chúng sinh đi theo nghiệp của họ: ‘Ôi, những chúng sinh này thành tựu thân ác hạnh…, phỉ báng các bậc Thánh, có tà kiến, thực hành theo nghiệp tà kiến; sau khi thân hoại mạng chung, họ tái sinh vào cõi dữ, ác thú, đọa xứ, địa ngục. Còn những chúng sinh này thành tựu thân thiện hạnh…, không phỉ báng các bậc Thánh, có chánh kiến, thực hành theo nghiệp chánh kiến; sau khi thân hoại mạng chung, họ tái sinh vào thiện thú, cõi trời.’ Như vậy, với thiên nhãn thanh tịnh siêu nhân, vị ấy thấy các chúng sinh đang chết đi và đang tái sinh, kẻ hạ liệt, người cao sang, người đẹp đẽ, kẻ xấu xí, người sinh vào thiện thú, kẻ sinh vào ác thú; vị ấy biết rõ các chúng sinh đi theo nghiệp của họ."
+    },
+    {
+      "id": "R1-14",
+      "finding_id": "R1-14",
+      "seg_id": "mn94:29.3",
+      "affected_segs": [
+        "mn94:29.3"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "consistency_capitalization",
+      "issue": "Không thống nhất viết hoa ‘Phạm hạnh’ so với 14.3 và 15.5 (cùng chỉ đời sống tu tập giải thoát ‘brahmacariya’).",
+      "pali_evidence": "vusitaṁ brahmacariyaṁ",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận viết hoa ‘Phạm hạnh đã thành’ đồng bộ với ‘Phạm hạnh’ tại mn94:14.3, 15.5 và bản đã duyệt mn92:27.2. Ghi chú rõ ‘phi phạm hạnh, sống đời phạm hạnh’ ở mn94:16.2 giữ viết thường vì là cặp giới hạnh đối lập cụ thể (abrahmacariya/brahmacārī) chỉ hạnh viễn ly dâm dục.",
+      "before": "Vị ấy tuệ tri: ‘Sinh đã tận, phạm hạnh đã thành, việc cần làm đã làm xong, không còn trở lui trạng thái này nữa.’",
+      "after": "Vị ấy tuệ tri: ‘Sinh đã tận, Phạm hạnh đã thành, việc cần làm đã làm xong, không còn trở lui trạng thái này nữa.’"
+    },
+    {
+      "id": "R1-15",
+      "finding_id": "R1-15",
+      "seg_id": "mn94:30.2",
+      "affected_segs": [
+        "mn94:30.2"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "consistency_terminology",
+      "issue": "Lệch động từ nhất quán: các đoạn 17.4, 18.9, 24.1 và 26.2 đều dịch họ từ ‘paṭisaṁvedeti’ là ‘cảm thọ’, riêng 30.2 đổi sang ‘cảm nhận’.",
+      "pali_evidence": "sukhappaṭisaṁvedī",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ để bảo toàn nhất quán nguyên văn toàn kinh và liên kinh. Cụm cố định ‘ngay trong hiện tại sống không còn đói khát, nguội tắt, thanh lương, cảm nhận an lạc, với tự thân trở nên tối thượng’ đã xuất hiện 6 lần ở phần 1 của chính kinh này (mn94:5.7, 5.12, 6.8, 7.6, 7.9, 13.2) cũng như 5 lần trong mn51 (5.10, 5.15, 6.8, 11.1, 28.2) và tại dn33:1.11.209. Đổi riêng mn94:30.2 sang ‘cảm thọ an lạc’ sẽ làm gãy tính đối xứng điệp khúc với phần mở đầu MN 94; hơn nữa Hiến pháp chỉ khóa ‘cảm thọ’ cho danh từ ‘vedanā’ chứ không bắt buộc với tính từ ghép ‘sukhappaṭisaṁvedī’ trong kệ/điệp ngữ này (khác với động từ ‘paṭisaṁvedeti’ ở 17.4, 18.9, 24.1, 26.2).",
+      "before": "Vị ấy không tự hành hạ mình, không hành hạ người khác, ngay trong hiện tại sống không còn đói khát, nguội tắt, thanh lương, cảm nhận an lạc, với tự thân trở nên tối thượng.”",
+      "after": "Vị ấy không tự hành hạ mình, không hành hạ người khác, ngay trong hiện tại sống không còn đói khát, nguội tắt, thanh lương, cảm nhận an lạc, với tự thân trở nên tối thượng.”"
+    },
+    {
+      "id": "R1-16",
+      "finding_id": "R1-16",
+      "seg_id": "mn94:33.1",
+      "affected_segs": [
+        "mn94:33.1"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "naturalness_syntax",
+      "issue": "Cấu trúc ‘có ... mà ...’ mang dấu vết dịch sát nguyên bản (‘Atthi ...’), hơi gượng trong văn nói tiếng Việt và làm mờ sở hữu ‘me’ (con có).",
+      "pali_evidence": "Atthi ca me, bho udena, aṅgarājā devasikaṁ niccabhikkhaṁ dadāti",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận sửa cú pháp dịch bám chữ ‘Atthi ca me ...’ -> ‘con có phần chu cấp thường xuyên hằng ngày do vua xứ Aṅga ban cho;’ để làm nổi sở hữu ‘me’ và thuận tai tiếng Việt. Lược chữ ‘một’ trong đề xuất của R1 trước ‘phần chu cấp’ để không gây nhầm rằng nhà vua ban nhiều phần ngay trước vế ‘từ đó, con xin dâng ... một phần chu cấp thường xuyên’ (khớp ‘ekaṁ niccabhikkhaṁ’ và vế thêm phần khác ở mn94:33.8).",
+      "before": "Và thưa Tôn giả Udena, có phần chu cấp thường xuyên hằng ngày mà vua xứ Aṅga ban cho con; từ đó, con xin dâng lên Tôn giả Udena một phần chu cấp thường xuyên.”",
+      "after": "Và thưa Tôn giả Udena, con có phần chu cấp thường xuyên hằng ngày do vua xứ Aṅga ban cho; từ đó, con xin dâng lên Tôn giả Udena một phần chu cấp thường xuyên.”"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "mn94:14.1–14.3, 15.1, 15.8 (R1-07)",
+      "note": "Hiệu đính ‘anuttaro purisadammasārathi’ về một danh hiệu đúng cú pháp Pāli ‘Vô Thượng Điều Ngự Trượng Phu’ đồng bộ mn51:12.1, dn2:40.1 và mn92:2.4/8.5 (lược chữ ‘bậc’ thừa giữa chuỗi). Bảo toàn thuật ngữ khóa cứng ‘Chánh Đẳng Giác’, ‘Đức Phật, Thế Tôn’ (khi gốc đồng thời có ‘buddho bhagavā’), hiệu đính nghiêm trọng ‘aññatarasmiṁ kule’ (‘một dòng họ nào đó’, không phải ‘giai cấp hạ tiện’ ở HTMC) và ‘bhikkhūnaṁ’ (‘của các Tỷ-kheo’, không phải ‘Bà-la-môn’ ở HTMC)."
+    },
+    {
+      "seg_id": "mn94:16.1–16.25 (R1-08, R1-09)",
+      "note": "Khôi phục vế bị lược ở bản cũ (‘dinnādāyī’, ‘musāvādā paṭivirato hoti’, tính từ ‘bahujanakantā’ đủ 7 phẩm chất lời nói), sửa lỗi phủ định kép suốt 16.7–16.25 và hiệu đính ‘āmakadhañña’ (ngũ cốc sống), ‘kaṁsakūṭa’ (đồ kim loại giả). Tại 16.2 tinh chỉnh ‘gāmadhammā’ thành ‘pháp thông tục nơi làng quê’ giữ rõ đối lập với ‘ārācārī’; tại 16.6 lược từ thêm ‘mạch lạc’ không có trong ‘pariyantavatiṁ’."
+    },
+    {
+      "seg_id": "mn94:18.2, 18.8 (R1-04, R1-05 — MEDIUM)",
+      "note": "Chốt chính xác hai điểm ngữ pháp trọng yếu ở công thức hộ trì nhãn căn và ý căn: ‘abhijjhādomanassā’ là đồng vị trực tiếp của ‘pāpakā akusalā dhammā’ (bỏ chữ ‘như’ biến thành ví dụ); đại từ trung tính ‘tassa’ quy chiếu cụ thể về ‘nhãn căn ấy’ / ‘ý căn ấy’ thay vì ‘điều ấy’ mơ hồ. Dùng dấu chấm phẩy trước ‘vị ấy thực hành’ giúp tách bạch mệnh đề nhân quả và tránh va nhịp ‘vị ấy, vị ấy’."
+    },
+    {
+      "seg_id": "mn94:20.1–21.6 (R1-03 — MEDIUM)",
+      "note": "Khôi phục đủ 4 Thánh hạnh ở 20.1 (‘santuṭṭhiyā’) và đủ 9 trú xứ ở 20.2 (‘pabbataṁ’, tách ‘vanapatthaṁ’ và ‘abbhokāsaṁ’). Tại 21.3 khôi phục ‘pāṇa’ (‘chúng sinh’) và giới từ ‘vì’ trong hợp từ ‘sabbapāṇabhūtahitānukampī’, khớp nguyên văn với mn94:15.8."
+    },
+    {
+      "seg_id": "mn94:22.2–25.1 (R1-02, R1-10, R1-11 — MEDIUM)",
+      "note": "Bảo toàn hiệu đính cốt lõi ‘vivekajaṁ’ = ‘do viễn ly sinh’ (sửa lỗi nghiêm trọng ‘do dục sanh’ ở bản số hóa HTMC). Thống nhất công thức Tứ thiền xuyên suốt 22.2–25.1 theo chuẩn đã duyệt của mn51:20.2–23.1 (‘chứng và trú thiền thứ nhất/hai/ba/tư’, ‘hỷ và lạc’ cho ‘pītisukhaṁ’). Sửa ‘vūpasamā’ không sai khiến (‘Do tầm và tứ lắng dịu’, bỏ ‘một trạng thái’) ở 23.1 và ‘ācikkhanti’ (‘gọi là: ‘trú xả, chánh niệm, sống an lạc’’) ở 24.1."
+    },
+    {
+      "seg_id": "mn94:26.1–27.2 (R1-12, R1-13)",
+      "note": "Khôi phục đủ 13 mức số lượng kiếp sống, đủ 3 loại kiếp và động từ ‘cuto’ tại 26.2; giữ nguyên dấu gạch ngang dài theo ‘seyyathidaṁ—’ trong MS Bilara nhưng thêm khoảng trắng chuẩn Việt ngữ (‘tức là — một đời’). Tại 27.2 giữ đúng dấu tỉnh lược peyyāla (‘…’) theo MS và thay ‘chốn rơi rớt’ bằng khuôn trang nghiêm ‘cõi dữ, ác thú, đọa xứ, địa ngục’ đồng bộ mn93:7.5/7.7/7.9/7.13."
+    },
+    {
+      "seg_id": "mn94:29.3–30.2 (R1-14, R1-15)",
+      "note": "Thống nhất viết hoa ‘Phạm hạnh đã thành’ tại 29.3 khớp 14.3, 15.5 và mn92:27.2 (giữ viết thường ‘phi phạm hạnh, sống đời phạm hạnh’ ở 16.2). Bác bỏ đề xuất đổi ‘cảm nhận an lạc’ tại 30.2 để giữ nguyên văn điệp ngữ ‘nicchāto nibbuto sītībhūto sukhappaṭisaṁvedī brahmabhūtena attanā’ xuyên suốt mn94_b01 (6 lần), mn51 (5 lần) và dn33:1.11.209. Xác nhận 30.2 đóng dấu ngoặc kép ‘”’ tương ứng mở tại mn94:10.1 (DQ_end=-1)."
+    },
+    {
+      "seg_id": "mn94:31.3, 32.1–32.12 (R1-06)",
+      "note": "Sửa cụm sai logic ‘để nghĩ rằng’ thành ‘với ý nghĩ rằng’ (tiểu từ ‘iti’) tại 31.3, giữ sát ‘đèn dầu’ (‘telapajjotaṁ’) và ‘bằng nhiều cách’ (‘anekapariyāyena’). Bảo toàn chính xác số học khoảng cách yojana (10, 20, 30, 40, 50, 100 do-tuần), cách xưng hô ‘so bhavaṁ gotamo’ (‘Tôn giả Gotama ấy’) và đại từ ‘mayaṁ’ (‘chúng con’, 32.5–32.11) chuyển về ‘maṁ’ (‘con’, 32.12) đúng số Pāli. Xác nhận lời nói 32.5 mở ngoặc và đóng đúng ở cuối 33.1."
+    },
+    {
+      "seg_id": "mn94:33.1–33.11 (R1-01 — HIGH, R1-16)",
+      "note": "Sửa lỗi HIGH nghiêm trọng về giới luật tại 33.4: đại từ ‘no’ (loại trừ người nghe) chỉ riêng Tôn giả Udena và chúng Tăng nên phải dịch ‘chúng tôi’ (không phải ‘chúng ta’ bao hàm cả Ghoṭamukha). Tinh chỉnh cú pháp ‘Atthi ca me...’ ở 33.1 thành ‘con có phần chu cấp thường xuyên hằng ngày do vua xứ Aṅga ban cho;’. Bảo toàn ‘năm trăm đồng kahāpaṇa’ (33.3), dấu phụ Mahāsaṅgīti ‘Aṅga’, ‘Pāṭaliputta’, ‘Ghoṭamukhī’ và dòng kết kinh thứ tư (33.11). Hậu kiểm cơ học 103/103 đoạn: DQ_end=-1 (đóng nối từ mn94:10.1), SQ=0, PR=0, straight=0, U+00D0=0, dialect=0, HTML=0, non_nfc=0."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "mn94:14.1",
+      "minh_chau": "Chánh Biến Tri ... Ðiều Ngự Trượng Phu",
+      "new_vi": "Ở đây, này Bà-la-môn, Như Lai xuất hiện ở đời, là bậc A-la-hán, Chánh Đẳng Giác, Minh Hạnh Túc, Thiện Thệ, Thế Gian Giải, Vô Thượng Điều Ngự Trượng Phu, Thiên Nhân Sư, Đức Phật, Thế Tôn.",
+      "reason": "Điều chỉnh R1-07: hợp nhất ‘anuttaro purisadammasārathi’ thành ‘Vô Thượng Điều Ngự Trượng Phu’ (không tách đôi, không lặp ‘bậc’) đồng bộ mn51:12.1, dn2:40.1, mn92:2.4/8.5; giữ ‘Chánh Đẳng Giác’ và sửa ETH ‘Ð’ -> ‘Đ’."
+    },
+    {
+      "seg_id": "mn94:16.2",
+      "minh_chau": "tránh xa dâm dục, pháp người thế tục [T1: pháp của người thế tục]",
+      "new_vi": "Vị ấy từ bỏ phi phạm hạnh, sống đời phạm hạnh, sống viễn ly, tránh xa dâm dục, pháp thông tục nơi làng quê.",
+      "reason": "Chấp nhận R1-08: dịch sát ‘gāmadhammā’ thành ‘pháp thông tục nơi làng quê’."
+    },
+    {
+      "seg_id": "mn94:16.6",
+      "minh_chau": "có căn cứ, có chừng mực và gắn liền mục đích [T1: mạch lạc có chừng mực]",
+      "new_vi": "Vị ấy từ bỏ lời nói phù phiếm, tránh xa lời nói phù phiếm; nói đúng thời, nói đúng sự thật, nói điều lợi ích, nói đúng Pháp, nói đúng Luật; nói lời đáng lưu giữ, đúng lúc, có căn cứ, có chừng mực và gắn liền với mục đích.",
+      "reason": "Chấp nhận R1-09: bỏ từ diễn giải thêm ‘mạch lạc’ không có trong ‘pariyantavatiṁ’."
+    },
+    {
+      "seg_id": "mn94:18.2",
+      "minh_chau": "các ác bất thiện pháp như tham ... thu thúc điều ấy [T1 tương tự ở 18.2, 18.8]",
+      "new_vi": "Bởi nguyên nhân nào mà nếu để nhãn căn không được thu thúc thì tham dục và ưu phiền, là những ác bất thiện pháp, sẽ tràn vào vị ấy; vị ấy thực hành để thu thúc nhãn căn ấy, hộ trì nhãn căn, đạt được sự thu thúc nơi nhãn căn.",
+      "reason": "Điều chỉnh R1-04/R1-05 (MEDIUM): sửa đồng vị ‘tham dục và ưu phiền, là những ác bất thiện pháp’, quy chiếu tường minh ‘nhãn căn ấy’ / ‘ý căn ấy’ và thêm dấu chấm phẩy trước ‘vị ấy thực hành’."
+    },
+    {
+      "seg_id": "mn94:21.3",
+      "minh_chau": "thương xót lợi ích của tất cả loài hữu tình [T1 lược ‘pāṇa’ và ‘vì’]",
+      "new_vi": "từ bỏ sân hận và ác ý, vị ấy sống với tâm không sân hận, thương xót vì lợi ích của tất cả chúng sinh và các loài hữu tình, thanh lọc tâm sạch khỏi sân hận và ác ý;",
+      "reason": "Chấp nhận R1-03 (MEDIUM): khôi phục ‘chúng sinh’ và ‘vì’ đồng bộ nguyên văn mn94:15.8."
+    },
+    {
+      "seg_id": "mn94:22.2",
+      "minh_chau": "một trạng thái hỷ lạc do dục sanh [T1 lệch chuẩn giữa 22.2 và 23.1–25.1]",
+      "new_vi": "22.2 giữ ‘chứng và trú thiền thứ nhất ... hỷ và lạc do viễn ly sinh’; đồng bộ 23.1–25.1 sang ‘chứng và trú thiền thứ hai/ba/tư’ và ‘hỷ và lạc’ (23.1).",
+      "reason": "Điều chỉnh R1-02/R1-10/R1-11 (MEDIUM): thống nhất toàn bộ công thức Tứ thiền khớp mn51:20.2–23.1, sửa ‘vūpasamā’ không sai khiến (23.1) và ‘ācikkhanti’ -> ‘gọi là’ (24.1)."
+    },
+    {
+      "seg_id": "mn94:26.2",
+      "minh_chau": "(thiếu ‘mười đời’, ‘ba mươi đời’, ‘nhiều hoại thành kiếp’...) [T1: ‘tức là—một đời’]",
+      "new_vi": "tức là — một đời",
+      "reason": "Điều chỉnh R1-12: giữ dấu gạch ngang dài đúng nguyên bản MS ‘seyyathidaṁ—’ nhưng thêm khoảng trắng theo quy cách chính tả tiếng Việt."
+    },
+    {
+      "seg_id": "mn94:27.2",
+      "minh_chau": "(khai triển đủ khẩu/ý hạnh, không dùng tỉnh lược) [T1: ‘chốn rơi rớt’]",
+      "new_vi": "cõi dữ, ác thú, đọa xứ, địa ngục.",
+      "reason": "Điều chỉnh R1-13: thay ‘chốn rơi rớt’ bằng khuôn trang nghiêm đồng bộ mn93:7.5/7.7/7.9/7.13."
+    },
+    {
+      "seg_id": "mn94:31.3",
+      "minh_chau": "đèn sáng ... (Chánh) pháp ... dùng nhiều phương tiện [T1: ‘để nghĩ rằng’]",
+      "new_vi": "Thưa Tôn giả Udena, như người dựng đứng lại vật bị úp xuống, hay mở ra vật bị che kín, hay chỉ đường cho người lạc lối, hay thắp đèn dầu trong bóng tối với ý nghĩ rằng ‘những ai có mắt sẽ thấy được các sắc’; cũng vậy, Pháp đã được Tôn giả Udena trình bày bằng nhiều cách.",
+      "reason": "Chấp nhận R1-06 (MEDIUM): sửa ‘để nghĩ rằng’ sai logic thành ‘với ý nghĩ rằng’ tương ứng tiểu từ ‘iti’."
+    },
+    {
+      "seg_id": "mn94:33.1",
+      "minh_chau": "vua nước Anga có cúng dường cho con ... [T1: ‘có phần chu cấp ... mà vua xứ Aṅga ban cho con’]",
+      "new_vi": "Và thưa Tôn giả Udena, con có phần chu cấp thường xuyên hằng ngày do vua xứ Aṅga ban cho; từ đó, con xin dâng lên Tôn giả Udena một phần chu cấp thường xuyên.”",
+      "reason": "Điều chỉnh R1-16: sửa cú pháp tự nhiên làm nổi sở hữu ‘me’ (‘con có phần chu cấp thường xuyên hằng ngày do vua xứ Aṅga ban cho;’)."
+    },
+    {
+      "seg_id": "mn94:33.4",
+      "minh_chau": "Này Bà-la-môn, ta không được phép [T1: ‘chúng ta’]",
+      "new_vi": "“Này Bà-la-môn, chúng tôi không được phép nhận vàng và bạc.”",
+      "reason": "Chấp nhận R1-01 (HIGH): đính chính ghi chú T1 cũ — đại từ ‘no’ ở đây loại trừ người nghe (chỉ riêng Udena và chúng Tăng), phải dịch là ‘chúng tôi’ thay vì ‘chúng ta’."
+    }
+  ]
+}

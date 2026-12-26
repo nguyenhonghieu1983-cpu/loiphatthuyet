@@ -1,0 +1,314 @@
+{
+  "batch_id": "sn2_b02",
+  "phase": "phase4_01",
+  "final_sha256": "0551ba3a34340618121497d259a61a4d7074981e1ccb0d916613592f477d6566",
+  "summary": {
+    "total_r1": 11,
+    "accepted": 6,
+    "modified": 5,
+    "rejected": 0,
+    "high": 0,
+    "medium": 2,
+    "low": 9,
+    "gate1_warnings_reviewed": 0,
+    "gate1_warnings_resolved": 0,
+    "segments_total": 60,
+    "segments_modified": 13,
+    "modified_seg_ids": [
+      "sn2.9:2.1",
+      "sn2.9:3.1",
+      "sn2.9:4.4",
+      "sn2.9:6.2",
+      "sn2.9:6.3",
+      "sn2.9:7.3",
+      "sn2.10:2.1",
+      "sn2.10:3.1",
+      "sn2.10:4.4",
+      "sn2.10:5.2",
+      "sn2.10:7.2",
+      "sn2.10:7.3",
+      "sn2.10:8.3"
+    ],
+    "final_sha256": "0551ba3a34340618121497d259a61a4d7074981e1ccb0d916613592f477d6566",
+    "quote_balance": {
+      "double_curly": "8/8 (diff=0, min=0, max=1)",
+      "single_curly": "0/0 (diff=0, min=0, max=0)",
+      "parens": "4/4 (diff=0, min=0, max=1)",
+      "straight_double": 0,
+      "straight_single": 0
+    },
+    "sn2_9_2_10_mirror_verified": "21/23 exact match after normalizing Candima/Canda <-> Sūriya; only 2 expected MS structural diffs (sn2.9:3.1 gāthāya vs sn2.10:3.1 gāthāhi; sn2.9:4.4 closing quote vs sn2.10:4.4 open across stanza 5.1–5.4)",
+    "philological_notes_count": 10,
+    "diff_notes_updates_count": 6,
+    "tm_locks_reused": {
+      "paṭhamavagga": "1. Phẩm Thứ Nhất (Paṭhamavagga) (sn2_b01)",
+      "sāvatthinidānaṁ": "Nhân duyên tại Xá-vệ. (sn2_b01)",
+      "paṭhamo_vaggo": "Phẩm thứ nhất. (iti37:5.3)",
+      "uddāna_label": "Kệ tóm tắt phẩm này: (sn1.50:14.0)",
+      "maṇḍalī_precedent": "có vành tròn vĩ đại (dn32:4.2; tinh chỉnh thành 'có vầng tròn' cho hợp hình ảnh mặt trời trong SN 2.10:5.2)",
+      "dual_question_punct": "dấu '?' cuối hai vế câu hỏi song song và viết hoa đầu dòng sau '?' (sn2.3:2.2–2.3)"
+    },
+    "gate2_passed": true,
+    "gate2_hard_errors": 0,
+    "gate2_warnings": 0
+  },
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "seg_id": "sn2.9:7.3",
+      "affected_segs": [
+        "sn2.9:7.3"
+      ],
+      "severity": "MEDIUM",
+      "category": "grammar_and_voice",
+      "pali_evidence": "Buddhagāthābhigītomhi,",
+      "issue": "Hai lỗi kết hợp: (1) Sau dấu `;` ở `sn2.9:7.2`, cụm `bởi ..., nếu ...` thành mệnh đề phụ treo lơ lửng thiếu vị ngữ chính, làm mất cấu trúc câu hoàn chỉnh của `buddhagāthābhigīto + amhi`; (2) Cụm `lời kệ của Đức Phật đã xướng tụng lên ta` thiếu `được` (hoặc dùng `của` thay `do`), khiến tiếng Việt dễ đọc thành `lời kệ` tự đi `xướng tụng` thay vì mang nghĩa bị động của phân từ `abhigīto` (bị/chịu xướng kệ lên). Cần sửa đồng bộ với `sn2.10:8.3`.",
+      "decision": "ACCEPTED",
+      "rationale": "Tiếp thu phương án đầu của R1: bỏ 'bởi' để khôi phục mệnh đề độc lập hoàn chỉnh sau dấu ';', và thêm 'được' để thể hiện rõ thể bị động của quá khứ phân từ 'abhigīto' (abhi + √gā), đồng thời bảo toàn 'Đức Phật' (gốc 'buddha-') và hướng tác động 'lên ta' ('-amhi'). Đồng bộ tuyệt đối với sn2.10:8.3 (R1-02).",
+      "before": "bởi lời kệ của Đức Phật đã xướng tụng lên ta,",
+      "after": "lời kệ của Đức Phật đã được xướng tụng lên ta,"
+    },
+    {
+      "id": "R1-02",
+      "seg_id": "sn2.10:8.3",
+      "affected_segs": [
+        "sn2.10:8.3"
+      ],
+      "severity": "MEDIUM",
+      "category": "symmetry_and_grammar",
+      "pali_evidence": "Buddhagāthābhigītomhi,",
+      "issue": "Lặp lại nguyên văn lỗi đối xứng từ `sn2.9:7.3`: sau dấu `;` ở `sn2.10:8.2`, cụm `bởi ..., nếu ...` thiếu vị ngữ chính (mất cấu trúc câu `-amhi`) và cụm `lời kệ của Đức Phật đã xướng tụng lên ta` lẫn chủ động/bị động đối với `abhigīto`. Phải sửa đồng bộ với `sn2.9:7.3` để bảo toàn đối xứng hai kinh.",
+      "decision": "ACCEPTED",
+      "rationale": "Đồng bộ tuyệt đối với phán quyết R1-01 tại sn2.9:7.3 để giữ trọn đối xứng hai kinh SN 2.9 ↔ SN 2.10, vừa giải quyết mệnh đề treo sau ';' vừa thể hiện đúng thể bị động của 'abhigīto'.",
+      "before": "bởi lời kệ của Đức Phật đã xướng tụng lên ta,",
+      "after": "lời kệ của Đức Phật đã được xướng tụng lên ta,"
+    },
+    {
+      "id": "R1-03",
+      "seg_id": "sn2.10:5.2",
+      "affected_segs": [
+        "sn2.10:5.2"
+      ],
+      "severity": "LOW",
+      "category": "nuance_and_register",
+      "pali_evidence": "Verocano maṇḍalī uggatejo;",
+      "issue": "Ba điểm sắc thái chưa sát/hơi gượng: (1) `verocano` vốn là biệt danh/tính từ 'đấng/vị chiếu sáng rực rỡ' (ám chỉ mặt trời), dịch `mặt trời chói lọi` rõ nghĩa nhưng hơi cụ thể hóa danh từ `mặt trời`; (2) `maṇḍalī` là tính từ sở hữu ('có vầng/đĩa tròn'), chuyển sang danh từ trần `đĩa tròn` khiến nhịp thơ rời rạc và chữ `đĩa` hơi đời thường trong kệ trang nghiêm; (3) `uggatejo` nhấn mạnh nhiệt lực/ánh sáng/oai quang mãnh liệt (`tejas`), dịch `uy lực mãnh liệt` hơi thiên về sức mạnh trừu tượng.",
+      "decision": "MODIFIED",
+      "rationale": "Tiếp thu cả ba hiệu đính sắc thái của R1 ('vầng tròn' trang nghiêm hơn 'đĩa tròn', 'oai quang mãnh liệt' sát 'uggatejo' hơn 'uy lực mãnh liệt', và không cụ thể hóa quá sớm 'verocano' thành 'mặt trời'). Tinh chỉnh hai điểm: (1) dùng 'vị' thay vì 'đấng' để đồng bộ xuyên suốt câu 5.1 ('Vị đem lại...') và 5.3 ('vị ấy'), phù hợp thân phận Thiên tử Sūriya; (2) thêm 'có' trước 'vầng tròn' để bảo toàn hậu tố sở hữu '-ī' của 'maṇḍalī' theo cấu trúc TM dn32:4.2 ('có vành tròn vĩ đại').",
+      "before": "mặt trời chói lọi, đĩa tròn uy lực mãnh liệt;",
+      "after": "vị chiếu sáng rực rỡ, có vầng tròn đầy oai quang mãnh liệt;"
+    },
+    {
+      "id": "R1-04",
+      "seg_id": "sn2.9:2.1",
+      "affected_segs": [
+        "sn2.9:2.1"
+      ],
+      "severity": "LOW",
+      "category": "register_and_phrasing",
+      "pali_evidence": "“Namo te buddha vīratthu,",
+      "issue": "Cụm `thưa Đức Phật` mang hơi hướng hội thoại thường nhật, hơi lệch âm điệu trang nghiêm của bài kệ quy kính mở đầu; ngoài ra `atthu` (trong `vīratthu` = `vīra + atthu`) mang sắc thái cầu chúc ('nguyện/xin') chưa thể hiện nhẹ. Cần đồng bộ với `sn2.10:2.1`.",
+      "decision": "ACCEPTED",
+      "rationale": "Bỏ chữ 'thưa' hơi thiên hội thoại thường nhật và thêm 'Xin' để phản ánh nhẹ thức mệnh lệnh cầu chúc 'atthu' ('namo ... atthu'), giữ nguyên 'Đức Phật' (gốc 'buddha') và 'bậc Anh hùng' ('vīra'). Đồng bộ tuyệt đối với sn2.10:2.1 (R1-05).",
+      "before": "“Đảnh lễ Ngài, thưa Đức Phật, bậc Anh hùng,",
+      "after": "“Xin đảnh lễ Ngài, Đức Phật, bậc Anh hùng,"
+    },
+    {
+      "id": "R1-05",
+      "seg_id": "sn2.10:2.1",
+      "affected_segs": [
+        "sn2.10:2.1"
+      ],
+      "severity": "LOW",
+      "category": "symmetry_and_register",
+      "pali_evidence": "“Namo te buddha vīratthu,",
+      "issue": "Lặp lại đối xứng nhận xét văn phong từ `sn2.9:2.1`: `thưa Đức Phật` hơi thiên về lời thoại đời thường trong kệ quy kính, và sắc thái cầu chúc của `atthu` (trong `vīratthu`) chưa được giữ nhẹ.",
+      "decision": "ACCEPTED",
+      "rationale": "Đồng bộ tuyệt đối với phán quyết R1-04 tại sn2.9:2.1 nhằm bảo toàn cấu trúc đối xứng toàn phần của bài kệ quy kính mở đầu hai kinh.",
+      "before": "“Đảnh lễ Ngài, thưa Đức Phật, bậc Anh hùng,",
+      "after": "“Xin đảnh lễ Ngài, Đức Phật, bậc Anh hùng,"
+    },
+    {
+      "id": "R1-06",
+      "seg_id": "sn2.9:3.1",
+      "affected_segs": [
+        "sn2.9:3.1"
+      ],
+      "severity": "LOW",
+      "category": "register_and_phrasing",
+      "pali_evidence": "Atha kho bhagavā candimaṁ devaputtaṁ ārabbha rāhuṁ asurindaṁ gāthāya ajjhabhāsi:",
+      "issue": "Cụm `liên quan đến` dịch `ārabbha` mang âm hưởng hành chính/báo chí hiện đại, hơi lệch văn phong kinh điển Nikāya. (Số ít `bài kệ` tương ứng đúng `gāthāya`; lưu ý sửa đồng bộ `sn2.10:3.1`.)",
+      "decision": "MODIFIED",
+      "rationale": "Ghi nhận TM dn16_b03 (dn16:2.24.7, 2.25.5, 2.25.8) từng dùng 'liên quan đến' cho 'ārabbha', song trong bối cảnh tự sự kịch tính SN 2.9–2.10 cụm 'nhân vì' tự nhiên và cổ kính hơn hẳn cả 'liên quan đến' lẫn 'đề cập đến'. Không thêm 'một' trước 'bài kệ' để giữ nhịp đồng nhất với sn2.9:5.2 và sn2.10:6.2 ('dùng bài kệ'), đồng thời giữ rõ đối lập số ít 'bài kệ' (gāthāya) ↔ số nhiều 'những bài kệ' (gāthāhi) với sn2.10:3.1.",
+      "before": "Rồi Thế Tôn, liên quan đến Thiên tử Candima, đã dùng bài kệ nói với chúa A-tu-la Rāhu:",
+      "after": "Rồi Thế Tôn, nhân vì Thiên tử Candima, đã dùng bài kệ nói với chúa A-tu-la Rāhu:"
+    },
+    {
+      "id": "R1-07",
+      "seg_id": "sn2.10:3.1",
+      "affected_segs": [
+        "sn2.10:3.1"
+      ],
+      "severity": "LOW",
+      "category": "symmetry_and_register",
+      "pali_evidence": "Atha kho bhagavā sūriyaṁ devaputtaṁ ārabbha rāhuṁ asurindaṁ gāthāhi ajjhabhāsi:",
+      "issue": "Lặp lại đối xứng nhận xét từ `sn2.9:3.1`: cụm `liên quan đến` (`ārabbha`) hơi mang âm hưởng hành chính. (Số nhiều `những bài kệ` tương ứng chính xác `gāthāhi` — đạt.)",
+      "decision": "MODIFIED",
+      "rationale": "Đồng bộ tuyệt đối với phán quyết R1-06 tại sn2.9:3.1: thay 'liên quan đến' bằng 'nhân vì' (thay vì 'đề cập đến'), và bảo toàn số nhiều 'những bài kệ' tương ứng chính xác cách cụ 'gāthāhi' cho hai bài kệ 4.1–4.4 và 5.1–5.4.",
+      "before": "Rồi Thế Tôn, liên quan đến Thiên tử Sūriya, đã dùng những bài kệ nói với chúa A-tu-la Rāhu:",
+      "after": "Rồi Thế Tôn, nhân vì Thiên tử Sūriya, đã dùng những bài kệ nói với chúa A-tu-la Rāhu:"
+    },
+    {
+      "id": "R1-08",
+      "seg_id": "sn2.9:4.4",
+      "affected_segs": [
+        "sn2.9:4.4"
+      ],
+      "severity": "LOW",
+      "category": "plural_precision",
+      "pali_evidence": "buddhā lokānukampakā”ti.",
+      "issue": "Cả `buddhā` và `lokānukampakā` đều ở số nhiều; dù `chư Phật` đã biểu thị số nhiều, dùng `là bậc` nghe hơi thiên về số ít. Đồng bộ với `sn2.10:4.4`.",
+      "decision": "ACCEPTED",
+      "rationale": "Thêm 'những' trước 'bậc' để tương xứng hoàn toàn số nhiều của chủ ngữ 'buddhā' và vị ngữ 'lokānukampakā'. Giữ dấu đóng ngoặc kép '”' vì SN 2.9 kết thúc lời kệ của Thế Tôn tại 4.4.",
+      "before": "chư Phật là bậc thương xót thế gian.”",
+      "after": "chư Phật là những bậc thương xót thế gian.”"
+    },
+    {
+      "id": "R1-09",
+      "seg_id": "sn2.10:4.4",
+      "affected_segs": [
+        "sn2.10:4.4"
+      ],
+      "severity": "LOW",
+      "category": "symmetry_and_plural_precision",
+      "pali_evidence": "buddhā lokānukampakā.",
+      "issue": "Lặp lại đối xứng từ `sn2.9:4.4`: `lokānukampakā` là số nhiều, có thể dùng `những bậc`/`các bậc` cho khớp số với `chư Phật`.",
+      "decision": "ACCEPTED",
+      "rationale": "Đồng bộ tuyệt đối với phán quyết R1-08 tại sn2.9:4.4 ('những bậc'); không đóng ngoặc kép tại đây vì lời kệ Thế Tôn trong SN 2.10 còn tiếp diễn sang khổ 5.1–5.4.",
+      "before": "chư Phật là bậc thương xót thế gian.",
+      "after": "chư Phật là những bậc thương xót thế gian."
+    },
+    {
+      "id": "R1-10",
+      "seg_id": "sn2.9:6.2",
+      "affected_segs": [
+        "sn2.9:6.2",
+        "sn2.9:6.3"
+      ],
+      "severity": "LOW",
+      "category": "punctuation",
+      "pali_evidence": "rāhu candaṁ pamuñcasi; / Saṁviggarūpo āgamma,",
+      "issue": "Cặp dòng `sn2.9:6.1–6.2` là một câu hỏi trực tiếp (`Kiṁ nu ... pamuñcasi`) nhưng kết bằng dấu `;` theo MS Pāli, trong khi câu hỏi song song `6.3–6.4` đã Việt hóa bằng dấu `?`, gây bất nhất dấu câu. (Ghi chú rõ ràng thêm: giữ `Canda` tại đây và `sn2.9:4.3` là trung thành tuyệt đối với biến thể `candaṁ` trong Pāli, khác `Candima` ở `4.2`/`7.4`, không phải lỗi sai; nếu cần hỗ trợ độc giả có thể chú thích `Canda` là tên rút gọn của `Candima`.)",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận đổi ';' thành '?' tại sn2.9:6.2 khớp tiền lệ sn2.3:2.2–2.3 trong sn2_b01_final.json (hai vế hỏi song song đều kết thúc bằng '?'), đồng thời hiệu đính kéo theo (cascade) viết hoa đầu dòng 'đến' → 'Đến' tại sn2.9:6.3 ngay sau dấu '?'. Bảo lưu nguyên dạng 'Canda' cho MS 'candaṁ' ở sn2.9:4.3 và sn2.9:6.2.",
+      "before": "sn2.9:6.2: này Rāhu, ngươi thả Canda ra; | sn2.9:6.3: đến đây với dáng vẻ kinh hãi,",
+      "after": "sn2.9:6.2: này Rāhu, ngươi thả Canda ra? | sn2.9:6.3: Đến đây với dáng vẻ kinh hãi,"
+    },
+    {
+      "id": "R1-11",
+      "seg_id": "sn2.10:7.2",
+      "affected_segs": [
+        "sn2.10:7.2",
+        "sn2.10:7.3"
+      ],
+      "severity": "LOW",
+      "category": "symmetry_and_punctuation",
+      "pali_evidence": "rāhu sūriyaṁ pamuñcasi; / Saṁviggarūpo āgamma,",
+      "issue": "Lặp lại đối xứng từ `sn2.9:6.2`: câu hỏi `sn2.10:7.1–7.2` (`Kiṁ nu ... pamuñcasi`) kết bằng dấu `;` trong khi câu hỏi song song `7.3–7.4` kết bằng dấu `?`.",
+      "decision": "MODIFIED",
+      "rationale": "Đồng bộ tuyệt đối với phán quyết R1-10 tại sn2.9:6.2–6.3: đổi ';' thành '?' tại sn2.10:7.2 và viết hoa đầu dòng 'đến' → 'Đến' tại sn2.10:7.3 ngay sau dấu '?'.",
+      "before": "sn2.10:7.2: này Rāhu, ngươi thả Sūriya ra; | sn2.10:7.3: đến đây với dáng vẻ kinh hãi,",
+      "after": "sn2.10:7.2: này Rāhu, ngươi thả Sūriya ra? | sn2.10:7.3: Đến đây với dáng vẻ kinh hãi,"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "sn2.9:0.3 / sn2.10:0.3",
+      "topic": "Bảo lưu dị danh MS 'Candima'/'Canda' và trường âm 'Sūriya'",
+      "note": "Trong SN 2.9, nguyên bản MS dùng song song 'candimā'/'candimaṁ' (tại 1.2, 1.3, 4.2, 5.1, 7.4 → 'Candima') và dạng rút gọn thi ca 'candaṁ' (tại 4.3, 6.2 → 'Canda'); bản dịch bảo lưu tuyệt đối phân biệt này. Trong SN 2.10, thống nhất dấu trường âm MS 'Sūriya' toàn bài, hiệu đính triệt để lỗi thiếu dấu 'Suriya' trong HTMC."
+    },
+    {
+      "seg_id": "sn2.9:1.1 / sn2.10:1.1",
+      "topic": "Khôi phục duyên khởi 'Sāvatthinidānaṁ.' và đồng bộ khóa thuật ngữ",
+      "note": "Khôi phục câu 'Sāvatthinidānaṁ.' bị HTMC lược mất ở sn2.10:1.1 và đồng bộ 'Nhân duyên tại Xá-vệ.' với sn2_b01. Tại 1.3 của cả hai kinh, khóa 'bhagavantaṁ' = 'Thế Tôn' và 'anussaramāno' (căn anussati) = 'tùy niệm', tách bạch tuyệt đối với 'manasikāra' = 'tác ý'."
+    },
+    {
+      "seg_id": "sn2.9:2.1–2.4 / sn2.10:2.1–2.4",
+      "topic": "Cú pháp 'vīratthu', 'sambādha' và hình thái kéo dài 'bhavā”ti'",
+      "note": "'vīratthu' = 'vīra' (bậc Anh hùng) + 'atthu' (mệnh lệnh/cầu chúc ngôi 3 số ít của √as); đổi 'thưa Đức Phật' thành 'Xin đảnh lễ Ngài, Đức Phật, bậc Anh hùng,' vừa trang nghiêm vừa phản ánh sắc thái 'atthu'. Giữ 'cảnh chật hẹp ngặt nghèo' cho 'sambādha' (liên thông sn2.7 'chốn chật hẹp'), loại bỏ từ thêm 'muôn thuở' của HTMC, và dịch đúng 'bhavā”ti' = mệnh lệnh 'bhava' kéo dài trường âm thi ca ('hãy là')."
+    },
+    {
+      "seg_id": "sn2.9:3.1 / sn2.10:3.1",
+      "topic": "Dịch 'ārabbha' và phân biệt số ít/số nhiều 'gāthāya' ↔ 'gāthāhi'",
+      "note": "Sửa lỗi đánh máy 'bài lệ' trong HTMC sn2.9:3.1 và giữ rạch ròi 'bài kệ' ('gāthāya', 1 bài kệ ở SN 2.9: 4.1–4.4) ↔ 'những bài kệ' ('gāthāhi', 2 bài kệ ở SN 2.10: 4.1–4.4 và 5.1–5.4). Dù TM dn16_b03 có tiền lệ 'liên quan đến' cho 'ārabbha', phán quyết T2 chọn 'nhân vì' tự nhiên và đúng giọng tự sự Nikāya hơn trong bối cảnh hai vị Thiên tử vừa cầu cứu."
+    },
+    {
+      "seg_id": "sn2.9:4.1–4.4 / sn2.10:4.1–4.4",
+      "topic": "Khóa thuật ngữ 'A-la-hán', đồng nhất 'saraṇaṁ' và số nhiều 'lokānukampakā'",
+      "note": "Chuẩn hóa gạch nối 'bậc A-la-hán' (sửa 'La-hán' ở HTMC), giữ đúng thứ tự dòng MS (Sujato đảo 4.3↔4.4), bỏ liên từ thêm 'Vì' ở 4.4, đồng nhất căn 'saraṇaṁ' ('nơi nương tựa' ở 2.4 ↔ 'đến nương tựa' ở 4.2), và chỉnh 'những bậc thương xót thế gian' cho khớp số nhiều 'buddhā lokānukampakā'. Đóng ngoặc kép tại sn2.9:4.4 nhưng giữ mở tại sn2.10:4.4 đến tận 5.4."
+    },
+    {
+      "seg_id": "sn2.10:5.1–5.4",
+      "topic": "Bài kệ độc nhất SN 2.10: trật tự câu, 'Verocano maṇḍalī uggatejo' và 'caram'",
+      "note": "Khôi phục trật tự MS 5.1→5.2→5.3→5.4 (HTMC đảo 5.3 lên đầu). Hiệu đính 5.2 thành 'vị chiếu sáng rực rỡ, có vầng tròn đầy oai quang mãnh liệt;' — giữ 'vị' liền mạch với 5.1/5.3, giữ hậu tố sở hữu '-ī' qua 'có vầng tròn' (đối chiếu TM dn32:4.2 'có vành tròn vĩ đại'), bỏ 'đĩa tròn' đời thường và diễn giải 'lò lửa cháy nóng' của HTMC. Ở 5.3, 'caram' (= 'carantaṁ' theo Spk) chỉ Sūriya đang đi giữa hư không; ở 5.4, 'pajaṁ mamaṁ' = 'con của Ta' (không phải 'bà con của Ta')."
+    },
+    {
+      "seg_id": "sn2.9:5.1–5.2 / sn2.10:6.1–6.2",
+      "topic": "Cộng hưởng từ nguyên giữa văn xuôi và kệ ('taramāna' và 'saṁvigga')",
+      "note": "Giữ cặp vọng âm song đối trong cả hai kinh: 'taramānarūpo' ('với dáng vẻ vội vã') ↔ 'santaramānova' ('như đang vội vã') và 'saṁviggo' ('lòng kinh hãi') ↔ 'saṁviggarūpo' ('với dáng vẻ kinh hãi'), chỉnh sắc thái 'hốt hoảng' của HTMC thành 'vội vã' chuẩn ngữ nghĩa √tar."
+    },
+    {
+      "seg_id": "sn2.9:6.1–6.4 / sn2.10:7.1–7.4",
+      "topic": "Dấu hỏi kép song song và viết hoa đầu dòng sau '?'",
+      "note": "Cả hai vế câu hỏi trực tiếp ('Kiṁ nu ... pamuñcasi' và 'kiṁ nu bhītova tiṭṭhasī') được kết bằng dấu '?' khớp tiền lệ sn2.3:2.2–2.3 (sn2_b01_final.json), kèm viết hoa chữ 'Đến' đầu dòng kế tiếp (sn2.9:6.3 và sn2.10:7.3). Bảo toàn thì hiện tại 'ngươi thả ... ra' theo MS 'pamuñcasi'."
+    },
+    {
+      "seg_id": "sn2.9:7.1–7.4 / sn2.10:8.1–8.4",
+      "topic": "Số học 'sattadhā', đại từ 'me' và cấu trúc bị động 'Buddhagāthābhigītomhi'",
+      "note": "Kiểm chứng 'sattadhā' = 'làm bảy mảnh', hai phủ định 'na' ('chẳng') và 'no ce' ('nếu ta không'), và đại từ 'me' ('đầu ta', đối đáp 'ngươi'–'ta' giữa Vepacitti và Rāhu). Sửa cốt lõi dòng 7.3/8.3 thành mệnh đề độc lập bị động 'lời kệ của Đức Phật đã được xướng tụng lên ta,' để giải quyết cả mệnh đề phụ treo 'bởi...' sau dấu ';' lẫn nghĩa bị động của 'abhigīto' (abhi + √gā, tránh diễn giải quá đà kiểu ma thuật/bùa chú)."
+    },
+    {
+      "seg_id": "sn2.10:8.5–9.4",
+      "topic": "Khôi phục kết Phẩm 1 và kiểm toán phép đếm kệ Uddāna",
+      "note": "Khôi phục 6 phân đoạn bị cả HTMC lẫn Sujato bỏ trống: 'Phẩm thứ nhất.' (khớp iti37:5.3), 'Kệ tóm tắt phẩm này:' (khớp sn1.50:14.0), và 4 dòng kệ Uddāna. Kiểm toán số học chính xác: 2 (dve Kassapā) + 6 (Māgha, Māgadha, Dāmali, Kāmada, Pañcālacaṇḍa, Tāyana) + 2 (Candima, Sūriya) = 10 kinh (dasa), đồng bộ 100% dấu phụ MS với lô sn2_b01."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "sn2.9:2.1",
+      "t1_rendering": "“Đảnh lễ Ngài, thưa Đức Phật, bậc Anh hùng,",
+      "final_rendering": "“Xin đảnh lễ Ngài, Đức Phật, bậc Anh hùng,",
+      "reason": "R1-04/R1-05 (ACCEPTED): bỏ 'thưa' và thêm 'Xin' thể hiện sắc thái cầu chúc 'atthu', đồng bộ sn2.9:2.1 ↔ sn2.10:2.1."
+    },
+    {
+      "seg_id": "sn2.9:3.1",
+      "t1_rendering": "Rồi Thế Tôn, liên quan đến Thiên tử Candima, đã dùng bài kệ nói với chúa A-tu-la Rāhu:",
+      "final_rendering": "Rồi Thế Tôn, nhân vì Thiên tử Candima, đã dùng bài kệ nói với chúa A-tu-la Rāhu:",
+      "reason": "R1-06/R1-07 (MODIFIED): thay 'liên quan đến' bằng 'nhân vì' hợp giọng tự sự kinh điển hơn; giữ phân biệt 'bài kệ' (gāthāya) ↔ 'những bài kệ' (gāthāhi) đồng bộ sn2.10:3.1."
+    },
+    {
+      "seg_id": "sn2.9:4.4",
+      "t1_rendering": "chư Phật là bậc thương xót thế gian.”",
+      "final_rendering": "chư Phật là những bậc thương xót thế gian.”",
+      "reason": "R1-08/R1-09 (ACCEPTED): thêm 'những' cho khớp số nhiều 'buddhā lokānukampakā', đồng bộ sn2.9:4.4 ↔ sn2.10:4.4."
+    },
+    {
+      "seg_id": "sn2.10:5.2",
+      "t1_rendering": "mặt trời chói lọi, đĩa tròn uy lực mãnh liệt;",
+      "final_rendering": "vị chiếu sáng rực rỡ, có vầng tròn đầy oai quang mãnh liệt;",
+      "reason": "R1-03 (MODIFIED): bỏ 'đĩa tròn' đời thường và 'uy lực' trừu tượng; dùng 'vị' khớp 5.1/5.3 và 'có vầng tròn' giữ hậu tố sở hữu '-ī' (đối chiếu dn32:4.2)."
+    },
+    {
+      "seg_id": "sn2.9:6.2",
+      "t1_rendering": "sn2.9:6.2: này Rāhu, ngươi thả Canda ra; | sn2.9:6.3: đến đây với dáng vẻ kinh hãi,",
+      "final_rendering": "sn2.9:6.2: này Rāhu, ngươi thả Canda ra? | sn2.9:6.3: Đến đây với dáng vẻ kinh hãi,",
+      "reason": "R1-10/R1-11 (MODIFIED): đổi ';' thành '?' khớp tiền lệ sn2.3:2.2–2.3 và viết hoa 'Đến' đầu dòng sau '?', đồng bộ sn2.10:7.2–7.3."
+    },
+    {
+      "seg_id": "sn2.9:7.3",
+      "t1_rendering": "bởi lời kệ của Đức Phật đã xướng tụng lên ta,",
+      "final_rendering": "lời kệ của Đức Phật đã được xướng tụng lên ta,",
+      "reason": "R1-01/R1-02 (ACCEPTED): bỏ 'bởi' tránh mệnh đề treo sau ';' và thêm 'được' làm rõ thể bị động 'abhigīto', đồng bộ sn2.9:7.3 ↔ sn2.10:8.3."
+    }
+  ]
+}

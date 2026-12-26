@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iti 105 — Kinh Khát Ái Sinh Khởi (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Iti 105 · Kinh Khát Ái Sinh Khởi</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti104_Song_Ngu_Pali_Viet.html">&larr; Iti 104</a> · <a class="nav-link" href="iti106_Song_Ngu_Pali_Viet.html">Iti 106 &rarr;</a></div>
+    <h1 class="doc-title">Iti 105 — Kinh Khát Ái Sinh Khởi</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Taṇhuppādasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Phật Thuyết Như Vậy (Itivuttaka) — Chương Bốn Pháp (Catukkanipāta) — Phẩm Bà-la-môn Pháp Thí (Brāhmaṇadhammayāgavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 24 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-iti105:0.1"><div class="vi-line"><span class="seg-id">iti105:0.1</span> Kinh Phật Thuyết Như Vậy 105</div><div class="pali-line">Itivuttaka 105</div></div><div class="seg seg-para" id="seg-iti105:0.2"><div class="vi-line"><span class="seg-id">iti105:0.2</span> Chương Bốn Pháp</div><div class="pali-line">Catukkanipāta</div></div><div class="seg seg-para" id="seg-iti105:0.3"><div class="vi-line"><span class="seg-id">iti105:0.3</span> Phẩm Bà-la-môn Pháp Thí</div><div class="pali-line">Brāhmaṇadhammayāgavagga</div></div><div class="seg seg-h1" id="seg-iti105:0.4"><div class="vi-line"><span class="seg-id">iti105:0.4</span> Kinh Khát Ái Sinh Khởi</div><div class="pali-line">Taṇhuppādasutta</div></div><div class="seg seg-para" id="seg-iti105:1.1"><div class="vi-line"><span class="seg-id">iti105:1.1</span> Điều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, tôi đã nghe như vậy:</div><div class="pali-line">Vuttañhetaṁ bhagavatā vuttamarahatāti me sutaṁ:</div></div><div class="seg seg-para" id="seg-iti105:2.1"><div class="vi-line"><span class="seg-id">iti105:2.1</span> “Này các Tỷ-kheo, có bốn nguồn sinh khởi khát ái này, ở đó khát ái khi sinh khởi thì khởi lên nơi vị Tỷ-kheo.</div><div class="pali-line">“Cattārome, bhikkhave, taṇhuppādā, yattha bhikkhuno taṇhā uppajjamānā uppajjati.</div><div class="phil-note"><strong>Ngữ văn học (iti105:2.1):</strong> Cấu trúc lặp căn từ (figura etymologica) “taṇhā uppajjamānā uppajjati” (iti105:2.1, 2.3–2.7) biểu thị sắc thái nhấn mạnh “khát ái khi sinh khởi thì khởi lên”, đi cùng sở hữu/tặng cách bhikkhuno (“nơi vị Tỷ-kheo”, không dùng “cho” dễ gợi sắc thái lợi ích). Pháp thứ tư itibhavābhavahetu (2.6) được dịch nhất quán là “vì nhân sinh hữu thế này hay thế khác”, tương ứng chặt chẽ với hợp từ itthabhāvaññathābhāvaṁ (“Sinh hữu thế này rồi thế khác”) ở câu kệ 3.3.</div></div><div class="seg seg-para" id="seg-iti105:2.2"><div class="vi-line"><span class="seg-id">iti105:2.2</span> Thế nào là bốn?</div><div class="pali-line">Katame cattāro?</div></div><div class="seg seg-para" id="seg-iti105:2.3"><div class="vi-line"><span class="seg-id">iti105:2.3</span> Này các Tỷ-kheo, hoặc vì nhân y phục mà khát ái khi sinh khởi thì khởi lên nơi vị Tỷ-kheo;</div><div class="pali-line">Cīvarahetu vā, bhikkhave, bhikkhuno taṇhā uppajjamānā uppajjati;</div></div><div class="seg seg-para" id="seg-iti105:2.4"><div class="vi-line"><span class="seg-id">iti105:2.4</span> hoặc vì nhân đồ ăn khất thực, này các Tỷ-kheo, mà khát ái khi sinh khởi thì khởi lên nơi vị Tỷ-kheo;</div><div class="pali-line">piṇḍapātahetu vā, bhikkhave, bhikkhuno taṇhā uppajjamānā uppajjati;</div></div><div class="seg seg-para" id="seg-iti105:2.5"><div class="vi-line"><span class="seg-id">iti105:2.5</span> hoặc vì nhân chỗ nằm ngồi, này các Tỷ-kheo, mà khát ái khi sinh khởi thì khởi lên nơi vị Tỷ-kheo;</div><div class="pali-line">senāsanahetu vā, bhikkhave, bhikkhuno taṇhā uppajjamānā uppajjati;</div></div><div class="seg seg-para" id="seg-iti105:2.6"><div class="vi-line"><span class="seg-id">iti105:2.6</span> hoặc vì nhân sinh hữu thế này hay thế khác, này các Tỷ-kheo, mà khát ái khi sinh khởi thì khởi lên nơi vị Tỷ-kheo.</div><div class="pali-line">itibhavābhavahetu vā, bhikkhave, bhikkhuno taṇhā uppajjamānā uppajjati.</div><div class="diff-note"><strong>Đối chiếu (iti105:2.6):</strong> Đối chiếu HT. Thích Minh Châu: Do nhân sanh hữu, không sanh hữu, này các Tỷ-kheo, ái sanh khởi cho Tỷ-kheo. — Dịch sát &#x27;itibhavābhavahetu&#x27; (&#x27;sinh hữu thế này hay thế khác&#x27;), giữ chuẩn cụm lặp căn từ &#x27;uppajjamānā uppajjati&#x27; và giới từ sở hữu &#x27;nơi vị Tỷ-kheo&#x27; (bhikkhuno) đồng bộ toàn bài.</div></div><div class="seg seg-para" id="seg-iti105:2.7"><div class="vi-line"><span class="seg-id">iti105:2.7</span> Này các Tỷ-kheo, đó là bốn nguồn sinh khởi khát ái, ở đó khát ái khi sinh khởi thì khởi lên nơi vị Tỷ-kheo.”</div><div class="pali-line">Ime kho, bhikkhave, cattāro taṇhuppādā yattha bhikkhuno taṇhā uppajjamānā uppajjatī”ti.</div></div><div class="seg seg-para" id="seg-iti105:2.8"><div class="vi-line"><span class="seg-id">iti105:2.8</span> Thế Tôn đã nói lên ý nghĩa này.</div><div class="pali-line">Etamatthaṁ bhagavā avoca.</div></div><div class="seg seg-para" id="seg-iti105:2.9"><div class="vi-line"><span class="seg-id">iti105:2.9</span> Tại đây, điều này được nói đến như sau:</div><div class="pali-line">Tatthetaṁ iti vuccati:</div></div><div class="seg seg-verse" id="seg-iti105:3.1"><div class="vi-line"><span class="seg-id">iti105:3.1</span> “Con người có khát ái làm bạn,</div><div class="pali-line">“Taṇhādutiyo puriso,</div></div><div class="seg seg-verse" id="seg-iti105:3.2"><div class="vi-line"><span class="seg-id">iti105:3.2</span> Lưu chuyển suốt chặng đường dài lâu;</div><div class="pali-line">dīghamaddhāna saṁsaraṁ;</div></div><div class="seg seg-verse" id="seg-iti105:3.3"><div class="vi-line"><span class="seg-id">iti105:3.3</span> Sinh hữu thế này rồi thế khác,</div><div class="pali-line">Itthabhāvaññathābhāvaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti105:3.4"><div class="vi-line"><span class="seg-id">iti105:3.4</span> Chẳng thể vượt thoát vòng luân hồi.</div><div class="pali-line">saṁsaraṁ nātivattati.</div></div><div class="seg seg-verse" id="seg-iti105:4.1"><div class="vi-line"><span class="seg-id">iti105:4.1</span> Biết rõ sự nguy hại này rồi,</div><div class="pali-line">Etamādīnavaṁ ñatvā,</div></div><div class="seg seg-verse" id="seg-iti105:4.2"><div class="vi-line"><span class="seg-id">iti105:4.2</span> Rằng khát ái là nguồn sinh khổ;</div><div class="pali-line">taṇhaṁ dukkhassa sambhavaṁ;</div></div><div class="seg seg-verse" id="seg-iti105:4.3"><div class="vi-line"><span class="seg-id">iti105:4.3</span> Lìa bỏ khát ái, không chấp thủ,</div><div class="pali-line">Vītataṇho anādāno,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti105:4.4"><div class="vi-line"><span class="seg-id">iti105:4.4</span> Tỷ-kheo nên chánh niệm du hành.”</div><div class="pali-line">sato bhikkhu paribbaje”ti.</div><div class="phil-note"><strong>Ngữ văn học (iti105:4.4):</strong> Tại iti105:4.4 (“Vītataṇho anādāno, sato bhikkhu paribbaje”ti), động từ paribbaje là khả năng cách (optative) ngôi 3 số ít của paribbajati, mang sắc thái sách tấn đạo đức (“Tỷ-kheo nên chánh niệm du hành”). Cần đặc biệt cảnh giác lỗi tra cứu tự động trong dict_lookup.json (gán nhầm paribbaje vào quá khứ bất định paribbaji = “wondered about”), vốn dễ làm mất hoàn toàn sắc thái khuyên răn đặc trưng của kệ kết kinh Nikāya.</div><div class="diff-note"><strong>Đối chiếu (iti105:4.4):</strong> Đối chiếu HT. Thích Minh Châu: Chánh niệm vị Tỷ-kheo, / Du hành trong thế giới. — Thể hiện đúng khả năng cách sách tấn ngôi 3 số ít &#x27;paribbaje&#x27; (&#x27;nên du hành&#x27;) và bỏ cụm &#x27;trong thế giới&#x27; thêm ngoài nguyên bản Pāli.</div></div><div class="seg seg-para" id="seg-iti105:5.1"><div class="vi-line"><span class="seg-id">iti105:5.1</span> Ý nghĩa này cũng được Thế Tôn nói đến, tôi đã nghe như vậy.</div><div class="pali-line">Ayampi attho vutto bhagavatā, iti me sutanti.</div></div><div class="seg seg-para" id="seg-iti105:5.2"><div class="vi-line"><span class="seg-id">iti105:5.2</span> Bài thứ sáu.</div><div class="pali-line">Chaṭṭhaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti104_Song_Ngu_Pali_Viet.html">&larr; Iti 104</a> · <a class="nav-link" href="iti106_Song_Ngu_Pali_Viet.html">Iti 106 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>Kinh 105. Phật Thuyết Như Vậy (105) — Taṇhuppādasutta</h2><p>- **Mã kinh:** `ITI 105` (*Taṇhuppādasutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Phật Thuyết Như Vậy (Itivuttaka)<br>- **Phẩm / Chương:** Chương Bốn - Bốn Pháp · Phẩm I<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [ITI 105 — *Taṇhuppādasutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/04_Kinh_Phat_Thuyet_Nhu_Vay_iti/iti105_Tanhuppadasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/iti105](https://suttacentral.net/iti105)</p><p>---</p><p>Này các Tỷ-kheo, có bốn sự sanh khởi này của ái, ở đây ái sanh khởi lên cho Tỷ-kheo. Thế nào là bốn? Do nhân y áo, này các Tỷ-kheo, ái sanh khởi cho Tỷ-kheo. Do nhân đồ ăn khất thực, này các Tỷ-kheo, ái khởi sanh cho Tỷ-kheo. Do nhân sàng tọa, này các Tỷ-kheo, ái khởi sanh cho Tỷ-kheo. Do nhân sanh hữu, không sanh hữu, này các Tỷ-kheo, ái sanh khởi cho Tỷ-kheo. Này các Tỷ-kheo, có bốn sự sanh khởi này của ái. Ở đây, ái sanh khởi lên cho Tỷ-kheo.</p><p>&gt; Người có ái làm bạn,<br>&gt; Bị luân hồi dài dài,<br>&gt; Nó không vượt luân hồi,<br>&gt; Ðời này qua đời khác.<br>&gt; Do biết nguy hại vậy,<br>&gt; Ái tác thành ra khổ,<br>&gt; Không còn có khát ái,<br>&gt; Không còn có chấp trước,<br>&gt; Vị Tỷ-kheo chánh niệm<br>&gt; Du hành khắp đó đây.</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb14-ptnv3.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb14-ptnv3.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

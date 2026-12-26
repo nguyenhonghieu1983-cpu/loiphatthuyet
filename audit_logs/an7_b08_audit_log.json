@@ -1,0 +1,192 @@
+{
+  "batch_id": "an7_b08",
+  "phase": "phase5_14",
+  "role": "T2",
+  "uids": [
+    "an7.42",
+    "an7.43"
+  ],
+  "sutta_range": "an7.42–an7.43",
+  "label": "AN 7.42–7.43 Kết trọn Phẩm 4 (Devatāvagga) (80 đoạn)",
+  "segment_count": 80,
+  "final_sha256": "2c3f7f6dfe6cc8d847670fbba6e4a941950c3831db14a493c610b371abcaa7c3",
+  "gate1_note": "gate1_report.json ghi nhận passed=true, hard_error_count=0, warning_count=0 trên 80 phân đoạn T1 (sha256=d701613decdc6d3552a7bb81f9acbd5b2f3287550d6818838e98d78244fc5ecc).",
+  "gate1_warnings_adjudicated": [],
+  "gate2_note": "gate2_report.json ghi nhận passed=true, hard_error_count=0, warning_count=0 trên 80 phân đoạn Final (sha256=2c3f7f6dfe6cc8d847670fbba6e4a941950c3831db14a493c610b371abcaa7c3).",
+  "r1_total_findings": 14,
+  "decision_counts": {
+    "ACCEPTED": 6,
+    "MODIFIED": 3,
+    "REJECTED": 5
+  },
+  "edited_segments_count": 7,
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "seg_id": "an7.43:5.5",
+      "severity": "MEDIUM",
+      "category": "omission",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn. Nguyên bản Mahāsaṅgīti tại an7.43:5.5 ghi đầy đủ 'etassa bhāsitassa atthaṁ' (khác với an7.42:3.11 chỉ có 'etassa atthaṁ'). Bản T1 bỏ sót 'bhāsitassa' do dịch theo khung an7.42:3.11. Khôi phục 'lời nói' để khớp 1–1 nguyên bản và thống nhất với an7.42:2.3 và an7.43:3.3.",
+      "applied_change": "an7.43:5.5: '‘Ta sẽ tìm hiểu rõ ý nghĩa điều này ngay nơi Thế Tôn.’' → '‘Ta sẽ tìm hiểu rõ ý nghĩa lời nói này ngay nơi Thế Tôn.’'."
+    },
+    {
+      "id": "R1-02",
+      "seg_id": "an7.42:0.1",
+      "severity": "LOW",
+      "category": "heading_omission",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ thêm chỉ số '.42' vào tiêu đề bộ để bảo toàn chuẩn khóa cứng toàn dự án (đồng bộ an7_b03 R1-05, an7_b06 R1-01): khóa ':0.1' luôn ghi gọn 'Tăng Chi Bộ 7'.",
+      "applied_change": "Không sửa; giữ nguyên 'Tăng Chi Bộ 7' tại an7.42:0.1."
+    },
+    {
+      "id": "R1-03",
+      "seg_id": "an7.43:0.1",
+      "severity": "LOW",
+      "category": "heading_omission",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ thêm chỉ số '.43' vào tiêu đề bộ đồng bộ với R1-02: khóa ':0.1' luôn ghi gọn 'Tăng Chi Bộ 7'.",
+      "applied_change": "Không sửa; giữ nguyên 'Tăng Chi Bộ 7' tại an7.43:0.1."
+    },
+    {
+      "id": "R1-04",
+      "seg_id": "an7.42:0.3",
+      "severity": "LOW",
+      "category": "addition_title",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ rút bỏ 'Nền Tảng' để giữ nhất quán thuật ngữ khóa 'niddasa' = 'nền tảng viên mãn' từ an7.20:0.3 (khớp dn33:2.3.16, dn34:1.8.48), đồng bộ thân kinh an7.42:4.2/5.3/5.4 và kệ uddāna an7.43:8.4 ('duve niddasavatthunāti').",
+      "applied_change": "Không sửa; giữ nguyên 'Kinh Nền Tảng Viên Mãn Thứ Nhất' tại an7.42:0.3."
+    },
+    {
+      "id": "R1-05",
+      "seg_id": "an7.43:0.3",
+      "severity": "LOW",
+      "category": "addition_title",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ đồng bộ với R1-04 để bảo toàn thuật ngữ khóa 'niddasa' = 'nền tảng viên mãn' xuyên suốt AN 7 và cặp kinh an7.42–an7.43.",
+      "applied_change": "Không sửa; giữ nguyên 'Kinh Nền Tảng Viên Mãn Thứ Hai' tại an7.43:0.3."
+    },
+    {
+      "id": "R1-06",
+      "seg_id": "an7.42:3.1",
+      "severity": "LOW",
+      "category": "intra_batch_consistency",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận thống nhất công thức 'pattacīvaramādāya sāvatthiṁ piṇḍāya pāvisi(ṁ)' trong cả lô với an7.42:1.1 và an7.43:1.3 ('cầm bát và y' giữ đúng trật tự patta + cīvara, đồng thời bỏ chữ 'để' không cần thiết), tránh lệch 'mang theo y bát ... để khất thực' vốn sót từ tm_matches.",
+      "applied_change": "an7.42:3.1: '“Bạch Thế Tôn, ở đây vào buổi sáng, con đắp y, mang theo y bát, đi vào Xá-vệ để khất thực.' → '“Bạch Thế Tôn, ở đây vào buổi sáng, con đắp y, cầm bát và y, đi vào Xá-vệ khất thực.'."
+    },
+    {
+      "id": "R1-07",
+      "seg_id": "an7.43:4.1",
+      "severity": "LOW",
+      "category": "intra_batch_consistency",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận đồng bộ công thức 'pattacīvaramādāya kosambiṁ piṇḍāya pāvisiṁ' với an7.43:1.3, an7.42:1.1 và R1-06 (an7.42:3.1).",
+      "applied_change": "an7.43:4.1: '“Bạch Thế Tôn, ở đây vào buổi sáng, con đắp y, mang theo y bát, đi vào Kosambī để khất thực.' → '“Bạch Thế Tôn, ở đây vào buổi sáng, con đắp y, cầm bát và y, đi vào Kosambī khất thực.'."
+    },
+    {
+      "id": "R1-08",
+      "seg_id": "an7.43:1.4",
+      "severity": "LOW",
+      "category": "intra_batch_consistency",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận đồng bộ với câu song song an7.42:1.2 ('Atha kho āyasmato sāriputtassa etadahosi:') và khôi phục trọn nghĩa đại từ 'etad' ('ý nghĩ như sau:').",
+      "applied_change": "an7.43:1.4: 'Rồi Tôn giả Ānanda suy nghĩ:' → 'Rồi Tôn giả Ānanda khởi lên ý nghĩ như sau:'."
+    },
+    {
+      "id": "R1-09",
+      "seg_id": "an7.42:2.4",
+      "severity": "LOW",
+      "category": "tense_aspect",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận hiệu chỉnh thể hoàn tất của phân từ quá khứ 'piṇḍapātapaṭikkanto' (loại sắc thái đang diễn tiến 'khi đi khất thực trở về'), nhưng điều chỉnh sang tiền lệ chuẩn đã nghiệm thu tại an6.43:1.3 ('đã từ buổi khất thực trở về') để tránh lặp ba chữ 'sau' liền kề trong gợi ý của R1 ('sau khi ... , sau bữa ăn, đã trở về sau buổi khất thực').",
+      "applied_change": "an7.42:2.4: 'sau bữa ăn, khi đi khất thực trở về,' → 'sau bữa ăn, đã từ buổi khất thực trở về,'."
+    },
+    {
+      "id": "R1-10",
+      "seg_id": "an7.43:3.4",
+      "severity": "LOW",
+      "category": "tense_aspect",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận hiệu chỉnh thể hoàn tất của 'piṇḍapātapaṭikkanto' đồng bộ với R1-09 (an7.42:2.4) và tiền lệ an6.43:1.3.",
+      "applied_change": "an7.43:3.4: 'sau bữa ăn, khi đi khất thực trở về,' → 'sau bữa ăn, đã từ buổi khất thực trở về,'."
+    },
+    {
+      "id": "R1-11",
+      "seg_id": "an7.42:5.2",
+      "severity": "LOW",
+      "category": "terminology_precision",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ chỉnh sửa cục bộ tại an7.42:5.2 để bảo toàn tính nhất quán 100% nguyên văn trong cùng Tăng Chi Bộ 7 với bản đã nghiệm thu an7.20:1.9 (an7_b03_final.json) và dn34:1.8.55 ('việc thể nhập tri kiến'). Trong Pāli gốc không có tiền tố 'sammā-' (nên tránh chêm 'chánh' như dn33:2.3.23), cụm 'thông đạt kiến' gượng nghĩa tiếng Việt, và 'diṭṭhi' trong từ điển v1.1.0-LOCKED có strict_audit=false. Ghi nhận dị biệt dn33/dn34–an7 vào philological_notes để rà soát liên bộ khi cần.",
+      "applied_change": "Không sửa; giữ nguyên 'việc thể nhập tri kiến' ở cả hai chỗ trong an7.42:5.2 khớp an7.20:1.9 và dn34:1.8.55."
+    },
+    {
+      "id": "R1-12",
+      "seg_id": "an7.42:5.2",
+      "severity": "INFO",
+      "category": "minor_addition",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận ghi nhận học thuật sắc thái từ 'paṭisallāna' (độc cư, tĩnh cư; dn33:2.3.20 và dn34:1.8.52 dịch 'sống độc cư tĩnh lặng'). Không sửa văn bản để bảo toàn đối chiếu nguyên văn với an7.20:1.6 (an7_b03_final.json).",
+      "applied_change": "Không sửa văn bản; giữ nguyên 'sự độc cư thiền tịnh' và lưu chú thích ngữ văn."
+    },
+    {
+      "id": "R1-13",
+      "seg_id": "an7.42:4.2",
+      "severity": "INFO",
+      "category": "terminology_nuance",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận ghi nhận sắc thái từ nguyên 'niddasa' (ni- + dasa: vượt mốc mười hạ/mười pháp, thành tựu/đủ tư cách trưởng thành, liên hệ mốc 12/24/36/48 năm trong kinh) vào chú thích học thuật mà không đổi thuật ngữ khóa 'nền tảng viên mãn' của dự án (an7.20, dn33:2.3.16, dn34:1.8.48).",
+      "applied_change": "Không sửa văn bản; giữ nguyên 'nền tảng viên mãn' xuyên suốt an7.42–an7.43 và lưu chú thích ngữ văn."
+    },
+    {
+      "id": "R1-14",
+      "seg_id": "an7.43:8.1",
+      "severity": "INFO",
+      "category": "uddana_meter",
+      "decision": "MODIFIED",
+      "rationale": "Ghi nhận nhận xét về kệ uddāna (tổng 1+1+2+2+2+2+2 = 12 kinh, khớp Dvādasamaṁ). Giữ nguyên an7.43:8.1–8.3 để bảo toàn loại từ 'kinh' rõ nghĩa (như an7.20:2.1) và nguyên tên bài kinh trong Phẩm 4; riêng an7.43:8.4 lược liên từ 'và' không có trong 'duve niddasavatthunāti' để gọn nhịp (5/9/9/6 tiếng) và sát nguyên bản hơn.",
+      "applied_change": "an7.43:8.4: 'và hai kinh Nền Tảng Viên Mãn.' → 'hai kinh Nền Tảng Viên Mãn.' (giữ nguyên an7.43:8.1–8.3)."
+    }
+  ],
+  "philological_notes": [
+    "an7.42:0.1–0.3, an7.43:0.1–0.3 — Bảo toàn chuẩn tiêu đề dự án: ':0.1' = 'Tăng Chi Bộ 7' (bác bỏ thêm '.42'/'.43' tại R1-02, R1-03); ':0.2' = '4. Phẩm Chư Thiên'; ':0.3' = 'Kinh Nền Tảng Viên Mãn Thứ Nhất' / 'Thứ Hai' (bác bỏ rút gọn tại R1-04, R1-05 để giữ nhất quán thuật ngữ khóa 'niddasa' = 'nền tảng viên mãn' từ an7.20:0.3, dn33:2.3.16 và dn34:1.8.48).",
+    "an7.42:1.1, 3.1, an7.43:1.3, 4.1 — Đồng bộ 100% công thức 'pubbaṇhasamayaṁ nivāsetvā pattacīvaramādāya ... piṇḍāya pāvisi(ṁ)' thành 'vào buổi sáng, ... đắp y, cầm bát và y, đi vào Xá-vệ/Kosambī khất thực.' (R1-06, R1-07), giữ đúng trật tự từ ghép 'patta' (bát) + 'cīvara' (y) và chuẩn danh từ riêng 'Xá-lợi-phất', 'Xá-vệ', 'Ānanda', 'Kosambī' theo Hiến pháp v1.1.0-LOCKED.",
+    "an7.42:1.1 — Trung thực tuyệt đối với nguyên bản Mahāsaṅgīti mở đầu trực tiếp bằng 'Atha kho āyasmā sāriputto...', không thêm câu duyên khởi Xá-vệ/Kỳ Viên như bản tham khảo HT. Thích Minh Châu [TTC 1]; đồng thời bảo toàn dấu lược '…' theo '…pe…' tại an7.43:4.4.",
+    "an7.42:1.2, an7.43:1.4 — Đồng bộ câu dẫn tư duy 'Atha kho āyasmato ... etadahosi:' thành 'Rồi Tôn giả Xá-lợi-phất/Ānanda khởi lên ý nghĩ như sau:' (R1-08), phục hồi trọn nghĩa đại từ 'etad' và đảm bảo sự đối xứng tuyệt đối giữa hai bài kinh.",
+    "an7.42:2.3, 3.11, an7.43:3.3, 5.5 — Kiểm soát chặt dị biệt vi mô trong MS: an7.42:3.11 chỉ có 'etassa atthaṁ' ('ý nghĩa điều này'), còn an7.42:2.3, an7.43:3.3 và an7.43:5.5 đều có 'etassa bhāsitassa atthaṁ' ('ý nghĩa lời nói này'). Khắc phục dứt điểm lỗi MEDIUM R1-01 tại an7.43:5.5 bị sót 'bhāsitassa'.",
+    "an7.42:2.4, an7.43:3.4 — Chuyển cụm phân từ quá khứ 'piṇḍapātapaṭikkanto' từ 'khi đi khất thực trở về' sang 'đã từ buổi khất thực trở về' (R1-09, R1-10 MODIFIED), rõ thể hoàn tất, tránh lặp chữ 'sau' liền kề và đồng bộ tiền lệ an6.43:1.3.",
+    "an7.42:1.8, 3.8, 4.2, 5.4–5.6, an7.43:2.2, 5.2, 6.2, 7.4–7.6 — Lưu vết học thuật cho 'niddasa' (R1-13): từ nguyên 'ni- + dasa' hàm nghĩa vượt mốc mười năm / đủ tư cách bậc thành tựu (tương ứng các mốc 12, 24, 36, 48 năm đã kiểm khớp tuyệt đối). Giữ nhất quán 'nền tảng viên mãn' ('niddasavatthūni') và 'vị Tỷ-kheo viên mãn' ('niddaso bhikkhu'), đồng thời tách nghĩa 'paripuṇṇaṁ parisuddhaṁ' = 'trọn vẹn, thanh tịnh' và giữ nguyên cấu trúc ngoặc đơn không bao 'niddaso bhikkhū' ở an7.42:3.8, an7.43:5.2 đúng Bilara MS.",
+    "an7.42:5.2 — Giữ nguyên văn 7 nền tảng viên mãn từ an7.20:1.3–1.9 (an7_b03_final.json), đặc biệt 'avigatapemo' = 'vẫn không mất đi lòng yêu mến'. Ghi nhận dị giải đối chiếu liên bộ: 'paṭisallāna' (R1-12) mang nghĩa gốc độc cư, tĩnh cư ('sống độc cư tĩnh lặng' ở dn33:2.3.20, dn34:1.8.52); 'diṭṭhipaṭivedhe' (R1-11) giữ 'việc thể nhập tri kiến' khớp an7.20:1.9 và dn34:1.8.55 (dị biệt với dn33:2.3.23 'việc thể nhập chánh kiến', lưu vết để cân nhắc chuẩn hóa liên bộ về sau nếu cần).",
+    "an7.43:7.2, 7.7–8.4 — Giữ chuẩn 'saddho, hirīmā, ottappī, bahussuto, āraddhavīriyo, satimā, paññavā' = 'có lòng tin, có lòng tàm, có lòng quý, nghe nhiều, tinh cần tinh tấn, có niệm, có trí tuệ' (không chêm 'chánh' vào satimā). Bổ sung đầy đủ kệ tóm tắt Phẩm 4 (Tassuddānaṁ, 1+1+2+2+2+2+2 = 12 bài khớp Dvādasamaṁ), và lược 'và' dư ở an7.43:8.4 theo R1-14 (MODIFIED) để bám sát 'duve niddasavatthunāti'."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an7.42:0.1, an7.43:0.1",
+      "update": "Xác nhận giữ nguyên 'Tăng Chi Bộ 7' theo chuẩn tiêu đề bộ toàn dự án (R1-02, R1-03 REJECTED)."
+    },
+    {
+      "seg_id": "an7.42:0.3, an7.43:0.3, an7.42:4.2",
+      "update": "Giữ nguyên 'Kinh Nền Tảng Viên Mãn Thứ Nhất' / 'Thứ Hai' theo thuật ngữ khóa 'niddasa' = 'nền tảng viên mãn' từ an7.20:0.3, dn33:2.3.16, dn34:1.8.48 (R1-04, R1-05 REJECTED); lưu vết sắc thái từ nguyên 'niddasa' vào philological_notes (R1-13 ACCEPTED)."
+    },
+    {
+      "seg_id": "an7.42:3.1, an7.43:4.1, an7.43:1.4",
+      "update": "Đồng bộ công thức khất thực 'đắp y, cầm bát và y, đi vào Xá-vệ/Kosambī khất thực.' (R1-06, R1-07 ACCEPTED) và câu dẫn tư duy 'Rồi Tôn giả Ānanda khởi lên ý nghĩ như sau:' (R1-08 ACCEPTED)."
+    },
+    {
+      "seg_id": "an7.42:2.4, an7.43:3.4",
+      "update": "Chuyển 'piṇḍapātapaṭikkanto' → 'đã từ buổi khất thực trở về' theo thể hoàn tất và tiền lệ an6.43:1.3, tránh lặp 'sau' (R1-09, R1-10 MODIFIED)."
+    },
+    {
+      "seg_id": "an7.43:5.5",
+      "update": "Sửa lỗi MEDIUM sót 'bhāsitassa': 'ý nghĩa điều này' → 'ý nghĩa lời nói này' khớp MS 'etassa bhāsitassa atthaṁ' và đồng bộ an7.42:2.3, an7.43:3.3 (R1-01 ACCEPTED)."
+    },
+    {
+      "seg_id": "an7.42:5.2",
+      "update": "Giữ nguyên văn an7.20:1.3–1.9 ('việc thể nhập tri kiến' khớp dn34:1.8.55; bác bỏ sửa cục bộ R1-11) và ghi nhận chú thích 'paṭisallāna' (R1-12 ACCEPTED)."
+    },
+    {
+      "seg_id": "an7.43:8.4",
+      "update": "Lược 'và' dư trong câu cuối kệ uddāna: 'và hai kinh Nền Tảng Viên Mãn.' → 'hai kinh Nền Tảng Viên Mãn.' sát 'duve niddasavatthunāti', giữ nguyên 8.1–8.3 (R1-14 MODIFIED)."
+    }
+  ]
+}

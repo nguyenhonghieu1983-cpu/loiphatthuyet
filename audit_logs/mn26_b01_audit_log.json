@@ -1,0 +1,429 @@
+{
+  "batch_id": "mn26_b01",
+  "final_sha256": "d3ba55631657903d69c04cfda2db9ced327c8b0cb91d4093f4efb2764745a834",
+  "summary": {
+    "total_findings": 15,
+    "accepted": 10,
+    "modified": 2,
+    "rejected": 3,
+    "gate1_warnings_total": 7,
+    "gate1_warnings_false_positive": 7,
+    "philological_notes_count": 10,
+    "segments_modified": 30,
+    "modified_segment_ids": [
+      "mn26:2.3",
+      "mn26:2.4",
+      "mn26:2.6",
+      "mn26:3.1",
+      "mn26:3.2",
+      "mn26:3.4",
+      "mn26:3.6",
+      "mn26:3.8",
+      "mn26:3.9",
+      "mn26:4.11",
+      "mn26:15.2",
+      "mn26:15.4",
+      "mn26:15.23",
+      "mn26:15.24",
+      "mn26:15.25",
+      "mn26:15.32",
+      "mn26:16.2",
+      "mn26:16.4",
+      "mn26:16.9",
+      "mn26:16.12",
+      "mn26:16.20",
+      "mn26:16.23",
+      "mn26:16.24",
+      "mn26:16.25",
+      "mn26:16.32",
+      "mn26:17.2",
+      "mn26:17.4",
+      "mn26:19.4",
+      "mn26:19.10",
+      "mn26:19.14"
+    ],
+    "mandatory_tm_sync_segments": [],
+    "quote_balance": {
+      "double_curly": "11/10 (diff=+1; 1 mở nối mạch tại mn26:4.10 → đóng tại mn26:42.5 trong mn26_b02)",
+      "single_curly": "27/27 (diff=0)",
+      "parens": "0/0",
+      "straight_quotes": 0,
+      "em_dashes": 0,
+      "en_dashes": 0,
+      "ellipses": 4,
+      "eth_char_u00d0": 0,
+      "nesting_errors": 0
+    }
+  },
+  "gate1_warning_resolutions": [
+    {
+      "warning_id": "G1-W01",
+      "seg_id": "mn26:4.9",
+      "check": "NEGATION_REVIEW",
+      "pali_token": "no",
+      "decision": "FALSE_POSITIVE",
+      "rationale": "Trong 'Bhagavantameva kho no, bhante, ārabbha dhammī kathā vippakatā, atha bhagavā anuppatto”ti.', từ 'no' là đại từ enclitic ngôi thứ nhất số nhiều rút gọn (sở hữu/dữ cách của mayaṁ = 'của chúng con'), KHÔNG phải tiểu từ phủ định. Regex \\bno\\b của Gate 1 bắt nhầm. Giữ nguyên mn26:4.9."
+    },
+    {
+      "warning_id": "G1-W02",
+      "seg_id": "mn26:15.12",
+      "check": "NEGATION_REVIEW",
+      "pali_token": "no",
+      "decision": "FALSE_POSITIVE",
+      "rationale": "Trong 'kittāvatā no, āvuso kālāma, ... pavedesī’ti?', từ 'no' là tiểu từ enclitic nghi vấn/nhấn mạnh (hoặc dữ cách tu từ ngôi 1 số nhiều, tương đương nu/kho trong câu hỏi 'cho đến mức độ nào vậy/chăng', khớp EN Sujato 'to what extent do you say...'), KHÔNG phải phủ định. Regex \\bno\\b của Gate 1 bắt nhầm. Giữ nguyên nghĩa nghi vấn tại mn26:15.12."
+    },
+    {
+      "warning_id": "G1-W03",
+      "seg_id": "mn26:15.23",
+      "check": "NEGATION_REVIEW",
+      "pali_token": "no",
+      "decision": "FALSE_POSITIVE",
+      "rationale": "Trong 'Ettāvatā no, āvuso kālāma, ... pavedesī’ti?', từ 'no' là tiểu từ enclitic nghi vấn/nhấn mạnh (hoặc dữ cách tu từ ngôi 1 số nhiều, khớp EN Sujato 'is it up to this point that you...'), KHÔNG phải phủ định. Regex \\bno\\b của Gate 1 bắt nhầm. Đoạn này chỉ đổi 'pháp ấy' → 'pháp này' theo F07."
+    },
+    {
+      "warning_id": "G1-W04",
+      "seg_id": "mn26:15.26",
+      "check": "NEGATION_REVIEW",
+      "pali_token": "no",
+      "decision": "FALSE_POSITIVE",
+      "rationale": "Trong 'Lābhā no, āvuso, suladdhaṁ no, āvuso,', cả hai từ 'no' đều là đại từ enclitic ngôi thứ nhất số nhiều (dữ cách của mayaṁ = 'cho chúng tôi', khớp EN Sujato 'We are fortunate'), KHÔNG phải phủ định. Regex \\bno\\b của Gate 1 bắt nhầm. Giữ nguyên mn26:15.26."
+    },
+    {
+      "warning_id": "G1-W05",
+      "seg_id": "mn26:16.12",
+      "check": "NEGATION_REVIEW",
+      "pali_token": "no",
+      "decision": "FALSE_POSITIVE",
+      "rationale": "Trong 'kittāvatā no, āvuso, rāmo ... pavedesī’ti?', từ 'no' là tiểu từ enclitic nghi vấn/nhấn mạnh (hoặc dữ cách tu từ ngôi 1 số nhiều, khớp EN Sujato 'to what extent did Rāma say...'), KHÔNG phải phủ định. Regex \\bno\\b của Gate 1 bắt nhầm. Đoạn này chỉ bổ sung chữ 'đã' cho aorist pavedesi theo F09."
+    },
+    {
+      "warning_id": "G1-W06",
+      "seg_id": "mn26:16.23",
+      "check": "NEGATION_REVIEW",
+      "pali_token": "no",
+      "decision": "FALSE_POSITIVE",
+      "rationale": "Trong 'Ettāvatā no, āvuso, rāmo ... pavedesī’ti?', từ 'no' là tiểu từ enclitic nghi vấn/nhấn mạnh (hoặc dữ cách tu từ ngôi 1 số nhiều, khớp EN Sujato 'had Rāma realized... up to this point'), KHÔNG phải phủ định. Regex \\bno\\b của Gate 1 bắt nhầm. Đoạn này chỉ đổi 'pháp ấy' → 'pháp này' theo F07."
+    },
+    {
+      "warning_id": "G1-W07",
+      "seg_id": "mn26:16.26",
+      "check": "NEGATION_REVIEW",
+      "pali_token": "no",
+      "decision": "FALSE_POSITIVE",
+      "rationale": "Trong 'Lābhā no, āvuso, suladdhaṁ no, āvuso,', cả hai từ 'no' đều là đại từ enclitic ngôi thứ nhất số nhiều (dữ cách của mayaṁ = 'cho chúng tôi'), KHÔNG phải phủ định. Regex \\bno\\b của Gate 1 bắt nhầm. Giữ nguyên mn26:16.26."
+    }
+  ],
+  "adjudications": [
+    {
+      "finding_id": "F01",
+      "seg_id": "mn26:3.1",
+      "source": "R1-BLIND",
+      "severity": "MAJOR",
+      "category": "accuracy_error",
+      "issue": "Ngược trình tự thời gian và dịch sai quá khứ phân từ piṇḍapātapaṭikkanto ('trên đường khất thực trở về' sau khi đã 'dùng bữa xong').",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn lỗi MAJOR này. Phân từ quá khứ paṭikkanto (căn paṭi-√kam) chỉ hành động đã hoàn tất ('đã trở về từ buổi khất thực'), không phải đang trên đường về; pacchābhattaṁ = sau bữa ăn. Điều chỉnh nhẹ trật tự cho trong sáng hơn: 'sau bữa ăn khi đã trở về từ buổi khất thực'.",
+      "before": "Rồi sau khi đi khất thực ở Xá-vệ xong, dùng bữa xong và trên đường khất thực trở về, Thế Tôn gọi Tôn giả Ānanda rằng:",
+      "after": "Rồi sau khi đi khất thực ở Xá-vệ, sau bữa ăn khi đã trở về từ buổi khất thực, Thế Tôn gọi Tôn giả Ānanda rằng:"
+    },
+    {
+      "finding_id": "F02",
+      "seg_id": "mn26:4.11",
+      "source": "R1-BLIND",
+      "severity": "MAJOR",
+      "category": "omission",
+      "issue": "Bỏ sót hô ngữ 'bhikkhave' ('này các Tỷ-kheo') — phân đoạn duy nhất trong 174 đoạn bị sót.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn và kiểm tra lại toàn bộ 174 đoạn (0 sót bhikkhave sau khi sửa). Khôi phục chuẩn 'Này các Tỷ-kheo,' theo Hiến pháp v1.1.0-LOCKED.",
+      "before": "Thật xứng đáng cho các thiện nam tử như các thầy, những người vì lòng tin đã xuất gia, rời bỏ đời sống gia đình sống không gia đình, khi cùng ngồi tụ họp để đàm luận Chánh pháp.",
+      "after": "Này các Tỷ-kheo, thật xứng đáng cho các thiện nam tử như các thầy, những người vì lòng tin đã xuất gia, rời bỏ đời sống gia đình sống không gia đình, khi cùng ngồi tụ họp để đàm luận Chánh pháp."
+    },
+    {
+      "finding_id": "F03",
+      "seg_id": "mn26:0.2",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "term_addition",
+      "issue": "Pāsarāsisutta thêm chữ 'Mồi' không có trực tiếp trong hợp từ pāsa (bẫy/thòng lọng) + rāsi (đống/chùm).",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ việc đổi nhan đề để giữ nhất quán với meta.json đã khóa cho phase 3_03 ('Kinh Thánh Cầu / Đống Bẫy Mồi') và liên kết ngữ cảnh với ẩn dụ nai rừng vướng bẫy trên đống mồi (MN 25 Nivāpasutta và pāsarāsiṁ tại mn26:32.3, 33.3). Tuy nhiên ghi nhận đầy đủ nhận xét từ nguyên xác đáng của R1 (pāsa = bẫy/thòng lọng, rāsi = đống/mớ, không có chữ nivāpa/āmisa trong hợp từ) và tên truyền thống Ariyapariyesanasutta / Kinh Thánh Cầu (PTS, Thai, HT. Thích Minh Châu) trong philological_notes và diff_notes_updates.",
+      "before": "Kinh Đống Bẫy Mồi",
+      "after": "Kinh Đống Bẫy Mồi"
+    },
+    {
+      "finding_id": "F04",
+      "seg_id": "mn26:3.6, mn26:3.8, mn26:3.9",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "precision",
+      "issue": "gattāni dịch 'tay chân' ở 3 câu thiếu nhất quán với 'hong khô thân thể' ở cuối 3.9 và thu hẹp nghĩa tắm toàn thân.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Thống nhất dịch gattāni (số nhiều của gatta) là 'thân thể' ở cả mn26:3.6, 3.8 và 3.9, khớp với hành động bước xuống nước tắm và lên bờ đứng với một tấm y để hong khô thân thể.",
+      "before": "3.6, 3.8: tắm rửa tay chân | 3.9: tắm rửa tay chân ... hong khô thân thể",
+      "after": "3.6, 3.8: tắm rửa thân thể | 3.9: tắm rửa thân thể ... hong khô thân thể"
+    },
+    {
+      "finding_id": "F05",
+      "seg_id": "mn26:15.2, mn26:16.2",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "term_ambiguity",
+      "issue": "Cụm 'pháp luật này' dễ gây hiểu nhầm theo nghĩa luật pháp thế tục hiện đại.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Đổi 'pháp luật này' thành 'Pháp và Luật này' cho dhammavinaye theo thuật ngữ kinh điển chuẩn mực.",
+      "before": "trong pháp luật này",
+      "after": "trong Pháp và Luật này"
+    },
+    {
+      "finding_id": "F06",
+      "seg_id": "mn26:15.4, mn26:16.4",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "minor_addition",
+      "issue": "Thêm 'tu học' ngoài nguyên bản Pāli 'viharatāyasmā;'.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Lược bỏ 'tu học' để bám sát động từ mệnh lệnh viharati ('ở lại / an trú'), tuân thủ nguyên tắc không tự thêm từ bình giải ngoài nguyên bản.",
+      "before": "‘Tôn giả hãy ở lại tu học;",
+      "after": "‘Tôn giả hãy ở lại;"
+    },
+    {
+      "finding_id": "F07",
+      "seg_id": "mn26:15.23, mn26:15.24, mn26:15.25, mn26:16.23, mn26:16.24, mn26:16.25",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "phrasing",
+      "issue": "Lặp chữ 'mà' trong câu khẳng định 15.24, 15.25, 16.24, 16.25 nghe gượng; đồng thời imaṁ dhammaṁ dịch 'pháp ấy' thiếu đồng bộ với 15.9–12, 16.9–12 ('pháp này').",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Bỏ 'mà' trong 4 câu khẳng định (15.24, 15.25, 16.24, 16.25), giữ nguyên 'mà' trong 2 câu hỏi chẻ (15.23, 16.23), và thống nhất imaṁ dhammaṁ thành 'pháp này' trên cả 6 đoạn cho khớp tuyệt đối với 15.9–12 và 16.9–12.",
+      "before": "15.23/16.23: ...pháp ấy... | 15.24/15.25/16.24/16.25: cho đến mức độ này mà ... pháp ấy",
+      "after": "15.23/16.23: ...pháp này... | 15.24/15.25/16.24/16.25: cho đến mức độ này, ... pháp này"
+    },
+    {
+      "finding_id": "F08",
+      "seg_id": "mn26:15.32, mn26:16.32",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "word_order",
+      "issue": "Cụm 'dắt dẫn' đảo trật tự ít tự nhiên hơn 'dẫn dắt'.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn trên cả hai đoạn song song (15.32 và 16.32).",
+      "before": "dắt dẫn hội chúng này",
+      "after": "dẫn dắt hội chúng này"
+    },
+    {
+      "finding_id": "F09",
+      "seg_id": "mn26:16.9, mn26:16.12, mn26:16.20",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "tense_consistency",
+      "issue": "Động từ aorist pavedesi (chỉ Rāma quá cố) thiếu dấu thì quá khứ 'đã', chưa đồng bộ với 16.10, 16.15–19, 16.23–24, 16.28–30.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Bổ sung 'đã' trước 'tuyên bố' tại 16.9, 16.12 và 16.20 để phân biệt rạch ròi thì quá khứ (Rāma đã qua đời) với thì hiện tại pavedeti ở đoạn Āḷāra Kālāma (15.9, 15.12, 15.20).",
+      "before": "Rāma ... tuyên bố rằng mình tự chứng ngộ",
+      "after": "Rāma ... đã tuyên bố rằng mình tự chứng ngộ"
+    },
+    {
+      "finding_id": "F10",
+      "seg_id": "mn26:19.4",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "phrasing",
+      "issue": "Cụm 'tính duyên hệ tương y' nặng nề cho idappaccayatā.",
+      "decision": "MODIFIED",
+      "rationale": "Không chọn phương án đầu của R1 ('tính duyên khởi đặc thù') để tránh lặp chữ 'duyên khởi' sát bên thuật ngữ khóa 'lý Duyên khởi' (paṭiccasamuppādo); chọn phương án thứ hai sát từ nguyên idaṁ-paccaya-tā hơn: 'tính y cứ duyên này, lý Duyên khởi'.",
+      "before": "tính duyên hệ tương y, lý Duyên khởi.",
+      "after": "tính y cứ duyên này, lý Duyên khởi."
+    },
+    {
+      "finding_id": "F11",
+      "seg_id": "mn26:19.10, mn26:19.14",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "verse_fidelity_and_meter",
+      "issue": "19.10 'chi phối' nhẹ nghĩa cho pareta; 19.14 phá nhịp 7-7-7-7 của khổ kệ.",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận đúng câu chữ đề xuất của R1 cho cả 19.10 ('Với kẻ bị tham sân áp chế,') và 19.14 ('Kẻ nhiễm tham dục không thể thấy,'), đưa toàn bộ 8 câu kệ 19.8–19.15 về đúng thể thất ngôn 7-7-7-7 / 7-7-7-7. Hiệu đính nhẹ số liệu trong báo cáo R1: bản T1 tại 19.14 có 8 tiếng (không phải 9 tiếng), và 19.10 cũng có 8 tiếng; đồng thời ghi nhận 19.14 là điều chỉnh có chủ đích so với dòng 8 tiếng trong tm_matches.json.",
+      "before": "19.10: Với những kẻ bị tham sân chi phối, | 19.14: Kẻ đắm nhiễm tham dục không thể thấy,",
+      "after": "19.10: Với kẻ bị tham sân áp chế, | 19.14: Kẻ nhiễm tham dục không thể thấy,"
+    },
+    {
+      "finding_id": "F12",
+      "seg_id": "mn26:2.3, mn26:2.4, mn26:2.6, mn26:3.2, mn26:3.4",
+      "source": "R1-BLIND",
+      "severity": "INFO",
+      "category": "register_minor",
+      "issue": "'một bài pháp thoại' hơi hiện đại; 'để nghỉ trưa' (divāvihārāya) chưa rõ sắc thái thiền tịnh khớp 3.5.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận gọt nhẹ để nâng văn phong trang nghiêm và sát nghĩa Pāli: bỏ 'một bài' ở 2.3, 2.4, 2.6 ('nghe pháp thoại từ Thế Tôn'); đổi 'để nghỉ trưa' thành 'để an trú ban ngày' ở 3.2, 3.4 để nối mạch tự nhiên với 'từ chỗ thiền tịnh đứng dậy' (paṭisallānā vuṭṭhito) ở 3.5.",
+      "before": "2.3, 2.4, 2.6: nghe một bài pháp thoại từ Thế Tôn | 3.2, 3.4: để nghỉ trưa",
+      "after": "2.3, 2.4, 2.6: nghe pháp thoại từ Thế Tôn | 3.2, 3.4: để an trú ban ngày"
+    },
+    {
+      "finding_id": "F13",
+      "seg_id": "mn26:5.4, mn26:6.3, mn26:12.2, mn26:13.1, mn26:18.1, mn26:19.5",
+      "source": "R1-BLIND",
+      "severity": "INFO",
+      "category": "terminology_nuance",
+      "issue": "Ghi chú sắc thái '-dhamma' (chịu quy luật) cho 'bị sinh ... bị ô nhiễm' và 'sinh y' cho upadhayo.",
+      "decision": "REJECTED",
+      "rationale": "Không sửa chính văn vì R1 đề xuất giữ nguyên và cả 'bị sinh ... bị ô nhiễm' lẫn 'sinh y' đều là cách dịch kinh điển súc tích, chuẩn mực; ghi chú sắc thái nghĩa học (-dhamma và upadhi) vào philological_notes để phục vụ phụ lục giải thích thuật ngữ.",
+      "before": "bị sinh ... bị ô nhiễm / sinh y",
+      "after": "bị sinh ... bị ô nhiễm / sinh y"
+    },
+    {
+      "finding_id": "F14",
+      "seg_id": "mn26:1.2, mn26:3.2, mn26:3.6, mn26:17.1",
+      "source": "R1-BLIND",
+      "severity": "INFO",
+      "category": "proper_noun_check",
+      "issue": "Kiểm tra danh từ riêng Anāthapiṇḍika, Pubbārāma, Pubbakoṭṭhaka, Uruvelā senānigama (hợp lệ theo v1.1.0-LOCKED).",
+      "decision": "REJECTED",
+      "rationale": "Không sửa trong lô này nhằm bảo toàn đúng proper_noun_canonical_map v1.1.0-LOCKED và tm_matches.json (mn26:1.2). Ghi nhận đề xuất xem xét bổ sung Anāthapiṇḍika (Cấp Cô Độc) và Pubbārāma (Đông Viên) khi rà soát từ điển khóa đợt tới.",
+      "before": "Anāthapiṇḍika / Pubbārāma / Pubbakoṭṭhaka / thị trấn Senā ở vùng Uruvelā",
+      "after": "Anāthapiṇḍika / Pubbārāma / Pubbakoṭṭhaka / thị trấn Senā ở vùng Uruvelā"
+    },
+    {
+      "finding_id": "F15",
+      "seg_id": "mn26:17.2, mn26:17.4",
+      "source": "R1-BLIND",
+      "severity": "INFO",
+      "category": "number_nuance",
+      "issue": "gocaragāmaṁ / gocaragāmo ở số ít nhưng dịch 'làng mạc' hơi mở rộng số lượng.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận gọt nhẹ 'làng mạc' → 'làng' để bám sát dạng số ít gocaragāma trong Pāli gốc (không thêm 'một ngôi' vì nguyên bản không có ekaṁ).",
+      "before": "chung quanh có làng mạc để khất thực",
+      "after": "chung quanh có làng để khất thực"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "mn26:0.1–0.2",
+      "note": "Giữ tiêu đề 'Trung Bộ Kinh 26 — Kinh Đống Bẫy Mồi' bám sát Mahāsaṅgīti 'Pāsarāsisutta' và nhất quán với meta.json (phase 3_03), đồng thời ghi nhận rõ tên truyền thống trong các ấn bản PTS, Thai và HT. Thích Minh Châu là 'Ariyapariyesanasutta / Kinh Thánh Cầu'. Về từ nguyên học (lưu ý từ F03 của R1), hợp từ pāsa (bẫy, thòng lọng) + rāsi (đống, chùm, mớ) nghĩa đen là 'Đống Bẫy', không chứa từ 'mồi' (nivāpa/āmisa); chữ 'Mồi' được giữ ở nhan đề Việt để gợi liên kết hình ảnh với MN 25 (Nivāpasutta) và đoạn ẩn dụ con nai rừng nằm trên đống bẫy (pāsarāsiṁ) ở nửa sau kinh (mn26:32.3, 33.3)."
+    },
+    {
+      "seg_id": "mn26:1.1–3.15",
+      "note": "Khớp tm_matches.json ở mn26:1.1, 1.2, 2.1, 3.3, 3.7, 3.10, 3.15; sửa lỗi đánh máy 'Pubbalotthaka' (SC 11) thành đúng địa danh Mahāsaṅgīti 'Pubbakoṭṭhaka'. Khắc phục lỗi MAJOR F01 tại mn26:3.1: pacchābhattaṁ piṇḍapātapaṭikkanto là 'sau bữa ăn khi đã trở về từ buổi khất thực' (quá khứ phân từ paṭikkanto chỉ hành động đã hoàn tất, khắc phục nghịch lý thời gian 'dùng bữa xong và trên đường khất thực trở về'). Đồng bộ F04 dịch gattāni = 'thân thể' ở cả 3.6, 3.8, 3.9; gọt nhẹ F12 bỏ 'một bài' trước 'pháp thoại' (2.3, 2.4, 2.6) và dịch divāvihārāya = 'để an trú ban ngày' (3.2, 3.4) tương ứng với paṭisallānā vuṭṭhito (3.5)."
+    },
+    {
+      "seg_id": "mn26:4.1–4.13",
+      "note": "Cảnh tịnh thất của Bà-la-môn Rammaka: khôi phục hô ngữ 'bhikkhave' ('Này các Tỷ-kheo,') bị bỏ sót duy nhất ở mn26:4.11 (lỗi MAJOR F02). Giữ đúng hệ thống hô xưng theo Hiến pháp v1.1.0-LOCKED: bhikkhave ('này các Tỷ-kheo'), bhante ('bạch Thế Tôn'), āvuso số ít ('Hiền giả'), āyasmanto số nhiều ('các Tôn giả' ở 2.5–2.6). Bảo toàn 2 việc của chúng Tỷ-kheo khi tụ họp: dhammī kathā ('đàm luận Chánh pháp') và ariyo tuṇhībhāvo ('giữ sự im lặng của bậc Thánh')."
+    },
+    {
+      "seg_id": "mn26:5.1–13.4",
+      "note": "Phục hồi đầy đủ 6 vế của anariyā/ariyā pariyesanā (sinh, già, bệnh, chết, sầu, ô nhiễm) bị bản SC 17–25 lược bằng '…', chuẩn hóa 100% chính tả toàn dân 'sinh' (0 'sanh'). Trung thành tuyệt đối cấu trúc Mahāsaṅgīti: jātarūparajataṁ ('vàng và bạc') có mặt ở 6.2 (sinh), 7.2 (già), 11.2 (ô nhiễm) và vắng mặt ở 8.2 (bệnh), 9.2 (chết), 10.2 (sầu); bảo toàn trật tự puttabhariyaṁ ('con cái và vợ'), dāsidāsaṁ ('đầy tớ nữ và đầy tớ nam'); giữ 4 dấu ba chấm tại 13.3 tương ứng …pe…. Về thuật ngữ (F13), 'bị sinh ... bị ô nhiễm' (-dhamma) mang sắc thái 'tự thân chịu quy luật sinh/già/bệnh/chết/sầu/ô nhiễm', và 'sinh y' (upadhayo) là các đối tượng bám víu/nền tảng chấp thủ (gợi ý chú giải ở phụ lục độc giả)."
+    },
+    {
+      "seg_id": "mn26:15.1–15.36",
+      "note": "Đoạn học đạo với Āḷāra Kālāma (Vô sở hữu xứ — ākiñcaññāyatana): bảo toàn thì hiện tại (atthi/pavedeti), vai thầy–đệ tử và đề nghị đồng lãnh đạo ubhova santā (15.32), phân biệt jānāmi/jānāsi (15.30). Sửa dhammavinaye → 'Pháp và Luật này' (F05), lược chữ thêm 'tu học' khỏi viharatāyasmā (F06), bỏ 'mà' trong câu khẳng định 15.24–25 và thống nhất imaṁ dhammaṁ → 'pháp này' (F07), sửa 'dắt dẫn' → 'dẫn dắt' (F08). Giữ rõ oṭṭhapahatamattena lapitalāpanamattena ('lời đọc tụng nơi môi và lặp lại lời nói') và analaṅkaritvā ('thấy pháp ấy không đủ')."
+    },
+    {
+      "seg_id": "mn26:16.1–16.36",
+      "note": "Đoạn học đạo với Uddaka Rāmaputta (Phi tưởng phi phi tưởng xứ — nevasaññānāsaññāyatana): ghi nhận dị bản chính tả Mahāsaṅgīti 'udako rāmaputto' (một chữ 'd') so với chính tả chuẩn quen thuộc 'Uddaka Rāmaputta'. Giữ vững ranh giới ngôi và thì: toàn bộ lời nói về Rāma quá cố dùng ngôi thứ ba quá khứ (bổ sung 'đã' cho aorist pavedesi tại 16.9, 16.12, 16.20 theo F09 để đồng bộ với 16.10, 16.15–19, 16.23–24, 16.28–30); bảo toàn abhiññāsi ≠ jānāsi (16.30), lời mời chỉ mình Bồ-tát lãnh đạo tuvaṁ (16.32), và hiệu đính lỗi chép lặp ở SC 36 tại mn26:16.33 (sabrahmacārī me samāno ācariyaṭṭhāne maṁ ṭhapesi = tuy là vị đồng phạm hạnh nhưng đặt Ta vào địa vị bậc thầy). Đồng bộ F05, F06, F07, F08 như mục 15."
+    },
+    {
+      "seg_id": "mn26:17.1–18.3",
+      "note": "Hành trình tới thị trấn Senā ở vùng Uruvelā (Magadha): giữ nguyên việc không chêm tên sông Nerañjarā vì Mahāsaṅgīti mn26:17.2 chỉ ghi nadiñca sandantiṁ; gọt nhẹ F15 'làng mạc' → 'làng' sát số ít gocaragāmaṁ/gocaragāmo. Tại mn26:18.1 bảo toàn trung thực dị biệt tinh tế của Mahāsaṅgīti: chỉ 4/6 vế (sinh, già, bệnh, ô nhiễm) có cụm 'pariyesamāno' ('trong khi tầm cầu'), còn 2 vế chết (maraṇa) và sầu (soka) đi thẳng đến ajjhagamaṁ ('Ta đã chứng đạt'), khác với SC 38 tự thêm đều cả 6 vế. Chốt mn26:18.3 'akuppā me vimutti' = 'Sự giải thoát của Ta là bất động'."
+    },
+    {
+      "seg_id": "mn26:19.1–19.16",
+      "note": "Đoạn quán chiếu sau Giác ngộ: tại mn26:19.4 (F10, MODIFIED) chốt 'tính y cứ duyên này, lý Duyên khởi' cho idappaccayatā paṭiccasamuppādo, sát từ nguyên idaṁ-paccaya-tā và không lặp 'duyên khởi'. Tại mn26:19.7 giữ bản hiệu đính ngược nghĩa so với SC 39 ('những kệ bất khả tư nghì'): an-acchariyā gāthāyo là 'những bài kệ tự nhiên này' (không do thần cảm kỳ lạ). Tại 19.10 & 19.14 (F11, MODIFIED), nâng sắc thái pareta ('áp chế') và đưa toàn bộ 8 câu kệ 19.8–19.15 về đúng nhịp thất ngôn 7-7-7-7 / 7-7-7-7 (sửa nhẹ nhận định đếm tiếng của R1: 19.14 ở T1 có 8 tiếng chứ không phải 9 tiếng; ghi nhận 19.14 ghi đè có chủ đích tm_matches.json 8 tiếng). Tại 19.16, 'no dhammadesanāya' là phủ định thực thụ ('không hướng về việc thuyết Pháp')."
+    },
+    {
+      "seg_id": "Gate 1 'no' & cảnh báo dict_lookup.json",
+      "note": "Phân giải toàn bộ 9 vị trí chữ 'no' trong Pāli lô này: 7 cảnh báo NEGATION_REVIEW của Gate 1 đều là FALSE_POSITIVE — gồm 3 đoạn đại từ enclitic ngôi 1 số nhiều (mayaṁ) tại mn26:4.9 ('của chúng con'), 15.26 và 16.26 ('cho chúng tôi'), cùng 4 đoạn tiểu từ enclitic nghi vấn/nhấn mạnh hoặc dữ cách tu từ (kittāvatā no / ettāvatā no) tại mn26:15.12, 15.23, 16.12, 16.23; tương tự mn26:2.3 ('cirassutā no', đã có chữ 'chưa' nên không cảnh báo); chỉ duy nhất mn26:19.16 ('no dhammadesanāya') mang nghĩa phủ định. Cảnh báo các bẫy từ điển nghiêm trọng trong dict_lookup.json của lô: 'vutte -> vutta' (giải nhầm 'sown; shaven'; đúng là 'được nói/hỏi'), 'vata' (giải nhầm 'religious duty'; đúng là tiểu từ cảm thán 'ôi/quả thật'), 'āvuso' (gắn nhầm 'present 3 singular'; đúng là hô cách bất biến), và 'analaṅkaritvā' (gắn nhầm 'negative present 3 singular'; đúng là bất biến phân từ phủ định 'thấy không đủ')."
+    },
+    {
+      "seg_id": "Hậu kiểm hình thức 174 đoạn & Code Gate 2",
+      "note": "Kiểm chứng chéo ranh giới ngoặc kép trực tiếp với mn26_b02/pali_root.json: dấu mở “ tại mn26:4.10 nối mạch qua hết lô 1/2 và chỉ đóng tại mn26:42.5 ('Anāpāthagato, bhikkhave, pāpimato”ti.') trong mn26_b02; do đó tỷ lệ ngoặc kép “/” = 11/10 (diff=+1) và ngoặc đơn ‘/’ = 27/27 (diff=0, gồm đúng lớp lồng ở 19.2, 19.8, 19.15) khớp 1–1 từng đoạn với pali_root.json. Hậu kiểm độc lập mn26_b01_final.json (SHA-256: d3ba55631657903d69c04cfda2db9ced327c8b0cb91d4093f4efb2764745a834): khớp 100% thứ tự 174 khóa; 30 đoạn chỉnh sửa (10 A, 2 M, 3 R); 0 ngoặc thẳng/en-dash/em-dash/ETH 'Ð'/khoảng trắng thừa/sanh/nhứt/Tỳ-kheo/Tì-kheo; 0 sót bhikkhave/bhante/āvuso. Code Gate 2: PASS (hard_errors=0, warnings=7 đều là FALSE_POSITIVE)."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "mn26:0.2",
+      "minh_chau": "Kinh Thánh cầu (Ariyapariyesanasutta)",
+      "new_vi": "Kinh Đống Bẫy Mồi",
+      "reason": "T2 bác bỏ F03 (MINOR): giữ nhất quán meta.json phase 3_03 và liên kết ngữ cảnh pāsarāsiṁ (mn26:32.3, 33.3) / MN 25 Nivāpasutta; ghi chú rõ nghĩa đen pāsa-rāsi ('Đống Bẫy') và tên truyền thống Ariyapariyesanasutta / Kinh Thánh Cầu."
+    },
+    {
+      "seg_id": "mn26:2.3, mn26:2.4, mn26:2.6, mn26:3.2, mn26:3.4",
+      "minh_chau": "thuyết pháp / nghỉ trưa (T1: một bài pháp thoại / nghỉ trưa)",
+      "new_vi": "pháp thoại / để an trú ban ngày",
+      "reason": "T2 chấp nhận F12 (INFO): bỏ 'một bài' cho sát dhammī kathā; nâng sắc thái divāvihārāya khớp paṭisallānā vuṭṭhito ở 3.5."
+    },
+    {
+      "seg_id": "mn26:3.1",
+      "minh_chau": "sau buổi ăn trên con đường đi khất thực trở về (SC 5; T1 lặp lại nghịch lý)",
+      "new_vi": "Rồi sau khi đi khất thực ở Xá-vệ, sau bữa ăn khi đã trở về từ buổi khất thực, Thế Tôn gọi Tôn giả Ānanda rằng:",
+      "reason": "T2 chấp nhận F01 (MAJOR): sửa đúng trình tự thời gian và nghĩa quá khứ phân từ piṇḍapātapaṭikkanto."
+    },
+    {
+      "seg_id": "mn26:3.6, mn26:3.8, mn26:3.9",
+      "minh_chau": "rửa tay, rửa chân / phơi tay chân cho khô (T1: tắm rửa tay chân / hong khô thân thể)",
+      "new_vi": "tắm rửa thân thể ... hong khô thân thể",
+      "reason": "T2 chấp nhận F04 (MINOR): thống nhất dịch gattāni = 'thân thể' trên cả 3 câu."
+    },
+    {
+      "seg_id": "mn26:4.11",
+      "minh_chau": "Này các Tỷ-kheo, lành thay... (T1 sót bhikkhave)",
+      "new_vi": "Này các Tỷ-kheo, thật xứng đáng cho các thiện nam tử như các thầy...",
+      "reason": "T2 chấp nhận F02 (MAJOR): khôi phục hô ngữ bhikkhave bị sót duy nhất trong toàn bộ 174 đoạn."
+    },
+    {
+      "seg_id": "mn26:15.2, mn26:16.2",
+      "minh_chau": "trong pháp luật này",
+      "new_vi": "trong Pháp và Luật này",
+      "reason": "T2 chấp nhận F05 (MINOR): tránh hiểu nhầm sang nghĩa pháp luật nhà nước hiện đại."
+    },
+    {
+      "seg_id": "mn26:15.4, mn26:16.4",
+      "minh_chau": "hãy sống (và an trú) (T1: hãy ở lại tu học)",
+      "new_vi": "‘Tôn giả hãy ở lại;",
+      "reason": "T2 chấp nhận F06 (MINOR): bỏ chữ 'tu học' thêm ngoài động từ viharati."
+    },
+    {
+      "seg_id": "mn26:15.23, mn26:15.24, mn26:15.25, mn26:16.23, mn26:16.24, mn26:16.25",
+      "minh_chau": "... pháp này ... (T1: mà ... pháp ấy)",
+      "new_vi": "bỏ 'mà' trong 4 câu khẳng định; đồng bộ 'pháp này' (imaṁ dhammaṁ) trên cả 6 câu",
+      "reason": "T2 chấp nhận F07 (MINOR): tự nhiên hóa cú pháp và đồng bộ với 15.9–12, 16.9–12."
+    },
+    {
+      "seg_id": "mn26:15.32, mn26:16.32",
+      "minh_chau": "chăm sóc hội chúng này (T1: dắt dẫn)",
+      "new_vi": "dẫn dắt hội chúng này",
+      "reason": "T2 chấp nhận F08 (MINOR): chỉnh trật tự từ tự nhiên."
+    },
+    {
+      "seg_id": "mn26:16.9, mn26:16.12, mn26:16.20",
+      "minh_chau": "tuyên bố (T1 thiếu 'đã')",
+      "new_vi": "đã tuyên bố",
+      "reason": "T2 chấp nhận F09 (MINOR): đánh dấu thì quá khứ aorist pavedesi của Rāma quá cố."
+    },
+    {
+      "seg_id": "mn26:17.2, mn26:17.4",
+      "minh_chau": "làng mạc bao bọc dễ dàng đi khất thực",
+      "new_vi": "chung quanh có làng để khất thực",
+      "reason": "T2 chấp nhận F15 (INFO): bám sát số ít gocaragāmaṁ / gocaragāmo."
+    },
+    {
+      "seg_id": "mn26:19.4",
+      "minh_chau": "định lý Idapaccàyata Paticcasamuppada (Y Tánh Duyên Khởi Pháp) (T1: tính duyên hệ tương y, lý Duyên khởi)",
+      "new_vi": "tính y cứ duyên này, lý Duyên khởi.",
+      "reason": "T2 điều chỉnh F10 (MINOR): sát từ nguyên idaṁ-paccaya-tā và không lặp 'duyên khởi' sát bên 'lý Duyên khởi'."
+    },
+    {
+      "seg_id": "mn26:19.10, mn26:19.14",
+      "minh_chau": "Những ai còn tham sân / Kẻ ái nhiễm vô minh (T1: 8 tiếng ở cả 19.10 & 19.14)",
+      "new_vi": "19.10: Với kẻ bị tham sân áp chế, | 19.14: Kẻ nhiễm tham dục không thể thấy,",
+      "reason": "T2 điều chỉnh F11 (MINOR): nâng sắc thái pareta và khôi phục trọn nhịp thất ngôn 7-7-7-7 / 7-7-7-7; sửa số đếm tiếng của R1 (T1 19.14 là 8 tiếng, không phải 9) và ghi nhận ghi đè có chủ đích tm_matches.json ở 19.14."
+    },
+    {
+      "seg_id": "mn26:4.9, mn26:15.12, mn26:15.23, mn26:15.26, mn26:16.12, mn26:16.23, mn26:16.26",
+      "minh_chau": "—",
+      "new_vi": "giữ nguyên (7 FALSE_POSITIVE)",
+      "reason": "T2 phán quyết toàn bộ 7 cảnh báo Gate 1 NEGATION_REVIEW là bắt nhầm từ 'no' (3 đại từ enclitic 1pl + 4 tiểu từ enclitic nghi vấn/nhấn mạnh)."
+    }
+  ],
+  "coordinator_cross_batch_sync": [
+    "Đồng bộ theo mn30_b01 R1-01/T2: Pāsarāsi (\"đống bẫy\", pāsa + rāsi) → thay \"Đống Bẫy Mồi\"/\"đống bẫy mồi\" tại ['mn26:0.2']."
+  ]
+}

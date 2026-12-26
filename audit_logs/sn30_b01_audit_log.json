@@ -1,0 +1,311 @@
+{
+  "batch_id": "sn30_b01",
+  "phase": "phase4_12",
+  "uids": [
+    "sn30.1",
+    "sn30.2",
+    "sn30.3",
+    "sn30.4-6",
+    "sn30.7-16",
+    "sn30.17-46"
+  ],
+  "glossary_version": "1.1.0-LOCKED",
+  "summary_counts": {
+    "segments_total": 104,
+    "segments_modified_from_t1": 1,
+    "r1_total": 11,
+    "r1_accepted": 0,
+    "r1_modified": 1,
+    "r1_rejected": 10,
+    "r1_high": 0,
+    "r1_medium": 3,
+    "r1_low": 8,
+    "t2_direct_polish": 0,
+    "gate1_warnings_total": 0,
+    "total_adjudications": 11,
+    "philological_notes_count": 9,
+    "diff_notes_updates_count": 11,
+    "quote_diff_all_6_articles": "0/0",
+    "quote_counts_by_article": {
+      "sn30.1": "dq=1/1, sq=0/0",
+      "sn30.2": "dq=1/1, sq=0/0",
+      "sn30.3": "dq=2/2, sq=2/2",
+      "sn30.4-6": "dq=2/2, sq=2/2",
+      "sn30.7-16": "dq=2/2, sq=2/2",
+      "sn30.17-46": "dq=2/2, sq=2/2"
+    }
+  },
+  "cross_batch_sync_needed": [
+    {
+      "target": "config.py (dòng 4658) — sn30.4-6",
+      "issue": "Nhan đề sn30.4-6 đang là 'Kinh Ba Bài Làm Hai Hạnh Thứ Hai v.v. (Dutiyādidvayakārīsuttattika)', trật tự cú pháp trúc trắc và chưa đồng bộ chuẩn loại từ 'Ba/Mười/Ba Mươi Bài Kinh' đã khóa ở sn29_b01.",
+      "recommendation": "BẮT BUỘC cập nhật config.py dòng 4658 thành 'Ba Bài Kinh Làm Hai Hạnh Từ Thứ Hai Trở Đi (Dutiyādidvayakārīsuttattika)'."
+    },
+    {
+      "target": "config.py (dòng 4664) & lô sn31_b01",
+      "issue": "Nhan đề sn31.4-12 đang là 'Kinh Chín Bài Người Bố Thí Hương Lõi Cây v.v. (Sāragandhādidātāsuttanavaka)', lệch mẫu loại từ so với sn29.11-20, sn29.21-50, sn30.4-6, sn30.7-16, sn31.13-22 và sn31.23-112.",
+      "recommendation": "Khuyến nghị đồng bộ config.py dòng 4664 sang 'Chín Bài Kinh Người Bố Thí Hương Lõi Cây v.v. (Sāragandhādidātāsuttanavaka)' khi triển khai sn31_b01."
+    },
+    {
+      "target": "sn29_b01 & 00_TU_DIEN_THUAT_NGU_CHUAN.json (tùy chọn cho phiên bản tương lai sau v1.1.0-LOCKED)",
+      "issue": "R1-01/R1-02 đề xuất đổi 'làm hai hạnh' (dvayakārī) sang cách dịch trung tính hơn như 'làm hai loại việc'.",
+      "recommendation": "KHÔNG phát sinh nợ đồng bộ bắt buộc cho sn29_b01 vì T2 đã bác bỏ R1-01/R1-02 để khóa chặt theo sn29_b01_final.json (8/8 câu 'làm hai hạnh'), config.py dòng 4657 và canonical_tm.json dòng 49102–49137. Chỉ xem xét đổi đồng loạt sn29–sn30 nếu Hội đồng mở phiên cập nhật Hiến pháp mới."
+    }
+  ],
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "source": "R1",
+      "seg_id": "sn30.3:0.3",
+      "severity": "MEDIUM",
+      "category": "terminology_nuance",
+      "decision": "REJECTED",
+      "before": "Kinh Làm Hai Hạnh (Dvayakārīsutta)",
+      "after": "Kinh Làm Hai Hạnh (Dvayakārīsutta)",
+      "rationale": "Bác bỏ thay đổi để khóa đồng bộ liên tương ưng tuyệt đối với sn29_b01_final.json (8/8 câu 'làm hai hạnh'), config.py dòng 4657, canonical_tm.json dòng 49102–49137 và truyền thống HTMC ('Làm Hai Hạnh'). Về ngữ văn học, 'hạnh' trong thuật ngữ Phật học Việt ngữ vốn là danh từ trung tính đứng trong cặp đối lập 'thiện hạnh / ác hạnh' (sucarita / duccarita), nên 'làm hai hạnh' vừa súc tích vừa đối xứng chặt với 'thực hành thiện hạnh' ở sn29.3:2.4–2.5. Giải nghĩa ngữ căn dvayakārī (nghiệp hỗn hợp cả thiện lẫn ác) được đặt ở philological_notes, không chêm ngoặc tròn vào chánh văn."
+    },
+    {
+      "id": "R1-02",
+      "source": "R1",
+      "seg_id": "sn30.3:1.4",
+      "also_checked": [
+        "sn30.4-6:1.6",
+        "sn30.7-16:1.4",
+        "sn30.17-46:1.6"
+      ],
+      "severity": "MEDIUM",
+      "category": "terminology_nuance",
+      "decision": "REJECTED",
+      "before": "“Ở đây, này Tỷ-kheo, có người làm hai hạnh về thân, làm hai hạnh về lời nói, làm hai hạnh về ý.",
+      "after": "“Ở đây, này Tỷ-kheo, có người làm hai hạnh về thân, làm hai hạnh về lời nói, làm hai hạnh về ý.",
+      "rationale": "Bác bỏ đồng bộ với R1-01: giữ nguyên nguyên văn mẫu câu đã khóa 1–1 tại sn29_b01_final.json (sn29.7:2.1, sn29.10:2.1, sn29.11-20:2.1, sn29.21-50:2.1) cho cả 4/4 vị trí trong sn30. Cụm 'về thân, ... về lời nói, ... về ý' cũng là khuôn mẫu chuẩn đã khóa trong canonical_tm.json (dòng 18104–18105, 49102–49137), tự nhiên hơn 'khẩu' và rõ nghĩa hơn 'lời'."
+    },
+    {
+      "id": "R1-03",
+      "source": "R1",
+      "seg_id": "sn30.4-6:0.3",
+      "severity": "MEDIUM",
+      "category": "syntax_title",
+      "decision": "MODIFIED",
+      "before": "Kinh Ba Bài Làm Hai Hạnh Thứ Hai v.v. (Dutiyādidvayakārīsuttattika)",
+      "after": "Ba Bài Kinh Làm Hai Hạnh Từ Thứ Hai Trở Đi (Dutiyādidvayakārīsuttattika)",
+      "rationale": "Chấp thuận chẩn đoán cú pháp trúc trắc của R1 ('Ba Bài' bị tách khỏi 'Thứ Hai v.v.' dễ đọc nhầm), nhưng giữ thuật ngữ khóa 'Làm Hai Hạnh' theo R1-01 và chuẩn hóa theo hệ thống loại từ suttadasaka/suttattiṁsaka đã chốt ở sn29_b01 ('Mười Bài Kinh ...', 'Ba Mươi Bài Kinh ...', không dùng 'Bộ Ba'). Chuyển Dutiyādi sang 'Từ Thứ Hai Trở Đi' để sáng rõ trọn vẹn nghĩa hợp từ Dutiyādi + dvayakārīsutta + ttika. Đã ghi rõ nợ đồng bộ bắt buộc tại config.py dòng 4658."
+    },
+    {
+      "id": "R1-04",
+      "source": "R1",
+      "seg_id": "sn30.7-16:0.3",
+      "severity": "LOW",
+      "category": "added_word_title",
+      "decision": "REJECTED",
+      "before": "Mười Bài Kinh Bố Thí Trợ Duyên Tái Sinh Vào Loài Noãn Sinh (Aṇḍajadānūpakārasuttadasaka)",
+      "after": "Mười Bài Kinh Bố Thí Trợ Duyên Tái Sinh Vào Loài Noãn Sinh (Aṇḍajadānūpakārasuttadasaka)",
+      "rationale": "Bác bỏ thay đổi: tiêu đề này đã được T2 lô sn29_b01 chỉnh và khóa nguyên văn tại sn29.11-20:0.3 và config.py dòng 4659. Cụm diễn ý 'Tái Sinh Vào' là chủ đích biên tập ở cấp tiêu đề [H1] để tránh hiểu nhầm thành 'bố thí cho đối tượng nhận là loài noãn sinh', phản ánh đúng cấu trúc sahabyataṁ upapajjati trong chánh kinh."
+    },
+    {
+      "id": "R1-05",
+      "source": "R1",
+      "seg_id": "sn30.17-46:0.3",
+      "severity": "LOW",
+      "category": "added_word_title",
+      "decision": "REJECTED",
+      "before": "Các Bài Kinh Bố Thí Trợ Duyên Tái Sinh Vào Loài Thai Sinh v.v. (Jalābujadānūpakārasutta)",
+      "after": "Các Bài Kinh Bố Thí Trợ Duyên Tái Sinh Vào Loài Thai Sinh v.v. (Jalābujadānūpakārasutta)",
+      "rationale": "Bác bỏ thay đổi: khớp chính xác config.py dòng 4660 và quy ước tiêu đề loạt dānūpakāra của sn29_b01. Khác với sn29.21-50 (Jalābujādidānūpakārasuttattiṁsaka có hậu tố ādi và ttiṁsaka), nguyên bản MS sn30.17-46 chỉ ghi số ít Jalābujadānūpakārasutta; cách dùng 'Các Bài Kinh ... v.v.' phản ánh trung thực phạm vi 30 bài (30.17–46) mà không tự chêm con số 'Ba Mươi'. Ghi rõ đặc điểm MS này ở philological_notes."
+    },
+    {
+      "id": "R1-06",
+      "source": "R1",
+      "seg_id": "sn30.17-46:2.5",
+      "severity": "LOW",
+      "category": "added_parenthetical",
+      "decision": "REJECTED",
+      "before": "Tương Ưng Kim Sí Điểu (Supaṇṇasaṁyutta) đến đây là kết thúc.",
+      "after": "Tương Ưng Kim Sí Điểu (Supaṇṇasaṁyutta) đến đây là kết thúc.",
+      "rationale": "Bác bỏ vì đây không phải dòng [VĂN] thường hay endvagga mà là thẻ <p class='endkanda'> (xác nhận từ html_tpl.json), đánh dấu kết thúc trọn một Saṁyutta. Toàn bộ kho SN đã khóa quy ước kèm nguyên danh Pāli trong ngoặc tròn ở dòng endkanda: sn2.30:18.5 ('Tương Ưng Thiên Tử (Devaputtasaṁyutta) đến đây là kết thúc.'), sn21.12:6.6 ('... (Nidānavaggasaṁyuttapāḷi) đến đây là kết thúc.'), sn29.21-50:4.7 ('Tương Ưng Loài Rồng (Nāgasaṁyutta) đến đây là kết thúc.')."
+    },
+    {
+      "id": "R1-07",
+      "source": "R1",
+      "seg_id": "sn30.1:1.2",
+      "also_checked": [
+        "sn30.1:1.5",
+        "sn30.2:1.2",
+        "sn30.2:1.5",
+        "sn30.2:1.10"
+      ],
+      "severity": "LOW",
+      "category": "style_repetition",
+      "decision": "REJECTED",
+      "before": "“Này các Tỷ-kheo, có bốn loài sinh của loài Kim Sí Điểu.",
+      "after": "“Này các Tỷ-kheo, có bốn loài sinh của loài Kim Sí Điểu.",
+      "rationale": "Bác bỏ để đồng bộ nguyên mẫu với sn29_b01_final.json (sn29.1:1.2, 1.5; sn29.2:1.2, 1.8: 'có bốn loài sinh của loài rồng.'). Hai chữ 'loài' giữ hai tầng nghĩa phân biệt rõ ràng: 'loài sinh' (yoni: đường/nguồn sinh sản) và 'loài Kim Sí Điểu' (supaṇṇa: giống loài chim thần)."
+    },
+    {
+      "id": "R1-08",
+      "source": "R1",
+      "seg_id": "sn30.1:1.4",
+      "severity": "LOW",
+      "category": "typography",
+      "decision": "REJECTED",
+      "before": "Loài Kim Sí Điểu noãn sinh, loài Kim Sí Điểu thai sinh, loài Kim Sí Điểu thấp sinh, loài Kim Sí Điểu hóa sinh —",
+      "after": "Loài Kim Sí Điểu noãn sinh, loài Kim Sí Điểu thai sinh, loài Kim Sí Điểu thấp sinh, loài Kim Sí Điểu hóa sinh —",
+      "rationale": "Bác bỏ việc bỏ khoảng trắng trước dấu '—': câu song song sn29.1:1.4 ('Loài rồng noãn sinh, loài rồng thai sinh, loài rồng thấp sinh, loài rồng hóa sinh —') và nhiều lô SN đã khóa (sn2.23:12.5, sn22.47:2.2, sn25.1:1.8) đều đặt một khoảng trắng trước dấu '—' theo chuẩn trình bày tiếng Việt; việc MS viết dính 'supaṇṇā—' là quy ước ký tự của bản Bilara tiếng Anh/SuttaCentral."
+    },
+    {
+      "id": "R1-09",
+      "source": "R1",
+      "seg_id": "sn30.3:1.3",
+      "severity": "LOW",
+      "category": "style_repetition",
+      "decision": "REJECTED",
+      "before": "sau khi thân hoại, sau khi chết",
+      "after": "sau khi thân hoại, sau khi chết",
+      "rationale": "Bác bỏ để bảo toàn phép đối chiếu 1–1 với hai cụm liên tiếp kāyassa bhedā ('sau khi thân hoại') + paraṁ maraṇā ('sau khi chết') và đồng bộ tuyệt đối với toàn bộ sn29_b01_final.json (xuyên suốt sn29.3–29.50). Không tự chuyển thành thành ngữ Hán-Việt 'thân hoại mạng chung' vì làm mờ cấu trúc song hành gốc Pāli."
+    },
+    {
+      "id": "R1-10",
+      "source": "R1",
+      "seg_id": "sn30.17-46:2.2",
+      "severity": "LOW",
+      "category": "consistency_capitalization",
+      "decision": "REJECTED",
+      "before": "và bốn bài kinh Làm Hai Hạnh;",
+      "after": "và bốn bài kinh Làm Hai Hạnh;",
+      "rationale": "Bác bỏ vì đây là quy tắc viết hoa tiếng Việt chuẩn và đã khóa nhất quán ở kệ uddāna sn29_b01_final.json: sn29.21-50:4.1 viết hoa 'Kinh Đơn Thuần' khi 'Kinh' mở đầu tên riêng đứng đầu dòng, còn 4.2–4.3 viết thường 'và bốn bài kinh Bố-tát;', 'cùng bốn bài kinh Nghe;' khi 'bài kinh' đóng vai trò danh từ chỉ loại + danh từ chung đi sau số từ 'bốn'."
+    },
+    {
+      "id": "R1-11",
+      "source": "R1",
+      "seg_id": "sn30.17-46:1.18",
+      "severity": "LOW",
+      "category": "punctuation",
+      "decision": "REJECTED",
+      "before": "Phẩm Kim Sí Điểu, thứ nhất.",
+      "after": "Phẩm Kim Sí Điểu, thứ nhất.",
+      "rationale": "Bác bỏ để đồng bộ tuyệt đối với dòng endvagga song song tại sn29_b01_final.json (sn29.21-50:3.4: 'Phẩm Loài Rồng, thứ nhất.'), giữ đúng nhịp ngắt của trật tự Pāli 'Supaṇṇavaggo paṭhamo.'."
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "sn30.1:1.2, 1.4–1.5; sn30.2:1.6–1.10",
+      "pali": "supaṇṇayoniyo; aṇḍajā supaṇṇā … aṇḍajeva nāge haranti",
+      "note": "Supaṇṇa (su + paṇṇa, 'cánh đẹp', chỉ loài chim thần Garuḍa) được dịch thống nhất 'loài Kim Sí Điểu' (chuẩn Phật học Việt Nam; khác với bản EN Sujato dịch tự do là 'phoenixes' = phượng hoàng). Nāga = 'loài rồng' (khắc phục HTMC để nguyên '*Nāga*'), haranti = 'bắt đi' (khớp tiêu đề Kinh Bắt Đi). Bốn loài sinh thống nhất chính tả toàn dân hiện đại 'noãn sinh, thai sinh, thấp sinh, hóa sinh' (0 từ 'sanh', khớp sn29_b01_final.json). Tại sn30.2:1.6, trợ từ nhấn mạnh eva trong 'aṇḍajeva nāge' (= aṇḍaje eva) được bảo toàn chính xác thành 'chỉ bắt đi loài rồng noãn sinh'; đồng thời bỏ chữ 'Như vậy' HTMC tự chêm ở sn30.2:1.10 (gốc chỉ có 'Imā kho')."
+    },
+    {
+      "seg_id": "sn30.3:0.3, 1.4; sn30.4-6:0.3, 1.6; sn30.7-16:1.4; sn30.17-46:1.6",
+      "pali": "Dvayakārīsutta; kāyena dvayakārī hoti, vācāya dvayakārī, manasā dvayakārī",
+      "note": "Từ ghép dvayakārī (dvaya 'hai loại/hai mặt' + kārī gốc √kar 'người làm/tạo tác') chỉ hạng người tạo nghiệp hỗn hợp cả thiện lẫn ác (kusala và akusala) về thân, lời nói và ý — theo Chú giải Spk (Sāratthappakāsinī) và song bản MN ghi nhận tại canonical_tm.json dòng 18104–18105 (có từ bổ trợ vimissadiṭṭhiko), chính nghiệp pha trộn này kèm tâm ước nguyện dẫn đến tái sinh làm loài Kim Sí Điểu (sống lâu, dung sắc đẹp nhưng vẫn thuộc súc sinh đạo). Tuy R1-01/R1-02 có lý khi lưu ý sắc thái từ vựng 'hạnh', T2 vẫn bác bỏ để khóa chặt 'làm hai hạnh' xuyên suốt cả hai tương ưng liền kề (sn29_b01_final.json 8/8 câu, config.py dòng 4657, canonical_tm.json dòng 49102–49137), giữ cặp đối xứng truyền thống 'thiện hạnh / ác hạnh' và không chêm ngoặc chú giải vào chánh kinh."
+    },
+    {
+      "seg_id": "sn30.4-6:0.3; sn30.7-16:0.3; sn30.17-46:0.3",
+      "pali": "Dutiyādidvayakārīsuttattika; Aṇḍajadānūpakārasuttadasaka; Jalābujadānūpakārasutta",
+      "note": "Chỉnh duy nhất trong lô sn30_b01 (R1-03 MODIFIED) nằm tại sn30.4-6:0.3: đổi 'Kinh Ba Bài Làm Hai Hạnh Thứ Hai v.v.' thành 'Ba Bài Kinh Làm Hai Hạnh Từ Thứ Hai Trở Đi' để khử cú pháp trúc trắc và đồng bộ khuôn loại từ 'suttattika / suttadasaka / suttattiṁsaka' đã khóa ở sn29_b01 ('Mười Bài Kinh ...', 'Ba Mươi Bài Kinh ...'). Đã lập nợ đồng bộ config.py dòng 4658 (và khuyến nghị dòng 4664 ở sn31). Ở sn30.7-16:0.3 giữ 'Tái Sinh Vào' khóa theo sn29.11-20:0.3 để tránh hiểu nhầm đối tượng nhận bố thí. Đặc biệt, bản MS sn30.17-46:0.3 chỉ ghi danh từ số ít 'Jalābujadānūpakārasutta' (thiếu cả 'ādi' lẫn 'ttiṁsaka' so với 'Jalābujādidānūpakārasuttattiṁsaka' của sn29.21-50:0.3), nên giữ 'Các Bài Kinh ... v.v.' phản ánh đúng phạm vi 30 bài (30.17–46) mà không tự chêm số 'Ba Mươi'."
+    },
+    {
+      "seg_id": "sn30.7-16:1.9–1.18; sn30.17-46:1.11–1.13",
+      "pali": "annaṁ, pānaṁ, vatthaṁ, yānaṁ, mālaṁ, gandhaṁ, vilepanaṁ, seyyaṁ, āvasathaṁ, padīpeyyaṁ",
+      "note": "Khôi phục trọn bộ 10 vật bố thí trợ duyên (dānūpakāra) khớp 1–1 với MS, sn29_b01_final.json và song bản dn33:3.1.98, 3.1.128: (1) thức ăn, (2) nước uống, (3) vải vóc, (4) xe cộ, (5) vòng hoa, (6) hương, (7) dầu thoa, (8) giường nằm, (9) chỗ ở, (10) đèn đuốc. Đối chiếu vi_minh_chau_ref.md phát hiện bản HTMC trong sn30.7-16 chỉ liệt kê 7 vật ('đồ ăn, đồ uống, vải mặc, hương liệu xoa bóp, ngọa cụ, nhà cửa, đèn dầu') và BỎ SÓT 3 vật: yānaṁ (xe cộ), mālaṁ (vòng hoa) và gandhaṁ (hương). Tại sn30.17-46:1.11–1.13 giữ nguyên đúng chuỗi rút gọn 3 mục (thức ăn, nước uống, đèn đuốc) của MS."
+    },
+    {
+      "seg_id": "sn30.2:0.3; sn30.3:1.3–1.10; sn30.4-6:0.3; sn30.17-46:1.1–1.15",
+      "pali": "Harantisutta; Dutiyādidvayakārīsuttattika; ekacco … tassa … so … ahaṁ",
+      "note": "Tổng hợp các lỗi số hóa, chính tả và lược dịch được hiệu đính từ bản tham chiếu HTMC (vi_minh_chau_ref.md): (1) lỗi mã ký tự U+00D0 ('Ð') trong nhan đề '30.2. Mang Ði'; (2) lỗi đánh máy nghiêm trọng '30.4–6. Làm Hại Hạnh' ('Hại' thay vì 'Hai', làm đảo lệch hẳn nghĩa dvayakārī); (3) lỗi phương ngữ 'sanh', 'sanh cọng trú' (chuẩn hóa 'sinh', 'tái sinh cộng trú'); (4) chuyển nhầm ngôi số ít Pāli ('ekacco ... tassa ... so ... ahaṁ') sang số nhiều kèm chêm ngoặc đơn ('một loại (chúng sanh) ... chúng ... chúng ta'); (5) gộp toàn bộ sn30.4-6 và sn30.17-46 thành một dòng tóm tắt trong ngoặc đơn; (6) viết 'Sāvatthi' thiếu trường âm ī (chuẩn hóa 'Xá-vệ')."
+    },
+    {
+      "seg_id": "sn30.17-46:1.6–1.15; sn30.3:1.2",
+      "pali": "sn30.17-46:1.6–1.15; bhagavantaṁ abhivādetvā",
+      "note": "Kiểm chứng chéo với en_sujato.json cho thấy bản tiếng Anh Sujato BỎ TRỐNG hoàn toàn 10 phân đoạn chính văn sn30.17-46:1.6–1.15 (cùng 1.16, 1.18 và 2.0–2.4), chỉ ghi '(Tell all in full.)' ở 1.17; bản Việt T1/T2 khôi phục trọn vẹn từng phân đoạn khớp 1–1 với Mahāsaṅgīti (đặc biệt bảo lưu đầy đủ 3 mục thí rút gọn 1.11–1.13). Đồng thời ghi nhận biến dị MS đáng chú ý tại sn30.3:1.2: khác với sn29.3:1.2 (MS khuyết abhivādetvā), nguyên bản MS sn30.3:1.2 CÓ cụm 'bhagavantaṁ abhivādetvā' nên bản dịch giữ đầy đủ 'đảnh lễ Thế Tôn'."
+    },
+    {
+      "seg_id": "sn30.7-16:1.13, 1.16–1.17; sn30.17-46:1.17; sn30.3:1.3",
+      "pali": "mālaṁ; seyyaṁ; āvasathaṁ; piṇḍakena; upapajjatī",
+      "note": "Ghi nhận 5 lỗi lemmatization/chú thích tự động của từ điển NCPED trong dict_lookup.json (tương tự sn29_b01) để phòng tránh tái lỗi ở các lô sau: (1) 'mālaṁ' bị tra nhầm danh từ nam tính māla ('sân tròn/vòng rào') thay vì nữ tính mālā ('vòng hoa'); (2) 'seyyaṁ' bị tra nhầm tính từ seyya ('tốt hơn') thay vì nữ tính seyyā ('giường nằm'); (3) 'āvasathaṁ' bị lỗi gõ tiếng Anh 'hose' thay vì 'house'; (4) 'piṇḍakena' bị tra thành 'a lump of food' (nắm cơm) thay vì phó từ cách 3 'tính gộp tất cả'; (5) 'upapajjatī' bị gắn nhãn phân từ hiện tại thay vì động từ hiện tại ngôi 3 số ít upapajjati kéo dài ī trước -ti."
+    },
+    {
+      "seg_id": "sn30.1:1.4; sn30.3:1.3; sn30.17-46:1.18, 2.2, 2.5",
+      "pali": "opapātikā supaṇṇā—; kāyassa bhedā paraṁ maraṇā; Supaṇṇavaggo paṭhamo.; dvayakārī ca caturo;; Supaṇṇasaṁyuttaṁ samattaṁ.",
+      "note": "Xác lập tiêu chuẩn nhất quán liên tương ưng giữa sn29_b01 và sn30_b01 cho 5 phán quyết hình thức R1-06..R1-11 (dựa trên html_tpl.json): (1) thẻ <p class='endkanda'> giữ nguyên danh Pāli trong ngoặc '(Supaṇṇasaṁyutta)' khớp sn2.30, sn21.12, sn29.21-50; (2) thẻ <p class='endvagga'> giữ dấu phẩy 'Phẩm Kim Sí Điểu, thứ nhất.' khớp sn29.21-50:3.4; (3) khoảng trắng trước dấu gạch ngang dài 'hóa sinh —' khớp sn29.1:1.4; (4) 'sau khi thân hoại, sau khi chết' bảo toàn cấu trúc kép 1–1; (5) kệ uddāna viết thường 'bài kinh' sau số từ 'bốn' khớp sn29.21-50:4.2–4.3."
+    },
+    {
+      "seg_id": "sn30.17-46:1.16–2.5",
+      "pali": "Chacattālīsamaṁ. (Evaṁ piṇḍakena chacattālīsaṁ suttantā honti.) … Suddhikaṁ haranti ceva, dvayakārī ca caturo; Dānūpakārā tālīsaṁ, supaṇṇe suppakāsitāti.",
+      "note": "Khôi phục trọn vẹn nhãn kết bài ('Bài thứ nhất.' — không dùng phương ngữ 'nhứt' — đến 'Bài thứ bốn mươi sáu.'), dòng tổng kết trong ngoặc đơn nguyên bản MS (1.17), tên phẩm, kệ tóm tắt uddāna và câu kết Supaṇṇasaṁyuttaṁ (tất cả đều bị HTMC bỏ qua). Kiểm chứng số học uddāna khớp chính xác 100%: 1 (Suddhika, SN 30.1) + 1 (Haranti, SN 30.2) + 4 (dvayakārī ca caturo, SN 30.3–6) + 40 (dānūpakārā tālīsaṁ: 4 loài × 10 vật thí, SN 30.7–46) = 46 bài kinh (chacattālīsaṁ suttantā). Cả 6/6 bài kinh đều đạt cân bằng ngoặc kép/đơn tự nhiên diff=0/0 khớp tuyệt đối với nguyên bản MS."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "sn30.3:0.3",
+      "t1": "Kinh Làm Hai Hạnh (Dvayakārīsutta)",
+      "final": "Kinh Làm Hai Hạnh (Dvayakārīsutta)",
+      "reason": "T2 bác bỏ R1-01: giữ khóa 'Làm Hai Hạnh' khớp sn29_b01_final.json (8/8 câu), config.py:4657, canonical_tm.json:49102–49137 và HTMC; giải nghĩa dvayakārī đặt ở philological_notes."
+    },
+    {
+      "seg_id": "sn30.3:1.4; sn30.4-6:1.6; sn30.7-16:1.4; sn30.17-46:1.6",
+      "t1": "có người làm hai hạnh về thân, làm hai hạnh về lời nói, làm hai hạnh về ý.",
+      "final": "có người làm hai hạnh về thân, làm hai hạnh về lời nói, làm hai hạnh về ý.",
+      "reason": "T2 bác bỏ R1-02: đồng bộ R1-01 và khóa 1–1 theo sn29_b01_final.json (4/4 vị trí trong sn30)."
+    },
+    {
+      "seg_id": "sn30.4-6:0.3",
+      "t1": "Kinh Ba Bài Làm Hai Hạnh Thứ Hai v.v. (Dutiyādidvayakārīsuttattika)",
+      "final": "Ba Bài Kinh Làm Hai Hạnh Từ Thứ Hai Trở Đi (Dutiyādidvayakārīsuttattika)",
+      "reason": "T2 chỉnh R1-03 (MODIFIED): khử cú pháp trúc trắc, đồng bộ chuẩn loại từ 'Ba/Mười/Ba Mươi Bài Kinh' của sn29_b01 và giữ 'Làm Hai Hạnh'. Cần cập nhật config.py dòng 4658."
+    },
+    {
+      "seg_id": "sn30.7-16:0.3",
+      "t1": "Mười Bài Kinh Bố Thí Trợ Duyên Tái Sinh Vào Loài Noãn Sinh (Aṇḍajadānūpakārasuttadasaka)",
+      "final": "Mười Bài Kinh Bố Thí Trợ Duyên Tái Sinh Vào Loài Noãn Sinh (Aṇḍajadānūpakārasuttadasaka)",
+      "reason": "T2 bác bỏ R1-04: bảo toàn tiêu đề đã khóa tại sn29.11-20:0.3 và config.py:4659."
+    },
+    {
+      "seg_id": "sn30.17-46:0.3",
+      "t1": "Các Bài Kinh Bố Thí Trợ Duyên Tái Sinh Vào Loài Thai Sinh v.v. (Jalābujadānūpakārasutta)",
+      "final": "Các Bài Kinh Bố Thí Trợ Duyên Tái Sinh Vào Loài Thai Sinh v.v. (Jalābujadānūpakārasutta)",
+      "reason": "T2 bác bỏ R1-05: khớp config.py:4660 và phản ánh phạm vi 30 bài (30.17–46) khi MS chỉ ghi danh từ số ít."
+    },
+    {
+      "seg_id": "sn30.17-46:2.5",
+      "t1": "Tương Ưng Kim Sí Điểu (Supaṇṇasaṁyutta) đến đây là kết thúc.",
+      "final": "Tương Ưng Kim Sí Điểu (Supaṇṇasaṁyutta) đến đây là kết thúc.",
+      "reason": "T2 bác bỏ R1-06: thẻ endkanda luôn giữ nguyên danh Pāli trong ngoặc khớp sn2.30:18.5, sn21.12:6.6, sn29.21-50:4.7."
+    },
+    {
+      "seg_id": "sn30.1:1.2, 1.5; sn30.2:1.2, 1.5, 1.10",
+      "t1": "bốn loài sinh của loài Kim Sí Điểu",
+      "final": "bốn loài sinh của loài Kim Sí Điểu",
+      "reason": "T2 bác bỏ R1-07: đồng bộ 1–1 sn29_b01_final.json ('bốn loài sinh của loài rồng') và phân biệt rõ yoni với supaṇṇa."
+    },
+    {
+      "seg_id": "sn30.1:1.4",
+      "t1": "hóa sinh —",
+      "final": "hóa sinh —",
+      "reason": "T2 bác bỏ R1-08: giữ khoảng trắng trước dấu '—' khớp sn29.1:1.4 và quy ước trình bày Việt ngữ."
+    },
+    {
+      "seg_id": "sn30.3:1.3",
+      "t1": "sau khi thân hoại, sau khi chết",
+      "final": "sau khi thân hoại, sau khi chết",
+      "reason": "T2 bác bỏ R1-09: bảo toàn cấu trúc kép 1–1 kāyassa bhedā paraṁ maraṇā và đồng bộ sn29_b01_final.json."
+    },
+    {
+      "seg_id": "sn30.17-46:2.2",
+      "t1": "và bốn bài kinh Làm Hai Hạnh;",
+      "final": "và bốn bài kinh Làm Hai Hạnh;",
+      "reason": "T2 bác bỏ R1-10: 'bài kinh' viết thường sau số từ khớp chính tả tiếng Việt và sn29.21-50:4.2–4.3."
+    },
+    {
+      "seg_id": "sn30.17-46:1.18",
+      "t1": "Phẩm Kim Sí Điểu, thứ nhất.",
+      "final": "Phẩm Kim Sí Điểu, thứ nhất.",
+      "reason": "T2 bác bỏ R1-11: giữ dấu phẩy đồng bộ endvagga sn29.21-50:3.4 ('Phẩm Loài Rồng, thứ nhất.')."
+    }
+  ],
+  "modified_segments": [
+    {
+      "seg_id": "sn30.4-6:0.3",
+      "before": "Kinh Ba Bài Làm Hai Hạnh Thứ Hai v.v. (Dutiyādidvayakārīsuttattika)",
+      "after": "Ba Bài Kinh Làm Hai Hạnh Từ Thứ Hai Trở Đi (Dutiyādidvayakārīsuttattika)"
+    }
+  ]
+}

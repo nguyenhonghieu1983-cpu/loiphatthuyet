@@ -1,0 +1,371 @@
+{
+  "batch_id": "an4_b09",
+  "phase": "phase5_05",
+  "sutta_range": "an4.45–an4.49",
+  "sutta_titles": [
+    "an4.45: Kinh Rohitassa Thứ Nhất (Rohitassasutta)",
+    "an4.46: Kinh Rohitassa Thứ Hai (Dutiyarohitassasutta)",
+    "an4.47: Kinh Rất Xa Nhau (Suvidūrasutta)",
+    "an4.48: Kinh Visākha (Visākhasutta)",
+    "an4.49: Kinh Điên Đảo (Vipallāsasutta)"
+  ],
+  "segment_count": 151,
+  "final_sha256": "481900ccf429b98aa2f2bed23f7f9b594ea247bec4c53c262a36dd4949680d94",
+  "r1_summary": {
+    "total_findings": 16,
+    "by_severity": {
+      "HIGH": 0,
+      "MEDIUM": 2,
+      "LOW": 7,
+      "INFO": 7
+    },
+    "critical_focus": "0 lỗi HIGH; 2 lỗi MEDIUM gồm bỏ sót từ hô gọi ‘āvuso’ ở an4.46:1.9 (R1-M01) và bất nhất ‘vadāmi’ cùng phạm vi phủ định ‘nāhaṁ’ giữa an4.45:6.1 với an4.46:4.1 và chuỗi lặp (R1-M02); 7 tinh chỉnh LOW (nhất quán cặp cảm thán acchariyaṁ/abbhutaṁ, mốc thời gian ‘đêm qua’, ranh giới ngoặc lồng an4.46, trật tự vế và phân biệt cavati/kālaṅkato, câu kệ an4.47:2.5, anissitāya theo TM, và ‘mất tri giác’ → ‘tưởng mê mờ’ ở an4.49:3.6) cùng 7 ghi nhận INFO."
+  },
+  "t2_summary": {
+    "verdict_counts": {
+      "ACCEPTED": 10,
+      "MODIFIED": 3,
+      "REJECTED": 3
+    },
+    "edited_segments_count": 16,
+    "edited_segments": [
+      "an4.45:3.1",
+      "an4.45:4.2",
+      "an4.45:4.4",
+      "an4.45:4.6",
+      "an4.45:6.1",
+      "an4.46:1.2",
+      "an4.46:1.4",
+      "an4.46:1.6",
+      "an4.46:1.7",
+      "an4.46:1.9",
+      "an4.46:2.2",
+      "an4.46:2.4",
+      "an4.46:2.6",
+      "an4.46:3.4",
+      "an4.47:2.5",
+      "an4.49:3.6"
+    ],
+    "quote_balance": {
+      "double": "11/11",
+      "single": "9/9",
+      "nesting_errors": 0,
+      "by_sutta": {
+        "an4.45": {
+          "double": "5/5",
+          "single": "3/3"
+        },
+        "an4.46": {
+          "double": "1/1",
+          "single": "6/6"
+        },
+        "an4.47": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.48": {
+          "double": "3/3",
+          "single": "0/0"
+        },
+        "an4.49": {
+          "double": "1/1",
+          "single": "0/0"
+        }
+      }
+    },
+    "hygiene_clean": true,
+    "em_dash_balance": "1/1",
+    "em_dash_note": "1/1 dấu gạch ngang dài (—) ở an4.46:1.8 khớp nguyên bản Pāli Mahāsaṅgīti ('bhagavatā—').",
+    "ms_variants_locked": [
+      "Rohitassavagga",
+      "Rohitassasutta",
+      "Dutiyarohitassasutta",
+      "Rohitassa",
+      "Anāthapiṇḍika",
+      "Bhoja",
+      "Suvidūrasutta",
+      "Visākhasutta",
+      "Visākha",
+      "Pañcālaputta",
+      "Vipallāsasutta"
+    ]
+  },
+  "known_gate_false_positives": [],
+  "adjudications": [
+    {
+      "id": "R1-M01",
+      "seg_id": "an4.46:1.9",
+      "severity": "MEDIUM",
+      "category": "omission_and_consistency",
+      "verdict": "ACCEPTED",
+      "reason": "Bổ sung từ hô gọi ‘này Hiền giả,’ cho ‘āvuso’ bị sót ở đầu an4.46:1.9 (viết thường nối sau dấu ‘—’ ở an4.46:1.8), đồng bộ hoàn toàn với chuỗi câu song song an4.45:2.2, 3.3, 5.3, 6.1 và an4.46:1.5, 3.3, 4.1.",
+      "applied_segs": [
+        "an4.46:1.9"
+      ],
+      "final_text": "này Hiền giả, nơi nào không sinh, không già, không chết, không mệnh chung, không tái sinh, Ta không nói rằng bằng sự đi mà có thể biết được, thấy được hay đạt đến tận cùng của thế giới ấy.’"
+    },
+    {
+      "id": "R1-M02",
+      "seg_id": "an4.45:6.1",
+      "severity": "MEDIUM",
+      "category": "parallel_consistency_and_grammar_scope",
+      "verdict": "MODIFIED",
+      "reason": "Thống nhất toàn bộ 8 phân đoạn lặp (an4.45:2.2, 3.3, 5.3, 6.1; an4.46:1.5, 1.9, 3.3, 4.1) theo cấu trúc ‘Ta không nói rằng bằng sự đi mà có thể biết được, thấy được hay đạt đến tận cùng của thế giới ấy.’ và giữ nhất quán động từ vadāmi = ‘nói’ (khớp an4.45:6.2 và an4.46:4.2: ‘Ta cũng không nói rằng’). Phương án này bảo toàn 100% chuỗi khóa trong canonical_tm.json và tránh sắc thái hạn chế năng lực cá nhân của Đức Phật (‘Ta không thể’). Khác biệt dấu ngoặc lồng MS tại an4.45:6.1 (‘... patteyyan’ti vadāmi) và dấu phẩy ‘nāhaṁ,’ tại an4.46:4.1 được ghi rõ trong philological_notes.",
+      "applied_segs": [
+        "an4.45:6.1"
+      ],
+      "final_text": "“Này Hiền giả, nơi nào không sinh, không già, không chết, không mệnh chung, không tái sinh, Ta không nói rằng bằng sự đi mà có thể biết được, thấy được hay đạt đến tận cùng của thế giới ấy."
+    },
+    {
+      "id": "R1-L01",
+      "seg_id": "an4.45:3.1",
+      "severity": "LOW",
+      "category": "internal_consistency",
+      "verdict": "ACCEPTED",
+      "reason": "Thống nhất thứ tự cặp cảm thán ‘acchariyaṁ ... abbhutaṁ’ thành ‘Thật kỳ diệu thay, bạch Thế Tôn! Thật hy hữu thay, bạch Thế Tôn!’ cho cả 4 câu (sửa an4.45:3.1 và an4.46:1.7 khớp với an4.45:5.1, an4.46:3.1 và đa số tiền lệ canonical_tm.json: 6/1).",
+      "applied_segs": [
+        "an4.45:3.1",
+        "an4.46:1.7"
+      ],
+      "final_text": "“Thật kỳ diệu thay, bạch Thế Tôn! Thật hy hữu thay, bạch Thế Tôn!"
+    },
+    {
+      "id": "R1-L02",
+      "seg_id": "an4.46:1.2",
+      "severity": "LOW",
+      "category": "temporal_accuracy",
+      "verdict": "ACCEPTED",
+      "reason": "Đổi ‘đêm nay’ thành ‘đêm qua’ để đúng ngữ cảnh sáng hôm sau ngay sau an4.46:1.1 (‘tassā rattiyā accayena’ = ‘khi đêm ấy đã qua’), tránh hiểu nhầm thành đêm sắp tới.",
+      "applied_segs": [
+        "an4.46:1.2"
+      ],
+      "final_text": "“Này các Tỷ-kheo, đêm qua, Thiên tử Rohitassa, khi đêm đã về khuya, với dung sắc thù thắng chiếu sáng toàn bộ Kỳ Viên, đi đến chỗ Ta; sau khi đến, đảnh lễ Ta rồi đứng sang một bên. Đứng sang một bên, này các Tỷ-kheo, Thiên tử Rohitassa bạch Ta:"
+    },
+    {
+      "id": "R1-L03",
+      "seg_id": "an4.46:1.9",
+      "severity": "LOW",
+      "category": "quotation_boundary_clarity",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên ranh giới dấu ngoặc đơn cong theo đúng nguyên bản Mahāsaṅgīti (an4.46 có double 1/1, single 6/6 cân bằng tuyệt đối) để tránh tự đặt tầng ngoặc thứ ba không chuẩn khi an4.46:3.3 trích lại lời Thế Tôn; người nói ở an4.46:2.1 (‘Bạch Thế Tôn, thuở xưa con là một vị ẩn sĩ tên là Rohitassa...’) đã rõ ràng ngay đầu câu. Ghi chú minh bạch trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "Bạch Thế Tôn, thuở xưa con là một vị ẩn sĩ tên là Rohitassa, con dòng Bhoja, có thần thông, đi được giữa hư không."
+    },
+    {
+      "id": "R1-L04",
+      "seg_id": "an4.45:4.6",
+      "severity": "LOW",
+      "category": "syntax_clarity_and_lexical_distinction",
+      "verdict": "ACCEPTED",
+      "reason": "Thực hiện cả hai điểm ở an4.45:4.6 và an4.46:2.6: (1) đưa ‘con có tuổi thọ một trăm năm, sống được một trăm năm;’ lên trước để cụm ‘ngoài những lúc...’ bổ nghĩa trực tiếp cho ‘con đã đi suốt một trăm năm’; (2) tách nghĩa ‘kālaṅkato’ thành ‘qua đời’ để phân biệt với ‘cavati’ = ‘mệnh chung’ (đã khóa trong canonical_tm.json tại an4.45:2.2 vv.). Giữ nguyên ‘một trăm năm’ 3 lần.",
+      "applied_segs": [
+        "an4.45:4.6",
+        "an4.46:2.6"
+      ],
+      "final_text": "Bạch Thế Tôn, con có tuổi thọ một trăm năm, sống được một trăm năm; ngoài những lúc ăn, uống, nhai, nếm, ngoài những lúc đại tiện, tiểu tiện, ngoài những lúc ngủ nghỉ để giải trừ mệt mỏi, con đã đi suốt một trăm năm mà vẫn chưa đạt đến tận cùng của thế giới, rồi qua đời ngay giữa đường."
+    },
+    {
+      "id": "R1-L05",
+      "seg_id": "an4.47:2.5",
+      "severity": "LOW",
+      "category": "verse_grammar_and_ambiguity",
+      "verdict": "MODIFIED",
+      "reason": "Khắc phục cả ba điểm (‘have’ = quả thật thay cho ‘Thật ra’, khôi phục ‘tato’ = ‘thế’, xóa mơ hồ ‘người nói còn xa hơn’), đồng thời gọt gọn thành câu 7 chữ ‘Quả thật, người bảo xa hơn thế:’ để hài hòa nhịp 7 chữ của khổ kệ an4.47:2.1–2.6 và lặp lại đúng lối nói ‘người bảo’ ở câu 2.2.",
+      "applied_segs": [
+        "an4.47:2.5"
+      ],
+      "final_text": "Quả thật, người bảo xa hơn thế:"
+    },
+    {
+      "id": "R1-L06",
+      "seg_id": "an4.48:1.2",
+      "severity": "LOW",
+      "category": "tm_consistency_vs_clarity",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên ‘không nương tựa’ (anissitāya) ở cả 4 câu an4.48:1.2, 2.1, 2.2, 3.3 để bảo toàn tính nhất quán liên bộ kinh với canonical_tm.json (3/3 câu tiền lệ SN 21.7 Visākhasutta khóa nguyên văn ‘trọn vẹn và không nương tựa’), đồng thời không tự chêm danh từ chú giải ngoài Pāli vào chánh văn. Ghi rõ sắc thái nghĩa và chú giải AA trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "Lúc bấy giờ, Tôn giả Visākha Pañcālaputta ở trong hội trường đang dùng pháp thoại chỉ bày, khích lệ, làm cho phấn khởi và làm cho hoan hỷ các Tỷ-kheo, với lời nói nhã nhặn, rõ ràng, rành mạch, làm sáng tỏ ý nghĩa, trọn vẹn và không nương tựa."
+    },
+    {
+      "id": "R1-L07",
+      "seg_id": "an4.49:3.6",
+      "severity": "LOW",
+      "category": "modern_vietnamese_connotation",
+      "verdict": "MODIFIED",
+      "reason": "Đồng thuận loại bỏ cụm ‘mất tri giác’ mang nghĩa y khoa bất tỉnh/hôn mê, đồng thời tinh chỉnh thành ‘tâm điên loạn, tưởng mê mờ.’ (6 chữ) để giữ liên kết từ vựng ‘saññā’ = ‘tưởng’ xuyên suốt bài kinh, không lặp chữ ‘loạn’ và bảo toàn nhịp 6 chữ của khổ kệ.",
+      "applied_segs": [
+        "an4.49:3.6"
+      ],
+      "final_text": "tâm điên loạn, tưởng mê mờ."
+    },
+    {
+      "id": "R1-I01",
+      "seg_id": "an4.45:0.3",
+      "severity": "INFO",
+      "category": "title_fidelity_note",
+      "verdict": "ACCEPTED",
+      "reason": "Giữ nguyên tiêu đề khóa trong config.py ‘Kinh Rohitassa Thứ Nhất’ (đối ứng Dutiyarohitassasutta = Kinh Rohitassa Thứ Hai) và ghi nhận minh bạch việc nguyên bản MS Pāli chỉ ghi ‘Rohitassasutta’ trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "Kinh Rohitassa Thứ Nhất"
+    },
+    {
+      "id": "R1-I02",
+      "seg_id": "an4.45:4.4",
+      "severity": "INFO",
+      "category": "stylistic_smoothness",
+      "verdict": "ACCEPTED",
+      "reason": "Chỉnh cấu trúc sở hữu cách Pāli hơi cứng ‘với con, người có được tốc độ như vậy và sải bước như vậy,’ thành ‘Bạch Thế Tôn, có được tốc độ và sải bước như vậy, nơi con liền khởi lên ý muốn này:’ đồng bộ ở cả an4.45:4.4 và an4.46:2.4.",
+      "applied_segs": [
+        "an4.45:4.4",
+        "an4.46:2.4"
+      ],
+      "final_text": "Bạch Thế Tôn, có được tốc độ và sải bước như vậy, nơi con liền khởi lên ý muốn này:"
+    },
+    {
+      "id": "R1-I03",
+      "seg_id": "an4.46:1.4",
+      "severity": "INFO",
+      "category": "stylistic_smoothness",
+      "verdict": "ACCEPTED",
+      "reason": "Chuyển dạng bị động khô ‘Khi được nói vậy,’ sang chủ động mượt mà đúng người nói và phù hợp đa số tiền lệ canonical_tm.json (128 ‘Nghe/Khi nghe’ so với 107 ‘Khi được nói (như) vậy’): an4.46:1.4 → ‘Khi nghe hỏi vậy,’, an4.46:1.6 → ‘Khi nghe nói vậy,’, an4.46:3.4 → ‘Khi nghe bạch vậy,’.",
+      "applied_segs": [
+        "an4.46:1.4",
+        "an4.46:1.6",
+        "an4.46:3.4"
+      ],
+      "final_text": "Khi nghe hỏi vậy, này các Tỷ-kheo, Ta nói với Thiên tử Rohitassa:"
+    },
+    {
+      "id": "R1-I04",
+      "seg_id": "an4.45:4.2",
+      "severity": "INFO",
+      "category": "lexical_nuance",
+      "verdict": "ACCEPTED",
+      "reason": "Tinh chỉnh ‘katūpāsano’ từ ‘thuần thục,’ thành ‘dày công luyện tập,’ đồng bộ cả an4.45:4.2 và an4.46:2.2 để tránh trùng nghĩa với ‘katahattho’ (‘thành thạo tay nghề’).",
+      "applied_segs": [
+        "an4.45:4.2",
+        "an4.46:2.2"
+      ],
+      "final_text": "Bạch Thế Tôn, tốc độ của con như thế này: ví như một người bắn cung có cây cung cứng, đã được huấn luyện, thành thạo tay nghề, dày công luyện tập, với một mũi tên nhẹ có thể dễ dàng bắn ngang vượt qua bóng một cây ta-la."
+    },
+    {
+      "id": "R1-I05",
+      "seg_id": "an4.48:1.2",
+      "severity": "INFO",
+      "category": "lexical_and_verse_confirmation",
+      "verdict": "ACCEPTED",
+      "reason": "Xác nhận giữ nguyên ‘trọn vẹn’ cho ‘pariyāpannāya’ (khớp bài đọc MS và TM) và ‘người chẳng hay’ tại an4.48:4.1 (mạch lạc khi đọc liền 4.2–4.3), không cần chỉnh sửa.",
+      "applied_segs": [],
+      "final_text": "Khi chưa lên tiếng, người chẳng hay,"
+    },
+    {
+      "id": "R1-I06",
+      "seg_id": "an4.49:5.1",
+      "severity": "INFO",
+      "category": "verse_enjambment_and_rhythm",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên cách ngắt dòng bám sát 1–1 MS Pāli ở an4.49:5.1–5.2 (‘Nhưng khi chư Phật ở trên đời, / xuất hiện, bậc tỏa ánh sáng;’) giữ đúng cụm ‘bậc tỏa ánh sáng’ cho ‘pabhaṅkarā’; giữ ‘thấy cái khổ là khổ,’ ở an4.49:6.4 (5 chữ — đính chính nhẹ so với R1 ghi 6 chữ, vẫn cân nhịp hơn 4 chữ trần).",
+      "applied_segs": [],
+      "final_text": "Nhưng khi chư Phật ở trên đời,"
+    },
+    {
+      "id": "R1-I07",
+      "seg_id": "an4.45:8.1",
+      "severity": "INFO",
+      "category": "stylistic_ellipsis_confirmation",
+      "verdict": "ACCEPTED",
+      "reason": "Xác nhận giữ nguyên việc lược tiểu từ nhấn mạnh ‘have’ ở an4.45:8.1/an4.46:6.1 (đã khóa trong canonical_tm.json) và gộp hai lần hô gọi ‘bhante’ thành một ở an4.45:2.1/an4.46:1.3 cho tự nhiên tiếng Việt.",
+      "applied_segs": [],
+      "final_text": "Bởi vậy, bậc sáng suốt, thấu hiểu thế gian,"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "an4.45:0.3, 1.1; an4.46:0.3",
+      "term": "Rohitassasutta / Dutiyarohitassasutta / Sāvatthī / Jetavana / Anāthapiṇḍika",
+      "note": "Giữ tiêu đề khóa trong config.py (‘Kinh Rohitassa Thứ Nhất’), ghi nhận minh bạch nguyên bản MS chỉ ghi ‘Rohitassasutta’ không có ‘Paṭhama’ (R1-I01). Đồng bộ địa danh quen thuộc Xá-vệ và Kỳ Viên theo Hiến pháp v1.1.0-LOCKED, giữ dấu phụ Pāli MS cho Rohitassa, Bhoja và Anāthapiṇḍika."
+    },
+    {
+      "seg_id": "an4.45:2.1–2.2, 3.3, 5.3, 6.1; an4.46:1.3, 1.5, 1.9, 3.3, 4.1",
+      "term": "āvuso / nāhaṁ ... ñāteyyaṁ daṭṭheyyaṁ patteyyanti vadāmi",
+      "note": "Phục hồi ‘āvuso’ (‘này Hiền giả,’) bị sót tại an4.46:1.9 (R1-M01). Thống nhất cả 8 lần xuất hiện câu tuyên ngôn cốt lõi (kể cả an4.45:6.1) theo công thức ‘Ta không nói rằng bằng sự đi mà có thể biết được, thấy được hay đạt đến tận cùng của thế giới ấy.’ (R1-M02), nhất quán ‘vadāmi’ = ‘nói’ với an4.45:6.2/46:4.2 và bảo toàn canonical_tm.json. Ghi nhận dấu ngoặc đơn nội tại của riêng MS an4.45:6.1 (‘... patteyyan’ti vadāmi) và dấu phẩy ‘nāhaṁ,’ ở an4.46:4.1. Khôi phục trật tự Pāli biết→thấy→đạt đến (HTMC đảo thấy→biết) và đổi sanh→sinh."
+    },
+    {
+      "seg_id": "an4.45:3.1, 4.2, 4.4, 4.6, 5.1; an4.46:1.2, 1.4–1.7, 2.2, 2.4, 2.6, 3.1, 3.4",
+      "term": "acchariyaṁ abbhutaṁ / imaṁ rattiṁ / evaṁ vutte / katūpāsano / vassasatāyuko / kālaṅkato",
+      "note": "Thống nhất ‘Thật kỳ diệu thay ... Thật hy hữu thay’ cả 4 câu khớp đa số canonical_tm.json 6/1 (R1-L01); sửa ‘đêm nay’ → ‘đêm qua’ sau ‘tassā rattiyā accayena’ (R1-L02); chuyển ‘Evaṁ vutte,’ sang chủ động theo người nói khớp TM 128/107 (R1-I03); chỉnh ‘katūpāsano’ → ‘dày công luyện tập’ tách biệt ‘katahattho’ (R1-I04) và giữ nghĩa ‘tiriyaṁ atipāteyya’ = ‘bắn ngang vượt qua’; làm mượt sở hữu cách ‘nơi con’ (R1-I02). Tại 45:4.6/46:2.6 đảo cụm ‘ngoài những lúc...’ về sau tuổi thọ để bổ nghĩa trực tiếp ‘đã đi suốt một trăm năm’, giữ chuẩn ‘vassasatāyuko/vassasatajīvī/vassasataṁ = một trăm năm’, và phân biệt ‘kālaṅkato’ = ‘qua đời’ với ‘cavati’ = ‘mệnh chung’ (TM) (R1-L04)."
+    },
+    {
+      "seg_id": "an4.45:6.2–6.3, 8.1–8.4; an4.46:1.8–3.3, 4.2–4.3, 6.1–6.4",
+      "term": "byāmamatte kaḷevare sasaññimhi samanake / dấu ngoặc lồng an4.46",
+      "note": "Khôi phục trọn vẹn mệnh đề then chốt an4.45:6.2 / an4.46:4.2 bị HTMC bỏ sót. Sửa lỗi dịch nặng ‘byāmamatte’ (‘mấy tấc’ → ‘một sải tay’ = fathom) và ‘samanake’ (‘những tư duy’ → ‘có tâm’). Giữ nguyên dấu gạch ngang dài 1–1 tại an4.46:1.8 (‘bhagavatā—’) và ranh giới ngoặc đơn MS tại an4.46:1.9–3.3 để tránh tự đặt tầng ngoặc thứ ba (R1-L03). Xác nhận lược tiểu từ ‘have’ trong kệ TM an4.45:8.1/46:6.1 và gộp hô gọi ‘bhante’ ở 45:2.1/46:1.3 (R1-I07)."
+    },
+    {
+      "seg_id": "an4.47:0.3, 1.4, 1.7, 1.9, 2.5, 3.1, 3.4",
+      "term": "Suvidūrasutta / verocano / sataṁ–asataṁ / Tato have dūrataraṁ vadanti / abyāyiko samāgamo",
+      "note": "Chuẩn hóa tiêu đề khóa ‘Kinh Rất Xa Nhau’, đổi phương ngữ ‘nhứt→nhất’, phục hồi ‘verocano’ (‘chói sáng’) và trật tự MS ‘sataṁ → asataṁ’ (bị HTMC đảo). Tránh bẫy đồng âm ‘sataṁ’ (‘bậc thiện’, không phải ‘một trăm’). Tinh chỉnh câu kệ 2.5 thành ‘Quả thật, người bảo xa hơn thế:’ (R1-L05) bảo toàn ‘have’, ‘tato’ và đối ứng ‘người bảo’ ở 2.2. Chuẩn hóa ‘samāgamo’ = ‘kết giao’, ‘abyāyiko’ = ‘bền vững’ (tránh ‘thường hằng’) và ‘asabbhi’ = ‘kẻ bất thiện’."
+    },
+    {
+      "seg_id": "an4.48:0.3, 1.2, 2.1–2.2, 3.1, 3.3",
+      "term": "Visākha Pañcālaputta / sandasseti ... pariyāpannāya anissitāya",
+      "note": "Đính chính lỗi tên giống cái/đánh máy HTMC (‘Visàkhà Panàliputta’) về đúng danh từ giống đực chuẩn MS ‘Visākha Pañcālaputta’. Mở rộng đầy đủ các đoạn bị HTMC lược dấu ‘…’ và bổ sung gạch nối ‘Tỷ-kheo’. Giữ nguyên công thức ‘với lời nói nhã nhặn, rõ ràng, rành mạch, làm sáng tỏ ý nghĩa, trọn vẹn và không nương tựa’ khớp tuyệt đối 3/3 tiền lệ canonical_tm.json từ SN 21.7 Visākhasutta (R1-L06, R1-I05), đồng thời ghi chú nghĩa ‘anissitāya’ (không lệ thuộc/bám chấp, AA giải là không nương tựa tham ái và tà kiến) mà không tự chêm từ ngoài Pāli."
+    },
+    {
+      "seg_id": "an4.48:4.1–5.4",
+      "term": "Nābhāsamānaṁ / paggaṇhe / isinaṁ dhajo",
+      "note": "Xác nhận ‘người chẳng hay’ tại 48:4.1 rõ nghĩa khi đọc liền 4.2–4.3 (R1-I05). Bảo toàn thể khuyến thỉnh ‘paggaṇhe’ (‘giương cao’), đồng bộ trọn vẹn các câu kệ đã khóa TM tại 48:4.2–5.4 và lược tính từ ‘chơn diệu’ không có trong MS ‘dhammaṁ’."
+    },
+    {
+      "seg_id": "an4.49:0.3, 1.4, 2.1–2.7, 3.5–3.6, 4.2, 4.4",
+      "term": "Vipallāsasutta / sukhanti / nasaññāvipallāso / sattā / khittacittā visaññino / ayogakkhemino",
+      "note": "Sửa mã Unicode ‘Ð’ (U+00D0) → ‘Đ’ (U+0110) trong tiêu đề khóa ‘Kinh Điên Đảo’; hiệu đính ‘sukhanti’ (‘không khổ’ → ‘là lạc’); mở rộng đầy đủ 3 vế phủ định 2.4–2.6 bị HTMC lược; tránh bẫy ‘sattā’ (‘chúng sinh’, không phải ‘bảy’); sửa ‘micchādiṭṭhihatā’ (‘bị tà kiến hại’), giữ cặp chơi chữ ‘yogayuttā / ayogakkhemino’ (‘vướng ách / an ổn khỏi ách’). Tinh chỉnh ‘visaññino’ từ ‘mất tri giác’ (mang sắc thái hôn mê y khoa) sang ‘tưởng mê mờ’ (R1-L07) để giữ liên kết với ‘saññā’ = ‘tưởng’."
+    },
+    {
+      "seg_id": "an4.49:5.1–7.4",
+      "term": "buddhā pabhaṅkarā / sacittaṁ paccaladdhā / anattani anattāti",
+      "note": "Bảo toàn số nhiều ‘chư Phật’ cho ‘buddhā’, giữ cách ngắt dòng 1–1 MS tại 5.1–5.2 (‘bậc tỏa ánh sáng’ cho ‘pabhaṅkarā’) và nhịp 5 chữ cân đối ‘thấy cái khổ là khổ,’ ở 6.4 (R1-I06). Chỉnh ‘sacittaṁ paccaladdhā’ thành ‘liền lấy lại được tâm mình’ và sửa lỗi nghiêm trọng của HTMC ở 7.1 (‘Thấy tự ngã, không ngã’ → ‘thấy vô ngã là vô ngã’)."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an4.45:3.1; an4.46:1.7",
+      "update": "Thống nhất ‘Thật kỳ diệu thay, bạch Thế Tôn! Thật hy hữu thay, bạch Thế Tôn!’ khớp an4.45:5.1, an4.46:3.1 và TM (R1-L01 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.45:4.2; an4.46:2.2",
+      "update": "Đổi ‘thuần thục,’ → ‘dày công luyện tập,’ cho ‘katūpāsano’ tránh trùng nghĩa ‘katahattho’ (R1-I04 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.45:4.4; an4.46:2.4",
+      "update": "Gọt cú pháp sở hữu cách thành ‘Bạch Thế Tôn, có được tốc độ và sải bước như vậy, nơi con liền khởi lên ý muốn này:’ (R1-I02 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.45:4.6; an4.46:2.6",
+      "update": "Đưa ‘con có tuổi thọ một trăm năm, sống được một trăm năm;’ lên trước cụm ‘ngoài những lúc...’ và đổi ‘mệnh chung’ → ‘qua đời’ cho ‘kālaṅkato’ (R1-L04 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.45:6.1",
+      "update": "Thống nhất ‘“Này Hiền giả, ... Ta không nói rằng bằng sự đi mà có thể biết được, thấy được hay đạt đến tận cùng của thế giới ấy.’ khớp cả 7 câu lặp và canonical_tm.json (R1-M02 MODIFIED)."
+    },
+    {
+      "seg_id": "an4.46:1.2",
+      "update": "Đổi ‘đêm nay’ → ‘đêm qua’ đúng ngữ cảnh sáng hôm sau (R1-L02 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.46:1.4, 1.6, 3.4",
+      "update": "Đổi ‘Khi được nói vậy,’ → ‘Khi nghe hỏi vậy,’ (1.4), ‘Khi nghe nói vậy,’ (1.6), ‘Khi nghe bạch vậy,’ (3.4) (R1-I03 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.46:1.9",
+      "update": "Bổ sung ‘này Hiền giả,’ bị sót cho ‘āvuso’ ngay đầu câu sau dấu ‘—’ (R1-M01 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.47:2.5",
+      "update": "Đổi ‘Thật ra, người nói còn xa hơn:’ → ‘Quả thật, người bảo xa hơn thế:’ (R1-L05 MODIFIED)."
+    },
+    {
+      "seg_id": "an4.49:3.6",
+      "update": "Đổi ‘tâm điên loạn, mất tri giác.’ → ‘tâm điên loạn, tưởng mê mờ.’ (R1-L07 MODIFIED)."
+    }
+  ]
+}

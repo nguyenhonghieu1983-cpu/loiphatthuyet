@@ -1,0 +1,313 @@
+{
+  "batch_id": "an10_b21",
+  "phase": "phase5_20",
+  "role": "T2_ADJUDICATOR_CLEAN_CONTEXT",
+  "uids": [
+    "an10.81",
+    "an10.82",
+    "an10.83"
+  ],
+  "sutta_range": "an10.81..an10.83",
+  "label": "AN 10.81–10.83 Phẩm 9 (Theravagga) 1/4 (67 đoạn)",
+  "segment_count": 67,
+  "glossary_version": "1.1.0-LOCKED",
+  "header_lock_verification": {
+    "an10.81:0.1": "Tăng Chi Bộ 10",
+    "an10.81:0.2": "9. Phẩm Trưởng Lão",
+    "an10.81:0.3": "Kinh Tôn Giả Vāhana",
+    "an10.82:0.1": "Tăng Chi Bộ 10",
+    "an10.82:0.2": "9. Phẩm Trưởng Lão",
+    "an10.82:0.3": "Kinh Tôn Giả Ānanda",
+    "an10.83:0.1": "Tăng Chi Bộ 10",
+    "an10.83:0.2": "9. Phẩm Trưởng Lão",
+    "an10.83:0.3": "Kinh Tôn Giả Puṇṇiya",
+    "title_0_3_changed": false
+  },
+  "t1_sha256": "d0a548541a3e6d856cd17531800db66f0f5ccb3dba244b9c2a8576ce6e945f13",
+  "final_sha256": "98eaab39939ab076aeec8e7c5dba52ad576245e9bdce25617ec1039cc996741a",
+  "gate1_note": "Gate 1 PASS (hard_errors=0, warnings=0, t1_sha256=d0a548541a3e6d856cd17531800db66f0f5ccb3dba244b9c2a8576ce6e945f13); không có cảnh báo cần giải tỏa.",
+  "gate1_warning_resolutions": [],
+  "r1_total_findings": 6,
+  "decision_counts": {
+    "ACCEPTED": 1,
+    "MODIFIED": 4,
+    "REJECTED": 1
+  },
+  "edits_count": 19,
+  "edited_segments_count": 19,
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "key": "an10.81:0.3, an10.82:0.3, an10.83:0.3",
+      "severity": "MINOR",
+      "category": "editorial_addition",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ rút gọn để tuân thủ quy ước khóa cứng của AN 9–10 trong HANDOFF_PHASE5_20.md và config.py: giữ 'Tôn Giả' trước tên đệ tử ở :0.3 ('Kinh Tôn Giả Vāhana', 'Kinh Tôn Giả Ānanda', 'Kinh Tôn Giả Puṇṇiya'), tương đồng các bài trước (như an10.60 'Kinh Tôn Giả Girimānanda'). Đồng thời giữ nguyên chính tả MS Bilara 'Vāhana' (không đổi sang dị bản 'Bāhuna'/'Bàhuna' của HTMC và Sujato).",
+      "applied_change": "Giữ nguyên cả 3 tiêu đề :0.3 (title_0_3_changed=false)."
+    },
+    {
+      "id": "R1-02",
+      "key": "an10.81:1.2, an10.82:1.1, an10.83:1.1",
+      "severity": "MINOR",
+      "category": "cross_sutta_consistency",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: cùng khuôn Pāli 'upasaṅkamitvā bhagavantaṁ abhivādetvā ekamantaṁ nisīdi' nhưng T1 lệch giữa 'sau khi đến, Tôn giả', 'sau khi đến,', 'khi đến nơi, Tôn giả' và 'ngồi xuống một bên' vs 'ngồi sang một bên' (do hai mẫu TM khác nhau). Thống nhất thành 'sau khi đến, đảnh lễ Thế Tôn rồi ngồi xuống một bên.' trong cả 3 bài; riêng phân từ ekamantaṁ nisinnaṁ ở 82:1.1 chỉnh thành 'đang ngồi một bên' chuẩn xác hơn 'đang ngồi xuống một bên'.",
+      "applied_change": "an10.81:1.2: lược chủ ngữ lặp 'Tôn giả'; an10.82:1.1: 'ngồi sang một bên' → 'ngồi xuống một bên' & 'đang ngồi sang một bên' → 'đang ngồi một bên'; an10.83:1.1: 'khi đến nơi, Tôn giả đảnh lễ' → 'sau khi đến, đảnh lễ'."
+    },
+    {
+      "id": "R1-03",
+      "key": "an10.81:2.13",
+      "severity": "MINOR",
+      "category": "style_fluency",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận hướng làm mượt cụm 'vươn lên vượt khỏi mặt nước và đứng' còn cứng ở cuối vế; tuy nhiên không thêm tính từ 'thẳng' (ngoài Pāli) và không đảo trật tự 'đứng' lên trước 'vươn lên' để giữ đúng chuỗi hành động paccuggamma → ṭhitaṁ → anupalittaṁ.",
+      "applied_change": "an10.81:2.13: 'vươn lên vượt khỏi mặt nước và đứng, không bị dính nước;' → 'vươn lên khỏi mặt nước mà đứng, không bị dính nước;'."
+    },
+    {
+      "id": "R1-04",
+      "key": "an10.82:2.1..an10.82:23.1",
+      "severity": "MINOR",
+      "category": "style_fluency",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận một phần nhận xét cụm 'mà vẫn sẽ' hơi nặng khi lặp 11 lần ở nửa phủ định (2.1..12.1). Bác bỏ đề xuất lược thì tương lai 'sẽ' (āpajjissati) hoặc thêm từ tình thái 'không thể' vào netaṁ ṭhānaṁ vijjati; chỉ lược chữ 'vẫn' thừa ('mà vẫn sẽ' → 'mà sẽ') ở 2.1..12.1, giữ nguyên 13.1..23.1 (vốn không có 'vẫn'), bảo toàn trọn vẹn 22 cặp ngoặc đơn cong ‘…’ khớp ‘…’ti trong MS Bilara.",
+      "applied_change": "an10.82:2.1..12.1 (11 đoạn): 'mà vẫn sẽ đạt đến' → 'mà sẽ đạt đến'."
+    },
+    {
+      "id": "R1-05",
+      "key": "an10.83:1.2, 2.1, 2.2, 3.7, 3.8, 4.1, 4.2, 4.3",
+      "severity": "MINOR",
+      "category": "terminology_nuance",
+      "decision": "MODIFIED",
+      "rationale": "Tách hai phần: (a) Bác bỏ việc đổi 'cảm hứng thuyết pháp hiện khởi' — đây là cụm đã khóa nhất quán trên 4/4 mục canonical_tm.json từ kinh song song an8.82 và hoàn toàn không va chạm ngữ nghĩa với 'lời cảm hứng' (udāna). (b) Chấp thuận thay 'khéo phát ngôn' (vākkaraṇo) vốn mang sắc thái hành chính hiện đại bằng 'khéo phát âm' sát nghĩa gốc vāk-karaṇa (enunciation/pronunciation) và đồng bộ TM DN 4, MN 95.",
+      "applied_change": "Giữ nguyên 'cảm hứng thuyết pháp hiện khởi'; an10.83:3.7, 3.8, 4.1: 'khéo phát ngôn' → 'khéo phát âm'."
+    },
+    {
+      "id": "R1-06",
+      "key": "an10.83:4.3",
+      "severity": "MINOR",
+      "category": "semantic_nuance",
+      "decision": "MODIFIED",
+      "rationale": "Kiểm chứng từ nguyên & ngữ cảnh ekantapaṭibhānā: trong cấu trúc câu hỏi an10.83:1.2 ('appekadā ... appekadā nappaṭibhāti' = có khi ... có khi không), yếu tố ekanta- mang nghĩa dứt khoát/nhất định (đối lập với tình trạng bấp bênh 'có khi có, có khi không'), phù hợp nghĩa 2 PED/DPD ('certain, sure, definite'), cách dịch 'thế nào cũng' của HTMC và tiền lệ ekanta- → 'nhất định' trong TM DN/MN (ekantanibbidāya). Tinh chỉnh thành 'nhất định hiện khởi' (giữ động từ 'hiện khởi' thống nhất toàn bài thay vì đổi 'hiển lộ' như đề xuất R1, và trang nghiêm hơn 'chắc chắn'). Lưu ý đối chiếu: bản TM an8.82 hiện ghi 'hoàn toàn hiện khởi' (sát nghĩa 1 'totally').",
+      "applied_change": "an10.83:4.3: 'hoàn toàn hiện khởi nơi Như Lai.”' → 'nhất định hiện khởi nơi Như Lai.”'."
+    }
+  ],
+  "edits_applied": [
+    {
+      "seg_id": "an10.81:1.2",
+      "finding_ids": [
+        "R1-02"
+      ],
+      "before": "Rồi Tôn giả Vāhana đi đến chỗ Thế Tôn; sau khi đến, Tôn giả đảnh lễ Thế Tôn rồi ngồi xuống một bên. Ngồi xuống một bên, Tôn giả Vāhana bạch Thế Tôn:",
+      "after": "Rồi Tôn giả Vāhana đi đến chỗ Thế Tôn; sau khi đến, đảnh lễ Thế Tôn rồi ngồi xuống một bên. Ngồi xuống một bên, Tôn giả Vāhana bạch Thế Tôn:",
+      "reason": "Thống nhất khuôn mở đầu 3 bài kinh: 'sau khi đến, đảnh lễ Thế Tôn rồi ngồi xuống một bên. Ngồi xuống một bên,'."
+    },
+    {
+      "seg_id": "an10.81:2.13",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "Ví như, này Vāhana, hoa sen xanh, hay hoa sen hồng, hay hoa sen trắng, sinh ra trong nước, lớn lên trong nước, vươn lên vượt khỏi mặt nước và đứng, không bị dính nước;",
+      "after": "Ví như, này Vāhana, hoa sen xanh, hay hoa sen hồng, hay hoa sen trắng, sinh ra trong nước, lớn lên trong nước, vươn lên khỏi mặt nước mà đứng, không bị dính nước;",
+      "reason": "Làm mượt cụm 'vươn lên vượt khỏi mặt nước và đứng' → 'vươn lên khỏi mặt nước mà đứng' giữ đúng trật tự thời gian paccuggamma → ṭhitaṁ → anupalittaṁ và không thêm tính từ ngoài Pāli."
+    },
+    {
+      "seg_id": "an10.82:1.1",
+      "finding_ids": [
+        "R1-02"
+      ],
+      "before": "Rồi Tôn giả Ānanda đi đến chỗ Thế Tôn; sau khi đến, đảnh lễ Thế Tôn rồi ngồi sang một bên. Thế Tôn nói với Tôn giả Ānanda đang ngồi sang một bên:",
+      "after": "Rồi Tôn giả Ānanda đi đến chỗ Thế Tôn; sau khi đến, đảnh lễ Thế Tôn rồi ngồi xuống một bên. Thế Tôn nói với Tôn giả Ānanda đang ngồi một bên:",
+      "reason": "Thống nhất 'ngồi sang một bên' → 'ngồi xuống một bên' và chỉnh phân từ ekamantaṁ nisinnaṁ thành 'đang ngồi một bên'."
+    },
+    {
+      "seg_id": "an10.82:2.1",
+      "finding_ids": [
+        "R1-04"
+      ],
+      "before": "“Này Ānanda, quả thật đối với vị Tỷ-kheo ấy, ‘khi không có lòng tin mà vẫn sẽ đạt đến sự tăng trưởng, lớn mạnh, lớn rộng trong Pháp và Luật này’ là sự kiện không xảy ra.",
+      "after": "“Này Ānanda, quả thật đối với vị Tỷ-kheo ấy, ‘khi không có lòng tin mà sẽ đạt đến sự tăng trưởng, lớn mạnh, lớn rộng trong Pháp và Luật này’ là sự kiện không xảy ra.",
+      "reason": "Lược chữ 'vẫn' thừa ('mà vẫn sẽ' → 'mà sẽ') giúp nhẹ mạch văn lặp 11 lần, giữ trọn vata ('quả thật'), samāno ('khi'), thì tương lai āpajjissati ('sẽ') và netaṁ ṭhānaṁ vijjati ('là sự kiện không xảy ra')."
+    },
+    {
+      "seg_id": "an10.82:3.1",
+      "finding_ids": [
+        "R1-04"
+      ],
+      "before": "Này Ānanda, quả thật đối với vị Tỷ-kheo ấy, ‘khi ác giới mà vẫn sẽ đạt đến sự tăng trưởng, lớn mạnh, lớn rộng trong Pháp và Luật này’ là sự kiện không xảy ra.",
+      "after": "Này Ānanda, quả thật đối với vị Tỷ-kheo ấy, ‘khi ác giới mà sẽ đạt đến sự tăng trưởng, lớn mạnh, lớn rộng trong Pháp và Luật này’ là sự kiện không xảy ra.",
+      "reason": "Lược chữ 'vẫn' thừa ('mà vẫn sẽ' → 'mà sẽ') giúp nhẹ mạch văn lặp 11 lần, giữ trọn vata ('quả thật'), samāno ('khi'), thì tương lai āpajjissati ('sẽ') và netaṁ ṭhānaṁ vijjati ('là sự kiện không xảy ra')."
+    },
+    {
+      "seg_id": "an10.82:4.1",
+      "finding_ids": [
+        "R1-04"
+      ],
+      "before": "Này Ānanda, quả thật đối với vị Tỷ-kheo ấy, ‘khi ít nghe mà vẫn sẽ đạt đến sự tăng trưởng, lớn mạnh, lớn rộng trong Pháp và Luật này’ là sự kiện không xảy ra.",
+      "after": "Này Ānanda, quả thật đối với vị Tỷ-kheo ấy, ‘khi ít nghe mà sẽ đạt đến sự tăng trưởng, lớn mạnh, lớn rộng trong Pháp và Luật này’ là sự kiện không xảy ra.",
+      "reason": "Lược chữ 'vẫn' thừa ('mà vẫn sẽ' → 'mà sẽ') giúp nhẹ mạch văn lặp 11 lần, giữ trọn vata ('quả thật'), samāno ('khi'), thì tương lai āpajjissati ('sẽ') và netaṁ ṭhānaṁ vijjati ('là sự kiện không xảy ra')."
+    },
+    {
+      "seg_id": "an10.82:5.1",
+      "finding_ids": [
+        "R1-04"
+      ],
+      "before": "Này Ānanda, quả thật đối với vị Tỷ-kheo ấy, ‘khi khó khuyên bảo mà vẫn sẽ đạt đến sự tăng trưởng, lớn mạnh, lớn rộng trong Pháp và Luật này’ là sự kiện không xảy ra.",
+      "after": "Này Ānanda, quả thật đối với vị Tỷ-kheo ấy, ‘khi khó khuyên bảo mà sẽ đạt đến sự tăng trưởng, lớn mạnh, lớn rộng trong Pháp và Luật này’ là sự kiện không xảy ra.",
+      "reason": "Lược chữ 'vẫn' thừa ('mà vẫn sẽ' → 'mà sẽ') giúp nhẹ mạch văn lặp 11 lần, giữ trọn vata ('quả thật'), samāno ('khi'), thì tương lai āpajjissati ('sẽ') và netaṁ ṭhānaṁ vijjati ('là sự kiện không xảy ra')."
+    },
+    {
+      "seg_id": "an10.82:6.1",
+      "finding_ids": [
+        "R1-04"
+      ],
+      "before": "Này Ānanda, quả thật đối với vị Tỷ-kheo ấy, ‘khi có bạn ác mà vẫn sẽ đạt đến sự tăng trưởng, lớn mạnh, lớn rộng trong Pháp và Luật này’ là sự kiện không xảy ra.",
+      "after": "Này Ānanda, quả thật đối với vị Tỷ-kheo ấy, ‘khi có bạn ác mà sẽ đạt đến sự tăng trưởng, lớn mạnh, lớn rộng trong Pháp và Luật này’ là sự kiện không xảy ra.",
+      "reason": "Lược chữ 'vẫn' thừa ('mà vẫn sẽ' → 'mà sẽ') giúp nhẹ mạch văn lặp 11 lần, giữ trọn vata ('quả thật'), samāno ('khi'), thì tương lai āpajjissati ('sẽ') và netaṁ ṭhānaṁ vijjati ('là sự kiện không xảy ra')."
+    },
+    {
+      "seg_id": "an10.82:7.1",
+      "finding_ids": [
+        "R1-04"
+      ],
+      "before": "Này Ānanda, quả thật đối với vị Tỷ-kheo ấy, ‘khi biếng nhác mà vẫn sẽ đạt đến sự tăng trưởng, lớn mạnh, lớn rộng trong Pháp và Luật này’ là sự kiện không xảy ra.",
+      "after": "Này Ānanda, quả thật đối với vị Tỷ-kheo ấy, ‘khi biếng nhác mà sẽ đạt đến sự tăng trưởng, lớn mạnh, lớn rộng trong Pháp và Luật này’ là sự kiện không xảy ra.",
+      "reason": "Lược chữ 'vẫn' thừa ('mà vẫn sẽ' → 'mà sẽ') giúp nhẹ mạch văn lặp 11 lần, giữ trọn vata ('quả thật'), samāno ('khi'), thì tương lai āpajjissati ('sẽ') và netaṁ ṭhānaṁ vijjati ('là sự kiện không xảy ra')."
+    },
+    {
+      "seg_id": "an10.82:8.1",
+      "finding_ids": [
+        "R1-04"
+      ],
+      "before": "Này Ānanda, quả thật đối với vị Tỷ-kheo ấy, ‘khi thất niệm mà vẫn sẽ đạt đến sự tăng trưởng, lớn mạnh, lớn rộng trong Pháp và Luật này’ là sự kiện không xảy ra.",
+      "after": "Này Ānanda, quả thật đối với vị Tỷ-kheo ấy, ‘khi thất niệm mà sẽ đạt đến sự tăng trưởng, lớn mạnh, lớn rộng trong Pháp và Luật này’ là sự kiện không xảy ra.",
+      "reason": "Lược chữ 'vẫn' thừa ('mà vẫn sẽ' → 'mà sẽ') giúp nhẹ mạch văn lặp 11 lần, giữ trọn vata ('quả thật'), samāno ('khi'), thì tương lai āpajjissati ('sẽ') và netaṁ ṭhānaṁ vijjati ('là sự kiện không xảy ra')."
+    },
+    {
+      "seg_id": "an10.82:9.1",
+      "finding_ids": [
+        "R1-04"
+      ],
+      "before": "Này Ānanda, quả thật đối với vị Tỷ-kheo ấy, ‘khi không biết đủ mà vẫn sẽ đạt đến sự tăng trưởng, lớn mạnh, lớn rộng trong Pháp và Luật này’ là sự kiện không xảy ra.",
+      "after": "Này Ānanda, quả thật đối với vị Tỷ-kheo ấy, ‘khi không biết đủ mà sẽ đạt đến sự tăng trưởng, lớn mạnh, lớn rộng trong Pháp và Luật này’ là sự kiện không xảy ra.",
+      "reason": "Lược chữ 'vẫn' thừa ('mà vẫn sẽ' → 'mà sẽ') giúp nhẹ mạch văn lặp 11 lần, giữ trọn vata ('quả thật'), samāno ('khi'), thì tương lai āpajjissati ('sẽ') và netaṁ ṭhānaṁ vijjati ('là sự kiện không xảy ra')."
+    },
+    {
+      "seg_id": "an10.82:10.1",
+      "finding_ids": [
+        "R1-04"
+      ],
+      "before": "Này Ānanda, quả thật đối với vị Tỷ-kheo ấy, ‘khi có ác dục mà vẫn sẽ đạt đến sự tăng trưởng, lớn mạnh, lớn rộng trong Pháp và Luật này’ là sự kiện không xảy ra.",
+      "after": "Này Ānanda, quả thật đối với vị Tỷ-kheo ấy, ‘khi có ác dục mà sẽ đạt đến sự tăng trưởng, lớn mạnh, lớn rộng trong Pháp và Luật này’ là sự kiện không xảy ra.",
+      "reason": "Lược chữ 'vẫn' thừa ('mà vẫn sẽ' → 'mà sẽ') giúp nhẹ mạch văn lặp 11 lần, giữ trọn vata ('quả thật'), samāno ('khi'), thì tương lai āpajjissati ('sẽ') và netaṁ ṭhānaṁ vijjati ('là sự kiện không xảy ra')."
+    },
+    {
+      "seg_id": "an10.82:11.1",
+      "finding_ids": [
+        "R1-04"
+      ],
+      "before": "Này Ānanda, quả thật đối với vị Tỷ-kheo ấy, ‘khi có tà kiến mà vẫn sẽ đạt đến sự tăng trưởng, lớn mạnh, lớn rộng trong Pháp và Luật này’ là sự kiện không xảy ra.",
+      "after": "Này Ānanda, quả thật đối với vị Tỷ-kheo ấy, ‘khi có tà kiến mà sẽ đạt đến sự tăng trưởng, lớn mạnh, lớn rộng trong Pháp và Luật này’ là sự kiện không xảy ra.",
+      "reason": "Lược chữ 'vẫn' thừa ('mà vẫn sẽ' → 'mà sẽ') giúp nhẹ mạch văn lặp 11 lần, giữ trọn vata ('quả thật'), samāno ('khi'), thì tương lai āpajjissati ('sẽ') và netaṁ ṭhānaṁ vijjati ('là sự kiện không xảy ra')."
+    },
+    {
+      "seg_id": "an10.82:12.1",
+      "finding_ids": [
+        "R1-04"
+      ],
+      "before": "Này Ānanda, quả thật đối với vị Tỷ-kheo ấy, ‘khi thành tựu mười pháp này mà vẫn sẽ đạt đến sự tăng trưởng, lớn mạnh, lớn rộng trong Pháp và Luật này’ là sự kiện không xảy ra.",
+      "after": "Này Ānanda, quả thật đối với vị Tỷ-kheo ấy, ‘khi thành tựu mười pháp này mà sẽ đạt đến sự tăng trưởng, lớn mạnh, lớn rộng trong Pháp và Luật này’ là sự kiện không xảy ra.",
+      "reason": "Lược chữ 'vẫn' thừa ('mà vẫn sẽ' → 'mà sẽ') giúp nhẹ mạch văn lặp 11 lần, giữ trọn vata ('quả thật'), samāno ('khi'), thì tương lai āpajjissati ('sẽ') và netaṁ ṭhānaṁ vijjati ('là sự kiện không xảy ra')."
+    },
+    {
+      "seg_id": "an10.83:1.1",
+      "finding_ids": [
+        "R1-02"
+      ],
+      "before": "Rồi Tôn giả Puṇṇiya đi đến chỗ Thế Tôn; khi đến nơi, Tôn giả đảnh lễ Thế Tôn rồi ngồi xuống một bên. Ngồi xuống một bên, Tôn giả Puṇṇiya bạch Thế Tôn:",
+      "after": "Rồi Tôn giả Puṇṇiya đi đến chỗ Thế Tôn; sau khi đến, đảnh lễ Thế Tôn rồi ngồi xuống một bên. Ngồi xuống một bên, Tôn giả Puṇṇiya bạch Thế Tôn:",
+      "reason": "Thống nhất 'khi đến nơi, Tôn giả đảnh lễ' → 'sau khi đến, đảnh lễ' khớp an10.81:1.2 và an10.82:1.1."
+    },
+    {
+      "seg_id": "an10.83:3.7",
+      "finding_ids": [
+        "R1-05"
+      ],
+      "before": "sau khi biết rõ ý nghĩa, biết rõ pháp, có thực hành đúng pháp và tùy pháp, nhưng không phải là người khéo nói, khéo phát ngôn, thành tựu lời nói tao nhã, rõ ràng, không vấp váp, giúp hiểu rõ ý nghĩa …",
+      "after": "sau khi biết rõ ý nghĩa, biết rõ pháp, có thực hành đúng pháp và tùy pháp, nhưng không phải là người khéo nói, khéo phát âm, thành tựu lời nói tao nhã, rõ ràng, không vấp váp, giúp hiểu rõ ý nghĩa …",
+      "reason": "Chỉnh kalyāṇavākkaraṇo từ 'khéo phát ngôn' (hơi hướng hành chính) sang 'khéo phát âm' khớp nghĩa từ nguyên vākkaraṇa và TM DN 4/MN 95."
+    },
+    {
+      "seg_id": "an10.83:3.8",
+      "finding_ids": [
+        "R1-05"
+      ],
+      "before": "khéo nói, khéo phát ngôn, thành tựu lời nói tao nhã, rõ ràng, không vấp váp, giúp hiểu rõ ý nghĩa, nhưng không chỉ bày, khích lệ, làm cho phấn chấn, làm cho hoan hỷ các vị đồng Phạm hạnh, thì cảm hứng thuyết pháp vẫn chưa hiện khởi nơi Như Lai.",
+      "after": "khéo nói, khéo phát âm, thành tựu lời nói tao nhã, rõ ràng, không vấp váp, giúp hiểu rõ ý nghĩa, nhưng không chỉ bày, khích lệ, làm cho phấn chấn, làm cho hoan hỷ các vị đồng Phạm hạnh, thì cảm hứng thuyết pháp vẫn chưa hiện khởi nơi Như Lai.",
+      "reason": "Đồng bộ 'khéo phát ngôn' → 'khéo phát âm' cho kalyāṇavākkaraṇo."
+    },
+    {
+      "seg_id": "an10.83:4.1",
+      "finding_ids": [
+        "R1-05"
+      ],
+      "before": "Còn khi nào, này Puṇṇiya, một Tỷ-kheo có lòng tin, có đi đến yết kiến, có thân cận hầu hạ, có thưa hỏi, có lóng tai nghe pháp, nghe rồi có thọ trì pháp, có suy xét ý nghĩa các pháp đã thọ trì, sau khi biết rõ ý nghĩa, biết rõ pháp, có thực hành đúng pháp và tùy pháp, khéo nói, khéo phát ngôn, thành tựu lời nói tao nhã, rõ ràng, không vấp váp, giúp hiểu rõ ý nghĩa, và có chỉ bày, khích lệ, làm cho phấn chấn, làm cho hoan hỷ các vị đồng Phạm hạnh—",
+      "after": "Còn khi nào, này Puṇṇiya, một Tỷ-kheo có lòng tin, có đi đến yết kiến, có thân cận hầu hạ, có thưa hỏi, có lóng tai nghe pháp, nghe rồi có thọ trì pháp, có suy xét ý nghĩa các pháp đã thọ trì, sau khi biết rõ ý nghĩa, biết rõ pháp, có thực hành đúng pháp và tùy pháp, khéo nói, khéo phát âm, thành tựu lời nói tao nhã, rõ ràng, không vấp váp, giúp hiểu rõ ý nghĩa, và có chỉ bày, khích lệ, làm cho phấn chấn, làm cho hoan hỷ các vị đồng Phạm hạnh—",
+      "reason": "Đồng bộ 'khéo phát ngôn' → 'khéo phát âm' cho kalyāṇavākkaraṇo."
+    },
+    {
+      "seg_id": "an10.83:4.3",
+      "finding_ids": [
+        "R1-06"
+      ],
+      "before": "Này Puṇṇiya, khi thành tựu mười pháp này, cảm hứng thuyết pháp hoàn toàn hiện khởi nơi Như Lai.”",
+      "after": "Này Puṇṇiya, khi thành tựu mười pháp này, cảm hứng thuyết pháp nhất định hiện khởi nơi Như Lai.”",
+      "reason": "Chỉnh ekantapaṭibhānā từ 'hoàn toàn hiện khởi' sang 'nhất định hiện khởi' để phản ánh sắc thái chắc chắn của ekanta đối lập với appekadā ở 1.2 và đồng nhất động từ 'hiện khởi'."
+    }
+  ],
+  "philological_notes": [
+    "Khóa cấu trúc Bilara 1–1 & chuẩn tiêu đề Phẩm 9 (67 đoạn; R1-01): Toàn bộ 67 khóa (an10.81: 21, an10.82: 27, an10.83: 19) khớp thứ tự tuyệt đối nguyên bản Mahāsaṅgīti (0 thiếu, 0 thừa); khóa cứng :0.1 = 'Tăng Chi Bộ 10', :0.2 = '9. Phẩm Trưởng Lão' và giữ nguyên 3 tiêu đề :0.3 chuẩn AN 9–10 ('Kinh Tôn Giả Vāhana', 'Kinh Tôn Giả Ānanda', 'Kinh Tôn Giả Puṇṇiya') khớp config.py.",
+    "Bảo toàn dị bản nhân danh Mahāsaṅgīti 'Vāhana' (an10.81, 16 lần): Bám nguyên bản MS Bilara dùng 'Vāhana' (giữ đủ dấu phụ NFC), không đổi thành dị bản 'Bāhuna' (Sujato) hay 'Bàhuna' (HTMC). Tên 'Ānanda' (25 lần), 'Puṇṇiya' (8 lần), 'Campā' (1 lần) và 'Gaggarā' (1 lần) đều bảo toàn 100% dấu phụ NFC.",
+    "Thống nhất khuôn nhập đề tam kinh (an10.81:1.2, 82:1.1, 83:1.1; R1-02): Đồng bộ mẫu câu 'sau khi đến, đảnh lễ Thế Tôn rồi ngồi xuống một bên.' cho cả 3 bài kinh trong cùng lô (điều chỉnh nhẹ 2 mục TM kế thừa có sai lệch 'ngồi sang một bên' và 'khi đến nơi'), đồng thời dịch chính xác quá khứ phân từ ekamantaṁ nisinnaṁ ở 82:1.1 là 'đang ngồi một bên'.",
+    "Hiệu đính ví dụ hoa sen & đính chính dấu phẩy HTMC (an10.81:1.3, 2.11, 2.13; R1-03): Phục hồi hô ngữ 'Bạch Thế Tôn' (bhante) và dấu hỏi ở 1.3; sửa lỗi ngắt dấu phẩy của HTMC tại 2.11 ('từ các khổ, này Vāhana …'); tinh chỉnh 'vươn lên khỏi mặt nước mà đứng, không bị dính nước;' (2.13) đúng trình tự paccuggamma → ṭhitaṁ → anupalittaṁ. Giữ đủ 10 pháp (5 thủ uẩn + sinh, già, chết, các khổ, các phiền não) và thuật ngữ 'với tâm không còn giới hạn' (vimariyādīkatena cetasā).",
+    "Sửa lỗi đảo ngược phủ định nghiêm trọng ở HTMC tại an10.82:12.1: Cuối [TTC 2] (tổng kết 10 pháp bất thiện/chướng ngại), bản số hóa HTMC chép nhầm 'sự kiện này có xảy ra', đảo ngược hẳn nguyên bản MS 'netaṁ ṭhānaṁ vijjati'. Bản dịch khóa chính xác 11/11 đoạn phủ định (2.1..12.1) là 'không xảy ra' đối xứng 11/11 đoạn khẳng định (13.1..23.1) là 'có xảy ra'.",
+    "Bảo toàn 22 câu nguyên văn, cặp ngoặc đơn cong & chi tiết sutadharo (an10.82:2.1..23.1; R1-04): Không rút gọn bằng dấu ba chấm như HTMC; phục hồi 'ít nghe' (appassuto, khác 'không nghe pháp'), 'nghe nhiều, thọ trì điều đã nghe' (bahussuto sutadharo ở 15.1), 'khó/dễ khuyên bảo' (dubbaco/suvaco), 'có chánh kiến' (sammādiṭṭhiko, bỏ 'tri'); lược chữ 'vẫn' thừa ở 2.1..12.1 để mạch văn gọn và giữ nguyên 22 cặp ‘…’ khớp ‘…’ti.",
+    "Chuẩn hóa chuỗi 10 điều kiện thuyết pháp & khử sắc thái hành chính (an10.83:1.2..4.2; R1-05): Giữ 'cảm hứng thuyết pháp hiện khởi nơi Như Lai' thống nhất với 4/4 mục canonical_tm.json của kinh song song an8.82 (tách bạch với udāna = 'lời cảm hứng'); phục hồi đầy đủ vissaṭṭhāya ('rõ ràng') và anelagaḷāya ('không vấp váp') vốn bị HTMC lược; đổi 'khéo phát ngôn' → 'khéo phát âm' (kalyāṇavākkaraṇo) ở 3.7, 3.8, 4.1 khớp TM DN 4/MN 95; dịch sandassako là 'chỉ bày' sát gốc hơn 'thuyết trình'.",
+    "Kiểm chứng từ nguyên & ngữ pháp an10.83:4.3 — ekantapaṭibhānā & samannāgatā (R1-06): Trong thế đối lập với 'appekadā ... appekadā nappaṭibhāti' ở 1.2 ('có khi ... có khi không'), ekanta- nhấn mạnh tính chắc chắn/không sai lệch (cf. 'thế nào cũng' ở HTMC và tiền lệ ekanta- → 'nhất định' trong TM DN/MN), nên hiệu đính từ 'hoàn toàn hiện khởi' sang 'nhất định hiện khởi' (ghi nhận TM an8.82 trước đó ghi 'hoàn toàn hiện khởi' để đối chiếu liên tập nếu cần đồng bộ sau). Về ngữ pháp MS, samannāgatā (giống cái số ít) bổ nghĩa cho dhammadesanā; bản dịch giữ cách diễn đạt trung tính 'khi thành tựu mười pháp này' thuận mạch quy chiếu về 10 phẩm chất của vị Tỷ-kheo ở 2.1–4.1.",
+    "Tránh bẫy từ điển đồng âm & hậu kiểm vệ sinh bản giao: Xác nhận dịch đúng dhātānaṁ ('đã thọ trì', không theo bẫy dict_lookup 'satisfied; replete') tại 3.5–4.1 và vissaṭṭhāya ('rõ ràng', không theo 'sent off; answered') tại 3.7–4.1. Thống nhất chính tả toàn dân ('sinh', 0 'sanh'/'nhứt'/'Tỳ-kheo'), 0 từ nối AI, 0 ngoặc thẳng, cân bằng ngoặc cong (an10.81: 2/2; an10.82: 1/1 + 22/22 đơn; an10.83: 2/2), duy nhất 1 dấu '—' ở an10.83:4.1 khớp 1–1 MS, mọi '…pe…' chuyển gọn '…'."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an10.81:1.2, an10.82:1.1, an10.83:1.1",
+      "update": "Cập nhật từ T2 (R1-02): thống nhất khuôn mở đầu 3 bài kinh 'sau khi đến, đảnh lễ Thế Tôn rồi ngồi xuống một bên.' (chỉnh 2 mục TM kế thừa bị lệch 'ngồi sang một bên' / 'khi đến nơi' và chỉnh nisinnaṁ ở 82:1.1 → 'đang ngồi một bên')."
+    },
+    {
+      "seg_id": "an10.81:2.13",
+      "update": "Cập nhật từ T2 (R1-03): 'vươn lên vượt khỏi mặt nước và đứng, không bị dính nước;' → 'vươn lên khỏi mặt nước mà đứng, không bị dính nước;'."
+    },
+    {
+      "seg_id": "an10.82:2.1..an10.82:12.1",
+      "update": "Cập nhật từ T2 (R1-04): lược chữ 'vẫn' thừa ('mà vẫn sẽ' → 'mà sẽ') ở cả 11 đoạn phủ định, giữ trọn netaṁ ṭhānaṁ vijjati ('là sự kiện không xảy ra', sửa lỗi đảo nghĩa nghiêm trọng cuối [TTC 2] HTMC) và 22 cặp ngoặc đơn cong ‘…’."
+    },
+    {
+      "seg_id": "an10.83:3.7, 3.8, 4.1",
+      "update": "Cập nhật từ T2 (R1-05): 'khéo phát ngôn' → 'khéo phát âm' (kalyāṇavākkaraṇo); giữ 'cảm hứng thuyết pháp hiện khởi' khớp 4/4 mục TM an8.82."
+    },
+    {
+      "seg_id": "an10.83:4.3",
+      "update": "Cập nhật từ T2 (R1-06): ekantapaṭibhānā 'hoàn toàn hiện khởi' → 'nhất định hiện khởi' phản ánh nghĩa chắc chắn đối lập appekadā (1.2); lưu ý TM an8.82 hiện ghi 'hoàn toàn hiện khởi' và samannāgatā giống cái số ít trong MS."
+    }
+  ],
+  "gate2_status": "PASS",
+  "gate2_report": {
+    "batch_id": "an10_b21",
+    "gate": 2,
+    "target_file": "g:\\My Drive\\Phật pháp\\Lời Phật thuyết\\Dich_Chuan_Pali_Viet\\batches\\an10_b21\\an10_b21_final.json",
+    "segment_count": 67,
+    "sha256": "98eaab39939ab076aeec8e7c5dba52ad576245e9bdce25617ec1039cc996741a",
+    "passed": true,
+    "hard_error_count": 0,
+    "warning_count": 0,
+    "hard_errors": [],
+    "warnings": []
+  }
+}

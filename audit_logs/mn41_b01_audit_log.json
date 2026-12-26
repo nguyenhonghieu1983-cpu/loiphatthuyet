@@ -1,0 +1,296 @@
+{
+  "batch_id": "mn41_b01",
+  "summary": {
+    "total_findings": 12,
+    "accepted": 7,
+    "modified": 3,
+    "rejected": 2,
+    "t2_extra_refinements": 0,
+    "gate1_warnings_total": 1,
+    "gate1_warnings_false_positive": 1,
+    "philological_notes_count": 9,
+    "segments_modified": 8,
+    "modified_segment_ids": [
+      "mn41:2.6",
+      "mn41:5.1",
+      "mn41:5.2",
+      "mn41:6.4",
+      "mn41:8.4",
+      "mn41:9.4",
+      "mn41:12.4",
+      "mn41:13.4"
+    ],
+    "mandatory_tm_sync_segments": [
+      "mn41:1.1",
+      "mn41:2.3",
+      "mn41:2.4",
+      "mn41:2.5",
+      "mn41:2.7",
+      "mn41:2.8",
+      "mn41:6.5",
+      "mn41:15.4",
+      "mn41:16-17.5",
+      "mn41:18-42.4",
+      "mn41:18-42.14",
+      "mn41:18-42.19",
+      "mn41:18-42.39",
+      "mn41:43.4",
+      "mn41:44.2",
+      "mn41:44.3",
+      "mn41:44.5"
+    ],
+    "cross_sutta_sync_recommendations": [
+      "Thừa kế chuẩn cho mn42_b01 (Verañjakasutta): giữ nguyên 'cārittaṁ āpajjitā hoti' -> 'giao hợp với những phụ nữ như vậy' (và 'không giao hợp với những phụ nữ như vậy'), 11 hạng phụ nữ bảo vệ đối xứng 1–1, bỏ dấu em-dash ngoài Bilara ở 8.4/9.4/12.4 (chỉ giữ ở 13.4), 'nelā' -> 'không lỗi lầm', đủ 24/24 hạng chư Thiên theo Mahāsaṅgīti (Tứ Vô Sắc viết hoa chữ đầu: Không vô biên xứ, Thức vô biên xứ, Vô sở hữu xứ, Phi tưởng phi phi tưởng xứ), và thống nhất 'Chánh pháp' (p thường).",
+      "Tùy chọn: Điều phối viên cân nhắc đồng bộ 'Chánh Pháp' -> 'Chánh pháp' tại mn38:31.3 (và ghi nhận 4 mục Dhp/2 mục Snp2.6) để khớp tuyệt đối với 260 lần dùng 'Chánh pháp' trong toàn kho đã khóa và chuẩn hóa mn41:2.6."
+    ],
+    "quote_balance": {
+      "double_curly": "8/8",
+      "single_curly": "24/24",
+      "parens": "7/7",
+      "dq_diff": 0,
+      "dq_min_depth": 0,
+      "sq_diff": 0,
+      "sq_min_depth": 0,
+      "paren_diff": 0,
+      "paren_min_depth": 0,
+      "straight_quotes": 0,
+      "nesting_errors": 0,
+      "em_dash_vi": 1,
+      "em_dash_pali": 2,
+      "ascii_ellipsis": 0,
+      "u00d0": 0,
+      "non_nfc": 0,
+      "hidden_chars": 0,
+      "double_spaces": 0,
+      "bad_dialect": 0,
+      "html": 0,
+      "ai_cliches": 0
+    }
+  },
+  "gate1_warning_resolutions": [
+    {
+      "check": "NEGATION_REVIEW",
+      "seg_id": "mn41:44.5",
+      "status": "FALSE_POSITIVE",
+      "pali": "Upāsake no bhavaṁ gotamo dhāretu ajjatagge pāṇupete saraṇaṁ gate”ti.",
+      "vi": "Mong Tôn giả Gotama nhận chúng tôi làm các cư sĩ, từ hôm nay trở đi cho đến trọn đời quy y.”",
+      "rationale": "Từ 'no' trong câu này KHÔNG phải tiểu từ phủ định, mà là đại từ nhân xưng ngôi thứ nhất số nhiều ở vị trí phụ âm/tuyệt đối (enclitic accusative của 'mayaṁ' = 'chúng tôi / us'), làm tân ngữ của động từ mệnh lệnh 'dhāretu' đi cùng vị ngữ 'upāsake' ('nhận chúng tôi làm các cư sĩ'). Đối chiếu en_sujato: 'may the worthy Gotama remember us as lay followers who have gone for refuge for life.' Bộ lọc regex PALI_NEG_RE khớp nhầm từ đồng âm \\bno\\b; xác nhận FALSE_POSITIVE, giữ nguyên bản dịch khớp tm_matches.json."
+    }
+  ],
+  "adjudications": [
+    {
+      "finding_id": "R1-01",
+      "seg_id": "mn41:8.4",
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "semantic_precision",
+      "issue": "Từ 'quan hệ' đứng một mình chưa diễn đạt rõ nghĩa vi phạm giới tà dâm ('cārittaṁ āpajjati' trong ngữ cảnh kāmesumicchācārī).",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận chẩn đoán mơ hồ nghĩa của R1. Chọn cách diễn đạt trang nghiêm, rõ nghĩa và chuẩn kinh điển là 'giao hợp' (đã dùng ổn định 4 lần trong mn38:26.2–26.3), tránh âm hưởng y khoa/hành chính hiện đại của 'quan hệ tình dục'. Khóa chuẩn này để mn42_b01 (Verañjakasutta) thừa kế đồng bộ 100%.",
+      "before": "… cho đến cả người đã được đeo vòng hoa đính ước — người ấy quan hệ với những phụ nữ như vậy.",
+      "after": "… cho đến cả người đã được đeo vòng hoa đính ước, người ấy giao hợp với những phụ nữ như vậy."
+    },
+    {
+      "finding_id": "R1-02",
+      "seg_id": "mn41:12.4",
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "semantic_precision",
+      "issue": "Đối xứng với mn41:8.4: cụm 'không quan hệ với những phụ nữ như vậy' dễ bị hiểu nhầm thành cắt đứt mọi giao tiếp xã hội.",
+      "decision": "MODIFIED",
+      "rationale": "Đồng bộ 1–1 với phán quyết R1-01 tại mn41:8.4: sửa thành 'người ấy không giao hợp với những phụ nữ như vậy.' để giữ sắc thái trang nghiêm, rõ nghĩa và nhất quán cho mn42_b01 kế thừa.",
+      "before": "… cho đến cả người đã được đeo vòng hoa đính ước — người ấy không quan hệ với những phụ nữ như vậy.",
+      "after": "… cho đến cả người đã được đeo vòng hoa đính ước, người ấy không giao hợp với những phụ nữ như vậy."
+    },
+    {
+      "finding_id": "R1-03",
+      "seg_id": "mn41:8.4",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "anti_ai_punctuation",
+      "issue": "Dùng dấu gạch ngang dài ' — ' trong khi nguyên bản Bilara Pāli chỉ dùng dấu phẩy ','.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận nguyên văn gợi ý R1: thay ' — ' bằng ', ' cho đúng nguyên bản Bilara 'antamaso mālāguḷaparikkhittāpi, tathārūpāsu' và tuân thủ anti_ai_rules.",
+      "before": "vòng hoa đính ước — người ấy quan hệ",
+      "after": "vòng hoa đính ước, người ấy giao hợp"
+    },
+    {
+      "finding_id": "R1-04",
+      "seg_id": "mn41:9.4",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "anti_ai_punctuation",
+      "issue": "Dùng dấu gạch ngang dài ' — ' trong khi nguyên bản Bilara Pāli chỉ dùng dấu phẩy ','.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận nguyên văn gợi ý R1: thay ' — ' bằng ', ' cho đúng nguyên bản Bilara 'asamādhisaṁvattanikā, tathārūpiṁ'.",
+      "before": "không đưa đến định — người ấy nói những lời như vậy.",
+      "after": "không đưa đến định, người ấy nói những lời như vậy."
+    },
+    {
+      "finding_id": "R1-05",
+      "seg_id": "mn41:12.4",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "anti_ai_punctuation",
+      "issue": "Dùng dấu gạch ngang dài ' — ' trong khi nguyên bản Bilara Pāli chỉ dùng dấu phẩy ','.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận nguyên văn gợi ý R1: thay ' — ' bằng ', ' (giữ nguyên dấu ' — ' duy nhất tại mn41:13.4 vì tương ứng trực tiếp với 'bahujanamanāpā—tathārūpiṁ' của Bilara Pāli).",
+      "before": "vòng hoa đính ước — người ấy không quan hệ",
+      "after": "vòng hoa đính ước, người ấy không giao hợp"
+    },
+    {
+      "finding_id": "R1-06",
+      "seg_id": "mn41:6.2",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "terminology_consistency",
+      "issue": "Viết hoa không nhất quán giữa 'Chánh pháp' (6.2, 44.3) và 'Chánh Pháp' (2.6).",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận nhu cầu thống nhất chính tả nhưng chọn phương án thay thế 'Chánh pháp' (p thường) thay vì 'Chánh Pháp': kiểm tra toàn kho đã khóa cho thấy 'Chánh pháp' xuất hiện 260 lần so với chỉ 7 lần 'Chánh Pháp'. Do đó giữ nguyên 'Chánh pháp' ở mn41:6.2 (và 44.3), đồng thời chỉnh 'Chánh Pháp' -> 'Chánh pháp' tại mn41:2.6 (đề xuất đồng bộ chéo nhẹ với mn38:31.3). Các chỗ 'Pháp' đứng độc lập (9.5, 13.5, 44.4) vẫn viết hoa theo quy ước kinh điển.",
+      "before": "mn41:2.6: Ngài thuyết giảng Chánh Pháp tốt đẹp… | mn41:6.2: thuyết giảng Chánh pháp cho chúng tôi",
+      "after": "mn41:2.6: Ngài thuyết giảng Chánh pháp tốt đẹp… | mn41:6.2: thuyết giảng Chánh pháp cho chúng tôi"
+    },
+    {
+      "finding_id": "R1-07",
+      "seg_id": "mn41:44.3",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "terminology_consistency",
+      "issue": "Đề nghị đổi 'Chánh pháp' tại mn41:44.3 thành 'Chánh Pháp' để khớp với mn41:2.6.",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ việc đổi thành 'Chánh Pháp': mn41:44.3 giữ nguyên văn tm_matches.json và đồng bộ với hàng loạt bài đã khóa (dn12:78.5, dn13:82.3, dn14:3.12.3, dn16:4.34.4, dn2:99.3, mn4:35.3, mn27:27.3, snp3.4:39.3...) cũng như 260 lần 'Chánh pháp' trong toàn kho. Đã thống nhất theo chiều ngược lại ở mn41:2.6 (xem R1-06).",
+      "before": "cũng vậy, Chánh pháp đã được Tôn giả Gotama dùng nhiều phương tiện trình bày sáng tỏ.",
+      "after": "cũng vậy, Chánh pháp đã được Tôn giả Gotama dùng nhiều phương tiện trình bày sáng tỏ. (giữ nguyên)"
+    },
+    {
+      "finding_id": "R1-08",
+      "seg_id": "mn41:5.1",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "fluency_calque",
+      "issue": "Cụm 'mà như vậy, ở đây' dịch bám máy móc trật tự 'evam’idhekacce' gây gãy nhịp tiếng Việt.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận phương án thứ nhất của R1: bỏ 'như vậy,' chèn giữa để câu mở đầu mạch lạc, tự nhiên và không hồi chỉ ngược khi bài kinh chưa phân tích chi tiết (đồng bộ en_sujato và câu kết mn41:10.7).",
+      "before": "“Này các gia chủ, do nhân hành phi pháp, hành bất chánh mà như vậy, ở đây một số chúng sinh,",
+      "after": "“Này các gia chủ, do nhân hành phi pháp, hành bất chánh mà ở đây một số chúng sinh,"
+    },
+    {
+      "finding_id": "R1-09",
+      "seg_id": "mn41:5.2",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "fluency_calque",
+      "issue": "Đối xứng với mn41:5.1: cụm 'mà như vậy, ở đây' gây gãy nhịp câu.",
+      "decision": "ACCEPTED",
+      "rationale": "Đồng bộ hoàn toàn với phán quyết R1-08 tại mn41:5.1, đảm bảo mạch đối xứng tự nhiên với mn41:14.7.",
+      "before": "Này các gia chủ, do nhân hành đúng pháp, hành chánh trực mà như vậy, ở đây một số chúng sinh,",
+      "after": "Này các gia chủ, do nhân hành đúng pháp, hành chánh trực mà ở đây một số chúng sinh,"
+    },
+    {
+      "finding_id": "R1-10",
+      "seg_id": "mn41:6.4",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "punctuation_consistency",
+      "issue": "Dấu phẩy đặt bên trong ngoặc kép kiểu Anh, lệch với các trích dẫn ngắn tại mn41:9.2 và 13.2.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận nguyên văn gợi ý R1: chuyển dấu phẩy ra ngoài ngoặc kép đúng quy chuẩn dấu câu tiếng Việt và đồng bộ với dn13:39.5 cũng như mn41:9.2, 13.2.",
+      "before": "“Vâng, thưa Tôn giả,” các Bà-la-môn và gia chủ ở Sālā đáp lời Thế Tôn.",
+      "after": "“Vâng, thưa Tôn giả”, các Bà-la-môn và gia chủ ở Sālā đáp lời Thế Tôn."
+    },
+    {
+      "finding_id": "R1-11",
+      "seg_id": "mn41:18-42.34..38",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "orthography_consistency",
+      "issue": "Chênh lệch quy ước viết hoa tên 4 cõi vô sắc so với 20 cõi trước.",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ việc đổi thành Title Case. Đối chiếu toàn kho đã khóa cho thấy Tứ Vô Sắc luôn được viết hoa mỗi chữ đầu (232–0): 'Không vô biên xứ' (56/0), 'Thức vô biên xứ' (66/0), 'Vô sở hữu xứ' (65/0), 'Phi tưởng phi phi tưởng xứ' (45/0), trong khi các cõi Sắc giới như 'Quảng Quả' viết Title Case (16/0 trong mn1). Giữ nguyên để đồng nhất tuyệt đối với toàn bộ DN/MN.",
+      "before": "cõi Không vô biên xứ … cõi Thức vô biên xứ … cõi Vô sở hữu xứ … cõi Phi tưởng phi phi tưởng xứ",
+      "after": "cõi Không vô biên xứ … cõi Thức vô biên xứ … cõi Vô sở hữu xứ … cõi Phi tưởng phi phi tưởng xứ (giữ nguyên)"
+    },
+    {
+      "finding_id": "R1-12",
+      "seg_id": "mn41:13.4",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "philology_nuance",
+      "issue": "'nelā' (na + elā) nghĩa gốc là 'không lỗi lầm / thuần khiết'; dịch 'êm dịu' hơi trùng trường nghĩa với 'kaṇṇasukhā'.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận nguyên văn gợi ý R1: đổi 'êm dịu' thành 'không lỗi lầm', sát từ nguyên 'na + elā' và khớp 100% với toàn bộ 5 bản song song đã khóa (dn1:1.9.5, dn2:44.5, dn30:2.22.2, mn27:13.6, mn38:33.6).",
+      "before": "phàm lời nói nào êm dịu, dễ nghe, đáng yêu, đi vào lòng người,",
+      "after": "phàm lời nói nào không lỗi lầm, dễ nghe, đáng yêu, đi vào lòng người,"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "mn41:0.1–2.8 (TM, danh từ riêng Sāleyyaka/Sālā & thống nhất Chánh pháp)",
+      "note": "Khôi phục dấu trường âm chuẩn 'Sāleyyaka' và 'Sālā' (sửa lỗi 'Sàleyyaka'/'Sāla' của bản tham khảo cũ); thống nhất 'xứ Kiều-tát-la (Kosala)' theo Hiến pháp v1.1.0-LOCKED, giữ hợp từ song lập 'các Bà-la-môn và gia chủ' (brāhmaṇagahapatikā), khôi phục 'bho' ('này quý vị') và 'khalu' ('nghe nói'). Khóa 17/18 mục tm_matches.json nguyên văn; riêng mn41:2.6 chỉnh duy nhất 1 chữ hoa 'Chánh Pháp' -> 'Chánh pháp' (theo R1-06/R1-07) để thống nhất nội bộ MN 41 với 6.2/44.3 và tỷ lệ 260:7 của toàn kho đã khóa."
+    },
+    {
+      "seg_id": "mn41:3.1–6.5 (5 cách chào hỏi, đại từ, lược 'đời này' & dấu câu)",
+      "note": "Khôi phục đủ 5 cách chào hỏi và nghĩa 'sāraṇīyaṁ' ('đáng ghi nhớ'); thống nhất đại từ 'chúng tôi' và 'thưa với Thế Tôn' cho nhóm Bà-la-môn chưa quy y; bỏ chữ thêm thừa 'đời này' cuối 'sugatiṁ saggaṁ lokaṁ' ở 4.2/5.2/14.7. Hiệu đính đối ngẫu 'hành phi pháp, hành bất chánh' / 'hành đúng pháp, hành chánh trực' (thay lỗi gõ 'đúng thánh đạo' ở bản cũ). T2 chấp nhận R1-08/R1-09 bỏ 'như vậy,' chèn giữa ở 5.1–5.2 và R1-10 chuyển dấu phẩy ra ngoài ngoặc kép ở 6.4."
+    },
+    {
+      "seg_id": "mn41:7.1–8.5, 12.1–12.5 (ba thân nghiệp, 11 hạng phụ nữ & cārittaṁ āpajjati)",
+      "note": "Bảo đảm đối xứng 3–3 ở thân nghiệp; khôi phục đầy đủ cả 11 hạng phụ nữ được bảo vệ (gồm 2 hạng bản tham khảo cũ bỏ sót là 'gottarakkhitā' = có dòng họ bảo vệ và 'dhammarakkhitā' = được pháp bảo vệ) cùng 'mālāguḷaparikkhittā' ('đã được đeo vòng hoa đính ước') và 'paṭivirato' ở 12.4. T2 điều chỉnh R1-01/R1-02 (2 phát hiện M duy nhất) dùng 'giao hợp' (đồng bộ mn38:26.2–26.3, trang nghiêm mà rõ nghĩa) để khóa chuẩn cho mn42_b01; chấp nhận R1-03/R1-05 thay 2 dấu ' — ' không có trong Bilara bằng ','."
+    },
+    {
+      "seg_id": "mn41:9.1–9.6, 13.1–13.6 (bốn khẩu nghiệp, lỗi ngoặc Bilara 9.2 & tính từ nelā)",
+      "note": "Ghi nhận và sửa lỗi đặt ngoặc đơn gốc số hóa Bilara/Mahāsaṅgīti ở mn41:9.2 ('na jānāmī’ti, ‘apassaṁ') để toàn bài đạt cân bằng tuyệt đối. Giữ đối xứng 'vagga'/'samagga' ('chia rẽ'/'hòa hợp'), đủ 6 tính từ lời thô ác (9.4), 5 tính chất song song lời phù phiếm (9.5/13.5) không bồi thêm liên từ nhân quả. Chấp nhận R1-04 bỏ dấu ' — ' ngoài Bilara ở 9.4 (trong khi giữ nguyên ' — ' ở 13.4 khớp 'bahujanamanāpā—tathārūpiṁ'). Chấp nhận R1-12 sửa 'nelā' (na + elā) từ 'êm dịu' thành 'không lỗi lầm', khớp 100% với dn1/dn2/dn30/mn27/mn38."
+    },
+    {
+      "seg_id": "mn41:10.1–10.7, 14.1–14.7 (ba ý nghiệp, abhijjhā & mười vế tà/chánh kiến)",
+      "note": "Phân biệt 'abhijjhālu' ('tham lam') với thuật ngữ khóa 'taṇhā' ('ái/khát ái'); xác nhận 'vajjhantu' xuất phát từ căn √vadh ('tàn sát', không phải √bandh 'trói buộc'); loại bỏ phần bồi thêm 'không có kết quả của bố thí' không có trong Mahāsaṅgīti ở 10.5/14.5; giữ đủ cặp 'imañca lokaṁ parañca lokaṁ' ('đời này và đời sau'); giữ sửa dấu câu '.' thay '?' ở 11.1."
+    },
+    {
+      "seg_id": "mn41:15.1–17.6 (cộng trú đại phú gia cõi người)",
+      "note": "Dùng nhất quán 'Sát-đế-lỵ' và thống nhất dịch 'sahabyataṁ upapajjeyya' là 'tái sinh cộng trú với' xuyên suốt từ 3 hạng đại phú gia cõi người (15–17) đến hết 24 hạng chư Thiên (18–42)."
+    },
+    {
+      "seg_id": "mn41:18-42.1–40 (24 hạng chư Thiên Mahāsaṅgīti & quy ước Tứ Vô Sắc)",
+      "note": "Khóa chuẩn đủ 24/24 hạng chư Thiên theo đúng nguyên bản Mahāsaṅgīti (6 Dục giới + 14 Sắc giới [1 Phạm chúng + 4 nhóm Quang gồm 'ābhānaṁ' + 3 nhóm Tịnh không có 'subhānaṁ' + 1 Quảng Quả + 5 Tịnh Cư] + 4 Vô sắc giới); loại bỏ nhóm thứ 25 'chư thiên Tịnh thiên' bị bản tham khảo cũ chèn thừa. Giữ Pāli chuẩn dấu phụ trong ngoặc cho Ngũ Tịnh Cư (để phân biệt rõ Sudassā / Sudassī). Bác bỏ R1-11: giữ kiểu viết hoa chữ đầu cho 4 cõi Vô sắc theo đúng chuẩn 232–0 của toàn kho DN/MN."
+    },
+    {
+      "seg_id": "mn41:43.1–44.5 (lậu tận, ẩn dụ quay ngược & cảnh báo NEGATION_REVIEW)",
+      "note": "Giữ đúng thuật ngữ khóa 'tâm giải thoát, tuệ giải thoát vô lậu' và 'ngay trong hiện tại' (43.2–43.3). Bảo toàn nguyên văn tm_matches.json ở 44.2–44.3 ('bị úp ngược', 'đèn dầu', 'Tôn giả Gotama', và giữ 'Chánh pháp' bác bỏ R1-07) cùng 44.5 ('upāsake' = 'các cư sĩ'). Cảnh báo Gate 1 NEGATION_REVIEW tại mn41:44.5 ('no') là FALSE_POSITIVE (đại từ ngôi 1 số nhiều 'chúng tôi', không phải từ phủ định)."
+    },
+    {
+      "seg_id": "mn41:44.6 & kiểm toán cơ học 122/122 phân đoạn",
+      "note": "Khôi phục dòng kết kinh chuẩn Mahāsaṅgīti: 'Kinh Sāleyyaka chấm dứt, là bài kinh thứ nhất.' (bài mở đầu Phẩm 5 Cūḷayamakavagga). Hậu kiểm cơ học 122/122 phân đoạn mn41_b01_final.json: “/”=8/8 (diff=0, min_depth=0), ‘/’=24/24 (diff=0, min_depth=0), (/ )=7/7 (diff=0, min_depth=0), lỗi lồng ngoặc=0, ngoặc thẳng=0, em-dash VI/Pāli=1/2 (chỉ giữ tại 13.4 khớp Bilara; 1.1 dùng dấu hai chấm theo TM), ba chấm ASCII=0, U+00D0=0, non-NFC=0, ký tự ẩn=0, khoảng trắng kép=0, 'sanh'/'nhứt'/'Tỳ-kheo'=0, HTML=0, AI clichés=0, 'Chánh pháp'=3, 'Chánh Pháp'=0."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "mn41:2.6, mn41:6.2, mn41:44.3",
+      "minh_chau": "thuyết pháp (SC 2) / thuyết pháp (SC 7) / Chánh pháp (SC 20) | T1: Chánh Pháp (2.6) lệch Chánh pháp (6.2, 44.3)",
+      "new_vi": "Thống nhất 100% 'Chánh pháp' ở cả 2.6, 6.2 và 44.3",
+      "reason": "Điều chỉnh R1-06 và bác bỏ R1-07: tuân theo tỷ lệ 260:7 trong toàn kho đã khóa và giữ nguyên tm_matches.json ở mn41:44.3."
+    },
+    {
+      "seg_id": "mn41:5.1, mn41:5.2, mn41:6.4",
+      "minh_chau": "mà như vậy, ở đây (SC 6) | “Thưa vâng, Tôn giả.” (SC 8)",
+      "new_vi": "do nhân ... mà ở đây một số chúng sinh, (5.1–5.2) | “Vâng, thưa Tôn giả”, các Bà-la-môn và gia chủ ở Sālā đáp lời Thế Tôn. (6.4)",
+      "reason": "Chấp nhận R1-08, R1-09 (bỏ calque 'như vậy,' giữa câu) và R1-10 (dấu phẩy ngoài ngoặc kép chuẩn tiếng Việt)."
+    },
+    {
+      "seg_id": "mn41:8.4, mn41:9.4, mn41:12.4",
+      "minh_chau": "sót gottarakkhitā/dhammarakkhitā (SC 10/13); 'giao cấu' | T1: 'quan hệ' + 3 dấu em-dash ngoài Bilara",
+      "new_vi": "đính ước, người ấy giao hợp / không giao hợp với những phụ nữ như vậy. (8.4/12.4) | không đưa đến định, người ấy nói những lời như vậy. (9.4)",
+      "reason": "Điều chỉnh R1-01/R1-02 (chọn 'giao hợp' trang nghiêm, rõ nghĩa cho mn42_b01) và chấp nhận R1-03/R1-04/R1-05 (dọn 3 dấu ' — ' không có trong Bilara)."
+    },
+    {
+      "seg_id": "mn41:13.4",
+      "minh_chau": "nhu hòa, đẹp tai ... | T1: êm dịu, dễ nghe ...",
+      "new_vi": "không lỗi lầm, dễ nghe, đáng yêu, đi vào lòng người, tao nhã, được nhiều người ưa thích, được nhiều người hài lòng — người ấy nói những lời như vậy.",
+      "reason": "Chấp nhận R1-12 ('nelā' = 'không lỗi lầm', khớp dn1/dn2/dn30/mn27/mn38) và giữ nguyên dấu ' — ' khớp Bilara."
+    },
+    {
+      "seg_id": "mn41:18-42.34..38, mn41:44.5",
+      "minh_chau": "chèn thừa 'Tịnh thiên' (25 nhóm); 'nhận chúng con làm đệ tử'",
+      "new_vi": "Giữ 24/24 hạng chư Thiên và kiểu viết hoa chữ đầu Tứ Vô Sắc (Không vô biên xứ… Phi tưởng phi phi tưởng xứ); giữ TM 44.5",
+      "reason": "Bác bỏ R1-11 (232–0 trong toàn kho DN/MN) và xác nhận cảnh báo NEGATION_REVIEW tại mn41:44.5 ('no' = chúng tôi) là FALSE_POSITIVE."
+    }
+  ]
+}

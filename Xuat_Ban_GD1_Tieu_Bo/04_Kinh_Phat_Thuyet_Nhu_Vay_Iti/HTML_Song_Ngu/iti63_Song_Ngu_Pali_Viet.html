@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iti 63 — Kinh Ba Thời (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Iti 63 · Kinh Ba Thời</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti62_Song_Ngu_Pali_Viet.html">&larr; Iti 62</a> · <a class="nav-link" href="iti64_Song_Ngu_Pali_Viet.html">Iti 64 &rarr;</a></div>
+    <h1 class="doc-title">Iti 63 — Kinh Ba Thời</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Addhāsutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Phật Thuyết Như Vậy (Itivuttaka) — Chương Ba Pháp (Tikanipāta) — Phẩm Thứ Hai (Dutiyavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 25 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-iti63:0.1"><div class="vi-line"><span class="seg-id">iti63:0.1</span> Kinh Phật Thuyết Như Vậy 63</div><div class="pali-line">Itivuttaka 63</div></div><div class="seg seg-para" id="seg-iti63:0.2"><div class="vi-line"><span class="seg-id">iti63:0.2</span> Chương Ba Pháp</div><div class="pali-line">Tikanipāta</div></div><div class="seg seg-para" id="seg-iti63:0.3"><div class="vi-line"><span class="seg-id">iti63:0.3</span> Phẩm Thứ Hai</div><div class="pali-line">Dutiyavagga</div></div><div class="seg seg-h1" id="seg-iti63:0.4"><div class="vi-line"><span class="seg-id">iti63:0.4</span> Kinh Ba Thời</div><div class="pali-line">Addhāsutta</div></div><div class="seg seg-para" id="seg-iti63:1.1"><div class="vi-line"><span class="seg-id">iti63:1.1</span> Điều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, tôi đã nghe như vậy:</div><div class="pali-line">Vuttañhetaṁ bhagavatā vuttamarahatāti me sutaṁ:</div></div><div class="seg seg-para" id="seg-iti63:2.1"><div class="vi-line"><span class="seg-id">iti63:2.1</span> “Này các Tỷ-kheo, có ba thời này.</div><div class="pali-line">“Tayome, bhikkhave, addhā.</div><div class="phil-note"><strong>Ngữ văn học (iti63:2.1):</strong> Trong Tayo me, bhikkhave, addhā (iti63:2.1), addhā là danh từ giống đực số nhiều (từ thân từ addhan: con đường, khoảng thời gian -&gt; “ba thời”: atīta quá khứ, anāgata vị lai, paccuppanna hiện tại), hoàn toàn khác với từ đồng âm bất biến addhā (chắc chắn, quả thật) trong từ điển tra tự động. Tương tự, ở iti63:3.1, sattā là số nhiều của satta (chúng sinh, Skt. sattva), không phải số từ satta (bảy).</div></div><div class="seg seg-para" id="seg-iti63:2.2"><div class="vi-line"><span class="seg-id">iti63:2.2</span> Thế nào là ba?</div><div class="pali-line">Katame tayo?</div></div><div class="seg seg-para" id="seg-iti63:2.3"><div class="vi-line"><span class="seg-id">iti63:2.3</span> Thời quá khứ, thời vị lai, thời hiện tại.</div><div class="pali-line">Atīto addhā, anāgato addhā, paccuppanno addhā—</div><div class="diff-note"><strong>Đối chiếu (iti63:2.3):</strong> Đối chiếu HT. Thích Minh Châu: Thời gian quá khứ, thời gian tương lại, thời gian hiện tại. — Sửa lỗi gõ chữ &#x27;tương lại&#x27; trong bản điện tử Minh Châu và chuẩn hóa pháp số Ba thời (quá khứ, vị lai, hiện tại).</div></div><div class="seg seg-para" id="seg-iti63:2.4"><div class="vi-line"><span class="seg-id">iti63:2.4</span> Này các Tỷ-kheo, đây là ba thời.”</div><div class="pali-line">ime kho, bhikkhave, tayo addhā”ti.</div></div><div class="seg seg-para" id="seg-iti63:2.5"><div class="vi-line"><span class="seg-id">iti63:2.5</span> Thế Tôn đã nói lên ý nghĩa này.</div><div class="pali-line">Etamatthaṁ bhagavā avoca.</div></div><div class="seg seg-para" id="seg-iti63:2.6"><div class="vi-line"><span class="seg-id">iti63:2.6</span> Tại đây, điều này được nói đến như sau:</div><div class="pali-line">Tatthetaṁ iti vuccati:</div></div><div class="seg seg-verse" id="seg-iti63:3.1"><div class="vi-line"><span class="seg-id">iti63:3.1</span> “Chúng sinh mang tưởng về điều có thể diễn đạt,</div><div class="pali-line">“Akkheyyasaññino sattā,</div><div class="phil-note"><strong>Ngữ văn học (iti63:3.1):</strong> Hạt nhân triết học của Iti 63 là động tính từ khả năng akkheyya (từ ā-√khyā: điều có thể được nói ra, định danh, diễn đạt — Chú giải đồng nhất với năm uẩn vận hành trong ba thời). Ở iti63:3.2, quá khứ phân từ patiṭṭhitā (pati-√ṭhā) diễn tả chúng sinh “trụ chặt” (mắc kẹt) trong phạm vi định danh để rồi rơi dưới ách Thần Chết (yogamāyanti maccuno), khác hẳn sắc thái tích cực “an trú trong Pháp” (dhammaṭṭho, iti63:5.3). Ở iti63:4.2, akkhātāraṁ là danh từ chỉ tác nhân ở đối cách (“người diễn đạt”, không phải “điều đã được nói lên”), nhấn mạnh bậc giải thoát không còn chấp tưởng có một tự ngã chủ thể nào đang nói hay tồn tại trong ba thời.</div><div class="diff-note"><strong>Đối chiếu (iti63:3.1):</strong> Đối chiếu HT. Thích Minh Châu: Chúng sanh cần tưởng đến Những gì được tuyên bố, — Hiệu đính akkheyyasaññino là &#x27;mang tưởng về điều có thể diễn đạt&#x27; (sửa lỗi &#x27;cần tưởng đến&#x27; và phương ngữ &#x27;sanh&#x27;).</div></div><div class="seg seg-verse" id="seg-iti63:3.2"><div class="vi-line"><span class="seg-id">iti63:3.2</span> Trụ chặt trong điều có thể diễn đạt;</div><div class="pali-line">akkheyyasmiṁ patiṭṭhitā;</div><div class="diff-note"><strong>Đối chiếu (iti63:3.2):</strong> Đối chiếu HT. Thích Minh Châu: An trú trên tuyên bố, — Tránh từ “an trú” vốn mang sắc thái thiền định tích cực (dùng cho dhammaṭṭho ở iti63:5.3) khi mô tả chúng sinh mắc kẹt trong phạm vi akkheyya.</div></div><div class="seg seg-verse" id="seg-iti63:3.3"><div class="vi-line"><span class="seg-id">iti63:3.3</span> Vì không liễu tri điều có thể diễn đạt,</div><div class="pali-line">Akkheyyaṁ apariññāya,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti63:3.4"><div class="vi-line"><span class="seg-id">iti63:3.4</span> Họ đi đến dưới ách của Thần Chết.</div><div class="pali-line">yogamāyanti maccuno.</div></div><div class="seg seg-verse" id="seg-iti63:4.1"><div class="vi-line"><span class="seg-id">iti63:4.1</span> Nhưng khi đã liễu tri điều có thể diễn đạt,</div><div class="pali-line">Akkheyyañca pariññāya,</div></div><div class="seg seg-verse" id="seg-iti63:4.2"><div class="vi-line"><span class="seg-id">iti63:4.2</span> Vị ấy không chấp tưởng về người diễn đạt;</div><div class="pali-line">akkhātāraṁ na maññati;</div><div class="diff-note"><strong>Đối chiếu (iti63:4.2):</strong> Đối chiếu HT. Thích Minh Châu: Vị ấy không nghĩ đến, Ðiều đã được nói lên, — Hiệu đính ngữ pháp Pāli: akkhātāraṁ là danh từ chỉ tác nhân (&#x27;người diễn đạt&#x27;), không phải &#x27;điều đã được nói lên&#x27;.</div></div><div class="seg seg-verse" id="seg-iti63:4.3"><div class="vi-line"><span class="seg-id">iti63:4.3</span> Sự giải thoát đã được tâm ý chứng đạt,</div><div class="pali-line">Phuṭṭho vimokkho manasā,</div><div class="diff-note"><strong>Đối chiếu (iti63:4.3):</strong> Đối chiếu HT. Thích Minh Châu: Chính nhờ có tâm ý, Giải thoát được cảm giác, — Hiệu đính phuṭṭho vimokkho manasā tự nhiên và chuẩn nghĩa “chứng đạt” (bỏ từ ghép dịch sát “chứng chạm” của T1 lẫn cách hiểu nhầm sang cảm thọ “cảm giác” ở bản cũ).</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti63:4.4"><div class="vi-line"><span class="seg-id">iti63:4.4</span> Cảnh giới an tịnh vô thượng.</div><div class="pali-line">santipadamanuttaraṁ.</div></div><div class="seg seg-verse" id="seg-iti63:5.1"><div class="vi-line"><span class="seg-id">iti63:5.1</span> Vị ấy thật thành tựu trọn vẹn về điều có thể diễn đạt,</div><div class="pali-line">Sa ve akkheyyasampanno,</div><div class="phil-note"><strong>Ngữ văn học (iti63:5.1):</strong> Khổ kệ cuối Iti 63 chứa hai điểm ngữ văn tinh tế: (1) akkheyyasampanno được Chú giải Paramatthadīpanī giải thích là bậc đã thành tựu trọn vẹn sự liễu tri bằng trí tuệ đối với điều có thể diễn đạt (hoặc thành tựu các đức tính xứng đáng được tán dương), nên dịch “thành tựu trọn vẹn về điều có thể diễn đạt” vừa giữ đối xứng cấu trúc -sampanno với iti62:5.1 vừa tránh hiểu ngược nghĩa; (2) cặp chơi chữ saṅkhāya sevī (saṅkhāya: bất biến phân từ của saṅkhāti = sau khi thẩm sát/cân nhắc kỹ khi thọ dụng) đối ứng với saṅkhyaṁ nopeti (saṅkhyā = sự tính đếm/định danh -&gt; “vượt ngoài mọi định danh”) gắn với danh hiệu vedagū (bậc đạt cứu cánh trí).</div><div class="diff-note"><strong>Đối chiếu (iti63:5.1):</strong> Đối chiếu HT. Thích Minh Châu: Ðầy đủ được tuyên bố, — Làm rõ nghĩa akkheyyasampanno theo Chú giải (viên mãn sự liễu tri về điều có thể diễn đạt), đối xứng cấu trúc -sampanno với iti62:5.1.</div></div><div class="seg seg-verse" id="seg-iti63:5.2"><div class="vi-line"><span class="seg-id">iti63:5.2</span> An tịnh, vui thích cảnh giới an tịnh;</div><div class="pali-line">santo santipade rato;</div></div><div class="seg seg-verse" id="seg-iti63:5.3"><div class="vi-line"><span class="seg-id">iti63:5.3</span> Thẩm sát khi thọ dụng, an trú trong Pháp,</div><div class="pali-line">Saṅkhāya sevī dhammaṭṭho,</div><div class="diff-note"><strong>Đối chiếu (iti63:5.3):</strong> Đối chiếu HT. Thích Minh Châu: Sống bình tĩnh tinh tấn. An trú trên chánh pháp, — Hiệu đính sát ngữ căn saṅkhāya sevī (thẩm sát/cân nhắc khi thọ dụng) thay vì &#x27;sống bình tĩnh tinh tấn&#x27;.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti63:5.4"><div class="vi-line"><span class="seg-id">iti63:5.4</span> Bậc đạt cứu cánh trí vượt ngoài mọi định danh.”</div><div class="pali-line">saṅkhyaṁ nopeti vedagū”ti.</div></div><div class="seg seg-para" id="seg-iti63:6.1"><div class="vi-line"><span class="seg-id">iti63:6.1</span> Ý nghĩa này cũng được Thế Tôn nói đến, tôi đã nghe như vậy.</div><div class="pali-line">Ayampi attho vutto bhagavatā, iti me sutanti.</div></div><div class="seg seg-para" id="seg-iti63:6.2"><div class="vi-line"><span class="seg-id">iti63:6.2</span> Bài thứ tư.</div><div class="pali-line">Catutthaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti62_Song_Ngu_Pali_Viet.html">&larr; Iti 62</a> · <a class="nav-link" href="iti64_Song_Ngu_Pali_Viet.html">Iti 64 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>Kinh 63. Phật Thuyết Như Vậy (63) — Addhāsutta</h2><p>- **Mã kinh:** `ITI 63` (*Addhāsutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Phật Thuyết Như Vậy (Itivuttaka)<br>- **Phẩm / Chương:** Chương Ba - Ba Pháp · Phẩm II<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [ITI 63 — *Addhāsutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/04_Kinh_Phat_Thuyet_Nhu_Vay_iti/iti63_Addhasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/iti63](https://suttacentral.net/iti63)</p><p>---</p><p>Ðiều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, và tôi đã được nghe:</p><p>Này các Tỷ-kheo, có ba thời gian này. Thế nào là ba? Thời gian quá khứ, thời gian tương lại, thời gian hiện tại. Này các Tỷ-kheo, có ba thời gian này.</p><p>Thế Tôn đã nói lên ý nghĩa này. Ở đây, điều này được nói đến.</p><p>&gt; Chúng sanh cần tưởng đến<br>&gt; Những gì được tuyên bố,<br>&gt; An trú thật vững vàng,<br>&gt; Trên điều được tuyên bố<br>&gt; Nếu không có liễu tri,<br>&gt; Ðiều đáng được tuyên bố,<br>&gt; Họ đi đến ách nạn,<br>&gt; Dưới ách của thần chết.<br>&gt; Nếu đã liễu tri được<br>&gt; Ðiều đáng được tuyên bố,<br>&gt; Vị ấy không nghĩ đến,<br>&gt; Ðiều đã được nói lên,<br>&gt; Chính nhờ có tâm ý,<br>&gt; Giải thoát được cảm giác,<br>&gt; Về con đường an tịnh<br>&gt; Vô thượng không gì hơn.<br>&gt; Ai thật được đầy đủ,<br>&gt; Về điều đáng tuyên bố,<br>&gt; Tự mình được an tịnh,<br>&gt; Ưa thích đường an tịnh,<br>&gt; Sống bình tĩnh tinh tấn.<br>&gt; An trú trên chánh pháp,<br>&gt; Vị ấy vượt tên gọi,<br>&gt; Thành đạt được trí tuệ.</p><p>Ý nghĩa này được Thế Tôn nói đến và tôi đã được nghe.</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb14-ptnv2.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb14-ptnv2.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

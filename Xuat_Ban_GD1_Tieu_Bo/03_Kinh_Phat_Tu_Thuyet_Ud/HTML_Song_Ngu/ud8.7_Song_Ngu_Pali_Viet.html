@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ud 8.7 — Kinh Con Đường Chia Hai Ngả (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Ud 8.7 · Kinh Con Đường Chia Hai Ngả</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_UD.html">Mục lục</a> · <a class="nav-link" href="ud8.6_Song_Ngu_Pali_Viet.html">&larr; Ud 8.6</a> · <a class="nav-link" href="ud8.8_Song_Ngu_Pali_Viet.html">Ud 8.8 &rarr;</a></div>
+    <h1 class="doc-title">Ud 8.7 — Kinh Con Đường Chia Hai Ngả</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Dvidhāpathasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Phật Tự Thuyết (Udāna) — Phẩm 8: Phẩm Pāṭaligāmiya (Pāṭaligāmiyavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 30 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-ud8.7:0.1"><div class="vi-line"><span class="seg-id">ud8.7:0.1</span> Cảm Hứng Ngữ 8.7</div><div class="pali-line">Udāna 8.7</div></div><div class="seg seg-h1" id="seg-ud8.7:0.2"><div class="vi-line"><span class="seg-id">ud8.7:0.2</span> Kinh Con Đường Chia Hai Ngả</div><div class="pali-line">Dvidhāpathasutta</div></div><div class="seg seg-para" id="seg-ud8.7:1.1"><div class="vi-line"><span class="seg-id">ud8.7:1.1</span> Tôi đã nghe như vầy:</div><div class="pali-line">Evaṁ me sutaṁ—</div></div><div class="seg seg-para" id="seg-ud8.7:1.2"><div class="vi-line"><span class="seg-id">ud8.7:1.2</span> Một thời, Thế Tôn đang đi trên đường xa trong xứ Kiều-tát-la với Tôn giả Nāgasamāla làm Sa-môn thị giả đi theo sau.</div><div class="pali-line">ekaṁ samayaṁ bhagavā kosalesu addhānamaggappaṭipanno hoti āyasmatā nāgasamālena pacchāsamaṇena.</div><div class="diff-note"><strong>Đối chiếu (ud8.7:1.2):</strong> Đối chiếu HT. Thích Minh Châu: Một thời Thế Tôn đang đi giữa đường cùng với Tôn giả Nàgasamàla là Sa-môn tuỳ tùng. — Bổ sung địa danh &#x27;kosalesu&#x27; (trong xứ Kiều-tát-la) bị dịch sót trong bản cũ và khôi phục dấu phụ Pāli chuẩn cho &#x27;Nāgasamāla&#x27;.</div></div><div class="seg seg-para" id="seg-ud8.7:1.3"><div class="vi-line"><span class="seg-id">ud8.7:1.3</span> Giữa đường, Tôn giả Nāgasamāla trông thấy một con đường chia làm hai ngả.</div><div class="pali-line">Addasā kho āyasmā nāgasamālo antarāmagge dvidhāpathaṁ.</div></div><div class="seg seg-para" id="seg-ud8.7:1.4"><div class="vi-line"><span class="seg-id">ud8.7:1.4</span> Trông thấy vậy, Tôn giả bạch Thế Tôn:</div><div class="pali-line">Disvāna bhagavantaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-ud8.7:1.5"><div class="vi-line"><span class="seg-id">ud8.7:1.5</span> “Bạch Thế Tôn, đây là con đường;</div><div class="pali-line">“ayaṁ, bhante, bhagavā pantho;</div></div><div class="seg seg-para" id="seg-ud8.7:1.6"><div class="vi-line"><span class="seg-id">ud8.7:1.6</span> xin hãy đi theo lối này.”</div><div class="pali-line">iminā gacchāmā”ti.</div></div><div class="seg seg-para" id="seg-ud8.7:1.7"><div class="vi-line"><span class="seg-id">ud8.7:1.7</span> Khi được thưa như vậy, Thế Tôn bảo Tôn giả Nāgasamāla:</div><div class="pali-line">Evaṁ vutte, bhagavā āyasmantaṁ nāgasamālaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-ud8.7:1.8"><div class="vi-line"><span class="seg-id">ud8.7:1.8</span> “Này Nāgasamāla, đây mới là con đường;</div><div class="pali-line">“ayaṁ, nāgasamāla, pantho;</div></div><div class="seg seg-para" id="seg-ud8.7:1.9"><div class="vi-line"><span class="seg-id">ud8.7:1.9</span> chúng ta hãy đi theo lối này.”</div><div class="pali-line">iminā gacchāmā”ti.</div></div><div class="seg seg-para" id="seg-ud8.7:2.1"><div class="vi-line"><span class="seg-id">ud8.7:2.1</span> Đến lần thứ hai …</div><div class="pali-line">Dutiyampi kho …pe…</div></div><div class="seg seg-para" id="seg-ud8.7:2.2"><div class="vi-line"><span class="seg-id">ud8.7:2.2</span> Đến lần thứ ba, Tôn giả Nāgasamāla bạch Thế Tôn:</div><div class="pali-line">tatiyampi kho āyasmā nāgasamālo bhagavantaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-ud8.7:2.3"><div class="vi-line"><span class="seg-id">ud8.7:2.3</span> “Bạch Thế Tôn, đây là con đường;</div><div class="pali-line">“ayaṁ, bhante, bhagavā pantho;</div></div><div class="seg seg-para" id="seg-ud8.7:2.4"><div class="vi-line"><span class="seg-id">ud8.7:2.4</span> xin hãy đi theo lối này.”</div><div class="pali-line">iminā gacchāmā”ti.</div></div><div class="seg seg-para" id="seg-ud8.7:2.5"><div class="vi-line"><span class="seg-id">ud8.7:2.5</span> Đến lần thứ ba, Thế Tôn bảo Tôn giả Nāgasamāla:</div><div class="pali-line">Tatiyampi kho bhagavā āyasmantaṁ nāgasamālaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-ud8.7:2.6"><div class="vi-line"><span class="seg-id">ud8.7:2.6</span> “Này Nāgasamāla, đây mới là con đường;</div><div class="pali-line">“ayaṁ, nāgasamāla, pantho;</div></div><div class="seg seg-para" id="seg-ud8.7:2.7"><div class="vi-line"><span class="seg-id">ud8.7:2.7</span> chúng ta hãy đi theo lối này.”</div><div class="pali-line">iminā gacchāmā”ti.</div></div><div class="seg seg-para" id="seg-ud8.7:2.8"><div class="vi-line"><span class="seg-id">ud8.7:2.8</span> Khi ấy, Tôn giả Nāgasamāla đặt bình bát và y của Thế Tôn ngay xuống mặt đất ở đó rồi bỏ đi mà nói rằng:</div><div class="pali-line">Atha kho āyasmā nāgasamālo bhagavato pattacīvaraṁ tattheva chamāyaṁ nikkhipitvā pakkāmi:</div></div><div class="seg seg-para" id="seg-ud8.7:2.9"><div class="vi-line"><span class="seg-id">ud8.7:2.9</span> “Bạch Thế Tôn, đây là bình bát và y của Thế Tôn.”</div><div class="pali-line">“idaṁ, bhante, bhagavato pattacīvaran”ti.</div></div><div class="seg seg-para" id="seg-ud8.7:3.1"><div class="vi-line"><span class="seg-id">ud8.7:3.1</span> Rồi khi Tôn giả Nāgasamāla đang đi trên con đường ấy, giữa đường bọn cướp nhảy ra đánh đập Tôn giả bằng cả tay lẫn chân, đập vỡ bình bát và xé rách tấm y tăng-già-lê.</div><div class="pali-line">Atha kho āyasmato nāgasamālassa tena panthena gacchantassa antarāmagge corā nikkhamitvā hatthehi ca pādehi ca ākoṭesuṁ pattañca bhindiṁsu saṅghāṭiñca vipphālesuṁ.</div></div><div class="seg seg-para" id="seg-ud8.7:3.2"><div class="vi-line"><span class="seg-id">ud8.7:3.2</span> Bấy giờ, Tôn giả Nāgasamāla với bình bát bị vỡ và tấm y tăng-già-lê bị xé rách đi đến chỗ Thế Tôn; sau khi đến, Tôn giả đảnh lễ Thế Tôn rồi ngồi xuống một bên.</div><div class="pali-line">Atha kho āyasmā nāgasamālo bhinnena pattena vipphālitāya saṅghāṭiyā yena bhagavā tenupasaṅkami; upasaṅkamitvā bhagavantaṁ abhivādetvā ekamantaṁ nisīdi.</div></div><div class="seg seg-para" id="seg-ud8.7:3.3"><div class="vi-line"><span class="seg-id">ud8.7:3.3</span> Ngồi xuống một bên, Tôn giả Nāgasamāla bạch Thế Tôn:</div><div class="pali-line">Ekamantaṁ nisinno kho āyasmā nāgasamālo bhagavantaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-ud8.7:3.4"><div class="vi-line"><span class="seg-id">ud8.7:3.4</span> “Bạch Thế Tôn, vừa rồi khi con đang đi trên con đường ấy, giữa đường bọn cướp nhảy ra đánh đập con bằng cả tay lẫn chân, đập vỡ bình bát và xé rách tấm y tăng-già-lê.”</div><div class="pali-line">“idha mayhaṁ, bhante, tena panthena gacchantassa antarāmagge corā nikkhamitvā hatthehi ca pādehi ca ākoṭesuṁ, pattañca bhindiṁsu, saṅghāṭiñca vipphālesun”ti.</div></div><div class="seg seg-para" id="seg-ud8.7:4.1"><div class="vi-line"><span class="seg-id">ud8.7:4.1</span> Rồi sau khi hiểu rõ ý nghĩa ấy, vào lúc bấy giờ Thế Tôn thốt lên lời cảm hứng này:</div><div class="pali-line">Atha kho bhagavā etamatthaṁ viditvā tāyaṁ velāyaṁ imaṁ udānaṁ udānesi:</div></div><div class="seg seg-verse" id="seg-ud8.7:5.1"><div class="vi-line"><span class="seg-id">ud8.7:5.1</span> “Cùng đi, cùng chung chỗ ở,</div><div class="pali-line">“Saddhiṁ caramekato vasaṁ,</div></div><div class="seg seg-verse" id="seg-ud8.7:5.2"><div class="vi-line"><span class="seg-id">ud8.7:5.2</span> Bậc Minh Trí sống lẫn người phàm;</div><div class="pali-line">Misso aññajanena vedagū;</div></div><div class="seg seg-verse" id="seg-ud8.7:5.3"><div class="vi-line"><span class="seg-id">ud8.7:5.3</span> Hiểu rõ, liền lìa điều ác,</div><div class="pali-line">Vidvā pajahāti pāpakaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-ud8.7:5.4"><div class="vi-line"><span class="seg-id">ud8.7:5.4</span> Như hạc uống sữa, bỏ dòng.”</div><div class="pali-line">Koñco khīrapakova ninnagan”ti.</div><div class="phil-note"><strong>Ngữ văn học (ud8.7:5.4):</strong> koñco khīrapakova ninnagaṁ: điển tích văn học Ấn Độ cổ về loài chim hạc/cò (koñca) có năng lực kỳ diệu uống chắt lấy sữa (khīrapaka) bỏ lại dòng nước (ninnaga, nghĩa đen &#x27;chảy về chỗ thấp&#x27; = sông/dòng nước), ẩn dụ cho bậc Minh Trí (vedagū) sống chung với phàm nhân mà vẫn tách bỏ điều ác.</div><div class="diff-note"><strong>Đối chiếu (ud8.7:5.4):</strong> Đối chiếu HT. Thích Minh Châu: Như con bò bỏ nước, Ðược nuôi ăn với sữa. — Sửa lỗi từ vựng nghiêm trọng (&#x27;koñco&#x27; là chim hạc/cò theo điển tích Ấn Độ cổ, không phải &#x27;con bò&#x27;), bỏ ký tự lỗi ETH &#x27;Ð&#x27;, và dịch &#x27;ninnagaṁ&#x27; là &#x27;dòng&#x27; tạo thanh bằng ngân vang cho câu kết.</div></div><div class="seg seg-para" id="seg-ud8.7:5.5"><div class="vi-line"><span class="seg-id">ud8.7:5.5</span> Bài kinh thứ bảy.</div><div class="pali-line">Sattamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_UD.html">Mục lục</a> · <a class="nav-link" href="ud8.6_Song_Ngu_Pali_Viet.html">&larr; Ud 8.6</a> · <a class="nav-link" href="ud8.8_Song_Ngu_Pali_Viet.html">Ud 8.8 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>8.7. Kinh Phật Tự Thuyết 8.7 (Ud 90)</h2><p>- **Mã kinh:** `UD 8.7` (*Dvidhāpathasutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Phật Tự Thuyết (Udāna)<br>- **Phẩm / Chương:** Chương 8: Phẩm Pāṭaligāmiya (Pāṭaligāmiyavagga)<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [UD 8.7 — *Dvidhāpathasutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/03_Kinh_Phat_Tu_Thuyet_ud/ud8.7_Dvidhapathasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/ud8.7](https://suttacentral.net/ud8.7)</p><p>---</p><p>Như vầy tôi nghe: Một thời Thế Tôn đang đi giữa đường cùng với Tôn giả *Nàgasamàla*là Sa-môn tuỳ tùng. Tôn giả *Nàgasamàla*giữa đường thấy một con đường rẽ, thấy vậy bạch Thế Tôn:</p><p>- Bạch Thế Tôn, đây là con đường, chúng ta đi con đường này.</p><p>Khi được nói vậy, Thế Tôn nói với Tôn giả *Nàgasamàla:*</p><p>- Này *Nàgasasmàla*, đây là con đường. Chúng ta sẽ đi con đường này.</p><p>Lần thứ ba, Tôn giả *Nàgasamàla*bạch Thế Tôn:</p><p>- Bạch Thế Tôn, đây là con đường, chúng ta hãy đi con đường này.</p><p>Lần thứ ba, Thế Tôn nói:</p><p>- Này *Nàgasamàla*, đây là con đường. Chúng ta đi con đường này.</p><p>Rồi Tôn giả *Nàgasamàla*đặt xuống đất y và bát của Thế Tôn, bỏ đi và nói:</p><p>- Bạch Thế Tôn, đây là y bát của Thế Tôn.</p><p>Rồi Tôn giả *Nàgassamàla*đi theo con đường ấy, giữa đường bị các tên cướp xuất hiện đánh bằng tay hay chân, đập vỡ bình bát và xé rách thượng y của Tôn giả. Rồi Tôn giả*Nàgasamàla*với bình bát bị vỡ, với thương y bị xé rách đi đến Thế Tôn, sau khi đến đảnh lễ Thế Tôn rồi ngồi xuống một bên. Ngồi xuống một bên, Tôn giả *Nàgasamàla* bạch Thế Tôn:</p><p>- Ở đây, bạch Thế Tôn, con đi con đường ấy các tên cướp xuất hiện, đánh con bằng tay hay bằng chân, đập vỡ bình bát và xé rách thượng y.</p><p>Rồi Thế Tôn, sau khi hiểu biết ý nghĩa này, ngay trong lúc ấy, nói lên lời cảm hứng:</p><p>&gt; *7. Cùng đi với kẻ ngu,*<br>&gt; *Kẻ trí phải chen vai,*<br>&gt; *Khi biết nó là ác,*<br>&gt; *Lập tức từ bỏ nó,*<br>&gt; *Như con bò bỏ nước,*<br>&gt; *Ðược nuôi ăn với sữa.*</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb13-ptt3.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb13-ptt3.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

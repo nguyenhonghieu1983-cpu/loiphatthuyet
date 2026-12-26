@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snp 5.13 — Câu Hỏi Của Thanh Niên Bhadrāvudha (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Snp 5.13 · Câu Hỏi Của Thanh Niên Bhadrāvudha</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SNP.html">Mục lục</a> · <a class="nav-link" href="snp5.12_Song_Ngu_Pali_Viet.html">&larr; Snp 5.12</a> · <a class="nav-link" href="snp5.14_Song_Ngu_Pali_Viet.html">Snp 5.14 &rarr;</a></div>
+    <h1 class="doc-title">Snp 5.13 — Câu Hỏi Của Thanh Niên Bhadrāvudha</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Bhadrāvudhamāṇavapucchā</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Tập (Sutta Nipāta) — Phẩm 5: Phẩm Đường Đến Bờ Kia (Pārāyanavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 21 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-snp5.13:0.1"><div class="vi-line"><span class="seg-id">snp5.13:0.1</span> Kinh Tập 5.13</div><div class="pali-line">Sutta Nipāta 5.13</div></div><div class="seg seg-h1" id="seg-snp5.13:0.2"><div class="vi-line"><span class="seg-id">snp5.13:0.2</span> Câu Hỏi Của Thanh Niên Bhadrāvudha</div><div class="pali-line">Bhadrāvudhamāṇavapucchā</div></div><div class="seg seg-verse" id="seg-snp5.13:1.1"><div class="vi-line"><span class="seg-id">snp5.13:1.1</span> “Bậc xả bỏ chỗ trú, cắt đứt khát ái, bất động,</div><div class="pali-line">“Okañjahaṁ taṇhacchidaṁ anejaṁ,</div><div class="phil-note"><strong>Ngữ văn học (snp5.13:1.1):</strong> ‘Okañjahaṁ’ (okaṁ + jahaṁ, từ ‘oka’ = chỗ trú, nơi bám víu, nước/nhà) mở đầu bộ ba danh hiệu xả ly cùng ‘nandiñjahaṁ’ (1.3) và ‘kappañjahaṁ’ (1.4). Cūḷaniddesa giải thích ‘oka’ là ‘ālaya’ (sự bám víu, chỗ nương trú của ái dục). Dịch ‘xả bỏ chỗ trú’ giữ trọn tầng ẩn dụ cổ của Pārāyanavagga thay vì thu hẹp thành ‘bỏ nhà’.</div><div class="diff-note"><strong>Đối chiếu (snp5.13:1.1):</strong> Đối chiếu HT. Thích Minh Châu: Bậc bỏ nhà, đoạn ái, / Bất động, bỏ hỷ ái, — Khôi phục nghĩa ẩn dụ cổ điển của okañjahaṁ (oka = chỗ trú/chấp trú, Cūḷaniddesa giải là ālaya) và cấu trúc 1-1 theo pāda Bilara.</div></div><div class="seg seg-para" id="seg-snp5.13:1.2"><div class="vi-line"><span class="seg-id">snp5.13:1.2</span> (Tôn giả Bhadrāvudha thưa)</div><div class="pali-line">(iccāyasmā bhadrāvudho)</div></div><div class="seg seg-verse" id="seg-snp5.13:1.3"><div class="vi-line"><span class="seg-id">snp5.13:1.3</span> Bậc xả bỏ hỷ thích, vượt qua bộc lưu, giải thoát;</div><div class="pali-line">Nandiñjahaṁ oghatiṇṇaṁ vimuttaṁ;</div></div><div class="seg seg-verse" id="seg-snp5.13:1.4"><div class="vi-line"><span class="seg-id">snp5.13:1.4</span> Bậc xả bỏ vọng niệm, bậc Thiện Tuệ, con kính thỉnh cầu,</div><div class="pali-line">Kappañjahaṁ abhiyāce sumedhaṁ,</div><div class="phil-note"><strong>Ngữ văn học (snp5.13:1.4):</strong> ‘Kappañjahaṁ’: từ ‘kappa’ (căn √kḷp: sắp đặt, tạo tác khái niệm) trong Aṭṭhakavagga và Pārāyanavagga không mang nghĩa ‘kiếp/thời gian’ mà chỉ sự tạo tác tâm thức và định kiến (Cūḷaniddesa phân tích thành ‘taṇhākappa’ và ‘diṭṭhikappa’). Dịch ‘Bậc xả bỏ vọng niệm’ hiệu đính cách dịch ‘Thời gian, không chi phối’ ở bản cũ và giữ nhịp 5 âm tiết cân xứng với 1.1 và 1.3.</div><div class="diff-note"><strong>Đối chiếu (snp5.13:1.4):</strong> Đối chiếu HT. Thích Minh Châu: Thời gian, không chi phối, — Hiệu đính ‘kappañjahaṁ’ theo Cūḷaniddesa (taṇhākappa, diṭṭhikappa: vọng niệm/tạo tác khái niệm, không phải ‘thời gian’); bỏ chữ ‘mọi’ ngoài gốc để đối xứng 5 âm tiết với 1.1 và 1.3.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp5.13:1.5"><div class="vi-line"><span class="seg-id">snp5.13:1.5</span> Sau khi nghe lời bậc Long tượng, họ sẽ từ nơi đây ra đi.</div><div class="pali-line">Sutvāna nāgassa apanamissanti ito.</div></div><div class="seg seg-verse" id="seg-snp5.13:2.1"><div class="vi-line"><span class="seg-id">snp5.13:2.1</span> Nhiều hạng người sai biệt từ các xứ đã tụ hội về đây,</div><div class="pali-line">Nānājanā janapadehi saṅgatā,</div></div><div class="seg seg-verse" id="seg-snp5.13:2.2"><div class="vi-line"><span class="seg-id">snp5.13:2.2</span> Khao khát mong nghe lời dạy của Ngài, hỡi bậc Anh hùng;</div><div class="pali-line">Tava vīra vākyaṁ abhikaṅkhamānā;</div></div><div class="seg seg-verse" id="seg-snp5.13:2.3"><div class="vi-line"><span class="seg-id">snp5.13:2.3</span> Xin Ngài hãy khéo giải đáp cho họ,</div><div class="pali-line">Tesaṁ tuvaṁ sādhu viyākarohi,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp5.13:2.4"><div class="vi-line"><span class="seg-id">snp5.13:2.4</span> Vì pháp này thật sự đã được Ngài liễu tri.”</div><div class="pali-line">Tathā hi te vidito esa dhammo”.</div><div class="phil-note"><strong>Ngữ văn học (snp5.13:2.4):</strong> ‘Tathā hi te vidito esa dhammo’: đại từ bám sau ‘te’ ở công cụ/sở hữu cách ngôi thứ hai số ít (‘được Ngài liễu tri’), kết hợp quá khứ phân từ bị động ‘vidito’ với chủ ngữ ‘esa dhammo’ (‘pháp này’). Điều này hiệu đính lỗi hiểu nhầm ‘te’ sang ngôi ba số nhiều (‘họ hiểu biết’) trong bản dịch tham khảo.</div><div class="diff-note"><strong>Đối chiếu (snp5.13:2.4):</strong> Đối chiếu HT. Thích Minh Châu: Pháp Ngài dạy thế này, / Như vậy họ hiểu biết. — Hiệu đính lỗi ngữ pháp đối với đại từ bám sau te (Tathā hi te vidito esa dhammo): te là ngôi thứ hai số ít (được Ngài liễu tri), không phải ngôi thứ ba số nhiều (&#x27;họ hiểu biết&#x27;).</div></div><div class="seg seg-verse" id="seg-snp5.13:3.1"><div class="vi-line"><span class="seg-id">snp5.13:3.1</span> “Hãy điều phục trọn vẹn mọi khát ái chấp thủ,</div><div class="pali-line">“Ādānataṇhaṁ vinayetha sabbaṁ,</div></div><div class="seg seg-para" id="seg-snp5.13:3.2"><div class="vi-line"><span class="seg-id">snp5.13:3.2</span> (Này Bhadrāvudha, Thế Tôn đáp)</div><div class="pali-line">(bhadrāvudhāti bhagavā</div></div><div class="seg seg-verse" id="seg-snp5.13:3.3"><div class="vi-line"><span class="seg-id">snp5.13:3.3</span> Ở trên, ở dưới, bề ngang và cả ở khoảng giữa;</div><div class="pali-line">Uddhaṁ adho tiriyañcāpi majjhe;</div><div class="diff-note"><strong>Đối chiếu (snp5.13:3.3):</strong> Đối chiếu HT. Thích Minh Châu: Trên, dưới cả bề ngang, / Và kể luôn chặng giữa, — Dịch ‘majjhe’ sát nghĩa không gian của NCPED (‘ở khoảng giữa’) đồng bộ với chuỗi phương hướng ‘uddhaṁ, adho, tiriyaṁ’, tránh hàm ý thời gian của ‘chặng giữa’.</div></div><div class="seg seg-verse" id="seg-snp5.13:3.4"><div class="vi-line"><span class="seg-id">snp5.13:3.4</span> Vì phàm vật gì họ chấp thủ ở thế gian,</div><div class="pali-line">Yaṁ yañhi lokasmimupādiyanti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp5.13:3.5"><div class="vi-line"><span class="seg-id">snp5.13:3.5</span> Chính do vật ấy, Ác ma đuổi theo chúng sinh.</div><div class="pali-line">Teneva māro anveti jantuṁ.</div></div><div class="seg seg-verse" id="seg-snp5.13:4.1"><div class="vi-line"><span class="seg-id">snp5.13:4.1</span> Do vậy, bậc rõ biết chớ nên chấp thủ,</div><div class="pali-line">Tasmā pajānaṁ na upādiyetha,</div></div><div class="seg seg-verse" id="seg-snp5.13:4.2"><div class="vi-line"><span class="seg-id">snp5.13:4.2</span> Vị Tỷ-kheo chánh niệm, đối với bất cứ vật gì trong tất cả thế gian;</div><div class="pali-line">Bhikkhu sato kiñcanaṁ sabbaloke;</div><div class="diff-note"><strong>Đối chiếu (snp5.13:4.2):</strong> Đối chiếu HT. Thích Minh Châu: Phàm có sở hữu gì, / Vị ấy không mong ước, — Giữ đúng cấu trúc nguyên bản: kiñcanaṁ sabbaloke là bổ ngữ trực tiếp của na upādiyetha ở câu 4.1, không thêm động từ &#x27;không mong ước&#x27; ngoài gốc.</div></div><div class="seg seg-verse" id="seg-snp5.13:4.3"><div class="vi-line"><span class="seg-id">snp5.13:4.3</span> Quán thấy những kẻ dính mắc trong sự chấp thủ,</div><div class="pali-line">Ādānasatte iti pekkhamāno,</div><div class="phil-note"><strong>Ngữ văn học (snp5.13:4.3):</strong> Cặp 4.3–4.4 (‘Ādānasatte iti pekkhamāno, / Pajaṁ imaṁ maccudheyye visattaṁ’) thể hiện phép hợp nghĩa theo tập hợp (constructio ad sensum) giữa đối cách số nhiều ‘ādānasatte’ (những kẻ dính mắc trong chấp thủ) và danh từ tập hợp số ít ‘pajaṁ imaṁ’ (quần chúng này). Đồng thời phân biệt rạch ròi ‘maccudheyya’ (lãnh địa Tử thần/cõi chết) với ‘Māra’ (Ác ma) ở 3.5.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp5.13:4.4"><div class="vi-line"><span class="seg-id">snp5.13:4.4</span> Quần chúng này vướng kẹt trong lãnh địa Tử thần.”</div><div class="pali-line">Pajaṁ imaṁ maccudheyye visattan”ti.</div><div class="diff-note"><strong>Đối chiếu (snp5.13:4.4):</strong> Đối chiếu HT. Thích Minh Châu: Trong lãnh vực của Ma, / Bị tham dính chấp trước. — Phân biệt chính xác maccudheyya (lãnh địa Tử thần/sự chết) với māra (Ác ma ở câu 3.5), đồng thời chuẩn hóa chính tả &#x27;chúng sinh&#x27; thay cho &#x27;chúng sanh&#x27;.</div></div><div class="seg seg-para" id="seg-snp5.13:4.5"><div class="vi-line"><span class="seg-id">snp5.13:4.5</span> Câu hỏi của thanh niên Bhadrāvudha thứ mười hai.</div><div class="pali-line">Bhadrāvudhamāṇavapucchā dvādasamā.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SNP.html">Mục lục</a> · <a class="nav-link" href="snp5.12_Song_Ngu_Pali_Viet.html">&larr; Snp 5.12</a> · <a class="nav-link" href="snp5.14_Song_Ngu_Pali_Viet.html">Snp 5.14 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>5.13. Câu hỏi của thanh niên Bhadràvudha</h2><p>- **Mã kinh:** `SNP 5.13` (*Bhadrāvudhamāṇavapucchā*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Tập (Suttanipāta)<br>- **Phẩm / Chương:** Chương 5: Phẩm Con Đường Đến Bờ Bên Kia (Pārāyanavagga)<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SNP 5.13 — *Bhadrāvudhamāṇavapucchā*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/05_Kinh_Tap_snp/snp5.13_Bhadravudhamanavapuccha.md)<br>- **Nguồn gốc:** [https://suttacentral.net/snp5.13](https://suttacentral.net/snp5.13)</p><p>---</p><p>Bhadràvudha:</p><p>&gt; 1101. Bha-đra-vu-đa nói:<br>&gt; Con có lời yêu cầu,<br>&gt; Bậc Thiện Tuệ nói lên,<br>&gt; Bậc bỏ nhà, đoạn ái,<br>&gt; Bất động, bỏ hỷ ái,<br>&gt; Giải thoát, vượt bộc lưu,<br>&gt; Thời gian, không chi phối,<br>&gt; Nghe xong, bậc Long tượng,<br>&gt; Từ đây, họ ra đi.<br>&gt;<br>&gt; 1102. Quần chúng sai biệt ấy,<br>&gt; Từ quốc độ tụ họp,<br>&gt; Họ ao ước khát vọng,<br>&gt; Ðược nghe lời của Ngài,<br>&gt; Ôi anh hùng chiến thắng,<br>&gt; Ngài hãy khéo trả lời,<br>&gt; Pháp Ngài dạy thế này,<br>&gt; Như vậy họ hiểu biết.</p><p>Thế Tôn:</p><p>&gt; 1103. Thế Tôn nói như sau:<br>&gt; Này Bha-đra-vu-đa!<br>&gt; Hãy nhiếp phục tất cả,<br>&gt; Mọi tham ái chấp thủ,<br>&gt; Trên, dưới cả bề ngang,<br>&gt; Và kể luôn chặng giữa,<br>&gt; Những ai có chấp thủ,<br>&gt; Sự gì ở trong đời,<br>&gt; Chính do sự việc ấy,<br>&gt; Ác ma theo người ấy.<br>&gt;<br>&gt; 1104. Do vậy, bậc hiểu biết,<br>&gt; Không có chấp thủ gì,<br>&gt; Tỷ-kheo giữ chánh niệm,<br>&gt; Trong tất cả thế giới,<br>&gt; Phàm có sở hữu gì,<br>&gt; Vị ấy không mong ước,<br>&gt; Nhìn xem quần chúng này,<br>&gt; Là chúng sanh chấp thủ,<br>&gt; Trong lãnh vực của Ma,<br>&gt; Bị tham dính chấp trước.</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb15-kt5.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb15-kt5.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

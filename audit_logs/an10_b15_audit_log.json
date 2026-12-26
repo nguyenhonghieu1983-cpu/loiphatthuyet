@@ -1,0 +1,742 @@
+{
+  "batch_id": "an10_b15",
+  "phase": "phase5_20",
+  "role": "T2_ADJUDICATOR_CLEAN_CONTEXT",
+  "uids": [
+    "an10.61",
+    "an10.62",
+    "an10.63",
+    "an10.64"
+  ],
+  "sutta_range": "an10.61..an10.64",
+  "label": "AN 10.61–10.64 Phẩm 7 (Yamakavagga) 1/3 (169 đoạn)",
+  "segment_count": 169,
+  "t1_sha256": "d7914d871dda11edc3b1ebb5b003893902c673e196c8ba2aaab1ec85f3ac1a8b",
+  "final_sha256": "3be1aeeb5b9900ad97c6796a9a7ea2c3f989aa19db84bf91e923eb4bb8d11bb9",
+  "gate1_note": "Gate 1 PASS (hard_errors=0, warnings=0, t1_sha256=d7914d871dda11edc3b1ebb5b003893902c673e196c8ba2aaab1ec85f3ac1a8b).",
+  "gate1_warning_resolutions": [],
+  "r1_total_findings": 20,
+  "decision_counts": {
+    "ACCEPTED": 15,
+    "MODIFIED": 2,
+    "REJECTED": 3
+  },
+  "edits_count": 53,
+  "edited_segments_count": 53,
+  "title_changes": [
+    {
+      "seg_id": "an10.63:0.3",
+      "before": "Kinh Đạt Cứu Cánh",
+      "after": "Kinh Đạt Xác Quyết",
+      "reason": "Đồng bộ nhan đề Niṭṭhaṅgatasutta với nghĩa xác quyết của 'mayi niṭṭhaṁ gatā' tại an10.63:1.1, 1.9; đề xuất cập nhật config.py dòng 9852."
+    }
+  ],
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "key": "an10.63:1.1",
+      "severity": "H",
+      "category": "meaning_polysemy_contradiction",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: trong ngữ cảnh an10.63 (song đôi với 'mayi aveccappasannā' ở an10.64:1.1), thành ngữ 'niṭṭhaṁ gatā' mang nghĩa nhận thức ('đi đến kết luận vững chắc / đạt đến sự xác quyết'), khớp tiền lệ an4.184:10.1 ('đã đạt đến sự xác quyết đối với chánh pháp'), an6.119:1.1 ('xác tín') và mn27:25.5–26.5 ('kết luận hoàn tất'). Dịch 'đạt cứu cánh' gây mâu thuẫn trực tiếp với 'idha vihāya niṭṭhā' ở câu 1.2.",
+      "applied_change": "an10.63:1.1: 'những ai đã đạt cứu cánh nơi Ta' → 'những ai đã đạt đến sự xác quyết nơi Ta'."
+    },
+    {
+      "id": "R1-02",
+      "key": "an10.63:1.9",
+      "severity": "H",
+      "category": "meaning_polysemy_contradiction",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn để đồng bộ tuyệt đối với an10.63:1.1 và xóa mâu thuẫn nội tại với an10.63:1.10.",
+      "applied_change": "an10.63:1.9: 'những ai đã đạt cứu cánh nơi Ta' → 'những ai đã đạt đến sự xác quyết nơi Ta'."
+    },
+    {
+      "id": "R1-03",
+      "key": "an10.63:0.3",
+      "severity": "M",
+      "category": "title_meaning_polysemy",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận đổi nhan đề an10.63:0.3 (thuần Việt, không ngoặc đơn) sang 'Kinh Đạt Xác Quyết' để khớp tuyệt đối nghĩa chủ chốt của 'mayi niṭṭhaṁ gatā' tại 1.1/1.9 và tránh hiểu lầm là kinh nói về các bậc A-la-hán đã đạt cứu cánh tối hậu. Đề xuất đồng bộ config.py dòng 9852 khi xuất bản.",
+      "applied_change": "an10.63:0.3: 'Kinh Đạt Cứu Cánh' → 'Kinh Đạt Xác Quyết'."
+    },
+    {
+      "id": "R1-04",
+      "key": "an10.62:8.1",
+      "severity": "M",
+      "category": "untranslated_marker",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận loại bỏ ký hiệu Pāli chưa Việt hóa '…pe…', nhưng không khai triển toàn văn (bảo toàn ranh giới lược 1–1 MS Bilara) và không tự chèn '(nt)'/'(lược)' ngoài MS; thay bằng dấu ba chấm đơn Unicode '…' theo đúng chuẩn các lô liền kề an10_b13 (an10.52:5.2, 6.2) và an10_b14 (an10.60:13.13–13.18).",
+      "applied_change": "an10.62:8.1: '…pe…' → '…'."
+    },
+    {
+      "id": "R1-05",
+      "key": "an10.62:8.3",
+      "severity": "M",
+      "category": "untranslated_marker",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận loại bỏ ký hiệu Pāli '…pe…', đồng bộ thay bằng dấu ba chấm đơn '…' theo đúng chuẩn an10_b13/an10_b14 (không khai triển toàn văn hay thêm ngoặc chú giải ngoài MS); kết hợp danh từ hóa nhẹ theo R1-14.",
+      "applied_change": "an10.62:8.3: '…pe…' → '…' (kết hợp 'thân cận' → 'việc thân cận', 'nghe' → 'việc nghe')."
+    },
+    {
+      "id": "R1-06",
+      "key": "an10.61:3.1, an10.61:3.2, an10.61:5.1, an10.61:5.2",
+      "severity": "M",
+      "category": "semantic_connotation",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: 'viên mãn' trong tiếng Việt mang sắc thái tán dương/trọn lành, ghép với các pháp bất thiện (ba ác hành, năm triền cái, vô minh) bị gượng. Đổi cả 4 đoạn chuỗi bất thiện sang từ trung tính 'đầy đủ / làm đầy đủ / sự đầy đủ', đồng thời giữ 'viên mãn' cho chuỗi thiện pháp (7.1–9.2).",
+      "applied_change": "an10.61:3.1, 3.2, 5.1, 5.2: 'được viên mãn / làm viên mãn / sự viên mãn' → 'đầy đủ / làm đầy đủ / sự đầy đủ'."
+    },
+    {
+      "id": "R1-07",
+      "key": "an10.62:3.1, an10.62:3.2, an10.62:5.1, an10.62:5.2",
+      "severity": "M",
+      "category": "semantic_connotation",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn để đồng bộ với an10.61 (R1-06): chuyển 4 đoạn chuỗi bất thiện (đến vô minh và hữu ái) sang 'đầy đủ / làm đầy đủ / sự đầy đủ', giữ 'viên mãn' cho chuỗi thiện pháp (7.1–8.4).",
+      "applied_change": "an10.62:3.1, 3.2, 5.1, 5.2: 'được viên mãn / làm viên mãn / sự viên mãn' → 'đầy đủ / làm đầy đủ / sự đầy đủ'."
+    },
+    {
+      "id": "R1-08",
+      "key": "an10.61:2.2–2.23, an10.61:6.2–6.26 (17 đoạn)",
+      "severity": "L",
+      "category": "translationese_naturalness",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: 'Và gì là thức ăn cho [X]?' là lối dịch sát trật tự Pāli/Anh; chuyển sang 'Và thức ăn cho [X] là gì?' tự nhiên, ngắn gọn và trang nghiêm trên cả 17 câu hỏi của an10.61.",
+      "applied_change": "an10.61 (17 đoạn): 'Và gì là thức ăn cho [X]?' → 'Và thức ăn cho [X] là gì?'."
+    },
+    {
+      "id": "R1-09",
+      "key": "an10.62:2.2–2.26, an10.62:6.2–6.26 (18 đoạn)",
+      "severity": "L",
+      "category": "translationese_naturalness",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn để đồng bộ với an10.61 (R1-08) trên toàn bộ 18 câu hỏi của an10.62 (tổng 35 đoạn toàn lô).",
+      "applied_change": "an10.62 (18 đoạn): 'Và gì là thức ăn cho [X]?' → 'Và thức ăn cho [X] là gì?'."
+    },
+    {
+      "id": "R1-10",
+      "key": "an10.61:1.2, an10.62:1.2",
+      "severity": "L",
+      "category": "lexical_parallelism",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: giữ thế song đối động từ 'không thể nhận thấy rõ:' (1.1, na paññāyati) ↔ 'vẫn nhận thấy rõ:' (1.2, paññāyati) và lược chữ 'rằng' dư trước dấu hai chấm.",
+      "applied_change": "an10.61:1.2, an10.62:1.2: 'song vẫn thấy rõ rằng:' → 'song vẫn nhận thấy rõ:'."
+    },
+    {
+      "id": "R1-11",
+      "key": "an10.61:2.1",
+      "severity": "L",
+      "category": "terminology_nuance",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ để giữ thuật ngữ kinh điển cố định 'thức ăn' cho āhāra (82 lượt trong an10.61–10.62), bảo toàn hệ thống pháp số Nikāya Việt ngữ (tứ thực / āhāra) và giữ trọn phép ẩn dụ song đối giữa các tâm pháp với biển lớn, đại dương.",
+      "applied_change": "Giữ nguyên 'thức ăn' cho āhāra trên toàn bộ an10.61–10.62."
+    },
+    {
+      "id": "R1-12",
+      "key": "an10.63:1.4",
+      "severity": "L",
+      "category": "register_consistency",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ việc đổi bộ thuật ngữ sang diễn đạt dài để bảo toàn tính nhất quán liên bộ kinh đã khóa: 'bậc tối đa bảy lần tái sinh' (an3.88:2.15, sn56.51:1.7), 'bậc Gia gia', 'bậc Nhất chủng' (an3.87–88, an9.12:8.2–9.2, sn48.24), 'bậc Nhất lai' và 'bậc A-la-hán ngay trong hiện tại'. Diễn giải ngắn được ghi trong philological_notes.",
+      "applied_change": "Giữ nguyên an10.63:1.4 và an10.64:1.4."
+    },
+    {
+      "id": "R1-13",
+      "key": "an10.63:1.7",
+      "severity": "L",
+      "category": "register_consistency_and_gloss",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ để giữ nhất quán 100% với 6+ lô đã khóa trong AN và SN (an3_b21, an7_b03/b12/b24, an9_b04, sn48_b02/b03/b09, sn54_b01, sn55_b06): 'bậc Trung gian Bát-niết-bàn, bậc Bát-niết-bàn sau nửa thọ mạng, bậc Vô hành Bát-niết-bàn, bậc Hữu hành Bát-niết-bàn, và bậc Thượng lưu đi đến cõi Sắc Cứu Cánh', đồng thời hiệu đính cách dịch mặt chữ 'Tổn hại Niết-bàn' của bản cũ.",
+      "applied_change": "Giữ nguyên an10.63:1.7 và an10.64:1.7."
+    },
+    {
+      "id": "R1-14",
+      "key": "an10.61:3.1, 5.1, 7.1, 9.1; an10.62:3.1, 5.1, 7.1, 8.3",
+      "severity": "L",
+      "category": "syntax_nominalizer",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: bổ sung nhẹ các từ danh từ hóa ('việc thân cận', 'việc nghe', 'sự không có lòng tin', 'sự không niệm và không tỉnh giác', 'sự không thu thúc các căn', 'sự thu thúc các căn') ở 8 câu chuỗi dài để cú pháp rành mạch, tự nhiên hơn (không thêm rườm rà trong các câu hỏi–đáp ngắn).",
+      "applied_change": "an10.61:3.1, 5.1, 7.1, 9.1 và an10.62:3.1, 5.1, 7.1, 8.3: bổ sung 'việc'/'sự' tại các cụm động từ–phủ định làm chủ ngữ/tân ngữ."
+    },
+    {
+      "id": "R1-15",
+      "key": "an10.62:2.17",
+      "severity": "I",
+      "category": "pali_variant_verified",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận ghi nhận: MS tách khoảng trắng 'asatā sampajaññassa' (so với 'asatāsampajaññassa' ở an10.61:2.14) khiến dict_lookup.json gán nhầm 'asatā → asati (ăn)'; bản dịch giữ đúng 'không niệm và không tỉnh giác' (chỉ sửa khung câu hỏi theo R1-09).",
+      "applied_change": "Giữ nguyên nghĩa 'không niệm và không tỉnh giác' tại an10.62:2.17."
+    },
+    {
+      "id": "R1-16",
+      "key": "an10.62:2.24",
+      "severity": "I",
+      "category": "pali_variant_verified",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận ghi nhận: xác minh hai biến thể chính tả MS ở an10.62 — phụ âm đôi 'assaddhammassavana-' (2.24–2.26, 3.1, 5.1) và 'tiṇṇannaṁ' (2.11, 6.11 vs 'tiṇṇaṁ' ở an10.61:2.8, 6.11); bản dịch chuẩn hóa đúng nghĩa 'nghe phi diệu pháp' và 'ba'.",
+      "applied_change": "Không cần sửa."
+    },
+    {
+      "id": "R1-17",
+      "key": "an10.61:4.1",
+      "severity": "I",
+      "category": "source_alignment_and_compound",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận ghi nhận: giữ đúng dấu '(…)' sau 'trời đổ mưa nặng hạt' và dấu chấm sau 'hồ nhỏ.' khớp 1–1 MS tại an10.61:4.1 (khác an10.61:8.1 và an10.62:4.1); giữ hợp từ 'các khe núi, kẽ đá và nhánh suối' (pabbatakandarapadarasākhā).",
+      "applied_change": "Giữ nguyên an10.61:4.1."
+    },
+    {
+      "id": "R1-18",
+      "key": "an10.64:0.3",
+      "severity": "I",
+      "category": "terminology_nuance",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận ghi nhận: giữ nguyên thuật ngữ kinh điển chuẩn 'tịnh tín bất động' cho aveccappasanna (khớp an1_b04_final.json và config.py), ghi chú nghĩa từ nguyên 'avecca' (đặt trên sự thấu rõ/chứng tri) trong philological_notes.",
+      "applied_change": "Giữ nguyên an10.64:0.3, 1.1, 1.9."
+    },
+    {
+      "id": "R1-19",
+      "key": "an10.63:1.7",
+      "severity": "I",
+      "category": "glossary_coverage",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận ghi nhận: 'cõi Sắc Cứu Cánh' (Akaniṭṭha) đúng quy tắc tên cõi quen thuộc (khớp sn48_b09, sn54_b01); đề xuất bổ sung vào proper_noun_canonical_map ở lần cập nhật Hiến pháp kế tiếp.",
+      "applied_change": "Giữ nguyên an10.63:1.7 và an10.64:1.7."
+    },
+    {
+      "id": "R1-20",
+      "key": "an10.61:0.1",
+      "severity": "I",
+      "category": "qa_checks_passed",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận ghi nhận và tái hậu kiểm sau toàn bộ chỉnh sửa T2: 169/169 khóa Bilara khớp 1–1, :0.1/:0.2 chuẩn, :0.3 thuần Việt không ngoặc đơn, ngoặc kép 4/4, ngoặc đơn 39/39, ngoặc thẳng 0, gạch ngang dài 4/4 khớp MS, 0 lỗi chính tả/từ cấm/AI clichés và 0 lỗi cứng Gate 2.",
+      "applied_change": "Không cần sửa thêm."
+    }
+  ],
+  "edits_applied": [
+    {
+      "seg_id": "an10.61:1.2",
+      "finding_ids": [
+        "R1-10"
+      ],
+      "before": "Này các Tỷ-kheo, dù được nói như vậy, song vẫn thấy rõ rằng: ‘Do duyên này mà có vô minh.’",
+      "after": "Này các Tỷ-kheo, dù được nói như vậy, song vẫn nhận thấy rõ: ‘Do duyên này mà có vô minh.’",
+      "reason": "Giữ song đối na paññāyati / paññāyati ('không thể nhận thấy rõ' / 'vẫn nhận thấy rõ') và lược 'rằng' dư trước dấu hai chấm."
+    },
+    {
+      "seg_id": "an10.61:2.2",
+      "finding_ids": [
+        "R1-08"
+      ],
+      "before": "Và gì là thức ăn cho vô minh?",
+      "after": "Và thức ăn cho vô minh là gì?",
+      "reason": "Chuyển trật tự câu hỏi tự nhiên tiếng Việt ('Và gì là thức ăn cho X?' → 'Và thức ăn cho X là gì?')."
+    },
+    {
+      "seg_id": "an10.61:2.5",
+      "finding_ids": [
+        "R1-08"
+      ],
+      "before": "Và gì là thức ăn cho năm triền cái?",
+      "after": "Và thức ăn cho năm triền cái là gì?",
+      "reason": "Chuyển trật tự câu hỏi tự nhiên tiếng Việt ('Và gì là thức ăn cho X?' → 'Và thức ăn cho X là gì?')."
+    },
+    {
+      "seg_id": "an10.61:2.8",
+      "finding_ids": [
+        "R1-08"
+      ],
+      "before": "Và gì là thức ăn cho ba ác hành?",
+      "after": "Và thức ăn cho ba ác hành là gì?",
+      "reason": "Chuyển trật tự câu hỏi tự nhiên tiếng Việt ('Và gì là thức ăn cho X?' → 'Và thức ăn cho X là gì?')."
+    },
+    {
+      "seg_id": "an10.61:2.11",
+      "finding_ids": [
+        "R1-08"
+      ],
+      "before": "Và gì là thức ăn cho không thu thúc các căn?",
+      "after": "Và thức ăn cho không thu thúc các căn là gì?",
+      "reason": "Chuyển trật tự câu hỏi tự nhiên tiếng Việt ('Và gì là thức ăn cho X?' → 'Và thức ăn cho X là gì?')."
+    },
+    {
+      "seg_id": "an10.61:2.14",
+      "finding_ids": [
+        "R1-08"
+      ],
+      "before": "Và gì là thức ăn cho không niệm và không tỉnh giác?",
+      "after": "Và thức ăn cho không niệm và không tỉnh giác là gì?",
+      "reason": "Chuyển trật tự câu hỏi tự nhiên tiếng Việt ('Và gì là thức ăn cho X?' → 'Và thức ăn cho X là gì?')."
+    },
+    {
+      "seg_id": "an10.61:2.17",
+      "finding_ids": [
+        "R1-08"
+      ],
+      "before": "Và gì là thức ăn cho phi như lý tác ý?",
+      "after": "Và thức ăn cho phi như lý tác ý là gì?",
+      "reason": "Chuyển trật tự câu hỏi tự nhiên tiếng Việt ('Và gì là thức ăn cho X?' → 'Và thức ăn cho X là gì?')."
+    },
+    {
+      "seg_id": "an10.61:2.20",
+      "finding_ids": [
+        "R1-08"
+      ],
+      "before": "Và gì là thức ăn cho không có lòng tin?",
+      "after": "Và thức ăn cho không có lòng tin là gì?",
+      "reason": "Chuyển trật tự câu hỏi tự nhiên tiếng Việt ('Và gì là thức ăn cho X?' → 'Và thức ăn cho X là gì?')."
+    },
+    {
+      "seg_id": "an10.61:2.23",
+      "finding_ids": [
+        "R1-08"
+      ],
+      "before": "Và gì là thức ăn cho nghe phi diệu pháp?",
+      "after": "Và thức ăn cho nghe phi diệu pháp là gì?",
+      "reason": "Chuyển trật tự câu hỏi tự nhiên tiếng Việt ('Và gì là thức ăn cho X?' → 'Và thức ăn cho X là gì?')."
+    },
+    {
+      "seg_id": "an10.61:3.1",
+      "finding_ids": [
+        "R1-06",
+        "R1-14"
+      ],
+      "before": "Như vậy, này các Tỷ-kheo, thân cận kẻ phi chân nhân được viên mãn thì làm viên mãn nghe phi diệu pháp, nghe phi diệu pháp được viên mãn thì làm viên mãn không có lòng tin, không có lòng tin được viên mãn thì làm viên mãn phi như lý tác ý, phi như lý tác ý được viên mãn thì làm viên mãn không niệm và không tỉnh giác, không niệm và không tỉnh giác được viên mãn thì làm viên mãn không thu thúc các căn, không thu thúc các căn được viên mãn thì làm viên mãn ba ác hành, ba ác hành được viên mãn thì làm viên mãn năm triền cái, năm triền cái được viên mãn thì làm viên mãn vô minh;",
+      "after": "Như vậy, này các Tỷ-kheo, việc thân cận kẻ phi chân nhân đầy đủ thì làm đầy đủ việc nghe phi diệu pháp, việc nghe phi diệu pháp đầy đủ thì làm đầy đủ sự không có lòng tin, sự không có lòng tin đầy đủ thì làm đầy đủ phi như lý tác ý, phi như lý tác ý đầy đủ thì làm đầy đủ sự không niệm và không tỉnh giác, sự không niệm và không tỉnh giác đầy đủ thì làm đầy đủ sự không thu thúc các căn, sự không thu thúc các căn đầy đủ thì làm đầy đủ ba ác hành, ba ác hành đầy đủ thì làm đầy đủ năm triền cái, năm triền cái đầy đủ thì làm đầy đủ vô minh;",
+      "reason": "Đổi 'viên mãn' → 'đầy đủ' cho chuỗi bất thiện (R1-06) và danh từ hóa nhẹ 'việc/sự' cho câu dài trôi chảy (R1-14)."
+    },
+    {
+      "seg_id": "an10.61:3.2",
+      "finding_ids": [
+        "R1-06"
+      ],
+      "before": "như vậy là thức ăn cho vô minh này, và như vậy là sự viên mãn.",
+      "after": "như vậy là thức ăn cho vô minh này, và như vậy là sự đầy đủ.",
+      "reason": "Đổi 'sự viên mãn' → 'sự đầy đủ' cho chuỗi bất thiện."
+    },
+    {
+      "seg_id": "an10.61:5.1",
+      "finding_ids": [
+        "R1-06",
+        "R1-14"
+      ],
+      "before": "Cũng vậy, này các Tỷ-kheo, thân cận kẻ phi chân nhân được viên mãn thì làm viên mãn nghe phi diệu pháp, nghe phi diệu pháp được viên mãn thì làm viên mãn không có lòng tin, không có lòng tin được viên mãn thì làm viên mãn phi như lý tác ý, phi như lý tác ý được viên mãn thì làm viên mãn không niệm và không tỉnh giác, không niệm và không tỉnh giác được viên mãn thì làm viên mãn không thu thúc các căn, không thu thúc các căn được viên mãn thì làm viên mãn ba ác hành, ba ác hành được viên mãn thì làm viên mãn năm triền cái, năm triền cái được viên mãn thì làm viên mãn vô minh;",
+      "after": "Cũng vậy, này các Tỷ-kheo, việc thân cận kẻ phi chân nhân đầy đủ thì làm đầy đủ việc nghe phi diệu pháp, việc nghe phi diệu pháp đầy đủ thì làm đầy đủ sự không có lòng tin, sự không có lòng tin đầy đủ thì làm đầy đủ phi như lý tác ý, phi như lý tác ý đầy đủ thì làm đầy đủ sự không niệm và không tỉnh giác, sự không niệm và không tỉnh giác đầy đủ thì làm đầy đủ sự không thu thúc các căn, sự không thu thúc các căn đầy đủ thì làm đầy đủ ba ác hành, ba ác hành đầy đủ thì làm đầy đủ năm triền cái, năm triền cái đầy đủ thì làm đầy đủ vô minh;",
+      "reason": "Đổi 'viên mãn' → 'đầy đủ' cho chuỗi bất thiện (R1-06) và danh từ hóa nhẹ 'việc/sự' cho câu dài trôi chảy (R1-14)."
+    },
+    {
+      "seg_id": "an10.61:5.2",
+      "finding_ids": [
+        "R1-06"
+      ],
+      "before": "như vậy là thức ăn cho vô minh này, và như vậy là sự viên mãn.",
+      "after": "như vậy là thức ăn cho vô minh này, và như vậy là sự đầy đủ.",
+      "reason": "Đổi 'sự viên mãn' → 'sự đầy đủ' cho chuỗi bất thiện."
+    },
+    {
+      "seg_id": "an10.61:6.2",
+      "finding_ids": [
+        "R1-08"
+      ],
+      "before": "Và gì là thức ăn cho minh và giải thoát?",
+      "after": "Và thức ăn cho minh và giải thoát là gì?",
+      "reason": "Chuyển trật tự câu hỏi tự nhiên tiếng Việt ('Và gì là thức ăn cho X?' → 'Và thức ăn cho X là gì?')."
+    },
+    {
+      "seg_id": "an10.61:6.5",
+      "finding_ids": [
+        "R1-08"
+      ],
+      "before": "Và gì là thức ăn cho bảy giác chi?",
+      "after": "Và thức ăn cho bảy giác chi là gì?",
+      "reason": "Chuyển trật tự câu hỏi tự nhiên tiếng Việt ('Và gì là thức ăn cho X?' → 'Và thức ăn cho X là gì?')."
+    },
+    {
+      "seg_id": "an10.61:6.8",
+      "finding_ids": [
+        "R1-08"
+      ],
+      "before": "Và gì là thức ăn cho bốn niệm xứ?",
+      "after": "Và thức ăn cho bốn niệm xứ là gì?",
+      "reason": "Chuyển trật tự câu hỏi tự nhiên tiếng Việt ('Và gì là thức ăn cho X?' → 'Và thức ăn cho X là gì?')."
+    },
+    {
+      "seg_id": "an10.61:6.11",
+      "finding_ids": [
+        "R1-08"
+      ],
+      "before": "Và gì là thức ăn cho ba thiện hành?",
+      "after": "Và thức ăn cho ba thiện hành là gì?",
+      "reason": "Chuyển trật tự câu hỏi tự nhiên tiếng Việt ('Và gì là thức ăn cho X?' → 'Và thức ăn cho X là gì?')."
+    },
+    {
+      "seg_id": "an10.61:6.14",
+      "finding_ids": [
+        "R1-08"
+      ],
+      "before": "Và gì là thức ăn cho thu thúc các căn?",
+      "after": "Và thức ăn cho thu thúc các căn là gì?",
+      "reason": "Chuyển trật tự câu hỏi tự nhiên tiếng Việt ('Và gì là thức ăn cho X?' → 'Và thức ăn cho X là gì?')."
+    },
+    {
+      "seg_id": "an10.61:6.17",
+      "finding_ids": [
+        "R1-08"
+      ],
+      "before": "Và gì là thức ăn cho niệm và tỉnh giác?",
+      "after": "Và thức ăn cho niệm và tỉnh giác là gì?",
+      "reason": "Chuyển trật tự câu hỏi tự nhiên tiếng Việt ('Và gì là thức ăn cho X?' → 'Và thức ăn cho X là gì?')."
+    },
+    {
+      "seg_id": "an10.61:6.20",
+      "finding_ids": [
+        "R1-08"
+      ],
+      "before": "Và gì là thức ăn cho như lý tác ý?",
+      "after": "Và thức ăn cho như lý tác ý là gì?",
+      "reason": "Chuyển trật tự câu hỏi tự nhiên tiếng Việt ('Và gì là thức ăn cho X?' → 'Và thức ăn cho X là gì?')."
+    },
+    {
+      "seg_id": "an10.61:6.23",
+      "finding_ids": [
+        "R1-08"
+      ],
+      "before": "Và gì là thức ăn cho lòng tin?",
+      "after": "Và thức ăn cho lòng tin là gì?",
+      "reason": "Chuyển trật tự câu hỏi tự nhiên tiếng Việt ('Và gì là thức ăn cho X?' → 'Và thức ăn cho X là gì?')."
+    },
+    {
+      "seg_id": "an10.61:6.26",
+      "finding_ids": [
+        "R1-08"
+      ],
+      "before": "Và gì là thức ăn cho nghe diệu pháp?",
+      "after": "Và thức ăn cho nghe diệu pháp là gì?",
+      "reason": "Chuyển trật tự câu hỏi tự nhiên tiếng Việt ('Và gì là thức ăn cho X?' → 'Và thức ăn cho X là gì?')."
+    },
+    {
+      "seg_id": "an10.61:7.1",
+      "finding_ids": [
+        "R1-14"
+      ],
+      "before": "Như vậy, này các Tỷ-kheo, thân cận bậc chân nhân được viên mãn thì làm viên mãn nghe diệu pháp, nghe diệu pháp được viên mãn thì làm viên mãn lòng tin, lòng tin được viên mãn thì làm viên mãn như lý tác ý, như lý tác ý được viên mãn thì làm viên mãn niệm và tỉnh giác, niệm và tỉnh giác được viên mãn thì làm viên mãn thu thúc các căn, thu thúc các căn được viên mãn thì làm viên mãn ba thiện hành, ba thiện hành được viên mãn thì làm viên mãn bốn niệm xứ, bốn niệm xứ được viên mãn thì làm viên mãn bảy giác chi, bảy giác chi được viên mãn thì làm viên mãn minh và giải thoát;",
+      "after": "Như vậy, này các Tỷ-kheo, việc thân cận bậc chân nhân được viên mãn thì làm viên mãn việc nghe diệu pháp, việc nghe diệu pháp được viên mãn thì làm viên mãn lòng tin, lòng tin được viên mãn thì làm viên mãn như lý tác ý, như lý tác ý được viên mãn thì làm viên mãn niệm và tỉnh giác, niệm và tỉnh giác được viên mãn thì làm viên mãn sự thu thúc các căn, sự thu thúc các căn được viên mãn thì làm viên mãn ba thiện hành, ba thiện hành được viên mãn thì làm viên mãn bốn niệm xứ, bốn niệm xứ được viên mãn thì làm viên mãn bảy giác chi, bảy giác chi được viên mãn thì làm viên mãn minh và giải thoát;",
+      "reason": "Danh từ hóa nhẹ ('việc thân cận', 'việc nghe', 'sự thu thúc') cho chuỗi thiện pháp trôi chảy; giữ 'viên mãn'."
+    },
+    {
+      "seg_id": "an10.61:9.1",
+      "finding_ids": [
+        "R1-14"
+      ],
+      "before": "Cũng vậy, này các Tỷ-kheo, thân cận bậc chân nhân được viên mãn thì làm viên mãn nghe diệu pháp, nghe diệu pháp được viên mãn thì làm viên mãn lòng tin, lòng tin được viên mãn thì làm viên mãn như lý tác ý, như lý tác ý được viên mãn thì làm viên mãn niệm và tỉnh giác, niệm và tỉnh giác được viên mãn thì làm viên mãn thu thúc các căn, thu thúc các căn được viên mãn thì làm viên mãn ba thiện hành, ba thiện hành được viên mãn thì làm viên mãn bốn niệm xứ, bốn niệm xứ được viên mãn thì làm viên mãn bảy giác chi, bảy giác chi được viên mãn thì làm viên mãn minh và giải thoát;",
+      "after": "Cũng vậy, này các Tỷ-kheo, việc thân cận bậc chân nhân được viên mãn thì làm viên mãn việc nghe diệu pháp, việc nghe diệu pháp được viên mãn thì làm viên mãn lòng tin, lòng tin được viên mãn thì làm viên mãn như lý tác ý, như lý tác ý được viên mãn thì làm viên mãn niệm và tỉnh giác, niệm và tỉnh giác được viên mãn thì làm viên mãn sự thu thúc các căn, sự thu thúc các căn được viên mãn thì làm viên mãn ba thiện hành, ba thiện hành được viên mãn thì làm viên mãn bốn niệm xứ, bốn niệm xứ được viên mãn thì làm viên mãn bảy giác chi, bảy giác chi được viên mãn thì làm viên mãn minh và giải thoát;",
+      "reason": "Danh từ hóa nhẹ ('việc thân cận', 'việc nghe', 'sự thu thúc') cho chuỗi thiện pháp trôi chảy; giữ 'viên mãn'."
+    },
+    {
+      "seg_id": "an10.62:1.2",
+      "finding_ids": [
+        "R1-10"
+      ],
+      "before": "Này các Tỷ-kheo, dù được nói như vậy, song vẫn thấy rõ rằng: ‘Do duyên này mà có hữu ái.’",
+      "after": "Này các Tỷ-kheo, dù được nói như vậy, song vẫn nhận thấy rõ: ‘Do duyên này mà có hữu ái.’",
+      "reason": "Giữ song đối na paññāyati / paññāyati ('không thể nhận thấy rõ' / 'vẫn nhận thấy rõ') và lược 'rằng' dư trước dấu hai chấm."
+    },
+    {
+      "seg_id": "an10.62:2.2",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Và gì là thức ăn cho hữu ái?",
+      "after": "Và thức ăn cho hữu ái là gì?",
+      "reason": "Chuyển trật tự câu hỏi tự nhiên tiếng Việt ('Và gì là thức ăn cho X?' → 'Và thức ăn cho X là gì?')."
+    },
+    {
+      "seg_id": "an10.62:2.5",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Và gì là thức ăn cho vô minh?",
+      "after": "Và thức ăn cho vô minh là gì?",
+      "reason": "Chuyển trật tự câu hỏi tự nhiên tiếng Việt ('Và gì là thức ăn cho X?' → 'Và thức ăn cho X là gì?')."
+    },
+    {
+      "seg_id": "an10.62:2.8",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Và gì là thức ăn cho năm triền cái?",
+      "after": "Và thức ăn cho năm triền cái là gì?",
+      "reason": "Chuyển trật tự câu hỏi tự nhiên tiếng Việt ('Và gì là thức ăn cho X?' → 'Và thức ăn cho X là gì?')."
+    },
+    {
+      "seg_id": "an10.62:2.11",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Và gì là thức ăn cho ba ác hành?",
+      "after": "Và thức ăn cho ba ác hành là gì?",
+      "reason": "Chuyển trật tự câu hỏi tự nhiên tiếng Việt ('Và gì là thức ăn cho X?' → 'Và thức ăn cho X là gì?')."
+    },
+    {
+      "seg_id": "an10.62:2.14",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Và gì là thức ăn cho không thu thúc các căn?",
+      "after": "Và thức ăn cho không thu thúc các căn là gì?",
+      "reason": "Chuyển trật tự câu hỏi tự nhiên tiếng Việt ('Và gì là thức ăn cho X?' → 'Và thức ăn cho X là gì?')."
+    },
+    {
+      "seg_id": "an10.62:2.17",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Và gì là thức ăn cho không niệm và không tỉnh giác?",
+      "after": "Và thức ăn cho không niệm và không tỉnh giác là gì?",
+      "reason": "Chuyển trật tự câu hỏi tự nhiên tiếng Việt ('Và gì là thức ăn cho X?' → 'Và thức ăn cho X là gì?')."
+    },
+    {
+      "seg_id": "an10.62:2.20",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Và gì là thức ăn cho phi như lý tác ý?",
+      "after": "Và thức ăn cho phi như lý tác ý là gì?",
+      "reason": "Chuyển trật tự câu hỏi tự nhiên tiếng Việt ('Và gì là thức ăn cho X?' → 'Và thức ăn cho X là gì?')."
+    },
+    {
+      "seg_id": "an10.62:2.23",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Và gì là thức ăn cho không có lòng tin?",
+      "after": "Và thức ăn cho không có lòng tin là gì?",
+      "reason": "Chuyển trật tự câu hỏi tự nhiên tiếng Việt ('Và gì là thức ăn cho X?' → 'Và thức ăn cho X là gì?')."
+    },
+    {
+      "seg_id": "an10.62:2.26",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Và gì là thức ăn cho nghe phi diệu pháp?",
+      "after": "Và thức ăn cho nghe phi diệu pháp là gì?",
+      "reason": "Chuyển trật tự câu hỏi tự nhiên tiếng Việt ('Và gì là thức ăn cho X?' → 'Và thức ăn cho X là gì?')."
+    },
+    {
+      "seg_id": "an10.62:3.1",
+      "finding_ids": [
+        "R1-07",
+        "R1-14"
+      ],
+      "before": "Như vậy, này các Tỷ-kheo, thân cận kẻ phi chân nhân được viên mãn thì làm viên mãn nghe phi diệu pháp, nghe phi diệu pháp được viên mãn thì làm viên mãn không có lòng tin, không có lòng tin được viên mãn thì làm viên mãn phi như lý tác ý, phi như lý tác ý được viên mãn thì làm viên mãn không niệm và không tỉnh giác, không niệm và không tỉnh giác được viên mãn thì làm viên mãn không thu thúc các căn, không thu thúc các căn được viên mãn thì làm viên mãn ba ác hành, ba ác hành được viên mãn thì làm viên mãn năm triền cái, năm triền cái được viên mãn thì làm viên mãn vô minh, vô minh được viên mãn thì làm viên mãn hữu ái;",
+      "after": "Như vậy, này các Tỷ-kheo, việc thân cận kẻ phi chân nhân đầy đủ thì làm đầy đủ việc nghe phi diệu pháp, việc nghe phi diệu pháp đầy đủ thì làm đầy đủ sự không có lòng tin, sự không có lòng tin đầy đủ thì làm đầy đủ phi như lý tác ý, phi như lý tác ý đầy đủ thì làm đầy đủ sự không niệm và không tỉnh giác, sự không niệm và không tỉnh giác đầy đủ thì làm đầy đủ sự không thu thúc các căn, sự không thu thúc các căn đầy đủ thì làm đầy đủ ba ác hành, ba ác hành đầy đủ thì làm đầy đủ năm triền cái, năm triền cái đầy đủ thì làm đầy đủ vô minh, vô minh đầy đủ thì làm đầy đủ hữu ái;",
+      "reason": "Đổi 'viên mãn' → 'đầy đủ' cho chuỗi bất thiện (R1-07) và danh từ hóa nhẹ 'việc/sự' cho câu dài trôi chảy (R1-14)."
+    },
+    {
+      "seg_id": "an10.62:3.2",
+      "finding_ids": [
+        "R1-07"
+      ],
+      "before": "như vậy là thức ăn cho hữu ái này, và như vậy là sự viên mãn.",
+      "after": "như vậy là thức ăn cho hữu ái này, và như vậy là sự đầy đủ.",
+      "reason": "Đổi 'sự viên mãn' → 'sự đầy đủ' cho chuỗi bất thiện."
+    },
+    {
+      "seg_id": "an10.62:5.1",
+      "finding_ids": [
+        "R1-07",
+        "R1-14"
+      ],
+      "before": "Cũng vậy, này các Tỷ-kheo, thân cận kẻ phi chân nhân được viên mãn thì làm viên mãn nghe phi diệu pháp, nghe phi diệu pháp được viên mãn thì làm viên mãn không có lòng tin, không có lòng tin được viên mãn thì làm viên mãn phi như lý tác ý, phi như lý tác ý được viên mãn thì làm viên mãn không niệm và không tỉnh giác, không niệm và không tỉnh giác được viên mãn thì làm viên mãn không thu thúc các căn, không thu thúc các căn được viên mãn thì làm viên mãn ba ác hành, ba ác hành được viên mãn thì làm viên mãn năm triền cái, năm triền cái được viên mãn thì làm viên mãn vô minh, vô minh được viên mãn thì làm viên mãn hữu ái;",
+      "after": "Cũng vậy, này các Tỷ-kheo, việc thân cận kẻ phi chân nhân đầy đủ thì làm đầy đủ việc nghe phi diệu pháp, việc nghe phi diệu pháp đầy đủ thì làm đầy đủ sự không có lòng tin, sự không có lòng tin đầy đủ thì làm đầy đủ phi như lý tác ý, phi như lý tác ý đầy đủ thì làm đầy đủ sự không niệm và không tỉnh giác, sự không niệm và không tỉnh giác đầy đủ thì làm đầy đủ sự không thu thúc các căn, sự không thu thúc các căn đầy đủ thì làm đầy đủ ba ác hành, ba ác hành đầy đủ thì làm đầy đủ năm triền cái, năm triền cái đầy đủ thì làm đầy đủ vô minh, vô minh đầy đủ thì làm đầy đủ hữu ái;",
+      "reason": "Đổi 'viên mãn' → 'đầy đủ' cho chuỗi bất thiện (R1-07) và danh từ hóa nhẹ 'việc/sự' cho câu dài trôi chảy (R1-14)."
+    },
+    {
+      "seg_id": "an10.62:5.2",
+      "finding_ids": [
+        "R1-07"
+      ],
+      "before": "như vậy là thức ăn cho hữu ái này, và như vậy là sự viên mãn.",
+      "after": "như vậy là thức ăn cho hữu ái này, và như vậy là sự đầy đủ.",
+      "reason": "Đổi 'sự viên mãn' → 'sự đầy đủ' cho chuỗi bất thiện."
+    },
+    {
+      "seg_id": "an10.62:6.2",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Và gì là thức ăn cho minh và giải thoát?",
+      "after": "Và thức ăn cho minh và giải thoát là gì?",
+      "reason": "Chuyển trật tự câu hỏi tự nhiên tiếng Việt ('Và gì là thức ăn cho X?' → 'Và thức ăn cho X là gì?')."
+    },
+    {
+      "seg_id": "an10.62:6.5",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Và gì là thức ăn cho bảy giác chi?",
+      "after": "Và thức ăn cho bảy giác chi là gì?",
+      "reason": "Chuyển trật tự câu hỏi tự nhiên tiếng Việt ('Và gì là thức ăn cho X?' → 'Và thức ăn cho X là gì?')."
+    },
+    {
+      "seg_id": "an10.62:6.8",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Và gì là thức ăn cho bốn niệm xứ?",
+      "after": "Và thức ăn cho bốn niệm xứ là gì?",
+      "reason": "Chuyển trật tự câu hỏi tự nhiên tiếng Việt ('Và gì là thức ăn cho X?' → 'Và thức ăn cho X là gì?')."
+    },
+    {
+      "seg_id": "an10.62:6.11",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Và gì là thức ăn cho ba thiện hành?",
+      "after": "Và thức ăn cho ba thiện hành là gì?",
+      "reason": "Chuyển trật tự câu hỏi tự nhiên tiếng Việt ('Và gì là thức ăn cho X?' → 'Và thức ăn cho X là gì?')."
+    },
+    {
+      "seg_id": "an10.62:6.14",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Và gì là thức ăn cho thu thúc các căn?",
+      "after": "Và thức ăn cho thu thúc các căn là gì?",
+      "reason": "Chuyển trật tự câu hỏi tự nhiên tiếng Việt ('Và gì là thức ăn cho X?' → 'Và thức ăn cho X là gì?')."
+    },
+    {
+      "seg_id": "an10.62:6.17",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Và gì là thức ăn cho niệm và tỉnh giác?",
+      "after": "Và thức ăn cho niệm và tỉnh giác là gì?",
+      "reason": "Chuyển trật tự câu hỏi tự nhiên tiếng Việt ('Và gì là thức ăn cho X?' → 'Và thức ăn cho X là gì?')."
+    },
+    {
+      "seg_id": "an10.62:6.20",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Và gì là thức ăn cho như lý tác ý?",
+      "after": "Và thức ăn cho như lý tác ý là gì?",
+      "reason": "Chuyển trật tự câu hỏi tự nhiên tiếng Việt ('Và gì là thức ăn cho X?' → 'Và thức ăn cho X là gì?')."
+    },
+    {
+      "seg_id": "an10.62:6.23",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Và gì là thức ăn cho lòng tin?",
+      "after": "Và thức ăn cho lòng tin là gì?",
+      "reason": "Chuyển trật tự câu hỏi tự nhiên tiếng Việt ('Và gì là thức ăn cho X?' → 'Và thức ăn cho X là gì?')."
+    },
+    {
+      "seg_id": "an10.62:6.26",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Và gì là thức ăn cho nghe diệu pháp?",
+      "after": "Và thức ăn cho nghe diệu pháp là gì?",
+      "reason": "Chuyển trật tự câu hỏi tự nhiên tiếng Việt ('Và gì là thức ăn cho X?' → 'Và thức ăn cho X là gì?')."
+    },
+    {
+      "seg_id": "an10.62:7.1",
+      "finding_ids": [
+        "R1-14"
+      ],
+      "before": "Như vậy, này các Tỷ-kheo, thân cận bậc chân nhân được viên mãn thì làm viên mãn nghe diệu pháp, nghe diệu pháp được viên mãn thì làm viên mãn lòng tin, lòng tin được viên mãn thì làm viên mãn như lý tác ý, như lý tác ý được viên mãn thì làm viên mãn niệm và tỉnh giác, niệm và tỉnh giác được viên mãn thì làm viên mãn thu thúc các căn, thu thúc các căn được viên mãn thì làm viên mãn ba thiện hành, ba thiện hành được viên mãn thì làm viên mãn bốn niệm xứ, bốn niệm xứ được viên mãn thì làm viên mãn bảy giác chi, bảy giác chi được viên mãn thì làm viên mãn minh và giải thoát;",
+      "after": "Như vậy, này các Tỷ-kheo, việc thân cận bậc chân nhân được viên mãn thì làm viên mãn việc nghe diệu pháp, việc nghe diệu pháp được viên mãn thì làm viên mãn lòng tin, lòng tin được viên mãn thì làm viên mãn như lý tác ý, như lý tác ý được viên mãn thì làm viên mãn niệm và tỉnh giác, niệm và tỉnh giác được viên mãn thì làm viên mãn sự thu thúc các căn, sự thu thúc các căn được viên mãn thì làm viên mãn ba thiện hành, ba thiện hành được viên mãn thì làm viên mãn bốn niệm xứ, bốn niệm xứ được viên mãn thì làm viên mãn bảy giác chi, bảy giác chi được viên mãn thì làm viên mãn minh và giải thoát;",
+      "reason": "Danh từ hóa nhẹ ('việc thân cận', 'việc nghe', 'sự thu thúc') cho chuỗi thiện pháp trôi chảy; giữ 'viên mãn'."
+    },
+    {
+      "seg_id": "an10.62:8.1",
+      "finding_ids": [
+        "R1-04"
+      ],
+      "before": "Ví như, này các Tỷ-kheo, trên đỉnh núi, trời đổ mưa nặng hạt, nước ấy chảy xuôi theo chỗ trũng …pe…",
+      "after": "Ví như, này các Tỷ-kheo, trên đỉnh núi, trời đổ mưa nặng hạt, nước ấy chảy xuôi theo chỗ trũng …",
+      "reason": "Thay '…pe…' bằng dấu lược '…' theo đúng chuẩn các lô liền kề an10_b13 (an10.52:5.2, 6.2) và an10_b14 (an10.60:13.13–13.18)."
+    },
+    {
+      "seg_id": "an10.62:8.3",
+      "finding_ids": [
+        "R1-05",
+        "R1-14"
+      ],
+      "before": "Cũng vậy, này các Tỷ-kheo, thân cận bậc chân nhân được viên mãn thì làm viên mãn nghe diệu pháp …pe…",
+      "after": "Cũng vậy, này các Tỷ-kheo, việc thân cận bậc chân nhân được viên mãn thì làm viên mãn việc nghe diệu pháp …",
+      "reason": "Thay '…pe…' bằng dấu lược '…' theo chuẩn an10_b13/an10_b14 (R1-05) và danh từ hóa nhẹ khớp 7.1 (R1-14)."
+    },
+    {
+      "seg_id": "an10.63:0.3",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "Kinh Đạt Cứu Cánh",
+      "after": "Kinh Đạt Xác Quyết",
+      "reason": "Đồng bộ nhan đề Niṭṭhaṅgatasutta với nghĩa xác quyết của 'mayi niṭṭhaṁ gatā' tại an10.63:1.1, 1.9; đề xuất cập nhật config.py dòng 9852."
+    },
+    {
+      "seg_id": "an10.63:1.1",
+      "finding_ids": [
+        "R1-01"
+      ],
+      "before": "“Này các Tỷ-kheo, những ai đã đạt cứu cánh nơi Ta, tất cả họ đều là bậc thành tựu chánh kiến.",
+      "after": "“Này các Tỷ-kheo, những ai đã đạt đến sự xác quyết nơi Ta, tất cả họ đều là bậc thành tựu chánh kiến.",
+      "reason": "Hiệu đính thành ngữ 'niṭṭhaṁ gatā' = 'đã đạt đến sự xác quyết' (khớp an4.184:10.1), tách rạch ròi với 'idha niṭṭhā' = đạt cứu cánh ngay nơi đây ở 1.2."
+    },
+    {
+      "seg_id": "an10.63:1.9",
+      "finding_ids": [
+        "R1-02"
+      ],
+      "before": "Này các Tỷ-kheo, những ai đã đạt cứu cánh nơi Ta, tất cả họ đều là bậc thành tựu chánh kiến.",
+      "after": "Này các Tỷ-kheo, những ai đã đạt đến sự xác quyết nơi Ta, tất cả họ đều là bậc thành tựu chánh kiến.",
+      "reason": "Đồng bộ 'niṭṭhaṁ gatā' = 'đã đạt đến sự xác quyết' với an10.63:1.1."
+    }
+  ],
+  "philological_notes": [
+    "Phân giải đa nghĩa niṭṭhā & chỉnh tiêu đề an10.63 (R1-01–R1-03): Trong an10.63 (cặp song đôi với an10.64), 'mayi niṭṭhaṁ gatā' mang nghĩa nhận thức ('đi đến kết luận vững chắc / đạt đến sự xác quyết nơi Ta', khớp an4.184:10.1, an6.119:1.1, mn27:25.5–26.5), tách rạch ròi với nghĩa giải thoát của 'idha niṭṭhā' / 'idha vihāya niṭṭhā' ('đạt cứu cánh ngay nơi đây' / 'rời bỏ nơi đây mới đạt cứu cánh'). Đồng thời đổi an10.63:0.3 từ 'Kinh Đạt Cứu Cánh' thành 'Kinh Đạt Xác Quyết' (đề xuất đồng bộ config.py dòng 9852).",
+    "Chuẩn hóa ký hiệu tỉnh lược MS & dấu ngoặc trong an10.61–10.62 (R1-04, R1-05, R1-17): Thay '…pe…' tại an10.62:8.1, 8.3 bằng dấu ba chấm đơn Unicode '…' theo đúng chuẩn các lô liền kề an10_b13 (an10.52:5.2, 6.2) và an10_b14 (an10.60:13.13–13.18), không khai triển toàn văn hay chèn '(nt)'/'(lược)' ngoài MS. Riêng '(…)' và dấu chấm sau 'hồ nhỏ.' ở an10.61:4.1 được giữ nguyên 1–1 theo MS.",
+    "Phân hóa sắc thái paripūreti / pāripūri giữa chuỗi bất thiện, ví dụ nước mưa và chuỗi thiện (R1-06, R1-07): Giữ 'làm đầy / đầy tràn / sự đầy tràn' cho ẩn dụ dòng nước (4.1–4.2, 8.1–8.2), chuyển chuỗi bất thiện (an10.61:3.1–3.2, 5.1–5.2; an10.62:3.1–3.2, 5.1–5.2) sang từ trung tính 'đầy đủ / làm đầy đủ / sự đầy đủ', và giữ 'được viên mãn / làm viên mãn / sự viên mãn' cho chuỗi thiện pháp (7.1–9.2; 7.1–8.4).",
+    "Khôi phục mắt xích bị bỏ sót của bản cũ trong an10.62:3.1–3.2: Bản vi_minh_chau_ref.md mục [TTC 2] chép nhầm từ an10.61 nên thiếu mắt xích 'vô minh đầy đủ thì làm đầy đủ hữu ái' và viết sai 'thức ăn cho vô minh này'; bản dịch mới khôi phục đầy đủ cả 9 mắt xích hướng đến hữu ái (bhavataṇhā) đúng nguyên bản MS Bilara.",
+    "Hiệu đính phân tích hợp từ tappurisa & biến thể chính tả Mahāsaṅgīti (R1-15, R1-16): Xác nhận asaddhammassavana = [asaddhamma]-ssavana ('nghe phi diệu pháp') và asappurisasaṁseva = [asappurisa]-saṁseva ('thân cận kẻ phi chân nhân'), sửa lỗi tách thành phủ định cả cụm của bản cũ; giữ 'niệm và tỉnh giác' (bỏ 'chánh' không có trong satisampajañña). Ghi nhận 3 biến thể MS ở an10.62 ('asatā sampajaññassa', phụ âm đôi 'assaddhammassavana-', và 'tiṇṇannaṁ' vs 'tiṇṇaṁ'), tránh bẫy tách từ sai trong dict_lookup.json.",
+    "Tối ưu cú pháp tiếng Việt & bảo toàn thuật ngữ āhāra (R1-08–R1-11, R1-14): Đổi toàn bộ 35 câu hỏi 'Và gì là thức ăn cho [X]?' sang 'Và thức ăn cho [X] là gì?'; giữ song đối 'không thể nhận thấy rõ:' / 'vẫn nhận thấy rõ:' (an10.61–10.62:1.1–1.2); thêm danh từ hóa nhẹ ('việc'/'sự') ở 8 câu chuỗi dài; bảo toàn thuật ngữ kinh điển 'thức ăn' cho āhāra xuyên suốt cả tâm pháp và ẩn dụ biển lớn.",
+    "Bảo toàn hệ thống 5+5 hạng Thánh nhân nhất quán liên bộ kinh (R1-12, R1-13, R1-19): Giữ nguyên 5 hạng đạt cứu cánh ngay nơi đây ('tối đa bảy lần tái sinh' [sattakkhattuparama], 'Gia gia' [kolaṅkola: luân chuyển 2–3 gia đình], 'Nhất chủng' [ekabīji: chỉ còn một hạt giống tái sinh], 'Nhất lai' [sakadāgāmi], A-la-hán hiện tại) và 5 hạng rời bỏ nơi đây mới đạt cứu cánh ('Trung gian', 'sau nửa thọ mạng' [upahaccaparinibbāyi, sửa 'Tổn hại Niết-bàn' của bản cũ], 'Vô hành', 'Hữu hành', 'Thượng lưu đi đến cõi Sắc Cứu Cánh' [Akaniṭṭha, bỏ thừa 'Niết-bàn' của bản cũ]), khớp tuyệt đối an3_b21, an7_b03/b12/b24, an9_b04, sn48_b02/b03/b09, sn54_b01, sn55_b06.",
+    "Ghi chú từ nguyên aveccappasanna & đề xuất cập nhật Hiến pháp (R1-18, R1-19): Giữ thuật ngữ quen thuộc 'tịnh tín bất động' (an10.64:0.3, 1.1, 1.9, khớp an1_b04_final.json); từ nguyên 'avecca' chỉ niềm tin vững chắc đặt nền trên sự thấu rõ/chứng tri. Đề xuất bổ sung 'Akaniṭṭha: cõi Sắc Cứu Cánh' vào proper_noun_canonical_map ở lần cập nhật Hiến pháp kế tiếp.",
+    "Hậu kiểm cấu trúc, chính tả & vệ sinh bản giao (R1-20): Xác nhận 169/169 khóa Bilara khớp thứ tự tuyệt đối; :0.1 = 'Tăng Chi Bộ 10', :0.2 = '7. Phẩm Song Đôi' (chữ Đ U+0110, bỏ Ð U+00D0 cũ), :0.3 thuần Việt không ngoặc đơn; khôi phục 'Thứ nhất.'–'Thứ tư.' cuối mỗi kinh; ngoặc kép cong 4/4 (diff=0), ngoặc đơn cong 39/39 (diff=0), ngoặc thẳng 0, gạch ngang dài 4/4 khớp MS, 0 lỗi sanh/nhứt/Tỳ-kheo/A-la hán/AI clichés; Code Gate 2 PASS (0 lỗi cứng, 0 cảnh báo)."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an10.61:1.2, 2.2–2.23, 6.2–6.26; an10.62:1.2, 2.2–2.26, 6.2–6.26",
+      "update": "Cập nhật từ T2 (R1-08–R1-10): đồng bộ 'vẫn nhận thấy rõ:' (bỏ 'rằng') tại 1.2; đổi 35 câu hỏi 'Và gì là thức ăn cho [X]?' → 'Và thức ăn cho [X] là gì?'."
+    },
+    {
+      "seg_id": "an10.61:3.1, 3.2, 5.1, 5.2, 7.1, 9.1; an10.62:3.1, 3.2, 5.1, 5.2, 7.1, 8.1, 8.3",
+      "update": "Cập nhật từ T2 (R1-04–R1-07, R1-14): đổi 'viên mãn' → 'đầy đủ' cho chuỗi bất thiện; thêm 'việc/sự' tại 8 câu chuỗi dài; thay '…pe…' → '…' ở an10.62:8.1, 8.3 theo chuẩn an10_b13/an10_b14."
+    },
+    {
+      "seg_id": "an10.63:0.3, 1.1, 1.9",
+      "update": "Cập nhật từ T2 (R1-01–R1-03): hiệu đính 'niṭṭhaṁ gatā' = 'đã đạt đến sự xác quyết nơi Ta' tại 1.1, 1.9 (phân biệt với 'idha niṭṭhā' = đạt cứu cánh ngay nơi đây); đổi tiêu đề :0.3 'Kinh Đạt Cứu Cánh' → 'Kinh Đạt Xác Quyết' (đề xuất đồng bộ config.py dòng 9852)."
+    },
+    {
+      "seg_id": "an10.63:1.4, 1.7; an10.64:0.3, 1.4, 1.7",
+      "update": "Khóa từ T2 (R1-12, R1-13, R1-18, R1-19): giữ nguyên hệ 5+5 hạng Thánh nhân nhất quán với AN/SN đã khóa và 'tịnh tín bất động' (an10.64); đề xuất bổ sung 'Akaniṭṭha: cõi Sắc Cứu Cánh' vào Hiến pháp."
+    }
+  ],
+  "gate2_status": "PASS",
+  "gate2_report": {
+    "batch_id": "an10_b15",
+    "gate": 2,
+    "target_file": "g:\\My Drive\\Phật pháp\\Lời Phật thuyết\\Dich_Chuan_Pali_Viet\\batches\\an10_b15\\an10_b15_final.json",
+    "segment_count": 169,
+    "sha256": "3be1aeeb5b9900ad97c6796a9a7ea2c3f989aa19db84bf91e923eb4bb8d11bb9",
+    "passed": true,
+    "hard_error_count": 0,
+    "warning_count": 0,
+    "hard_errors": [],
+    "warnings": []
+  }
+}

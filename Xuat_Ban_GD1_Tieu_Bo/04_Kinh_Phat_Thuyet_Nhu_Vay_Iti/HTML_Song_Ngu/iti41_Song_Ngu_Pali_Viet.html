@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iti 41 — Kinh Suy Giảm Trí Tuệ (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Iti 41 · Kinh Suy Giảm Trí Tuệ</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti40_Song_Ngu_Pali_Viet.html">&larr; Iti 40</a> · <a class="nav-link" href="iti42_Song_Ngu_Pali_Viet.html">Iti 42 &rarr;</a></div>
+    <h1 class="doc-title">Iti 41 — Kinh Suy Giảm Trí Tuệ</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Paññāparihīnasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Phật Thuyết Như Vậy (Itivuttaka) — Chương Hai Pháp (Dukanipāta) — Phẩm Thứ Hai (Dutiyavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 27 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-iti41:0.1"><div class="vi-line"><span class="seg-id">iti41:0.1</span> Kinh Phật Thuyết Như Vậy 41</div><div class="pali-line">Itivuttaka 41</div></div><div class="seg seg-para" id="seg-iti41:0.2"><div class="vi-line"><span class="seg-id">iti41:0.2</span> Chương Hai Pháp</div><div class="pali-line">Dukanipāta</div></div><div class="seg seg-para" id="seg-iti41:0.3"><div class="vi-line"><span class="seg-id">iti41:0.3</span> Phẩm Thứ Hai</div><div class="pali-line">Dutiyavagga</div></div><div class="seg seg-h1" id="seg-iti41:0.4"><div class="vi-line"><span class="seg-id">iti41:0.4</span> Kinh Suy Giảm Trí Tuệ</div><div class="pali-line">Paññāparihīnasutta</div></div><div class="seg seg-para" id="seg-iti41:1.1"><div class="vi-line"><span class="seg-id">iti41:1.1</span> Điều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, tôi đã nghe như vậy:</div><div class="pali-line">Vuttañhetaṁ bhagavatā vuttamarahatāti me sutaṁ:</div></div><div class="seg seg-para" id="seg-iti41:2.1"><div class="vi-line"><span class="seg-id">iti41:2.1</span> “Này các Tỷ-kheo, những chúng sinh nào bị suy giảm Thánh tuệ, những chúng sinh ấy thật sự bị suy giảm hoàn toàn.</div><div class="pali-line">“Te, bhikkhave, sattā suparihīnā ye ariyāya paññāya parihīnā.</div><div class="phil-note"><strong>Ngữ văn học (iti41:2.1):</strong> Tiền tố &#x27;su-&#x27; trong &#x27;suparihīnā&#x27; là tiền tố cường điệu (&#x27;thật sự, hoàn toàn suy giảm&#x27;), tuyệt đối không dịch máy móc là &#x27;khéo&#x27; (&#x27;khéo thối đọa&#x27;). Ở 2.2 và 2.5, bộ ba tính từ trạng thái nội tâm &#x27;savighātaṁ saupāyāsaṁ sapariḷāhaṁ&#x27; ↔ &#x27;avighātaṁ anupāyāsaṁ apariḷāhaṁ&#x27; được chuẩn hóa liên lô khớp 100% với Iti 28–29 (vighāta từ vi-√han = bức não, upāyāsa = ưu não, pariḷāha = nhiệt não).</div><div class="diff-note"><strong>Đối chiếu (iti41:2.1):</strong> Đối chiếu HT. Thích Minh Châu: những chúng sanh ấy là khéo thối đọa, ... ngay trong hiện tại họ sống đau khổ với ưu não, nhiệt não, bức bách; — Sửa &#x27;khéo thối đọa&#x27; thành &#x27;thật sự bị suy giảm hoàn toàn&#x27; (tiền tố cường điệu su-), gọn hóa &#x27;Thánh tuệ&#x27; (2.1, 2.4) và đồng bộ liên lô công thức &#x27;có bức não, có ưu não, có nhiệt não&#x27; / &#x27;không có bức não...&#x27; (2.2, 2.5) khớp 100% với Iti 28–29.</div></div><div class="seg seg-para" id="seg-iti41:2.2"><div class="vi-line"><span class="seg-id">iti41:2.2</span> Ngay trong hiện tại, họ sống trong khổ đau, có bức não, có ưu não, có nhiệt não;</div><div class="pali-line">Te diṭṭheva dhamme dukkhaṁ viharanti savighātaṁ saupāyāsaṁ sapariḷāhaṁ;</div></div><div class="seg seg-para" id="seg-iti41:2.3"><div class="vi-line"><span class="seg-id">iti41:2.3</span> sau khi thân hoại mạng chung, điều phải chờ đợi là ác thú.</div><div class="pali-line">kāyassa bhedā paraṁ maraṇā duggati pāṭikaṅkhā.</div></div><div class="seg seg-para" id="seg-iti41:2.4"><div class="vi-line"><span class="seg-id">iti41:2.4</span> Này các Tỷ-kheo, những chúng sinh nào không bị suy giảm Thánh tuệ, những chúng sinh ấy không hề bị suy giảm.</div><div class="pali-line">Te, bhikkhave, sattā aparihīnā ye ariyāya paññāya aparihīnā.</div></div><div class="seg seg-para" id="seg-iti41:2.5"><div class="vi-line"><span class="seg-id">iti41:2.5</span> Ngay trong hiện tại, họ sống trong an lạc, không có bức não, không có ưu não, không có nhiệt não;</div><div class="pali-line">Te diṭṭheva dhamme sukhaṁ viharanti avighātaṁ anupāyāsaṁ apariḷāhaṁ;</div></div><div class="seg seg-para" id="seg-iti41:2.6"><div class="vi-line"><span class="seg-id">iti41:2.6</span> sau khi thân hoại mạng chung, điều được chờ đợi là thiện thú.”</div><div class="pali-line">kāyassa bhedā paraṁ maraṇā sugati pāṭikaṅkhā”ti.</div></div><div class="seg seg-para" id="seg-iti41:2.7"><div class="vi-line"><span class="seg-id">iti41:2.7</span> Thế Tôn đã nói lên ý nghĩa này.</div><div class="pali-line">Etamatthaṁ bhagavā avoca.</div></div><div class="seg seg-para" id="seg-iti41:2.8"><div class="vi-line"><span class="seg-id">iti41:2.8</span> Tại đây, điều này được nói đến như sau:</div><div class="pali-line">Tatthetaṁ iti vuccati:</div></div><div class="seg seg-verse" id="seg-iti41:3.1"><div class="vi-line"><span class="seg-id">iti41:3.1</span> “Bởi sự suy giảm trí tuệ,</div><div class="pali-line">“Paññāya parihānena,</div></div><div class="seg seg-verse" id="seg-iti41:3.2"><div class="vi-line"><span class="seg-id">iti41:3.2</span> Hãy nhìn thế giới cùng chư Thiên;</div><div class="pali-line">passa lokaṁ sadevakaṁ;</div></div><div class="seg seg-verse" id="seg-iti41:3.3"><div class="vi-line"><span class="seg-id">iti41:3.3</span> Bám chấp vững chắc vào danh sắc,</div><div class="pali-line">Niviṭṭhaṁ nāmarūpasmiṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti41:3.4"><div class="vi-line"><span class="seg-id">iti41:3.4</span> Mà tưởng rằng ‘đây là sự thật’.</div><div class="pali-line">idaṁ saccanti maññati.</div></div><div class="seg seg-verse" id="seg-iti41:4.1"><div class="vi-line"><span class="seg-id">iti41:4.1</span> Trí tuệ thật tối thắng ở đời,</div><div class="pali-line">Paññā hi seṭṭhā lokasmiṁ,</div></div><div class="seg seg-verse" id="seg-iti41:4.2"><div class="vi-line"><span class="seg-id">iti41:4.2</span> Trí tuệ ấy dẫn đến sự thể nhập;</div><div class="pali-line">yāyaṁ nibbedhagāminī;</div><div class="diff-note"><strong>Đối chiếu (iti41:4.2):</strong> Đối chiếu HT. Thích Minh Châu: Chính tuệ dắt dẫn đến / Thể nhập được Niết-bàn, — Không thêm &#x27;Niết-bàn&#x27; ngoài nguyên bản Pāli &#x27;yāyaṁ nibbedhagāminī;&#x27; và sửa cụm khẩu ngữ &#x27;Thứ trí tuệ&#x27; của T1 thành &#x27;Trí tuệ ấy&#x27;.</div></div><div class="seg seg-verse" id="seg-iti41:4.3"><div class="vi-line"><span class="seg-id">iti41:4.3</span> Nhờ đó mà liễu tri chân chánh,</div><div class="pali-line">Yāya sammā pajānāti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti41:4.4"><div class="vi-line"><span class="seg-id">iti41:4.4</span> Sự đoạn tận của sinh và hữu.</div><div class="pali-line">jātibhavaparikkhayaṁ.</div></div><div class="seg seg-verse" id="seg-iti41:5.1"><div class="vi-line"><span class="seg-id">iti41:5.1</span> Chư Thiên và loài người, đối với các bậc ấy,</div><div class="pali-line">Tesaṁ devā manussā ca,</div><div class="phil-note"><strong>Ngữ văn học (iti41:5.1):</strong> Khổ kệ 5 dùng cấu trúc đặc trưng của động từ &#x27;pihayanti&#x27; (ngưỡng mộ, kính ước, từ √spṛh) đòi hỏi tân ngữ ở sở hữu/chỉ định cách số nhiều: toàn bộ bốn cụm &#x27;tesaṁ&#x27; (5.1), &#x27;sambuddhānaṁ satīmataṁ&#x27; (5.2), &#x27;hāsapaññānaṁ&#x27; (5.3) và &#x27;sarīrantimadhārinaṁ&#x27; (5.4) đều đồng vị làm tân ngữ, còn chủ ngữ duy nhất là &#x27;devā manussā ca&#x27; (5.1). Thuật ngữ hiếm &#x27;hāsapañña&#x27; (hāsa = niềm vui/sự nhẹ nhàng sáng rỡ + paññā = trí tuệ; trong Paṭisambhidāmagga xếp cạnh javanapaññā và tikkhapaññā) chỉ loại trí tuệ hoan hỷ, thanh thoát của bậc giải thoát.</div><div class="diff-note"><strong>Đối chiếu (iti41:5.1):</strong> Đối chiếu HT. Thích Minh Châu: Các vị ấy được chư Thiên, / Và loài người kính ngưỡng, / Các bậc Chánh Đẳng Giác, / Niệm vững trú, hoan hỷ, / Ðầy đủ với trí tuệ, / Mang thâm này cuối cùng. — Xử lý triệt để lỗi đứt gãy cú pháp ở T1 (tránh hiểu nhầm chư Thiên và loài người là bậc Chánh Giác), bảo toàn chính xác &#x27;sambuddhānaṁ&#x27; (Chánh Giác, không phải Chánh Đẳng Giác), dịch sát &#x27;hāsapaññānaṁ&#x27; (trí tuệ hoan hỷ) và sửa lỗi số hóa &#x27;thâm&#x27; -&gt; &#x27;thân xác&#x27;.</div></div><div class="seg seg-verse" id="seg-iti41:5.2"><div class="vi-line"><span class="seg-id">iti41:5.2</span> Những bậc Chánh Giác, đầy đủ chánh niệm,</div><div class="pali-line">sambuddhānaṁ satīmataṁ;</div></div><div class="seg seg-verse" id="seg-iti41:5.3"><div class="vi-line"><span class="seg-id">iti41:5.3</span> Đều hằng ngưỡng mộ, những bậc trí tuệ hoan hỷ,</div><div class="pali-line">Pihayanti hāsapaññānaṁ,</div><div class="diff-note"><strong>Đối chiếu (iti41:5.3):</strong> Đối chiếu HT. Thích Minh Châu: Ðầy đủ với trí tuệ, / Mang thâm này cuối cùng. — Dịch đầy đủ sắc thái &#x27;hāsapaññānaṁ&#x27; (trí tuệ hoan hỷ) và sửa lỗi chính tả số hóa &#x27;thâm&#x27; thành &#x27;thân xác&#x27; ở câu 5.4.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti41:5.4"><div class="vi-line"><span class="seg-id">iti41:5.4</span> Những bậc đang mang thân xác cuối cùng.”</div><div class="pali-line">sarīrantimadhārinan”ti.</div></div><div class="seg seg-para" id="seg-iti41:6.1"><div class="vi-line"><span class="seg-id">iti41:6.1</span> Ý nghĩa này cũng được Thế Tôn nói đến, tôi đã nghe như vậy.</div><div class="pali-line">Ayampi attho vutto bhagavatā, iti me sutanti.</div></div><div class="seg seg-para" id="seg-iti41:6.2"><div class="vi-line"><span class="seg-id">iti41:6.2</span> Bài thứ tư.</div><div class="pali-line">Catutthaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti40_Song_Ngu_Pali_Viet.html">&larr; Iti 40</a> · <a class="nav-link" href="iti42_Song_Ngu_Pali_Viet.html">Iti 42 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>Kinh 41. Phật Thuyết Như Vậy (41) — Paññāparihīnasutta</h2><p>- **Mã kinh:** `ITI 41` (*Paññāparihīnasutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Phật Thuyết Như Vậy (Itivuttaka)<br>- **Phẩm / Chương:** Chương Hai - Hai Pháp · Phẩm II<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [ITI 41 — *Paññāparihīnasutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/04_Kinh_Phat_Thuyet_Nhu_Vay_iti/iti41_Pannaparihinasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/iti41](https://suttacentral.net/iti41)</p><p>---</p><p>Ðiều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, và tôi đã được nghe:</p><p>Này các Tỷ-kheo, những chúng sanh nào bị thối đọa khỏi Thánh trí tuệ, những chúng sanh ấy là khéo thối đọa, ngay trong hiện tại, họ an trú trong đau khổ, với tàn hại, với ưu não, với nhiệt não. Sau khi thân hoại mạng chung, chờ đợi là ác thú. Này các Tỷ-kheo, những chúng sanh nào không bị thối đọa khỏi Thánh trí tuệ, những chúng sanh ấy không có thối đọa. Ngay trong hiện tại, họ an trú trong an lạc, không có tàn hại, không có ưu não, không có nhiệt não. Sau khi thân hoại mạng chung, chờ đợi là thiện thú.</p><p>Thế Tôn đã nói lên ý nghĩa này. Ở đây, điều này được nói đến.</p><p>&gt; Thối đọa khỏi trí tuệ,<br>&gt; Hãy nhìn xem, thế giới<br>&gt; Với hàng ngũ chư Thiên,<br>&gt; An trú trong danh sắc,<br>&gt; Nghĩ rằng: &quot;Ðây sự thật&quot;<br>&gt; Nhưng thù thắng ở đời,<br>&gt; Lại chính là trí tuệ,<br>&gt; Chính tuệ dắt dẫn đến<br>&gt; Thể nhập được Niết-bàn,<br>&gt; Và chơn chánh quán tri,<br>&gt; Sự hoại diệt sanh hữu,<br>&gt; Chư Thiên và loài Người,<br>&gt; Hoan hỷ được chiêm ngưỡng,<br>&gt; Chư Phật Chánh Ðẳng Giác,<br>&gt; Những bậc giữ chánh niệm,<br>&gt; Ðầy đủ với trí tuệ,<br>&gt; Mang thâm này cuối cùng.</p><p>Ý nghĩa này được Thế Tôn nói đến và tôi đã được nghe.</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb14-ptnv1.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb14-ptnv1.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

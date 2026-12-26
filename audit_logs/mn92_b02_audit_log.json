@@ -1,0 +1,436 @@
+{
+  "batch_id": "mn92_b02",
+  "phase": "phase3_09",
+  "sha256_final": "26a05272ea94e644bce5523a928028345d540d04b1d5d60435b1a630ed1155e7",
+  "final_sha256": "26a05272ea94e644bce5523a928028345d540d04b1d5d60435b1a630ed1155e7",
+  "gate1_warnings_resolved": [],
+  "summary": {
+    "total_findings": 15,
+    "accepted": 10,
+    "modified": 2,
+    "rejected": 3,
+    "severity_breakdown": {
+      "CRITICAL": 0,
+      "MAJOR": 1,
+      "MINOR": 10,
+      "INFO": 4
+    },
+    "gate1_warnings_resolved": 0,
+    "gate2_hard_errors": 0,
+    "gate2_warnings": 0,
+    "philological_notes_count": 9,
+    "segments_total": 95,
+    "segments_modified": 15,
+    "final_sha256": "26a05272ea94e644bce5523a928028345d540d04b1d5d60435b1a630ed1155e7",
+    "final_sha256_short12": "26a05272ea94",
+    "modified_segment_ids": [
+      "mn92:17.3",
+      "mn92:18.3",
+      "mn92:18.7",
+      "mn92:19.7",
+      "mn92:19.8",
+      "mn92:19.12",
+      "mn92:19.13",
+      "mn92:19.14",
+      "mn92:19.15",
+      "mn92:19.18",
+      "mn92:20.5",
+      "mn92:23.4",
+      "mn92:26.8",
+      "mn92:27.1",
+      "mn92:28.14"
+    ],
+    "quote_balance": {
+      "double_curly": "11/11",
+      "single_curly": "1/1",
+      "parens": "3/3",
+      "dq_diff": 0,
+      "dq_min_depth": 0,
+      "dq_max_depth": 1,
+      "dq_end_depth": 0,
+      "sq_diff": 0,
+      "sq_min_depth": 0,
+      "sq_max_depth": 1,
+      "sq_end_depth": 0,
+      "paren_diff": 0,
+      "paren_min_depth": 0,
+      "paren_max_depth": 1,
+      "paren_end_depth": 0,
+      "straight_quotes": 0,
+      "guillemets": 0,
+      "double_sq_closing": 0,
+      "nesting_errors": 0,
+      "em_dash_vi": 1,
+      "em_dash_pali": 2,
+      "ascii_ellipsis": 0,
+      "u00d0": 0,
+      "non_nfc": 0,
+      "hidden_chars": 0,
+      "double_spaces": 0,
+      "bad_dialect": 0,
+      "html": 0,
+      "square_brackets": 0
+    }
+  },
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "finding_id": "R1-01",
+      "seg_id": "mn92:19.15",
+      "affected_segs": [
+        "mn92:19.14",
+        "mn92:19.15"
+      ],
+      "source": "R1",
+      "severity": "MAJOR",
+      "category": "meaning_syntax",
+      "issue": "Tách dòng theo trật tự từ Pāli khiến mn92:19.15 tự đọc thành “sự xuất hiện xảy ra thường xuyên”, trực tiếp mâu thuẫn với dullabho (“hiếm hoi”) ở mn92:19.14.",
+      "pali_evidence": "Yesaṁ ve dullabho loke, / pātubhāvo abhiṇhaso;",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận hoàn toàn chẩn đoán lỗi MAJOR: trong Pāli, tính từ dullabho (danh cách giống đực số ít, hợp giống/số với pātubhāvo) chi phối toàn cụm pātubhāvo abhiṇhaso (abhiṇhaso = thường xuyên, lặp đi lặp lại). Tinh chỉnh câu chữ mượt và tránh lối diễn đạt hơi lặp nghĩa “hiếm khi xảy ra thường xuyên” trong gợi ý của R1: giữ “ở đời” cho loke và danh ngữ “sự xuất hiện” cho pātubhāvo ở 19.14, đồng thời đặt trọn vị ngữ “quả thật hiếm khi lặp đi lặp lại;” (ve = quả thật, dullabho = hiếm khi, abhiṇhaso = lặp đi lặp lại) ở 19.15 để cả khi đọc riêng từng dòng lẫn đọc liền cặp câu đều không nghịch nghĩa.",
+      "before": "Những bậc mà hiếm hoi ở đời, / sự xuất hiện xảy ra thường xuyên;",
+      "after": "Những bậc mà sự xuất hiện ở đời, / quả thật hiếm khi lặp đi lặp lại;"
+    },
+    {
+      "id": "R1-02",
+      "finding_id": "R1-02",
+      "seg_id": "mn92:19.13",
+      "affected_segs": [
+        "mn92:19.12",
+        "mn92:19.13"
+      ],
+      "source": "R1",
+      "severity": "MINOR",
+      "category": "word_order_clarity",
+      "issue": "Đặt “thường xuyên” (abhiṇhaso) ở cuối câu sau “các bậc Chánh Giác” gây gượng và dễ hiểu nhầm là bổ nghĩa cho “các bậc Chánh Giác” thay vì cho hành động chiêm ngưỡng (dassanaṁ).",
+      "pali_evidence": "Dullabhaṁ dassanaṁ hoti, / sambuddhānaṁ abhiṇhaso.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn và áp dụng nguyên văn đề xuất sửa cặp câu của R1, đưa “thường xuyên” về bổ nghĩa trực tiếp cho “chiêm ngưỡng” và giữ đúng dấu câu phân dòng Bilara MS.",
+      "before": "Thật hiếm hoi khi được chiêm ngưỡng, / các bậc Chánh Giác thường xuyên.",
+      "after": "Thật hiếm khi được thường xuyên chiêm ngưỡng, / các bậc Chánh Giác."
+    },
+    {
+      "id": "R1-03",
+      "finding_id": "R1-03",
+      "seg_id": "mn92:26.8",
+      "affected_segs": [
+        "mn92:26.8"
+      ],
+      "source": "R1",
+      "severity": "MINOR",
+      "category": "grammar_precision",
+      "issue": "yajataṁ là phân từ hiện tại số nhiều thuộc cách của yajati (“những người dâng cúng/tế lễ”), dịch “khi dâng cúng” biến danh từ chỉ người thành mệnh đề thời gian.",
+      "pali_evidence": "saṅgho ve yajataṁ mukhan”ti.",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận hoàn toàn chẩn đoán ngữ pháp (đồng thời đính chính ghi chú T1 ở diff_notes). Chọn cụm ‘cho những người dâng cúng”.’ thay vì hai gợi ý của R1 để vừa tránh lặp cụm “những ai” ngay từ 26.7 (“Với những ai mong cầu công đức,”), vừa tránh sắc thái “giữa” (dễ ngầm hiểu Tăng đoàn là một trong những người dâng cúng, trong khi ở đây Tăng đoàn là đối tượng cúng dường tối thượng cho người dâng cúng, khớp en_sujato: “for those who sacrifice seeking merit, / the Saṅgha is the foremost.”).",
+      "before": "Tăng đoàn quả là đứng đầu khi dâng cúng”.",
+      "after": "Tăng đoàn quả là đứng đầu cho những người dâng cúng”."
+    },
+    {
+      "id": "R1-04",
+      "finding_id": "R1-04",
+      "seg_id": "mn92:19.8",
+      "affected_segs": [
+        "mn92:19.8"
+      ],
+      "source": "R1",
+      "severity": "MINOR",
+      "category": "parallelism_etymology",
+      "issue": "Đổi “đoạn trừ” sang “từ bỏ” làm mất sự song hành gốc động từ pa + hā của cặp pahātabbaṁ / pahīnaṁ (tương xứng với 19.6 và 19.7).",
+      "pali_evidence": "Pahātabbaṁ pahīnaṁ me,",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn, áp dụng “Điều cần đoạn trừ, Ta đã đoạn trừ,” để điệp đúng gốc động từ pa + hā và đồng bộ với mn91:31.7 (“cần đoạn trừ, Ta đã đoạn trừ,”).",
+      "before": "Điều cần đoạn trừ, Ta đã từ bỏ,",
+      "after": "Điều cần đoạn trừ, Ta đã đoạn trừ,"
+    },
+    {
+      "id": "R1-05",
+      "finding_id": "R1-05",
+      "seg_id": "mn92:19.7",
+      "affected_segs": [
+        "mn92:19.7"
+      ],
+      "source": "R1",
+      "severity": "MINOR",
+      "category": "parallelism_ellipsis",
+      "issue": "Lược mất chữ “điều” đầu vế so với cấu trúc song hành chặt chẽ ở 19.6 và 19.8.",
+      "pali_evidence": "bhāvetabbañca bhāvitaṁ;",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn, bổ sung “điều” (viết thường nối tiếp sau dấu phẩy cuối 19.6) giúp trọn bộ ba câu 19.6–19.8 cân xứng hoàn chỉnh.",
+      "before": "cần tu tập, Ta đã tu tập;",
+      "after": "điều cần tu tập, Ta đã tu tập;"
+    },
+    {
+      "id": "R1-06",
+      "finding_id": "R1-06",
+      "seg_id": "mn92:19.18",
+      "affected_segs": [
+        "mn92:19.18"
+      ],
+      "source": "R1",
+      "severity": "MINOR",
+      "category": "conciseness_anti_gloss",
+      "issue": "brahmabhūto được dịch kép cả Hán-Việt (“Phạm thể”) lẫn từ giải nghĩa (“tối thắng”).",
+      "pali_evidence": "Brahmabhūto atitulo,",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn và chọn phương án “Bậc Phạm thể vô song,” (atitulo = vô song), vừa bỏ lớp diễn giải kép đúng quy tắc Anti-AI 3 của Hiến pháp, vừa giữ nguyên tố ngữ căn “brahma” (đồng hệ với Phạm hạnh, Phạm thiên) và tránh trùng lặp sắc thái với “vô thượng” (anuttaro) ở ngay câu trước 19.17.",
+      "before": "Bậc Phạm thể tối thắng vô song,",
+      "after": "Bậc Phạm thể vô song,"
+    },
+    {
+      "id": "R1-07",
+      "finding_id": "R1-07",
+      "seg_id": "mn92:20.5",
+      "affected_segs": [
+        "mn92:20.5"
+      ],
+      "source": "R1",
+      "severity": "MINOR",
+      "category": "conciseness_anti_gloss",
+      "issue": "Lặp lại cách dịch kép của brahmabhūtaṁ như ở mn92:19.18.",
+      "pali_evidence": "Brahmabhūtaṁ atitulaṁ,",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn, đồng bộ tuyệt đối với phương án chốt tại mn92:19.18.",
+      "before": "Bậc Phạm thể tối thắng vô song,",
+      "after": "Bậc Phạm thể vô song,"
+    },
+    {
+      "id": "R1-08",
+      "finding_id": "R1-08",
+      "seg_id": "mn92:27.1",
+      "affected_segs": [
+        "mn92:27.1"
+      ],
+      "source": "R1",
+      "severity": "MINOR",
+      "category": "syntax_flow",
+      "issue": "Mệnh đề danh ngữ chen giữa nằm xa danh từ được bổ nghĩa (“cứu cánh của đời sống Phạm hạnh”) gây cảm giác treo cú pháp; cụm “cùng với hội chúng sống một mình, viễn ly” hơi nghịch tai.",
+      "pali_evidence": "Atha kho āyasmā selo sapariso eko vūpakaṭṭho appamatto ātāpī pahitatto viharanto nacirasseva—yassatthāya kulaputtā sammadeva agārasmā anagāriyaṁ pabbajanti, tadanuttaraṁ—brahmacariyapariyosānaṁ diṭṭheva dhamme sayaṁ abhiññā sacchikatvā upasampajja vihāsi.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận trọn vẹn cả hai cải tiến: đổi “sống một mình, viễn ly” thành “sống độc cư, viễn ly” (chuẩn văn phong Nikāya cho eko vūpakaṭṭho) và đưa cụm chen “—mục đích tối thượng mà vì đó các thiện nam tử chân chánh rời bỏ gia đình, xuất gia sống không gia đình.” ra sát ngay sau danh từ “cứu cánh của đời sống Phạm hạnh”, giữ đủ 100% thành tố Pāli và giảm em-dash xuống 1 (ít hơn 2 dấu trong MS).",
+      "before": "Bấy giờ, Tôn giả Sela cùng với hội chúng sống một mình, viễn ly, không phóng dật, nhiệt tâm, quyết chí; chẳng bao lâu—mục đích tối thượng mà vì đó các thiện nam tử chân chánh rời bỏ gia đình, xuất gia sống không gia đình—vị ấy ngay trong hiện tại đã tự mình với thắng trí chứng ngộ và an trú cứu cánh của đời sống Phạm hạnh.",
+      "after": "Bấy giờ, Tôn giả Sela cùng với hội chúng sống độc cư, viễn ly, không phóng dật, nhiệt tâm, quyết chí; chẳng bao lâu, vị ấy ngay trong hiện tại đã tự mình với thắng trí chứng ngộ và an trú cứu cánh của đời sống Phạm hạnh—mục đích tối thượng mà vì đó các thiện nam tử chân chánh rời bỏ gia đình, xuất gia sống không gia đình."
+    },
+    {
+      "id": "R1-09",
+      "finding_id": "R1-09",
+      "seg_id": "mn92:28.14",
+      "affected_segs": [
+        "mn92:28.14"
+      ],
+      "source": "R1",
+      "severity": "MINOR",
+      "category": "consistency",
+      "issue": "Đại từ chỉ định ime dịch thành “nơi đây” (sắc thái idha), không đồng bộ với câu đối song song mn92:22.1 (“Ba trăm vị Bà-la-môn này,”).",
+      "pali_evidence": "Bhikkhavo tisatā ime,",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn, chỉnh về “Ba trăm vị Tỷ-kheo này,” khớp sát đại từ chỉ định ime và song hành tuyệt đối với mn92:22.1.",
+      "before": "Ba trăm vị Tỷ-kheo nơi đây,",
+      "after": "Ba trăm vị Tỷ-kheo này,"
+    },
+    {
+      "id": "R1-10",
+      "finding_id": "R1-10",
+      "seg_id": "mn92:18.7",
+      "affected_segs": [
+        "mn92:18.7"
+      ],
+      "source": "R1",
+      "severity": "MINOR",
+      "category": "syntax_clarity",
+      "issue": "“Ai tiếp tục chuyển theo Ngài,” hơi vướng quan hệ động từ – tân ngữ với “Pháp luân đã được chuyển vận ấy?” ở 18.8.",
+      "pali_evidence": "Ko tetamanuvatteti, / dhammacakkaṁ pavattitaṁ”.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận phương án thứ nhất của R1 (“Ai tiếp nối Ngài chuyển vận,”): rõ tân ngữ “Pháp luân đã được chuyển vận ấy?” ở 18.8, phản ánh sát anuvatteti (tiếp nối duy trì sự chuyển vận, tránh sắc thái “thay thế” của từ “thay”) và giữ được liên hệ từ gốc với pavattitaṁ.",
+      "before": "Ai tiếp tục chuyển theo Ngài,",
+      "after": "Ai tiếp nối Ngài chuyển vận,"
+    },
+    {
+      "id": "R1-11",
+      "finding_id": "R1-11",
+      "seg_id": "mn92:23.4",
+      "affected_segs": [
+        "mn92:23.4"
+      ],
+      "source": "R1",
+      "severity": "MINOR",
+      "category": "pronoun_nuance",
+      "issue": "yattha quy chiếu hồi chỉ về brahmacariyaṁ (“đời sống Phạm hạnh” ở 23.1), không mang nghĩa vị trí vật lý gần (“Nơi đây”).",
+      "pali_evidence": "Yattha amoghā pabbajjā,",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận phương án “Trong ấy sự xuất gia chẳng uổng,” vì gọn, tự nhiên và quy chiếu rõ ràng về “Đời sống Phạm hạnh” (23.1) thay vì không gian địa lý.",
+      "before": "Nơi đây sự xuất gia chẳng uổng,",
+      "after": "Trong ấy sự xuất gia chẳng uổng,"
+    },
+    {
+      "id": "R1-12",
+      "finding_id": "R1-12",
+      "seg_id": "mn92:25.2",
+      "affected_segs": [
+        "mn92:25.2",
+        "mn92:27.2"
+      ],
+      "source": "R1",
+      "severity": "INFO",
+      "category": "punctuation_convention",
+      "issue": "Hai câu văn xuôi trích dẫn trực tiếp (25.2, 27.2) đặt dấu chấm bên trong ngoặc kép (.”), còn 9 câu kết trích dẫn kệ đặt dấu chấm bên ngoài (”.).",
+      "pali_evidence": "“kālo, bho gotama, niṭṭhitaṁ bhattan”ti.",
+      "decision": "REJECTED",
+      "rationale": "Không phải lỗi dịch thuật: cả hai quy ước đều hợp lệ và nhất quán nội tại theo từng thể loại trong lô (văn xuôi dùng chuẩn câu độc lập tiếng Việt .” khớp mn91_b02, còn 9 câu kết kệ đặt ”. bám sát điểm kết ”ti. của Bilara MS). Giữ nguyên văn bản, đồng thời lưu ghi chú cấp dự án tại philological_notes nếu BTV muốn thống nhất một kiểu duy nhất về sau.",
+      "before": "“Thưa Tôn giả Gotama, đã đến giờ, bữa ăn đã sẵn sàng.”",
+      "after": "“Thưa Tôn giả Gotama, đã đến giờ, bữa ăn đã sẵn sàng.”"
+    },
+    {
+      "id": "R1-13",
+      "finding_id": "R1-13",
+      "seg_id": "mn92:17.3",
+      "affected_segs": [
+        "mn92:17.3",
+        "mn92:18.3"
+      ],
+      "source": "R1",
+      "severity": "INFO",
+      "category": "lexical_nuance",
+      "issue": "Cách thức từ dhammena mang nghĩa “bằng/theo Chánh pháp, một cách chánh pháp”; “dùng” hơi nghiêng về nghĩa công cụ.",
+      "pali_evidence": "Dhammena cakkaṁ vattemi,",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận tinh chỉnh sang “theo Chánh pháp” (khớp nghĩa “in accordance with the teaching, the rule; rightly” trong dict_lookup.json) và áp dụng đồng bộ tuyệt đối cho cả câu gốc mn92:17.3 lẫn câu trích lại mn92:18.3.",
+      "before": "Ta dùng Chánh pháp chuyển bánh xe, (17.3) / ‘Ta dùng Chánh pháp chuyển bánh xe’, (18.3)",
+      "after": "Ta theo Chánh pháp chuyển bánh xe, (17.3) / ‘Ta theo Chánh pháp chuyển bánh xe’, (18.3)"
+    },
+    {
+      "id": "R1-14",
+      "finding_id": "R1-14",
+      "seg_id": "mn92:18.4",
+      "affected_segs": [
+        "mn92:18.4"
+      ],
+      "source": "R1",
+      "severity": "INFO",
+      "category": "register_nuance",
+      "issue": "Phối hợp đại từ tôn kính “Ngài” với hô ngữ “này Gotama” hơi pha trộn sắc thái.",
+      "pali_evidence": "iti bhāsasi gotama.",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên “Ngài nói như vậy, này Gotama.” vì nguyên bản MS chỉ có hô cách trần “gotama” (không có “bho” như ở 25.2 “bho gotama”), phản ánh trung thực thái độ tôn trọng nhưng vẫn thẳng thắn thử thách của vị Bà-la-môn Sela trước khi quy y (đối lập rõ với “bạch Thế Tôn” ở 22.4 sau khi tín tâm sinh khởi). Đổi sang “thưa Gotama” sẽ tự thêm sắc thái kính ngữ chưa có trong gốc.",
+      "before": "Ngài nói như vậy, này Gotama.",
+      "after": "Ngài nói như vậy, này Gotama."
+    },
+    {
+      "id": "R1-15",
+      "finding_id": "R1-15",
+      "seg_id": "mn92:25.5",
+      "affected_segs": [
+        "mn92:25.5"
+      ],
+      "source": "R1",
+      "severity": "INFO",
+      "category": "lexical_variant",
+      "issue": "onītapattapāṇiṁ dịch theo lối cổ truyền (“tay đã rời khỏi bát”), khác nghĩa ghi trong dict_lookup.json (“with hands and bowl rinsed”).",
+      "pali_evidence": "onītapattapāṇiṁ",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên “và tay đã rời khỏi bát” theo truyền thống chú giải cổ điển và văn mạch Nikāya Việt ngữ (HTMC), không phải lỗi dịch thuật. Ghi nhận cách giải nghĩa từ điển học hiện đại (“đã rửa tay và bát” trong dict_lookup.json và en_sujato.json) tại philological_notes để đối chiếu nhất quán xuyên suốt các kinh khác.",
+      "before": "và tay đã rời khỏi bát",
+      "after": "và tay đã rời khỏi bát"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "mn92:17.3–17.4 & 18.3 (R1-13)",
+      "note": "Hiệu đính 'cakkaṁ appaṭivattiyaṁ' là 'bánh xe không thể bị quay ngược lại' theo Hiến pháp v1.1.0-LOCKED (bản HTMC SC 35 dịch lệch là 'chưa từng chuyển'). Chấp nhận R1-13 chỉnh cách thức từ 'dhammena' từ 'dùng Chánh pháp' sang 'theo Chánh pháp' (dict_lookup.json: 'in accordance with the teaching; rightly') đồng bộ tại cả 17.3 và câu trích lại 18.3."
+    },
+    {
+      "seg_id": "mn92:18.4, 18.7–18.8 & 19.4 (R1-10, R1-14)",
+      "note": "Giữ 'này Gotama' (R1-14 bác bỏ đổi sang 'thưa') vì MS chỉ có hô cách trần 'gotama' không kèm 'bho', đối chiếu sắc nét với 'bho gotama' (25.2) và 'bhagavā' (22.4). Chấp nhận R1-10 sửa 18.7 thành 'Ai tiếp nối Ngài chuyển vận,' để nối mạch trực tiếp sang tân ngữ 'Pháp luân đã được chuyển vận ấy?' (18.8, thuật ngữ khóa dhammacakkaṁ) và khớp 19.4 ('Xá-lợi-phất', proper_noun_canonical_map)."
+    },
+    {
+      "seg_id": "mn92:19.6–19.8 (R1-04, R1-05)",
+      "note": "Hoàn thiện song hành ba cặp gerundive + quá khứ phân từ cùng gốc từ: abhiññeyyaṁ/abhiññātaṁ ('Điều cần thắng tri, Ta đã thắng tri,'), bhāvetabbañca/bhāvitaṁ ('điều cần tu tập, Ta đã tu tập;' — R1-05 bổ sung 'điều'), và pahātabbaṁ/pahīnaṁ ('Điều cần đoạn trừ, Ta đã đoạn trừ,' — R1-04 thay 'từ bỏ' bằng 'đoạn trừ' đồng bộ mn91:31.7)."
+    },
+    {
+      "seg_id": "mn92:19.12–19.15 (R1-01 MAJOR & R1-02 MINOR)",
+      "note": "Sửa lỗi MAJOR tại 19.14–19.15: trong 'Yesaṁ ve dullabho loke, / pātubhāvo abhiṇhaso;', tính từ 'dullabho' chi phối cả cụm 'pātubhāvo abhiṇhaso'. Bản T1 tách dòng khiến 19.15 tự đọc thành 'sự xuất hiện xảy ra thường xuyên' (nghịch nghĩa). Chốt 'Những bậc mà sự xuất hiện ở đời, / quả thật hiếm khi lặp đi lặp lại;' giữ trọn sắc thái 've', 'dullabho', 'loke', 'pātubhāvo', 'abhiṇhaso' và không nghịch nghĩa khi đọc rời từng dòng. Đồng thời chấp nhận R1-02 chỉnh 19.12–19.13 đưa 'thường xuyên' về trước 'chiêm ngưỡng' ('Thật hiếm khi được thường xuyên chiêm ngưỡng, / các bậc Chánh Giác.')."
+    },
+    {
+      "seg_id": "mn92:19.18 & 20.5 (R1-06, R1-07)",
+      "note": "Khử dịch kép 'Phạm thể tối thắng' cho 'brahmabhūto/brahmabhūtaṁ' theo quy tắc Anti-AI 3 của Hiến pháp, chốt nhất quán 'Bậc Phạm thể vô song,' (atitulo = vô song) tại cả 19.18 và 20.5, giữ nguyên tố ngữ căn 'brahma' và tránh trùng với 'vô thượng' (anuttaro) ở 19.17."
+    },
+    {
+      "seg_id": "mn92:22.1, 23.4 & 28.14 (R1-09, R1-11)",
+      "note": "Xác nhận số học 'tisatā' = 'Ba trăm' tại 22.1 và 28.14; chấp nhận R1-09 đổi 'nơi đây' thành 'này' tại 28.14 ('Ba trăm vị Tỷ-kheo này,') cho khớp đại từ 'ime' và song hành với 22.1. Chấp nhận R1-11 chỉnh 'yattha' tại 23.4 thành 'Trong ấy' để hồi chỉ rõ về 'Đời sống Phạm hạnh' (23.1)."
+    },
+    {
+      "seg_id": "mn92:25.1–25.5 (R1-12, R1-15)",
+      "note": "Chuẩn hóa chính tả Pāli 'Keṇiya' (đạo sĩ bện tóc Keṇiya) xuyên suốt 25.1–26.9; dùng 'Đức Phật' tại 25.4 hợp lệ vì gốc Pāli có 'buddhappamukhaṁ'. Bác bỏ đổi văn bản với R1-12 (giữ quy ước dấu chấm trong ngoặc kép cho văn xuôi 25.2, 27.2 và ngoài ngoặc kép cho 9 câu kết kệ bám MS ”ti.) và R1-15 (giữ lối dịch chú giải cổ truyền 'tay đã rời khỏi bát' cho 'onītapattapāṇiṁ', ghi nhận nghĩa từ điển học hiện đại 'with hands and bowl rinsed' trong dict_lookup.json và en_sujato.json)."
+    },
+    {
+      "seg_id": "mn92:26.1–26.8 (R1-03)",
+      "note": "Bảo toàn hiệu đính chủ vị 'Aggihuttamukhā yaññā' ('Tế lửa đứng đầu mọi tế lễ'), chính tả 'Sāvittī' (26.2), và câu kệ 26.6 'ādicco tapataṁ mukhaṁ' bị lược trong HTMC SC 54. Hiệu đính R1-03 tại 26.8: 'yajataṁ' là phân từ hiện tại số nhiều thuộc cách ('những người dâng cúng'), sửa 'khi dâng cúng' thành 'cho những người dâng cúng”.' (tránh lặp 'những ai' từ 26.7 và tránh sắc thái 'giữa')."
+    },
+    {
+      "seg_id": "mn92:27.1–27.2, 28.3–28.18 & hậu kiểm (R1-08)",
+      "note": "Chấp nhận R1-08 chỉnh 27.1 sang 'sống độc cư, viễn ly' (eko vūpakaṭṭho) và chuyển mệnh đề chen '—mục đích tối thượng... không gia đình.' sát sau danh từ 'cứu cánh của đời sống Phạm hạnh' (1 em-dash so với 2 trong MS). Bảo toàn 'Sinh đã tận' (27.2), 'ngày thứ tám' / 'bảy đêm' (28.3–28.4), 'mọi tùy miên' (28.8), 'sinh y' (28.10), 'duỗi đôi chân ra' (28.16), và dòng kết kinh (28.18). Hậu kiểm 95/95 đoạn: Gate 2 PASS (0 lỗi cứng, 0 cảnh báo), SHA-256 26a05272ea94, DQ=11/11 (diff=0, min=0, max=1, end=0), SQ=1/1 (diff=0, end=0), PR=3/3 (diff=0, end=0), nest_err=0, straight=0, guillemets=0, dbl_sq=0, em_dash VI/Pāli=1/2, ascii_ell=0, U+00D0=0, non_nfc=0, hidden=0, dbl_sp=0, dialect=0, HTML=0, brackets=0."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "mn92:17.3",
+      "minh_chau": "Ta dùng Chánh pháp chuyển bánh xe [T1 đồng bộ 17.3 & 18.3]",
+      "new_vi": "Ta theo Chánh pháp chuyển bánh xe, (17.3) / ‘Ta theo Chánh pháp chuyển bánh xe’, (18.3)",
+      "reason": "Chấp nhận R1-13: tinh chỉnh cách thức từ 'dhammena' sang 'theo Chánh pháp' đồng bộ ở 17.3 và 18.3."
+    },
+    {
+      "seg_id": "mn92:18.7",
+      "minh_chau": "[T1: Ai tiếp tục chuyển theo Ngài,]",
+      "new_vi": "Ai tiếp nối Ngài chuyển vận,",
+      "reason": "Chấp nhận R1-10: rõ quan hệ động từ – tân ngữ với 'Pháp luân đã được chuyển vận ấy?' (18.8) và sát nghĩa 'anuvatteti'."
+    },
+    {
+      "seg_id": "mn92:19.7",
+      "minh_chau": "[T1: cần tu tập, Ta đã tu tập; / Điều cần đoạn trừ, Ta đã từ bỏ,]",
+      "new_vi": "điều cần tu tập, Ta đã tu tập; / Điều cần đoạn trừ, Ta đã đoạn trừ,",
+      "reason": "Chấp nhận R1-05 (19.7) & R1-04 (19.8): khôi phục 'điều' và thống nhất gốc từ pa + hā ('đoạn trừ / đoạn trừ') song hành trọn bộ 19.6–19.8."
+    },
+    {
+      "seg_id": "mn92:19.12",
+      "minh_chau": "[T1: Thật hiếm hoi khi được chiêm ngưỡng, / các bậc Chánh Giác thường xuyên.]",
+      "new_vi": "Thật hiếm khi được thường xuyên chiêm ngưỡng, / các bậc Chánh Giác.",
+      "reason": "Chấp nhận R1-02: đưa 'thường xuyên' (abhiṇhaso) về bổ nghĩa trực tiếp cho 'chiêm ngưỡng' (dassanaṁ)."
+    },
+    {
+      "seg_id": "mn92:19.15",
+      "minh_chau": "[T1: Những bậc mà hiếm hoi ở đời, / sự xuất hiện xảy ra thường xuyên;]",
+      "new_vi": "Những bậc mà sự xuất hiện ở đời, / quả thật hiếm khi lặp đi lặp lại;",
+      "reason": "Điều chỉnh R1-01 (MAJOR): khắc phục nghịch nghĩa do tách dòng 'dullabho' khỏi 'pātubhāvo abhiṇhaso', giữ rõ cả 've' và tránh lặp từ."
+    },
+    {
+      "seg_id": "mn92:19.18",
+      "minh_chau": "[T1: Bậc Phạm thể tối thắng vô song, (19.18 & 20.5)]",
+      "new_vi": "Bậc Phạm thể vô song,",
+      "reason": "Chấp nhận R1-06 & R1-07: bỏ lớp dịch kép 'tối thắng' cho 'brahmabhūto/brahmabhūtaṁ' đồng bộ tại 19.18 và 20.5."
+    },
+    {
+      "seg_id": "mn92:23.4",
+      "minh_chau": "[T1: Nơi đây sự xuất gia chẳng uổng,]",
+      "new_vi": "Trong ấy sự xuất gia chẳng uổng,",
+      "reason": "Chấp nhận R1-11: chỉnh 'yattha' hồi chỉ rõ về 'Đời sống Phạm hạnh' (23.1)."
+    },
+    {
+      "seg_id": "mn92:26.8",
+      "minh_chau": "[T1: Tăng đoàn quả là đứng đầu khi dâng cúng”.]",
+      "new_vi": "Tăng đoàn quả là đứng đầu cho những người dâng cúng”.",
+      "reason": "Điều chỉnh R1-03: sửa thuộc cách số nhiều 'yajataṁ' sang danh ngữ chỉ người 'cho những người dâng cúng' (cập nhật ghi chú T1 ở diff_notes)."
+    },
+    {
+      "seg_id": "mn92:27.1",
+      "minh_chau": "[T1: sống một mình, viễn ly ... chẳng bao lâu—mục đích tối thượng...—vị ấy ... cứu cánh của đời sống Phạm hạnh.]",
+      "new_vi": "Bấy giờ, Tôn giả Sela cùng với hội chúng sống độc cư, viễn ly, không phóng dật, nhiệt tâm, quyết chí; chẳng bao lâu, vị ấy ngay trong hiện tại đã tự mình với thắng trí chứng ngộ và an trú cứu cánh của đời sống Phạm hạnh—mục đích tối thượng mà vì đó các thiện nam tử chân chánh rời bỏ gia đình, xuất gia sống không gia đình.",
+      "reason": "Chấp nhận R1-08: chỉnh 'độc cư, viễn ly' và đặt cụm chen sát ngay sau 'cứu cánh của đời sống Phạm hạnh'."
+    },
+    {
+      "seg_id": "mn92:28.14",
+      "minh_chau": "[T1: Ba trăm vị Tỷ-kheo nơi đây,]",
+      "new_vi": "Ba trăm vị Tỷ-kheo này,",
+      "reason": "Chấp nhận R1-09: khớp sát đại từ chỉ định 'ime' và đồng bộ với mn92:22.1 ('Ba trăm vị Bà-la-môn này,')."
+    }
+  ]
+}

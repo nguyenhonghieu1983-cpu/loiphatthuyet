@@ -1,0 +1,604 @@
+{
+  "batch_id": "an10_b44",
+  "role": "T2_ADJUDICATOR_CLEAN_CONTEXT",
+  "uids": [
+    "an10.216",
+    "an10.217",
+    "an10.218"
+  ],
+  "sutta_range": "an10.216..an10.218",
+  "label": "AN 10.216–10.218 Phẩm 21 (Karajakāyavagga) 2/3 (166 đoạn)",
+  "segment_count": 166,
+  "glossary_version": "1.1.0-LOCKED",
+  "header_lock_verification": {
+    "an10.216:0.1": "Tăng Chi Bộ 10",
+    "an10.216:0.2": "21. Phẩm Thân Do Nghiệp Sinh",
+    "an10.216:0.3": "Kinh Lối Trườn Lách",
+    "an10.217:0.1": "Tăng Chi Bộ 10",
+    "an10.217:0.2": "21. Phẩm Thân Do Nghiệp Sinh",
+    "an10.217:0.3": "Kinh Nghiệp Có Chủ Ý Thứ Nhất",
+    "an10.218:0.1": "Tăng Chi Bộ 10",
+    "an10.218:0.2": "21. Phẩm Thân Do Nghiệp Sinh",
+    "an10.218:0.3": "Kinh Nghiệp Có Chủ Ý Thứ Hai",
+    "title_0_3_changed": true,
+    "title_0_3_changed_keys": {
+      "an10.216:0.3": {
+        "before": "Kinh Pháp Môn Quanh Co",
+        "after": "Kinh Lối Trườn Lách",
+        "config_sync_required": true
+      }
+    }
+  },
+  "t1_sha256": "7bd62bf2e3c0a1196b11631ac887808432404e341d106f57d8d1478dba2bb56f",
+  "final_sha256": "a9848697d2029d9a6f96d119a2110c283863a8c47edf57ac642fe58ec5e461fb",
+  "gate1_note": "Gate 1 PASS (hard_errors=0, warnings=0, t1_sha256=7bd62bf2e3c0a1196b11631ac887808432404e341d106f57d8d1478dba2bb56f); không có cảnh báo cần giải tỏa.",
+  "gate1_warning_resolutions": [],
+  "r1_total_findings": 18,
+  "decision_counts": {
+    "ACCEPTED": 12,
+    "MODIFIED": 6,
+    "REJECTED": 0
+  },
+  "changed_segments_count": 35,
+  "edits_count": 35,
+  "edited_segments_count": 35,
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "seg_id": "an10.217:29.2",
+      "severity": "H",
+      "category": "doctrinal_logic_contradiction / ms_missing_negation",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận bản chất lỗi H và điều chỉnh gọn theo đúng cấu trúc song song an10.217:12.2 ('thèm muốn mà nghĩ rằng:') cùng tiền lệ an10.211:19.1 ('không tham lam, không mong muốn:') và an10.176:34.2, thay vì thêm cụm 'khởi tâm'. Ghi nhận rõ nguyên bản Mahāsaṅgīti tại đây đọc anabhijjhātā hoti: ‘aho vata, yaṁ parassa taṁ mamassā’ti (khuyết na/mā trong câu dẫn, tương tự an10.211:19.1 và an10.176:34.2).",
+      "applied_change": "an10.217:29.2: 'người ấy không thèm muốn mà nghĩ rằng:' -> 'người ấy không thèm muốn, không nghĩ rằng:' (phủ định rõ toàn bộ ý nghĩ trích dẫn)."
+    },
+    {
+      "id": "R1-02",
+      "seg_id": "an10.216:4.5, 6.5, 8.3, 10.3",
+      "severity": "M",
+      "category": "semantic_ambiguity",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận loại bỏ lặp hai chữ 'một' dễ gây hiểu nhầm sinh sản; tinh chỉnh theo cấu trúc chuẩn đã chốt ở lô song song mn57_b01 (mn57:8.6, 9.6, 10.6: 'sự tái sinh của chúng sinh xuất phát từ chính điều chúng sinh ấy đã trở thành'), nhưng giữ danh từ 'hữu tình' cho bhūta để phân biệt rõ với satta ('chúng sinh') ngay câu sau. Giữ dấu phẩy cuối câu tại an10.216:6.5 khớp MS.",
+      "applied_change": "an10.216:4.5, 6.5, 8.3, 10.3: đổi sang 'sự tái sinh của hữu tình xuất phát từ chính điều hữu tình ấy đã trở thành' (6.5 giữ dấu phẩy cuối câu)."
+    },
+    {
+      "id": "R1-03",
+      "seg_id": "an10.216:0.3, 1.1, 2.1, 11.3",
+      "severity": "M",
+      "category": "terminology_conflation / title_mismatch",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận tách bạch hoàn toàn saṁsappanīya ('trườn lách') khỏi jimha ('quanh co') và bỏ cụm 'pháp môn' dễ gây hiểu thành phương pháp tu tập. Đồng bộ tiêu đề :0.3 thuần Việt không ngoặc đơn 'Kinh Lối Trườn Lách' (báo đồng bộ config.py) khớp thân kinh 'bài pháp về lối trườn lách' (bảo toàn đồng cách dhammapariyāya, không thêm liên từ 'và' như HTMC).",
+      "applied_change": "an10.216:0.3 -> 'Kinh Lối Trườn Lách'; an10.216:1.1, 2.1, 11.3 -> 'bài pháp về lối trườn lách'."
+    },
+    {
+      "id": "R1-04",
+      "seg_id": "an10.216:4.2, 4.3, 6.2, 6.3",
+      "severity": "L",
+      "category": "lexical_precision",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận đổi 'loài trườn bò' thành 'loài trườn lách' để nhất quán với saṁsappati/saṁsappanti và phù hợp danh sách 7 loài ở 4.4/6.4 (gồm cả cầy mangut, mèo, chuột, cú, không chỉ bò sát).",
+      "applied_change": "an10.216:4.2, 4.3, 6.2, 6.3: 'loài trườn bò' -> 'loài trườn lách'."
+    },
+    {
+      "id": "R1-05",
+      "seg_id": "an10.216:7.1, an10.217:20.2",
+      "severity": "L",
+      "category": "overtranslation",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hiệu chỉnh lajjī từ 'biết tàm quý' thành 'biết hổ thẹn' (không gộp thêm ottappa), khớp dict_lookup.json và đồng bộ 100% với lô sát trước an10_b43 cùng Phẩm 21 (an10.211:12.3, 212:3.3).",
+      "applied_change": "an10.216:7.1, an10.217:20.2: 'biết tàm quý' -> 'biết hổ thẹn'."
+    },
+    {
+      "id": "R1-06",
+      "seg_id": "an10.216:7.1, 9.1..9.6, an10.217:20.2, 21.1, 22.1, 24.2, 25.1, 26.1, 27.1",
+      "severity": "L",
+      "category": "lexical_calibration",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hiệu chỉnh cặp pahāya = 'từ bỏ' và paṭivirato = 'tránh xa' (không dịch pahāya quá mạnh thành 'đoạn tận'), đồng bộ tuyệt đối với lô sát trước an10_b43 cùng Phẩm 21 (an10.211:12.3, 14.1, 212:3.3). Áp dụng đồng bộ cho cả 3 đoạn tỉnh lược chỉ có paṭivirato (216:9.2, 217:20.2, 217:21.1).",
+      "applied_change": "14 phân đoạn: pahāya -> 'từ bỏ', paṭivirato -> 'tránh xa'."
+    },
+    {
+      "id": "R1-07",
+      "seg_id": "an10.217:5.1, 22.1",
+      "severity": "L",
+      "category": "syntax_repetition",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận giản lược lặp giới từ 'với' và danh từ 'người nữ' ba lần trong câu, đồng thời đổi dấu hai chấm sau 'paṭivirato hoti' ở 22.1 thành dấu chấm khớp Pāli MS.",
+      "applied_change": "an10.217:5.1, 22.1: đổi sang 'đối với những người nữ được mẹ bảo vệ … cho đến hạng được đánh dấu bằng vòng hoa, người ấy [không] hành tà hạnh với những hạng người nữ như thế.'; 22.1 dùng dấu chấm tách câu."
+    },
+    {
+      "id": "R1-08",
+      "seg_id": "an10.217:10.1",
+      "severity": "L",
+      "category": "register_consistency",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận sửa cụm 'nói phi chân' hơi cổ và tối nghĩa thành 'nói không chân thật' để đối xứng trực tiếp, tự nhiên với bhūtavādī ('nói chân thật') ở an10.217:27.1.",
+      "applied_change": "an10.217:10.1: 'nói phi chân' -> 'nói không chân thật'."
+    },
+    {
+      "id": "R1-09",
+      "seg_id": "an10.217:26.1",
+      "severity": "L",
+      "category": "parallel_consistency",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận bổ sung chủ ngữ 'Người ấy' đầu câu để đồng bộ hoàn toàn với ba mục khẩu nghiệp song song liền kề (24.2, 25.1, 27.1).",
+      "applied_change": "an10.217:26.1: bổ sung 'Người ấy' (kết hợp cập nhật R1-06)."
+    },
+    {
+      "id": "R1-10",
+      "seg_id": "an10.217:31.2",
+      "severity": "L",
+      "category": "parallel_consistency",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận đồng bộ trật tự cú pháp câu thắng trí giống hệt nguyên bản Pāli tại an10.216:9.11 và an10.217:14.2.",
+      "applied_change": "an10.217:31.2: 'với thắng trí chứng ngộ đời này và đời sau' -> 'chứng ngộ đời này và đời sau bằng thắng trí'."
+    },
+    {
+      "id": "R1-11",
+      "seg_id": "an10.216:4.4, 6.4",
+      "severity": "I",
+      "category": "verification_note",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận xác nhận 7/7 tên loài vật chính xác theo đúng thứ tự nguyên bản Pāli MS và diễn đạt 'trườn lách bỏ đi' tự nhiên.",
+      "applied_change": "Giữ nguyên an10.216:4.4 và 6.4."
+    },
+    {
+      "id": "R1-12",
+      "seg_id": "an10.216:8.2, 10.2",
+      "severity": "I",
+      "category": "minor_nuance",
+      "decision": "MODIFIED",
+      "rationale": "Áp dụng gợi ý tinh chỉnh quan hệ đồng cách liệt kê (uccākulāni ... khattiyamahāsālakulāni vā ...) bằng cách đổi 'như' thành ', tức là', giữ nguyên chính tả chuẩn dự án 'Sát-đế-ly'.",
+      "applied_change": "an10.216:8.2, 10.2: 'cao quý như gia đình đại phú Sát-đế-ly' -> 'cao quý, tức là gia đình đại phú Sát-đế-ly'."
+    },
+    {
+      "id": "R1-13",
+      "seg_id": "an10.217:1.1..1.3, 18.1..18.3, 34.3..34.5, an10.218:1.1..1.3, 7.1..7.3",
+      "severity": "I",
+      "category": "verification_note",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận xác nhận tính nhất quán của sañcetanika ('có chủ ý'), bộ ba thời điểm trổ quả, và cặp sandosabyāpatti/sampatti giữa 217 và 218. Giữ 'Ta cũng không nói rằng' (trang nghiêm, tự nhiên).",
+      "applied_change": "Giữ nguyên toàn bộ các phân đoạn điệp khúc liên quan."
+    },
+    {
+      "id": "R1-14",
+      "seg_id": "an10.217:17.1, 34.1",
+      "severity": "I",
+      "category": "simile_note",
+      "decision": "MODIFIED",
+      "rationale": "Giữ cụm 'một viên ngọc xúc xắc chuẩn xác' (dung hợp maṇi và nghĩa chú giải/NCPED apaṇṇaka), đồng thời áp dụng gợi ý đổi 'hướng nào' thành 'mặt nào' tự nhiên hơn và bổ sung giải thích trong philological_notes.",
+      "applied_change": "an10.217:17.1, 34.1: 'dù rơi xuống hướng nào' -> 'dù rơi xuống mặt nào'."
+    },
+    {
+      "id": "R1-15",
+      "seg_id": "an10.218:6.1",
+      "severity": "I",
+      "category": "elision_handling",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận giữ phần khôi phục 'hư hỏng và thất bại' đồng bộ với an10.217:16.1 tại chỗ MS tỉnh lược sandosabyāpatti.",
+      "applied_change": "Giữ nguyên an10.218:6.1."
+    },
+    {
+      "id": "R1-16",
+      "seg_id": "an10.218:8.1",
+      "severity": "I",
+      "category": "particle_nuance",
+      "decision": "MODIFIED",
+      "rationale": "Áp dụng phương án lược bỏ chữ 'Và' đầu câu vì Pāli MS có tiểu từ nhấn mạnh kho (Tatra kho, bhikkhave,) chứ không có liên từ ca; đồng bộ rõ hơn với an10.217:19.1.",
+      "applied_change": "an10.218:8.1: 'Và trong đó, này các Tỷ-kheo,' -> 'Trong đó, này các Tỷ-kheo,'."
+    },
+    {
+      "id": "R1-17",
+      "seg_id": "an10.218:12.1",
+      "severity": "I",
+      "category": "quote_balance_verified",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận giữ dấu đóng ngoặc kép cong '”' sau dấu '…' để khép lời Phật mở tại an10.218:1.1 (cân bằng 5/5 toàn lô), và ghi nhận phần …pe… cuối bài tỉnh lược ví dụ cùng câu kết giống an10.217:34.1–34.5 trong philological_notes.",
+      "applied_change": "Giữ nguyên an10.218:12.1."
+    },
+    {
+      "id": "R1-18",
+      "seg_id": "an10.216:0.1, 217:0.1, 218:0.1, 217:34.6",
+      "severity": "I",
+      "category": "metadata_note",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận giữ nguyên khóa cứng :0.1 = 'Tăng Chi Bộ 10' trên cả 3 kinh theo khuôn mẫu toàn kho AN 10. Đã hậu kiểm trực tiếp html_tpl.json gốc Bilara: an10.217:34.6 ('Sattamaṁ.') vốn gắn thẻ <p>{}</p></article> không có class endsutta (khác an10.216:11.4 và an10.218:12.2), nên không phải lỗi dịch.",
+      "applied_change": "Giữ nguyên an10.216:0.1, 217:0.1, 218:0.1 và 217:34.6."
+    }
+  ],
+  "edits_applied": [
+    {
+      "seg_id": "an10.216:0.3",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "Kinh Pháp Môn Quanh Co",
+      "after": "Kinh Lối Trườn Lách",
+      "reason": "Tách bạch saṁsappanīya với jimha ('quanh co'), bỏ 'pháp môn' dễ gây ngộ nhận phương pháp tu tập, đồng bộ thân kinh (1.1, 2.1, 11.3), thuần Việt không ngoặc đơn."
+    },
+    {
+      "seg_id": "an10.216:1.1",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "“Này các Tỷ-kheo, Ta sẽ thuyết giảng cho các thầy bài pháp về pháp môn quanh co trườn lách.",
+      "after": "“Này các Tỷ-kheo, Ta sẽ thuyết giảng cho các thầy bài pháp về lối trườn lách.",
+      "reason": "Tách bạch saṁsappanīya ('trườn lách') khỏi jimha ('quanh co'), bỏ cụm 'pháp môn', giữ nghĩa đơn nhất dhammapariyāya đồng cách."
+    },
+    {
+      "seg_id": "an10.216:2.1",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "“Và này các Tỷ-kheo, thế nào là bài pháp về pháp môn quanh co trườn lách?",
+      "after": "“Và này các Tỷ-kheo, thế nào là bài pháp về lối trườn lách?",
+      "reason": "Đồng bộ an10.216:1.1 theo phán quyết R1-03."
+    },
+    {
+      "seg_id": "an10.216:4.2",
+      "finding_ids": [
+        "R1-04"
+      ],
+      "before": "hoặc các địa ngục nhất hướng khổ đau, hoặc cõi súc sinh thuộc loài trườn bò.",
+      "after": "hoặc các địa ngục nhất hướng khổ đau, hoặc cõi súc sinh thuộc loài trườn lách.",
+      "reason": "Đồng bộ saṁsappajātikā với saṁsappati/saṁsappanti ('trườn lách'), tránh thu hẹp thành bò sát khi 4.4 gồm cả cầy mangut, mèo, chuột, cú."
+    },
+    {
+      "seg_id": "an10.216:4.3",
+      "finding_ids": [
+        "R1-04"
+      ],
+      "before": "Và này các Tỷ-kheo, thế nào là cõi súc sinh thuộc loài trườn bò ấy?",
+      "after": "Và này các Tỷ-kheo, thế nào là cõi súc sinh thuộc loài trườn lách ấy?",
+      "reason": "Đồng bộ an10.216:4.2 theo phán quyết R1-04."
+    },
+    {
+      "seg_id": "an10.216:4.5",
+      "finding_ids": [
+        "R1-02"
+      ],
+      "before": "Như vậy đó, này các Tỷ-kheo, từ một hữu tình có sự tái sinh của một hữu tình.",
+      "after": "Như vậy đó, này các Tỷ-kheo, sự tái sinh của hữu tình xuất phát từ chính điều hữu tình ấy đã trở thành.",
+      "reason": "Bỏ lặp hai chữ 'một' dễ gây hiểu nhầm sinh sản; dịch chuẩn bhūtā (xuất xứ cách) – bhūtassa (sở hữu cách), đồng bộ mn57_b01 (giữ 'hữu tình' tách khỏi satta)."
+    },
+    {
+      "seg_id": "an10.216:6.2",
+      "finding_ids": [
+        "R1-04"
+      ],
+      "before": "hoặc các địa ngục nhất hướng khổ đau, hoặc cõi súc sinh thuộc loài trườn bò.",
+      "after": "hoặc các địa ngục nhất hướng khổ đau, hoặc cõi súc sinh thuộc loài trườn lách.",
+      "reason": "Đồng bộ an10.216:4.2 theo phán quyết R1-04."
+    },
+    {
+      "seg_id": "an10.216:6.3",
+      "finding_ids": [
+        "R1-04"
+      ],
+      "before": "Và này các Tỷ-kheo, thế nào là cõi súc sinh thuộc loài trườn bò ấy?",
+      "after": "Và này các Tỷ-kheo, thế nào là cõi súc sinh thuộc loài trườn lách ấy?",
+      "reason": "Đồng bộ an10.216:4.2 theo phán quyết R1-04."
+    },
+    {
+      "seg_id": "an10.216:6.5",
+      "finding_ids": [
+        "R1-02"
+      ],
+      "before": "Như vậy đó, này các Tỷ-kheo, từ một hữu tình có sự tái sinh của một hữu tình,",
+      "after": "Như vậy đó, này các Tỷ-kheo, sự tái sinh của hữu tình xuất phát từ chính điều hữu tình ấy đã trở thành,",
+      "reason": "Đồng bộ an10.216:4.5 theo phán quyết R1-02, giữ dấu phẩy cuối câu khớp MS."
+    },
+    {
+      "seg_id": "an10.216:7.1",
+      "finding_ids": [
+        "R1-05",
+        "R1-06"
+      ],
+      "before": "Ở đây, này các Tỷ-kheo, có người đoạn tận sát sinh, từ bỏ sát sinh, buông bỏ gậy gộc, buông bỏ vũ khí, biết tàm quý, giàu lòng từ mẫn, sống thương xót lợi ích của mọi loài chúng sinh hữu tình.",
+      "after": "Ở đây, này các Tỷ-kheo, có người từ bỏ sát sinh, tránh xa sát sinh, buông bỏ gậy gộc, buông bỏ vũ khí, biết hổ thẹn, giàu lòng từ mẫn, sống thương xót lợi ích của mọi loài chúng sinh hữu tình.",
+      "reason": "Hiệu chỉnh lajjī = 'biết hổ thẹn' (không gộp thêm ottappa) và cặp pahāya/paṭivirato = 'từ bỏ/tránh xa', đồng bộ 100% an10_b43 (an10.211:12.3, 212:3.3)."
+    },
+    {
+      "seg_id": "an10.216:8.2",
+      "finding_ids": [
+        "R1-12"
+      ],
+      "before": "hoặc các cõi trời nhất hướng an lạc, hoặc những gia đình cao quý như gia đình đại phú Sát-đế-ly, gia đình đại phú Bà-la-môn, hay gia đình đại phú gia chủ, giàu sang, nhiều tài sản, lớn về sản nghiệp, dồi dào vàng bạc, dồi dào tài vật đồ dùng, dồi dào tiền của lúa gạo.",
+      "after": "hoặc các cõi trời nhất hướng an lạc, hoặc những gia đình cao quý, tức là gia đình đại phú Sát-đế-ly, gia đình đại phú Bà-la-môn, hay gia đình đại phú gia chủ, giàu sang, nhiều tài sản, lớn về sản nghiệp, dồi dào vàng bạc, dồi dào tài vật đồ dùng, dồi dào tiền của lúa gạo.",
+      "reason": "Đổi 'như' -> 'tức là' phản ánh đúng quan hệ đồng cách liệt kê; giữ chính tả 'Sát-đế-ly'."
+    },
+    {
+      "seg_id": "an10.216:8.3",
+      "finding_ids": [
+        "R1-02"
+      ],
+      "before": "Như vậy đó, này các Tỷ-kheo, từ một hữu tình có sự tái sinh của một hữu tình.",
+      "after": "Như vậy đó, này các Tỷ-kheo, sự tái sinh của hữu tình xuất phát từ chính điều hữu tình ấy đã trở thành.",
+      "reason": "Đồng bộ an10.216:4.5 theo phán quyết R1-02."
+    },
+    {
+      "seg_id": "an10.216:9.1",
+      "finding_ids": [
+        "R1-06"
+      ],
+      "before": "Lại nữa, này các Tỷ-kheo, ở đây có người đoạn tận lấy của không cho, từ bỏ lấy của không cho …",
+      "after": "Lại nữa, này các Tỷ-kheo, ở đây có người từ bỏ lấy của không cho, tránh xa lấy của không cho …",
+      "reason": "Hiệu chỉnh cặp pahāya/paṭivirato = 'từ bỏ/tránh xa', đồng bộ an10_b43."
+    },
+    {
+      "seg_id": "an10.216:9.2",
+      "finding_ids": [
+        "R1-06"
+      ],
+      "before": "từ bỏ tà hạnh trong các dục …",
+      "after": "tránh xa tà hạnh trong các dục …",
+      "reason": "Đồng bộ paṭivirato = 'tránh xa' (khớp câu lược chỉ có paṭivirato trong MS)."
+    },
+    {
+      "seg_id": "an10.216:9.3",
+      "finding_ids": [
+        "R1-06"
+      ],
+      "before": "đoạn tận nói dối, từ bỏ nói dối …",
+      "after": "từ bỏ nói dối, tránh xa nói dối …",
+      "reason": "Hiệu chỉnh cặp pahāya/paṭivirato = 'từ bỏ/tránh xa', đồng bộ an10_b43."
+    },
+    {
+      "seg_id": "an10.216:9.4",
+      "finding_ids": [
+        "R1-06"
+      ],
+      "before": "đoạn tận lời nói chia rẽ, từ bỏ lời nói chia rẽ …",
+      "after": "từ bỏ lời nói chia rẽ, tránh xa lời nói chia rẽ …",
+      "reason": "Hiệu chỉnh cặp pahāya/paṭivirato = 'từ bỏ/tránh xa', đồng bộ an10_b43."
+    },
+    {
+      "seg_id": "an10.216:9.5",
+      "finding_ids": [
+        "R1-06"
+      ],
+      "before": "đoạn tận lời nói thô ác, từ bỏ lời nói thô ác …",
+      "after": "từ bỏ lời nói thô ác, tránh xa lời nói thô ác …",
+      "reason": "Hiệu chỉnh cặp pahāya/paṭivirato = 'từ bỏ/tránh xa', đồng bộ an10_b43."
+    },
+    {
+      "seg_id": "an10.216:9.6",
+      "finding_ids": [
+        "R1-06"
+      ],
+      "before": "đoạn tận lời nói phù phiếm, từ bỏ lời nói phù phiếm …",
+      "after": "từ bỏ lời nói phù phiếm, tránh xa lời nói phù phiếm …",
+      "reason": "Hiệu chỉnh cặp pahāya/paṭivirato = 'từ bỏ/tránh xa', đồng bộ an10_b43."
+    },
+    {
+      "seg_id": "an10.216:10.2",
+      "finding_ids": [
+        "R1-12"
+      ],
+      "before": "hoặc các cõi trời nhất hướng an lạc, hoặc những gia đình cao quý như gia đình đại phú Sát-đế-ly, gia đình đại phú Bà-la-môn, hay gia đình đại phú gia chủ, giàu sang, nhiều tài sản, lớn về sản nghiệp, dồi dào vàng bạc, dồi dào tài vật đồ dùng, dồi dào tiền của lúa gạo.",
+      "after": "hoặc các cõi trời nhất hướng an lạc, hoặc những gia đình cao quý, tức là gia đình đại phú Sát-đế-ly, gia đình đại phú Bà-la-môn, hay gia đình đại phú gia chủ, giàu sang, nhiều tài sản, lớn về sản nghiệp, dồi dào vàng bạc, dồi dào tài vật đồ dùng, dồi dào tiền của lúa gạo.",
+      "reason": "Đồng bộ an10.216:8.2 theo phán quyết R1-12."
+    },
+    {
+      "seg_id": "an10.216:10.3",
+      "finding_ids": [
+        "R1-02"
+      ],
+      "before": "Như vậy đó, này các Tỷ-kheo, từ một hữu tình có sự tái sinh của một hữu tình.",
+      "after": "Như vậy đó, này các Tỷ-kheo, sự tái sinh của hữu tình xuất phát từ chính điều hữu tình ấy đã trở thành.",
+      "reason": "Đồng bộ an10.216:4.5 theo phán quyết R1-02."
+    },
+    {
+      "seg_id": "an10.216:11.3",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "Này các Tỷ-kheo, đây chính là bài pháp về pháp môn quanh co trườn lách.”",
+      "after": "Này các Tỷ-kheo, đây chính là bài pháp về lối trườn lách.”",
+      "reason": "Đồng bộ an10.216:1.1 theo phán quyết R1-03."
+    },
+    {
+      "seg_id": "an10.217:5.1",
+      "finding_ids": [
+        "R1-07"
+      ],
+      "before": "Người ấy sống tà hạnh trong các dục: với những người nữ được mẹ bảo vệ … cho đến người nữ được đánh dấu bằng vòng hoa, người ấy hành tà hạnh với những hạng người nữ như thế.",
+      "after": "Người ấy sống tà hạnh trong các dục: đối với những người nữ được mẹ bảo vệ … cho đến hạng được đánh dấu bằng vòng hoa, người ấy hành tà hạnh với những hạng người nữ như thế.",
+      "reason": "Giản lược lặp giới từ 'với' và danh từ 'người nữ' cho câu tiếng Việt mạch lạc."
+    },
+    {
+      "seg_id": "an10.217:10.1",
+      "finding_ids": [
+        "R1-08"
+      ],
+      "before": "Người ấy nói lời phù phiếm: nói phi thời, nói phi chân, nói vô ích, nói phi pháp, nói phi luật; nói những lời không đáng ghi nhớ, không đúng lúc, không có căn cứ, không có chừng mực, không liên hệ đến lợi ích.",
+      "after": "Người ấy nói lời phù phiếm: nói phi thời, nói không chân thật, nói vô ích, nói phi pháp, nói phi luật; nói những lời không đáng ghi nhớ, không đúng lúc, không có căn cứ, không có chừng mực, không liên hệ đến lợi ích.",
+      "reason": "Sửa 'nói phi chân' -> 'nói không chân thật' đối xứng tự nhiên với bhūtavādī ('nói chân thật') ở an10.217:27.1."
+    },
+    {
+      "seg_id": "an10.217:17.1",
+      "finding_ids": [
+        "R1-14"
+      ],
+      "before": "Ví như, này các Tỷ-kheo, một viên ngọc xúc xắc chuẩn xác khi được tung lên, dù rơi xuống hướng nào cũng đều nằm vững chắc;",
+      "after": "Ví như, này các Tỷ-kheo, một viên ngọc xúc xắc chuẩn xác khi được tung lên, dù rơi xuống mặt nào cũng đều nằm vững chắc;",
+      "reason": "Tinh chỉnh 'hướng nào' -> 'mặt nào' khớp hình ảnh viên ngọc xúc xắc chuẩn xác (apaṇṇako maṇi)."
+    },
+    {
+      "seg_id": "an10.217:20.2",
+      "finding_ids": [
+        "R1-05",
+        "R1-06"
+      ],
+      "before": "Ở đây, này các Tỷ-kheo, có người từ bỏ sát sinh, buông bỏ gậy gộc, buông bỏ vũ khí, biết tàm quý, giàu lòng từ mẫn, sống thương xót lợi ích của mọi loài chúng sinh hữu tình …",
+      "after": "Ở đây, này các Tỷ-kheo, có người tránh xa sát sinh, buông bỏ gậy gộc, buông bỏ vũ khí, biết hổ thẹn, giàu lòng từ mẫn, sống thương xót lợi ích của mọi loài chúng sinh hữu tình …",
+      "reason": "Đồng bộ paṭivirato = 'tránh xa' và lajjī = 'biết hổ thẹn' khớp an10.216:7.1 và an10_b43."
+    },
+    {
+      "seg_id": "an10.217:21.1",
+      "finding_ids": [
+        "R1-06"
+      ],
+      "before": "Người ấy từ bỏ lấy của không cho: phàm tài sản hay vật dụng nào của người khác, ở trong làng hay ở trong rừng, điều không được cho ấy, người ấy không lấy với ý định trộm cắp.",
+      "after": "Người ấy tránh xa lấy của không cho: phàm tài sản hay vật dụng nào của người khác, ở trong làng hay ở trong rừng, điều không được cho ấy, người ấy không lấy với ý định trộm cắp.",
+      "reason": "Đồng bộ paṭivirato = 'tránh xa' khớp toàn lô và an10_b43."
+    },
+    {
+      "seg_id": "an10.217:22.1",
+      "finding_ids": [
+        "R1-06",
+        "R1-07"
+      ],
+      "before": "Người ấy đoạn tận tà hạnh trong các dục, từ bỏ tà hạnh trong các dục: với những người nữ được mẹ bảo vệ … cho đến người nữ được đánh dấu bằng vòng hoa, người ấy không hành tà hạnh với những hạng người nữ như thế.",
+      "after": "Người ấy từ bỏ tà hạnh trong các dục, tránh xa tà hạnh trong các dục. Đối với những người nữ được mẹ bảo vệ … cho đến hạng được đánh dấu bằng vòng hoa, người ấy không hành tà hạnh với những hạng người nữ như thế.",
+      "reason": "Đồng bộ pahāya/paṭivirato = 'từ bỏ/tránh xa', tách câu bằng dấu chấm khớp MS, giản lược lặp 'với'/'người nữ' khớp an10.217:5.1."
+    },
+    {
+      "seg_id": "an10.217:24.2",
+      "finding_ids": [
+        "R1-06"
+      ],
+      "before": "Ở đây, này các Tỷ-kheo, có người đoạn tận nói dối, từ bỏ nói dối. Khi được triệu ra trước hội đồng, hay trước hội chúng, hay giữa dòng tộc, hay giữa phường hội, hay giữa triều đình, được mời làm chứng và hỏi rằng: ‘Này anh kia, anh biết điều gì thì hãy nói điều ấy.’ Người ấy không biết thì nói ‘Tôi không biết’, biết thì nói ‘Tôi biết’, không thấy thì nói ‘Tôi không thấy’, thấy thì nói ‘Tôi thấy’. Như vậy, vì lợi ích của mình, vì lợi ích của người khác, hay vì một chút lợi lộc vật chất mà người ấy không cố ý nói dối.",
+      "after": "Ở đây, này các Tỷ-kheo, có người từ bỏ nói dối, tránh xa nói dối. Khi được triệu ra trước hội đồng, hay trước hội chúng, hay giữa dòng tộc, hay giữa phường hội, hay giữa triều đình, được mời làm chứng và hỏi rằng: ‘Này anh kia, anh biết điều gì thì hãy nói điều ấy.’ Người ấy không biết thì nói ‘Tôi không biết’, biết thì nói ‘Tôi biết’, không thấy thì nói ‘Tôi không thấy’, thấy thì nói ‘Tôi thấy’. Như vậy, vì lợi ích của mình, vì lợi ích của người khác, hay vì một chút lợi lộc vật chất mà người ấy không cố ý nói dối.",
+      "reason": "Hiệu chỉnh cặp pahāya/paṭivirato = 'từ bỏ/tránh xa', đồng bộ an10_b43."
+    },
+    {
+      "seg_id": "an10.217:25.1",
+      "finding_ids": [
+        "R1-06"
+      ],
+      "before": "Người ấy đoạn tận lời nói chia rẽ, từ bỏ lời nói chia rẽ—nghe chuyện ở đây thì không đi kể chỗ kia để chia rẽ những người này, hoặc nghe chuyện ở chỗ kia thì không về kể ở đây để chia rẽ những người kia. Như vậy, người ấy hàn gắn những người đã chia rẽ, hoặc khuyến khích những người đang hòa hợp, ưa thích hòa hợp, vui thích hòa hợp, hân hoan trong sự hòa hợp, nói những lời tạo hòa hợp.",
+      "after": "Người ấy từ bỏ lời nói chia rẽ, tránh xa lời nói chia rẽ—nghe chuyện ở đây thì không đi kể chỗ kia để chia rẽ những người này, hoặc nghe chuyện ở chỗ kia thì không về kể ở đây để chia rẽ những người kia. Như vậy, người ấy hàn gắn những người đã chia rẽ, hoặc khuyến khích những người đang hòa hợp, ưa thích hòa hợp, vui thích hòa hợp, hân hoan trong sự hòa hợp, nói những lời tạo hòa hợp.",
+      "reason": "Hiệu chỉnh cặp pahāya/paṭivirato = 'từ bỏ/tránh xa', đồng bộ an10_b43."
+    },
+    {
+      "seg_id": "an10.217:26.1",
+      "finding_ids": [
+        "R1-06",
+        "R1-09"
+      ],
+      "before": "Đoạn tận lời nói thô ác, từ bỏ lời nói thô ác. Những lời nào không tỳ vết, êm tai, đáng mến, thấm vào lòng người, tao nhã, được nhiều người yêu mến, được nhiều người vừa lòng, người ấy nói những lời như vậy.",
+      "after": "Người ấy từ bỏ lời nói thô ác, tránh xa lời nói thô ác. Những lời nào không tỳ vết, êm tai, đáng mến, thấm vào lòng người, tao nhã, được nhiều người yêu mến, được nhiều người vừa lòng, người ấy nói những lời như vậy.",
+      "reason": "Bổ sung chủ ngữ 'Người ấy' đồng bộ 24.2/25.1/27.1 và hiệu chỉnh cặp pahāya/paṭivirato = 'từ bỏ/tránh xa'."
+    },
+    {
+      "seg_id": "an10.217:27.1",
+      "finding_ids": [
+        "R1-06"
+      ],
+      "before": "Người ấy đoạn tận lời nói phù phiếm, từ bỏ lời nói phù phiếm: nói đúng thời, nói chân thật, nói lợi ích, nói đúng pháp, nói đúng luật; nói những lời đáng ghi nhớ, đúng lúc, có căn cứ, có chừng mực, liên hệ đến lợi ích.",
+      "after": "Người ấy từ bỏ lời nói phù phiếm, tránh xa lời nói phù phiếm: nói đúng thời, nói chân thật, nói lợi ích, nói đúng pháp, nói đúng luật; nói những lời đáng ghi nhớ, đúng lúc, có căn cứ, có chừng mực, liên hệ đến lợi ích.",
+      "reason": "Hiệu chỉnh cặp pahāya/paṭivirato = 'từ bỏ/tránh xa', đồng bộ an10_b43."
+    },
+    {
+      "seg_id": "an10.217:29.2",
+      "finding_ids": [
+        "R1-01"
+      ],
+      "before": "Ở đây, này các Tỷ-kheo, có người không tham lam. Phàm tài sản hay vật dụng nào của người khác, người ấy không thèm muốn mà nghĩ rằng: ‘Ôi, mong sao tài vật của người khác trở thành của mình!’",
+      "after": "Ở đây, này các Tỷ-kheo, có người không tham lam. Phàm tài sản hay vật dụng nào của người khác, người ấy không thèm muốn, không nghĩ rằng: ‘Ôi, mong sao tài vật của người khác trở thành của mình!’",
+      "reason": "Khắc phục triệt để lỗi H tự mâu thuẫn ('không thèm muốn mà nghĩ rằng:') do MS khuyết na/mā trong câu dẫn; phủ định rõ cả hai vế, đối xứng an10.217:12.2 và đồng bộ nghĩa với an10.211:19.1, an10.176:34.2."
+    },
+    {
+      "seg_id": "an10.217:31.2",
+      "finding_ids": [
+        "R1-10"
+      ],
+      "before": "‘Có bố thí, có lễ tế … những vị tự mình với thắng trí chứng ngộ đời này và đời sau rồi tuyên bố.’",
+      "after": "‘Có bố thí, có lễ tế … những vị tự mình chứng ngộ đời này và đời sau bằng thắng trí rồi tuyên bố.’",
+      "reason": "Đồng bộ trật tự cú pháp với an10.216:9.11 và an10.217:14.2."
+    },
+    {
+      "seg_id": "an10.217:34.1",
+      "finding_ids": [
+        "R1-14"
+      ],
+      "before": "Ví như, này các Tỷ-kheo, một viên ngọc xúc xắc chuẩn xác khi được tung lên, dù rơi xuống hướng nào cũng đều nằm vững chắc;",
+      "after": "Ví như, này các Tỷ-kheo, một viên ngọc xúc xắc chuẩn xác khi được tung lên, dù rơi xuống mặt nào cũng đều nằm vững chắc;",
+      "reason": "Đồng bộ an10.217:17.1 theo phán quyết R1-14."
+    },
+    {
+      "seg_id": "an10.218:8.1",
+      "finding_ids": [
+        "R1-16"
+      ],
+      "before": "Và trong đó, này các Tỷ-kheo, có ba loại thành tựu của thân nghiệp, có chủ ý thiện, đưa đến an lạc, có quả báo là an lạc;",
+      "after": "Trong đó, này các Tỷ-kheo, có ba loại thành tựu của thân nghiệp, có chủ ý thiện, đưa đến an lạc, có quả báo là an lạc;",
+      "reason": "Bỏ chữ 'Và' đầu câu vì MS có tiểu từ nhấn mạnh kho (không có liên từ ca), đồng bộ sắc thái với an10.217:19.1."
+    }
+  ],
+  "philological_notes": [
+    "Khóa cấu trúc Bilara 1–1 & chuẩn tiêu đề (an10.216..218; R1-03, R1-18): Đủ 166/166 khóa đúng thứ tự Mahāsaṅgīti (0 thiếu, 0 thừa); :0.1 = 'Tăng Chi Bộ 10' (3/3), :0.2 = '21. Phẩm Thân Do Nghiệp Sinh' (3/3); cả 3 tiêu đề :0.3 thuần Việt không ngoặc đơn. Riêng an10.216:0.3 đổi từ 'Kinh Pháp Môn Quanh Co' -> 'Kinh Lối Trườn Lách' (cần đồng bộ config.py).",
+    "Tách bạch hệ từ vựng saṁsappati / saṁsappajātikā / saṁsappanīya với jimha và uju (an10.216; R1-03, R1-04): saṁsappati = 'trườn lách', saṁsappajātikā = 'loài trườn lách' (thay 'loài trườn bò' vì 4.4/6.4 liệt kê cả cầy mangut, mèo, chuột, cú), saṁsappanīyapariyāya = 'lối trườn lách', dhammapariyāya = 'bài pháp' (đồng cách, không phải hai pháp môn tách rời như HTMC); tách rạch ròi với jimha = 'quanh co' và uju = 'ngay thẳng'.",
+    "Hiệu đính bhūtā bhūtassa upapatti hoti (an10.216:4.5, 6.5, 8.3, 10.3; R1-02): Sửa lặp hai chữ 'một' dễ gây hiểu nhầm sinh sản sang cấu trúc quan hệ xuất xứ–sở hữu 'sự tái sinh của hữu tình xuất phát từ chính điều hữu tình ấy đã trở thành' (đồng bộ mn57_b01, giữ 'hữu tình' cho bhūta để tách khỏi satta); khôi phục đủ 4/4 vị trí (HTMC lược ở TTC 5–6) và giữ dấu phẩy tại 6.5 khớp MS.",
+    "Khắc phục lỗi tự mâu thuẫn & ghi nhận đặc điểm MS khuyết na tại an10.217:29.2 (R1-01): Nguyên bản MS đọc 'anabhijjhātā hoti: ‘aho vata, yaṁ parassa taṁ mamassā’ti', không có từ phủ định na/mā trong câu dẫn (tương tự an10.211:19.1 và an10.176:34.2). Sửa 'không thèm muốn mà nghĩ rằng:' -> 'không thèm muốn, không nghĩ rằng:' để phủ định bao trọn cả ý nghĩ trích dẫn, đối xứng an10.217:12.2 và đồng bộ nghĩa với an10.211:19.1, an10.176:34.2.",
+    "Đồng bộ hệ từ vựng thiện nghiệp đạo với lô sát trước an10_b43 cùng Phẩm 21 (an10.216:7.1, 9.1..9.6, an10.217:20.2..27.1; R1-05, R1-06, R1-09): Chuẩn hóa lajjī = 'biết hổ thẹn' (thay 'biết tàm quý'), pahāya = 'từ bỏ' và paṭivirato = 'tránh xa' trên đủ 14 phân đoạn (khớp an10.211:12.3, 14.1, 212:3.3), đồng thời bổ sung chủ ngữ 'Người ấy' đầu câu an10.217:26.1.",
+    "Khôi phục đủ ý bị lược và đính chính cú pháp HTMC (an10.216:7.2, an10.217:1.2, 13.1, 33.1): Bảo toàn đủ ba nghiệp thân–lời–ý ở 216:7.2; đủ ba thời điểm quả báo (hiện tại, đời kế tiếp, kiếp về sau) ở 217:1.2/18.2/34.4 và 218:1.2/7.2; đủ 5 động từ gồm bajjhantu ('bị trói buộc') ở 217:13.1; dịch đúng sugatiṁ saggaṁ lokaṁ = 'thiện thú, cõi trời'.",
+    "Tinh chỉnh cú pháp & đối xứng nội tại (an10.216:8.2, 10.2, an10.217:5.1, 10.1, 22.1, 31.2, an10.218:8.1; R1-07, R1-08, R1-10, R1-12, R1-16): Đổi 'như' -> ', tức là' giữ 'Sát-đế-ly'; giản lược lặp 'với'/'người nữ' tại 217:5.1 và 22.1 (kèm dấu chấm cuối câu đầu 22.1 khớp MS); sửa 'nói phi chân' -> 'nói không chân thật' đối xứng 27.1; đồng bộ trật tự 'chứng ngộ đời này và đời sau bằng thắng trí' ở 217:31.2; lược chữ 'Và' đầu 218:8.1 phản ánh đúng tiểu từ nhấn mạnh kho.",
+    "Kiểm chứng ví dụ apaṇṇako maṇi và danh mục 7 loài vật (an10.216:4.4, 6.4, an10.217:17.1, 34.1; R1-11, R1-14): Xác nhận 7/7 tên loài đúng thứ tự Pāli MS (rắn, bọ cạp, rết, cầy mangut, mèo, chuột, cú); giữ 'viên ngọc xúc xắc chuẩn xác' theo nghĩa từ điển NCPED (apaṇṇaka về xúc xắc: chuẩn xác, thẳng cạnh, rơi chắc chắn) và tinh chỉnh 'hướng nào' -> 'mặt nào'.",
+    "Ghi nhận dị bản an10.218 & khôi phục tỉnh lược (an10.218:0.3, 6.1, 12.1; R1-15, R1-17): Bản MS Dutiyasañcetanikasutta là bản lược của an10.217 (không chứa đoạn hāyati/vaḍḍhati hay pīti/passaddhi/sukha/samādhi ứng với tiêu đề 'Tổn Giảm và Tăng Trưởng' của HTMC); khôi phục 'hư hỏng và thất bại' ở 218:6.1 khớp 217:16.1; đóng ngoặc kép cong '”' ở 218:12.1 (MS thiếu do …pe… tỉnh lược ví dụ và đoạn kết tương ứng 217:34.1–34.5).",
+    "Hậu kiểm html_tpl.json, cân bằng dấu câu & vệ sinh văn bản (R1-17, R1-18): Xác minh trực tiếp html_tpl.json gốc Bilara gắn thẻ <p>{}</p></article> không có class endsutta cho an10.217:34.6 ('Sattamaṁ.'), khác 216:11.4 và 218:12.2. Đạt cân bằng ngoặc cong 5/5 ngoặc kép đôi và 22/22 ngoặc đơn (diff=0/0 trên cả 3 kinh), 11/11 gạch ngang dài khớp MS, 0 ngoặc thẳng, 0 ngoặc tròn (), 0 en-dash, 0 từ nối AI, 0 lỗi Hiến pháp v1.1.0-LOCKED, chuẩn Unicode NFC 100%."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an10.217:29.2",
+      "update": "Cập nhật từ T2 (R1-01, H): sửa 'không thèm muốn mà nghĩ rằng:' -> 'không thèm muốn, không nghĩ rằng:' để phủ định rõ toàn bộ câu trích dẫn; ghi nhận bản MS khuyết na/mā trong câu dẫn tương tự an10.211:19.1 và an10.176:34.2."
+    },
+    {
+      "seg_id": "an10.216:0.3, 1.1, 2.1, 11.3",
+      "update": "Cập nhật từ T2 (R1-03, M): đổi 0.3 'Kinh Pháp Môn Quanh Co' -> 'Kinh Lối Trườn Lách' (cần đồng bộ config.py) và 1.1/2.1/11.3 -> 'bài pháp về lối trườn lách', tách bạch saṁsappanīya khỏi jimha ('quanh co') và bỏ 'pháp môn'."
+    },
+    {
+      "seg_id": "an10.216:4.5, 6.5, 8.3, 10.3",
+      "update": "Cập nhật từ T2 (R1-02, M): đổi 'từ một hữu tình có sự tái sinh của một hữu tình' -> 'sự tái sinh của hữu tình xuất phát từ chính điều hữu tình ấy đã trở thành' (đồng bộ mn57_b01, giữ dấu phẩy tại 6.5 khớp MS)."
+    },
+    {
+      "seg_id": "an10.216:4.2, 4.3, 6.2, 6.3",
+      "update": "Cập nhật từ T2 (R1-04, L): đổi 'loài trườn bò' -> 'loài trườn lách' đồng bộ với saṁsappati/saṁsappanti và danh sách 7 loài 4.4/6.4."
+    },
+    {
+      "seg_id": "an10.216:7.1, 9.1..9.6, an10.217:20.2, 21.1, 22.1, 24.2..27.1",
+      "update": "Cập nhật từ T2 (R1-05, R1-06, R1-09, L): đổi lajjī -> 'biết hổ thẹn', pahāya/paṭivirato -> 'từ bỏ/tránh xa' (14 phân đoạn, đồng bộ an10_b43), bổ sung chủ ngữ 'Người ấy' tại an10.217:26.1."
+    },
+    {
+      "seg_id": "an10.216:8.2, 10.2; an10.217:5.1, 10.1, 17.1, 22.1, 31.2, 34.1; an10.218:8.1",
+      "update": "Cập nhật từ T2 (R1-07, R1-08, R1-10, R1-12, R1-14, R1-16): đổi 'như' -> ', tức là'; giản lược lặp 'với'/'người nữ' (và dấu chấm 22.1); 'nói phi chân' -> 'nói không chân thật'; 'hướng nào' -> 'mặt nào' (kèm chú thích apaṇṇako maṇi); đồng bộ trật tự 'chứng ngộ đời này và đời sau bằng thắng trí' ở 217:31.2; lược 'Và' đầu 218:8.1."
+    },
+    {
+      "seg_id": "an10.216:4.4, 6.4; an10.218:6.1, 12.1; an10.216..218:0.1; an10.217:34.6",
+      "update": "Xác nhận giữ nguyên (R1-11, R1-13, R1-15, R1-17, R1-18): 7/7 loài vật chuẩn xác, sañcetanika = 'có chủ ý', khôi phục 218:6.1, đóng ngoặc kép 218:12.1, khóa cứng :0.1 = 'Tăng Chi Bộ 10', và xác minh html_tpl.json gốc Bilara cho an10.217:34.6."
+    }
+  ],
+  "quote_balance_final": {
+    "straight_double": 0,
+    "straight_single": 0,
+    "parens_open": 0,
+    "parens_close": 0,
+    "curly_double_open": 5,
+    "curly_double_close": 5,
+    "curly_single_open": 22,
+    "curly_single_close": 22,
+    "em_dash": 11,
+    "pali_em_dash": 11,
+    "en_dash": 0,
+    "ascii_ellipsis": 0,
+    "per_sutta": {
+      "an10.216": "dbl=3/3, sgl=6/6, pali_dbl=3/3, em=10/10",
+      "an10.217": "dbl=1/1, sgl=16/16, pali_dbl=1/1, em=1/1",
+      "an10.218": "dbl=1/1, sgl=0/0, pali_dbl=1/0, em=0/0"
+    }
+  },
+  "gate2_status": "PASS",
+  "gate2_report": {
+    "batch_id": "an10_b44",
+    "gate": 2,
+    "target_file": "g:\\My Drive\\Phật pháp\\Lời Phật thuyết\\Dich_Chuan_Pali_Viet\\batches\\an10_b44\\an10_b44_final.json",
+    "segment_count": 166,
+    "sha256": "a9848697d2029d9a6f96d119a2110c283863a8c47edf57ac642fe58ec5e461fb",
+    "passed": true,
+    "hard_error_count": 0,
+    "warning_count": 0,
+    "hard_errors": [],
+    "warnings": []
+  }
+}

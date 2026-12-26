@@ -1,0 +1,315 @@
+{
+  "batch_id": "an4_b10",
+  "phase": "phase5_05",
+  "sutta_range": "an4.50–an4.53",
+  "sutta_titles": [
+    "an4.50: Kinh Tùy Phiền Não (Upakkilesasutta)",
+    "an4.51: Kinh Nguồn Phước Thứ Nhất (Paṭhamapuññābhisandasutta)",
+    "an4.52: Kinh Nguồn Phước Thứ Hai (Dutiyapuññābhisandasutta)",
+    "an4.53: Kinh Sống Chung Thứ Nhất (Paṭhamasaṁvāsasutta)"
+  ],
+  "segment_count": 162,
+  "final_sha256": "fa35dee078ed6a30782c06c45d6514152ac14675d3e81c415476d0fcbd28fa89",
+  "r1_summary": {
+    "total_findings": 14,
+    "by_severity": {
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 4,
+      "INFO": 10
+    },
+    "critical_focus": "0 lỗi HIGH, 0 lỗi MEDIUM; 4 tinh chỉnh LOW gồm đồng bộ cụm song hành ‘vadaññū vītamaccharo’ ở an4.53:9.2 (R1_01), nối dấu phẩy tránh câu cụt ‘Mà chỉ được tính là…’ ở an4.51:5.1 và 6.2 (R1_02, R1_03), và bỏ từ đệm ‘vững vàng’ ở an4.52:5.2 (R1_04); cùng 10 ghi nhận INFO (tinh chỉnh sắc thái từ vựng kệ an4.50:9.1, 10.4, 11.3, 11.6, đối chiếu chéo kệ Uddāna an4.41–an4.50, kiểm tra TM an4.52:2.2 và xác nhận các dị bản/ký hiệu MS)."
+  },
+  "t2_summary": {
+    "verdict_counts": {
+      "ACCEPTED": 12,
+      "MODIFIED": 1,
+      "REJECTED": 1
+    },
+    "edited_segments_count": 8,
+    "edited_segments": [
+      "an4.50:9.1",
+      "an4.50:10.4",
+      "an4.50:11.3",
+      "an4.50:11.6",
+      "an4.51:5.1",
+      "an4.51:6.2",
+      "an4.52:5.2",
+      "an4.53:9.2"
+    ],
+    "quote_balance": {
+      "double": "4/4",
+      "single": "6/6",
+      "nesting_errors": 0,
+      "by_sutta": {
+        "an4.50": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.51": {
+          "double": "1/1",
+          "single": "3/3"
+        },
+        "an4.52": {
+          "double": "1/1",
+          "single": "3/3"
+        },
+        "an4.53": {
+          "double": "1/1",
+          "single": "0/0"
+        }
+      }
+    },
+    "hygiene_clean": true,
+    "em_dash_balance": "0/0",
+    "em_dash_note": "Không có dấu gạch ngang dài (—) trong cả Pāli MS và bản Việt.",
+    "ms_variants_locked": [
+      "Rohitassavagga",
+      "Upakkilesasutta",
+      "Rāhu",
+      "Visākha",
+      "Puññābhisandavagga",
+      "Paṭhamapuññābhisandasutta",
+      "Dutiyapuññābhisandasutta",
+      "Paṭhamasaṁvāsasutta",
+      "Madhurā",
+      "Verañjā"
+    ]
+  },
+  "known_gate_false_positives": [],
+  "adjudications": [
+    {
+      "id": "an4_b10_R1_01",
+      "seg_id": "an4.53:9.2",
+      "severity": "LOW",
+      "category": "consistency_and_nuance",
+      "verdict": "ACCEPTED",
+      "reason": "Đồng bộ cụm song hành ‘vadaññū vītamaccharo’ tại an4.53:9.2 thành ‘hào phóng, xa lìa sự xan tham;’ cho nhất quán tuyệt đối với an4.53:8.4 (‘vadaññū vītamaccharā;’), an4.53:10.1 (‘vadaññū’ = hào phóng), văn xuôi an4.53:4.3, 5.2, 6.2, 6.3 (‘vigatamalamaccherena’ = xa lìa cấu uế xan tham) và định hướng đồng bộ sang lô an4_b11. Khắc phục tiền lệ lẻ trong canonical_tm.json (‘Rộng lượng, dứt bỏn xẻn;’) và phản ánh đúng sắc thái ‘vīta’ (đã xa lìa).",
+      "applied_segs": [
+        "an4.53:9.2"
+      ],
+      "final_text": "hào phóng, xa lìa sự xan tham;"
+    },
+    {
+      "id": "an4_b10_R1_02",
+      "seg_id": "an4.51:5.1",
+      "severity": "LOW",
+      "category": "punctuation_and_syntax",
+      "verdict": "ACCEPTED",
+      "reason": "Nối lại mệnh đề bằng dấu phẩy ngoài ngoặc đơn đóng (‘lợi ích và an lạc’, mà chỉ được tính là…’) để xóa lỗi câu cụt bắt đầu bằng ‘Mà’ do ảnh hưởng dấu chấm MS (‘. Atha kho’), đồng bộ hoàn toàn với an4.51:6.1.",
+      "applied_segs": [
+        "an4.51:5.1"
+      ],
+      "final_text": "Này các Tỷ-kheo, đối với vị Thánh đệ tử thành tựu bốn nguồn phước, nguồn thiện này, không dễ gì đo lường được phước đức mà nói rằng: ‘Chừng ấy là nguồn phước, nguồn thiện nuôi dưỡng an lạc, thuộc thiên giới, trổ quả an lạc, đưa đến cõi trời, dẫn đến điều khả lạc, khả ái, khả ý, lợi ích và an lạc’, mà chỉ được tính là một khối phước đức to lớn, không thể đếm được, không thể lường được."
+    },
+    {
+      "id": "an4_b10_R1_03",
+      "seg_id": "an4.51:6.2",
+      "severity": "LOW",
+      "category": "punctuation_and_syntax",
+      "verdict": "ACCEPTED",
+      "reason": "Đồng bộ cách nối câu ‘lợi ích và an lạc’, mà chỉ được tính là…’ với an4.51:5.1 và an4.51:6.1, loại bỏ câu cụt bắt đầu bằng ‘Mà’.",
+      "applied_segs": [
+        "an4.51:6.2"
+      ],
+      "final_text": "cũng vậy, này các Tỷ-kheo, đối với vị Thánh đệ tử thành tựu bốn nguồn phước, nguồn thiện này, không dễ gì đo lường được phước đức mà nói rằng: ‘Chừng ấy là nguồn phước, nguồn thiện nuôi dưỡng an lạc, thuộc thiên giới, trổ quả an lạc, đưa đến cõi trời, dẫn đến điều khả lạc, khả ái, khả ý, lợi ích và an lạc’, mà chỉ được tính là một khối phước đức to lớn, không thể đếm được, không thể lường được."
+    },
+    {
+      "id": "an4_b10_R1_04",
+      "seg_id": "an4.52:5.2",
+      "severity": "LOW",
+      "category": "minor_addition",
+      "verdict": "ACCEPTED",
+      "reason": "Loại bỏ từ đệm trùng nghĩa ‘vững vàng’ không có trong nguyên bản Pāli (‘acalā suppatiṭṭhitā;’ chỉ có 2 tính từ), gọt về đúng ‘bất động, khéo an trú;’. Dù canonical_tm.json có 1 tiền lệ lẻ kèm ‘vững vàng’, bản T2 ưu tiên tuân thủ quy tắc bám sát nguyên bản Pāli và đồng nhất HTMC.",
+      "applied_segs": [
+        "an4.52:5.2"
+      ],
+      "final_text": "bất động, khéo an trú;"
+    },
+    {
+      "id": "an4_b10_R1_05",
+      "seg_id": "an4.50:9.1",
+      "severity": "INFO",
+      "category": "lexical_nuance",
+      "verdict": "ACCEPTED",
+      "reason": "Chỉnh ‘bủa vây’ thành ‘quấy nhiễu’ cho sát từ nguyên ‘parikkiṭṭha’ (pari + √kṛṣ: bị lôi kéo, quấy nhiễu, bức bách), đồng thời tránh trùng ẩn dụ bao phủ của ‘nivutā’ (9.3) và ‘onaddhā’ (12.1) cũng như giữ nguyên nhịp 6 chữ của câu kệ.",
+      "applied_segs": [
+        "an4.50:9.1"
+      ],
+      "final_text": "Bị tham và sân quấy nhiễu,"
+    },
+    {
+      "id": "an4_b10_R1_06",
+      "seg_id": "an4.50:10.4",
+      "severity": "INFO",
+      "category": "lexical_nuance",
+      "verdict": "ACCEPTED",
+      "reason": "Chỉnh ‘ngu si’ thành ‘vô trí’ để sát gốc ‘aviddasū’ (a-viddasu: không hiểu biết, thiếu trí tuệ) và phân biệt rõ với ‘avijjā’ (vô minh ở 9.3) hay ‘bāla’ (kẻ ngu).",
+      "applied_segs": [
+        "an4.50:10.4"
+      ],
+      "final_text": "những kẻ vô trí ấy vẫn chấp nhận;"
+    },
+    {
+      "id": "an4_b10_R1_07",
+      "seg_id": "an4.50:11.3",
+      "severity": "INFO",
+      "category": "style_passive_calque",
+      "verdict": "MODIFIED",
+      "reason": "Đổi ‘bởi những tùy phiền não ấy,’ sang ‘do những tùy phiền não ấy,’ tại an4.50:11.3 để tránh dịch cứng cấu trúc bị động trước động từ chủ động ở 11.5; giữ nguyên an4.50:11.1–11.2 nhằm bảo toàn công thức ‘bởi Đức Phật, thân tộc của Mặt Trời;’ đã có trong canonical_tm.json và tự nhiên trong ngữ cảnh bị động ‘được nói ra’.",
+      "applied_segs": [
+        "an4.50:11.3"
+      ],
+      "final_text": "do những tùy phiền não ấy,"
+    },
+    {
+      "id": "an4_b10_R1_08",
+      "seg_id": "an4.50:11.6",
+      "severity": "INFO",
+      "category": "lexical_nuance",
+      "verdict": "ACCEPTED",
+      "reason": "Đổi ‘như dã thú.’ thành ‘như muông thú.’ (cùng 8 chữ) để phản ánh sát nghĩa ‘magā’ (= migā: thú rừng, muông thú, hươu nai) mà không gợi sắc thái thú dữ như ‘dã thú’ (vāḷamiga).",
+      "applied_segs": [
+        "an4.50:11.6"
+      ],
+      "final_text": "bất tịnh, đầy bụi bặm, như muông thú."
+    },
+    {
+      "id": "an4_b10_R1_09",
+      "seg_id": "an4.50:12.2",
+      "severity": "INFO",
+      "category": "readability_note",
+      "verdict": "ACCEPTED",
+      "reason": "Giữ chính văn sát nguyên bản Pāli ‘làm nô lệ cho ái, còn dây dẫn dắt;’, không tự ý chêm từ chú giải ngoài chánh văn; ghi chú nghĩa thuật ngữ ‘netti’ trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "làm nô lệ cho ái, còn dây dẫn dắt;"
+    },
+    {
+      "id": "an4_b10_R1_10",
+      "seg_id": "an4.50:13.1",
+      "severity": "INFO",
+      "category": "cross_batch_uddana_check",
+      "verdict": "ACCEPTED",
+      "reason": "Đã đối chiếu chéo trọn 10 tiêu đề H1 từ an4.41 đến an4.50 trong config.py, an4_b08_final.json và an4_b09_final.json: khớp hoàn toàn (Tu Tập Định, [Trả Lời] Câu Hỏi, hai kinh [Trọng] Phẫn Nộ, hai kinh Rohitassa, Rất Xa Nhau, Visākha, Điên Đảo, Tùy Phiền Não). Cách rút gọn ‘Câu Hỏi’ và ‘hai kinh Phẫn Nộ’ phản ánh trung thực nguyên bản Pāli ‘pañhā’ và ‘dve kodhā’.",
+      "applied_segs": [],
+      "final_text": "Tu Tập Định, Câu Hỏi, hai kinh Phẫn Nộ,"
+    },
+    {
+      "id": "an4_b10_R1_11",
+      "seg_id": "an4.51:6.1",
+      "severity": "INFO",
+      "category": "lexical_nuance",
+      "verdict": "ACCEPTED",
+      "reason": "Giữ nguyên ‘thùng nước’ (4 cấp số: đơn vị, trăm, ngàn, trăm ngàn đều chính xác tuyệt đối) và ghi chú đơn vị đo cổ ‘āḷhaka’ trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "Ví như, này các Tỷ-kheo, trong biển lớn, không dễ gì đo lường được lượng nước mà nói rằng: ‘Có chừng ấy thùng nước, hay có chừng ấy trăm thùng nước, hay có chừng ấy ngàn thùng nước, hay có chừng ấy trăm ngàn thùng nước’, mà chỉ được tính là một khối nước to lớn, không thể đếm được, không thể lường được;"
+    },
+    {
+      "id": "an4_b10_R1_12",
+      "seg_id": "an4.52:2.2",
+      "severity": "INFO",
+      "category": "terminology_consistency",
+      "verdict": "REJECTED",
+      "reason": "Từ chối gợi ý đổi đồng nhất sang ‘Pháp’ vì câu an4.52:2.2 (‘Chánh pháp được Thế Tôn khéo thuyết giảng…’) là công thức tùy niệm Pháp đã khóa nguyên văn trong canonical_tm.json. Sự phối hợp ‘Pháp’ (2.1) và ‘Chánh pháp’ (2.2, 7.2; an4.53:10.2, 12.1) tự nhiên và trang nghiêm theo chuẩn Nikāya Việt ngữ.",
+      "applied_segs": [],
+      "final_text": "‘Chánh pháp được Thế Tôn khéo thuyết giảng, thiết thực hiện tại, không bị giới hạn bởi thời gian, đến để mà thấy, có khả năng hướng thượng, được người trí tự mình giác hiểu.’"
+    },
+    {
+      "id": "an4_b10_R1_13",
+      "seg_id": "an4.53:1.3",
+      "severity": "INFO",
+      "category": "source_edition_marker",
+      "verdict": "ACCEPTED",
+      "reason": "Giữ nguyên câu dịch bám sát nguyên bản Mahāsaṅgīti ‘aññatarasmiṁ rukkhamūle (…) nisīdi.’, không chêm cụm ‘trên chỗ đã được sửa soạn’ của dị bản HTMC; ghi chú ký hiệu ‘(…)’ trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "Rồi Thế Tôn rời khỏi con đường và ngồi xuống dưới một gốc cây."
+    },
+    {
+      "id": "an4_b10_R1_14",
+      "seg_id": "an4.53:2.3",
+      "severity": "INFO",
+      "category": "lexical_nuance",
+      "verdict": "ACCEPTED",
+      "reason": "Giữ nhất quán ‘đê tiện nam / đê tiện nữ’ xuyên suốt an4.53 (văn xuôi và kệ), đồng thời ghi chú nghĩa gốc danh từ ‘xác chết / tử thi’ của ‘chava’ đối lập với ‘deva/devī’ trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "Đê tiện nam sống chung với đê tiện nữ,"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "an4.50:0.3, 1.1–8.3",
+      "term": "Upakkilesasutta / upakkilesa / Rāhu / eke / surā–meraya",
+      "note": "Chuẩn hóa tiêu đề khóa config.py ‘Kinh Tùy Phiền Não’ và đồng bộ ‘upakkilesa’ = ‘tùy phiền não’ xuyên suốt (khớp tiền lệ canonical_tm.json). Bảo toàn dấu phụ Pāli MS ‘Rāhu’ (chúa loài A-tu-la), khôi phục toàn bộ mệnh đề bị HTMC lược dấu ‘…’ (1.3–4.1, 5.4–8.2), phục hồi ‘eke’ (‘một số’) và ‘santi’ (‘có một số’), chỉnh đúng thứ tự Pāli ‘surā → meraya’ (‘rượu nấu, rượu men’)."
+    },
+    {
+      "seg_id": "an4.50:9.1–12.4",
+      "term": "parikkiṭṭhā / piyarūpa / aviddasū / yehi upakkilesehi / asuddhā sarajā magā / sanettikā",
+      "note": "Sửa lỗi dịch nặng của HTMC ở 11.6 (‘Ánh sáng bụi ô nhiễm’ → ‘bất tịnh, đầy bụi bặm, như muông thú.’, đổi ‘dã thú’ → ‘muông thú’ sát nghĩa ‘magā/migā’ theo R1_08), sửa lỗi đánh máy ‘cháy sang’ (11.5), mở rộng ‘piyarūpa’ (‘sắc đẹp’ → ‘những gì khả ái’, 9.4), đúng thứ tự ‘bạc lẫn vàng’ (10.3), chỉnh ‘parikkiṭṭhā’ → ‘quấy nhiễu’ (R1_05), ‘aviddasū’ → ‘vô trí’ (R1_06), ‘bởi’ → ‘do’ ở 11.3 (R1_07), giữ ‘buddhenādiccabandhunā’ theo TM tại 11.2 và giải thích ‘netti’ (dây dẫn dắt hữu/tái sinh) cho ‘sanettikā’ ở 12.2 (R1_09)."
+    },
+    {
+      "seg_id": "an4.50:12.5–13.5",
+      "term": "Dasamaṁ / Rohitassavaggo pañcamo / Tassuddānaṁ / Visākha / Paṭhamo paṇṇāsako samatto",
+      "note": "Khôi phục trọn bộ dòng kết kinh, kệ tóm tắt Phẩm 5 (bị HTMC bỏ sót hoàn toàn) và dòng kết 50 kinh đầu tiên theo MS. Đã đối chiếu chéo 10/10 tiêu đề H1 từ an4.41 đến an4.50 trong config.py, an4_b08_final.json và an4_b09_final.json (R1_10); ‘pañhā’ và ‘dve kodhā’ là cách rút gọn tự nhiên theo niêm luật kệ Pāli của ‘Pañhabyākaraṇa’ và ‘Kodhagaru’. Giữ dấu phụ MS ‘Visākha’ và phân biệt ‘Tassuddānaṁ’ (kệ tóm tắt phẩm) với ‘udāna’ (lời cảm hứng)."
+    },
+    {
+      "seg_id": "an4.51:0.2–0.3, 1.1–4.2",
+      "term": "Puññābhisandavagga / Paṭhamapuññābhisandasutta / Sāvatthī / sukhassāhārā / gilānappaccayabhesajjaparikkhāra",
+      "note": "Áp dụng tên phẩm và tiêu đề khóa config.py (‘6. Phẩm Nguồn Phước’, ‘Kinh Nguồn Phước Thứ Nhất’), sửa phương ngữ ‘Sanh’, địa danh quen thuộc ‘Xá-vệ’ theo Hiến pháp v1.1.0-LOCKED. Khôi phục từ hô gọi ‘Này các Tỷ-kheo’ bị thiếu ở 1.2, mở rộng đầy đủ 2.1–4.1 bị HTMC lược, bổ sung ‘parikkhāra’ (‘và vật dụng’) ở 4.1 và hiệu đính ‘kantāya’ (‘khả ái’), ‘hitāya’ (‘lợi ích’), ‘sukhassāhārā’ (‘nuôi dưỡng an lạc’)."
+    },
+    {
+      "seg_id": "an4.51:5.1–8.5",
+      "term": "na sukaraṁ … atha kho / udakāḷhaka / bahubheravaṁ / najjo yathā / vatthadaṁ",
+      "note": "Nối lại mệnh đề bằng dấu phẩy ngoài ngoặc đơn đóng (‘lợi ích và an lạc’, mà chỉ được tính là…’) ở an4.51:5.1 và 6.2 cho đồng bộ với 6.1 và đúng ngữ pháp tiếng Việt (R1_02, R1_03). Bảo toàn 4 cấp số đo lường ở 6.1 (ghi chú đơn vị đong dung tích cổ ‘āḷhaka’ ≈ đấu/hộc quy đổi ước lệ ‘thùng nước’, R1_11). Bám sát MS tại 7.2–7.4 (lược 2 dòng ‘cá’ không có trong MS, sửa ‘sóng lớn’ → ‘dòng sông được đông đảo người đời lui tới’), sửa lỗi mã hóa ‘Ð’ (U+00D0) và khôi phục dòng kết ‘Thứ nhất.’ (8.5)."
+    },
+    {
+      "seg_id": "an4.52:0.3, 1.3–4.1",
+      "term": "aveccappasāda / anuttaro purisadammasārathi / svākkhāto dhammo / dakkhiṇeyyo / bhujissehi",
+      "note": "Đồng bộ trọn bộ ba công thức niệm Tam Bảo theo canonical_tm.json: giữ ‘Đức Phật’ đúng chỗ gốc ‘buddhe’ (1.3), cặp ‘Vô Thượng Điều Ngự Trượng Phu’ (1.4), giữ nguyên công thức ‘Chánh pháp được Thế Tôn khéo thuyết giảng…’ (2.2, R1_12) và khôi phục phẩm tính thứ ba ‘dakkhiṇeyyo’ (‘đáng được cúng dường’) bị HTMC bỏ sót ở 3.2. Hiệu đính ‘bhujissehi’ (‘đem lại tự do’) và ‘samādhisaṁvattanikehi’ (‘đưa đến định’) ở 4.1."
+    },
+    {
+      "seg_id": "an4.52:5.1–7.5",
+      "term": "acalā suppatiṭṭhitā / kalyāṇaṁ / dhammadassanaṁ / anuyuñjetha",
+      "note": "Gọt an4.52:5.2 từ ‘bất động, vững vàng, khéo an trú;’ xuống ‘bất động, khéo an trú;’ (R1_04) để bám sát 2 tính từ Pāli MS và bỏ từ đệm dôi dù TM có 1 tiền lệ lẻ. Sửa lỗi thêm từ ‘tin’ của HTMC ở 5.3, sửa ‘thắng pháp’ → ‘sự thấy Chánh pháp’ (7.2), sửa ‘chú tâm niệm’ → ‘chuyên tâm thực hành’ (7.3), sửa mã ‘Ð’ (6.4) và khôi phục ‘Thứ hai.’ (7.5)."
+    },
+    {
+      "seg_id": "an4.53:0.3, 1.1–1.5, 2.3–6.5",
+      "term": "Paṭhamasaṁvāsasutta / Madhurā–Verañjā / (…) / chavo–chavā / akkosikaparibhāsikā",
+      "note": "Giữ tiêu đề khóa ‘Kinh Sống Chung Thứ Nhất’ và dấu phụ MS ‘Madhurā’, ‘Verañjā’ (1.1–1.2). Tuân thủ ký hiệu ‘(…)’ của MS trước ‘nisīdi’ ở 1.3, không chêm cụm ‘trên chỗ đã được sửa soạn’ từ dị bản HTMC (R1_13). Thống nhất ‘nam gia chủ và nữ gia chủ’ (1.2–1.5), sửa lỗi chính tả HTMC ‘sống chúng’ → ‘sống chung’ (2.4–2.5), khôi phục mệnh đề cuối ‘akkosikaparibhāsikā samaṇabrāhmaṇānaṁ’ bị HTMC bỏ sót ở 3.3, đồng bộ dấu ‘…’ ứng ‘…pe…’ ở 5.3, 6.2, 6.3 và ghi chú nghĩa gốc danh từ ‘xác chết / tử thi’ của ‘chava’ tương phản với ‘deva/devī’ (R1_14)."
+    },
+    {
+      "seg_id": "an4.53:7.1–12.5",
+      "term": "vadaññū vītamaccharā / vītamaccharo / atthāsaṁ pacurā / samasīlabbatā",
+      "note": "Đồng bộ cụm song hành ‘vadaññū vītamaccharo’ ở an4.53:9.2 thành ‘hào phóng, xa lìa sự xan tham;’ (R1_01), khớp tuyệt đối an4.53:8.4, 10.1, văn xuôi ‘vigatamalamaccherena’ và định hướng đồng bộ sang lô an4_b11 (thay vì giữ tiền lệ lẻ ‘Rộng lượng, dứt bỏn xẻn;’ trong TM). Dịch sát ‘atthāsaṁ pacurā honti’ (11.1), loại bỏ dòng lặp ‘Cả hai giới hạnh lành’ HTMC chèn thêm ngoài MS ở 12.2, sửa mã ‘Ð’ và khôi phục ‘Thứ ba.’ (12.5)."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an4.50:9.1",
+      "update": "Đổi ‘bủa vây,’ → ‘quấy nhiễu,’ sát từ nguyên ‘parikkiṭṭhā’ (an4_b10_R1_05 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.50:10.4",
+      "update": "Đổi ‘ngu si’ → ‘vô trí’ sát gốc ‘aviddasū’ (an4_b10_R1_06 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.50:11.3",
+      "update": "Đổi ‘bởi những tùy phiền não ấy,’ → ‘do những tùy phiền não ấy,’; giữ nguyên 11.1–11.2 theo TM (an4_b10_R1_07 MODIFIED)."
+    },
+    {
+      "seg_id": "an4.50:11.6",
+      "update": "Đổi ‘như dã thú.’ → ‘như muông thú.’ sát nghĩa ‘magā’ (an4_b10_R1_08 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.51:5.1; an4.51:6.2",
+      "update": "Nối câu bằng dấu phẩy ngoài ngoặc đơn đóng (‘lợi ích và an lạc’, mà chỉ được tính là…’) đồng bộ an4.51:6.1 (an4_b10_R1_02, an4_b10_R1_03 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.52:5.2",
+      "update": "Bỏ từ đệm ‘vững vàng’, gọt còn ‘bất động, khéo an trú;’ sát 2 tính từ MS ‘acalā suppatiṭṭhitā;’ (an4_b10_R1_04 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.53:9.2",
+      "update": "Đồng bộ ‘rộng lượng, dứt bỏn xẻn;’ → ‘hào phóng, xa lìa sự xan tham;’ khớp an4.53:8.4, 10.1 và lô an4_b11 (an4_b10_R1_01 ACCEPTED)."
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+{
+  "batch_id": "mn71_b01",
+  "summary": {
+    "total_findings": 13,
+    "accepted": 9,
+    "modified": 2,
+    "rejected": 2,
+    "t2_extra_refinements": 0,
+    "gate1_warnings_total": 0,
+    "gate1_warnings_false_positive": 0,
+    "gate2_hard_errors": 0,
+    "gate2_warnings": 0,
+    "philological_notes_count": 9,
+    "segments_total": 46,
+    "segments_modified": 10,
+    "final_sha256": "885308dd11b2304f11f5e01751b7a7bb60dd40bde6be0046096b34e58b42eea2",
+    "final_sha256_short12": "885308dd11b2",
+    "modified_segment_ids": [
+      "mn71:3.1",
+      "mn71:5.4",
+      "mn71:6.1",
+      "mn71:6.2",
+      "mn71:8.1",
+      "mn71:10.1",
+      "mn71:12.2",
+      "mn71:14.2",
+      "mn71:15.1",
+      "mn71:15.2"
+    ],
+    "cross_sutta_sync_recommendations": [
+      "Đề xuất đồng bộ công thức ‘dhammassa cānudhammaṁ byākaronti ... sahadhammiko vādānuvādo gārayhaṁ ṭhānaṁ āgacchati’ giữa mn71:5.4, 6.1, 6.2, 10.1 (‘giải thích điều phù hợp với pháp, và không có một lời phản biện, luận nạn đúng pháp nào’) và mn55:3.3 (‘giải thích thuận theo pháp, và không có một lập luận, lời truy vấn đúng pháp nào’).",
+      "Đề xuất rà soát thống nhất cụm ‘nivāsetvā pattacīvaramādāya’ toàn kho Trung Bộ: mn71:3.1 và mn13:2.1, 5.2 dùng ‘mặc nội y, mang theo bát và y / y và bát’, trong khi mn5:31.5, mn12:3.1, mn18:2.1 còn dùng ‘đắp y, mang y bát’.",
+      "Ghi nhận nhan đề đăng ký tại config.py cho mn71 (‘Kinh Dạy Vacchagotta Về Tam Minh’) song hành với mn72 (‘Kinh Dạy Vacchagotta Về Lửa’); chỉ đổi sang ‘Kinh Vaccha(gotta) Về Tam Minh’ nếu dự án quyết định chuẩn hóa đồng loạt cả bảng mục lục và tên tệp."
+    ],
+    "quote_balance": {
+      "double_curly": "16/16",
+      "single_curly": "5/5",
+      "parens": "0/0",
+      "dq_diff": 0,
+      "dq_min_depth": 0,
+      "dq_end_depth": 0,
+      "sq_diff": 0,
+      "sq_min_depth": 0,
+      "sq_end_depth": 0,
+      "paren_diff": 0,
+      "paren_min_depth": 0,
+      "paren_end_depth": 0,
+      "straight_quotes": 0,
+      "nesting_errors": 0,
+      "comma_inside_quote": 0,
+      "comma_outside_quote": 4,
+      "em_dash_vi": 1,
+      "em_dash_pali": 2,
+      "ascii_ellipsis": 0,
+      "u00d0": 0,
+      "non_nfc": 0,
+      "hidden_chars": 0,
+      "double_spaces": 0,
+      "bad_dialect": 0,
+      "html": 0
+    }
+  },
+  "gate1_warning_resolutions": [],
+  "adjudications": [
+    {
+      "finding_id": "R1-01",
+      "seg_id": "mn71:0.2",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "addition_title",
+      "issue": "Nguyên bản Pāli là 'Tevijjavacchasutta' (Kinh Vacchagotta về Tam minh); bản dịch thêm động từ 'Dạy' không có trong nhan đề gốc và mở rộng 'Vaccha' thành 'Vacchagotta'.",
+      "pali_evidence": "mn71:0.2: Tevijjavacchasutta",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ thay đổi (giữ nguyên nhan đề T1) để bảo toàn đồng bộ mục lục dự án: `config.py` và `translation_state.json` đã khóa tên ‘Kinh Dạy Vacchagotta Về Tam Minh’ cho mn71 song hành trực tiếp với mn72 (‘Kinh Dạy Vacchagotta Về Lửa’); ‘Vacchagotta’ là tên đầy đủ của chính nhân vật (‘vacchagotto paribbājako’, hô cách rút gọn ‘vaccha’). Ngay chính R1 cũng nêu có thể giữ nguyên nếu ưu tiên nhận diện quen thuộc; ghi nhận sát nghĩa gốc Pāli (‘Kinh Vaccha về Tam minh’) trong philological_notes và đề xuất đồng bộ liên kinh nếu sau này đổi toàn bộ mục lục.",
+      "before": "Kinh Dạy Vacchagotta Về Tam Minh",
+      "after": "Kinh Dạy Vacchagotta Về Tam Minh"
+    },
+    {
+      "finding_id": "R1-02",
+      "seg_id": "mn71:3.1",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "lexical_repetition",
+      "issue": "Cụm 'nivāsetvā pattacīvaramādāya' được dịch là 'đắp y, mang theo bát và y' lặp từ 'y' và chưa tách bạch 'nivāsetvā' (mặc nội y / hạ y) với 'cīvara' (mang theo thượng y / y ngoài).",
+      "pali_evidence": "mn71:3.1: Atha kho bhagavā pubbaṇhasamayaṁ nivāsetvā pattacīvaramādāya vesāliṁ piṇḍāya pāvisi.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Trong Pāli Luật tạng và Nikāya, ‘nivāsetvā’ (√ni+vas) chỉ hành động mặc nội y/hạ y (antaravāsaka), tách bạch với ‘pattacīvaramādāya’ (cầm bát và thượng y/y ngoài); cụm TM ‘đắp y, mang theo bát và y’ vừa lặp từ ‘y’ vừa mờ ranh giới hai hành động. Chuyển sang ‘mặc nội y, mang theo bát và y’ đồng bộ với chuẩn đã dùng tại mn13:2.1 và mn13:5.2 đồng thời giữ đúng trật tự Pāli ‘bát và y’.",
+      "before": "Rồi vào buổi sáng, Thế Tôn đắp y, mang theo bát và y, đi vào Tỳ-xá-ly để khất thực.",
+      "after": "Rồi vào buổi sáng, Thế Tôn mặc nội y, mang theo bát và y, đi vào Tỳ-xá-ly để khất thực."
+    },
+    {
+      "finding_id": "R1-03",
+      "seg_id": "mn71:5.4",
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "grammar_genitive",
+      "issue": "Trong 'dhammassa cānudhammaṁ byākaronti', 'dhammassa' là sở hữu cách số ít do 'anudhammaṁ' chi phối (liên từ 'ca' nối mệnh đề chứ không phải hai tân ngữ đẳng lập 'dhammañ ca anudhammañ ca'). Dịch 'giải thích đúng pháp và tùy pháp' dễ gây hiểu nhầm thành hai đối tượng song song và hơi cứng nghĩa.",
+      "pali_evidence": "mn71:5.4: na ca bhagavantaṁ abhūtena abbhācikkhanti, dhammassa cānudhammaṁ byākaronti, na ca koci sahadhammiko vādānuvādo gārayhaṁ ṭhānaṁ āgacchatī”ti?",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Phân tích sandhi ‘cānudhammaṁ’ = ‘ca’ + ‘anudhammaṁ’, trong đó ‘ca’ là liên từ nối mệnh đề ngang hàng với ‘na ca ... abbhācikkhanti’ và ‘na ca koci ... āgacchati’, còn ‘dhammassa’ là sở hữu cách số ít phụ thuộc tân ngữ ‘anudhammaṁ’ (‘điều phù hợp/tương ưng với pháp’). Đổi sang ‘giải thích điều phù hợp với pháp’ khắc phục triệt để lỗi biến thành hai tân ngữ đẳng lập ‘pháp và tùy pháp’, đồng thời tránh lặp từ ‘đúng’ trong chuỗi ‘nói đúng ... đúng pháp’.",
+      "before": "Bạch Thế Tôn, những ai nói như vậy: ‘Sa-môn Gotama là bậc nhất thiết trí, bậc nhất thiết kiến, tự nhận có tri kiến trọn vẹn không dư sót: khi Ta đi, khi Ta đứng, khi Ta ngủ và khi Ta thức, tri kiến luôn luôn và liên tục hiện diện nơi Ta’, bạch Thế Tôn, phải chăng những vị ấy nói đúng điều Thế Tôn đã nói, không vu khống Thế Tôn bằng điều không thật, giải thích đúng pháp và tùy pháp, và không có một lời chất vấn, phản biện đúng pháp nào dẫn đến chỗ đáng bị quở trách?”",
+      "after": "Bạch Thế Tôn, những ai nói như vậy: ‘Sa-môn Gotama là bậc nhất thiết trí, bậc nhất thiết kiến, tự nhận có tri kiến trọn vẹn không dư sót: khi Ta đi, khi Ta đứng, khi Ta ngủ và khi Ta thức, tri kiến luôn luôn và liên tục hiện diện nơi Ta’, bạch Thế Tôn, phải chăng những vị ấy nói đúng điều Thế Tôn đã nói, không vu khống Thế Tôn bằng điều không thật, giải thích điều phù hợp với pháp, và không có một lời phản biện, luận nạn đúng pháp nào dẫn đến chỗ đáng bị quở trách?”"
+    },
+    {
+      "finding_id": "R1-04",
+      "seg_id": "mn71:5.4",
+      "related_seg_ids": [
+        "mn71:6.1",
+        "mn71:6.2",
+        "mn71:10.1"
+      ],
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "lexical_nuance",
+      "issue": "Cụm 'sahadhammiko vādānuvādo' đã tránh đúng bẫy nghĩa phụ 'co-religionist', nhưng 'vādānuvādo' chỉ luận cứ phái sinh, lời phản biện hoặc quy kết theo sau một lập luận chứ không thiên về nghĩa 'chất vấn' (đặt câu hỏi). Lưu ý điểm tương tự lặp lại ở mn71:6.1, mn71:6.2 và mn71:10.1.",
+      "pali_evidence": "mn71:5.4, 6.1, 6.2, 10.1: na ca koci sahadhammiko vādānuvādo gārayhaṁ ṭhānaṁ āgacchati/āgaccheyya",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn và đồng bộ cả 4 đoạn (5.4, 6.1, 6.2, 10.1). Hợp từ ‘vādānuvāda’ (vāda + anuvāda) chỉ lời phản biện, luận nạn hay quy kết phát sinh từ một tuyên bố lập trường (khác nghĩa đặt câu hỏi đơn thuần của ‘chất vấn’). Đổi ‘lời chất vấn, phản biện đúng pháp’ thành ‘lời phản biện, luận nạn đúng pháp’ chuẩn xác từ nguyên và giữ văn phong kinh điển trang nghiêm.",
+      "before": "và không có một lời chất vấn, phản biện đúng pháp nào dẫn đến chỗ đáng bị quở trách",
+      "after": "và không có một lời phản biện, luận nạn đúng pháp nào dẫn đến chỗ đáng bị quở trách"
+    },
+    {
+      "finding_id": "R1-05",
+      "seg_id": "mn71:6.1",
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "grammar_genitive",
+      "issue": "Lặp lại cấu trúc 'dhammassa cānudhammaṁ byākareyyāma' dịch là 'giải thích đúng pháp và tùy pháp'; 'dhammassa' là sở hữu cách phụ thuộc 'anudhammaṁ', không phải cặp danh từ đẳng lập.",
+      "pali_evidence": "mn71:6.1: vuttavādino ceva bhagavato assāma, na ca bhagavantaṁ abhūtena abbhācikkheyyāma, dhammassa cānudhammaṁ byākareyyāma, na ca koci sahadhammiko vādānuvādo gārayhaṁ ṭhānaṁ āgaccheyyā”ti?",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn, đồng bộ với R1-03 và R1-04 (‘giải thích điều phù hợp với pháp’, ‘lời phản biện, luận nạn đúng pháp’). Đồng thời bỏ cặp ‘vừa ... vừa ...’ bất cân xứng trước vế 3–4 (T1 viết ‘vừa A, vừa B, C, và D’) để 4 mệnh đề song hành mạch lạc, khớp trực tiếp với mn71:5.4, 6.2 và 10.1.",
+      "before": "“Bạch Thế Tôn, vậy chúng con phải trả lời thế nào để vừa nói đúng điều Thế Tôn đã nói, vừa không vu khống Thế Tôn bằng điều không thật, giải thích đúng pháp và tùy pháp, và không có một lời chất vấn, phản biện đúng pháp nào dẫn đến chỗ đáng bị quở trách?”",
+      "after": "“Bạch Thế Tôn, vậy chúng con phải trả lời thế nào để nói đúng điều Thế Tôn đã nói, không vu khống Thế Tôn bằng điều không thật, giải thích điều phù hợp với pháp, và không có một lời phản biện, luận nạn đúng pháp nào dẫn đến chỗ đáng bị quở trách?”"
+    },
+    {
+      "finding_id": "R1-06",
+      "seg_id": "mn71:6.2",
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "grammar_genitive",
+      "issue": "Lặp lại cấu trúc 'dhammassa cānudhammaṁ byākareyya' dịch là 'giải thích đúng pháp và tùy pháp'; 'dhammassa' là sở hữu cách phụ thuộc 'anudhammaṁ'.",
+      "pali_evidence": "mn71:6.2: vuttavādī ceva me assa, na ca maṁ abhūtena abbhācikkheyya, dhammassa cānudhammaṁ byākareyya, na ca koci sahadhammiko vādānuvādo gārayhaṁ ṭhānaṁ āgaccheyya.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn và đồng bộ với R1-03 và R1-04: sửa ‘dhammassa cānudhammaṁ byākareyya’ thành ‘giải thích điều phù hợp với pháp’ và ‘vādānuvādo’ thành ‘lời phản biện, luận nạn’, giữ nguyên đại từ ngôi thứ nhất ‘Ta’ cho ‘me/maṁ’.",
+      "before": "“Này Vaccha, ai trả lời rằng: ‘Sa-môn Gotama là bậc có Tam minh’, vị ấy mới là người nói đúng điều Ta đã nói, không vu khống Ta bằng điều không thật, giải thích đúng pháp và tùy pháp, và không có một lời chất vấn, phản biện đúng pháp nào dẫn đến chỗ đáng bị quở trách.",
+      "after": "“Này Vaccha, ai trả lời rằng: ‘Sa-môn Gotama là bậc có Tam minh’, vị ấy mới là người nói đúng điều Ta đã nói, không vu khống Ta bằng điều không thật, giải thích điều phù hợp với pháp, và không có một lời phản biện, luận nạn đúng pháp nào dẫn đến chỗ đáng bị quở trách."
+    },
+    {
+      "finding_id": "R1-07",
+      "seg_id": "mn71:8.1",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "style_register",
+      "issue": "Trong liệt kê 'hīne paṇīte suvaṇṇe dubbaṇṇe sugate duggate', bản dịch dùng 'kẻ đẹp đẽ, người xấu xí' rồi đổi sang 'người đi về thiện thú, kẻ đi về ác thú'; từ 'kẻ' mang sắc thái hơi tiêu cực nên đặt cạnh 'đẹp đẽ' nghe lệch nhịp và thiếu nhất quán.",
+      "pali_evidence": "mn71:8.1: satte passāmi cavamāne upapajjamāne hīne paṇīte suvaṇṇe dubbaṇṇe sugate duggate …pe… yathākammūpage satte pajānāmi.",
+      "decision": "MODIFIED",
+      "rationale": "Điều chỉnh phương án R1: đúng là ‘kẻ đẹp đẽ, người xấu xí’ đảo ngược sắc thái từ vựng và lệch nhịp với hai cặp trước/sau. Thay vì giữ ‘kẻ’ ở cuối (gợi ý 1) hoặc chèn liên từ ‘hay’ không có trong Pāli (gợi ý 2), chọn chuỗi tính từ/phân từ đặt song song trung tính bổ nghĩa trực tiếp cho ‘chúng sinh’: ‘hạ liệt, cao sang, đẹp đẽ, xấu xí, đi về thiện thú, đi về ác thú’ — bám sát cú pháp đối cách số nhiều Pāli không liên từ, tránh sắc thái miệt thị của ‘kẻ’ và hòa nhịp với mn4:29.2, mn6:18.1 và mn12:18.1.",
+      "before": "Vì rằng, này Vaccha, khi nào Ta muốn, với thiên nhãn thuần tịnh, vượt khỏi mắt người, Ta thấy chúng sinh đang mệnh chung và đang tái sinh, kẻ hạ liệt, người cao sang, kẻ đẹp đẽ, người xấu xí, người đi về thiện thú, kẻ đi về ác thú … lược … Ta tuệ tri chúng sinh tái sinh tùy theo nghiệp của họ.",
+      "after": "Vì rằng, này Vaccha, khi nào Ta muốn, với thiên nhãn thuần tịnh, vượt khỏi mắt người, Ta thấy chúng sinh đang mệnh chung và đang tái sinh, hạ liệt, cao sang, đẹp đẽ, xấu xí, đi về thiện thú, đi về ác thú … lược … Ta tuệ tri chúng sinh tái sinh tùy theo nghiệp của họ."
+    },
+    {
+      "finding_id": "R1-08",
+      "seg_id": "mn71:10.1",
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "grammar_genitive",
+      "issue": "Lặp lại cấu trúc 'dhammassa cānudhammaṁ byākareyya' dịch là 'giải thích đúng pháp và tùy pháp'; 'dhammassa' là sở hữu cách phụ thuộc 'anudhammaṁ'.",
+      "pali_evidence": "mn71:10.1: vuttavādī ceva me assa, na ca maṁ abhūtena abbhācikkheyya, dhammassa cānudhammaṁ byākareyya, na ca koci sahadhammiko vādānuvādo gārayhaṁ ṭhānaṁ āgaccheyyā”ti.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn và đồng bộ 100% với mn71:6.2 (R1-03, R1-04, R1-06).",
+      "before": "Này Vaccha, ai trả lời rằng: ‘Sa-môn Gotama là bậc có Tam minh’, vị ấy mới là người nói đúng điều Ta đã nói, không vu khống Ta bằng điều không thật, giải thích đúng pháp và tùy pháp, và không có một lời chất vấn, phản biện đúng pháp nào dẫn đến chỗ đáng bị quở trách.”",
+      "after": "Này Vaccha, ai trả lời rằng: ‘Sa-môn Gotama là bậc có Tam minh’, vị ấy mới là người nói đúng điều Ta đã nói, không vu khống Ta bằng điều không thật, giải thích điều phù hợp với pháp, và không có một lời phản biện, luận nạn đúng pháp nào dẫn đến chỗ đáng bị quở trách.”"
+    },
+    {
+      "finding_id": "R1-09",
+      "seg_id": "mn71:12.2",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "style_syntax",
+      "issue": "Vế 'mà còn nhiều hơn thế nữa những người tại gia chưa từ bỏ kiết sử tại gia...' nối trực tiếp sau 'thế nữa' không có dấu ngắt hay giới từ dẫn, khiến câu hơi vấp theo lối dịch ngược trật tự Pāli.",
+      "pali_evidence": "mn71:12.2: “Na kho, vaccha, ekaṁyeva sataṁ na dve satāni na tīṇi satāni na cattāri satāni na pañca satāni, atha kho bhiyyova ye gihī gihisaṁyojanaṁ appahāya kāyassa bhedā saggūpagā”ti.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn theo phương án đảo chủ ngữ tương quan ‘ye gihī ... saggūpagā’ lên đầu câu (phương án 2 của R1). Cách viết này thuận tự nhiên tiếng Việt hơn hẳn trật tự bị kéo theo câu gốc, đồng thời bảo toàn nguyên vẹn 5 lần phủ định ‘không chỉ’ và đủ 5 mốc số lượng ‘một trăm ... năm trăm’.",
+      "before": "“Này Vaccha, không chỉ một trăm, không chỉ hai trăm, không chỉ ba trăm, không chỉ bốn trăm, không chỉ năm trăm, mà còn nhiều hơn thế nữa những người tại gia chưa từ bỏ kiết sử tại gia khi thân hoại được sinh lên cõi trời.”",
+      "after": "“Số người tại gia chưa từ bỏ kiết sử tại gia khi thân hoại được sinh lên cõi trời, này Vaccha, không chỉ một trăm, không chỉ hai trăm, không chỉ ba trăm, không chỉ bốn trăm, không chỉ năm trăm, mà còn nhiều hơn thế nữa.”"
+    },
+    {
+      "finding_id": "R1-10",
+      "seg_id": "mn71:14.2",
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "grammar_syntax",
+      "issue": "Câu mở đầu 'Này Vaccha, chín mươi mốt kiếp tính từ đây ngược về trước mà Ta nhớ lại, Ta không biết...' thiếu giới từ ('Trong') nên cụm thời gian bị treo lửng, đồng thời chuyển số thứ tự 'ekanavuto kappo' (kiếp thứ chín mươi mốt) thành số lượng. Ngoài ra 'Ta không biết' hơi nhẹ sắc thái quá khứ/kinh nghiệm của 'nābhijānāmi' trong suốt 91 kiếp.",
+      "pali_evidence": "mn71:14.2: “Ito kho so, vaccha, ekanavuto kappo yamahaṁ anussarāmi, nābhijānāmi kañci ājīvakaṁ saggūpagaṁ aññatra ekena;",
+      "decision": "MODIFIED",
+      "rationale": "Điều chỉnh kết hợp ưu điểm của cả hai gợi ý R1: ‘ekanavuto kappo’ là số thứ tự (‘91st’ theo dict_lookup.json), không phải số đếm thuần túy, đồng thời cần khử cụm thời gian treo lửng và tránh lối viết dễ gây hiểu nhầm thành ‘kiếp hiện tại là kiếp thứ 91’. Diễn đạt ‘tính từ đây ngược về đến kiếp thứ chín mươi mốt mà Ta nhớ lại’ giữ chuẩn nghĩa số thứ tự lẫn phạm vi hồi tưởng ngược suốt 91 kiếp (khớp chú giải Ps và cách dùng ‘ito ekanavutikappe’ trong DN 14); đổi ‘Ta không biết’ thành ‘Ta không từng biết’ thể hiện đúng sắc thái hồi ức kinh nghiệm của thành ngữ ‘nābhijānāmi’.",
+      "before": "“Này Vaccha, chín mươi mốt kiếp tính từ đây ngược về trước mà Ta nhớ lại, Ta không biết có tu sĩ Ājīvaka nào được sinh lên cõi trời, ngoại trừ một vị;",
+      "after": "“Này Vaccha, tính từ đây ngược về đến kiếp thứ chín mươi mốt mà Ta nhớ lại, Ta không từng biết có tu sĩ Ājīvaka nào được sinh lên cõi trời, ngoại trừ một vị;"
+    },
+    {
+      "finding_id": "R1-11",
+      "seg_id": "mn71:15.1",
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "grammar_omission",
+      "issue": "Trong 'suññaṁ aduṁ titthāyatanaṁ antamaso saggūpagenapī', tính từ 'suññaṁ' (trống không) chi phối công cụ cách 'saggūpagena' (trống không về / thiếu vắng ngay cả một vị sinh lên cõi trời). Bản dịch 'tông phái ngoại đạo ấy trống không, ngay cả một vị sinh lên cõi trời sao?' khuyết vị từ/giới từ nối khiến câu bị hụt và tối nghĩa.",
+      "pali_evidence": "mn71:15.1: “Evaṁ sante, bho gotama, suññaṁ aduṁ titthāyatanaṁ antamaso saggūpagenapī”ti?",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Tính từ ‘suññaṁ’ đòi hỏi bổ ngữ công cụ cách chỉ đối tượng thiếu vắng (‘saggūpagena’, tức hạng người sinh lên cõi trời — đối ứng với ‘aññatra ekena’ ở 14.2). Cụm ‘trống không, đến ngay cả một vị sinh lên cõi trời cũng không có sao?’ khắc phục dứt điểm sự thiếu hụt cú pháp và diễn đạt rõ nhấn mạnh của ‘antamaso ... -pi’.",
+      "before": "“Nếu vậy, thưa Tôn giả Gotama, tông phái ngoại đạo ấy trống không, ngay cả một vị sinh lên cõi trời sao?”",
+      "after": "“Nếu vậy, thưa Tôn giả Gotama, tông phái ngoại đạo ấy trống không, đến ngay cả một vị sinh lên cõi trời cũng không có sao?”"
+    },
+    {
+      "finding_id": "R1-12",
+      "seg_id": "mn71:15.2",
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "grammar_omission",
+      "issue": "Lặp lại lỗi khuyết giới từ/vị từ nối công cụ cách 'saggūpagena' của mn71:15.1; câu khẳng định 'tông phái ngoại đạo ấy trống không, ngay cả một vị sinh lên cõi trời.' đọc bị hụt và dễ hiểu sai ý.",
+      "pali_evidence": "mn71:15.2: “Evaṁ, vaccha, suññaṁ aduṁ titthāyatanaṁ antamaso saggūpagenapī”ti.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn và đồng bộ 100% với R1-11 tại mn71:15.1.",
+      "before": "“Đúng vậy, này Vaccha, tông phái ngoại đạo ấy trống không, ngay cả một vị sinh lên cõi trời.”",
+      "after": "“Đúng vậy, này Vaccha, tông phái ngoại đạo ấy trống không, đến ngay cả một vị sinh lên cõi trời cũng không có.”"
+    },
+    {
+      "finding_id": "R1-13",
+      "seg_id": "mn71:15.5",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "addition_title",
+      "issue": "Nguyên bản Pāli là 'Tevijjavacchasuttaṁ niṭṭhitaṁ paṭhamaṁ'; tương tự mn71:0.2, bản dịch thêm 'Dạy' và mở rộng 'Vaccha' thành 'Vacchagotta'.",
+      "pali_evidence": "mn71:15.5: Tevijjavacchasuttaṁ niṭṭhitaṁ paṭhamaṁ.",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ thay đổi, đồng bộ tuyệt đối với phán quyết R1-01 tại mn71:0.2 (giữ nguyên tên khóa trong config.py: ‘Kinh Dạy Vacchagotta Về Tam Minh’).",
+      "before": "Kết thúc Kinh Dạy Vacchagotta Về Tam Minh, kinh thứ nhất.",
+      "after": "Kết thúc Kinh Dạy Vacchagotta Về Tam Minh, kinh thứ nhất."
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "mn71:0.2, 15.5 (R1-01, R1-13 — Nhan đề Tevijjavacchasutta)",
+      "note": "Nguyên văn ‘Tevijjavacchasutta’ gồm ‘tevijja’ (Tam minh) và ‘vaccha’ (tên gọi tắt/hô cách của du sĩ Vacchagotta), nghĩa sát chữ là ‘Kinh Vaccha về Tam minh’ (không có động từ ‘dạy’). Giữ nguyên ‘Kinh Dạy Vacchagotta Về Tam Minh’ tại cả 0.2 và 15.5 để đồng bộ với bảng mục lục dự án (`config.py`, `translation_state.json`) và cặp với mn72 (‘Kinh Dạy Vacchagotta Về Lửa’)."
+    },
+    {
+      "seg_id": "mn71:1.2, 2.1, 4.2, 13.1 (Chính danh Hiến pháp v1.1.0-LOCKED & vượt TM)",
+      "note": "Dùng ‘Tỳ-xá-ly’ cho ‘Vesālī’ theo `proper_noun_canonical_map`; bảo toàn đủ dấu phụ Pāli cho ‘Ekapuṇḍarīka’, ‘Vacchagotta’ và ‘Ājīvaka’ (trung lập, thay lối dịch mang sắc thái phê phán ‘tà mạng ngoại đạo’ ở bản cũ). Tại mn71:4.2, vượt TM ‘Tôn giả bạch Thế Tôn’ vì chủ thể trong Pāli là ‘vacchagotto paribbājako’ (du sĩ Vacchagotta)."
+    },
+    {
+      "seg_id": "mn71:3.1 (R1-02 — ‘nivāsetvā pattacīvaramādāya’)",
+      "note": "Tách bạch ‘nivāsetvā’ (mặc nội y / hạ y antaravāsaka) với ‘pattacīvaramādāya’ (mang theo bát và thượng y / y ngoài). Đổi từ TM ‘đắp y, mang theo bát và y’ (lặp từ ‘y’) thành ‘mặc nội y, mang theo bát và y’, đồng bộ với mn13:2.1 và mn13:5.2."
+    },
+    {
+      "seg_id": "mn71:5.2–5.5 (Thuật ngữ khóa & lỗi ánh xạ từ điển)",
+      "note": "Dùng chính tả toàn dân ‘nhất thiết trí, nhất thiết kiến’ (khắc phục phương ngữ cấm ‘nhứt’) cho ‘sabbaññū sabbadassāvī’, phân biệt rạch ròi với thuật ngữ khóa ‘jānatā passatā’ (‘Bậc Biết, Bậc Thấy’). Phân biệt phó từ ‘satataṁ samitaṁ’ (‘luôn luôn và liên tục’) với danh từ số lượng ‘sataṁ’ (‘một trăm’ ở 12.2). Sửa lỗi ánh xạ trong `dict_lookup.json`: ‘asatā’ là công cụ cách số ít của ‘asant’ (‘điều hư ngụy/không thực’), không phải động từ ‘asati’ (ăn)."
+    },
+    {
+      "seg_id": "mn71:5.4, 6.1, 6.2, 10.1 (R1-03–06, R1-08 — ‘dhammassa cānudhammaṁ’ & ‘vādānuvādo’)",
+      "note": "Trong ‘dhammassa cānudhammaṁ byākaronti’, sandhi ‘ca + anudhammaṁ’ nối mệnh đề chứ không đẳng lập hai tân ngữ; ‘dhammassa’ là sở hữu cách phụ thuộc ‘anudhammaṁ’ → sửa thống nhất thành ‘giải thích điều phù hợp với pháp’. Với ‘sahadhammiko vādānuvādo’, khử đồng thời bẫy ‘co-religionist’ trong `dict_lookup.json` lẫn sắc thái lệch của ‘chất vấn’ → ‘lời phản biện, luận nạn đúng pháp’. Tại 6.2 và 10.1, giữ đại từ ngôi thứ nhất ‘Ta’ cho ‘me/maṁ’ (sửa lỗi nhầm sang ‘Thế Tôn’ trong bản cũ)."
+    },
+    {
+      "seg_id": "mn71:7.2, 8.1 (R1-07 — Bảo toàn ‘…pe…’ & song hành 6 tính từ)",
+      "note": "Giữ nguyên vị trí lược ‘… lược …’ theo đúng ‘…pe…’ của Mahāsaṅgīti Bilara (không tự chèn khai triển ngoài nguồn) và giữ gạch ngang dài duy nhất tại ‘như sau—’ khớp ‘seyyathidaṁ—’ ở 7.2. Sửa lỗi ánh xạ ‘dict_lookup.json’ cho ‘satte’ (‘chúng sinh’, không phải số ‘bảy’). Tại 8.1, chuẩn hóa 6 tính từ song hành thành chuỗi trung tính ‘hạ liệt, cao sang, đẹp đẽ, xấu xí, đi về thiện thú, đi về ác thú’ (khử lỗi ‘kẻ đẹp đẽ, người xấu xí’ lệch sắc thái)."
+    },
+    {
+      "seg_id": "mn71:11.2–12.2 (R1-09 — Trung thành chánh văn & đảo cú pháp tương quan)",
+      "note": "Không tự thêm ‘áo trắng’, ‘mọi’ hay ‘mạng chung’ vốn không có trong ‘gihī gihisaṁyojanaṁ appahāya kāyassa bhedā’ (11.2–12.2). Tại 12.2, đảo mệnh đề tương quan ‘ye gihī ... saggūpagā’ lên đầu câu cho thuận cú pháp tiếng Việt, giữ đủ 5 phủ định ‘không chỉ’ và 5 mốc số lượng (100, 200, 300, 400, 500)."
+    },
+    {
+      "seg_id": "mn71:14.2–14.3 (R1-10 — ‘ekanavuto kappo’, ‘nābhijānāmi’ & sandhi ‘sopāsi’)",
+      "note": "Bảo toàn nghĩa số thứ tự của ‘ekanavuto’ (‘91st’ theo `dict_lookup.json`): ‘tính từ đây ngược về đến kiếp thứ chín mươi mốt mà Ta nhớ lại’, vừa khử cụm thời gian treo lửng vừa giữ đúng tầm hồi tưởng ngược suốt 91 kiếp; chuyển ‘nābhijānāmi’ thành ‘Ta không từng biết’ cho rõ sắc thái hồi ức kinh nghiệm. Tại 14.3, tách sandhi ‘sopāsi’ = ‘so + api + āsi’ và dịch ‘kammavādī kiriyavādī’ là ‘người thuyết về nghiệp và thuyết về hiệu lực của hành động’."
+    },
+    {
+      "seg_id": "mn71:15.1–15.5 (R1-11, R1-12 — Công cụ cách ‘suññaṁ ... saggūpagena’ & kiểm chứng cơ học)",
+      "note": "Tại 15.1 và 15.2, tính từ ‘suññaṁ’ chi phối công cụ cách ‘saggūpagena’ (hạng người sinh lên cõi trời, nối tiếp ‘aññatra ekena’ ở 14.2); khôi phục bổ ngữ vị từ ‘trống không, đến ngay cả một vị sinh lên cõi trời cũng không có’. Tại 15.4, dịch đúng ‘abhinandi’ (‘tâm hoan hỷ, vui mừng đón nhận’, không thêm ‘tín thọ’). Hậu kiểm cơ học 46/46 đoạn: DQ=16/16 (diff=0, min=0), SQ=5/5 (diff=0, min=0), PR=0/0, nest_err=0, straight=0, em_dash VI/Pāli=1/2, ASCII ellipsis=0, U+00D0=0, non_nfc=0, ẩn=0, khoảng trắng kép=0, phương ngữ=0, HTML=0."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "mn71:3.1",
+      "minh_chau": "(TM/T1) ‘Rồi vào buổi sáng, Thế Tôn đắp y, mang theo bát và y, đi vào Tỳ-xá-ly để khất thực.’",
+      "new_vi": "‘Rồi vào buổi sáng, Thế Tôn mặc nội y, mang theo bát và y, đi vào Tỳ-xá-ly để khất thực.’",
+      "reason": "Chấp nhận R1-02: tách bạch ‘nivāsetvā’ (mặc nội y) với ‘cīvara’ (y ngoài), khử lặp từ ‘y’ và đồng bộ mn13:2.1, 5.2."
+    },
+    {
+      "seg_id": "mn71:5.4, 6.1, 6.2, 10.1",
+      "minh_chau": "(đối chiếu T1) ‘giải thích đúng pháp và tùy pháp, và không có một lời chất vấn, phản biện đúng pháp nào’ (6.1 mở ‘để vừa ... vừa ...’)",
+      "new_vi": "‘giải thích điều phù hợp với pháp, và không có một lời phản biện, luận nạn đúng pháp nào’ (6.1 bỏ ‘vừa ... vừa’ bất cân xứng)",
+      "reason": "Chấp nhận R1-03, R1-04, R1-05, R1-06, R1-08: sửa ngữ pháp sở hữu cách ‘dhammassa cānudhammaṁ’ (không phải hai tân ngữ đẳng lập) và tinh chỉnh nghĩa ‘vādānuvādo’."
+    },
+    {
+      "seg_id": "mn71:8.1",
+      "minh_chau": "(đối chiếu T1) ‘kẻ hạ liệt, người cao sang, kẻ đẹp đẽ, người xấu xí, người đi về thiện thú, kẻ đi về ác thú’",
+      "new_vi": "‘hạ liệt, cao sang, đẹp đẽ, xấu xí, đi về thiện thú, đi về ác thú’",
+      "reason": "Điều chỉnh R1-07: khử ‘kẻ đẹp đẽ’ lệch sắc thái, giữ 6 tính từ/phân từ song hành trung tính sát Pāli."
+    },
+    {
+      "seg_id": "mn71:12.2",
+      "minh_chau": "(đối chiếu T1) ‘Này Vaccha, không chỉ một trăm, ... năm trăm, mà còn nhiều hơn thế nữa những người tại gia chưa từ bỏ kiết sử tại gia khi thân hoại được sinh lên cõi trời.’",
+      "new_vi": "‘Số người tại gia chưa từ bỏ kiết sử tại gia khi thân hoại được sinh lên cõi trời, này Vaccha, không chỉ một trăm, ... năm trăm, mà còn nhiều hơn thế nữa.’",
+      "reason": "Chấp nhận R1-09: đảo mệnh đề tương quan ‘ye gihī ... saggūpagā’ lên đầu cho mượt cú pháp tiếng Việt, giữ nguyên 5 phủ định và 5 mốc số lượng."
+    },
+    {
+      "seg_id": "mn71:14.2",
+      "minh_chau": "(đối chiếu T1) ‘Này Vaccha, chín mươi mốt kiếp tính từ đây ngược về trước mà Ta nhớ lại, Ta không biết có tu sĩ Ājīvaka nào...’",
+      "new_vi": "‘Này Vaccha, tính từ đây ngược về đến kiếp thứ chín mươi mốt mà Ta nhớ lại, Ta không từng biết có tu sĩ Ājīvaka nào...’",
+      "reason": "Điều chỉnh R1-10: giữ nghĩa số thứ tự ‘ekanavuto kappo’ (91st), khử cụm thời gian treo lửng và làm rõ sắc thái hồi ức ‘nābhijānāmi’."
+    },
+    {
+      "seg_id": "mn71:15.1, 15.2",
+      "minh_chau": "(đối chiếu T1) ‘tông phái ngoại đạo ấy trống không, ngay cả một vị sinh lên cõi trời sao? / .’",
+      "new_vi": "‘tông phái ngoại đạo ấy trống không, đến ngay cả một vị sinh lên cõi trời cũng không có sao? / .’",
+      "reason": "Chấp nhận R1-11 và R1-12: bổ sung vị từ nối công cụ cách ‘saggūpagena’ do tính từ ‘suññaṁ’ chi phối."
+    }
+  ]
+}

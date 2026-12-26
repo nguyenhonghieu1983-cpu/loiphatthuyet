@@ -1,0 +1,413 @@
+{
+  "batch_id": "an10_b24",
+  "role": "T2_ADJUDICATOR_CLEAN_CONTEXT",
+  "uids": [
+    "an10.89",
+    "an10.90"
+  ],
+  "sutta_range": "an10.89..an10.90",
+  "label": "AN 10.89–10.90 Kết trọn Phẩm 9 (Theravagga) 4/4 (137 đoạn)",
+  "segment_count": 137,
+  "glossary_version": "1.1.0-LOCKED",
+  "header_lock_verification": {
+    "an10.89:0.1": "Tăng Chi Bộ 10",
+    "an10.89:0.2": "9. Phẩm Trưởng Lão",
+    "an10.89:0.3": "Kinh Kokālika",
+    "an10.90:0.1": "Tăng Chi Bộ 10",
+    "an10.90:0.2": "9. Phẩm Trưởng Lão",
+    "an10.90:0.3": "Kinh Các Lực Của Bậc Lậu Tận",
+    "title_0_3_changed": false
+  },
+  "t1_sha256": "ff43e0bc15e1a8a52e7c6888d673cb58e61b2909ea3f8932bf5eaef22823f493",
+  "final_sha256": "84f9b89493b2414a0bf98639ea0b480c4a864b071d99a0948d6f64a603d1f846",
+  "gate1_note": "Gate 1 PASS (hard_errors=0, warnings=0, t1_sha256=ff43e0bc15e1a8a52e7c6888d673cb58e61b2909ea3f8932bf5eaef22823f493); không có cảnh báo cần giải tỏa.",
+  "gate1_warning_resolutions": [],
+  "r1_total_findings": 10,
+  "decision_counts": {
+    "ACCEPTED": 5,
+    "MODIFIED": 2,
+    "REJECTED": 3
+  },
+  "edits_count": 24,
+  "edited_segments_count": 24,
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "key": "an10.90:1.3",
+      "severity": "MEDIUM",
+      "category": "grammar_syntax",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn (must_fix). Câu hỏi ở an10.90:1.2 dùng đại từ nghi vấn số lượng 'bao nhiêu' (kati), nên tiểu từ nghi vấn có/không 'không' ở cuối 1.3 (kế thừa nhầm từ TM) làm gãy cú pháp lai ghép.",
+      "applied_change": "an10.90:1.3: '‘Các lậu hoặc của ta đã đoạn tận’ không?”' → '‘Các lậu hoặc của ta đã đoạn tận’?”'."
+    },
+    {
+      "id": "R1-02",
+      "key": "an10.89:12.1, an10.89:13.2",
+      "severity": "MINOR",
+      "category": "consistency_semantics",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn (must_fix). Thống nhất dịch cụm Pāli 'abhikkantāya rattiyā' (đêm đã khuya / đã qua canh đầu; không phải 'gần tàn' vốn tương ứng rattiyā vibhātāya) thành 'khi đêm đã về khuya' ở cả hai đoạn 12.1 và 13.2, khớp SN 6.10:3.1 và đúng nguyên bản 'imaṁ ... rattiṁ ... abhikkantāya rattiyā'.",
+      "applied_change": "an10.89:12.1: 'khi đêm đã gần tàn' → 'khi đêm đã về khuya'; an10.89:13.2: 'khi trời đã về khuya' → 'khi đêm đã về khuya'."
+    },
+    {
+      "id": "R1-03",
+      "key": "an10.89:4.1, an10.89:12.5, an10.89:13.6",
+      "severity": "MINOR",
+      "category": "consistency_phrasing",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn (must_fix). Thống nhất công thức lễ kính hữu nhiễu 'padakkhiṇaṁ katvā' trên cả 3 đoạn, tránh diễn đạt mơ hồ 'về phía bên phải' ở 4.1 và đồng bộ động từ 'đi nhiễu quanh' với SN 6.10:2.1, 3.5, 4.5.",
+      "applied_change": "an10.89:4.1: 'đi nhiễu quanh Ngài về phía bên phải' → 'đi nhiễu quanh giữ phía hữu hướng về Ngài'; an10.89:12.5: 'đi vòng quanh giữ phía hữu hướng về Ngài' → 'đi nhiễu quanh giữ phía hữu hướng về Ngài'; an10.89:13.6: 'đi vòng quanh giữ phía hữu hướng về Ta' → 'đi nhiễu quanh giữ phía hữu hướng về Ta'."
+    },
+    {
+      "id": "R1-04",
+      "key": "an10.90:0.3, an10.90:1.2-7.1, an10.90:6.4, an10.90:8.4",
+      "severity": "MINOR",
+      "category": "terminology_consistency",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ đề xuất đổi toàn bộ sang 'lực'. Hiến pháp v1.1.0-LOCKED không khóa cứng 'bala'; 5/8 đoạn chính văn trong tm_matches.json (1.2, 2.5, 3.2, 5.2, 6.7) và bản tham khảo HT. Thích Minh Châu đều dùng 'sức mạnh' cho tự nhiên trong văn xuôi, trong khi nhan đề :0.3 ('Kinh Các Lực Của Bậc Lậu Tận'), pháp số cố định 6.4 ('năm lực') và kệ tóm tắt 8.4 ('các lực') dùng âm Hán-Việt 'lực' gọn trang nghiêm.",
+      "applied_change": "Giữ nguyên (bảo toàn :0.3 và TM chính văn)."
+    },
+    {
+      "id": "R1-05",
+      "key": "an10.89:4.3",
+      "severity": "MINOR",
+      "category": "semantics_clarity",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn. 'kola' là táo ta (Ziziphus), nhỏ hơn quả āmalaka liền sau; ghi 'hạt táo / quả táo' dễ gây hiểu nhầm thành táo tây làm đứt thang kích thước tăng dần. Đổi sang 'hạt táo ta / quả táo ta' khớp hoàn toàn kinh song song SN 6.10:2.3.",
+      "applied_change": "an10.89:4.3: 'hạt táo' → 'hạt táo ta' (2 lần); 'quả táo' → 'quả táo ta' (2 lần); giữ nguyên 'quả tiṇḍuka' và 'quả beḷuva non' theo MS."
+    },
+    {
+      "id": "R1-06",
+      "key": "an10.89:9.5, an10.89:18.5",
+      "severity": "MINOR",
+      "category": "style_meter_semantics",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận gọt nhịp 7 tiếng đồng bộ với 4 câu kệ trước (9.1–9.4, 18.1–18.4) và mở rộng nghĩa 'manaṁ padūsaye' vượt ra khỏi 'sân hận'. Tinh chỉnh nhẹ đề xuất của R1 thành 'Khởi ác tâm với chư Thiện Thệ.' để vừa đúng 7 tiếng, vừa giữ rõ số nhiều của 'sugatesu', vừa tự nhiên trang nghiêm trong thi kệ Phật giáo.",
+      "applied_change": "an10.89:9.5, 18.5: 'Khởi tâm sân hận đối với các bậc Thiện Thệ.' → 'Khởi ác tâm với chư Thiện Thệ.'."
+    },
+    {
+      "id": "R1-07",
+      "key": "an10.89:10.1-10.3, an10.89:19.1-19.3",
+      "severity": "MINOR",
+      "category": "syntax_clarity",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ đề xuất chêm thêm 'thời gian / từng ấy' vào câu 3 vì sẽ làm gãy nhịp 7–8 tiếng hoặc phải cắt gọn mất nghĩa 'phỉ báng bậc Thánh' / 'đọa địa ngục', đồng thời phá vỡ bản TM đã duyệt ở 10.3 và 19.3. Toàn bộ số liệu 10.1–10.2 và 19.1–19.2 chính xác tuyệt đối theo MS; quan hệ lược đại từ 'yaṁ' được giải trình rõ trong philological_notes.",
+      "applied_change": "Giữ nguyên an10.89:10.1–10.3 và 19.1–19.3."
+    },
+    {
+      "id": "R1-08",
+      "key": "an10.90:8.2",
+      "severity": "MINOR",
+      "category": "fidelity_precision",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ đề xuất hạ xuống 'Ngã mạn / Kiêu mạn'. Đã đối chiếu trực tiếp nguyên bản MS an10_b23/pali_root.json và an10_b23_t1.json: an10.86:0.3 chính là 'Adhimānasutta' ('Kinh Tăng Thượng Mạn'); dạng 'māniko' trong uddāna là rút gọn theo thi luật.",
+      "applied_change": "Giữ nguyên an10.90:8.2 ('Tuyên bố, Khoe khoang, Tăng thượng mạn;')."
+    },
+    {
+      "id": "R1-09",
+      "key": "an10.89:15.5-15.13",
+      "severity": "MINOR",
+      "category": "style_grammar",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận khắc phục cú pháp hơi lai 'Ví như X bằng Y' trong chuỗi 9 bậc địa ngục. Tinh chỉnh thành 'Ví như, này Tỷ-kheo, hai mươi lần ... thì cũng bằng một lần ...' để vừa giữ 'Ví như' (seyyathāpi), vừa đối ứng 'thì cũng bằng' (evam), vừa mạch lạc tuyệt đối bằng tiếng Việt và bảo toàn chính xác bội số ×20 cùng thứ tự MS.",
+      "applied_change": "an10.89:15.5–15.13: 'bằng một lần tuổi thọ ở địa ngục' → 'thì cũng bằng một lần tuổi thọ ở địa ngục' (9 đoạn)."
+    },
+    {
+      "id": "R1-10",
+      "key": "an10.90:2.2, 2.6, 3.3, 4.3, 5.3, 6.8 vs an10.90:7.2",
+      "severity": "MINOR",
+      "category": "punctuation_consistency",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn. Thống nhất đặt dấu chấm bên trong ngoặc đơn cong đóng (.’) cho toàn bộ 6 đoạn lặp 2.2, 2.6, 3.3, 4.3, 5.3, 6.8 để đồng bộ tuyệt đối với an10.90:7.2, an10.89:13.4 và an10.89:14.5.",
+      "applied_change": "an10.90:2.2, 2.6, 3.3, 4.3, 5.3, 6.8: '‘Các lậu hoặc của ta đã đoạn tận’.' → '‘Các lậu hoặc của ta đã đoạn tận.’'."
+    }
+  ],
+  "edits_applied": [
+    {
+      "seg_id": "an10.89:4.1",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "Bấy giờ, Tỷ-kheo Kokālika từ chỗ ngồi đứng dậy, đảnh lễ Thế Tôn, đi nhiễu quanh Ngài về phía bên phải rồi ra đi.",
+      "after": "Bấy giờ, Tỷ-kheo Kokālika từ chỗ ngồi đứng dậy, đảnh lễ Thế Tôn, đi nhiễu quanh giữ phía hữu hướng về Ngài rồi ra đi.",
+      "reason": "Thống nhất công thức padakkhiṇaṁ katvā với 12.5 và 13.6."
+    },
+    {
+      "seg_id": "an10.89:4.3",
+      "finding_ids": [
+        "R1-05"
+      ],
+      "before": "Từ bằng hạt cải, chúng lớn lên bằng hạt đậu xanh; từ bằng hạt đậu xanh, chúng lớn lên bằng hạt đậu gà; từ bằng hạt đậu gà, chúng lớn lên bằng hạt táo; từ bằng hạt táo, chúng lớn lên bằng quả táo; từ bằng quả táo, chúng lớn lên bằng quả āmalaka; từ bằng quả āmalaka, chúng lớn lên bằng quả tiṇḍuka; từ bằng quả tiṇḍuka, chúng lớn lên bằng quả beḷuva non; từ bằng quả beḷuva non, chúng lớn lên bằng quả billa; khi đã bằng quả billa, chúng vỡ tung ra, mủ và máu chảy ra.",
+      "after": "Từ bằng hạt cải, chúng lớn lên bằng hạt đậu xanh; từ bằng hạt đậu xanh, chúng lớn lên bằng hạt đậu gà; từ bằng hạt đậu gà, chúng lớn lên bằng hạt táo ta; từ bằng hạt táo ta, chúng lớn lên bằng quả táo ta; từ bằng quả táo ta, chúng lớn lên bằng quả āmalaka; từ bằng quả āmalaka, chúng lớn lên bằng quả tiṇḍuka; từ bằng quả tiṇḍuka, chúng lớn lên bằng quả beḷuva non; từ bằng quả beḷuva non, chúng lớn lên bằng quả billa; khi đã bằng quả billa, chúng vỡ tung ra, mủ và máu chảy ra.",
+      "reason": "Hiệu đính kolaṭṭhi/kola thành hạt táo ta / quả táo ta, tránh nhầm táo tây và khớp SN 6.10:2.3."
+    },
+    {
+      "seg_id": "an10.89:9.5",
+      "finding_ids": [
+        "R1-06"
+      ],
+      "before": "Khởi tâm sân hận đối với các bậc Thiện Thệ.",
+      "after": "Khởi ác tâm với chư Thiện Thệ.",
+      "reason": "Gọt về 7 tiếng đồng bộ khổ kệ và sát nghĩa manaṁ padūsaye, giữ rõ số nhiều sugatesu."
+    },
+    {
+      "seg_id": "an10.89:12.1",
+      "finding_ids": [
+        "R1-02"
+      ],
+      "before": "Bấy giờ, khi đêm đã gần tàn, Phạm thiên Sahampati với dung sắc thù thắng chói sáng toàn bộ Kỳ Viên, đi đến chỗ Thế Tôn; sau khi đến, đảnh lễ Thế Tôn rồi đứng một bên. Đứng một bên, Phạm thiên Sahampati bạch Thế Tôn:",
+      "after": "Bấy giờ, khi đêm đã về khuya, Phạm thiên Sahampati với dung sắc thù thắng chói sáng toàn bộ Kỳ Viên, đi đến chỗ Thế Tôn; sau khi đến, đảnh lễ Thế Tôn rồi đứng một bên. Đứng một bên, Phạm thiên Sahampati bạch Thế Tôn:",
+      "reason": "Thống nhất abhikkantāya rattiyā thành 'khi đêm đã về khuya' và khớp SN 6.10:3.1."
+    },
+    {
+      "seg_id": "an10.89:12.5",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "Sau khi nói điều ấy, vị ấy đảnh lễ Thế Tôn, đi vòng quanh giữ phía hữu hướng về Ngài, rồi biến mất ngay tại đó.",
+      "after": "Sau khi nói điều ấy, vị ấy đảnh lễ Thế Tôn, đi nhiễu quanh giữ phía hữu hướng về Ngài, rồi biến mất ngay tại đó.",
+      "reason": "Thống nhất công thức padakkhiṇaṁ katvā với 4.1 và 13.6."
+    },
+    {
+      "seg_id": "an10.89:13.2",
+      "finding_ids": [
+        "R1-02"
+      ],
+      "before": "“Này các Tỷ-kheo, đêm qua, khi trời đã về khuya, Phạm thiên Sahampati với dung sắc thù thắng chói sáng toàn bộ Kỳ Viên, đi đến chỗ Ta; sau khi đến, đảnh lễ Ta rồi đứng một bên. Đứng một bên, này các Tỷ-kheo, Phạm thiên Sahampati bạch với Ta:",
+      "after": "“Này các Tỷ-kheo, đêm qua, khi đêm đã về khuya, Phạm thiên Sahampati với dung sắc thù thắng chói sáng toàn bộ Kỳ Viên, đi đến chỗ Ta; sau khi đến, đảnh lễ Ta rồi đứng một bên. Đứng một bên, này các Tỷ-kheo, Phạm thiên Sahampati bạch với Ta:",
+      "reason": "Thống nhất abhikkantāya rattiyā với an10.89:12.1."
+    },
+    {
+      "seg_id": "an10.89:13.6",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "Sau khi nói điều ấy, vị ấy đảnh lễ Ta, đi vòng quanh giữ phía hữu hướng về Ta, rồi biến mất ngay tại đó.”",
+      "after": "Sau khi nói điều ấy, vị ấy đảnh lễ Ta, đi nhiễu quanh giữ phía hữu hướng về Ta, rồi biến mất ngay tại đó.”",
+      "reason": "Thống nhất công thức padakkhiṇaṁ katvā với 4.1 và 12.5."
+    },
+    {
+      "seg_id": "an10.89:15.5",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Ví như, này Tỷ-kheo, hai mươi lần tuổi thọ ở địa ngục Abbuda bằng một lần tuổi thọ ở địa ngục Nirabbuda.",
+      "after": "Ví như, này Tỷ-kheo, hai mươi lần tuổi thọ ở địa ngục Abbuda thì cũng bằng một lần tuổi thọ ở địa ngục Nirabbuda.",
+      "reason": "Hoàn chỉnh cấu trúc đối ứng seyyathāpi ... evam."
+    },
+    {
+      "seg_id": "an10.89:15.6",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Ví như, này Tỷ-kheo, hai mươi lần tuổi thọ ở địa ngục Nirabbuda bằng một lần tuổi thọ ở địa ngục Ababa.",
+      "after": "Ví như, này Tỷ-kheo, hai mươi lần tuổi thọ ở địa ngục Nirabbuda thì cũng bằng một lần tuổi thọ ở địa ngục Ababa.",
+      "reason": "Đồng bộ cấu trúc seyyathāpi ... evam với 15.5."
+    },
+    {
+      "seg_id": "an10.89:15.7",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Ví như, này Tỷ-kheo, hai mươi lần tuổi thọ ở địa ngục Ababa bằng một lần tuổi thọ ở địa ngục Aṭaṭa.",
+      "after": "Ví như, này Tỷ-kheo, hai mươi lần tuổi thọ ở địa ngục Ababa thì cũng bằng một lần tuổi thọ ở địa ngục Aṭaṭa.",
+      "reason": "Đồng bộ cấu trúc seyyathāpi ... evam với 15.5."
+    },
+    {
+      "seg_id": "an10.89:15.8",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Ví như, này Tỷ-kheo, hai mươi lần tuổi thọ ở địa ngục Aṭaṭa bằng một lần tuổi thọ ở địa ngục Ahaha.",
+      "after": "Ví như, này Tỷ-kheo, hai mươi lần tuổi thọ ở địa ngục Aṭaṭa thì cũng bằng một lần tuổi thọ ở địa ngục Ahaha.",
+      "reason": "Đồng bộ cấu trúc seyyathāpi ... evam với 15.5."
+    },
+    {
+      "seg_id": "an10.89:15.9",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Ví như, này Tỷ-kheo, hai mươi lần tuổi thọ ở địa ngục Ahaha bằng một lần tuổi thọ ở địa ngục Kumuda.",
+      "after": "Ví như, này Tỷ-kheo, hai mươi lần tuổi thọ ở địa ngục Ahaha thì cũng bằng một lần tuổi thọ ở địa ngục Kumuda.",
+      "reason": "Đồng bộ cấu trúc seyyathāpi ... evam với 15.5."
+    },
+    {
+      "seg_id": "an10.89:15.10",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Ví như, này Tỷ-kheo, hai mươi lần tuổi thọ ở địa ngục Kumuda bằng một lần tuổi thọ ở địa ngục Sogandhika.",
+      "after": "Ví như, này Tỷ-kheo, hai mươi lần tuổi thọ ở địa ngục Kumuda thì cũng bằng một lần tuổi thọ ở địa ngục Sogandhika.",
+      "reason": "Đồng bộ cấu trúc seyyathāpi ... evam với 15.5."
+    },
+    {
+      "seg_id": "an10.89:15.11",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Ví như, này Tỷ-kheo, hai mươi lần tuổi thọ ở địa ngục Sogandhika bằng một lần tuổi thọ ở địa ngục Uppalaka.",
+      "after": "Ví như, này Tỷ-kheo, hai mươi lần tuổi thọ ở địa ngục Sogandhika thì cũng bằng một lần tuổi thọ ở địa ngục Uppalaka.",
+      "reason": "Đồng bộ cấu trúc seyyathāpi ... evam với 15.5."
+    },
+    {
+      "seg_id": "an10.89:15.12",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Ví như, này Tỷ-kheo, hai mươi lần tuổi thọ ở địa ngục Uppalaka bằng một lần tuổi thọ ở địa ngục Puṇḍarīka.",
+      "after": "Ví như, này Tỷ-kheo, hai mươi lần tuổi thọ ở địa ngục Uppalaka thì cũng bằng một lần tuổi thọ ở địa ngục Puṇḍarīka.",
+      "reason": "Đồng bộ cấu trúc seyyathāpi ... evam với 15.5."
+    },
+    {
+      "seg_id": "an10.89:15.13",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Ví như, này Tỷ-kheo, hai mươi lần tuổi thọ ở địa ngục Puṇḍarīka bằng một lần tuổi thọ ở địa ngục Paduma.",
+      "after": "Ví như, này Tỷ-kheo, hai mươi lần tuổi thọ ở địa ngục Puṇḍarīka thì cũng bằng một lần tuổi thọ ở địa ngục Paduma.",
+      "reason": "Đồng bộ cấu trúc seyyathāpi ... evam với 15.5."
+    },
+    {
+      "seg_id": "an10.89:18.5",
+      "finding_ids": [
+        "R1-06"
+      ],
+      "before": "Khởi tâm sân hận đối với các bậc Thiện Thệ.",
+      "after": "Khởi ác tâm với chư Thiện Thệ.",
+      "reason": "Đồng bộ tuyệt đối với an10.89:9.5."
+    },
+    {
+      "seg_id": "an10.90:1.3",
+      "finding_ids": [
+        "R1-01"
+      ],
+      "before": "‘Các lậu hoặc của ta đã đoạn tận’ không?”",
+      "after": "‘Các lậu hoặc của ta đã đoạn tận’?”",
+      "reason": "Loại bỏ tiểu từ nghi vấn dư 'không' cuối câu hỏi số lượng (kati)."
+    },
+    {
+      "seg_id": "an10.90:2.2",
+      "finding_ids": [
+        "R1-10"
+      ],
+      "before": "‘Các lậu hoặc của ta đã đoạn tận’.",
+      "after": "‘Các lậu hoặc của ta đã đoạn tận.’",
+      "reason": "Thống nhất dấu chấm trong ngoặc đơn cong đóng với 7.2, an10.89:13.4, 14.5."
+    },
+    {
+      "seg_id": "an10.90:2.6",
+      "finding_ids": [
+        "R1-10"
+      ],
+      "before": "‘Các lậu hoặc của ta đã đoạn tận’.",
+      "after": "‘Các lậu hoặc của ta đã đoạn tận.’",
+      "reason": "Thống nhất dấu chấm trong ngoặc đơn cong đóng."
+    },
+    {
+      "seg_id": "an10.90:3.3",
+      "finding_ids": [
+        "R1-10"
+      ],
+      "before": "‘Các lậu hoặc của ta đã đoạn tận’.",
+      "after": "‘Các lậu hoặc của ta đã đoạn tận.’",
+      "reason": "Thống nhất dấu chấm trong ngoặc đơn cong đóng."
+    },
+    {
+      "seg_id": "an10.90:4.3",
+      "finding_ids": [
+        "R1-10"
+      ],
+      "before": "‘Các lậu hoặc của ta đã đoạn tận’.",
+      "after": "‘Các lậu hoặc của ta đã đoạn tận.’",
+      "reason": "Thống nhất dấu chấm trong ngoặc đơn cong đóng."
+    },
+    {
+      "seg_id": "an10.90:5.3",
+      "finding_ids": [
+        "R1-10"
+      ],
+      "before": "‘Các lậu hoặc của ta đã đoạn tận’.",
+      "after": "‘Các lậu hoặc của ta đã đoạn tận.’",
+      "reason": "Thống nhất dấu chấm trong ngoặc đơn cong đóng."
+    },
+    {
+      "seg_id": "an10.90:6.8",
+      "finding_ids": [
+        "R1-10"
+      ],
+      "before": "‘Các lậu hoặc của ta đã đoạn tận’.",
+      "after": "‘Các lậu hoặc của ta đã đoạn tận.’",
+      "reason": "Thống nhất dấu chấm trong ngoặc đơn cong đóng."
+    }
+  ],
+  "philological_notes": [
+    "Khóa cấu trúc Bilara 1–1 & tiêu đề (an10.89:0.1–0.3, an10.90:0.1–0.3): Toàn bộ 137 khóa từ an10.89:0.1 đến an10.90:8.4 khớp 1–1 thứ tự nguyên bản Mahāsaṅgīti (0 thiếu, 0 thừa); :0.1 = 'Tăng Chi Bộ 10', :0.2 = '9. Phẩm Trưởng Lão', :0.3 giữ nguyên ('Kinh Kokālika', 'Kinh Các Lực Của Bậc Lậu Tận').",
+    "Sửa lỗi cú pháp nghi vấn lai ghép (an10.90:1.3; R1-01): 'kati nu kho ... balāni' ở 1.2 là câu hỏi số lượng ('bao nhiêu'), nhưng TM từng nối đuôi 'không?' ở 1.3; T2 lược bỏ chữ 'không' để câu hỏi khép kín đúng ngữ pháp Pāli và tiếng Việt.",
+    "Chuẩn hóa công thức 'abhikkantāya rattiyā' và 'padakkhiṇaṁ katvā' (an10.89:4.1, 12.1, 12.5, 13.2, 13.6; R1-02, R1-03): Thống nhất 'abhikkantāya rattiyā' thành 'khi đêm đã về khuya' (đúng canh đêm đã sâu, không phải 'gần tàn') và 'padakkhiṇaṁ katvā' thành 'đi nhiễu quanh giữ phía hữu hướng về Ngài / Ta', đồng bộ nội bộ và gần sát kinh song song SN 6.10.",
+    "Bảo toàn trọn vẹn 9 bậc mụn nhọt và hiệu đính 'kolaṭṭhi / kola' (an10.89:4.3; R1-05): Khôi phục đầy đủ 9 kích thước theo MS Mahāsaṅgīti (kể cả 'quả tiṇḍuka' bị lược trong cả EN Sujato lẫn bản tham khảo HT. Thích Minh Châu); hiệu đính 'kolaṭṭhi / kola' từ 'hạt táo / quả táo' thành 'hạt táo ta / quả táo ta' (khớp SN 6.10:2.3) để tránh hiểu nhầm sang táo tây làm đảo logic kích thước so với quả āmalaka.",
+    "Chính tả nhân danh Mahāsaṅgīti 'Turū' (an10.89:5.1, 5.5, 6.1): Trung thành nguyên bản MS 'turū paccekabrahmā' ('Phạm thiên độc lập Turū'), không pha dị bản 'Tudu' của bản EN/Minh Châu; giữ nguyên chính tả chuẩn 'Kokālika', 'Sahampati', 'Kỳ Viên', 'Xá-lợi-phất', 'Mục-kiền-liên' theo Hiến pháp v1.1.0-LOCKED.",
+    "Chốt số học địa ngục & thứ tự 10 địa ngục lạnh (an10.89:10.1–10.2, 14.5, 15.3–15.13, 19.1–19.2; R1-07, R1-09): Bảo toàn tuyệt đối 100.000 Nirabbuda cùng 36 và 5 Abbuda (bỏ từ chêm 'thời' từ T1, giữ nguyên lược đại từ 'yaṁ' của nguyên thi kệ để không gãy nhịp/phá TM), thang 100 / 1.000 / 100.000 năm (14.5), xe mè 20 hộc (khārī) nước Kiều-tát-la mỗi 100 năm lấy 1 hạt mè (15.3–15.4), và đủ 9 bước ×20 (= 20^9 Abbuda = 1 Paduma) đúng thứ tự MS 'Aṭaṭa → Ahaha' (sửa lỗi đảo vị trí ở bản tham khảo HT. Thích Minh Châu). Tinh chỉnh câu đối ứng seyyathāpi ... evam thành 'Ví như ... thì cũng bằng ...'.",
+    "Nhịp thi kệ 7 tiếng & sắc thái 'manaṁ padūsaye' (an10.89:9.5, 18.5; R1-06): Gọt câu 5 từ 10 tiếng về 7 tiếng ('Khởi ác tâm với chư Thiện Thệ.'), đồng bộ nhịp 7–7–7–7 của 4 câu trước, thể hiện sát nghĩa làm ô uế / khởi ác tâm của 'manaṁ padūsaye' (rộng hơn 'sân hận') và bảo toàn số nhiều 'sugatesu'.",
+    "Đối chiếu 'bala' và 'Adhimānasutta' trong uddāna (an10.90:0.3, 1.2–7.1, 6.4, 8.2–8.4; R1-04, R1-08): Giữ 'sức mạnh' trong chính văn (khớp TM và HT. Minh Châu) song song với 'lực' ở nhan đề :0.3, pháp số 'năm lực' (6.4) và kệ tóm tắt (8.4). Kiểm chứng trực tiếp MS an10_b23/pali_root.json xác nhận an10.86:0.3 là 'Adhimānasutta' ('Kinh Tăng Thượng Mạn'), nên 'Tăng thượng mạn' cho 'māniko' ở 8.2 là chính xác; ghi nhận an10.87:0.3 trong an10_b23_t1.json là 'Kinh Không Khả Ý' (uddāna 8.3 dịch sát na-ppiya là 'Không khả ái', có thể đối chiếu khi T2 an10_b23 hoàn tất).",
+    "Bảo toàn 10 lực bậc lậu tận & chuẩn hóa dấu chấm trong trích dẫn đơn (an10.90:2.2–7.4): Đủ 10 lực theo công thức lặp MS (sát vivekaṭṭhaṁ 'an trú nơi viễn ly' ở 4.1–4.2; chuyển 100% '…pe…' thành '…'; giữ đúng 'năm căn …' lược như MS ở 6.3); thống nhất dấu chấm nằm bên trong ngoặc đơn cong đóng (.’) trên cả 7 đoạn 2.2, 2.6, 3.3, 4.3, 5.3, 6.8, 7.2 cùng an10.89:13.4, 14.5; dòng kết phẩm 7.4 'Phẩm Trưởng Lão là phẩm thứ tư.' chuẩn (phẩm 4 của nhóm 50 kinh thứ hai).",
+    "Hậu kiểm vệ sinh văn bản & Code Gate 2: 0 ngoặc thẳng (\", '), 21/21 ngoặc kép cong “” (an10.89: 19/19, an10.90: 2/2), 10/10 ngoặc đơn cong ‘’ (an10.89: 2/2, an10.90: 8/8), diff=0/0; 0 gạch ngang dài —/–, 0 dấu ba chấm ASCII, 0 sót …pe…, 0 lỗi NFC, 0 phương ngữ sanh/nhứt/Tỳ-kheo/A la hán, 0 từ nối văn máy sinh; Gate 2 PASS (hard_errors=0, warnings=0)."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an10.89:4.1, 12.5, 13.6",
+      "update": "Cập nhật từ T2 (R1-03): thống nhất padakkhiṇaṁ katvā thành 'đi nhiễu quanh giữ phía hữu hướng về Ngài / Ta'."
+    },
+    {
+      "seg_id": "an10.89:4.3",
+      "update": "Cập nhật từ T2 (R1-05): 'hạt táo / quả táo' → 'hạt táo ta / quả táo ta' (khớp SN 6.10:2.3), vẫn bảo toàn 'quả tiṇḍuka' và 'quả beḷuva non' theo MS."
+    },
+    {
+      "seg_id": "an10.89:9.5, 18.5",
+      "update": "Cập nhật từ T2 (R1-06): 'Khởi tâm sân hận đối với các bậc Thiện Thệ.' → 'Khởi ác tâm với chư Thiện Thệ.' (7 tiếng, sát manaṁ padūsaye và giữ số nhiều sugatesu)."
+    },
+    {
+      "seg_id": "an10.89:12.1, 13.2",
+      "update": "Cập nhật từ T2 (R1-02): thống nhất abhikkantāya rattiyā thành 'khi đêm đã về khuya' ở cả hai đoạn."
+    },
+    {
+      "seg_id": "an10.89:15.5–15.13",
+      "update": "Cập nhật từ T2 (R1-09): chỉnh 'bằng một lần tuổi thọ' → 'thì cũng bằng một lần tuổi thọ' (hoàn chỉnh cấu trúc seyyathāpi ... evam, giữ nguyên thứ tự MS Aṭaṭa → Ahaha và bội số ×20)."
+    },
+    {
+      "seg_id": "an10.90:1.3",
+      "update": "Cập nhật từ T2 (R1-01): lược tiểu từ dư 'không' cuối câu hỏi số lượng (kati)."
+    },
+    {
+      "seg_id": "an10.90:2.2, 2.6, 3.3, 4.3, 5.3, 6.8",
+      "update": "Cập nhật từ T2 (R1-10): chuyển vị trí dấu chấm từ ngoài vào trong ngoặc đơn cong đóng (’.) → (.’) để thống nhất với 7.2 và an10.89:13.4, 14.5."
+    },
+    {
+      "seg_id": "an10.89:10.1–10.3, 19.1–19.3, an10.90:0.3, 8.2",
+      "update": "Xác nhận giữ nguyên (R1-04, R1-07, R1-08): bảo toàn 'sức mạnh' chính văn vs 'lực' ở :0.3/6.4/8.4; giữ nguyên số học kệ 10/19 và TM; xác nhận an10.86:0.3 = Adhimānasutta ('Kinh Tăng Thượng Mạn')."
+    }
+  ],
+  "quote_balance_final": {
+    "straight_double": 0,
+    "straight_single": 0,
+    "curly_double_open": 21,
+    "curly_double_close": 21,
+    "curly_single_open": 10,
+    "curly_single_close": 10,
+    "em_dash": 0,
+    "en_dash": 0,
+    "ascii_ellipsis": 0
+  },
+  "gate2_status": "PASS",
+  "gate2_report": {
+    "batch_id": "an10_b24",
+    "gate": 2,
+    "target_file": "g:\\My Drive\\Phật pháp\\Lời Phật thuyết\\Dich_Chuan_Pali_Viet\\batches\\an10_b24\\an10_b24_final.json",
+    "segment_count": 137,
+    "sha256": "84f9b89493b2414a0bf98639ea0b480c4a864b071d99a0948d6f64a603d1f846",
+    "passed": true,
+    "hard_error_count": 0,
+    "warning_count": 0,
+    "hard_errors": [],
+    "warnings": []
+  }
+}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ud 3.1 — Kinh Quả Báo Của Nghiệp (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Ud 3.1 · Kinh Quả Báo Của Nghiệp</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_UD.html">Mục lục</a> · <a class="nav-link" href="ud2.10_Song_Ngu_Pali_Viet.html">&larr; Ud 2.10</a> · <a class="nav-link" href="ud3.2_Song_Ngu_Pali_Viet.html">Ud 3.2 &rarr;</a></div>
+    <h1 class="doc-title">Ud 3.1 — Kinh Quả Báo Của Nghiệp</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Kammavipākajasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Phật Tự Thuyết (Udāna) — Phẩm 3: Phẩm Nanda (Nandavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 12 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-ud3.1:0.1"><div class="vi-line"><span class="seg-id">ud3.1:0.1</span> Cảm Hứng Ngữ 3.1</div><div class="pali-line">Udāna 3.1</div></div><div class="seg seg-h1" id="seg-ud3.1:0.2"><div class="vi-line"><span class="seg-id">ud3.1:0.2</span> Kinh Quả Báo Của Nghiệp</div><div class="pali-line">Kammavipākajasutta</div></div><div class="seg seg-para" id="seg-ud3.1:1.1"><div class="vi-line"><span class="seg-id">ud3.1:1.1</span> Tôi đã nghe như vầy:</div><div class="pali-line">Evaṁ me sutaṁ—</div></div><div class="seg seg-para" id="seg-ud3.1:1.2"><div class="vi-line"><span class="seg-id">ud3.1:1.2</span> Một thời, Thế Tôn trú tại Xá-vệ, ở Kỳ Viên, khu vườn của ông Anāthapiṇḍika.</div><div class="pali-line">ekaṁ samayaṁ bhagavā sāvatthiyaṁ viharati jetavane anāthapiṇḍikassa ārāme.</div></div><div class="seg seg-para" id="seg-ud3.1:1.3"><div class="vi-line"><span class="seg-id">ud3.1:1.3</span> Lúc bấy giờ, có một vị Tỷ-kheo ngồi không xa Thế Tôn, kiết già, giữ thân thẳng, đang nhẫn chịu cảm thọ khổ đau, dữ dội, gay gắt, nhói buốt sinh ra từ quả báo của nghiệp cũ, với chánh niệm, tỉnh giác, không hề nao núng.</div><div class="pali-line">Tena kho pana samayena aññataro bhikkhu bhagavato avidūre nisinno hoti pallaṅkaṁ ābhujitvā ujuṁ kāyaṁ paṇidhāya purāṇakammavipākajaṁ dukkhaṁ tibbaṁ kharaṁ kaṭukaṁ vedanaṁ adhivāsento sato sampajāno avihaññamāno.</div><div class="phil-note"><strong>Ngữ văn học (ud3.1:1.3):</strong> purāṇakammavipākajaṁ … avihaññamāno: hợp từ purāṇa-kamma-vipāka-ja chỉ cảm thọ (vedanā) sinh từ quả báo của nghiệp cũ; avihaññamāno (phân từ hiện tại bị động a + vi + √han) chỉ tâm không bị cơn đau đánh gục hay làm nao núng, khác với soka (sầu buồn).</div><div class="diff-note"><strong>Đối chiếu (ud3.1:1.3):</strong> Đối chiếu HT. Thích Minh Châu: chịu đựng sự đau đớn, kết quả của nghiệp về trước, nhói đau, cực khổ, thống khổ, chánh niệm, tỉnh giác, không có sầu não. — Chuẩn hóa thuật ngữ khóa cứng &#x27;vedanā&#x27; thành &#x27;cảm thọ&#x27;, dịch sát &#x27;purāṇakammavipākajaṁ&#x27; cùng bốn sắc thái đau đớn, và hiệu đính &#x27;avihaññamāno&#x27; (căn a-vi-√han) thành &#x27;không hề nao núng&#x27; thay vì &#x27;không có sầu não&#x27;.</div></div><div class="seg seg-para" id="seg-ud3.1:2.1"><div class="vi-line"><span class="seg-id">ud3.1:2.1</span> Thế Tôn trông thấy vị Tỷ-kheo ấy đang ngồi không xa, kiết già, giữ thân thẳng, nhẫn chịu cảm thọ khổ đau, dữ dội, gay gắt, nhói buốt sinh ra từ quả báo của nghiệp cũ, với chánh niệm, tỉnh giác, không hề nao núng.</div><div class="pali-line">Addasā kho bhagavā taṁ bhikkhuṁ avidūre nisinnaṁ pallaṅkaṁ ābhujitvā ujuṁ kāyaṁ paṇidhāya purāṇakammavipākajaṁ dukkhaṁ tibbaṁ kharaṁ kaṭukaṁ vedanaṁ adhivāsentaṁ sataṁ sampajānaṁ avihaññamānaṁ.</div><div class="diff-note"><strong>Đối chiếu (ud3.1:2.1):</strong> Đối chiếu HT. Thích Minh Châu: (Lược bỏ hoàn toàn câu này) — Bản cũ lược bỏ hoàn toàn câu &#x27;Addasā kho bhagavā taṁ bhikkhuṁ...&#x27;; bản mới khôi phục trọn vẹn theo nguyên bản Pāli Mahāsaṅgīti và đồng bộ &#x27;avihaññamānaṁ&#x27; thành &#x27;không hề nao núng&#x27;.</div></div><div class="seg seg-para" id="seg-ud3.1:3.1"><div class="vi-line"><span class="seg-id">ud3.1:3.1</span> Rồi sau khi hiểu rõ ý nghĩa ấy, vào lúc bấy giờ Thế Tôn thốt lên lời cảm hứng này:</div><div class="pali-line">Atha kho bhagavā etamatthaṁ viditvā tāyaṁ velāyaṁ imaṁ udānaṁ udānesi:</div></div><div class="seg seg-verse" id="seg-ud3.1:4.1"><div class="vi-line"><span class="seg-id">ud3.1:4.1</span> “Vị Tỷ-kheo bỏ hết mọi nghiệp,</div><div class="pali-line">“Sabbakammajahassa bhikkhuno,</div></div><div class="seg seg-verse" id="seg-ud3.1:4.2"><div class="vi-line"><span class="seg-id">ud3.1:4.2</span> Rũ sạch bụi trần đã tạo xưa;</div><div class="pali-line">Dhunamānassa pure kataṁ rajaṁ;</div></div><div class="seg seg-verse" id="seg-ud3.1:4.3"><div class="vi-line"><span class="seg-id">ud3.1:4.3</span> Không ngã sở, an trú, như nhiên,</div><div class="pali-line">Amamassa ṭhitassa tādino,</div><div class="phil-note"><strong>Ngữ văn học (ud3.1:4.3):</strong> amamassa ṭhitassa tādino: ba phẩm tính đặc trưng của bậc A-la-hán — amama (không chấp ngã sở &#x27;của ta&#x27;), ṭhita (an trú vững vàng), và tādin (&#x27;bậc Như Thị / như nhiên&#x27;, không bị bát phong hay khổ lạc làm dao động).</div><div class="diff-note"><strong>Đối chiếu (ud3.1:4.3):</strong> Đối chiếu HT. Thích Minh Châu: An trú, không ngã sở, — Khôi phục phẩm tính &#x27;tādino&#x27; (bậc Như Thị / như nhiên) bị lược sót trong bản cũ và giữ đúng thứ tự bộ ba phẩm tính &#x27;amamassa ṭhitassa tādino&#x27;.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-ud3.1:4.4"><div class="vi-line"><span class="seg-id">ud3.1:4.4</span> Chẳng cần chuyện trò cùng thế nhân.”</div><div class="pali-line">Attho natthi janaṁ lapetave”ti.</div><div class="phil-note"><strong>Ngữ văn học (ud3.1:4.4):</strong> janaṁ lapetave: lapetave là dạng động từ nguyên thể cổ Vệ-đà (hậu tố -tave, căn √lap = nói năng, chuyện trò, than thở), diễn tả bậc giải thoát im lặng chịu đựng đau đớn, không cần than vãn hay chuyện trò cùng thế nhân.</div></div><div class="seg seg-para" id="seg-ud3.1:4.5"><div class="vi-line"><span class="seg-id">ud3.1:4.5</span> Thứ nhất.</div><div class="pali-line">Paṭhamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_UD.html">Mục lục</a> · <a class="nav-link" href="ud2.10_Song_Ngu_Pali_Viet.html">&larr; Ud 2.10</a> · <a class="nav-link" href="ud3.2_Song_Ngu_Pali_Viet.html">Ud 3.2 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>3.1. Kinh Phật Tự Thuyết 3.1 (Ud 21)</h2><p>- **Mã kinh:** `UD 3.1` (*Kammavipākajasutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Phật Tự Thuyết (Udāna)<br>- **Phẩm / Chương:** Chương 3: Phẩm Nanda (Nandavagga)<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [UD 3.1 — *Kammavipākajasutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/03_Kinh_Phat_Tu_Thuyet_ud/ud3.1_Kammavipakajasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/ud3.1](https://suttacentral.net/ud3.1)</p><p>---</p><p>Như vầy tôi nghe:</p><p>Một thời Thế Tôn trú ở *Sàvatthi*, tại *Jetavana*trong khu vườn ông *Anàthapindika*. Lúc bấy giờ, một Tỷ-kheo ngồi không xa Thế Tôn, ngồi kiết già, lưng thẳng, chịu đựng sự đau đớn, kết quả của nghiệp về trước, nhói đau, cực khổ, thống khổ, chánh niệm, tỉnh giác, không có sầu não.</p><p>Thế Tôn, sau khi hiểu biết ý nghĩa này, ngay trong lúc ấy, nói lên lời cảm hứng này:</p><p>&gt; *1. Tỷ-kheo bỏ mọi nghiệp,*<br>&gt; *Tẩy sạch bụi làm trước,*<br>&gt; *An trú, không ngã sở,*<br>&gt; *Không cần nói với người*.</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb13-ptt1.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb13-ptt1.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

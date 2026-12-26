@@ -1,0 +1,147 @@
+{
+  "batch_id": "an6_b09",
+  "phase": "phase5_12",
+  "role": "T2",
+  "sutta_range": "an6.38..an6.42",
+  "label": "AN 6.38–6.42 Kết trọn Phẩm 4 (Devatāvagga) (151 đoạn)",
+  "segment_count": 151,
+  "final_sha256": "4974cfc85d8194e9e2fe58a53944730b507f8593c9096d9c73cf0b66095ef480",
+  "gate1_note": "gate1_report.json ghi nhận passed=true, hard_error_count=0, warning_count=0 trên 151 phân đoạn T1 (sha256=cf031d87c5220c7fb62eee6d82d17ebf05e310f855f5dfc443e618d19fcf475f).",
+  "gate1_warnings_reviewed": [],
+  "r1_total_findings": 10,
+  "decision_counts": {
+    "ACCEPTED": 4,
+    "MODIFIED": 3,
+    "REJECTED": 3
+  },
+  "edited_segments_count": 9,
+  "adjudications": [
+    {
+      "id": "F01",
+      "seg_id": "an6.38:0.1..an6.42:0.1",
+      "severity": "LOW",
+      "category": "HEADER_CONSISTENCY",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ. Nhãn tiêu đề bộ ':0.1' không kèm số kinh ('Tăng Chi Bộ 6') là quy ước khóa cứng đồng bộ xuyên suốt các lô an6_b01..an6_b05, các bản an6_b07..an6_b08 và tiền lệ an5_b29..an5_b45 ('Tăng Chi Bộ 5'). Số hiệu kinh .38–.42 đã bảo toàn ở khóa phân đoạn và dòng Pāli song ngữ 1-1.",
+      "applied_change": "Không sửa; giữ nguyên 'Tăng Chi Bộ 6' trên cả 5 bài kinh."
+    },
+    {
+      "id": "F02",
+      "seg_id": "an6.38:3.1",
+      "severity": "LOW",
+      "category": "TERMINOLOGY",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Trong canonical_tm.json, cụm 'xuất khởi' (15 lượt) được dùng chuyên biệt cho 'vuṭṭhāna' (thoát/rời khỏi thiền, giải thoát), không phải cho 'nikkama' (nỗ lực bước tới); hơn nữa 'xuất khởi' ít thông dụng và dễ nhầm với 'giới phát khởi' (ārabbhadhātu) hoặc 'nekkhamma' (xuất ly). Đổi thành 'giới tinh cần' để đồng bộ tiền lệ an1.18:1.1 và sn46.51:8.2 ('tinh cần giới') trong khi giữ trật tự danh từ 'giới + X' của an6.38.",
+      "applied_change": "an6.38:3.1: 'có giới xuất khởi hay không' → 'có giới tinh cần hay không'."
+    },
+    {
+      "id": "F03",
+      "seg_id": "an6.38:2.5",
+      "severity": "LOW",
+      "category": "STYLE_SYNTAX",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Cụm 'sự người khác làm' ghép danh từ hóa 'sự' trực tiếp trước mệnh đề có chủ ngữ nên hơi gượng. Sửa thành 'đây là việc người khác làm.' giúp tiếng Việt tự nhiên, khớp chuẩn diễn đạt phổ biến trong canonical_tm.json (78 lượt 'người khác làm') mà vẫn giữ nguyên 'sự tự làm của các chúng sinh'.",
+      "applied_change": "an6.38:2.5: 'đây là sự người khác làm.' → 'đây là việc người khác làm.'."
+    },
+    {
+      "id": "F04",
+      "seg_id": "an6.38:3.9",
+      "severity": "LOW",
+      "category": "STYLE_SYNTAX",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Phân đoạn lặp nguyên văn cấu trúc 'ayaṁ sattānaṁ attakāro ayaṁ parakāro' của an6.38:2.5; đồng bộ sửa thành 'đây là việc người khác làm.'.",
+      "applied_change": "an6.38:3.9: 'đây là sự người khác làm.' → 'đây là việc người khác làm.'."
+    },
+    {
+      "id": "F05",
+      "seg_id": "an6.42:2.7",
+      "severity": "LOW",
+      "category": "TERMINOLOGY_NUANCE",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận nhận định rằng 'ngủ nghỉ' làm dịu sắc thái phê phán của 'middhasukhaṁ'. Tuy nhiên hiệu chỉnh phương án gợi ý của R1: trong thuật ngữ Phật học và canonical_tm.json (109 lượt), 'hôn trầm' ứng với 'thina', còn 'middha' là 'thụy miên' (drowsiness/torpor). Đổi thành 'thứ lạc thụy miên ấy' để giữ chuẩn xác cặp thuật ngữ và đồng bộ trực tiếp với bản song song đã chốt an5.30:2.7 (an5_b04_final.json) cùng an5.206:2.3 (an5_b39_final.json).",
+      "applied_change": "an6.42:2.7: 'thứ lạc ngủ nghỉ ấy,' → 'thứ lạc thụy miên ấy,'."
+    },
+    {
+      "id": "F06",
+      "seg_id": "an6.42:4.3",
+      "severity": "LOW",
+      "category": "TERMINOLOGY_NUANCE",
+      "decision": "MODIFIED",
+      "rationale": "Cùng căn cứ từ nguyên và tiền lệ với F05: hiệu chỉnh 'thứ lạc ngủ nghỉ ấy' thành 'thứ lạc thụy miên ấy', đồng bộ hoàn toàn với an6.42:2.7, an5.30:4.3 (an5_b04_final.json) và an5.206:2.3.",
+      "applied_change": "an6.42:4.3: 'thứ lạc ngủ nghỉ ấy,' → 'thứ lạc thụy miên ấy,'."
+    },
+    {
+      "id": "F07",
+      "seg_id": "an6.38:1.5",
+      "severity": "INFO",
+      "category": "GRAMMAR_IDIOM",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ đề xuất sửa đổi. Bản T1 'mong Ta đừng thấy hay nghe' phản ánh chính xác cấu trúc cấm chỉ/cầu mong 'mā' + aorist 1sg trong nguyên bản Pāli (đồng nhất với an6.38:4.1 và tiền lệ khóa canonical_tm.json tại an6.42:2.5, 4.1 'mong Ta đừng gặp gỡ danh vọng'). Ghi nhận cách hiểu cảm thán ở một số bản dịch cũ trong philological_notes.",
+      "applied_change": "Không sửa; giữ nguyên 'mong Ta đừng thấy hay nghe' tại an6.38:1.5 và 4.1."
+    },
+    {
+      "id": "F08",
+      "seg_id": "an6.42:1.8",
+      "severity": "INFO",
+      "category": "ELLIPSIS_RESTORATION",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ đề xuất sửa đổi. Việc thể hiện thành ngữ trọn câu 'lành thay sự chiêm ngưỡng các bậc A-la-hán như vậy!' sau dấu lược '…' bảo đảm ngữ pháp tiếng Việt hoàn chỉnh theo đúng công thức kinh điển gốc ('sādhu kho pana tathārūpānaṁ arahataṁ dassanaṁ hoti'). Ghi nhận minh bạch việc khôi phục trong philological_notes.",
+      "applied_change": "Không sửa; giữ nguyên câu an6.42:1.8."
+    },
+    {
+      "id": "F09",
+      "seg_id": "an6.40:1.5",
+      "severity": "INFO",
+      "category": "TERMINOLOGY_NUANCE",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Từ điển DOP/PED ghi nhận 'appatissa/sappatissa' mang nghĩa thiếu/có lòng kính thuận, vâng phục (deferential, obedient), sắc nét hơn 'tùy thuận'. Đổi sang 'không kính thuận' / 'kính thuận' đồng bộ trực tiếp với canonical_tm.json (12 lượt 'kính thuận'), an5_b03 (an5.21–22), dn33_b06 (dn33:2.2.21–23, 52–53, 62–63), iti_b02 và sn6_b01. Áp dụng đồng bộ 6 lượt ở an6.40:1.5 và 6 lượt ở an6.40:2.2.",
+      "applied_change": "an6.40:1.5 (6 lượt): 'không tùy thuận' → 'không kính thuận'; an6.40:2.2 (6 lượt): 'tùy thuận' → 'kính thuận'."
+    },
+    {
+      "id": "F10",
+      "seg_id": "an6.42:9.2",
+      "severity": "INFO",
+      "category": "STYLE_NUANCE",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận nhận xét rằng 'núi thẳm' thêm hình ảnh núi non không có trong 'araññavanapatthāni'. Tuy nhiên thay vì rút gọn thành 'nơi rừng sâu vắng vẻ' (làm mất cặp danh từ kép và lặp từ 'vắng vẻ'), hiệu chỉnh thành 'các chỗ ở vắng vẻ nơi rừng hoang, rừng sâu' để giữ đủ 'arañña' (rừng hoang) và 'vanapattha' (rừng sâu), khớp tiền lệ canonical_tm.json. Đồng bộ tại an6.42:10.2.",
+      "applied_change": "an6.42:9.2 và 10.2: 'các chỗ ở vắng vẻ nơi rừng sâu núi thẳm' → 'các chỗ ở vắng vẻ nơi rừng hoang, rừng sâu'."
+    }
+  ],
+  "philological_notes": [
+    "an6.38:0.1–an6.42:0.3 — Tiêu đề chuẩn thuần Việt sạch trên cả 5 kinh: ':0.1'='Tăng Chi Bộ 6' đồng bộ an6_b01..b05 (bác bỏ F01); ':0.2'='4. Phẩm Chư Thiên' khớp an6_b08 (Devatāvagga); ':0.3' giữ thuần Việt và dấu phụ chuẩn NFC ở 'Kinh Kimila' và 'Kinh Nāgita'.",
+    "an6.38:1.5, 4.1 & an6.42:2.5, 4.1 — Thống nhất ngữ pháp thức cầu mong/cấm chỉ 'mā' + aorist ngôi 1 số ít ('māhaṁ ... addasaṁ vā assosiṁ vā' = 'mong Ta đừng thấy hay nghe'; 'māhaṁ ... samāgamaṁ' = 'mong Ta đừng gặp gỡ'), sửa sai lệch quá khứ phủ định của bản cũ; ghi nhận một số bản dịch giải hiểu theo lối cảm thán 'chưa từng thấy hay nghe' (F07).",
+    "an6.38:2.1–3.9 — Bảo toàn đủ 6 giới tinh tấn theo đúng thứ tự Mahāsaṅgīti (ārabbha, nikkama, parakkama, thāma, ṭhiti, upakkama), sửa lỗi đảo/nhầm 'parakkamadhātu' thành 'khởi nhập giới' của bản cũ; nâng cấp 'giới xuất khởi' → 'giới tinh cần' (F02, tránh lẫn 'vuṭṭhāna' trong TM và đồng bộ an1.18/sn46.51 'tinh cần giới'); chuẩn hóa 'đây là việc người khác làm.' cho 'ayaṁ parakāro' (F03, F04); tránh bẫy 'sati' vị cách tuyệt đối không nhầm thành 'chánh niệm'.",
+    "an6.39:1.4–2.11 — Đối xứng phủ định/khẳng định chuẩn xác giữa 3 căn bất thiện (tham, sân, si → địa ngục, bàng sinh, ngạ quỷ, ác thú) và 3 căn thiện (không tham, không sân, không si → chư Thiên, loài người, thiện thú), khắc phục hoàn toàn lỗi lặp câu làm rơi 'amohajena kammena' và chính tả 'ngạ quỹ'/'sanh' ở bản cũ.",
+    "an6.40:1.2–2.3 — Bảo lưu tuyệt đối chính tả Mahāsaṅgīti 'Kimila' (8 lượt trong an6.40 + 1 lượt ở uddāna an6.42:12.4, 0 vết dị bản 'Kimbila') và đính chính địa danh 'niculavane' ('khu rừng Nicula', sửa lỗi 'rừng Trúc' của bản cũ). Hiệu đính cặp 'appatissā/sappatissā' từ 'tùy thuận' sang 'kính thuận' trên cả 12 vị trí (F09), đồng bộ canonical_tm.json, dn33_b06, an5_b03, iti_b02 và sn6_b01.",
+    "an6.41:1.2–2.10 — Chuẩn hóa nhân/địa danh theo từ điển v1.1.0-LOCKED ('Xá-lợi-phất', 'thành Vương Xá', 'núi Linh Thứu'); giữ đủ 6 giới (đất, nước, lửa, gió, tịnh, bất tịnh) với 'thắng giải' ('adhimucceyya'), sửa lỗi gõ 'thần không' → 'thần thông' và lược chú thích trong ngoặc không thuộc gốc Pāli.",
+    "an6.42:1.2–1.9 — Bảo lưu chính tả Pāli NFC 'Icchānaṅgala' (10 lượt) và 'Nāgita' (26 lượt) cùng tên quen thuộc 'Kiều-tát-la' (Kosala); giữ đúng dấu lược '…' theo '…pe…' Mahāsaṅgīti tại 1.7 và 1.8 (chỉ thể hiện đủ thành ngữ tiếng Việt 'lành thay sự chiêm ngưỡng các bậc A-la-hán như vậy!' ở cuối 1.8, F08); tránh bẫy từ điển 'aṭṭhaṁsu' (đứng, không phải 'bát giác').",
+    "an6.42:2.6–2.7, 4.2–4.3 — Bảo toàn hiệu đính quan trọng 'nekkhammasukhassa' = 'lạc xuất ly' và phủ định 'nayimassa ... nikāmalābhī akicchalābhī akasiralābhī' (ghi nhận cách diễn đạt tách phạm vi phủ định tại an5.30:2.6 để tham khảo liên bộ). Đổi 'middhasukhaṁ' từ 'thứ lạc ngủ nghỉ' sang 'thứ lạc thụy miên' (F05, F06), phân biệt chặt 'thụy miên' (middha) với 'hôn trầm' (thina) và đồng bộ an5.30:2.7, 4.3 cùng an5.206:2.3.",
+    "an6.42:5.1–12.4 — Kiểm chứng trọn 6 cặp so sánh sống ở cuối làng / ở rừng (đúng cực không hài lòng/hài lòng và thuật ngữ khóa 'tác ý' ở 6.3). Hiệu đính 'araññavanapatthāni' bỏ từ 'núi thẳm' ngoài gốc thành 'nơi rừng hoang, rừng sâu' (F10, 9.2 và 10.2). Đoạn kết phẩm 'Phẩm Chư Thiên là phẩm thứ tư.' và 4 câu kệ uddāna đếm khớp đủ 12 kinh, giữ 'Mục-kiền-liên' ('Moggallāna', không tự thêm 'Đại') và 'Kimila'."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an6.38:3.1",
+      "update": "Đổi 'có giới xuất khởi hay không' → 'có giới tinh cần hay không' cho 'nikkamadhātu', tránh trùng 'vuṭṭhāna' ('xuất khởi') trong canonical_tm.json và đồng bộ tiền lệ an1.18/sn46.51 (F02)."
+    },
+    {
+      "seg_id": "an6.38:2.5, an6.38:3.9",
+      "update": "Chuốt 'đây là sự người khác làm.' → 'đây là việc người khác làm.' cho 'ayaṁ parakāro' tự nhiên tiếng Việt (F03, F04)."
+    },
+    {
+      "seg_id": "an6.40:1.5, an6.40:2.2",
+      "update": "Đồng bộ 'appatissā/sappatissā': 'không tùy thuận' → 'không kính thuận' (6 lượt ở 1.5) và 'tùy thuận' → 'kính thuận' (6 lượt ở 2.2), khớp canonical_tm.json, dn33_b06, an5_b03, iti_b02 và sn6_b01 (F09)."
+    },
+    {
+      "seg_id": "an6.42:2.7, an6.42:4.3",
+      "update": "Đổi 'thứ lạc ngủ nghỉ ấy,' → 'thứ lạc thụy miên ấy,' cho 'middhasukhaṁ', phân biệt với 'hôn trầm' (thina) và khớp an5.30:2.7, 4.3 cùng an5.206:2.3 (F05, F06)."
+    },
+    {
+      "seg_id": "an6.42:9.2, an6.42:10.2",
+      "update": "Bỏ chữ 'núi thẳm' không có trong Pāli 'araññavanapatthāni': 'các chỗ ở vắng vẻ nơi rừng sâu núi thẳm' → 'các chỗ ở vắng vẻ nơi rừng hoang, rừng sâu' (F10)."
+    },
+    {
+      "seg_id": "an6.38:0.1..an6.42:0.1, an6.38:1.5, an6.42:1.8",
+      "update": "Bảo lưu nguyên văn T1: ':0.1' = 'Tăng Chi Bộ 6' (F01), 'mong Ta đừng thấy hay nghe' (F07), và câu hoàn chỉnh sau '…' tại an6.42:1.8 (F08)."
+    }
+  ]
+}

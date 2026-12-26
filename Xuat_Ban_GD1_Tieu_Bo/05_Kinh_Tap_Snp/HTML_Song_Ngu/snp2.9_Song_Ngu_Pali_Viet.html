@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snp 2.9 — Kinh Thế Nào Là Giới (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Snp 2.9 · Kinh Thế Nào Là Giới</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SNP.html">Mục lục</a> · <a class="nav-link" href="snp2.8_Song_Ngu_Pali_Viet.html">&larr; Snp 2.8</a> · <a class="nav-link" href="snp2.10_Song_Ngu_Pali_Viet.html">Snp 2.10 &rarr;</a></div>
+    <h1 class="doc-title">Snp 2.9 — Kinh Thế Nào Là Giới</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Kiṁsīlasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Tập (Sutta Nipāta) — Phẩm 2: Phẩm Nhỏ (Cūḷavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 31 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-snp2.9:0.1"><div class="vi-line"><span class="seg-id">snp2.9:0.1</span> Kinh Tập 2.9</div><div class="pali-line">Sutta Nipāta 2.9</div></div><div class="seg seg-h1" id="seg-snp2.9:0.2"><div class="vi-line"><span class="seg-id">snp2.9:0.2</span> Kinh Thế Nào Là Giới</div><div class="pali-line">Kiṁsīlasutta</div></div><div class="seg seg-verse" id="seg-snp2.9:1.1"><div class="vi-line"><span class="seg-id">snp2.9:1.1</span> “Có giới hạnh thế nào, sở hành ra sao,</div><div class="pali-line">“Kiṁsīlo kiṁsamācāro,</div></div><div class="seg seg-verse" id="seg-snp2.9:1.2"><div class="vi-line"><span class="seg-id">snp2.9:1.2</span> Vun bồi những hành nghiệp nào;</div><div class="pali-line">kāni kammāni brūhayaṁ;</div></div><div class="seg seg-verse" id="seg-snp2.9:1.3"><div class="vi-line"><span class="seg-id">snp2.9:1.3</span> Để một người được chân chánh an trú vững vàng,</div><div class="pali-line">Naro sammā niviṭṭhassa,</div><div class="phil-note"><strong>Ngữ văn học (snp2.9:1.3):</strong> sammā niviṭṭhassa là hình thức ghép niviṭṭho + assa (opt. 3sg. của √as), nghĩa là &#x27;được chân chánh an trú/thiết lập vững vàng&#x27; (từ ni-√vis), cần phân biệt rạch ròi với sammādiṭṭhi (chánh kiến).</div><div class="diff-note"><strong>Đối chiếu (snp2.9:1.3):</strong> Đối chiếu HT. Thích Minh Châu: Ðể người chánh nhập cuộc, — Bám sát từ nguyên sammā niviṭṭhassa (chân chánh an trú/thiết lập vững vàng), thay cách diễn đạt hiện đại &#x27;nhập cuộc&#x27; và tránh nhầm sang &#x27;chánh kiến&#x27;.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp2.9:1.4"><div class="vi-line"><span class="seg-id">snp2.9:1.4</span> Và chứng đạt mục đích tối thượng?”</div><div class="pali-line">uttamatthañca pāpuṇe”.</div></div><div class="seg seg-verse" id="seg-snp2.9:2.1"><div class="vi-line"><span class="seg-id">snp2.9:2.1</span> “Hãy kính trọng bậc trưởng thượng, chớ mang lòng ganh tị,</div><div class="pali-line">“Vuḍḍhāpacāyī anusūyako siyā,</div></div><div class="seg seg-verse" id="seg-snp2.9:2.2"><div class="vi-line"><span class="seg-id">snp2.9:2.2</span> Và biết đúng thời cơ để yết kiến bậc tôn sư;</div><div class="pali-line">Kālaññū cassa garūnaṁ dassanāya;</div></div><div class="seg seg-verse" id="seg-snp2.9:2.3"><div class="vi-line"><span class="seg-id">snp2.9:2.3</span> Biết quý trọng thời khắc khi pháp thoại được tuyên thuyết,</div><div class="pali-line">Dhammiṁ kathaṁ erayitaṁ khaṇaññū,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp2.9:2.4"><div class="vi-line"><span class="seg-id">snp2.9:2.4</span> Hãy cung kính lắng nghe những lời khéo nói.</div><div class="pali-line">Suṇeyya sakkacca subhāsitāni.</div></div><div class="seg seg-verse" id="seg-snp2.9:3.1"><div class="vi-line"><span class="seg-id">snp2.9:3.1</span> Hãy đến đúng thời trước mặt bậc tôn sư,</div><div class="pali-line">Kālena gacche garūnaṁ sakāsaṁ,</div></div><div class="seg seg-verse" id="seg-snp2.9:3.2"><div class="vi-line"><span class="seg-id">snp2.9:3.2</span> Bỏ lòng cứng cỏi, sống hạnh khiêm cung;</div><div class="pali-line">Thambhaṁ niraṅkatvā nivātavutti;</div></div><div class="seg seg-verse" id="seg-snp2.9:3.3"><div class="vi-line"><span class="seg-id">snp2.9:3.3</span> Nghĩa lý và Chánh pháp, tự chế và Phạm hạnh,</div><div class="pali-line">Atthaṁ dhammaṁ saṁyamaṁ brahmacariyaṁ,</div><div class="diff-note"><strong>Đối chiếu (snp2.9:3.3):</strong> Đối chiếu HT. Thích Minh Châu: Hãy nhớ nghĩ ức niệm, Hãy chơn chánh hành trì, Mục đích và Chánh pháp, Chế ngự và Phạm hạnh — Khôi phục đúng trật tự 1-1 pāda giữa 3.3 (tân ngữ) và 3.4 (động từ), thay vì đảo ngược thứ tự hai dòng kệ.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp2.9:3.4"><div class="vi-line"><span class="seg-id">snp2.9:3.4</span> Hãy thường xuyên tùy niệm và chân chánh hành trì.</div><div class="pali-line">Anussare ceva samācare ca.</div></div><div class="seg seg-verse" id="seg-snp2.9:4.1"><div class="vi-line"><span class="seg-id">snp2.9:4.1</span> Vui Pháp, yêu mến Pháp,</div><div class="pali-line">Dhammārāmo dhammarato,</div></div><div class="seg seg-verse" id="seg-snp2.9:4.2"><div class="vi-line"><span class="seg-id">snp2.9:4.2</span> An trú trong Pháp, giỏi phân biệt Chánh pháp;</div><div class="pali-line">Dhamme ṭhito dhammavinicchayaññū;</div></div><div class="seg seg-verse" id="seg-snp2.9:4.3"><div class="vi-line"><span class="seg-id">snp2.9:4.3</span> Tuyệt không thốt lời làm ô nhiễm Chánh pháp,</div><div class="pali-line">Nevācare dhammasandosavādaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp2.9:4.4"><div class="vi-line"><span class="seg-id">snp2.9:4.4</span> Hãy nương theo những lời chân thật, khéo nói.</div><div class="pali-line">Tacchehi nīyetha subhāsitehi.</div></div><div class="seg seg-verse" id="seg-snp2.9:5.1"><div class="vi-line"><span class="seg-id">snp2.9:5.1</span> Cười cợt, lắm lời, than khóc và sân hận,</div><div class="pali-line">Hassaṁ jappaṁ paridevaṁ padosaṁ,</div></div><div class="seg seg-verse" id="seg-snp2.9:5.2"><div class="vi-line"><span class="seg-id">snp2.9:5.2</span> Man trá, giả dối, tham lam và kiêu mạn;</div><div class="pali-line">Māyākataṁ kuhanaṁ giddhi mānaṁ;</div></div><div class="seg seg-verse" id="seg-snp2.9:5.3"><div class="vi-line"><span class="seg-id">snp2.9:5.3</span> Hung hăng, thô bạo, cấu uế và mê đắm,</div><div class="pali-line">Sārambhaṁ kakkasaṁ kasāvañca mucchaṁ,</div><div class="diff-note"><strong>Đối chiếu (snp2.9:5.3):</strong> Đối chiếu HT. Thích Minh Châu: Bồng bột và bạo ngôn, Cứng rắn và đam mê, — Hiệu đính kakkasaṁ (thô bạo) và kasāvaṁ (cấu uế), đồng thời bỏ chữ &#x27;Bỏ&#x27; lặp đầu dòng để gom động từ hitvā về 5.4 đúng cấu trúc Pāli.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp2.9:5.4"><div class="vi-line"><span class="seg-id">snp2.9:5.4</span> Từ bỏ tất cả, hãy sống lìa kiêu say, tự tâm vững chãi.</div><div class="pali-line">Hitvā care vītamado ṭhitatto.</div></div><div class="seg seg-verse" id="seg-snp2.9:6.1"><div class="vi-line"><span class="seg-id">snp2.9:6.1</span> Lõi tinh hoa của lời khéo nói là sự hiểu thấu,</div><div class="pali-line">Viññātasārāni subhāsitāni,</div></div><div class="seg seg-verse" id="seg-snp2.9:6.2"><div class="vi-line"><span class="seg-id">snp2.9:6.2</span> Điều đã nghe và hiểu thấu lấy thiền định làm cốt lõi;</div><div class="pali-line">Sutañca viññātasamādhisāraṁ;</div><div class="phil-note"><strong>Ngữ văn học (snp2.9:6.2):</strong> Chuỗi hợp từ bahubbīhi viññātasārāni (6.1) và viññātasamādhisāraṁ (6.2) thiết lập thang bậc cốt lõi: lời khéo nói lấy sự hiểu thấu (viññāta) làm lõi, còn đa văn và sự hiểu thấu lại lấy thiền định (samādhi) làm lõi.</div><div class="diff-note"><strong>Đối chiếu (snp2.9:6.2):</strong> Đối chiếu HT. Thích Minh Châu: Ðươc nghe khéo thức tri, Cốt lõi của thiền định, — Sửa lỗi số hóa (&#x27;Ðươc&#x27;, &#x27;đươc&#x27;) và làm rõ quan hệ hợp từ bahubbīhi &#x27;viññātasamādhisāraṁ&#x27; (lấy thiền định làm cốt lõi).</div></div><div class="seg seg-verse" id="seg-snp2.9:6.3"><div class="vi-line"><span class="seg-id">snp2.9:6.3</span> Trí tuệ và đa văn chẳng thể tăng trưởng nơi người ấy,</div><div class="pali-line">Na tassa paññā ca sutañca vaḍḍhati,</div><div class="diff-note"><strong>Đối chiếu (snp2.9:6.3):</strong> Đối chiếu HT. Thích Minh Châu: Với con người hấp tấp, Lại phóng dật buông lung, Trí tuệ, đều được nghe, Không có thể tăng trưởng. — Khôi phục đúng thứ tự 1-1 pāda 6.3–6.4 và sửa lỗi chính tả &#x27;đều được nghe&#x27; (thay vì &#x27;điều được nghe&#x27;).</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp2.9:6.4"><div class="vi-line"><span class="seg-id">snp2.9:6.4</span> Kẻ nào vốn hấp tấp, vội vã và phóng dật.</div><div class="pali-line">Yo sāhaso hoti naro pamatto.</div></div><div class="seg seg-verse" id="seg-snp2.9:7.1"><div class="vi-line"><span class="seg-id">snp2.9:7.1</span> Còn những ai hoan hỷ trong Chánh pháp bậc Thánh tuyên thuyết,</div><div class="pali-line">Dhamme ca ye ariyapavedite ratā,</div></div><div class="seg seg-verse" id="seg-snp2.9:7.2"><div class="vi-line"><span class="seg-id">snp2.9:7.2</span> Họ là bậc vô thượng về lời nói, ý nghĩ và hành động;</div><div class="pali-line">Anuttarā te vacasā manasā kammunā ca;</div></div><div class="seg seg-verse" id="seg-snp2.9:7.3"><div class="vi-line"><span class="seg-id">snp2.9:7.3</span> Họ an trú vững vàng trong tịch tịnh, nhu hòa và thiền định,</div><div class="pali-line">Te santisoraccasamādhisaṇṭhitā,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp2.9:7.4"><div class="vi-line"><span class="seg-id">snp2.9:7.4</span> Đã chứng đạt cốt lõi của đa văn và trí tuệ.”</div><div class="pali-line">Sutassa paññāya ca sāramajjhagū”ti.</div></div><div class="seg seg-para" id="seg-snp2.9:7.5"><div class="vi-line"><span class="seg-id">snp2.9:7.5</span> Kinh Thế Nào Là Giới thứ chín.</div><div class="pali-line">Kiṁsīlasuttaṁ navamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SNP.html">Mục lục</a> · <a class="nav-link" href="snp2.8_Song_Ngu_Pali_Viet.html">&larr; Snp 2.8</a> · <a class="nav-link" href="snp2.10_Song_Ngu_Pali_Viet.html">Snp 2.10 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>2.9. Kinh Thế Nào là Giới</h2><p>- **Mã kinh:** `SNP 2.9` (*Kiṁsīlasutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Tập (Suttanipāta)<br>- **Phẩm / Chương:** Chương 2: Tiểu Phẩm (Cūḷavagga)<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SNP 2.9 — *Kiṁsīlasutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/05_Kinh_Tap_snp/snp2.9_Kimsilasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/snp2.9](https://suttacentral.net/snp2.9)</p><p>---</p><p>&gt; 324. Thế nào là giới đức?<br>&gt; Thế nào là chánh hạnh?<br>&gt; Cần phải làm tăng trưởng.<br>&gt; Thân khẩu ý nghiệp nào?<br>&gt; Ðể người chánh nhập cuộc,<br>&gt; Ðạt được đích tối thượng?<br>&gt;<br>&gt; 325. Kính lễ bậc trưởng thượng,<br>&gt; Không ganh tị một ai,<br>&gt; Cần phải biết thời gian,<br>&gt; Ðể yết kiến Ðạo sư,<br>&gt; Biết được đúng thời khắc,<br>&gt; Thuyết pháp bắt đầu giảng,<br>&gt; Hãy cẩn thận lắng nghe,<br>&gt; Lời giảng được khéo nói.<br>&gt;<br>&gt; 326. Hãy đi đến đúng thời,<br>&gt; Trước mặt vị Ðạo Sư,<br>&gt; Từ bỏ tánh cứng đầu,<br>&gt; Với thái độ khiêm tốn,<br>&gt; Hãy nhớ nghĩ ức niệm,<br>&gt; Hãy chơn chánh hành trì,<br>&gt; Mục đích và Chánh pháp,<br>&gt; Chế ngự và Phạm hạnh<br>&gt;<br>&gt; 327. Vui thích trong Chánh Pháp<br>&gt; Hoan hỷ trong Chánh Pháp,<br>&gt; An trú trên Chánh pháp,<br>&gt; Biết phân tích Chánh pháp,<br>&gt; Sở hành không làm gì,<br>&gt; Có lời uế nhiễm pháp,<br>&gt; Chịu hướng dẫn lãnh đạo,<br>&gt; Lời trung thực khéo nói.<br>&gt;<br>&gt; 328. Bỏ cười đùa, lắm miệng,<br>&gt; Khóc than và sân hận,<br>&gt; Làm những điều man trá,<br>&gt; Lừa đảo, tham, kiêu mạn,<br>&gt; Bồng bột và bạo ngôn,<br>&gt; Cứng rắn và đam mê,<br>&gt; Sống từ bỏ tất cả,<br>&gt; Ly say đắm, kiên trì.<br>&gt;<br>&gt; 329. Thức tri được cốt lõi,<br>&gt; Những lời đươc khéo nói,<br>&gt; Ðươc nghe khéo thức tri,<br>&gt; Cốt lõi của thiền định,<br>&gt; Với con người hấp tấp,<br>&gt; Lại phóng dật buông lung,<br>&gt; Trí tuệ, đều được nghe,<br>&gt; Không có thể tăng trưởng.<br>&gt;<br>&gt; 330. An vui thích Chánh pháp,<br>&gt; Do bậc Thánh tuyên thuyết,<br>&gt; Họ trở thành vô thượng,<br>&gt; Về lời ý và nghiệp,<br>&gt; Họ an tịnh nhu hòa,<br>&gt; An trú trên thiền định,<br>&gt; Chứng đạt được cốt lõi,<br>&gt; Pháp được nghe, trí tuệ.</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb15-kt2.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb15-kt2.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

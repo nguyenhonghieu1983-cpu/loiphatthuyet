@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iti 24 — Kinh Đống Xương (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Iti 24 · Kinh Đống Xương</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti23_Song_Ngu_Pali_Viet.html">&larr; Iti 23</a> · <a class="nav-link" href="iti25_Song_Ngu_Pali_Viet.html">Iti 25 &rarr;</a></div>
+    <h1 class="doc-title">Iti 24 — Kinh Đống Xương</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Aṭṭhipuñjasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Phật Thuyết Như Vậy (Itivuttaka) — Chương Một Pháp (Ekakanipāta) — Phẩm Thứ Ba (Tatiyavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 28 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-iti24:0.1"><div class="vi-line"><span class="seg-id">iti24:0.1</span> Kinh Phật Thuyết Như Vậy 24</div><div class="pali-line">Itivuttaka 24</div></div><div class="seg seg-para" id="seg-iti24:0.2"><div class="vi-line"><span class="seg-id">iti24:0.2</span> Chương Một Pháp</div><div class="pali-line">Ekakanipāta</div></div><div class="seg seg-para" id="seg-iti24:0.3"><div class="vi-line"><span class="seg-id">iti24:0.3</span> Phẩm Thứ Ba</div><div class="pali-line">Tatiyavagga</div></div><div class="seg seg-h1" id="seg-iti24:0.4"><div class="vi-line"><span class="seg-id">iti24:0.4</span> Kinh Đống Xương</div><div class="pali-line">Aṭṭhipuñjasutta</div></div><div class="seg seg-para" id="seg-iti24:1.1"><div class="vi-line"><span class="seg-id">iti24:1.1</span> Điều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, tôi đã nghe như vậy:</div><div class="pali-line">Vuttañhetaṁ bhagavatā vuttamarahatāti me sutaṁ:</div></div><div class="seg seg-para" id="seg-iti24:2.1"><div class="vi-line"><span class="seg-id">iti24:2.1</span> “Này các Tỷ-kheo, khối xương, đống xương, chồng xương của một người rong ruổi luân hồi trong một kiếp có thể lớn bằng núi Vepulla này, nếu có người thu gom lại và phần đã gom ấy không bị hủy hoại.”</div><div class="pali-line">“Ekapuggalassa, bhikkhave, kappaṁ sandhāvato saṁsarato siyā evaṁ mahā aṭṭhikaṅkalo aṭṭhipuñjo aṭṭhirāsi yathāyaṁ vepullo pabbato, sace saṁhārako assa, sambhatañca na vinasseyyā”ti.</div><div class="phil-note"><strong>Ngữ văn học (iti24:2.1):</strong> Bộ ba từ đồng nghĩa tăng tiến &#x27;aṭṭhikaṅkalo aṭṭhipuñjo aṭṭhirāsi&#x27;: Sớ giải giải thích &#x27;kaṅkalo&#x27; ở ngữ cảnh này là &#x27;aṭṭhisaṅghāto&#x27; (khối/tập hợp xương), nối tiếp bởi &#x27;puñja&#x27; (đống) và &#x27;rāsi&#x27; (chồng), nhấn mạnh sự chồng chất vô tận của khổ luân hồi chỉ trong một đại kiếp (kappaṁ).</div><div class="diff-note"><strong>Đối chiếu (iti24:2.1):</strong> Đối chiếu HT. Thích Minh Châu: Các xương của một người, này các Tỷ-kheo, chạy dài, lưu chuyển có thể lớn như một đồi xương, một chồng xương, một đống xương, như núi Vepulla này, nếu có người thâu người lượm xương lại — Bổ sung &#x27;kappaṁ&#x27; (trong một kiếp) bị lược mất trong bản Minh Châu, hiệu đính &#x27;aṭṭhikaṅkalo&#x27; là &#x27;khối xương&#x27; theo Sớ giải (aṭṭhisaṅghāto) và sửa lỗi đánh máy.</div></div><div class="seg seg-para" id="seg-iti24:2.2"><div class="vi-line"><span class="seg-id">iti24:2.2</span> Thế Tôn đã nói lên ý nghĩa này.</div><div class="pali-line">Etamatthaṁ bhagavā avoca.</div></div><div class="seg seg-para" id="seg-iti24:2.3"><div class="vi-line"><span class="seg-id">iti24:2.3</span> Tại đây, điều này được nói đến như sau:</div><div class="pali-line">Tatthetaṁ iti vuccati:</div></div><div class="seg seg-verse" id="seg-iti24:3.1"><div class="vi-line"><span class="seg-id">iti24:3.1</span> “Một người trong một kiếp,</div><div class="pali-line">“Ekassekena kappena,</div></div><div class="seg seg-verse" id="seg-iti24:3.2"><div class="vi-line"><span class="seg-id">iti24:3.2</span> Xương cốt chất thành đống;</div><div class="pali-line">puggalassaṭṭhisañcayo;</div></div><div class="seg seg-verse" id="seg-iti24:3.3"><div class="vi-line"><span class="seg-id">iti24:3.3</span> Có thể lớn bằng núi,</div><div class="pali-line">Siyā pabbatasamo rāsi,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti24:3.4"><div class="vi-line"><span class="seg-id">iti24:3.4</span> Bậc Đại ẩn sĩ dạy.</div><div class="pali-line">iti vuttaṁ mahesinā.</div></div><div class="seg seg-verse" id="seg-iti24:4.1"><div class="vi-line"><span class="seg-id">iti24:4.1</span> Núi ấy đã được nêu,</div><div class="pali-line">So kho panāyaṁ akkhāto,</div><div class="diff-note"><strong>Đối chiếu (iti24:4.1):</strong> Đối chiếu HT. Thích Minh Châu: Ðó tức là núi lớn, / Gọi núi Vepulla, — Khóa đúng chủ ngữ ngữ pháp Pāli &#x27;So kho panāyaṁ akkhāto, vepullo pabbato mahā&#x27; (chỉ ngọn núi lớn Vepulla, không phải đống xương) và bảo toàn tính từ &#x27;mahā&#x27;.</div></div><div class="seg seg-verse" id="seg-iti24:4.2"><div class="vi-line"><span class="seg-id">iti24:4.2</span> Là đại sơn Vepulla;</div><div class="pali-line">vepullo pabbato mahā;</div><div class="phil-note"><strong>Ngữ văn học (iti24:4.2):</strong> &#x27;vepullo pabbato mahā&#x27;: núi Vepulla (từ nguyên liên hệ vipula: rộng lớn, phong phú), ngọn núi cao nhất trong năm ngọn núi bao quanh thành Vương Xá (Rājagaha), được đề cập cùng bối cảnh trong SN 15.10 và MN 116.</div></div><div class="seg seg-verse" id="seg-iti24:4.3"><div class="vi-line"><span class="seg-id">iti24:4.3</span> Phía Bắc núi Linh Thứu,</div><div class="pali-line">Uttaro gijjhakūṭassa,</div><div class="phil-note"><strong>Ngữ văn học (iti24:4.3):</strong> &#x27;uttaro gijjhakūṭassa&#x27;: &#x27;uttara&#x27; vừa có nghĩa phương hướng (&#x27;phía Bắc&#x27;) vừa có nghĩa cấp độ (&#x27;cao hơn&#x27;); Sớ giải Paramatthadīpanī (Iti-a) chú thích rõ &#x27;Gijjhakūṭassa uttaradisābhāge ṭhito&#x27; (nằm về phía Bắc núi Linh Thứu), phù hợp thực địa lịch sử Rajgir. &#x27;Gijjhakūṭa&#x27; (Đỉnh Kền Kền) được dịch bằng địa danh Phật học quen thuộc &#x27;núi Linh Thứu&#x27;.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti24:4.4"><div class="vi-line"><span class="seg-id">iti24:4.4</span> Sơn Thành Ma-kiệt-đà.</div><div class="pali-line">magadhānaṁ giribbaje.</div><div class="phil-note"><strong>Ngữ văn học (iti24:4.4):</strong> &#x27;magadhānaṁ giribbaje&#x27;: &#x27;giribbaja&#x27; (giri: núi + vaja/bbaja: rào vây/thành quách) là cổ danh của kinh đô Vương Xá (Rājagaha) thuộc xứ Ma-kiệt-đà (Magadha), nghĩa là &#x27;Sơn Thành&#x27; (thành được bao bọc bởi vòng núi).</div><div class="diff-note"><strong>Đối chiếu (iti24:4.4):</strong> Đối chiếu HT. Thích Minh Châu: Thành núi Magadha, — Chuẩn hóa địa danh theo Hiến pháp v1.1.0-LOCKED (Magadha -&gt; Ma-kiệt-đà, Giribbaja -&gt; Sơn Thành) và giữ chuẩn nhịp kệ 5 chữ.</div></div><div class="seg seg-verse" id="seg-iti24:5.1"><div class="vi-line"><span class="seg-id">iti24:5.1</span> Và khi các Thánh đế,</div><div class="pali-line">Yato ca ariyasaccāni,</div><div class="diff-note"><strong>Đối chiếu (iti24:5.1):</strong> Đối chiếu HT. Thích Minh Châu: Người thấy bốn sự thật, — Chuẩn hóa thuật ngữ khóa cứng ariyasaccāni -&gt; các Thánh đế.</div></div><div class="seg seg-verse" id="seg-iti24:5.2"><div class="vi-line"><span class="seg-id">iti24:5.2</span> Được thấy bằng chánh tuệ:</div><div class="pali-line">sammappaññāya passati;</div></div><div class="seg seg-verse" id="seg-iti24:5.3"><div class="vi-line"><span class="seg-id">iti24:5.3</span> Khổ và khổ tập khởi,</div><div class="pali-line">Dukkhaṁ dukkhasamuppādaṁ,</div></div><div class="seg seg-verse" id="seg-iti24:5.4"><div class="vi-line"><span class="seg-id">iti24:5.4</span> Cùng sự vượt qua khổ,</div><div class="pali-line">dukkhassa ca atikkamaṁ;</div></div><div class="seg seg-verse" id="seg-iti24:5.5"><div class="vi-line"><span class="seg-id">iti24:5.5</span> Và Thánh đạo Tám ngành,</div><div class="pali-line">Ariyañcaṭṭhaṅgikaṁ maggaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti24:5.6"><div class="vi-line"><span class="seg-id">iti24:5.6</span> Đưa đến khổ tịch diệt.</div><div class="pali-line">dukkhūpasamagāminaṁ.</div></div><div class="seg seg-verse" id="seg-iti24:6.1"><div class="vi-line"><span class="seg-id">iti24:6.1</span> Tối đa chỉ bảy lần,</div><div class="pali-line">Sa sattakkhattuṁ paramaṁ,</div></div><div class="seg seg-verse" id="seg-iti24:6.2"><div class="vi-line"><span class="seg-id">iti24:6.2</span> Người ấy còn luân chuyển;</div><div class="pali-line">sandhāvitvāna puggalo;</div></div><div class="seg seg-verse" id="seg-iti24:6.3"><div class="vi-line"><span class="seg-id">iti24:6.3</span> Sẽ chấm dứt khổ đau,</div><div class="pali-line">Dukkhassantakaro hoti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti24:6.4"><div class="vi-line"><span class="seg-id">iti24:6.4</span> Nhờ diệt mọi kiết sử.”</div><div class="pali-line">sabbasaṁyojanakkhayā”ti.</div></div><div class="seg seg-para" id="seg-iti24:7.1"><div class="vi-line"><span class="seg-id">iti24:7.1</span> Ý nghĩa này cũng được Thế Tôn nói đến, tôi đã nghe như vậy.</div><div class="pali-line">Ayampi attho vutto bhagavatā, iti me sutanti.</div></div><div class="seg seg-para" id="seg-iti24:7.2"><div class="vi-line"><span class="seg-id">iti24:7.2</span> Bài thứ tư.</div><div class="pali-line">Catutthaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti23_Song_Ngu_Pali_Viet.html">&larr; Iti 23</a> · <a class="nav-link" href="iti25_Song_Ngu_Pali_Viet.html">Iti 25 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>Kinh 24. Phật Thuyết Như Vậy (24) — Aṭṭhipuñjasutta</h2><p>- **Mã kinh:** `ITI 24` (*Aṭṭhipuñjasutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Phật Thuyết Như Vậy (Itivuttaka)<br>- **Phẩm / Chương:** Chương Một - Một Pháp · Phẩm III<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [ITI 24 — *Aṭṭhipuñjasutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/04_Kinh_Phat_Thuyet_Nhu_Vay_iti/iti24_Atthipunjasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/iti24](https://suttacentral.net/iti24)</p><p>---</p><p>Ðiều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, và tôi đã được nghe:</p><p>Các xương của một người, này các Tỷ-kheo, chạy dài, lưu chuyển có thể lớn như một đồi xương, một chồng xương, một đống xương, như núi Vepulla này, nếu có người thâu người lượm xương lại, gìn giữ chúng không làm chúng hủy hoại.</p><p>Thế Tôn đã nói lên ý nghĩa này. Ở đây điều này được nói đến.</p><p>&gt; Chồng chất như xương người,<br>&gt; Chỉ sống có một kiếp,<br>&gt; Chất đống bằng hòn núi,<br>&gt; Bậc Ðại sĩ nói vậy,<br>&gt; Ðống xương ấy được nói,<br>&gt; Lớn như Vepulla,<br>&gt; Phía Bắc núi Linh Thứu,<br>&gt; Thành núi Magadha,<br>&gt; Người thấy bốn sự thật,<br>&gt; Với chân chánh trí tuệ<br>&gt; Khổ và khổ tập khởi<br>&gt; Sẽ vượt qua đau khổ<br>&gt; Con đường Thánh tám ngành,<br>&gt; Dẫn đến khổ tịnh chỉ,<br>&gt; Người ấy phải luân chuyển,<br>&gt; Tối đa là bảy lần,<br>&gt; Là vị đoạn tận khổ,<br>&gt; Ðoạn diệt mọi kiết sử.</p><p>Ý nghĩa này được Thế Tôn nói đến, và tôi đã được nghe.</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb14-ptnv1.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb14-ptnv1.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

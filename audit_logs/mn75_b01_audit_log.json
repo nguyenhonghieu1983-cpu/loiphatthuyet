@@ -1,0 +1,666 @@
+{
+  "batch_id": "mn75_b01",
+  "summary": {
+    "total_findings": 29,
+    "accepted": 24,
+    "modified": 3,
+    "rejected": 2,
+    "t2_extra_refinements": 4,
+    "gate1_warnings_total": 4,
+    "gate1_warnings_false_positive": 4,
+    "gate2_hard_errors": 0,
+    "gate2_warnings": 4,
+    "philological_notes_count": 10,
+    "segments_total": 146,
+    "segments_modified": 46,
+    "final_sha256": "ad7324441ad580c1ca626317af9f13bebcc9535b815469072e0c5860967ae76f",
+    "final_sha256_short12": "ad7324441ad5",
+    "modified_segment_ids": [
+      "mn75:0.2",
+      "mn75:1.2",
+      "mn75:2.1",
+      "mn75:2.2",
+      "mn75:3.4",
+      "mn75:4.1",
+      "mn75:5.1",
+      "mn75:5.2",
+      "mn75:5.3",
+      "mn75:5.6",
+      "mn75:5.7",
+      "mn75:5.10",
+      "mn75:5.12",
+      "mn75:6.1",
+      "mn75:6.3",
+      "mn75:6.4",
+      "mn75:7.1",
+      "mn75:7.2",
+      "mn75:7.3",
+      "mn75:8.2",
+      "mn75:8.3",
+      "mn75:8.5",
+      "mn75:8.6",
+      "mn75:8.8",
+      "mn75:8.12",
+      "mn75:8.13",
+      "mn75:8.15",
+      "mn75:8.16",
+      "mn75:8.18",
+      "mn75:8.21",
+      "mn75:8.22",
+      "mn75:8.24",
+      "mn75:8.25",
+      "mn75:8.27",
+      "mn75:9.3",
+      "mn75:9.11",
+      "mn75:10.10",
+      "mn75:11.2",
+      "mn75:11.3",
+      "mn75:11.7",
+      "mn75:12.6",
+      "mn75:14.7",
+      "mn75:15.10",
+      "mn75:15.12",
+      "mn75:15.13",
+      "mn75:15.14"
+    ],
+    "cross_sutta_sync_recommendations": [
+      "Rà soát thống nhất liên kinh giữa ‘năm dục trưởng dưỡng’ (30 bản final: dn13, mn13, mn59, mn66, mn67, mn75) và ‘năm món dục lạc’ (19 bản final: dn14, mn14) cho ‘pañcahi kāmaguṇehi’.",
+      "Áp dụng quy ước dấu nháy lồng và vị trí dấu chấm trích dẫn trọn câu (‘... .’) đồng bộ sang mn75_b02; cân nhắc đính cước chú ‘bhūnahu’ (bhrūṇahan vs Ps bhūtihanaka) và ‘sutte ocarati’ (Bodhi/Ps vs Sujato ‘while sleeping’) ở tầng xuất bản DOCX.",
+      "Cập nhật cảnh báo mềm regex \\bno\\b trong audit_gate.py khi đứng trước danh từ/trong cấu trúc ‘evañhi no’ (= amhākaṁ) tương tự mn74:14.3 và mn75:5.10/8.8/8.18/8.27."
+    ],
+    "quote_balance": {
+      "double_curly": "27/27",
+      "single_curly": "10/10",
+      "parens": "1/1",
+      "dq_diff": 0,
+      "dq_min_depth": 0,
+      "dq_max_depth": 1,
+      "dq_end_depth": 0,
+      "sq_diff": 0,
+      "sq_min_depth": 0,
+      "sq_max_depth": 1,
+      "sq_end_depth": 0,
+      "paren_diff": 0,
+      "paren_min_depth": 0,
+      "paren_max_depth": 1,
+      "paren_end_depth": 0,
+      "straight_quotes": 0,
+      "nesting_errors": 0,
+      "comma_inside_quote": 0,
+      "comma_outside_quote": 0,
+      "em_dash_vi": 7,
+      "em_dash_pali": 8,
+      "ascii_ellipsis": 0,
+      "u00d0": 0,
+      "non_nfc": 0,
+      "hidden_chars": 0,
+      "double_spaces": 0,
+      "bad_dialect": 0,
+      "html": 0
+    }
+  },
+  "gate1_warning_resolutions": [
+    {
+      "check": "NEGATION_REVIEW",
+      "seg_id": "mn75:5.10",
+      "pali": "Evañhi no sutte ocaratī”ti.",
+      "vi": "Vì trong kinh của chúng tôi có lưu truyền như vậy.”",
+      "verdict": "FALSE_POSITIVE",
+      "explanation": "Từ ‘no’ trong cụm ‘Evañhi no sutte ocaratī”ti.’ KHÔNG phải tiểu từ phủ định (như ‘no hidaṁ’ ở 11.8/13.8), mà là đại từ nhân xưng ngôi thứ nhất số nhiều rút gọn ở thuộc cách/tặng cách (no = amhākaṁ, nghĩa là ‘của chúng tôi’ / ‘trong kinh của chúng tôi’). Khớp chú giải Papañcasūdanī (‘amhākaṁ suttante ocarati’) và bản dịch Bhikkhu Bodhi. Biểu thức chính quy \\bno\\b của Code Gate nhận diện nhầm. Không thêm từ phủ định giả vào bản dịch Việt."
+    },
+    {
+      "check": "NEGATION_REVIEW",
+      "seg_id": "mn75:8.8",
+      "pali": "Evañhi no sutte ocaratī”ti.",
+      "vi": "Vì trong kinh của chúng tôi có lưu truyền như vậy.”",
+      "verdict": "FALSE_POSITIVE",
+      "explanation": "Từ ‘no’ trong cụm ‘Evañhi no sutte ocaratī”ti.’ KHÔNG phải tiểu từ phủ định (như ‘no hidaṁ’ ở 11.8/13.8), mà là đại từ nhân xưng ngôi thứ nhất số nhiều rút gọn ở thuộc cách/tặng cách (no = amhākaṁ, nghĩa là ‘của chúng tôi’ / ‘trong kinh của chúng tôi’). Khớp chú giải Papañcasūdanī (‘amhākaṁ suttante ocarati’) và bản dịch Bhikkhu Bodhi. Biểu thức chính quy \\bno\\b của Code Gate nhận diện nhầm. Không thêm từ phủ định giả vào bản dịch Việt."
+    },
+    {
+      "check": "NEGATION_REVIEW",
+      "seg_id": "mn75:8.18",
+      "pali": "Evañhi no sutte ocaratī”ti.",
+      "vi": "Vì trong kinh của chúng tôi có lưu truyền như vậy.”",
+      "verdict": "FALSE_POSITIVE",
+      "explanation": "Từ ‘no’ trong cụm ‘Evañhi no sutte ocaratī”ti.’ KHÔNG phải tiểu từ phủ định (như ‘no hidaṁ’ ở 11.8/13.8), mà là đại từ nhân xưng ngôi thứ nhất số nhiều rút gọn ở thuộc cách/tặng cách (no = amhākaṁ, nghĩa là ‘của chúng tôi’ / ‘trong kinh của chúng tôi’). Khớp chú giải Papañcasūdanī (‘amhākaṁ suttante ocarati’) và bản dịch Bhikkhu Bodhi. Biểu thức chính quy \\bno\\b của Code Gate nhận diện nhầm. Không thêm từ phủ định giả vào bản dịch Việt."
+    },
+    {
+      "check": "NEGATION_REVIEW",
+      "seg_id": "mn75:8.27",
+      "pali": "Evañhi no sutte ocaratī”ti.",
+      "vi": "Vì trong kinh của chúng tôi có lưu truyền như vậy.”",
+      "verdict": "FALSE_POSITIVE",
+      "explanation": "Từ ‘no’ trong cụm ‘Evañhi no sutte ocaratī”ti.’ KHÔNG phải tiểu từ phủ định (như ‘no hidaṁ’ ở 11.8/13.8), mà là đại từ nhân xưng ngôi thứ nhất số nhiều rút gọn ở thuộc cách/tặng cách (no = amhākaṁ, nghĩa là ‘của chúng tôi’ / ‘trong kinh của chúng tôi’). Khớp chú giải Papañcasūdanī (‘amhākaṁ suttante ocarati’) và bản dịch Bhikkhu Bodhi. Biểu thức chính quy \\bno\\b của Code Gate nhận diện nhầm. Không thêm từ phủ định giả vào bản dịch Việt."
+    }
+  ],
+  "adjudications": [
+    {
+      "finding_id": "R1-01",
+      "seg_id": "mn75:5.3",
+      "related_seg_ids": [
+        "mn75:5.8",
+        "mn75:8.4",
+        "mn75:8.6",
+        "mn75:8.14",
+        "mn75:8.16",
+        "mn75:8.23",
+        "mn75:8.25"
+      ],
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "terminology",
+      "issue": "Từ 'bhūnahuno' (lặp lại ở 5.8, 8.4, 8.6, 8.14, 8.16, 8.23, 8.25) dịch là 'kẻ giết bào thai'. Bản dịch này sát nguyên nghĩa Phạn bhrūṇahan, nhưng thiếu chú thích/giải nghĩa ngữ cảnh (nghĩa truyền thống Pāli: 'kẻ phá hoại sự sinh trưởng'), khiến mạch nối sang §8 (Như Lai chế ngự sáu căn) dễ gây khó hiểu cho độc giả.",
+      "pali_evidence": "5.3: Ye mayaṁ tassa bhoto gotamassa bhūnahuno seyyaṁ addasāmā”ti. | 5.8/8.4/8.6/8.14/8.16/8.23/8.25: ‘bhūnahu samaṇo gotamo’ti",
+      "decision": "MODIFIED",
+      "rationale": "Giữ nguyên ‘kẻ giết bào thai’ thống nhất cả 8 lần (5.3, 5.8, 8.4, 8.6, 8.14, 8.16, 8.23, 8.25) vì đây là từ nguyên chuẩn xác của Pāli bhūnahu (< Skt. bhrūṇahan, lời mạ lỵ nặng nề bậc nhất thời Bà-la-môn, khớp EN Sujato ‘baby-killer’ và sức nặng của câu cảm thán ‘duddiṭṭhaṁ vata’). Bác bỏ việc chèn chú thích giải nghĩa trong dấu ngoặc vào chánh văn JSON nhằm tuân thủ khóa 1–1 Bilara và anti_ai_rules #3 (không thêm bình giải vào chánh văn, đồng bộ MN 70–74). Ghi đầy đủ hai tầng nghĩa vào philological_notes và diff_notes_updates (nguyên nghĩa bhrūṇahan = ‘kẻ giết bào thai’ vs chú giải Papañcasūdanī bhūtihanaka / Bhikkhu Bodhi ‘destroyer of growth’ = ‘kẻ phá hoại sự sinh trưởng’, làm rõ phép nối ý sang §8 chế ngự sáu căn) để khâu xuất bản DOCX đính cước chú tại mn75:5.3.",
+      "before": "khi chúng tôi phải nhìn thấy chỗ nằm của Tôn giả Gotama ấy, kẻ giết bào thai!”",
+      "after": "khi chúng tôi trông thấy chỗ nằm của ông Gotama ấy, kẻ giết bào thai.”"
+    },
+    {
+      "finding_id": "R1-02",
+      "seg_id": "mn75:5.3",
+      "related_seg_ids": [
+        "mn75:5.7",
+        "mn75:5.12"
+      ],
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "register_consistency",
+      "issue": "Ghép kính ngữ trang trọng 'Tôn giả' (cho bhoto) ngay cạnh lời mạ lỵ 'kẻ giết bào thai' (cũng như ở 5.7 ghép 'Tôn giả Gotama ấy' với 'ông ta') tạo xung đột sắc thái trong tiếng Việt; đồng thời thêm dấu '!' khi nguyên bản Pāli kết bằng dấu chấm.",
+      "pali_evidence": "5.3: tassa bhoto gotamassa bhūnahuno seyyaṁ addasāmā”ti. | 5.7: taṁ bhavantaṁ gotamaṁ passeyyāma, sammukhāpi naṁ vadeyyāma:",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn: khi du sĩ Māgaṇḍiya đang phỉ báng Đức Phật sau lưng là ‘kẻ giết bào thai’ (5.3, 5.7), đại từ bhoto/bhavantaṁ mang sắc thái xã giao xa cách/mỉa mai kiểu Bà-la-môn, không phải kính ngữ tôn kính Phật giáo. Hạ danh xưng xuống ‘ông Gotama ấy’ tại cả 5.3 và 5.7 (tạo đồng bộ với ‘ông ta’ ở 5.7 và 5.12; riêng lời Bhāradvāja và lời đối thoại trực tiếp của Māgaṇḍiya từ 8.5–15.14 vẫn giữ ‘Tôn giả Gotama’). Đồng thời thay dấu ‘!’ không có trong Pāli bằng dấu chấm ‘.’ tại 5.3.",
+      "before": "khi chúng tôi phải nhìn thấy chỗ nằm của Tôn giả Gotama ấy, kẻ giết bào thai!”",
+      "after": "khi chúng tôi trông thấy chỗ nằm của ông Gotama ấy, kẻ giết bào thai.”"
+    },
+    {
+      "finding_id": "R1-03",
+      "seg_id": "mn75:4.1",
+      "related_seg_ids": [
+        "mn75:3.4",
+        "mn75:5.1",
+        "mn75:5.2",
+        "mn75:5.7",
+        "mn75:5.11",
+        "mn75:5.12"
+      ],
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "consistency",
+      "issue": "Cách xưng hô 'bho/bhoto' khi Bà-la-môn Bhāradvāja gọi du sĩ Māgaṇḍiya không thống nhất trong cùng cuộc hội thoại: ở 4.1 dịch là 'Hiền giả Māgaṇḍiya', nhưng sang 5.11 lại dịch là 'Tôn giả Māgaṇḍiya'.",
+      "pali_evidence": "4.1: “Atthi, bho māgaṇḍiya... | 5.11: “Sace taṁ bhoto māgaṇḍiyassa agaru...",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn: thống nhất danh xưng của Bà-la-môn Bhāradvāja gọi du sĩ Māgaṇḍiya thành ‘Thưa Tôn giả Māgaṇḍiya’ (4.1) và ‘Tôn giả Māgaṇḍiya’ (5.11), đồng thời nâng ‘Này Tôn giả Bhāradvāja’ ở 3.4 và 5.7 thành ‘Thưa Tôn giả Bhāradvāja’ để khớp với 5.1, 5.2 và 8.5–15.14. Giữ nguyên ‘này Māgaṇḍiya’ ở 5.4–5.5 vì nguyên bản Pāli tại đó chủ ý bỏ bho khi Bhāradvāja can ngăn gay gắt.",
+      "before": "“Này Hiền giả Māgaṇḍiya, có vị Sa-môn Gotama, con dòng họ Sakya, xuất gia từ gia tộc Sakya.",
+      "after": "“Thưa Tôn giả Māgaṇḍiya, có vị Sa-môn Gotama, con dòng họ Sakya, xuất gia từ gia tộc Sakya."
+    },
+    {
+      "finding_id": "R1-04",
+      "seg_id": "mn75:5.10",
+      "related_seg_ids": [
+        "mn75:8.8",
+        "mn75:8.18",
+        "mn75:8.27"
+      ],
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "accuracy",
+      "issue": "Cụm 'Evañhi no sutte ocaratī' (lặp lại ở 8.8, 8.18, 8.27) dịch là 'Vì rằng trong kinh điển của chúng tôi có ghi truyền như vậy'. Từ 'ghi' hàm ý văn bản chép tay (không sát bối cảnh truyền khẩu cổ Ấn và động từ ocarati = đi xuống/truyền lại), 'sutte' là số ít (kinh/bài kinh), và 'Vì rằng' hơi cứng.",
+      "pali_evidence": "5.10, 8.8, 8.18, 8.27: Evañhi no sutte ocaratī”ti.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn: sửa thống nhất cả 4 đoạn (5.10, 8.8, 8.18, 8.27) thành ‘Vì trong kinh của chúng tôi có lưu truyền như vậy.”’ — loại bỏ chữ ‘ghi’ mang tính văn bản chép tay (không sát truyền thống truyền khẩu và nghĩa ocarati = đi xuống/lưu truyền), đưa ‘sutte’ về số ít (‘trong kinh’) và bỏ ‘rằng’ cho mạch câu gọn chuẩn xác. Đồng thời xác nhận ‘no’ là đại từ sở hữu số nhiều (= amhākaṁ, ‘của chúng tôi’), không phải phủ định.",
+      "before": "Vì rằng trong kinh điển của chúng tôi có ghi truyền như vậy.”",
+      "after": "Vì trong kinh của chúng tôi có lưu truyền như vậy.”"
+    },
+    {
+      "finding_id": "R1-05",
+      "seg_id": "mn75:6.4",
+      "related_seg_ids": [],
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "grammar_syntax",
+      "issue": "Câu 'Vị Bà-la-môn dòng Bhāradvāja đang ngồi xuống một bên, Thế Tôn liền nói với ông:' dịch sai thể hoàn thành của phân từ quá khứ 'nisinnaṁ' ('đã ngồi/đang ngồi', không phải hành động 'đang ngồi xuống') và mắc lỗi câu treo chủ ngữ do bám sát cấu trúc đối cách Pāli.",
+      "pali_evidence": "6.4: Sammodanīyaṁ kathaṁ sāraṇīyaṁ vītisāretvā ekamantaṁ nisīdi. Ekamantaṁ nisinnaṁ kho bhāradvājagottaṁ brāhmaṇaṁ bhagavā etadavoca:",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn: quá khứ phân từ nisinnaṁ biểu thị trạng thái đã an tọa xong trước khi Thế Tôn cất tiếng, không phải hành động đang diễn ra (‘đang ngồi xuống’). Đổi cấu trúc treo chủ ngữ kiểu đối cách Pāli thành mệnh đề thời gian tự nhiên ‘Khi vị Bà-la-môn dòng Bhāradvāja đã ngồi xuống một bên, Thế Tôn nói với ông:’. Nhân đó đồng bộ thêm vītisāretvā = ‘trao đổi’ và sammodanīyaṁ = ‘thân hữu’ theo 63/66 bản final trong kho (mn72:2.2, mn73:2.2, mn74:2.2).",
+      "before": "Sau khi nói lên những lời chào hỏi thân thiện, đáng ghi nhớ, ông ngồi xuống một bên. Vị Bà-la-môn dòng Bhāradvāja đang ngồi xuống một bên, Thế Tôn liền nói với ông:",
+      "after": "Sau khi trao đổi những lời chào hỏi thân hữu và đáng ghi nhớ, ông ngồi xuống một bên. Khi vị Bà-la-môn dòng Bhāradvāja đã ngồi xuống một bên, Thế Tôn nói với ông:"
+    },
+    {
+      "finding_id": "R1-06",
+      "seg_id": "mn75:7.3",
+      "related_seg_ids": [],
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "grammar_syntax",
+      "issue": "Câu 'Du sĩ Māgaṇḍiya đang ngồi xuống một bên, Thế Tôn liền nói với ông:' dịch sai thể hoàn thành của 'nisinnaṁ' ('đang ngồi xuống' thay vì 'đã ngồi') và mắc lỗi treo chủ ngữ giống mn75:6.4.",
+      "pali_evidence": "7.3: Sammodanīyaṁ kathaṁ sāraṇīyaṁ vītisāretvā ekamantaṁ nisīdi. Ekamantaṁ nisinnaṁ kho māgaṇḍiyaṁ paribbājakaṁ bhagavā etadavoca:",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn: sửa đồng bộ với mn75:6.4 — khắc phục thể hoàn thành của quá khứ phân từ nisinnaṁ và lỗi treo chủ ngữ thành ‘Khi du sĩ Māgaṇḍiya đã ngồi xuống một bên, Thế Tôn nói với ông:’, đồng thời đồng bộ ‘trao đổi những lời chào hỏi thân hữu và đáng ghi nhớ’ khớp mn72:2.2 và mn74:2.2.",
+      "before": "Sau khi nói lên những lời chào hỏi thân thiện, đáng ghi nhớ, ông ngồi xuống một bên. Du sĩ Māgaṇḍiya đang ngồi xuống một bên, Thế Tôn liền nói với ông:",
+      "after": "Sau khi trao đổi những lời chào hỏi thân hữu và đáng ghi nhớ, ông ngồi xuống một bên. Khi du sĩ Māgaṇḍiya đã ngồi xuống một bên, Thế Tôn nói với ông:"
+    },
+    {
+      "finding_id": "R1-07",
+      "seg_id": "mn75:10.10",
+      "related_seg_ids": [
+        "mn75:12.6",
+        "mn75:14.7"
+      ],
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "phrasing_accuracy",
+      "issue": "Cụm 'So tesaṁ na pihemi' (lặp lại ở 12.6, 14.7) dịch là 'Ta không thèm muốn họ' dễ gây hiểu nhầm trong tiếng Việt (nghe như ham muốn chính con người ấy thay vì ganh tỵ/ước ao cảnh trạng của họ).",
+      "pali_evidence": "10.10, 12.6, 14.7: So tesaṁ na pihemi, na tattha abhiramāmi.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn: động từ piheti (< Skt. spṛhayati) đi với tặng cách/thuộc cách chỉ người (tesaṁ) mang nghĩa ganh tỵ, ao ước địa vị/cảnh trạng của họ, không phải ‘thèm muốn họ’. Sửa thống nhất cả 3 lần (10.10, 12.6, 14.7) thành ‘Ta không ganh tỵ với họ, không vui thích trong đó.’. Giữ nguyên ‘thèm muốn điều thấp kém’ cho ‘hīnassa na pihemi’ (10.14, 12.10, 14.11) vì tân ngữ là vật/cảnh trạng.",
+      "before": "Ta không thèm muốn họ, không vui thích trong đó.",
+      "after": "Ta không ganh tỵ với họ, không vui thích trong đó."
+    },
+    {
+      "finding_id": "R1-08",
+      "seg_id": "mn75:11.7",
+      "related_seg_ids": [],
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "phrasing_accuracy",
+      "issue": "Cụm 'amussa gahapatissa vā gahapatiputtassa vā piheyya' dịch là 'há có thèm muốn vị gia chủ hay con trai gia chủ kia' cùng lỗi tối nghĩa với động từ 'piheti' như ở 10.10.",
+      "pali_evidence": "11.7: amussa gahapatissa vā gahapatiputtassa vā piheyya, mānusakānaṁ vā pañcannaṁ kāmaguṇānaṁ mānusakehi vā kāmehi āvaṭṭeyyā”ti?",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn: đồng bộ cách dịch động từ piheti đi với tặng cách/thuộc cách chỉ người như ở 10.10/12.6/14.7, sửa thành ‘há có ganh tỵ với vị gia chủ hay con trai gia chủ kia’, đồng thời giữ ‘thèm muốn năm dục trưởng dưỡng loài người’ cho tân ngữ vật chất phía sau.",
+      "before": "Ông nghĩ sao, này Māgaṇḍiya, vị Thiên tử ấy đang ở giữa khu vườn Nandana, được đoàn thiên nữ vây quanh, được cung phụng đầy đủ và thụ hưởng năm dục trưởng dưỡng chư Thiên, há có thèm muốn vị gia chủ hay con trai gia chủ kia, hay thèm muốn năm dục trưởng dưỡng loài người, hoặc quay trở lại với các dục loài người chăng?”",
+      "after": "Ông nghĩ sao, này Māgaṇḍiya, vị Thiên tử ấy đang ở giữa khu vườn Nandana, được đoàn thiên nữ vây quanh, được cung phụng đầy đủ và thụ hưởng năm dục trưởng dưỡng chư Thiên, há có ganh tỵ với vị gia chủ hay con trai gia chủ kia, hay thèm muốn năm dục trưởng dưỡng loài người, hoặc quay trở lại với các dục loài người chăng?”"
+    },
+    {
+      "finding_id": "R1-09",
+      "seg_id": "mn75:15.10",
+      "related_seg_ids": [],
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "grammar_syntax",
+      "issue": "Chuỗi ba tính từ 'dukkhasamphasso ceva mahābhitāpo ca mahāpariḷāho ca' dịch là 'chạm vào đau đớn, sức nóng cực lớn và thiêu đốt dữ dội' bị gãy cấu trúc song hành vị ngữ (ghép cụm danh từ 'sức nóng cực lớn' trực tiếp sau 'ngọn lửa kia' mà thiếu 'có'). Ngoài ra, 'hi' nối câu hỏi 'Taṁ kissa hetu?' bị dịch thành 'thực sự', làm mờ quan hệ giải thích nhân quả.",
+      "pali_evidence": "15.10: Asu hi, bho gotama, aggi dukkhasamphasso ceva mahābhitāpo ca mahāpariḷāho cā”ti.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn cả hai điểm: (1) khôi phục tiểu từ giải thích nguyên nhân ‘hi’ nối trực tiếp câu hỏi ‘Taṁ kissa hetu?’ (15.9) thành ‘Bởi vì, thưa Tôn giả Gotama,’ thay vì ‘thực sự’; (2) sửa chuỗi ba tính từ bahubbīhi song hành thành ba vị ngữ đồng dạng ‘chạm vào đau đớn, nóng rực cực độ và thiêu đốt dữ dội’, loại bỏ cụm danh từ lạc lõng ‘sức nóng cực lớn’.",
+      "before": "Thưa Tôn giả Gotama, ngọn lửa kia thực sự chạm vào đau đớn, sức nóng cực lớn và thiêu đốt dữ dội.”",
+      "after": "Bởi vì, thưa Tôn giả Gotama, ngọn lửa kia chạm vào đau đớn, nóng rực cực độ và thiêu đốt dữ dội.”"
+    },
+    {
+      "finding_id": "R1-10",
+      "seg_id": "mn75:15.12",
+      "related_seg_ids": [],
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "grammar_syntax",
+      "issue": "Lặp lại lỗi gãy cấu trúc song hành vị ngữ giống mn75:15.10 ở cả hai vế ('ngọn lửa ấy mới chạm vào đau đớn, sức nóng cực lớn và thiêu đốt dữ dội').",
+      "pali_evidence": "15.12: idāneva nu kho so aggi dukkhasamphasso ceva mahābhitāpo ca mahāpariḷāho ca udāhu pubbepi so aggi dukkhasamphasso ceva mahābhitāpo ca mahāpariḷāho cā”ti?",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn: đồng bộ cả hai vế song hành với 15.10 thành ‘chạm vào đau đớn, nóng rực cực độ và thiêu đốt dữ dội’.",
+      "before": "chỉ bây giờ ngọn lửa ấy mới chạm vào đau đớn, sức nóng cực lớn và thiêu đốt dữ dội, hay thuở trước ngọn lửa ấy cũng chạm vào đau đớn, sức nóng cực lớn và thiêu đốt dữ dội?”",
+      "after": "chỉ bây giờ ngọn lửa ấy mới chạm vào đau đớn, nóng rực cực độ và thiêu đốt dữ dội, hay thuở trước ngọn lửa ấy cũng chạm vào đau đớn, nóng rực cực độ và thiêu đốt dữ dội?”"
+    },
+    {
+      "finding_id": "R1-11",
+      "seg_id": "mn75:15.13",
+      "related_seg_ids": [],
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "grammar_syntax",
+      "issue": "Ngoài lỗi gãy song hành vị ngữ như 15.10, cặp liên từ 'cả bây giờ ..., mà thuở trước ... cũng ...' không tương xứng trong tiếng Việt ('cả' phải đi với 'lẫn/và', còn 'mà ... cũng' đi với 'chẳng những' hoặc bỏ 'cả').",
+      "pali_evidence": "15.13: “Idāni ceva, bho gotama, so aggi dukkhasamphasso ceva mahābhitāpo ca mahāpariḷāho ca, pubbepi so aggi dukkhasamphasso ceva mahābhitāpo ca mahāpariḷāho ca.",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận sửa lỗi gãy song hành vị ngữ (‘nóng rực cực độ’) và cặp liên từ lệch ‘cả bây giờ..., mà thuở trước... cũng...’. Điều chỉnh cách nối vế: thay vì giữ ‘mà ... cũng’ (hơi khẩu ngữ) hoặc thêm ‘chẳng những’ (vượt nghĩa Pāli ceva ... pi), dùng dấu chấm phẩy trang trọng ‘; thuở trước ngọn lửa ấy cũng...’ để phản ánh trung thực kết cấu đẳng lập khẳng định của nguyên bản Pāli và tránh lặp chữ ‘và’.",
+      "before": "“Thưa Tôn giả Gotama, cả bây giờ ngọn lửa ấy chạm vào đau đớn, sức nóng cực lớn và thiêu đốt dữ dội, mà thuở trước ngọn lửa ấy cũng chạm vào đau đớn, sức nóng cực lớn và thiêu đốt dữ dội.",
+      "after": "“Thưa Tôn giả Gotama, bây giờ ngọn lửa ấy chạm vào đau đớn, nóng rực cực độ và thiêu đốt dữ dội; thuở trước ngọn lửa ấy cũng chạm vào đau đớn, nóng rực cực độ và thiêu đốt dữ dội."
+    },
+    {
+      "finding_id": "R1-12",
+      "seg_id": "mn75:15.14",
+      "related_seg_ids": [],
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "omission",
+      "issue": "Bỏ sót hô ngữ 'bho gotama' ('thưa Tôn giả Gotama') có mặt trong nguyên bản 'Asu ca, bho gotama, kuṭṭhī puriso...'. Đồng thời, liên từ nối/đối chiếu 'ca' bị chuyển thành 'Chỉ vì' và hơi gãy chủ ngữ giữa 'người cùi kia' với 'các căn bị tổn hại nên ... lại khởi lên'.",
+      "pali_evidence": "15.14: Asu ca, bho gotama, kuṭṭhī puriso arugatto pakkagatto kimīhi khajjamāno nakhehi vaṇamukhāni vippatacchamāno upahatindriyo dukkhasamphasseyeva aggismiṁ sukhamiti viparītasaññaṁ paccalatthā”ti.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn: khôi phục hô ngữ bị sót ‘thưa Tôn giả Gotama’ (bho gotama), đổi ‘Chỉ vì’ thành liên từ đối chiếu ‘Còn’ (Asu ca), và tái lập mạch chủ ngữ thống nhất cho động từ bất định paccalatthā (paṭilabhati = sinh có/mắc phải): ‘do các căn bị tổn hại nên ngay nơi ngọn lửa vốn chạm vào đau đớn, người ấy lại có tưởng điên đảo cho rằng đó là lạc.”’.",
+      "before": "Chỉ vì người cùi kia, chân tay đầy lở loét, mưng mủ, bị giòi bọ rúc ăn, dùng móng tay cào xé các miệng vết lở, các căn bị tổn hại nên ngay nơi ngọn lửa vốn chạm vào đau đớn lại khởi lên tưởng điên đảo cho rằng đó là lạc.”",
+      "after": "Còn người cùi kia, thưa Tôn giả Gotama, chân tay đầy lở loét, mưng mủ, bị giòi bọ rúc ăn, dùng móng tay cào xé các miệng vết lở, do các căn bị tổn hại nên ngay nơi ngọn lửa vốn chạm vào đau đớn, người ấy lại có tưởng điên đảo cho rằng đó là lạc.”"
+    },
+    {
+      "finding_id": "R1-13",
+      "seg_id": "mn75:1.2",
+      "related_seg_ids": [],
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "addition",
+      "issue": "Thêm từ chỉ khoảng cách 'gần' ('gần một thị trấn của dân Kuru tên là Kammāsadhamma') dù Pāli không có 'santike' hay giới từ tương đương.",
+      "pali_evidence": "1.2: ekaṁ samayaṁ bhagavā kurūsu viharati kammāsadhammaṁ nāma kurūnaṁ nigamo",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn: Pāli không có từ chỉ khoảng cách santike (‘gần’ là do ảnh hưởng bản EN Sujato ‘near’). Đổi thành ‘ở một thị trấn của dân Kuru tên là Kammāsadhamma’ để vừa sát nguyên bản vừa tránh lặp từ ‘tại’ với ‘tại xứ Kuru’ liền trước.",
+      "before": "Một thời, Thế Tôn trú tại xứ Kuru, gần một thị trấn của dân Kuru tên là Kammāsadhamma, trên lớp cỏ trải trong nhà thờ lửa của một vị Bà-la-môn thuộc dòng Bhāradvāja.",
+      "after": "Một thời, Thế Tôn trú tại xứ Kuru, ở một thị trấn của dân Kuru tên là Kammāsadhamma, trên lớp cỏ trải trong nhà thờ lửa của một vị Bà-la-môn thuộc dòng Bhāradvāja."
+    },
+    {
+      "finding_id": "R1-14",
+      "seg_id": "mn75:2.1",
+      "related_seg_ids": [],
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "style",
+      "issue": "Cụm 'đắp y, cầm bát và y' (nivāsetvā pattacīvaramādāya) lặp từ 'y' khá sát nhau, hơi cấn khi đọc.",
+      "pali_evidence": "2.1: Atha kho bhagavā pubbaṇhasamayaṁ nivāsetvā pattacīvaramādāya kammāsadhammaṁ piṇḍāya pāvisi.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn: đổi ‘đắp y, cầm bát và y’ thành ‘đắp y, mang y bát’ cho mượt tiếng Việt, hết lặp chữ ‘y’ và khớp 7 bản final trong kho (như dn18).",
+      "before": "Rồi vào buổi sáng, Thế Tôn đắp y, cầm bát và y, đi vào thị trấn Kammāsadhamma để khất thực.",
+      "after": "Rồi vào buổi sáng, Thế Tôn đắp y, mang y bát, đi vào thị trấn Kammāsadhamma để khất thực."
+    },
+    {
+      "finding_id": "R1-15",
+      "seg_id": "mn75:2.2",
+      "related_seg_ids": [],
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "phrasing_accuracy",
+      "issue": "Cụm 'pacchābhattaṁ piṇḍapātapaṭikkanto' dịch là 'dùng bữa xong và từ chỗ khất thực trở về' tạo cảm giác ngược trình tự thời gian tự nhiên trong tiếng Việt, đồng thời thêm chữ 'chỗ' (piṇḍapāta chỉ cuộc/buổi khất thực).",
+      "pali_evidence": "2.2: Kammāsadhammaṁ piṇḍāya caritvā pacchābhattaṁ piṇḍapātapaṭikkanto yena aññataro vanasaṇḍo tenupasaṅkami divāvihārāya.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn: sắp lại trật tự thời gian tự nhiên ‘Sau khi khất thực ở Kammāsadhamma, sau bữa ăn, lúc đã trở về từ buổi khất thực,’ (piṇḍapāta chỉ cuộc/buổi khất thực, bỏ chữ ‘chỗ’ và lặp ‘xong’). Giữ ‘để nghỉ ban ngày’ cho divāvihārāya nhằm đồng bộ 1–1 với TM ở mn75:2.3.",
+      "before": "Sau khi khất thực ở Kammāsadhamma xong, dùng bữa xong và từ chỗ khất thực trở về, Ngài đi đến một khu rừng rậm để nghỉ ban ngày.",
+      "after": "Sau khi khất thực ở Kammāsadhamma, sau bữa ăn, lúc đã trở về từ buổi khất thực, Ngài đi đến một khu rừng rậm để nghỉ ban ngày."
+    },
+    {
+      "finding_id": "R1-16",
+      "seg_id": "mn75:4.3",
+      "related_seg_ids": [],
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "omission",
+      "issue": "Lược bỏ từ mở đầu công thức tán thán 'itipi' ('itipi so bhagavā...').",
+      "pali_evidence": "4.3: ‘itipi so bhagavā arahaṁ sammāsambuddho vijjācaraṇasampanno sugato lokavidū anuttaro purisadammasārathi satthā devamanussānaṁ buddho bhagavā’ti.",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên công thức TM chuẩn hóa toàn kho của bài tán thán chín ân đức Phật (‘itipi so bhagavā...’), khớp chính xác tm_matches.json và toàn bộ các kinh DN/MN đã chốt. Tiểu từ mở đầu itipi (‘như vậy/chính vì vậy’) được ghi chú ngữ pháp trong philological_notes thay vì sửa lệch công thức TM.",
+      "before": "‘Thế Tôn ấy là bậc A-la-hán, Chánh Đẳng Giác, Minh Hạnh Túc, Thiện Thệ, Thế Gian Giải, Vô Thượng Điều Ngự Trượng Phu, Thiên Nhân Sư, Phật, Thế Tôn.’",
+      "after": "‘Thế Tôn ấy là bậc A-la-hán, Chánh Đẳng Giác, Minh Hạnh Túc, Thiện Thệ, Thế Gian Giải, Vô Thượng Điều Ngự Trượng Phu, Thiên Nhân Sư, Phật, Thế Tôn.’"
+    },
+    {
+      "finding_id": "R1-17",
+      "seg_id": "mn75:5.1",
+      "related_seg_ids": [
+        "mn75:5.2",
+        "mn75:5.3"
+      ],
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "style",
+      "issue": "Cấu trúc 'Thật là một cảnh tượng xấu xa làm sao, thưa Tôn giả Bhāradvāja, mà chúng tôi đã thấy;' (lặp ở 5.2) hơi gượng; sang 5.3 thêm chữ 'phải' ('phải nhìn thấy') không có trong động từ 'addasāmā'.",
+      "pali_evidence": "5.1–5.2: Duddiṭṭhaṁ vata, bho bhāradvāja, addasāma; | 5.3: Ye mayaṁ tassa bhoto gotamassa bhūnahuno seyyaṁ addasāmā”ti.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn: gọt lại thành ‘thật là cảnh tượng xấu xa biết bao điều chúng tôi đã thấy’ ở 5.1–5.2 cho tự nhiên trong khẩu khí cảm thán và lược bỏ chữ ‘phải’ không có trong động từ addasāmā ở 5.3 (‘khi chúng tôi trông thấy chỗ nằm của...’).",
+      "before": "“Thật là một cảnh tượng xấu xa làm sao, thưa Tôn giả Bhāradvāja, mà chúng tôi đã thấy;",
+      "after": "“Thưa Tôn giả Bhāradvāja, thật là cảnh tượng xấu xa biết bao điều chúng tôi đã thấy;"
+    },
+    {
+      "finding_id": "R1-18",
+      "seg_id": "mn75:5.6",
+      "related_seg_ids": [],
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "terminology",
+      "issue": "Cụm 'dhamme kusale' dịch là 'chánh pháp thiện xảo' — thêm chữ 'chánh' (Pāli chỉ ghi 'dhamme', không phải 'saddhamma') và chọn 'thiện xảo' hơi hẹp so với nghĩa cốt lõi 'thiện/thiện lành'.",
+      "pali_evidence": "5.6: abhippasannā vinītā ariye ñāye dhamme kusale”ti.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn: nguyên bản chỉ ghi dhamme kusale (không có saddhamma). Bỏ chữ ‘chánh’ dư và dịch ‘trong pháp thiện lành’ cho sát nghĩa gốc của kusala.",
+      "before": "Bởi lẽ, có nhiều bậc trí giả Sát-đế-lỵ, trí giả Bà-la-môn, trí giả gia chủ và trí giả Sa-môn hết lòng tịnh tín nơi Tôn giả Gotama ấy, được huấn luyện trong chánh lý của bậc Thánh, trong chánh pháp thiện xảo.”",
+      "after": "Bởi lẽ, có nhiều bậc trí giả Sát-đế-lỵ, trí giả Bà-la-môn, trí giả gia chủ và trí giả Sa-môn hết lòng tịnh tín nơi Tôn giả Gotama ấy, được huấn luyện trong chánh lý của bậc Thánh, trong pháp thiện lành.”"
+    },
+    {
+      "finding_id": "R1-19",
+      "seg_id": "mn75:5.7",
+      "related_seg_ids": [],
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "style",
+      "issue": "Cụm 'ngay cả nếu' mang âm hưởng dịch sát tiếng Anh ('even if'), hơi thiếu tự nhiên trong đối thoại tiếng Việt.",
+      "pali_evidence": "5.7: “Sammukhā cepi mayaṁ, bho bhāradvāja, taṁ bhavantaṁ gotamaṁ passeyyāma...",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn: thay lối dịch lai tiếng Anh ‘ngay cả nếu’ bằng ‘dù có’ tự nhiên trong tiếng Việt, đồng bộ với R1-02 (‘ông Gotama ấy’) và R1-03 (‘Thưa Tôn giả Bhāradvāja’).",
+      "before": "“Này Tôn giả Bhāradvāja, ngay cả nếu chúng tôi gặp mặt trực tiếp Tôn giả Gotama ấy, thì ngay trước mặt ông ta chúng tôi cũng sẽ nói:",
+      "after": "“Thưa Tôn giả Bhāradvāja, dù có gặp mặt trực tiếp ông Gotama ấy, thì ngay trước mặt ông ta chúng tôi cũng sẽ nói:"
+    },
+    {
+      "finding_id": "R1-20",
+      "seg_id": "mn75:5.8",
+      "related_seg_ids": [
+        "mn75:8.6",
+        "mn75:8.16",
+        "mn75:8.25"
+      ],
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "punctuation",
+      "issue": "Không nhất quán vị trí dấu chấm ở câu trích dẫn lặp lại: mn75:5.8 đặt trong ngoặc đơn ('thai.’'), nhưng mn75:8.6, 8.16, 8.25 đặt ngoài ngoặc đơn ('thai’.').",
+      "pali_evidence": "5.8, 8.6, 8.16, 8.25: ‘bhūnahu samaṇo gotamo’ti.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn: thống nhất cả 4 trích dẫn câu hoàn chỉnh đều đặt dấu chấm vào trong ngoặc đơn ‘Sa-môn Gotama là kẻ giết bào thai.’ (khớp mn75:5.8 và mn75:4.3, đồng bộ quy ước dấu chấm trích dẫn trọn câu trong kho).",
+      "before": "‘Sa-môn Gotama là kẻ giết bào thai.’",
+      "after": "‘Sa-môn Gotama là kẻ giết bào thai.’"
+    },
+    {
+      "finding_id": "R1-21",
+      "seg_id": "mn75:5.12",
+      "related_seg_ids": [],
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "register",
+      "issue": "Cụm 'cứ việc vô tư' dịch từ 'appossukko' hơi mang sắc thái khẩu ngữ hiện đại so với giọng văn kinh điển trang nghiêm.",
+      "pali_evidence": "5.12: “Appossukko bhavaṁ bhāradvājo vuttova naṁ vadeyyā”ti.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn: thay cụm khẩu ngữ ‘cứ việc vô tư’ bằng ‘đừng bận tâm’ trang nghiêm đúng sắc thái appossukka; đồng thời chỉnh trật tự cú pháp ‘cứ nói lại với ông ta đúng như lời tôi đã nói’ để xóa mơ hồ về đối tượng ‘với ông ta’ (tức vutto+eva naṁ vadeyya).",
+      "before": "“Tôn giả Bhāradvāja cứ việc vô tư, nói đúng nguyên lời tôi đã nói với ông ta.”",
+      "after": "“Tôn giả Bhāradvāja đừng bận tâm, cứ nói lại với ông ta đúng như lời tôi đã nói.”"
+    },
+    {
+      "finding_id": "R1-22",
+      "seg_id": "mn75:6.1",
+      "related_seg_ids": [],
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "style",
+      "issue": "Cụm 'dibbāya sotadhātuyā visuddhāya atikkantamānusikāya' dịch là 'thiên nhĩ thanh tịnh, siêu nhân': lược nhẹ 'dhātu' (giới) và từ 'siêu nhân' dễ gợi liên tưởng không hợp ngữ cảnh trong tiếng Việt hiện đại.",
+      "pali_evidence": "6.1: Assosi kho bhagavā dibbāya sotadhātuyā visuddhāya atikkantamānusikāya ... imaṁ kathāsallāpaṁ.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn: khôi phục yếu tố dhātu (‘giới’) và thay ‘siêu nhân’ bằng ‘vượt khỏi loài người’ — khớp tiền lệ ‘thiên nhĩ giới’ (5 bản final, dn10/dn25) và ‘vượt khỏi loài người’ (dn34, mn6). Chỉnh ‘ấy’ thành ‘này’ cho sát imaṁ.",
+      "before": "Thế Tôn với thiên nhĩ thanh tịnh, siêu nhân đã nghe được cuộc trò chuyện ấy giữa vị Bà-la-môn dòng Bhāradvāja và du sĩ Māgaṇḍiya.",
+      "after": "Thế Tôn với thiên nhĩ giới thanh tịnh, vượt khỏi loài người đã nghe được cuộc trò chuyện này giữa vị Bà-la-môn dòng Bhāradvāja và du sĩ Māgaṇḍiya."
+    },
+    {
+      "finding_id": "R1-23",
+      "seg_id": "mn75:6.3",
+      "related_seg_ids": [
+        "mn75:7.2"
+      ],
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "phrasing_accuracy",
+      "issue": "Động từ 'sammodi' (lặp lại ở 7.2) dịch là 'chào hỏi xã giao' mang sắc thái hơi lạnh/chiếu lệ, chưa khớp nghĩa gốc 'vui vẻ thăm hỏi' và chưa liền mạch với câu tiếp theo ('thân thiện, đáng ghi nhớ').",
+      "pali_evidence": "6.3, 7.2: upasaṅkamitvā bhagavatā saddhiṁ sammodi.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn: đổi ‘chào hỏi xã giao’ thành ‘chào hỏi thân hữu’ ở cả 6.3 và 7.2, sát nghĩa động từ sammodi và khớp 66 bản final trong kho (mn72:2.1, mn74:2.1).",
+      "before": "Bấy giờ, vị Bà-la-môn dòng Bhāradvāja đi đến chỗ Thế Tôn; đến nơi, ông chào hỏi xã giao với Thế Tôn.",
+      "after": "Bấy giờ, vị Bà-la-môn dòng Bhāradvāja đi đến chỗ Thế Tôn; đến nơi, ông chào hỏi thân hữu với Thế Tôn."
+    },
+    {
+      "finding_id": "R1-24",
+      "seg_id": "mn75:7.1",
+      "related_seg_ids": [],
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "phrasing_accuracy",
+      "issue": "Từ 'vippakatā' dịch là 'vẫn còn bỏ dở' hơi ngụ ý chủ động bỏ ngang, trong khi mạch truyện là bị ngắt quãng bởi Māgaṇḍiya đến.",
+      "pali_evidence": "7.1: Ayañca hi bhagavato bhāradvājagottena brāhmaṇena saddhiṁ antarākathā vippakatā hoti.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn: đổi ‘bỏ dở’ (hàm ý chủ động bỏ ngang) thành ‘dang dở’ (bị gián đoạn bởi du sĩ Māgaṇḍiya đến), khớp nghĩa vippakatā (‘left unfinished’).",
+      "before": "Và câu chuyện giữa Thế Tôn với vị Bà-la-môn dòng Bhāradvāja vẫn còn bỏ dở.",
+      "after": "Và câu chuyện giữa Thế Tôn với vị Bà-la-môn dòng Bhāradvāja vẫn còn dang dở."
+    },
+    {
+      "finding_id": "R1-25",
+      "seg_id": "mn75:8.2",
+      "related_seg_ids": [
+        "mn75:8.12",
+        "mn75:8.21"
+      ],
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "terminology",
+      "issue": "Cụm 'dhammaṁ deseti' (lặp lại ở 8.12, 8.21) dịch là 'thuyết chánh pháp', thêm chữ 'chánh' không có trong Pāli ('dhammaṁ', không phải 'saddhammaṁ').",
+      "pali_evidence": "8.2, 8.12, 8.21: tassa ca saṁvarāya dhammaṁ deseti.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn: nguyên bản Pāli ghi dhammaṁ (không phải saddhammaṁ). Sửa thống nhất cả 3 lần thành ‘thuyết pháp để chế ngự nó’, khớp 18 bản final trong kho (dn32...).",
+      "before": "Nó được Như Lai điều phục, phòng hộ, gìn giữ, chế ngự, và Ngài thuyết chánh pháp để chế ngự nó.",
+      "after": "Nó được Như Lai điều phục, phòng hộ, gìn giữ, chế ngự, và Ngài thuyết pháp để chế ngự nó."
+    },
+    {
+      "finding_id": "R1-26",
+      "seg_id": "mn75:8.3",
+      "related_seg_ids": [
+        "mn75:8.5",
+        "mn75:8.13",
+        "mn75:8.15",
+        "mn75:8.22",
+        "mn75:8.24"
+      ],
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "phrasing_accuracy",
+      "issue": "Cụm 'sandhāya bhāsitaṁ' (lặp lại ở 8.5, 8.13, 8.15, 8.22, 8.24) dịch là 'chính vì điều này ... mà ông/tôi đã nói' thiên về quan hệ nguyên nhân hơn nghĩa quy chiếu ('nhắm vào / ám chỉ / nói về điều này').",
+      "pali_evidence": "8.3, 8.13, 8.22: Idaṁ nu te etaṁ, māgaṇḍiya, sandhāya bhāsitaṁ: | 8.5, 8.15, 8.24: “Etadeva kho pana me, bho gotama, sandhāya bhāsitaṁ:",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn: sandhāya (NCPED: ‘with reference to; concerning’) diễn tả quan hệ quy chiếu/ám chỉ, không phải nguyên nhân (‘vì điều này’). Đổi thống nhất cả 6 đoạn sang ‘chính khi ám chỉ điều này’ để sát ngữ nghĩa và đúng ngữ cảnh lời buộc tội ẩn ý của Māgaṇḍiya.",
+      "before": "Phải chăng chính vì điều này, này Māgaṇḍiya, mà ông đã nói:",
+      "after": "Phải chăng chính khi ám chỉ điều này, này Māgaṇḍiya, mà ông đã nói:"
+    },
+    {
+      "finding_id": "R1-27",
+      "seg_id": "mn75:9.3",
+      "related_seg_ids": [
+        "mn75:9.11"
+      ],
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "phrasing_accuracy",
+      "issue": "Cụm 'kimassa vacanīyan' (lặp lại ở 9.11) dịch là 'có điều gì cần nói không' — chữ 'cần' hơi thu hẹp sắc thái của 'vacanīyaṁ' ('có thể/đáng/để nói'). Đồng thời cụm dấu '’?”' cuối câu bám sát Pāli nhưng hơi cấn thị giác tiếng Việt.",
+      "pali_evidence": "9.3, 9.11: Imassa pana te, māgaṇḍiya, kimassa vacanīyan’”ti?",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận đổi ‘cần nói’ thành ‘để nói’ tại cả 9.3 và 9.11 cho đúng sắc thái khả thể/để nói của động tính từ vacanīyaṁ (khớp EN Sujato ‘to say’). Bác bỏ gợi ý đổi cụm dấu ‘’?”’ cuối câu vì cần bảo toàn cấu trúc lồng ngoặc 1–1 nguyên bản Pāli (ngoặc kép mở ở 9.1/9.5 cho lời Thế Tôn, ngoặc đơn mở ở 9.2/9.6 cho giả định đối thoại).",
+      "before": "Này Māgaṇḍiya, đối với người này ông có điều gì cần nói không’?”",
+      "after": "Này Māgaṇḍiya, đối với người này ông có điều gì để nói không’?”"
+    },
+    {
+      "finding_id": "R1-28",
+      "seg_id": "mn75:10.1",
+      "related_seg_ids": [
+        "mn75:11.1",
+        "mn75:11.5",
+        "mn75:11.6",
+        "mn75:11.7",
+        "mn75:12.1",
+        "mn75:14.1"
+      ],
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "terminology",
+      "issue": "Cụm 'pañcahi kāmaguṇehi' (lặp ở 11.1, 11.5, 11.6, 11.7, 12.1, 14.1) dịch là 'năm dục trưởng dưỡng'. Thuật ngữ này kế thừa bản cũ nhưng khó hiểu với độc giả hiện đại và lệch nhẹ nghĩa từ nguyên (guṇa = món/phẩm chất/sợi dây dục, không phải 'trưởng dưỡng').",
+      "pali_evidence": "10.1, 11.1, 11.5, 11.6, 11.7, 12.1, 14.1: pañcahi kāmaguṇehi / pañcannaṁ kāmaguṇānaṁ",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên thuật ngữ kinh điển truyền thống ‘năm dục trưởng dưỡng’ ở cả 7 đoạn để bảo đảm nhất quán liên kinh với 30 bản final trong kho (gồm dn13, mn13:7.2, mn59:6.1, mn66:18.1, mn67:18.6) và không chèn chú thích vào chánh văn JSON. Ghi rõ từ nguyên guṇa (‘sợi dây/món/phẩm chất dục’) cùng khuyến nghị rà soát đồng bộ liên kinh với phương án ‘năm món dục lạc’ (19 bản final, như mn14:6.2) trong philological_notes.",
+      "before": "“Còn Ta, này Māgaṇḍiya, thuở trước khi còn sống đời tại gia, Ta từng được cung phụng đầy đủ và thụ hưởng năm dục trưởng dưỡng, với các sắc do mắt nhận biết, vốn khả ý, khả ái, khả lạc, đáng mến, liên hệ đến dục và khơi gợi tham nhiễm, với các thanh do tai nhận biết…",
+      "after": "“Còn Ta, này Māgaṇḍiya, thuở trước khi còn sống đời tại gia, Ta từng được cung phụng đầy đủ và thụ hưởng năm dục trưởng dưỡng, với các sắc do mắt nhận biết, vốn khả ý, khả ái, khả lạc, đáng mến, liên hệ đến dục và khơi gợi tham nhiễm, với các thanh do tai nhận biết…"
+    },
+    {
+      "finding_id": "R1-29",
+      "seg_id": "mn75:11.2",
+      "related_seg_ids": [
+        "mn75:11.3"
+      ],
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "consistency",
+      "issue": "Nguyên bản Pāli chỉ ghi 'pe…', nhưng bản Việt tự bung không đặt ngoặc thành 'các thanh, các hương, các vị…' (và 11.3 bổ sung 'do thân nhận biết' không ngoặc).",
+      "pali_evidence": "11.2: pe… | 11.3: phoṭṭhabbehi iṭṭhehi kantehi manāpehi piyarūpehi kāmūpasaṁhitehi rajanīyehi.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn: thu gọn mn75:11.2 về đúng dấu lược ‘…’ (khớp tiền lệ các đoạn pe… đứng riêng ở mn27:6.2, mn64:10-12.5, mn64:13.3–15.3) và bỏ cụm ‘do thân nhận biết’ ở mn75:11.3 do Pāli chỉ ghi ‘phoṭṭhabbehi’ (từ kāyaviññeyyehi nằm trong phần lược pe…), giữ đối ứng 1–1 tuyệt đối và không thêm ngoặc vuông vào chánh văn.",
+      "before": "các thanh, các hương, các vị…",
+      "after": "…"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "mn75:0.2, 1.2, 2.1, 3.1, 11.4 (Hiến pháp v1.1.0-LOCKED & danh từ riêng)",
+      "note": "Bảo toàn 100% chính tả Pāli đủ dấu phụ cho ‘Māgaṇḍiya’, ‘Māgaṇḍiyasutta’ (bổ sung song ngữ trong mn75:0.2 đồng bộ mn72–74), ‘Kammāsadhamma’, ‘Bhāradvāja’ (dòng ‘Bhāradvājagotta’), ‘Kuru’, ‘Gotama’, ‘Sakya’, ‘Nandana’. Chuyển cõi ‘Tāvatiṁsā’ thành tên Việt chuẩn hóa ‘cõi Đao Lợi’ theo proper_noun_canonical_map. Khóa thuật ngữ ‘Thế Tôn’, ‘Như Lai’, ‘bậc A-la-hán’, ‘Chánh Đẳng Giác’, ‘Sa-môn’, ‘Bà-la-môn’, ‘du sĩ’, ‘dục ái’, ‘chúng sinh’ (0 lỗi ‘sanh/nhứt/Tỳ-kheo’)."
+    },
+    {
+      "seg_id": "mn75:1.2, 2.1–2.2, 7.1 (R1-13/14/15/24 — độ chính xác mô tả mở đầu)",
+      "note": "Loại bỏ từ ‘gần’ thêm theo EN Sujato tại mn75:1.2 (Pāli là đồng vị cách kurūsu... kammāsadhammaṁ nāma), đổi thành ‘ở một thị trấn’. Gọt gọn ‘đắp y, mang y bát’ cho nivāsetvā pattacīvaramādāya (2.1, khớp dn18). Sắp lại trật tự thời gian ‘Sau khi khất thực..., sau bữa ăn, lúc đã trở về từ buổi khất thực’ (2.2) và giữ ‘để nghỉ ban ngày’ khớp TM 2.3. Đổi vippakatā từ ‘bỏ dở’ sang ‘dang dở’ (7.1)."
+    },
+    {
+      "seg_id": "mn75:3.4, 4.1, 5.1–5.3, 5.7, 5.11–5.12 (R1-02/03/17/19/21 — sắc thái xưng hô bho/bhoto/bhavaṁ)",
+      "note": "Thống nhất ‘Thưa Tôn giả Bhāradvāja’ / ‘Thưa Tôn giả Māgaṇḍiya’ trong phần trao đổi lịch sự giữa hai nhân vật (3.4, 4.1, 5.1, 5.2, 5.7, 5.11, 5.12); giữ ‘này Māgaṇḍiya’ khi Bhāradvāja bỏ bho để răn ngăn (5.4–5.5). Khi Māgaṇḍiya mạ lỵ Đức Phật sau lưng (5.3, 5.7), hạ bhoto/bhavaṁ xuống ‘ông Gotama ấy’ cho nhất quán với ‘ông ta’ (5.7, 5.12) và đổi dấu ‘!’ về ‘.’ theo Pāli; giữ ‘Tôn giả Gotama’ ở lời Bhāradvāja và đối thoại trực tiếp 8.5–15.14. Đổi appossukko (5.12) sang ‘đừng bận tâm’ và làm rõ cú pháp ‘cứ nói lại với ông ta đúng như lời tôi đã nói’."
+    },
+    {
+      "seg_id": "mn75:4.3, 5.6, 8.2/8.12/8.21 (R1-16/18/25 — công thức tán thán & dhamme kusale/dhammaṁ deseti)",
+      "note": "Bảo lưu nguyên vẹn câu TM chuẩn toàn kho tại 4.3 (‘itipi so bhagavā...’); lưu ý tiểu từ mở đầu itipi mang nghĩa ‘chính như vậy / vì vậy’ mở đầu chuỗi chín ân đức Phật. Sửa hai chỗ thêm chữ ‘chánh’ không có trong Pāli: ‘dhamme kusale’ (5.6) -> ‘trong pháp thiện lành’; ‘dhammaṁ deseti’ (8.2, 8.12, 8.21) -> ‘thuyết pháp’ (khớp 18 bản final)."
+    },
+    {
+      "seg_id": "mn75:5.3, 5.8, 8.4/8.6/8.14/8.16/8.23/8.25 (R1-01/20 — hai tầng nghĩa của bhūnahu)",
+      "note": "Từ bhūnahu (thuộc cách bhūnahuno) bắt nguồn từ Skt. bhrūṇahan (‘kẻ giết bào thai’, tội mạ lỵ nặng bậc nhất trong truyền thống Bà-la-môn; EN Sujato: ‘baby-killer’). Chú giải Papañcasūdanī giải thêm tầng nghĩa bhūtihanaka/vaḍḍhināśaka (‘kẻ phá hoại sự sinh trưởng’, Bhikkhu Bodhi: ‘destroyer of growth’), làm cầu nối cho §8 khi Đức Phật hỏi có phải vì Như Lai điều phục, chế ngự sáu căn nên bị gọi là bhūnahu hay không. Chánh văn giữ thống nhất ‘kẻ giết bào thai’ và đặt dấu chấm trong ngoặc đơn (5.8, 8.6, 8.16, 8.25)."
+    },
+    {
+      "seg_id": "mn75:5.10, 8.8, 8.18, 8.27 (R1-04 & 4 cảnh báo mềm Gate 1 — ‘Evañhi no sutte ocaratī’)",
+      "note": "Giải quyết triệt để 4 cảnh báo giả NEGATION_REVIEW: ‘no’ ở đây là đại từ nhân xưng ngôi thứ nhất số nhiều rút gọn (= amhākaṁ, ‘của chúng tôi’), KHÔNG phải từ phủ định. Bám chú giải Papañcasūdanī (‘amhākaṁ suttante ocarati’) và Bhikkhu Bodhi, hiệu đính thành ‘Vì trong kinh của chúng tôi có lưu truyền như vậy.”’ (sửa ‘ghi truyền’ -> ‘lưu truyền’ đúng bối cảnh truyền khẩu, ‘kinh điển’ -> ‘kinh’ theo số ít sutte); ghi nhận dị giải của EN Sujato hiểu sutte từ √sup (‘while sleeping’)."
+    },
+    {
+      "seg_id": "mn75:6.1, 6.3–6.4, 7.2–7.3, 8.3–8.24 (R1-05/06/22/23/26 — thiên nhĩ giới, nisinnaṁ & sandhāya)",
+      "note": "Khôi phục dhātu và bỏ ‘siêu nhân’ ở 6.1 thành ‘thiên nhĩ giới thanh tịnh, vượt khỏi loài người’ (khớp dn10/dn25/dn34/mn6). Đồng bộ cụm chào hỏi theo 63/66 bản final (mn72, mn74): sammodi = ‘chào hỏi thân hữu’ (6.3, 7.2), vītisāretvā = ‘trao đổi’ (6.4, 7.3), và sửa thể hoàn thành của quá khứ phân từ nisinnaṁ thành ‘Khi ... đã ngồi xuống một bên, Thế Tôn nói với ông:’. Chuẩn hóa sandhāya bhāsitaṁ (6 lần ở §8) sang ‘chính khi ám chỉ điều này’ (nghĩa quy chiếu, không phải nguyên nhân)."
+    },
+    {
+      "seg_id": "mn75:8.11–8.18, 9.3, 9.11, 11.2–11.3 (R1-27/29 — đối ứng 1–1 với Pāli Mahāsaṅgīti)",
+      "note": "Giữ trọn 8 phân đoạn về lưỡi (jivhā, 8.11–8.18) mà bản EN Sujato bỏ trống. Tại 9.3/9.11 đổi vacanīyaṁ từ ‘cần nói’ sang ‘để nói’, giữ nguyên lồng ngoặc ‘’?”’ theo đúng Pāli. Tại 11.2 thu gọn đoạn pe… đứng riêng về đúng ‘…’ (khớp mn27:6.2, mn64:10-12.5/13.3–15.3) và bỏ cụm ‘do thân nhận biết’ ở 11.3 do kāyaviññeyyehi nằm trong phần lược pe…."
+    },
+    {
+      "seg_id": "mn75:10.1, 10.10/10.13, 11.7, 12.6, 14.7 (R1-07/08/28 — kāmaguṇa, piheti & samadhigayha)",
+      "note": "Giữ thuật ngữ kinh điển ‘năm dục trưởng dưỡng’ cho pañcahi kāmaguṇehi (7 lần, khớp 30 bản final: dn13, mn13, mn59, mn66, mn67); ghi nhận guṇa nguyên nghĩa là sợi dây/món/phẩm chất dục (tương đương ‘năm món dục lạc’ ở 19 bản final như mn14:6.2). Sửa động từ piheti đi với tặng cách/thuộc cách chỉ người (10.10, 11.7, 12.6, 14.7) từ ‘thèm muốn’ thành ‘ganh tỵ với’, giữ ‘thèm muốn’ cho đối tượng vô tri (‘điều thấp kém’, ‘hố than hồng hay việc dùng thuốc’ ở 13.7). Giữ ‘vượt hơn cả lạc chư Thiên’ cho api dibbaṁ sukhaṁ samadhigayha tiṭṭhati (10.13, 12.9, 14.10; khác Sujato ‘equals’)."
+    },
+    {
+      "seg_id": "mn75:15.10, 15.12–15.14 (R1-09/10/11/12 — song hành tính từ, ceva...pi, bho gotama & paccalatthā)",
+      "note": "Khôi phục tiểu từ giải thích ‘hi’ (‘Bởi vì’) ở 15.10 và chuẩn hóa 3 vị ngữ song hành cho dukkhasamphasso / mahābhitāpo / mahāpariḷāho thành ‘chạm vào đau đớn, nóng rực cực độ và thiêu đốt dữ dội’ ở cả 15.10, 15.12, 15.13. Xóa cặp liên từ lệch ‘cả ... mà ... cũng’ ở 15.13 bằng dấu chấm phẩy đẳng lập ‘; thuở trước ngọn lửa ấy cũng...’. Khôi phục hô ngữ ‘thưa Tôn giả Gotama’ (bho gotama), liên từ ‘Còn’ (Asu ca) và mạch chủ ngữ của paccalatthā (‘người ấy lại có tưởng điên đảo’) ở 15.14. Hậu kiểm cơ học 146/146 đoạn: DQ=27/27 (diff=0, max=1), SQ=10/10 (diff=0, max=1), PR=1/1 (diff=0), straight=0, nest_err=0, em_dash VI/Pāli=7/8 (khác duy nhất 1.1 ‘Evaṁ me sutaṁ—’), non-NFC/ẩn/khoảng trắng kép/phương ngữ/HTML=0."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "mn75:0.2, 1.2, 2.1–2.2, 6.1, 6.3–6.4, 7.1–7.3",
+      "minh_chau": "(đối chiếu T1) ‘Kinh Māgaṇḍiya’; ‘gần một thị trấn’; ‘cầm bát và y’; ‘siêu nhân’; ‘chào hỏi xã giao’; ‘nói lên ... đang ngồi xuống một bên’",
+      "new_vi": "‘Kinh Māgaṇḍiya (Māgaṇḍiyasutta)’; ‘ở một thị trấn’; ‘mang y bát’; ‘thiên nhĩ giới thanh tịnh, vượt khỏi loài người’; ‘chào hỏi thân hữu’ / ‘trao đổi’ / ‘Khi ... đã ngồi xuống một bên, Thế Tôn nói với ông:’",
+      "reason": "Đồng bộ mn72–74 và 63/66 bản final; sửa lỗi vị ngữ phân từ quá khứ nisinnaṁ (R1-05/06) và các lỗi L (R1-13/14/15/22/23/24)."
+    },
+    {
+      "seg_id": "mn75:3.4, 4.1, 5.1–5.3, 5.6–5.12, 8.2–8.27",
+      "minh_chau": "(đối chiếu T1) ‘Hiền giả’/‘Tôn giả’ lẫn lộn; ‘Tôn giả Gotama ... kẻ giết bào thai!’; ‘ghi truyền trong kinh điển’; ‘chánh pháp’; ‘chính vì điều này’; dấu chấm ngoài ngoặc ở 8.6/8.16/8.25",
+      "new_vi": "‘Thưa Tôn giả Māgaṇḍiya/Bhāradvāja’; ‘ông Gotama ấy, kẻ giết bào thai.’ (5.3, 5.7); ‘Vì trong kinh của chúng tôi có lưu truyền như vậy.”’; ‘trong pháp thiện lành’ / ‘thuyết pháp’; ‘chính khi ám chỉ điều này’; thống nhất dấu chấm trong ngoặc ‘thai.’",
+      "reason": "Chấp nhận R1-02/03/04/17/18/19/20/21/25/26 và điều chỉnh R1-01 (giữ ‘kẻ giết bào thai’ khớp bhrūṇahan, bổ sung chú giải Ps bhūtihanaka vào philological_notes)."
+    },
+    {
+      "seg_id": "mn75:9.3, 9.11, 10.10, 11.2–11.3, 11.7, 12.6, 14.7",
+      "minh_chau": "(đối chiếu T1) ‘cần nói’; ‘thèm muốn họ’ / ‘thèm muốn vị gia chủ’; tự bung pe… ở 11.2 và thêm ‘do thân nhận biết’ ở 11.3",
+      "new_vi": "‘để nói’; ‘ganh tỵ với họ’ / ‘ganh tỵ với vị gia chủ hay con trai gia chủ kia’; thu gọn 11.2 về ‘…’ và 11.3 về ‘các xúc trần, vốn...’",
+      "reason": "Chấp nhận R1-07/08/29 và điều chỉnh R1-27 (giữ ‘’?”’ theo Pāli); bác bỏ R1-28 để bảo toàn ‘năm dục trưởng dưỡng’ (30 bản final)."
+    },
+    {
+      "seg_id": "mn75:15.10, 15.12–15.14",
+      "minh_chau": "(đối chiếu T1) ‘thực sự chạm vào đau đớn, sức nóng cực lớn và thiêu đốt dữ dội’; ‘cả bây giờ..., mà thuở trước... cũng’; bỏ sót ‘bho gotama’ ở 15.14",
+      "new_vi": "‘Bởi vì, thưa Tôn giả Gotama, ngọn lửa kia chạm vào đau đớn, nóng rực cực độ và thiêu đốt dữ dội.’; ‘bây giờ ...; thuở trước ... cũng ...’; ‘Còn người cùi kia, thưa Tôn giả Gotama, ... người ấy lại có tưởng điên đảo cho rằng đó là lạc.’",
+      "reason": "Chấp nhận R1-09/10/12 và điều chỉnh R1-11 (dùng dấu chấm phẩy đẳng lập phản ánh ceva ... pi)."
+    }
+  ]
+}

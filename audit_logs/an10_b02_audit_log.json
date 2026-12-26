@@ -1,0 +1,525 @@
+{
+  "batch_id": "an10_b02",
+  "phase": "phase5_19",
+  "role": "T2_ADJUDICATOR_CLEAN_CONTEXT",
+  "uids": [
+    "an10.6",
+    "an10.7",
+    "an10.8",
+    "an10.9",
+    "an10.10"
+  ],
+  "sutta_range": "an10.6..an10.10",
+  "label": "AN 10.6–10.10 Kết trọn Phẩm 1 (Ānisaṁsavagga) 2/2 (98 đoạn)",
+  "segment_count": 98,
+  "t1_sha256": "8c3ad217e9b8672fa8285d14f944380169b83f5b80c8c24cf0ebaab0414a5c61",
+  "final_sha256": "f7b7d42ce2964606abb3da5bfc5ec6ace60a063123e7a113fa5a8f57978b9021",
+  "gate1_note": "Gate 1 PASS (hard_errors=0, warnings=0, t1_sha256=8c3ad217e9b8672fa8285d14f944380169b83f5b80c8c24cf0ebaab0414a5c61).",
+  "gate1_warning_resolutions": [],
+  "r1_total_findings": 18,
+  "decision_counts": {
+    "ACCEPTED": 11,
+    "MODIFIED": 3,
+    "REJECTED": 4
+  },
+  "edited_segments_count": 31,
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "key": "an10.10:4.1",
+      "severity": "H",
+      "category": "terminology",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: cetanā (chủ ý/ý chí/tâm sở tư, từ căn √cit) khác rạch ròi với manasikāra (tác ý — thuật ngữ khóa cứng sammamanasikara trong Hiến pháp v1.1.0-LOCKED). Trong bộ nhớ dịch các lô đã nghiệm thu, 'chủ ý' xuất hiện 18 lần (cao nhất sau 'tư', trong khi 'dụng ý' là 0 lần). Đổi sang 'Chủ Ý' giữ trọn nhịp thất ngôn 7 chữ và đề nghị điều phối viên đồng bộ với an10.2 (cùng dùng 'Chủ Ý' hoặc 'Dụng Ý').",
+      "applied_change": "an10.10:4.1: 'Có Mục Đích Gì và Tác Ý,' → 'Có Mục Đích Gì và Chủ Ý,'."
+    },
+    {
+      "id": "R1-02",
+      "key": "an10.8:0.3",
+      "severity": "M",
+      "category": "terminology",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận đổi nhan đề Jhānasutta từ 'Kinh Thiền Định' sang 'Kinh Thiền' (không thêm ngoặc đơn) để tách bạch rạch ròi jhāna ('thiền') với samādhi ('định') ngay cạnh an10.6:0.3 ('Kinh Định'), an10.10:4.3 ('Định') và chính văn an10.8:2.7 ('bốn tầng thiền'). Đồng bộ với tiền lệ AN 5.256 ('Kinh Thiền Thứ Nhất') và AN 9.36 ('Kinh Các Tầng Thiền'). Đề nghị điều phối viên cập nhật config.py dòng 9782.",
+      "applied_change": "an10.8:0.3: 'Kinh Thiền Định' → 'Kinh Thiền'."
+    },
+    {
+      "id": "R1-03",
+      "key": "an10.10:4.4",
+      "severity": "M",
+      "category": "terminology",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận cả hai chẩn đoán của R1: bỏ chữ 'Định' khỏi jhānaṁ (tránh lặp và lẫn với Samādhi ở câu 4.3) và bỏ chữ 'kinh' vốn chỉ thêm riêng cho bài thứ 10. Tuy nhiên điều chỉnh phương án từ 6 chữ sang 'Thiền, cùng với Tịch Tịnh, và Minh.' để bảo toàn nhịp thất ngôn 7 chữ đồng bộ với ba câu 4.1–4.3 và phản ánh sát hai biến cách công cụ santena, vijjayā trong nguyên bản Pāli.",
+      "applied_change": "an10.10:4.4: 'Thiền Định, Tịch Tịnh, và kinh Minh.' → 'Thiền, cùng với Tịch Tịnh, và Minh.'."
+    },
+    {
+      "id": "R1-04",
+      "key": "an10.7:5.2",
+      "severity": "M",
+      "category": "accuracy",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: cặp aññāva … aññāva mang nghĩa phân phối 'một tưởng … một tưởng khác' (tránh lặp 'một tưởng khác … một tưởng khác' gây tối nghĩa), đồng thời đưa vế trích ‘Hữu diệt là Niết-bàn, hữu diệt là Niết-bàn’ lên đầu theo đúng trật tự Pāli và giữ me ('nơi tôi') duy nhất tại 5.2.",
+      "applied_change": "an10.7:5.2: '“Này Hiền giả, một tưởng khác khởi lên nơi tôi, một tưởng khác diệt đi: ‘Hữu diệt là Niết-bàn, hữu diệt là Niết-bàn’.' → '“Này Hiền giả, với ‘Hữu diệt là Niết-bàn, hữu diệt là Niết-bàn’, một tưởng khởi lên nơi tôi, một tưởng khác diệt đi.'."
+    },
+    {
+      "id": "R1-05",
+      "key": "an10.7:5.3",
+      "severity": "L",
+      "category": "accuracy",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: giữ 'đống lửa củi vụn đang cháy' chuẩn từ nguyên sakalikaggi (hiệu đính lỗi HTMC 'mảnh đá nhỏ', đồng hướng mn38:8.10 'mảnh gỗ vụn' và mn96:12.9 'dăm gỗ'), đồng thời sửa thành 'một ngọn lửa khởi lên, một ngọn lửa khác diệt đi;' và lược chữ 'và' không có trong Pāli.",
+      "applied_change": "an10.7:5.3: 'một ngọn lửa khác khởi lên và một ngọn lửa khác diệt đi;' → 'một ngọn lửa khởi lên, một ngọn lửa khác diệt đi;'."
+    },
+    {
+      "id": "R1-06",
+      "key": "an10.7:5.4",
+      "severity": "L",
+      "category": "consistency",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: đồng bộ cấu trúc câu với an10.7:5.2, bỏ chữ 'và' thêm ngoài nguyên bản Pāli và không lặp đại từ me.",
+      "applied_change": "an10.7:5.4: 'cũng vậy, này Hiền giả, một tưởng khác khởi lên và một tưởng khác diệt đi: ‘Hữu diệt là Niết-bàn, hữu diệt là Niết-bàn’.' → 'cũng vậy, này Hiền giả, với ‘Hữu diệt là Niết-bàn, hữu diệt là Niết-bàn’, một tưởng khởi lên, một tưởng khác diệt đi.'."
+    },
+    {
+      "id": "R1-07",
+      "key": "an10.7:0.3",
+      "severity": "L",
+      "category": "addition",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ để giữ nhất quán quy ước khóa cứng tiêu đề kinh mang tên đại đệ tử A-la-hán trong config.py và toàn bộ các lô đã nghiệm thu thuộc AN 8–9 ('Kinh Tôn Giả Anuruddha' an8.46, 'Kinh Tôn Giả Puṇṇiya' an8.82, 'Kinh Tôn Giả Meghiya' an9.3, 'Kinh Tôn Giả Nandaka' an9.4, 'Kinh Tôn Giả Koṭṭhika' an9.13, 'Kinh Tôn Giả Samiddhi' an9.14, 'Kinh Tôn Giả Ānanda' an9.37; cũng như an10.24, an10.31, an10.60 trong config.py).",
+      "applied_change": "Giữ nguyên 'Kinh Tôn Giả Xá-lợi-phất' tại an10.7:0.3."
+    },
+    {
+      "id": "R1-08",
+      "key": "an10.7:5.2",
+      "severity": "L",
+      "category": "punctuation",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận: sau khi đảo cấu trúc câu theo R1-04 và R1-06, dấu '’.' cuối câu ở an10.7:5.2 và 5.4 không còn nữa; an10.6:3.2 giữ dấu chấm bên trong ngoặc đơn cong ('Niết-bàn.’') và an10.7:5.5 giữ '’.”' cho cụm vị ngữ lồng trong câu lớn.",
+      "applied_change": "Giải quyết triệt để qua chỉnh sửa an10.7:5.2 và an10.7:5.4 (giữ nguyên an10.6:3.2 và an10.7:5.5)."
+    },
+    {
+      "id": "R1-09",
+      "key": "an10.7:1.1",
+      "severity": "L",
+      "category": "consistency",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận thống nhất cách dịch cụm mở đầu Atha kho là 'Rồi' giữa an10.6:1.1 và an10.7:1.1 (đồng bộ với an10.1:1.3 trong lô an10_b01).",
+      "applied_change": "an10.7:1.1: 'Khi ấy, Tôn giả Ānanda' → 'Rồi Tôn giả Ānanda'."
+    },
+    {
+      "id": "R1-10",
+      "key": "an10.9:1.10",
+      "severity": "L",
+      "category": "consistency",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận thống nhất đại từ chỉ vị Tỷ-kheo (so/tena) thành 'vị ấy' trên cả 15 phân đoạn an10.8–10.10 nhằm xóa bỏ bước chuyển đột ngột từ 'vị ấy' (an10.9:1.8–1.9) sang 'người ấy' (an10.9:1.10) và đồng bộ xuyên suốt an10.6–10.10 (cũng khớp cách dùng 'vị ấy' của bản HTMC; ghi chú khác biệt với mẫu TM cũ 'người ấy' ở an8.71–72 và sn37.29 trong philological_notes).",
+      "applied_change": "15 đoạn (an10.8:1.2, 1.3, 1.5, 2.9, 2.10, 3.2; an10.9:1.10, 1.11, 2.2; an10.10:1.2, 1.3, 1.5, 2.9, 2.10, 3.2): 'người ấy'/'Người ấy' → 'vị ấy'/'Vị ấy'."
+    },
+    {
+      "id": "R1-11",
+      "key": "an10.8:2.8",
+      "severity": "L",
+      "category": "negation",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận mục tiêu làm rõ phạm vi phủ định toàn mệnh đề no ca āsavānaṁ khayā … sacchikatvā upasampajja viharati, nhưng BÁC BỎ cú pháp đề xuất 'không phải do … mà …' vì tiếng Việt đọc thành phủ định nguyên nhân trong khi vẫn thừa nhận kết quả (sai nghĩa Pāli). Thay bằng 'nhưng không phải là vị do sự đoạn tận các lậu hoặc …' áp dụng đồng bộ trên an10.8:2.8, an10.9:1.9 và an10.10:2.8 (giữ nguyên vị trí …v.v… ở an10.10:2.8).",
+      "applied_change": "an10.8:2.8, an10.9:1.9, an10.10:2.8: 'nhưng không do sự đoạn tận các lậu hoặc' → 'nhưng không phải là vị do sự đoạn tận các lậu hoặc'."
+    },
+    {
+      "id": "R1-12",
+      "key": "an10.8:2.7",
+      "severity": "L",
+      "category": "negation",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận đảo ba trạng từ nikāmalābhī akicchalābhī akasiralābhī ra sau tân ngữ 'bốn tầng thiền thuộc tăng thượng tâm, hiện tại lạc trú' để giải tỏa chuỗi chữ 'không' chồng chéo tại an10.8:2.7, đồng thời mở rộng nhất quán sang ba đoạn song song an10.8:2.8, 2.11, 3.1 và thêm dấu phẩy ngăn cách trước 'theo ý muốn' để ranh giới cụm tân ngữ sáng rõ.",
+      "applied_change": "4 đoạn (an10.8:2.7, 2.8, 2.11, 3.1): chuyển 'theo ý muốn, không khó khăn, không nhọc nhằn' ra sau 'bốn tầng thiền thuộc tăng thượng tâm, hiện tại lạc trú,'."
+    },
+    {
+      "id": "R1-13",
+      "key": "an10.6:1.2",
+      "severity": "L",
+      "category": "style",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận thêm tiểu từ nghi vấn 'chăng' ở cuối câu hỏi có/không siyā nu kho …; saññī ca pana assā”ti? tại an10.6:1.2 và an10.7:2.1 cho tự nhiên văn điệu tiếng Việt (không thêm vào câu hỏi cách thức Yathā kathaṁ pana ở an10.6:2.1).",
+      "applied_change": "an10.6:1.2 và an10.7:2.1: 'nhưng vị ấy vẫn có tưởng?”' → 'nhưng vị ấy vẫn có tưởng chăng?”'."
+    },
+    {
+      "id": "R1-14",
+      "key": "an10.6:0.1",
+      "severity": "I",
+      "category": "omission",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ theo quy tắc khóa cứng tiêu đề bộ của toàn dự án: cả 5 phân đoạn :0.1 giữ nguyên 'Tăng Chi Bộ 10' (cấp Nipāta) và :0.2 giữ nguyên '1. Phẩm Lợi Ích'.",
+      "applied_change": "Giữ nguyên 'Tăng Chi Bộ 10' tại an10.6:0.1–an10.10:0.1."
+    },
+    {
+      "id": "R1-15",
+      "key": "an10.9:1.3",
+      "severity": "I",
+      "category": "consistency",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận đồng bộ cụm chuyển tiếp bahussuto ca thành 'có nghe nhiều,' ở cả ba bài kinh (an10.8:2.2, an10.9:1.3, an10.10:2.1), khớp nhịp 'có giới,' ngay liền trước tại an10.9:1.2.",
+      "applied_change": "an10.9:1.3: 'nghe nhiều, nhưng không phải là người thuyết pháp …' → 'có nghe nhiều, nhưng không phải là người thuyết pháp …'."
+    },
+    {
+      "id": "R1-16",
+      "key": "an10.10:2.6",
+      "severity": "I",
+      "category": "typography",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ đề xuất đổi dấu gạch ngang dài vì 'tức là—một đời, hai đời' bám sát nguyên bản Bilara Pāli 'seyyathidaṁ—ekampi' 1–1, được quy tắc anti_ai_rules trong Hiến pháp v1.1.0-LOCKED cho phép.",
+      "applied_change": "Giữ nguyên dấu '—' tại an10.10:2.6, 2.11 và 3.1."
+    },
+    {
+      "id": "R1-17",
+      "key": "an10.10:2.7",
+      "severity": "I",
+      "category": "terminology",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên 'siêu nhân' cho atikkantamānusakena theo thuật ngữ Nikāya Việt ngữ kinh điển quen thuộc xuyên suốt dự án; ghi chú nghĩa gốc 'vượt khỏi mắt/cõi loài người' trong philological_notes.",
+      "applied_change": "Giữ nguyên 'siêu nhân' tại an10.10:2.7, 2.11 và 3.1."
+    },
+    {
+      "id": "R1-18",
+      "key": "an10.7:4.2",
+      "severity": "I",
+      "category": "verification",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận và tái xác nhận bằng kiểm tra tự động sau chỉnh sửa T2: 98/98 khóa khớp 1–1 (diff=0/0), 0 lỗi sanh/nhứt/Tỳ-kheo, 0 từ nối máy sinh, 0 ngoặc thẳng, ngoặc cong cân bằng tuyệt đối (dq=0, sq=0), dấu gạch ngang dài khớp Bilara 1–1 (DASH_DIFF=[]), đủ 10 đối tượng định ở an10.6–10.7 và đủ 10 bài kinh trong kệ uddāna. Giữ 'Như vậy' tại an10.6:3.3 để trung thành với Evaṁ kho.",
+      "applied_change": "Không chỉnh sửa thêm; khóa sổ nghiệm thu toàn lô an10_b02."
+    }
+  ],
+  "edits_applied": [
+    {
+      "seg_id": "an10.6:1.2",
+      "finding_ids": [
+        "R1-13"
+      ],
+      "before": "“Bạch Thế Tôn, liệu một vị Tỷ-kheo có thể có được sự chứng đắc định như vậy, khiến nơi đất không có tưởng về đất, nơi nước không có tưởng về nước, nơi lửa không có tưởng về lửa, nơi gió không có tưởng về gió, nơi Không vô biên xứ không có tưởng về Không vô biên xứ, nơi Thức vô biên xứ không có tưởng về Thức vô biên xứ, nơi Vô sở hữu xứ không có tưởng về Vô sở hữu xứ, nơi Phi tưởng phi phi tưởng xứ không có tưởng về Phi tưởng phi phi tưởng xứ, nơi thế giới này không có tưởng về thế giới này, nơi thế giới khác không có tưởng về thế giới khác; nhưng vị ấy vẫn có tưởng?”",
+      "after": "“Bạch Thế Tôn, liệu một vị Tỷ-kheo có thể có được sự chứng đắc định như vậy, khiến nơi đất không có tưởng về đất, nơi nước không có tưởng về nước, nơi lửa không có tưởng về lửa, nơi gió không có tưởng về gió, nơi Không vô biên xứ không có tưởng về Không vô biên xứ, nơi Thức vô biên xứ không có tưởng về Thức vô biên xứ, nơi Vô sở hữu xứ không có tưởng về Vô sở hữu xứ, nơi Phi tưởng phi phi tưởng xứ không có tưởng về Phi tưởng phi phi tưởng xứ, nơi thế giới này không có tưởng về thế giới này, nơi thế giới khác không có tưởng về thế giới khác; nhưng vị ấy vẫn có tưởng chăng?”",
+      "reason": "Thêm tiểu từ nghi vấn 'chăng' tự nhiên cho câu hỏi có/không siyā nu kho."
+    },
+    {
+      "seg_id": "an10.7:1.1",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Khi ấy, Tôn giả Ānanda đi đến chỗ Tôn giả Xá-lợi-phất; sau khi đến, nói lời chào hỏi thân hữu với Tôn giả Xá-lợi-phất.",
+      "after": "Rồi Tôn giả Ānanda đi đến chỗ Tôn giả Xá-lợi-phất; sau khi đến, nói lời chào hỏi thân hữu với Tôn giả Xá-lợi-phất.",
+      "reason": "Thống nhất Atha kho là 'Rồi' giữa an10.6:1.1, an10.7:1.1 và an10.1:1.3."
+    },
+    {
+      "seg_id": "an10.7:2.1",
+      "finding_ids": [
+        "R1-13"
+      ],
+      "before": "“Này Hiền giả Xá-lợi-phất, liệu một vị Tỷ-kheo có thể có được sự chứng đắc định như vậy, khiến nơi đất không có tưởng về đất, nơi nước không có tưởng về nước, nơi lửa không có tưởng về lửa, nơi gió không có tưởng về gió, nơi Không vô biên xứ không có tưởng về Không vô biên xứ, nơi Thức vô biên xứ không có tưởng về Thức vô biên xứ, nơi Vô sở hữu xứ không có tưởng về Vô sở hữu xứ, nơi Phi tưởng phi phi tưởng xứ không có tưởng về Phi tưởng phi phi tưởng xứ, nơi thế giới này không có tưởng về thế giới này, nơi thế giới khác không có tưởng về thế giới khác; nhưng vị ấy vẫn có tưởng?”",
+      "after": "“Này Hiền giả Xá-lợi-phất, liệu một vị Tỷ-kheo có thể có được sự chứng đắc định như vậy, khiến nơi đất không có tưởng về đất, nơi nước không có tưởng về nước, nơi lửa không có tưởng về lửa, nơi gió không có tưởng về gió, nơi Không vô biên xứ không có tưởng về Không vô biên xứ, nơi Thức vô biên xứ không có tưởng về Thức vô biên xứ, nơi Vô sở hữu xứ không có tưởng về Vô sở hữu xứ, nơi Phi tưởng phi phi tưởng xứ không có tưởng về Phi tưởng phi phi tưởng xứ, nơi thế giới này không có tưởng về thế giới này, nơi thế giới khác không có tưởng về thế giới khác; nhưng vị ấy vẫn có tưởng chăng?”",
+      "reason": "Thêm tiểu từ nghi vấn 'chăng' đồng bộ với an10.6:1.2."
+    },
+    {
+      "seg_id": "an10.7:5.2",
+      "finding_ids": [
+        "R1-04",
+        "R1-08"
+      ],
+      "before": "“Này Hiền giả, một tưởng khác khởi lên nơi tôi, một tưởng khác diệt đi: ‘Hữu diệt là Niết-bàn, hữu diệt là Niết-bàn’.",
+      "after": "“Này Hiền giả, với ‘Hữu diệt là Niết-bàn, hữu diệt là Niết-bàn’, một tưởng khởi lên nơi tôi, một tưởng khác diệt đi.",
+      "reason": "Chuyển đúng cặp phân phối aññāva … aññāva và trật tự Pāli, khử lỗi dấu '’.' cuối câu."
+    },
+    {
+      "seg_id": "an10.7:5.3",
+      "finding_ids": [
+        "R1-05"
+      ],
+      "before": "Ví như, này Hiền giả, nơi đống lửa củi vụn đang cháy, một ngọn lửa khác khởi lên và một ngọn lửa khác diệt đi;",
+      "after": "Ví như, này Hiền giả, nơi đống lửa củi vụn đang cháy, một ngọn lửa khởi lên, một ngọn lửa khác diệt đi;",
+      "reason": "Chuyển đúng cặp aññāva … aññāva và bỏ chữ 'và' ngoài nguyên bản Pāli."
+    },
+    {
+      "seg_id": "an10.7:5.4",
+      "finding_ids": [
+        "R1-06",
+        "R1-08"
+      ],
+      "before": "cũng vậy, này Hiền giả, một tưởng khác khởi lên và một tưởng khác diệt đi: ‘Hữu diệt là Niết-bàn, hữu diệt là Niết-bàn’.",
+      "after": "cũng vậy, này Hiền giả, với ‘Hữu diệt là Niết-bàn, hữu diệt là Niết-bàn’, một tưởng khởi lên, một tưởng khác diệt đi.",
+      "reason": "Đồng bộ cú pháp với an10.7:5.2, bỏ chữ 'và' thừa và khử dấu '’.' cuối câu."
+    },
+    {
+      "seg_id": "an10.8:0.3",
+      "finding_ids": [
+        "R1-02"
+      ],
+      "before": "Kinh Thiền Định",
+      "after": "Kinh Thiền",
+      "reason": "Phân biệt rõ Jhānasutta ('thiền') với Samādhisutta ('định') ngay cạnh; cần đồng bộ config.py."
+    },
+    {
+      "seg_id": "an10.8:1.2",
+      "finding_ids": [
+        "R1-10"
+      ],
+      "before": "như vậy người ấy không đầy đủ chi phần ấy.",
+      "after": "như vậy vị ấy không đầy đủ chi phần ấy.",
+      "reason": "Thống nhất đại từ chỉ vị Tỷ-kheo thành 'vị ấy' xuyên suốt an10.6–10.10."
+    },
+    {
+      "seg_id": "an10.8:1.3",
+      "finding_ids": [
+        "R1-10"
+      ],
+      "before": "Người ấy cần phải làm đầy đủ chi phần ấy:",
+      "after": "Vị ấy cần phải làm đầy đủ chi phần ấy:",
+      "reason": "Thống nhất đại từ 'vị ấy' xuyên suốt an10.6–10.10."
+    },
+    {
+      "seg_id": "an10.8:1.5",
+      "finding_ids": [
+        "R1-10"
+      ],
+      "before": "Này các Tỷ-kheo, khi nào vị Tỷ-kheo có lòng tin và có giới, như vậy người ấy đầy đủ chi phần ấy.",
+      "after": "Này các Tỷ-kheo, khi nào vị Tỷ-kheo có lòng tin và có giới, như vậy vị ấy đầy đủ chi phần ấy.",
+      "reason": "Thống nhất đại từ 'vị ấy' xuyên suốt an10.6–10.10."
+    },
+    {
+      "seg_id": "an10.8:2.7",
+      "finding_ids": [
+        "R1-12"
+      ],
+      "before": "là người sống ở rừng, tại trú xứ xa vắng, nhưng không đạt được theo ý muốn, không khó khăn, không nhọc nhằn bốn tầng thiền thuộc tăng thượng tâm, hiện tại lạc trú …",
+      "after": "là người sống ở rừng, tại trú xứ xa vắng, nhưng không đạt được bốn tầng thiền thuộc tăng thượng tâm, hiện tại lạc trú, theo ý muốn, không khó khăn, không nhọc nhằn …",
+      "reason": "Đảo trạng từ ra sau tân ngữ để rõ phạm vi phủ định, tránh chồng chữ 'không'."
+    },
+    {
+      "seg_id": "an10.8:2.8",
+      "finding_ids": [
+        "R1-11",
+        "R1-12"
+      ],
+      "before": "và đạt được theo ý muốn, không khó khăn, không nhọc nhằn bốn tầng thiền thuộc tăng thượng tâm, hiện tại lạc trú, nhưng không do sự đoạn tận các lậu hoặc, tự mình với thắng trí chứng ngộ, chứng đạt và an trú vô lậu tâm giải thoát, tuệ giải thoát ngay trong hiện tại.",
+      "after": "và đạt được bốn tầng thiền thuộc tăng thượng tâm, hiện tại lạc trú, theo ý muốn, không khó khăn, không nhọc nhằn, nhưng không phải là vị do sự đoạn tận các lậu hoặc, tự mình với thắng trí chứng ngộ, chứng đạt và an trú vô lậu tâm giải thoát, tuệ giải thoát ngay trong hiện tại.",
+      "reason": "Làm rõ phạm vi phủ định toàn mệnh đề (R1-11 điều chỉnh) và đồng bộ trật tự trạng từ (R1-12)."
+    },
+    {
+      "seg_id": "an10.8:2.9",
+      "finding_ids": [
+        "R1-10"
+      ],
+      "before": "Như vậy người ấy không đầy đủ chi phần ấy.",
+      "after": "Như vậy vị ấy không đầy đủ chi phần ấy.",
+      "reason": "Thống nhất đại từ 'vị ấy' xuyên suốt an10.6–10.10."
+    },
+    {
+      "seg_id": "an10.8:2.10",
+      "finding_ids": [
+        "R1-10"
+      ],
+      "before": "Người ấy cần phải làm đầy đủ chi phần ấy:",
+      "after": "Vị ấy cần phải làm đầy đủ chi phần ấy:",
+      "reason": "Thống nhất đại từ 'vị ấy' xuyên suốt an10.6–10.10."
+    },
+    {
+      "seg_id": "an10.8:2.11",
+      "finding_ids": [
+        "R1-12"
+      ],
+      "before": "‘Làm thế nào để ta có lòng tin, có giới, nghe nhiều, là người thuyết pháp, thường lui tới hội chúng, tự tin thuyết pháp cho hội chúng, là người trì luật, là người sống ở rừng, tại trú xứ xa vắng, đạt được theo ý muốn, không khó khăn, không nhọc nhằn bốn tầng thiền thuộc tăng thượng tâm, hiện tại lạc trú, và do sự đoạn tận các lậu hoặc, tự mình với thắng trí chứng ngộ, chứng đạt và an trú vô lậu tâm giải thoát, tuệ giải thoát ngay trong hiện tại?’",
+      "after": "‘Làm thế nào để ta có lòng tin, có giới, nghe nhiều, là người thuyết pháp, thường lui tới hội chúng, tự tin thuyết pháp cho hội chúng, là người trì luật, là người sống ở rừng, tại trú xứ xa vắng, đạt được bốn tầng thiền thuộc tăng thượng tâm, hiện tại lạc trú, theo ý muốn, không khó khăn, không nhọc nhằn, và do sự đoạn tận các lậu hoặc, tự mình với thắng trí chứng ngộ, chứng đạt và an trú vô lậu tâm giải thoát, tuệ giải thoát ngay trong hiện tại?’",
+      "reason": "Đồng bộ trật tự trạng từ sau tân ngữ với an10.8:2.7–2.8."
+    },
+    {
+      "seg_id": "an10.8:3.1",
+      "finding_ids": [
+        "R1-12"
+      ],
+      "before": "Này các Tỷ-kheo, khi nào vị Tỷ-kheo có lòng tin, có giới, nghe nhiều, là người thuyết pháp, thường lui tới hội chúng, tự tin thuyết pháp cho hội chúng, là người trì luật, là người sống ở rừng, tại trú xứ xa vắng, đạt được theo ý muốn, không khó khăn, không nhọc nhằn bốn tầng thiền thuộc tăng thượng tâm, hiện tại lạc trú, và do sự đoạn tận các lậu hoặc, tự mình với thắng trí chứng ngộ, chứng đạt và an trú vô lậu tâm giải thoát, tuệ giải thoát ngay trong hiện tại;",
+      "after": "Này các Tỷ-kheo, khi nào vị Tỷ-kheo có lòng tin, có giới, nghe nhiều, là người thuyết pháp, thường lui tới hội chúng, tự tin thuyết pháp cho hội chúng, là người trì luật, là người sống ở rừng, tại trú xứ xa vắng, đạt được bốn tầng thiền thuộc tăng thượng tâm, hiện tại lạc trú, theo ý muốn, không khó khăn, không nhọc nhằn, và do sự đoạn tận các lậu hoặc, tự mình với thắng trí chứng ngộ, chứng đạt và an trú vô lậu tâm giải thoát, tuệ giải thoát ngay trong hiện tại;",
+      "reason": "Đồng bộ trật tự trạng từ sau tân ngữ với an10.8:2.7–2.8 và 2.11."
+    },
+    {
+      "seg_id": "an10.8:3.2",
+      "finding_ids": [
+        "R1-10"
+      ],
+      "before": "như vậy người ấy đầy đủ chi phần ấy.",
+      "after": "như vậy vị ấy đầy đủ chi phần ấy.",
+      "reason": "Thống nhất đại từ 'vị ấy' xuyên suốt an10.6–10.10."
+    },
+    {
+      "seg_id": "an10.9:1.3",
+      "finding_ids": [
+        "R1-15"
+      ],
+      "before": "nghe nhiều, nhưng không phải là người thuyết pháp …",
+      "after": "có nghe nhiều, nhưng không phải là người thuyết pháp …",
+      "reason": "Đồng bộ với an10.8:2.2, an10.10:2.1 và nhịp 'có giới,' ở an10.9:1.2."
+    },
+    {
+      "seg_id": "an10.9:1.9",
+      "finding_ids": [
+        "R1-11"
+      ],
+      "before": "đối với các giải thoát tịch tịnh, vượt khỏi các sắc, thuộc vô sắc, vị ấy chạm đến bằng thân và an trú, nhưng không do sự đoạn tận các lậu hoặc, tự mình với thắng trí chứng ngộ, chứng đạt và an trú vô lậu tâm giải thoát, tuệ giải thoát ngay trong hiện tại.",
+      "after": "đối với các giải thoát tịch tịnh, vượt khỏi các sắc, thuộc vô sắc, vị ấy chạm đến bằng thân và an trú, nhưng không phải là vị do sự đoạn tận các lậu hoặc, tự mình với thắng trí chứng ngộ, chứng đạt và an trú vô lậu tâm giải thoát, tuệ giải thoát ngay trong hiện tại.",
+      "reason": "Làm rõ phạm vi phủ định toàn mệnh đề, đồng bộ an10.8:2.8."
+    },
+    {
+      "seg_id": "an10.9:1.10",
+      "finding_ids": [
+        "R1-10"
+      ],
+      "before": "Như vậy người ấy không đầy đủ chi phần ấy.",
+      "after": "Như vậy vị ấy không đầy đủ chi phần ấy.",
+      "reason": "Xóa bước chuyển đột ngột từ 'vị ấy' (1.9) sang 'người ấy' (1.10)."
+    },
+    {
+      "seg_id": "an10.9:1.11",
+      "finding_ids": [
+        "R1-10"
+      ],
+      "before": "Người ấy cần phải làm đầy đủ chi phần ấy:",
+      "after": "Vị ấy cần phải làm đầy đủ chi phần ấy:",
+      "reason": "Thống nhất đại từ 'vị ấy' xuyên suốt an10.6–10.10."
+    },
+    {
+      "seg_id": "an10.9:2.2",
+      "finding_ids": [
+        "R1-10"
+      ],
+      "before": "như vậy người ấy đầy đủ chi phần ấy.",
+      "after": "như vậy vị ấy đầy đủ chi phần ấy.",
+      "reason": "Thống nhất đại từ 'vị ấy' xuyên suốt an10.6–10.10."
+    },
+    {
+      "seg_id": "an10.10:1.2",
+      "finding_ids": [
+        "R1-10"
+      ],
+      "before": "Như vậy người ấy không đầy đủ chi phần ấy.",
+      "after": "Như vậy vị ấy không đầy đủ chi phần ấy.",
+      "reason": "Thống nhất đại từ 'vị ấy' xuyên suốt an10.6–10.10."
+    },
+    {
+      "seg_id": "an10.10:1.3",
+      "finding_ids": [
+        "R1-10"
+      ],
+      "before": "Người ấy cần phải làm đầy đủ chi phần ấy:",
+      "after": "Vị ấy cần phải làm đầy đủ chi phần ấy:",
+      "reason": "Thống nhất đại từ 'vị ấy' xuyên suốt an10.6–10.10."
+    },
+    {
+      "seg_id": "an10.10:1.5",
+      "finding_ids": [
+        "R1-10"
+      ],
+      "before": "Này các Tỷ-kheo, khi nào vị Tỷ-kheo có lòng tin và có giới, như vậy người ấy đầy đủ chi phần ấy.",
+      "after": "Này các Tỷ-kheo, khi nào vị Tỷ-kheo có lòng tin và có giới, như vậy vị ấy đầy đủ chi phần ấy.",
+      "reason": "Thống nhất đại từ 'vị ấy' xuyên suốt an10.6–10.10."
+    },
+    {
+      "seg_id": "an10.10:2.8",
+      "finding_ids": [
+        "R1-11"
+      ],
+      "before": "biết rõ các chúng sinh đi theo nghiệp của họ, nhưng không do sự đoạn tận các lậu hoặc …v.v… chứng ngộ, chứng đạt và an trú.",
+      "after": "biết rõ các chúng sinh đi theo nghiệp của họ, nhưng không phải là vị do sự đoạn tận các lậu hoặc …v.v… chứng ngộ, chứng đạt và an trú.",
+      "reason": "Làm rõ phạm vi phủ định toàn mệnh đề, bảo toàn vị trí …v.v… và đồng bộ an10.8:2.8, an10.9:1.9."
+    },
+    {
+      "seg_id": "an10.10:2.9",
+      "finding_ids": [
+        "R1-10"
+      ],
+      "before": "Như vậy người ấy không đầy đủ chi phần ấy.",
+      "after": "Như vậy vị ấy không đầy đủ chi phần ấy.",
+      "reason": "Thống nhất đại từ 'vị ấy' xuyên suốt an10.6–10.10."
+    },
+    {
+      "seg_id": "an10.10:2.10",
+      "finding_ids": [
+        "R1-10"
+      ],
+      "before": "Người ấy cần phải làm đầy đủ chi phần ấy:",
+      "after": "Vị ấy cần phải làm đầy đủ chi phần ấy:",
+      "reason": "Thống nhất đại từ 'vị ấy' xuyên suốt an10.6–10.10."
+    },
+    {
+      "seg_id": "an10.10:3.2",
+      "finding_ids": [
+        "R1-10"
+      ],
+      "before": "Như vậy người ấy đầy đủ chi phần ấy.",
+      "after": "Như vậy vị ấy đầy đủ chi phần ấy.",
+      "reason": "Thống nhất đại từ 'vị ấy' xuyên suốt an10.6–10.10."
+    },
+    {
+      "seg_id": "an10.10:4.1",
+      "finding_ids": [
+        "R1-01"
+      ],
+      "before": "Có Mục Đích Gì và Tác Ý,",
+      "after": "Có Mục Đích Gì và Chủ Ý,",
+      "reason": "Khử va chạm nghiêm trọng giữa cetanā ('Chủ Ý') và manasikāra ('tác ý' khóa cứng); giữ nhịp 7 chữ."
+    },
+    {
+      "seg_id": "an10.10:4.4",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "Thiền Định, Tịch Tịnh, và kinh Minh.",
+      "after": "Thiền, cùng với Tịch Tịnh, và Minh.",
+      "reason": "Bỏ 'Định' trùng với Samādhi câu 4.3 và bỏ 'kinh' thừa riêng ở bài 10; giữ trọn nhịp 7 chữ."
+    }
+  ],
+  "philological_notes": [
+    "Khóa cứng tiêu đề & cấu trúc Bilara 1–1 (an10.6–10.10; R1-02, R1-07, R1-14): Giữ nguyên :0.1 = 'Tăng Chi Bộ 10' và :0.2 = '1. Phẩm Lợi Ích' trên cả 5 kinh; không thêm ngoặc đơn vào :0.3. Giữ 'Kinh Tôn Giả Xá-lợi-phất' (an10.7:0.3) theo quy ước danh hiệu đại đệ tử khóa cứng trong config.py và AN 8–9. Riêng an10.8:0.3 (Jhānasutta) đổi từ 'Kinh Thiền Định' → 'Kinh Thiền' để tách bạch rạch ròi với an10.6:0.3 (Samādhisutta = 'Kinh Định') và chính văn 'bốn tầng thiền'; điều phối viên cần cập nhật config.py dòng 9782.",
+    "Phân biệt rạch ròi cetanā với manasikāra trong kệ uddāna (an10.10:4.1; R1-01): Thuật ngữ khóa cứng sammamanasikara trong Hiến pháp v1.1.0-LOCKED chỉ dành 'tác ý' cho manasikāra / manasi-karoti (hướng tâm chú ý), còn cetanā (gốc √cit, tâm sở tư/ý chí/chủ ý) dịch 'Chủ Ý' (18 lần trong TM đã nghiệm thu, tránh đụng 'tác ý' và giữ nhịp thất ngôn). Nếu lô an10_b01 chốt 'Dụng Ý' cho an10.2:0.3 thì điều phối viên đồng bộ một trong hai cách ('Chủ Ý' hoặc 'Dụng Ý') giữa an10.2 và an10.10:4.1.",
+    "Chỉnh lý thi kệ uddāna 4 câu thất ngôn (an10.10:4.1–4.4; R1-03): Bốn câu lần lượt gồm đúng 7 chữ mỗi câu ('Có Mục Đích Gì và Chủ Ý, / cùng ba bài kinh về Y Chỉ; / Định, cùng với Xá-lợi-phất, / Thiền, cùng với Tịch Tịnh, và Minh.'), vừa bảo toàn trọn vẹn 10 bài kinh trong Phẩm 1 (bị bản HTMC lược bỏ), vừa loại bỏ 'Định' lặp lại sau Samādhi và bỏ chữ 'kinh' chỉ thêm ở bài thứ 10.",
+    "Hiệu đính từ nguyên sakalikaggi và cấu trúc aññāva … aññāva (an10.7:5.2–5.5; R1-04, R1-05, R1-06, R1-08): Sakalikā trong văn cảnh lửa là mảnh củi vụn/dăm gỗ (đồng hướng mn38:8.10 'mảnh gỗ vụn' và mn96:12.9 'dăm gỗ'), sửa lỗi HTMC dịch nhầm 'mảnh đá nhỏ'. Cặp phân phối aññāva … aññāva diễn tả từng niệm/ngọn lửa sinh diệt kế tiếp ('một tưởng khởi lên, một tưởng khác diệt đi'; 'một ngọn lửa khởi lên, một ngọn lửa khác diệt đi'), đồng thời đưa vế trích ‘Hữu diệt là Niết-bàn, hữu diệt là Niết-bàn’ lên đầu đúng trật tự Pāli, giữ me ('nơi tôi') duy nhất tại 5.2, bỏ chữ 'và' ngoài gốc và khử lỗi dấu '’.' cuối câu.",
+    "Làm rõ phạm vi phủ định trong an10.8–10.10 (R1-11, R1-12): Cấu trúc no ca āsavānaṁ khayā … sacchikatvā upasampajja viharati phủ định toàn bộ mệnh đề chứng đắc vô lậu; vì thế bác bỏ gợi ý 'không phải do … mà …' (gây hiểu ngược thành vẫn chứng ngộ không qua đoạn lậu hoặc) và chốt dùng 'nhưng không phải là vị do sự đoạn tận các lậu hoặc …' ở cả an10.8:2.8, an10.9:1.9 và an10.10:2.8 (giữ nguyên vị trí …v.v…). Với cụm nikāmalābhī akicchalābhī akasiralābhī (an10.8:2.7–2.8, 2.11, 3.1), chuyển 'theo ý muốn, không khó khăn, không nhọc nhằn' ra sau tân ngữ để tránh chồng chữ 'không'.",
+    "Thống nhất đại từ 'vị ấy', cụm mở đầu 'Rồi' và tiểu từ nghi vấn (an10.6–10.10; R1-09, R1-10, R1-13, R1-15): Thống nhất Atha kho = 'Rồi' giữa an10.6:1.1, an10.7:1.1 (và an10.1:1.3); thêm 'chăng' cho hai câu hỏi có/không siyā nu kho (an10.6:1.2, an10.7:2.1); thống nhất 'có nghe nhiều,' ở ba đoạn chuyển tiếp (an10.8:2.2, an10.9:1.3, an10.10:2.1); chuẩn hóa 15 phân đoạn so/tena từ 'người ấy' → 'vị ấy' để liền mạch với an10.6–10.7 và an10.9:1.8–1.9 (lưu ý chọn nhất quán nội lô thay vì giữ 'người ấy' của TM cũ an8.71–72/sn37.29).",
+    "Bảo toàn đầy đủ các chi phần và thuật ngữ trọng tâm bị HTMC lược/lệch (an10.6–10.10): Phục hồi đủ 10 đối tượng quán trong an10.6:2.1, 3.3 và an10.7:2.1, 4.3; bỏ động từ 'đi' thừa ở pathaviyaṁ pathavisaññī; phân biệt samādhipaṭilābho ('sự chứng đắc định') với jhāna ('thiền'); phục hồi nikāmalābhī ('theo ý muốn'); giữ visārado ('tự tin'), kāyena phusitvā ('chạm đến bằng thân'), samantapāsādiko ('làm khởi sinh niềm tịnh tín khắp mọi mặt') và anussarati ('nhớ lại', tách biệt manasikāra).",
+    "Giữ thuật ngữ truyền thống và dấu gạch ngang dài đúng Bilara Pāli (an10.10:2.6–3.1; R1-16, R1-17): Giữ 'siêu nhân' cho atikkantamānusakena (nghĩa gốc: vượt khỏi mắt/cõi loài người) theo chuẩn Nikāya Việt ngữ toàn dự án. Giữ dấu '—' trong 'tức là—một đời, hai đời' khớp trực tiếp seyyathidaṁ—ekampi trong nguyên bản Bilara Mahāsaṅgīti (hợp lệ theo quy chuẩn anti_ai_rules).",
+    "Kiểm chứng vệ sinh & toàn vẹn cuối lô (R1-18): 98/98 khóa Bilara khớp 1–1 tuyệt đối (diff=0/0); 0 lỗi sanh/nhứt/Tỳ-kheo/A la hán thiếu gạch nối; 0 từ nối văn máy sinh; 0 ngoặc thẳng; cân bằng tuyệt đối ngoặc kép và ngoặc đơn cong (dq=0, sq=0); 0 từ 'tác ý' nhầm lẫn; 0 dòng sót 'người ấy'; đối ứng chính xác số lượng dấu '—' so với Pāli gốc (DASH_DIFF=[])."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an10.8:0.3",
+      "update": "Cập nhật từ T2 (R1-02): đổi 'Kinh Thiền Định' → 'Kinh Thiền' cho Jhānasutta để phân biệt rõ với Samādhisutta ('Kinh Định'); đề nghị điều phối viên đồng bộ config.py dòng 9782."
+    },
+    {
+      "seg_id": "an10.10:4.1, 4.4",
+      "update": "Cập nhật từ T2 (R1-01, R1-03): sửa 'Tác Ý' → 'Chủ Ý' (cetanā ≠ manasikāra) và 'Thiền Định, Tịch Tịnh, và kinh Minh.' → 'Thiền, cùng với Tịch Tịnh, và Minh.' giữ trọn nhịp thất ngôn 7 chữ."
+    },
+    {
+      "seg_id": "an10.7:5.2–5.4",
+      "update": "Cập nhật từ T2 (R1-04, R1-05, R1-06, R1-08): đảo cấu trúc câu trích lên đầu đúng trật tự Pāli, chỉnh aññāva … aññāva thành 'một [tưởng/ngọn lửa] … một [tưởng/ngọn lửa] khác', bỏ chữ 'và' ngoài gốc và khử lỗi dấu '’.' cuối câu."
+    },
+    {
+      "seg_id": "an10.8:2.7–2.8, 2.11, 3.1; an10.9:1.9; an10.10:2.8",
+      "update": "Cập nhật từ T2 (R1-11, R1-12): đổi 'nhưng không do' → 'nhưng không phải là vị do' để bao phủ trọn mệnh đề phủ định; đảo 'theo ý muốn, không khó khăn, không nhọc nhằn' ra sau tân ngữ bốn tầng thiền."
+    },
+    {
+      "seg_id": "an10.6:1.2; an10.7:1.1, 2.1; an10.8–10.10",
+      "update": "Cập nhật từ T2 (R1-09, R1-10, R1-13, R1-15): thống nhất Atha kho = 'Rồi', thêm 'chăng' ở 2 câu hỏi siyā nu kho, đồng bộ 'có nghe nhiều,' ở an10.9:1.3 và chuẩn hóa 15 đoạn 'người ấy' → 'vị ấy'."
+    },
+    "Điều phối viên đồng bộ an10.10:4.1 (uddāna): 'Chủ Ý' → 'Khởi Ý' khớp tiêu đề an10.2:0.3 'Kinh Không Cần Khởi Ý'."
+  ],
+  "config_sync_required": [
+    "an10.8:0.3: đổi 'Kinh Thiền Định' → 'Kinh Thiền' tại config.py dòng 9782.",
+    "an10.10:4.1 vs an10.2:0.3: đối chiếu đồng bộ 'Chủ Ý' (an10_b02) với phán quyết T2 của an10_b01 cho cetanā ('Chủ Ý' hoặc 'Dụng Ý')."
+  ],
+  "gate2_status": "PASS",
+  "gate2_report": {
+    "batch_id": "an10_b02",
+    "gate": 2,
+    "target_file": "g:\\My Drive\\Phật pháp\\Lời Phật thuyết\\Dich_Chuan_Pali_Viet\\batches\\an10_b02\\an10_b02_final.json",
+    "segment_count": 98,
+    "sha256": "f7b7d42ce2964606abb3da5bfc5ec6ace60a063123e7a113fa5a8f57978b9021",
+    "passed": true,
+    "hard_error_count": 0,
+    "warning_count": 0,
+    "hard_errors": [],
+    "warnings": []
+  }
+}

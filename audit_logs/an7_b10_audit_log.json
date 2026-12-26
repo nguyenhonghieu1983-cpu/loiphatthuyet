@@ -1,0 +1,207 @@
+{
+  "batch_id": "an7_b10",
+  "phase": "phase5_14",
+  "role": "T2",
+  "uids": [
+    "an7.48",
+    "an7.49",
+    "an7.50"
+  ],
+  "sutta_range": "an7.48..an7.50",
+  "label": "AN 7.48–7.50 Phẩm 5 phần 2 (Mahāyaññavagga) (140 đoạn)",
+  "segment_count": 140,
+  "final_sha256": "8e16436e7194fe360ecabf2ce39b20a6431e06f2a511c70b5b4274dde39e5cb3",
+  "gate1_note": "gate1_report.json ghi nhận passed=true, hard_error_count=0, warning_count=0 trên 140 phân đoạn T1 (sha256=d8fb42a4faf24847181215066fccdafe19e0436c983cd81cb9c1282722938a05).",
+  "gate1_warnings_adjudicated": [],
+  "r1_total_findings": 16,
+  "decision_counts": {
+    "ACCEPTED": 12,
+    "MODIFIED": 3,
+    "REJECTED": 1
+  },
+  "edited_segments_count": 45,
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "seg_id": "an7.49:15.1",
+      "severity": "MEDIUM",
+      "category": "negation_scope",
+      "decision": "MODIFIED",
+      "rationale": "Xử lý triệt để lỗi MEDIUM về phạm vi phủ định logic. Trong nguyên bản Pāli, 'na' phủ định toàn cụm vị ngữ hợp 'ahaṅkāramamaṅkāramānāpagataṁ mānasaṁ hoti vidhāsamatikkantaṁ santaṁ suvimuttaṁ' (dạng ¬(A∧B∧C∧D)), không phải thiếu đồng thời cả bốn phẩm chất (¬A∧¬B∧¬C∧¬D). Chấp thuận cấu trúc 'không phải là tâm ...' để khoanh đúng phạm vi phủ định, nhưng điều chỉnh 'đã thoát khỏi' của R1 thành 'đã xa lìa' (bám sát trạng thái quá khứ phân từ 'apagataṁ', tránh lặp chữ 'thoát' sát 'khéo giải thoát' cuối câu và đồng bộ với an7.49:14.3, 16.1 theo R1-13).",
+      "applied_change": "an7.49:15.1: 'tâm ý không lìa bỏ ngã chấp, ngã sở chấp và ngã mạn, không vượt qua mọi sự phân biệt so đo, không an tịnh, không khéo giải thoát;' → 'tâm ý không phải là tâm đã xa lìa ngã chấp, ngã sở chấp và ngã mạn, vượt qua mọi sự phân biệt so đo, an tịnh, khéo giải thoát;'."
+    },
+    {
+      "id": "R1-02",
+      "seg_id": "an7.50:11.2",
+      "severity": "MEDIUM",
+      "category": "interpolation",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn. Cụm '(như trên)' và dấu '…' dư là chú giải biên tập không có trong nguyên bản Pāli ('…pe…'), lệch chuẩn với 13 vị trí '…pe…' còn lại trong lô và tiền lệ an6.48:4.1, an6.53:11.1, đồng thời gây hiểu nhầm vì đoạn ví dụ sau lời tán thán 'abhikkantaṁ' chưa từng xuất hiện phía trên trong an7.48–an7.50.",
+      "applied_change": "an7.50:11.2: '“Thật vi diệu thay, thưa Tôn giả Gotama! Thật vi diệu thay, thưa Tôn giả Gotama! … (như trên) …' → '“Thật vi diệu thay, thưa Tôn giả Gotama! Thật vi diệu thay, thưa Tôn giả Gotama! …'."
+    },
+    {
+      "id": "R1-03",
+      "seg_id": "an7.48:2.2",
+      "severity": "LOW",
+      "category": "terminology_nuance",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn. 'paṭikūla' mang sắc thái mạnh ('ghê tởm / phản cảm'), cần phân biệt rạch ròi với 'nibbidā' ('nhàm chán / yếm ly'). Đồng bộ theo tiền lệ dự án đã khóa tại an1.467:1.1, an1.478:1.1, an4.163:2.2, 3.2 ('tưởng ghê tởm đối với thức ăn') trên toàn bộ an7.48:2.2 và an7.49:1.3, 6.1, 6.2, 6.4, 7.1, 7.2, 7.4, 7.5, 7.7.",
+      "applied_change": "an7.48:2.2; an7.49:1.3, 6.1, 6.2, 6.4, 7.1, 7.2, 7.4, 7.5, 7.7: 'tưởng nhàm chán đối với thức ăn' / 'Tưởng nhàm chán đối với thức ăn' → 'tưởng ghê tởm đối với thức ăn' / 'Tưởng ghê tởm đối với thức ăn'."
+    },
+    {
+      "id": "R1-04",
+      "seg_id": "an7.49:2.3",
+      "severity": "LOW",
+      "category": "terminology_nuance",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận đồng bộ cả hai điểm với R1-03 và tiền lệ an5.30:4.8, 4.10, 4.12, mn5:29.9, 30.9: (1) 'pāṭikulyatā' / 'appaṭikulyatā' → 'sự ghê tởm' / 'sự không ghê tởm'; (2) đảo giới ngữ ra sau chuỗi động từ ('tâm vị ấy rút lại, co rúm lại, cuộn ngược lại, không duỗi ra trước <X>') cho các đoạn đầy đủ (2.3, 2.5, 3.4, 4.2, 4.4, 5.4, 8.5, 11.4) và các đoạn lược giữa câu (6.2, 6.4, 7.4, 9.4, 10.3, 10.5: 'rút lại … trước <X>'); riêng an7.49:8.3 có '…pe…' ở cuối câu nên đặt 'trước những vẻ hào nhoáng của thế giới, tâm vị ấy rút lại …' để bảo toàn đúng vị trí dấu lược cuối câu và tránh lặp 'đối với'.",
+      "applied_change": "an7.49:2.3, 2.5, 3.1, 3.4, 4.2, 4.4, 5.1, 5.4, 6.2, 6.4, 7.1, 7.4, 8.3, 8.5, 9.1, 9.4, 10.3, 10.5, 11.1, 11.4: đồng bộ 'sự ghê tởm' / 'sự không ghê tởm' và trật tự động từ tự nhiên trước giới ngữ 'trước <X>'."
+    },
+    {
+      "id": "R1-05",
+      "seg_id": "an7.49:11.1",
+      "severity": "LOW",
+      "category": "style_fluency",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Bỏ liên từ 'và' lặp liền nhau trước 'sự không ghê tởm được an trú;' bằng dấu phẩy liên kết không liên từ khớp nguyên bản Pāli ('cittaṁ anusandahati appaṭikulyatā saṇṭhāti;'), giữ dấu ';' dành riêng cho ranh giới mệnh đề điều kiện – kết quả, và đồng bộ cách ngắt câu này tại cả 5 đoạn 3.1, 5.1, 7.1, 9.1, 11.1.",
+      "applied_change": "an7.49:11.1 (cùng đồng bộ 3.1, 5.1, 7.1, 9.1): 'lợi dưỡng, cung kính và danh vọng và sự không nhàm chán được an trú;' → 'lợi dưỡng, cung kính và danh vọng, sự không ghê tởm được an trú;'."
+    },
+    {
+      "id": "R1-06",
+      "seg_id": "an7.49:12.3",
+      "severity": "LOW",
+      "category": "style_collocation",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. 'tibbā' trong 'tibbā bhayasaññā' chỉ cường độ mãnh liệt, gay gắt (strong/intense); kết hợp từ 'tưởng sợ hãi mãnh liệt' tự nhiên hơn 'tưởng sợ hãi sắc bén' trong tiếng Việt. Đồng bộ tại an7.49:12.3, 13.1, 13.4.",
+      "applied_change": "an7.49:12.3, 13.1, 13.4: 'tưởng sợ hãi sắc bén' → 'tưởng sợ hãi mãnh liệt'."
+    },
+    {
+      "id": "R1-07",
+      "seg_id": "an7.50:1.5",
+      "severity": "LOW",
+      "category": "style_fluency",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn. Loại bỏ chữ 'thì' lặp kép trong cùng mệnh đề và chuyển động từ nguyện cách 'vadeyya' sang 'sẽ nói rằng:' cho đúng sắc thái khả năng/điều kiện thay vì bắt buộc ('phải nói rằng:').",
+      "applied_change": "an7.50:1.5: 'thì này Bà-la-môn, nếu nói một cách chân chánh thì chính về Ta mà người ấy phải nói rằng:' → 'thì này Bà-la-môn, nói một cách chân chánh, chính về Ta mà người ấy sẽ nói rằng:'."
+    },
+    {
+      "id": "R1-08",
+      "seg_id": "an7.50:2.2",
+      "severity": "LOW",
+      "category": "terminology_nuance",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận nhận xét về 'ucchādana' (nghĩa rộng hơn dầu, gồm bột thơm/hương liệu/thuốc mỡ) và 'sambāhana' (đấm bóp, không thô như 'chà xát'), nhưng điều chỉnh phương án gợi ý của R1 để tránh lặp từ 'bóp' ba lần liên tiếp ('thoa bóp ... nắn bóp ... đấm bóp'). Tham chiếu tiền lệ dn1:1.16.2, dn2:51.2, an2.33:1.4, chọn chuỗi gọn rõ, chính xác: 'thoa hương liệu, xoa bóp, tắm rửa và đấm bóp' cho cả an7.50:2.2 và 3.1.",
+      "applied_change": "an7.50:2.2, 3.1: 'thoa dầu, nắn bóp, tắm rửa và chà xát' → 'thoa hương liệu, xoa bóp, tắm rửa và đấm bóp'."
+    },
+    {
+      "id": "R1-09",
+      "seg_id": "an7.50:10.1",
+      "severity": "LOW",
+      "category": "style_fluency",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn. Chuyển liên từ chuyển ý 'nhưng' lên trước hô ngữ ('Nhưng này Bà-la-môn, từ khi...') cho thuận cú pháp tiếng Việt tự nhiên, bảo toàn nguyên vẹn nghĩa phủ định kép 'appahīnaṁ na samanupassiṁ'.",
+      "applied_change": "an7.50:10.1: 'Này Bà-la-môn, nhưng từ khi Ta không còn thấy' → 'Nhưng này Bà-la-môn, từ khi Ta không còn thấy'."
+    },
+    {
+      "id": "R1-10",
+      "seg_id": "an7.50:11.1",
+      "severity": "LOW",
+      "category": "consistency",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn. Ở an7.50:11.2–11.3, Jāṇussoṇi vẫn gọi ngang hàng là 'bho gotama' / 'bhavaṁ gotamo' ('Tôn giả Gotama'), không dùng 'bhante'. Đồng bộ 'thưa với Thế Tôn:' khớp với an7.50:1.2 và tiền lệ các kinh Jāṇussoṇi khác (an2.17:1.2, an3.55:1.1, an4.184:1.2, an6.52:1.2).",
+      "applied_change": "an7.50:11.1: 'Bà-la-môn Jāṇussoṇi bạch với Thế Tôn:' → 'Bà-la-môn Jāṇussoṇi thưa với Thế Tôn:'."
+    },
+    {
+      "id": "R1-11",
+      "seg_id": "an7.48:0.1",
+      "severity": "INFO",
+      "category": "header_consistency",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ thêm số thứ tự '.48' (và tương ứng '.49', '.50') vào khóa ':0.1' để giữ chuẩn toàn dự án (đồng bộ an7_b01..an7_b09 và toàn bộ các tập AN trước): ':0.1' luôn ghi gọn 'Tăng Chi Bộ 7'.",
+      "applied_change": "Không sửa; giữ nguyên 'Tăng Chi Bộ 7' tại an7.48:0.1, an7.49:0.1, an7.50:0.1."
+    },
+    {
+      "id": "R1-12",
+      "seg_id": "an7.48:1.1",
+      "severity": "INFO",
+      "category": "consistency",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn. Bỏ chữ 'khi' dư tại an7.48:1.1 và an7.49:1.1 để đồng nhất tuyệt đối cả 19 lần xuất hiện công thức bảy tưởng trong an7.48–an7.49.",
+      "applied_change": "an7.48:1.1, an7.49:1.1: 'bảy tưởng này, khi được tu tập,' → 'bảy tưởng này, được tu tập,'."
+    },
+    {
+      "id": "R1-13",
+      "seg_id": "an7.49:14.3",
+      "severity": "INFO",
+      "category": "terminology_nuance",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Sửa 'lìa bỏ' thành 'đã xa lìa' để thể hiện đúng trạng thái quá khứ phân từ 'apagataṁ' tại cả an7.49:14.3, 15.1 (ghép R1-01) và 16.1; giữ 'vượt qua mọi sự phân biệt so đo' cho 'vidhāsamatikkantaṁ' (phân biệt so sánh hơn/bằng/kém) kèm ghi nhận trong philological_notes.",
+      "applied_change": "an7.49:14.3, 16.1 (cùng 15.1 theo R1-01): 'tâm ý lìa bỏ ngã chấp' → 'tâm ý đã xa lìa ngã chấp'."
+    },
+    {
+      "id": "R1-14",
+      "seg_id": "an7.50:3.2",
+      "severity": "INFO",
+      "category": "terminology_nuance",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận phương án sắc thái rõ nghĩa cho bộ ba 'sañjagghati saṅkīḷati saṅkelāyati': thay 'chơi giỡn và vui đùa' (chồng nghĩa và lặp 'đùa' với 'cười đùa') bằng 'chơi giỡn và trêu ghẹo', thể hiện sát hơn sắc thái nô đùa thân mật của 'saṅkelāyati' mà vẫn trang nghiêm, đồng bộ an7.50:3.2 và 4.1.",
+      "applied_change": "an7.50:3.2, 4.1: 'chơi giỡn và vui đùa với nữ nhân' → 'chơi giỡn và trêu ghẹo với nữ nhân'."
+    },
+    {
+      "id": "R1-15",
+      "seg_id": "an7.50:7.2",
+      "severity": "INFO",
+      "category": "style_fluency",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận bổ sung giới từ 'với' nối 'đầy đủ, trọn vẹn' với 'năm dục trưởng dưỡng', nhưng lược bỏ đại từ 'chúng' trong đề xuất của R1 vì nghe gượng khi quy chiếu cụm danh từ trừu tượng 'năm dục trưởng dưỡng' trong văn kinh trang nghiêm; đồng bộ an7.50:7.2 và 8.1.",
+      "applied_change": "an7.50:7.2, 8.1: 'được đầy đủ, trọn vẹn và vui hưởng năm dục trưởng dưỡng' → 'được đầy đủ, trọn vẹn với năm dục trưởng dưỡng và đang vui hưởng'."
+    },
+    {
+      "id": "R1-16",
+      "seg_id": "an7.50:10.2",
+      "severity": "INFO",
+      "category": "omission_minor",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Khôi phục liên từ chuyển tiếp 'ca pana' ('Và') ngay sau dấu ngoặc mở '‘', giữ liền mạch với câu khẳng định chứng ngộ ở an7.50:10.1.",
+      "applied_change": "an7.50:10.2: '‘Tri kiến khởi lên nơi Ta:' → '‘Và tri kiến khởi lên nơi Ta:'."
+    }
+  ],
+  "philological_notes": [
+    "an7.48–an7.50:0.1–0.3 — Bảo toàn chuẩn tiêu đề dự án: ':0.1' = 'Tăng Chi Bộ 7' (bác bỏ thêm '.48/.49/.50' theo R1-11); ':0.2' = '5. Phẩm Đại Tế Đàn' (dùng chữ 'Đ' U+0110 thay vì 'Ð' U+00D0 từ bản tham khảo HTMC); ':0.3' thuần Việt sạch ('Kinh Tưởng Thứ Nhất', 'Kinh Tưởng Thứ Hai', 'Kinh Dâm Dục', TITLE_PARENS=[]); thống nhất 100% chính tả 'sinh'/'tái sinh'/'nhất' theo Hiến pháp v1.1.0-LOCKED.",
+    "an7.48:1.1, 2.2; an7.49:1.1, 1.3, 6.1–7.7 — Bỏ chữ 'khi' dư ở an7.48:1.1, an7.49:1.1 để đồng bộ cả 19 lần công thức bảy tưởng (R1-12); đổi 'paṭikūla' và 'pāṭikulyatā'/'appaṭikulyatā' từ 'nhàm chán' sang 'ghê tởm' (R1-03, R1-04) nhằm phân biệt rạch ròi với 'nibbidā' và khớp tiền lệ an1.467, an1.478, an4.163, an5.30, mn5; đồng bộ 7 tên tưởng số ít/số nhiều theo Mahāsaṅgīti.",
+    "an7.49:2.3–11.4 — Chuẩn hóa chuỗi 4 động từ 'patilīyati patikuṭati pativattati, na sampasāriyati' thành 'rút lại, co rúm lại, cuộn ngược lại, không duỗi ra' khớp ẩn dụ lông gà/dây gân ('kukkuṭapattaṁ vā nhārudaddulaṁ vā') ném vào lửa; đảo giới ngữ 'trước <X>' ra sau động từ (R1-04), giữ nguyên 13 vị trí '…' khớp MS (riêng 8.3 đặt giới ngữ trước 'tâm vị ấy rút lại …' để dấu lược nằm đúng cuối câu); dùng dấu phẩy không liên từ tại 3.1, 5.1, 7.1, 9.1, 11.1 để hết lặp 'và' (R1-05).",
+    "an7.49:3.2–11.8 — Hiệu đính 'bhāvanābalaṁ' thành 'sức mạnh của sự tu tập' (khác 'quả tu tập' HTMC) và 'subhāvitā' thành 'đã được ta khéo tu tập'; sửa lỗi câu kết 'iti yaṁ taṁ vuttaṁ idametaṁ paṭicca vuttaṁ' (bản HTMC chép nhầm thành câu hỏi) và chủ thể bị động 'kiñcetaṁ paṭicca vuttaṁ' (8.2, 10.2, 12.2, 14.2); khôi phục trọn vẹn 4.1–11.8 và 'amatogadhā amatapariyosānā' ('thể nhập vào bất tử, lấy bất tử làm cứu cánh').",
+    "an7.49:12.3, 13.1, 13.4 — Chỉnh 'tibbā bhayasaññā' từ 'tưởng sợ hãi sắc bén' sang 'tưởng sợ hãi mãnh liệt' (R1-06) cho tự nhiên kết hợp từ tiếng Việt mà vẫn sát nghĩa cường độ của 'tibbā'; giữ chuẩn 'ananuyoge' → 'không chuyên cần', 'ālasye kosajje' → 'uể oải, lười biếng', và 'ukkhittāsike vadhake' → 'tên đao phủ đang vung gươm'.",
+    "an7.49:14.3, 15.1, 16.1 — Sửa triệt để phạm vi phủ định của 'na' tại an7.49:15.1 (MEDIUM, R1-01): 'na ahaṅkāramamaṅkāramānāpagataṁ mānasaṁ hoti vidhāsamatikkantaṁ santaṁ suvimuttaṁ' là ¬(A∧B∧C∧D), nên dịch 'tâm ý không phải là tâm đã xa lìa ..., vượt qua ..., an tịnh, khéo giải thoát;'; đồng bộ quá khứ phân từ trạng thái 'apagataṁ' → 'đã xa lìa' tại 14.3, 15.1, 16.1 (R1-13) và giữ 'vidhāsamatikkantaṁ' → 'vượt qua mọi sự phân biệt so đo' (sửa lỗi 'thiên kiến' của HTMC; lưu ý 'so đo' làm rõ nghĩa so sánh hơn/bằng/kém của 'vidhā').",
+    "an7.50:1.1, 1.2, 1.5, 11.1 — Bảo toàn chính xác dấu phụ Mahāsaṅgīti 'Jāṇussoṇi' tại cả 3 vị trí (1.1, 1.2, 11.1); đồng bộ 'thưa với Thế Tôn:' (R1-10) đúng ngữ vực ngang hàng 'bho gotama'/'bhavaṁ gotamo' và tiền lệ an2.17, an3.55, an4.184, an6.52; bỏ chữ 'thì' lặp kép và dịch mềm nguyện cách 'vadeyya' thành 'sẽ nói rằng:' tại 1.5 (R1-07).",
+    "an7.50:2.2, 3.1, 3.2, 4.1, 7.2, 8.1 — Hiệu đính chuỗi ghép 'ucchādanaparimaddananhāpanasambāhanaṁ' thành 'thoa hương liệu, xoa bóp, tắm rửa và đấm bóp' (R1-08, tránh lặp ba chữ 'bóp'); tách nghĩa 'sañjagghati saṅkīḷati saṅkelāyati' thành 'cười đùa, chơi giỡn và trêu ghẹo' (R1-14); bổ sung giới từ 'với' không kèm đại từ thừa tại 'được đầy đủ, trọn vẹn với năm dục trưởng dưỡng và đang vui hưởng' (R1-15).",
+    "an7.50:2.3, 8.2, 8.3, 9.1, 10.1 — Hiệu đính lỗi dịch sai nghiêm trọng của HTMC cho 'so taṁ assādeti, taṁ nikāmeti, tena ca vittiṁ āpajjati' thành 'Vị ấy hưởng thụ điều ấy, ước muốn điều ấy và sinh lòng hân hoan nhờ điều ấy.'; chuẩn hóa 'devanikāyaṁ' → 'hội chúng chư Thiên'; giữ nghĩa chính xác phủ định kép 'aññataraññataramethunasaṁyogaṁ attani appahīnaṁ na samanupassiṁ' và đảo 'Nhưng này Bà-la-môn, từ khi' tại 10.1 (R1-09).",
+    "an7.50:10.2, 10.3, 11.2 — Khôi phục liên từ 'ca pana' thành '‘Và tri kiến khởi lên nơi Ta:' (R1-16); bảo toàn 'akuppā me vimutti' → 'Bất động là sự giải thoát của Ta' (không tự chèn 'tâm' vì gốc không có 'ceto-'); loại bỏ chú giải chèn thêm '(như trên)' tại an7.50:11.2 (MEDIUM, R1-02), hoàn tất khớp chính xác 14 dấu '…' tương ứng 14 '…pe…' của nguyên bản Mahāsaṅgīti."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an7.48:0.1, 1.1; an7.49:0.1, 1.1; an7.50:0.1",
+      "update": "Xác nhận giữ nguyên ':0.1' = 'Tăng Chi Bộ 7' (R1-11 REJECTED), ':0.2' = '5. Phẩm Đại Tế Đàn', ':0.3' thuần Việt sạch; bỏ chữ 'khi' dư tại an7.48:1.1 và an7.49:1.1 (R1-12 ACCEPTED)."
+    },
+    {
+      "seg_id": "an7.48:2.2; an7.49:1.3, 2.3–11.4",
+      "update": "Đồng bộ 'paṭikūla' và 'pāṭikulyatā'/'appaṭikulyatā' → 'ghê tởm' (R1-03, R1-04 ACCEPTED); đảo giới ngữ 'trước <X>' ra sau chuỗi động từ (riêng 8.3 đặt trước để bảo toàn '…' cuối câu); thay 'và' lặp tại 11.1 (cùng 3.1, 5.1, 7.1, 9.1) bằng dấu phẩy không liên từ (R1-05 ACCEPTED)."
+    },
+    {
+      "seg_id": "an7.49:12.3, 13.1, 13.4",
+      "update": "Sửa 'tưởng sợ hãi sắc bén' → 'tưởng sợ hãi mãnh liệt' cho tự nhiên kết hợp từ tiếng Việt (R1-06 ACCEPTED)."
+    },
+    {
+      "seg_id": "an7.49:14.3, 15.1, 16.1",
+      "update": "Khắc phục lỗi MEDIUM về phạm vi phủ định 'na' tại 15.1 thành 'tâm ý không phải là tâm đã xa lìa ngã chấp, ngã sở chấp và ngã mạn, vượt qua mọi sự phân biệt so đo, an tịnh, khéo giải thoát;' (R1-01 MODIFIED); đồng bộ 'apagataṁ' → 'đã xa lìa' tại 14.3, 16.1 và ghi nhận sắc thái 'so đo' của 'vidhā' (R1-13 ACCEPTED)."
+    },
+    {
+      "seg_id": "an7.50:1.5, 2.2–4.1, 7.2–8.1",
+      "update": "Bỏ 'thì' lặp và đổi 'phải nói rằng:' → 'sẽ nói rằng:' tại 1.5 (R1-07 ACCEPTED); sửa 'thoa dầu, nắn bóp, tắm rửa và chà xát' → 'thoa hương liệu, xoa bóp, tắm rửa và đấm bóp' tại 2.2, 3.1 (R1-08 MODIFIED); đổi 'vui đùa' → 'trêu ghẹo' tại 3.2, 4.1 (R1-14 ACCEPTED); thêm 'với' và bỏ đại từ thừa tại 7.2, 8.1 (R1-15 MODIFIED)."
+    },
+    {
+      "seg_id": "an7.50:10.1, 10.2, 11.1, 11.2",
+      "update": "Đảo 'Nhưng này Bà-la-môn, từ khi' tại 10.1 (R1-09 ACCEPTED); thêm 'Và' tại 10.2 (R1-16 ACCEPTED); đồng bộ 'thưa với Thế Tôn:' tại 11.1 (R1-10 ACCEPTED); gỡ lỗi MEDIUM chèn thêm '(như trên) …' tại 11.2 (R1-02 ACCEPTED)."
+    }
+  ]
+}

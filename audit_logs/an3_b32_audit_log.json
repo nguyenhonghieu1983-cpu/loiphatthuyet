@@ -1,0 +1,312 @@
+{
+  "batch_id": "an3_b32",
+  "phase": "T2_ADJUDICATION",
+  "sutta_range": "AN 3.156-352",
+  "sutta_titles": [
+    "16. Acelakavagga (AN 3.156–162)",
+    "17. Kammapathapeyyāla (AN 3.163–182)",
+    "18. Rāgapeyyāla (AN 3.183–352)"
+  ],
+  "segment_count": 185,
+  "final_sha256": "7863a7561e4ef20900ff954077c7cb7720bca2aa8e1d334316c7e75dfaebbdbd",
+  "r1_summary": {
+    "total_findings": 11,
+    "by_severity": {
+      "HIGH": 1,
+      "MEDIUM": 2,
+      "LOW": 5,
+      "INFO": 3
+    },
+    "critical_focus": "Lỗi HIGH dịch đúp từ ngắt dòng thơ 'peyyā—'/'lesupi' = 'peyyālesupi' ở an3.183-352:8.3–8.4, làm rõ thuật ngữ 'āgāḷhā paṭipadā' (an3.156–157), sửa 'samannāgataṁ' → 'thành tựu' và tách hợp từ dvandva ở an3.158, phân cực sắc thái 'samādapeti' (an3.163–181), đối chiếu tiền lệ 'purisantaragatāya' và 'daddula', kiểm tra Bát Chánh Đạo 8/8, dấu phụ MS và 2 dòng kết trọn Tikanipāta."
+  },
+  "t2_summary": {
+    "verdict_counts": {
+      "ACCEPTED": 8,
+      "MODIFIED": 1,
+      "REJECTED": 2
+    },
+    "edited_segments_count": 25,
+    "edited_segments": [
+      "an3.156:1.3",
+      "an3.156:1.4",
+      "an3.156:1.8",
+      "an3.156:2.3",
+      "an3.156:3.1",
+      "an3.157:1.3",
+      "an3.157:1.4",
+      "an3.157:1.5",
+      "an3.158:1.1",
+      "an3.158:1.2",
+      "an3.158:1.3",
+      "an3.158:1.4",
+      "an3.163:1.3",
+      "an3.165:1.1",
+      "an3.167:1.1",
+      "an3.169:1.1",
+      "an3.171:1.1",
+      "an3.173:1.1",
+      "an3.175:1.1",
+      "an3.177:1.1",
+      "an3.179:1.1",
+      "an3.181:1.1",
+      "an3.183-352:8.3",
+      "an3.183-352:8.4",
+      "an3.183-352:8.5"
+    ],
+    "quote_balance": {
+      "double": "3/3",
+      "single": "3/3",
+      "nesting_errors": 0
+    },
+    "hygiene_clean": true,
+    "em_dash_balance": "3/4",
+    "em_dash_note": "Bớt 1 dấu '—' ở an3.183-352:8.3 vì đó là dấu nối âm tiết ngắt dòng thơ trong từ duy nhất 'peyyālesupi', không phải gạch ngang ngắt ý; 3 dấu '—' còn lại (an3.156:2.6, 4.6; an3.183-352:1.3) khớp chính xác nguyên bản Pāli.",
+    "ms_variants_locked": [
+      "Acelakavagga",
+      "Kammapathapeyyāla",
+      "Rāgapeyyāla",
+      "tirīṭa",
+      "Tatiyo paṇṇāsako",
+      "Tikanipātapāḷi"
+    ]
+  },
+  "known_gate_false_positives": [
+    {
+      "check": "EM_DASH_COUNT",
+      "seg_id": "an3.183-352:8.3",
+      "reason": "Dấu '—' cuối an3.183-352:8.3 ('peyyā—') trong Mahāsaṅgīti là dấu nối âm tiết chia từ đơn 'peyyālesupi' qua hai dòng thơ 8.3–8.4, không phải dấu gạch ngang ngắt ý câu. Bản dịch Việt thay bằng dấu phẩy tự nhiên nên tổng số '—' là 3 so với 4 trong Pāli."
+    },
+    {
+      "check": "SINGLE_QUOTE_COUNT",
+      "seg_id": "an3.156:2.2",
+      "reason": "Bản dịch thêm 2 cặp ngoặc đơn cong cân bằng (‘hãy đến, thưa Ngài’, ‘hãy đứng lại, thưa Ngài’) để giải nghĩa rõ hai hợp từ ghép 'naehibhadantiko' và 'natiṭṭhabhadantiko' (tổng ‘/’ 3/3 so với 1/1 ở Pāli, diff=0/0)."
+    }
+  ],
+  "adjudications": [
+    {
+      "id": "F01",
+      "seg_id": "an3.183-352:8.3",
+      "severity": "HIGH",
+      "category": "grammar_mistranslation_line_split",
+      "verdict": "ACCEPTED",
+      "reason": "Sửa lỗi dịch đúp từ bị ngắt nhịp thơ qua hai dòng trong Mahāsaṅgīti: 'peyyā—' + 'lesupi' thực chất là một từ duy nhất 'peyyālesupi' (định vị cách số nhiều của peyyāla + tiểu từ pi, 'cả trong các phần lược thuyết'). Giữ đúng chủ ngữ 'samādhimūlakā' ('Các pháp lấy định làm gốc,') ở 8.3 và chuyển 'lesupi' sang định vị cách 'trong các phần lược thuyết' ở 8.4; bỏ dấu gạch ngang nối âm tiết '—' ở 8.3 và thay bằng dấu phẩy tự nhiên (ghi nhận chênh 3/4 em-dash trong known_gate_false_positives).",
+      "applied_segs": [
+        "an3.183-352:8.3",
+        "an3.183-352:8.4"
+      ],
+      "final_text": "Các pháp lấy định làm gốc, / Cũng được thiết lập trong các phần lược thuyết."
+    },
+    {
+      "id": "F02",
+      "seg_id": "an3.156:1.3",
+      "severity": "MEDIUM",
+      "category": "terminology_clarity",
+      "verdict": "ACCEPTED",
+      "reason": "Đổi 'con đường thâm cố' thành 'con đường đắm sâu' đồng bộ cả 6 đoạn (an3.156:1.3, 1.4, 1.8 và an3.157:1.3, 1.4, 1.5). Cách dịch 'đắm sâu' trong sáng trong tiếng Việt hiện đại, tránh hiểu nhầm 'thâm cố' là bảo thủ/cố chấp, sát nghĩa gốc ā-gāḷha lẫn văn cảnh an3.156:1.7 ('kāmesu pātabyataṁ āpajjati' = rơi vào sự đắm chìm trong các dục) và giữ nhịp 2 âm tiết cân xứng với 'thiêu đốt' và 'Trung đạo'.",
+      "applied_segs": [
+        "an3.156:1.3",
+        "an3.156:1.4",
+        "an3.156:1.8",
+        "an3.157:1.3",
+        "an3.157:1.4",
+        "an3.157:1.5"
+      ],
+      "final_text": "Con đường đắm sâu, con đường thiêu đốt, con đường Trung đạo."
+    },
+    {
+      "id": "F03",
+      "seg_id": "an3.158:1.1",
+      "severity": "MEDIUM",
+      "category": "terminology_precision",
+      "verdict": "ACCEPTED",
+      "reason": "Đổi 'câu hữu với' sang 'thành tựu' trên cả 4 đoạn an3.158:1.1–1.4 để dịch đúng 'samannāgataṁ' (phân biệt rạch ròi với 'sahagata' = câu hữu với), đồng bộ nội bộ với an3.163:1.1, 1.4 và an3.182:1.2 cũng như các bản đã chốt mới hơn trong kho (an1.410:1.1, dn33:1.11.15).",
+      "applied_segs": [
+        "an3.158:1.1",
+        "an3.158:1.2",
+        "an3.158:1.3",
+        "an3.158:1.4"
+      ],
+      "final_text": "Vị ấy tu tập thần túc thành tựu định do dục cùng các hành tinh cần,"
+    },
+    {
+      "id": "F04",
+      "seg_id": "an3.158:1.1",
+      "severity": "LOW",
+      "category": "compound_syntax_ambiguity",
+      "verdict": "ACCEPTED",
+      "reason": "Tách rõ hai thành tố song hành (dvandva) của hợp từ 'chandasamādhi-padhānasaṅkhāra' (1.1) và 'vīmaṁsāsamādhi-padhānasaṅkhāra' (1.4) thành 'định do dục cùng các hành tinh cần' và 'định do thẩm sát cùng các hành tinh cần', khử mơ hồ cú pháp và khớp khóa 'các hành' (saṅkhāra) cùng tiền lệ dn33:1.11.15 ('các hành tinh cần'). Giữ lược '…' tại 1.2–1.3 khớp Pāli.",
+      "applied_segs": [
+        "an3.158:1.1",
+        "an3.158:1.4"
+      ],
+      "final_text": "tu tập thần túc thành tựu định do thẩm sát cùng các hành tinh cần …."
+    },
+    {
+      "id": "F05",
+      "seg_id": "an3.163:1.3",
+      "severity": "LOW",
+      "category": "lexical_register",
+      "verdict": "ACCEPTED",
+      "reason": "Chấp thuận đổi 'khích lệ người khác' thành 'xúi giục người khác' trong 10 kinh nghiệp đạo bất thiện (số lẻ an3.163, 165, 167, 169, 171, 173, 175, 177, 179, 181) để chuẩn sắc thái Việt ngữ (sát 'instigates' trong từ điển) và giữ 'khích lệ người khác' trong 10 kinh nghiệp đạo thiện (số chẵn an3.164–182). Ghi chú rõ trong philological_notes rằng cả hai phía đều dịch từ một động từ trung tính 'samādapeti'.",
+      "applied_segs": [
+        "an3.163:1.3",
+        "an3.165:1.1",
+        "an3.167:1.1",
+        "an3.169:1.1",
+        "an3.171:1.1",
+        "an3.173:1.1",
+        "an3.175:1.1",
+        "an3.177:1.1",
+        "an3.179:1.1",
+        "an3.181:1.1"
+      ],
+      "final_text": "Tự mình sát sinh, xúi giục người khác sát sinh, và tán đồng với việc sát sinh."
+    },
+    {
+      "id": "F06",
+      "seg_id": "an3.156:2.3",
+      "severity": "LOW",
+      "category": "semantic_nuance",
+      "verdict": "ACCEPTED",
+      "reason": "Đổi 'đang chung sống với đàn ông' thành 'đang đi lại với đàn ông' cho 'purisantaragatāya', tránh thu hẹp thành quan hệ vợ chồng chung sống lâu dài và khớp tiền lệ chủ đạo đã chốt trong kho (dn8:14.4, dn25:8.5, mn36:5.5).",
+      "applied_segs": [
+        "an3.156:2.3"
+      ],
+      "final_text": "không nhận từ người phụ nữ đang đi lại với đàn ông,"
+    },
+    {
+      "id": "F07",
+      "seg_id": "an3.156:3.1",
+      "severity": "LOW",
+      "category": "rare_term_verification",
+      "verdict": "MODIFIED",
+      "reason": "Kiểm chứng chéo toàn kho phát hiện 8/8 bản đã chốt song song (an3.93:3.2, dn8:14.9, dn25:8.8, mn12:45.6, mn25:9.8, mn45:5.7, mn51:8.6, mn94:10.7) đều thống nhất dịch 'daddula' là 'lúa thô' (thay vì 'gạo thô'). Chỉnh 'ăn gạo thô' → 'ăn lúa thô' để đồng bộ 100% với an3_b23 và toàn tạng; ghi nhận dị giải chú giải truyền thống 'cammakāra-daddula' (vụn da thuộc) trong philological_notes.",
+      "applied_segs": [
+        "an3.156:3.1"
+      ],
+      "final_text": "ăn lúa thô,"
+    },
+    {
+      "id": "F08",
+      "seg_id": "an3.183-352:3.15",
+      "severity": "LOW",
+      "category": "semantic_nuance",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên 'kiêu căng' cho 'mada' tại cả an3.183-352:3.15 và 6.2 nhằm bảo toàn đồng bộ tuyệt đối 17/17 pháp trong khuôn Rāgapeyyāla với an2_b11 (an2.320-479:1.1: '… mạn … quá mạn … kiêu căng … phóng dật'). Ghi nhận sắc thái gốc 'kiêu say / mê say' (khớp mn3:9-15.8) trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "kiêu căng … / Quá mạn cùng kiêu căng;"
+    },
+    {
+      "id": "F09",
+      "seg_id": "an3.156:2.2",
+      "severity": "INFO",
+      "category": "punctuation_formatting",
+      "verdict": "ACCEPTED",
+      "reason": "Chấp thuận giữ nguyên hai cặp ngoặc đơn cong bổ sung ‘hãy đến, thưa Ngài’ và ‘hãy đứng lại, thưa Ngài’ để giải nghĩa rõ hai hợp từ ghép 'naehibhadantiko' và 'natiṭṭhabhadantiko'. Toàn lô đạt cân bằng ngoặc kép 3/3 (khớp 100% Pāli) và ngoặc đơn 3/3 (diff=0/0).",
+      "applied_segs": [],
+      "final_text": "không bước đến khi được gọi ‘hãy đến, thưa Ngài’, không đứng lại khi được gọi ‘hãy đứng lại, thưa Ngài’,"
+    },
+    {
+      "id": "F10",
+      "seg_id": "an3.156:5.3",
+      "severity": "INFO",
+      "category": "peyyala_convention",
+      "verdict": "ACCEPTED",
+      "reason": "Chấp thuận giữ quy ước rút gọn '…pe…' thành '…' đồng bộ toàn lô (an3.156:5.3–5.4, an3.157:1.4, 2.1, an3.158:1.2–1.4, an3.159:1.5, an3.160:1.5, an3.161:1.7, an3.164:1.3–181:1.1, an3.183-352:2.1) và giữ nguyên '(…)' tại an3.183-352:1.4.",
+      "applied_segs": [],
+      "final_text": "trên các cảm thọ …"
+    },
+    {
+      "id": "F11",
+      "seg_id": "an3.183-352:2.9",
+      "severity": "INFO",
+      "category": "terminology_consistency_colophon",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên cả hai mục để bảo toàn nhất quán xuyên chương AN 1–AN 3: (1) 'paṭinissagga' = 'từ bỏ' tại 2.9, 3.26, 7.6 khớp tuyệt đối 10/10 động từ mục đích của Rāgapeyyāla trong an2_b11 (an2.310-319:2.1, an2.320-479:1.1, 1.4); (2) 'Tikanipātapāḷi niṭṭhitā.' = 'Chương Ba Pháp (Tikanipātapāḷi) đến đây hoàn tất.' đối xứng 1-1 với an1.627:2.4 và an2.320-479:2.4.",
+      "applied_segs": [],
+      "final_text": "để từ bỏ, ba pháp này cần phải tu tập. / Chương Ba Pháp (Tikanipātapāḷi) đến đây hoàn tất."
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "an3.156:1.3–1.8; an3.157:1.3–1.5",
+      "term": "āgāḷhā paṭipadā / nijjhāmā paṭipadā / majjhimā paṭipadā",
+      "note": "Đổi 'con đường thâm cố' (HTMC: 'thâm cố đạo lộ') thành 'con đường đắm sâu' trên cả 6 đoạn (F02 ACCEPTED) để thoát nghĩa tối và tránh hiểu lầm thành bảo thủ; sát ngữ cảnh 'kāmesu pātabyataṁ āpajjati' (đắm chìm trong dục lạc) và đối chiếu PTS ('strong, severe'), Bodhi ('coarse'), Sujato ('addicted'), AA ('bāḷhā/thūlā'). Khóa cứng 'majjhimā paṭipadā' = 'con đường Trung đạo' và 'nijjhāmā paṭipadā' = 'con đường thiêu đốt'."
+    },
+    {
+      "seg_id": "an3.156:2.2–2.3",
+      "term": "naehibhadantiko / eḷakamantaraṁ / purisantaragatāya / thusodakaṁ",
+      "note": "Xác nhận hai cặp ngoặc đơn cong giải nghĩa hợp từ ở 2.2 (F09 ACCEPTED). Tại 2.3, giữ 'qua ngưỡng cửa' (chú giải Pāli DA/AA và 7/7 tiền lệ DN/MN, khác cách Sujato hiểu 'nuôi cừu'); chỉnh 'purisantaragatāya' → 'đang đi lại với đàn ông' khớp dn8:14.4, dn25:8.5, mn36:5.5 (F06 ACCEPTED); sửa lỗi HTMC dịch 'thusodakaṁ' là 'cháo' thành 'nước trấu chua'."
+    },
+    {
+      "seg_id": "an3.156:3.1, 4.1, 4.6",
+      "term": "daddula / haṭa / kaṇa / ācāma / tirīṭa / sāyatatiyakaṁ",
+      "note": "Chỉnh 'daddula' từ 'gạo thô' → 'lúa thô' (F07 MODIFIED) đồng bộ 8/8 tiền lệ toàn kho (an3.93:3.2, dn8, dn25, mn12, mn25, mn45, mn51, mn94), đồng thời ghi nhận dị giải chú giải truyền thống hiểu là vụn da thuộc ('cammakāra-daddula'). Giữ 'bèo nước' (haṭa), 'cám gạo' (kaṇa), 'váng cơm sôi' (ācāma), dấu phụ MS 'tirīṭa', và sửa lỗi HTMC 'một đêm tắm ba lần' thành 'tắm ba lần mỗi ngày kể cả buổi chiều tối' (sāyatatiyakaṁ)."
+    },
+    {
+      "seg_id": "an3.156:5.2–5.5; an3.157:3.2–3.5",
+      "term": "Satipaṭṭhāna / abhijjhādomanassaṁ / Sammappadhāna",
+      "note": "Đồng bộ 'vineyya loke abhijjhādomanassaṁ' là 'chế ngự tham lam và ưu phiền ở đời' ở cả 5.2 và 5.5 (đính chính TM ở 5.5 dùng 'tham ái' dễ lẫn taṇhā). Tại an3.157:3.2–3.5 đủ 4 chánh cần và 5 động từ phấn đấu, chuẩn hóa 100% chính tả toàn dân 'sinh' (0 'sanh')."
+    },
+    {
+      "seg_id": "an3.158:1.1–1.4",
+      "term": "chandasamādhi-padhānasaṅkhāra-samannāgataṁ / vīmaṁsā",
+      "note": "Đổi 'câu hữu với' (dành cho sahagata) thành 'thành tựu' (đúng samannāgata, khớp an3.163–182, an1.410:1.1, dn33:1.11.15; F03 ACCEPTED) và tách rõ hợp từ dvandva thành 'định do dục cùng các hành tinh cần' / 'định do thẩm sát cùng các hành tinh cần' (khớp khóa 'các hành' và dn33:1.11.15; F04 ACCEPTED). Giữ 'thẩm sát' cho vīmaṁsā để tách bạch với 'tư duy' (saṅkappa)."
+    },
+    {
+      "seg_id": "an3.159:1.1–an3.162:1.8",
+      "term": "5 căn / 5 lực / 7 giác chi / Bát Chánh Đạo (8/8)",
+      "note": "Kiểm toán trọn vẹn 5/5 căn (tín, tinh tấn, niệm, định, tuệ), 5/5 lực, 7/7 giác chi (niệm, trạch pháp, tinh tấn, hỷ, khinh an, định, xả) và đủ 8/8 chi phần Thánh đạo Tám ngành khóa cứng đúng thứ tự: chánh kiến, chánh tư duy, chánh ngữ, chánh nghiệp, chánh mạng, chánh tinh tấn, chánh niệm, chánh định."
+    },
+    {
+      "seg_id": "an3.163:1.3–an3.182:1.2",
+      "term": "Kammapathapeyyāla / samādapeti / samanuñña / yathābhataṁ nikkhitto",
+      "note": "Tách riêng phẩm 17 (20 kinh, 10 cặp nghiệp đạo đúng Mahāsaṅgīti, khôi phục phần lược bị thiếu trong HTMC). Động từ trung tính 'samādapeti' được phân cực ngữ vực tự nhiên: 'xúi giục người khác' ở 10 kinh bất thiện số lẻ (an3.163–181; F05 ACCEPTED) và giữ 'khích lệ người khác' ở 10 kinh thiện số chẵn (an3.164–182). Giữ 'tán đồng với' (samanuñña, tách biệt anumodana = tùy hỷ) và công thức 'như bị/được mang đến đặt vào địa ngục/cõi trời' khớp an2_b11."
+    },
+    {
+      "seg_id": "an3.183-352:1.1–3.26, 5.1–7.6",
+      "term": "Rāgapeyyāla 17×10 = 170 kinh (mada / paṭinissagga / virāga / vaya)",
+      "note": "Khóa đồng bộ 100% 17 phiền não và 10 động từ mục đích với an2_b11 (an2.310-319:2.1, an2.320-479:1.1): 'phủ nhận công đức' (makkha), 'lấn lướt' (paḷāsa), 'hung hăng' (sārambha), 'hoại diệt' (vaya), 'ly nhiễm' (virāga). Giữ 'kiêu căng' cho 'mada' (ghi nhận nghĩa gốc 'kiêu say' ở mn3:9-15.8; bác F08) và giữ 'từ bỏ' cho 'paṭinissagga' (ghi nhận tùy chọn 'buông xả/xả ly'; bác F11)."
+    },
+    {
+      "seg_id": "an3.183-352:8.1–8.4",
+      "term": "Suññato/animitto/appaṇihito samādhi & peyyālesupi vavatthitā",
+      "note": "Bảo lưu đính chính lỗi [TM] tại 8.1 ('Không định, Vô tướng định,' thay 'giải thoát'). Sửa lỗi HIGH F01 ở 8.3–8.4: ghép đúng từ bị ngắt nhịp thơ 'peyyā—' + 'lesupi' = 'peyyālesupi' (định vị cách số nhiều + pi), đổi thành 'Các pháp lấy định làm gốc, / Cũng được thiết lập trong các phần lược thuyết.' và bỏ dấu gạch nối âm tiết '—' ở 8.3 (giải thích 3/4 em-dash)."
+    },
+    {
+      "seg_id": "an3.183-352:8.5–8.6",
+      "term": "Tatiyo paṇṇāsako niṭṭhito. / Tikanipātapāḷi niṭṭhitā.",
+      "note": "Khôi phục hai dòng kết trọn Tikanipāta bị lược trong bản tham chiếu cũ. T2 chủ động chuẩn hóa 8.5 từ 'Bộ năm mươi kinh thứ ba (Tatiya paṇṇāsaka)' thành 'Phần năm mươi kinh thứ ba (Tatiyo paṇṇāsako) đến đây hoàn tất.' (khớp chủ cách MS, an2.179:1.6 và 'Phần năm mươi' ở an3.50:8.5, an3.102:5.5). Giữ nguyên 8.6 'Chương Ba Pháp (Tikanipātapāḷi) đến đây hoàn tất.' đối xứng 1-1 với an1.627:2.4 và an2.320-479:2.4 (bác F11)."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an3.156:1.3–1.4, 1.8; an3.157:1.3–1.5",
+      "update": "Đổi 'con đường thâm cố' → 'con đường đắm sâu' đồng bộ 6 đoạn (F02 ACCEPTED)."
+    },
+    {
+      "seg_id": "an3.156:2.3",
+      "update": "Đổi 'không nhận từ người phụ nữ đang chung sống với đàn ông,' → 'không nhận từ người phụ nữ đang đi lại với đàn ông,' khớp dn8:14.4, dn25:8.5, mn36:5.5 (F06 ACCEPTED)."
+    },
+    {
+      "seg_id": "an3.156:3.1",
+      "update": "Đổi 'ăn gạo thô,' → 'ăn lúa thô,' khớp 8/8 tiền lệ toàn kho bao gồm an3.93:3.2; ghi chú dị giải chú giải 'vụn da thuộc' (F07 MODIFIED)."
+    },
+    {
+      "seg_id": "an3.158:1.1–1.4",
+      "update": "Đổi 'câu hữu với' → 'thành tựu' (F03 ACCEPTED) và tách rõ hợp từ dvandva 'định do dục cùng các hành tinh cần' (1.1), 'định do thẩm sát cùng các hành tinh cần' (1.4) (F04 ACCEPTED)."
+    },
+    {
+      "seg_id": "an3.163:1.3, 165:1.1, 167:1.1, 169:1.1, 171:1.1, 173:1.1, 175:1.1, 177:1.1, 179:1.1, 181:1.1",
+      "update": "Đổi 'khích lệ người khác' → 'xúi giục người khác' cho 10 kinh nghiệp đạo bất thiện số lẻ (F05 ACCEPTED); giữ 'khích lệ người khác' cho 10 kinh thiện số chẵn."
+    },
+    {
+      "seg_id": "an3.183-352:8.3–8.4",
+      "update": "Sửa lỗi HIGH dịch đúp từ ngắt dòng thơ 'peyyā—' + 'lesupi' = 'peyyālesupi' thành 'Các pháp lấy định làm gốc,' / 'Cũng được thiết lập trong các phần lược thuyết.', bỏ dấu nối âm tiết '—' ở 8.3 (F01 ACCEPTED)."
+    },
+    {
+      "seg_id": "an3.183-352:8.5",
+      "update": "T2 chuẩn hóa 'Bộ năm mươi kinh thứ ba (Tatiya paṇṇāsaka)' → 'Phần năm mươi kinh thứ ba (Tatiyo paṇṇāsako) đến đây hoàn tất.' khớp chủ cách MS và tiền lệ an2.179:1.6, an3.50:8.5, an3.102:5.5."
+    }
+  ]
+}

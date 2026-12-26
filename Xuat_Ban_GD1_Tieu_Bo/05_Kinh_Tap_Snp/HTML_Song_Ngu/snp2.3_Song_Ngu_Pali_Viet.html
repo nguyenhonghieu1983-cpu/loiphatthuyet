@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snp 2.3 — Kinh Tàm Quý (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Snp 2.3 · Kinh Tàm Quý</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SNP.html">Mục lục</a> · <a class="nav-link" href="snp2.2_Song_Ngu_Pali_Viet.html">&larr; Snp 2.2</a> · <a class="nav-link" href="snp2.4_Song_Ngu_Pali_Viet.html">Snp 2.4 &rarr;</a></div>
+    <h1 class="doc-title">Snp 2.3 — Kinh Tàm Quý</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Hirisutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Tập (Sutta Nipāta) — Phẩm 2: Phẩm Nhỏ (Cūḷavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 23 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-snp2.3:0.1"><div class="vi-line"><span class="seg-id">snp2.3:0.1</span> Kinh Tập 2.3</div><div class="pali-line">Sutta Nipāta 2.3</div></div><div class="seg seg-h1" id="seg-snp2.3:0.2"><div class="vi-line"><span class="seg-id">snp2.3:0.2</span> Kinh Hổ Thẹn</div><div class="pali-line">Hirisutta</div><div class="diff-note"><strong>Đối chiếu (snp2.3:0.2):</strong> Đối chiếu HT. Thích Minh Châu: 2.3. Kinh Xấu Hổ — Chuẩn hóa nhan đề Hirisutta trang nghiêm là &#x27;Kinh Hổ Thẹn&#x27; (chỉ dịch đúng hiri, không tự thêm ottappa &#x27;quý&#x27;).</div></div><div class="seg seg-verse" id="seg-snp2.3:1.1"><div class="vi-line"><span class="seg-id">snp2.3:1.1</span> Bất chấp lòng hổ thẹn, lại ghét bỏ nó,</div><div class="pali-line">Hiriṁ tarantaṁ vijigucchamānaṁ,</div><div class="diff-note"><strong>Đối chiếu (snp2.3:1.1):</strong> Đối chiếu HT. Thích Minh Châu: Ai mở miệng tuyên bố: Tôi là bạn của anh, Sở hành vượt xấu hổ, Lại khinh chán bạn mình, — Bản cũ đảo vị trí pāda 1.1 và 1.2; bản mới giữ đúng thứ tự 1-1 Bilara và bám sát cấu trúc &#x27;hiriṁ tarantaṁ vijigucchamānaṁ&#x27; (bất chấp và ghét bỏ lòng hổ thẹn).</div></div><div class="seg seg-verse" id="seg-snp2.3:1.2"><div class="vi-line"><span class="seg-id">snp2.3:1.2</span> Miệng nói lời rằng: “Tôi là bạn của anh”;</div><div class="pali-line">Tavāhamasmi iti bhāsamānaṁ;</div></div><div class="seg seg-verse" id="seg-snp2.3:1.3"><div class="vi-line"><span class="seg-id">snp2.3:1.3</span> Nhưng việc làm được lại chẳng chịu ra tay,</div><div class="pali-line">Sayhāni kammāni anādiyantaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp2.3:1.4"><div class="vi-line"><span class="seg-id">snp2.3:1.4</span> Hãy biết người ấy: “Chẳng phải bạn của tôi”.</div><div class="pali-line">Neso mamanti iti naṁ vijaññā.</div></div><div class="seg seg-verse" id="seg-snp2.3:2.1"><div class="vi-line"><span class="seg-id">snp2.3:2.1</span> Lời khả ái mà suông,</div><div class="pali-line">Ananvayaṁ piyaṁ vācaṁ,</div></div><div class="seg seg-verse" id="seg-snp2.3:2.2"><div class="vi-line"><span class="seg-id">snp2.3:2.2</span> Ai thốt ra với bạn;</div><div class="pali-line">yo mittesu pakubbati;</div></div><div class="seg seg-verse" id="seg-snp2.3:2.3"><div class="vi-line"><span class="seg-id">snp2.3:2.3</span> Kẻ chỉ nói không làm,</div><div class="pali-line">Akarontaṁ bhāsamānaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp2.3:2.4"><div class="vi-line"><span class="seg-id">snp2.3:2.4</span> Bậc trí đều biết rõ.</div><div class="pali-line">parijānanti paṇḍitā.</div></div><div class="seg seg-verse" id="seg-snp2.3:3.1"><div class="vi-line"><span class="seg-id">snp2.3:3.1</span> Chẳng phải bạn, kẻ luôn không lơi cảnh giác,</div><div class="pali-line">Na so mitto yo sadā appamatto,</div><div class="phil-note"><strong>Ngữ văn học (snp2.3:3.1):</strong> appamatto ở đây dùng theo nghĩa thế tục châm biếm (&#x27;luôn không lơi cảnh giác&#x27; để soi mói khuyết điểm của bạn), đối lập thú vị với thuật ngữ tu tập quen thuộc appamāda (&#x27;không phóng dật&#x27;).</div></div><div class="seg seg-verse" id="seg-snp2.3:3.2"><div class="vi-line"><span class="seg-id">snp2.3:3.2</span> Thường nghi phản bội, chỉ dò tìm sơ hở;</div><div class="pali-line">Bhedāsaṅkī randhamevānupassī;</div></div><div class="seg seg-verse" id="seg-snp2.3:3.3"><div class="vi-line"><span class="seg-id">snp2.3:3.3</span> Nơi ai ta yên nghỉ, như con nằm trên ngực,</div><div class="pali-line">Yasmiñca seti urasīva putto,</div><div class="diff-note"><strong>Đối chiếu (snp2.3:3.3):</strong> Đối chiếu HT. Thích Minh Châu: Với ai có thể nắm, Như con nằm trên ngực, — Sửa lỗi số hóa OCR &#x27;có thể nắm&#x27; (động từ gốc Pāli &#x27;seti&#x27; = nằm nghỉ yên tâm).</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp2.3:3.4"><div class="vi-line"><span class="seg-id">snp2.3:3.4</span> Ấy mới thật là bạn, kẻ khác không thể chia lìa.</div><div class="pali-line">Sa ve mitto yo parehi abhejjo.</div><div class="diff-note"><strong>Đối chiếu (snp2.3:3.4):</strong> Đối chiếu HT. Thích Minh Châu: Người ấy mới thật bạn, Không bị ai chia ly. — Bảo toàn lực phủ định tuyệt đối của tính từ khả năng phủ định abhejjo (&#x27;không thể chia lìa&#x27;, thay vì &#x27;khó chia lìa&#x27;).</div></div><div class="seg seg-verse" id="seg-snp2.3:4.1"><div class="vi-line"><span class="seg-id">snp2.3:4.1</span> Trạng thái sinh hân hoan,</div><div class="pali-line">Pāmujjakaraṇaṁ ṭhānaṁ,</div></div><div class="seg seg-verse" id="seg-snp2.3:4.2"><div class="vi-line"><span class="seg-id">snp2.3:4.2</span> An lạc đem tán thán;</div><div class="pali-line">pasaṁsāvahanaṁ sukhaṁ;</div></div><div class="seg seg-verse" id="seg-snp2.3:4.3"><div class="vi-line"><span class="seg-id">snp2.3:4.3</span> Người trông quả, vun bồi,</div><div class="pali-line">Phalānisaṁso bhāveti,</div><div class="diff-note"><strong>Đối chiếu (snp2.3:4.3):</strong> Đối chiếu HT. Thích Minh Châu: Ai mong lợi ích quả, Tu tập các sự kiện, — Tách rõ chủ ngữ phalānisaṁso (&#x27;Người trông quả&#x27;) và động từ vị ngữ bhāveti (&#x27;vun bồi&#x27;) bằng dấu phẩy để tránh mơ hồ cú pháp tiếng Việt, giữ chuẩn nhịp thơ ngũ ngôn.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp2.3:4.4"><div class="vi-line"><span class="seg-id">snp2.3:4.4</span> Gánh trách nhiệm làm người.</div><div class="pali-line">vahanto porisaṁ dhuraṁ.</div></div><div class="seg seg-verse" id="seg-snp2.3:5.1"><div class="vi-line"><span class="seg-id">snp2.3:5.1</span> Đã uống vị viễn ly,</div><div class="pali-line">Pavivekarasaṁ pitvā,</div></div><div class="seg seg-verse" id="seg-snp2.3:5.2"><div class="vi-line"><span class="seg-id">snp2.3:5.2</span> Và vị sự an tịnh;</div><div class="pali-line">Rasaṁ upasamassa ca;</div></div><div class="seg seg-verse" id="seg-snp2.3:5.3"><div class="vi-line"><span class="seg-id">snp2.3:5.3</span> Không lo âu, không ác,</div><div class="pali-line">Niddaro hoti nippāpo,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp2.3:5.4"><div class="vi-line"><span class="seg-id">snp2.3:5.4</span> Uống vị ngọt pháp hỷ.</div><div class="pali-line">Dhammapītirasaṁ pivanti.</div><div class="phil-note"><strong>Ngữ văn học (snp2.3:5.4):</strong> pivanti là dạng sandhi của hiện tại phân từ chủ cách số ít pivaṁ (&#x27;đang uống&#x27;) cộng tiểu từ kết thúc lời thuyết ti, khớp ngôi số ít với hoti ở 5.3 chứ không phải động từ ngôi ba số nhiều.</div></div><div class="seg seg-para" id="seg-snp2.3:5.5"><div class="vi-line"><span class="seg-id">snp2.3:5.5</span> Kinh Hổ Thẹn, bài thứ ba.</div><div class="pali-line">Hirisuttaṁ tatiyaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SNP.html">Mục lục</a> · <a class="nav-link" href="snp2.2_Song_Ngu_Pali_Viet.html">&larr; Snp 2.2</a> · <a class="nav-link" href="snp2.4_Song_Ngu_Pali_Viet.html">Snp 2.4 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>2.3. Kinh Xấu Hổ</h2><p>- **Mã kinh:** `SNP 2.3` (*Hirisutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Tập (Suttanipāta)<br>- **Phẩm / Chương:** Chương 2: Tiểu Phẩm (Cūḷavagga)<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SNP 2.3 — *Hirisutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/05_Kinh_Tap_snp/snp2.3_Hirisutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/snp2.3](https://suttacentral.net/snp2.3)</p><p>---</p><p>&gt; 253. Ai mở miệng tuyên bố:<br>&gt; Tôi là bạn của anh,<br>&gt; Sở hành vượt xấu hổ,<br>&gt; Lại khinh chán bạn mình,<br>&gt; Không chịu khó gắng làm,<br>&gt; Công việc có thể làm.<br>&gt; Cần biết người như vậy,<br>&gt; Không phải bạn của tôi.<br>&gt;<br>&gt; 254. Ai đối với bạn hữu,<br>&gt; Chỉ làm với lời nói,<br>&gt; Lời nói đẹp, khả ái,<br>&gt; Nhưng chỉ lời nói suông,<br>&gt; Bậc trí biết người ấy,<br>&gt; Người chỉ nói, không làm.<br>&gt;<br>&gt; 255. Người luôn luôn chú ý,<br>&gt; Nghi ngờ sự thiếu sót,<br>&gt; Tìm kiếm các nhược điểm,<br>&gt; Người ấy không phải bạn,<br>&gt; Với ai có thể nắm,<br>&gt; Như con nằm trên ngực,<br>&gt; Người ấy mới thật bạn,<br>&gt; Không bị ai chia ly.<br>&gt;<br>&gt; 256. Ai mong lợi ích quả,<br>&gt; Tu tập các sự kiện,<br>&gt; Ðem lại sự hân hoan,<br>&gt; Tu tập sự an lạc,<br>&gt; Ðem lại thưởng, tán thán,<br>&gt; Gánh trách nhiệm làm người.<br>&gt;<br>&gt; 257. Uống xong vị viễn ly,<br>&gt; Uống xong vị an tịnh,<br>&gt; Không sợ hãi, không ác,<br>&gt; Hưởng vị ngọt, pháp hỷ.</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb15-kt2.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb15-kt2.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

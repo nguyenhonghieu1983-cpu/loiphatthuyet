@@ -1,0 +1,1302 @@
+{
+  "batch_id": "an9_b12",
+  "phase": "phase5_18",
+  "role": "T2_ADJUDICATOR_CLEAN_CONTEXT",
+  "uids": [
+    "an9.41"
+  ],
+  "sutta_range": "AN 9.41",
+  "label": "AN 9.41 Kết trọn Phẩm 4 (Mahāvagga, phần 5/5) (177 đoạn)",
+  "segment_count": 177,
+  "t1_sha256": "4b3c323472177efcd1867af5972a148d7182e00411cd96f298a8823950913d63",
+  "final_sha256": "5bc26d992298c1cd39ddc565f020cf64c1f9a0a71360a5c9144c0b1da15a55a0",
+  "gate1_note": "Gate 1 PASS (hard_errors=0, warnings=3, t1_sha256=4b3c323472177efcd1867af5972a148d7182e00411cd96f298a8823950913d63); 3 cảnh báo mềm NEGATION_REVIEW (3.2, 4.3, 6.2) đều là false positive do đại từ ‘no’.",
+  "gate1_warning_resolutions": [
+    {
+      "check": "NEGATION_REVIEW",
+      "seg_id": "an9.41:3.2",
+      "status": "FALSE_POSITIVE_CLEARED",
+      "pali_token": "no",
+      "analysis": "‘no’ trong ‘Tesaṁ no, bhante, amhākaṁ gihīnaṁ ...’ không phải tiểu từ phủ định mà là đại từ nhân xưng ngôi thứ nhất số nhiều hình thái phụ (enclitic genitive/dative, tương ứng Sanskrit ‘naḥ’), đồng vị với ‘tesaṁ ... amhākaṁ’ (‘đối với những người tại gia ... như chúng con’). Câu gốc không mang nghĩa phủ định.",
+      "vi_rendered": "đối với những người tại gia hưởng thụ các dục, vui thích các dục, đam mê các dục, hoan hỷ trong các dục như chúng con"
+    },
+    {
+      "check": "NEGATION_REVIEW",
+      "seg_id": "an9.41:4.3",
+      "status": "FALSE_POSITIVE_CLEARED",
+      "pali_token": "no",
+      "analysis": "‘no’ trong ‘Yathā no bhagavā byākarissati tathā naṁ dhāressāmā”ti.’ là đại từ nhân xưng ngôi thứ nhất số nhiều hình thái phụ cách tặng/thuộc (‘cho chúng ta’), khớp bản TM. Câu gốc không mang nghĩa phủ định.",
+      "vi_rendered": "Thế Tôn giải đáp cho chúng ta như thế nào, chúng ta sẽ ghi nhớ như thế ấy.”"
+    },
+    {
+      "check": "NEGATION_REVIEW",
+      "seg_id": "an9.41:6.2",
+      "status": "FALSE_POSITIVE_CLEARED",
+      "pali_token": "no",
+      "analysis": "Đoạn lặp trích dẫn lại lời Tapussa tại 3.2: ‘no’ trong ‘tesaṁ no, bhante, amhākaṁ gihīnaṁ ...’ là đại từ nhân xưng ngôi thứ nhất số nhiều hình thái phụ (‘đối với ... chúng con’), hoàn toàn không phải từ phủ định.",
+      "vi_rendered": "đối với những người tại gia hưởng thụ các dục, vui thích các dục, đam mê các dục, hoan hỷ trong các dục như chúng con"
+    }
+  ],
+  "r1_total_findings": 16,
+  "decision_counts": {
+    "ACCEPTED": 11,
+    "MODIFIED": 2,
+    "REJECTED": 3
+  },
+  "edited_segments_count": 117,
+  "adjudications": [
+    {
+      "id": "F01",
+      "key": "an9.41:1.4",
+      "severity": "M",
+      "category": "lỗi nghĩa",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: trong cấu trúc tương quan ‘idheva tāva ... yāvāhaṁ ... ajjhogāhāmi’ (liên từ ‘yāva’ + thì hiện tại), nghĩa chuẩn là ‘trong lúc Ta đi sâu vào’ thay vì ‘cho đến khi’; đồng thời phục hồi sắc thái nhấn mạnh của tiểu từ ‘eva’ trong ‘idheva’ (‘ngay tại đây’).",
+      "applied_change": "an9.41:1.4: ‘ở lại đây, cho đến khi Ta đi sâu vào rừng Mahāvana’ → ‘ở lại ngay tại đây, trong lúc Ta đi sâu vào rừng Mahāvana’."
+    },
+    {
+      "id": "F02",
+      "key": "an9.41:6.2",
+      "severity": "M",
+      "category": "ngoặc kép / cấu trúc lời dẫn",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: dấu đóng ngoặc đơn ‘’’ cuối 6.2 trong Mahāsaṅgīti khép sớm lời trích dẫn của gia chủ Tapussa (vốn kéo dài xuyên suốt 6.2–6.4, đối ứng với 3.1–3.4), khiến 6.3 bị hiểu nhầm là lời Tôn giả Ānanda tự nói với Thế Tôn.",
+      "applied_change": "an9.41:6.2: bỏ dấu đóng ngoặc ‘’’ cuối câu, kết thúc bằng ‘giống như một vực thẳm.’ (đồng thời áp dụng F07, F14)."
+    },
+    {
+      "id": "F03",
+      "key": "an9.41:6.3",
+      "severity": "M",
+      "category": "ngoặc kép / cấu trúc lời dẫn",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: 6.3 nằm trong lời trích dẫn cấp 2 (‘...’) của Tapussa nên lời đồn mà Tapussa nghe cần bọc trong ngoặc kép luân phiên cấp 3 (“...”) và khép ngay cuối 6.3 (khớp chính xác 3.3 ‘etaṁ santanti passato’.”).",
+      "applied_change": "an9.41:6.3: bọc lời Tapussa nghe bằng ngoặc cấp 3 “Trong Pháp và Luật này ... đây là an tịnh.” (đồng thời áp dụng F08)."
+    },
+    {
+      "id": "F04",
+      "key": "an9.41:6.4",
+      "severity": "M",
+      "category": "ngoặc kép / cấu trúc lời dẫn",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: sau khi đóng ngoặc cấp 3 cuối 6.3, đoạn 6.4 trở về đúng tầng lời nhận xét riêng của Tapussa trong trích dẫn cấp 2 (đối ứng 3.4) và khép trọn cả hai tầng ngoặc bằng ’” cuối câu. Toàn cụm 6.1–6.4 đạt cân bằng tuyệt đối (“: 2, ”: 2, ‘: 1, ’: 1).",
+      "applied_change": "an9.41:6.4: giữ nguyên văn bản và đuôi đóng ngoặc ’” (‘tức là sự xuất ly này.’”’)."
+    },
+    {
+      "id": "F05",
+      "key": "an9.41:7.8",
+      "severity": "M",
+      "category": "lỗi nghĩa / cú pháp",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận hiệu đính đồng bộ cả 27 đoạn (7.8 + 26 đoạn song song .7/.10/.11 ở mục 8–15, riêng 7.11, 7.13), chọn phương án ‘sự thấy ấy’ kết hợp ‘làm cho sung mãn’ để vừa bám sát động từ ‘bahulaṁ karoti’ vừa triệt tiêu nguy cơ hiểu nhầm là ‘làm cho sự nguy hại sung mãn’, đồng thời bảo toàn sát bản MS khuyết ‘me’ tại 11.7 và 12.7 (‘chưa được làm cho sung mãn’). Đổi ‘chứng đắc’ / ‘chứng được’ đi với ‘ānisaṁsa’ (lợi ích) thành ‘chứng đạt’ cho tự nhiên, đúng mức độ ngữ nghĩa.",
+      "applied_change": "27 đoạn (7.8, 7.11, 7.13; mục 8–15 các đoạn .7, .10, .11): ‘điều ấy’ → ‘sự thấy ấy’ (riêng 11.7, 12.7: ‘chưa được làm cho sung mãn’ đúng MS khuyết ‘me’); ‘chứng đắc’/‘chứng được’ → ‘chứng đạt’."
+    },
+    {
+      "id": "F06",
+      "key": "an9.41:1.6",
+      "severity": "L",
+      "category": "sót từ",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: nguyên bản MS mở đầu bằng ‘Atha kho bhagavā...’; bổ sung ‘Rồi’ đầu câu cho đồng nhất với 1.2, 2.1, 5.2 và đổi chữ ‘rồi’ giữa câu thành dấu phẩy để tránh lặp.",
+      "applied_change": "an9.41:1.6: ‘Thế Tôn đi sâu vào rừng Mahāvana rồi ngồi nghỉ’ → ‘Rồi Thế Tôn đi sâu vào rừng Mahāvana, ngồi nghỉ’."
+    },
+    {
+      "id": "F07",
+      "key": "an9.41:3.1",
+      "severity": "L",
+      "category": "nhất quán xưng hô",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: thống nhất danh xưng ‘bhante ānanda’ thành ‘Bạch Tôn giả Ānanda,’ ở cả 3.1 và 6.2 để đồng bộ với tất cả các chữ ‘bhante’ còn lại trong lời Tapussa (3.2–3.4, 5.1, 6.2–6.4).",
+      "applied_change": "an9.41:3.1, 6.2: ‘Thưa Tôn giả Ānanda,’ → ‘Bạch Tôn giả Ānanda,’."
+    },
+    {
+      "id": "F08",
+      "key": "an9.41:3.3",
+      "severity": "L",
+      "category": "sắc thái thuật ngữ",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận một phần: đổi ‘vươn tới’ sang ‘phóng tới’ trên toàn bộ 47 đoạn (3.3, 6.3, 7.4–15.12) để chuyển tải đúng lực ẩn dụ ‘pa + √khand’ (đối ứng trực tiếp với ‘vực thẳm’ ở 3.2) và thống nhất với bản dịch chuẩn an4.178 (lô an4_b30 đã chốt). Giữ nguyên ‘tịnh tín’ (nhất quán an4_b30, an9_b05, an9_b07 và HTMC; ghi chú sắc thái lắng dịu/trong sáng trong philological_notes) và giữ ‘giải thoát’ đúng nguyên văn MS ‘vimuccati’.",
+      "applied_change": "47 đoạn (3.3, 6.3; 7.4–15.12 có ‘pakkhand’): ‘vươn tới’ → ‘phóng tới’; giữ ‘tịnh tín’ và ‘giải thoát’."
+    },
+    {
+      "id": "F09",
+      "key": "an9.41:7.5",
+      "severity": "L",
+      "category": "dấu câu",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: bổ sung dấu phẩy trước hô ngữ ‘này Ānanda’ ở toàn bộ 35 đoạn lặp câu ‘Tassa mayhaṁ, ānanda, etadahosi:’ để thống nhất chuẩn dấu câu với 7.13–7.16.",
+      "applied_change": "35 đoạn (7.5, 7.7, 7.10; 8–15 các đoạn .1/.4/.6/.9): ‘Rồi này Ānanda,’ → ‘Rồi, này Ānanda,’."
+    },
+    {
+      "id": "F10",
+      "key": "an9.41:8.2",
+      "severity": "L",
+      "category": "sắc thái ngữ pháp",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: cấu trúc khả năng cách tự vấn ‘yannūnāhaṁ ... vihareyyaṁ’ mang sắc thái đề nghị nội tâm nhẹ nhàng (‘Hay là Ta ...?’) chứ không phải mệnh lệnh (‘Ta hãy ...’).",
+      "applied_change": "8 đoạn (8.2, 9.2, 10.2, 11.2, 12.2, 13.2, 14.2, 15.2): ‘Ta hãy ... .’ → ‘Hay là Ta ... ?’."
+    },
+    {
+      "id": "F11",
+      "key": "an9.41:16.1",
+      "severity": "L",
+      "category": "văn phong / thuật ngữ",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: thêm danh từ ‘pháp’ để tránh dùng động từ ‘chứng đạt’ làm danh từ trần trụi, đồng thời bảo toàn sợi dây liên kết thuật ngữ với nhan đề an9.33 (‘Kinh Chứng Đạt Thứ Đệ Trú’) và sát nghĩa ‘samāpatti’ (bao gồm cả Diệt thọ tưởng định, không thu hẹp vào ‘thiền’).",
+      "applied_change": "an9.41:16.1, 16.2: ‘chín chứng đạt thứ đệ trú này’ → ‘chín pháp chứng đạt thứ đệ trú này’."
+    },
+    {
+      "id": "F12",
+      "key": "an9.41:17.3",
+      "severity": "L",
+      "category": "ngữ pháp / số ít – số nhiều",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ: dù hình thái ngữ pháp ‘devo’ trong câu kệ uddāna là số ít, đây là từ khóa rút gọn/đại diện chỉ bài kinh an9.39 ‘Devāsurasaṅgāmasutta’ (‘Kinh Chư Thiên Và A-tu-la Giao Chiến’, ngay câu mở đầu an9.39:1.1–1.3 đều là ‘devāsurasaṅgāmo ... devā’ số nhiều). Dịch ‘chư Thiên’ phản ánh đúng nội dung và nhan đề chuẩn trong config.py; sắc thái hình thái số ít ‘devo’ của MS được ghi chú tại philological_notes.",
+      "applied_change": "Giữ nguyên ‘Ānanda, các Bà-la-môn, chư Thiên,’ tại an9.41:17.3."
+    },
+    {
+      "id": "F13",
+      "key": "an9.41:1.2",
+      "severity": "I",
+      "category": "diễn đạt truyền thống",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ: ‘đắp y, cầm y bát’ là công thức kinh điển ổn định, trang nghiêm kế thừa từ HT. Thích Minh Châu và thống nhất xuyên suốt toàn bộ các lô dịch Nikāya trong dự án.",
+      "applied_change": "Giữ nguyên ‘đắp y, cầm y bát’ tại an9.41:1.2."
+    },
+    {
+      "id": "F14",
+      "key": "an9.41:3.2",
+      "severity": "I",
+      "category": "tham chiếu đại từ / trật tự câu",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: đưa ‘như chúng con’ về sau chuỗi tính ngữ chỉ ‘người tại gia’ ở cả 3.2 và 6.2 để xác định rõ đại từ ‘tesaṁ ... amhākaṁ gihīnaṁ’ (tránh hiểu nhầm chữ ‘ấy’ chỉ ‘các dục’), đồng thời không để hô ngữ ‘bạch Tôn giả’ cắt ngang giữa ‘chúng con’ và ‘là những người tại gia’ ở 6.2.",
+      "applied_change": "an9.41:3.2, 6.2: ‘đối với chúng con [bạch Tôn giả,] là những người tại gia ... hoan hỷ trong các dục ấy’ → ‘bạch Tôn giả, đối với những người tại gia ... hoan hỷ trong các dục như chúng con’."
+    },
+    {
+      "id": "F15",
+      "key": "an9.41:13.2",
+      "severity": "I",
+      "category": "sắc thái nghĩa",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: trong bối cảnh Vô sở hữu xứ (‘ākiñcaññāyatana’), đại từ phiếm định giống trung ‘kiñci’ mang nghĩa ‘bất cứ gì’ nói chung, không thu hẹp vào ‘vật’ hữu hình.",
+      "applied_change": "an9.41:13.2, 13.13: ‘Không có vật gì’ → ‘Không có gì cả’."
+    },
+    {
+      "id": "F16",
+      "key": "an9.41:17.1",
+      "severity": "I",
+      "category": "bổ sung ngữ cảnh",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ: ‘Hai kinh Thứ đệ trú và Niết-bàn,’ giúp mục lục tóm tắt cuối Phẩm 4 chỉ đích danh an9.32 (‘Kinh Thứ Đệ Trú’) và an9.33 (‘Kinh Chứng Đạt Thứ Đệ Trú’) thay vì ‘Hai kinh Trú’ quá mơ hồ trong tiếng Việt; đã ghi nhận nguyên văn MS ‘Dve vihārā’ trong philological_notes.",
+      "applied_change": "Giữ nguyên ‘Hai kinh Thứ đệ trú và Niết-bàn,’ tại an9.41:17.1."
+    }
+  ],
+  "edits_applied": [
+    {
+      "seg_id": "an9.41:1.4",
+      "finding_ids": [
+        "F01"
+      ],
+      "before": "“Này Ānanda, hãy cứ ở lại đây, cho đến khi Ta đi sâu vào rừng Mahāvana để nghỉ ban ngày.”",
+      "after": "“Này Ānanda, hãy cứ ở lại ngay tại đây, trong lúc Ta đi sâu vào rừng Mahāvana để nghỉ ban ngày.”",
+      "reason": "Sửa 'yāvāhaṁ' + hiện tại từ 'cho đến khi' sang 'trong lúc' và thể hiện rõ tiểu từ 'eva' trong 'idheva' ('ngay tại đây')."
+    },
+    {
+      "seg_id": "an9.41:1.6",
+      "finding_ids": [
+        "F06"
+      ],
+      "before": "Thế Tôn đi sâu vào rừng Mahāvana rồi ngồi nghỉ ban ngày dưới một gốc cây.",
+      "after": "Rồi Thế Tôn đi sâu vào rừng Mahāvana, ngồi nghỉ ban ngày dưới một gốc cây.",
+      "reason": "Phục hồi từ nối 'Atha kho' -> 'Rồi' đầu câu và thay chữ 'rồi' thứ hai bằng dấu phẩy để tránh lặp."
+    },
+    {
+      "seg_id": "an9.41:3.1",
+      "finding_ids": [
+        "F07"
+      ],
+      "before": "“Thưa Tôn giả Ānanda, chúng con là những người tại gia hưởng thụ các dục, vui thích các dục, đam mê các dục, hoan hỷ trong các dục.",
+      "after": "“Bạch Tôn giả Ānanda, chúng con là những người tại gia hưởng thụ các dục, vui thích các dục, đam mê các dục, hoan hỷ trong các dục.",
+      "reason": "Thống nhất xưng hô 'bhante ānanda' thành 'Bạch Tôn giả Ānanda,' đồng bộ với các chữ 'bhante' còn lại."
+    },
+    {
+      "seg_id": "an9.41:3.2",
+      "finding_ids": [
+        "F14"
+      ],
+      "before": "Bạch Tôn giả, đối với chúng con là những người tại gia hưởng thụ các dục, vui thích các dục, đam mê các dục, hoan hỷ trong các dục ấy, sự xuất ly này hiện ra giống như một vực thẳm.",
+      "after": "Bạch Tôn giả, đối với những người tại gia hưởng thụ các dục, vui thích các dục, đam mê các dục, hoan hỷ trong các dục như chúng con, sự xuất ly này hiện ra giống như một vực thẳm.",
+      "reason": "Chỉnh trật tự câu để rõ 'tesaṁ ... amhākaṁ gihīnaṁ' quy chiếu vào 'những người tại gia ... như chúng con', tránh hiểu nhầm 'các dục ấy'."
+    },
+    {
+      "seg_id": "an9.41:3.3",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "Con đã nghe rằng, bạch Tôn giả: ‘Trong Pháp và Luật này, tâm của những vị Tỷ-kheo còn rất trẻ tuổi vươn tới, tịnh tín, an trú và giải thoát nơi sự xuất ly, khi thấy rằng đây là an tịnh.’",
+      "after": "Con đã nghe rằng, bạch Tôn giả: ‘Trong Pháp và Luật này, tâm của những vị Tỷ-kheo còn rất trẻ tuổi phóng tới, tịnh tín, an trú và giải thoát nơi sự xuất ly, khi thấy rằng đây là an tịnh.’",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:6.2",
+      "finding_ids": [
+        "F02",
+        "F07",
+        "F14"
+      ],
+      "before": "‘Thưa Tôn giả Ānanda, chúng con là những người tại gia hưởng thụ các dục, vui thích các dục, đam mê các dục, hoan hỷ trong các dục; đối với chúng con, bạch Tôn giả, là những người tại gia hưởng thụ các dục, vui thích các dục, đam mê các dục, hoan hỷ trong các dục ấy, sự xuất ly này hiện ra giống như một vực thẳm.’",
+      "after": "‘Bạch Tôn giả Ānanda, chúng con là những người tại gia hưởng thụ các dục, vui thích các dục, đam mê các dục, hoan hỷ trong các dục; bạch Tôn giả, đối với những người tại gia hưởng thụ các dục, vui thích các dục, đam mê các dục, hoan hỷ trong các dục như chúng con, sự xuất ly này hiện ra giống như một vực thẳm.",
+      "reason": "Bỏ dấu đóng ngoặc đơn '’' đóng sớm cuối 6.2 (lỗi dấu câu dị thường trong MS) để giữ mạch trích dẫn cấp 2 của Tapussa đến 6.4; đồng bộ 'Bạch Tôn giả Ānanda,' (F07) và trật tự 'như chúng con' (F14)."
+    },
+    {
+      "seg_id": "an9.41:6.3",
+      "finding_ids": [
+        "F03",
+        "F08"
+      ],
+      "before": "Con đã nghe rằng, bạch Tôn giả: ‘Trong Pháp và Luật này, tâm của những vị Tỷ-kheo còn rất trẻ tuổi vươn tới, tịnh tín, an trú và giải thoát nơi sự xuất ly, khi thấy rằng đây là an tịnh.",
+      "after": "Con đã nghe rằng, bạch Tôn giả: “Trong Pháp và Luật này, tâm của những vị Tỷ-kheo còn rất trẻ tuổi phóng tới, tịnh tín, an trú và giải thoát nơi sự xuất ly, khi thấy rằng đây là an tịnh.”",
+      "reason": "Dùng ngoặc luân phiên cấp 3 (“...”) và đóng ngoặc ngay cuối 6.3 cho lời Tapussa đã nghe (khớp 3.3), đồng thời cập nhật 'vươn tới' -> 'phóng tới' (F08)."
+    },
+    {
+      "seg_id": "an9.41:7.4",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "Thế nhưng, này Ānanda, tâm Ta không vươn tới, không tịnh tín, không an trú và không giải thoát nơi sự xuất ly, khi thấy rằng đây là an tịnh.",
+      "after": "Thế nhưng, này Ānanda, tâm Ta không phóng tới, không tịnh tín, không an trú và không giải thoát nơi sự xuất ly, khi thấy rằng đây là an tịnh.",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:7.5",
+      "finding_ids": [
+        "F09"
+      ],
+      "before": "Rồi này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "after": "Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "reason": "Thêm dấu phẩy ngăn cách trước hô ngữ 'này Ānanda' cho đồng bộ với 7.13–7.16."
+    },
+    {
+      "seg_id": "an9.41:7.6",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "‘Do nhân gì, do duyên gì mà tâm Ta không vươn tới, không tịnh tín, không an trú và không giải thoát nơi sự xuất ly, khi thấy rằng đây là an tịnh?’",
+      "after": "‘Do nhân gì, do duyên gì mà tâm Ta không phóng tới, không tịnh tín, không an trú và không giải thoát nơi sự xuất ly, khi thấy rằng đây là an tịnh?’",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:7.7",
+      "finding_ids": [
+        "F09"
+      ],
+      "before": "Rồi này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "after": "Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "reason": "Thêm dấu phẩy ngăn cách trước hô ngữ 'này Ānanda' cho đồng bộ với 7.13–7.16."
+    },
+    {
+      "seg_id": "an9.41:7.8",
+      "finding_ids": [
+        "F05"
+      ],
+      "before": "‘Sự nguy hại trong các dục chưa được Ta thấy, và điều ấy chưa được Ta làm cho sung mãn; lợi ích trong sự xuất ly chưa được Ta chứng đắc, và điều ấy chưa được Ta thực hành.",
+      "after": "‘Sự nguy hại trong các dục chưa được Ta thấy, và sự thấy ấy chưa được Ta làm cho sung mãn; lợi ích trong sự xuất ly chưa được Ta chứng đạt, và điều ấy chưa được Ta thực hành.",
+      "reason": "Làm rõ chủ thể quy chiếu 'so' -> 'sự thấy ấy' (chỉ sự thấy sự nguy hại, tránh hiểu nhầm làm sung mãn sự nguy hại; giữ sát bản MS khuyết 'me' tại 11.7, 12.7) và đổi 'chứng đắc' -> 'chứng đạt' cho 'anadhigato' đi với 'ānisaṁso'."
+    },
+    {
+      "seg_id": "an9.41:7.9",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "Bởi vậy, tâm Ta không vươn tới, không tịnh tín, không an trú và không giải thoát nơi sự xuất ly, khi thấy rằng đây là an tịnh.’",
+      "after": "Bởi vậy, tâm Ta không phóng tới, không tịnh tín, không an trú và không giải thoát nơi sự xuất ly, khi thấy rằng đây là an tịnh.’",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:7.10",
+      "finding_ids": [
+        "F09"
+      ],
+      "before": "Rồi này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "after": "Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "reason": "Thêm dấu phẩy ngăn cách trước hô ngữ 'này Ānanda' cho đồng bộ với 7.13–7.16."
+    },
+    {
+      "seg_id": "an9.41:7.11",
+      "finding_ids": [
+        "F05"
+      ],
+      "before": "‘Nếu sau khi thấy sự nguy hại trong các dục, Ta làm cho sung mãn điều ấy; sau khi chứng được lợi ích trong sự xuất ly, Ta thực hành điều ấy,",
+      "after": "‘Nếu sau khi thấy sự nguy hại trong các dục, Ta làm cho sung mãn sự thấy ấy; sau khi chứng đạt lợi ích trong sự xuất ly, Ta thực hành điều ấy,",
+      "reason": "Làm rõ quy chiếu 'taṁ' -> 'sự thấy ấy' trong 'disvā taṁ bahulaṁ kareyyaṁ' và đổi 'chứng được' -> 'chứng đạt' cho 'adhigamma' đi với 'ānisaṁsaṁ'."
+    },
+    {
+      "seg_id": "an9.41:7.12",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "thì sự việc này có thể xảy ra là tâm Ta sẽ vươn tới, tịnh tín, an trú và giải thoát nơi sự xuất ly, khi thấy rằng đây là an tịnh.’",
+      "after": "thì sự việc này có thể xảy ra là tâm Ta sẽ phóng tới, tịnh tín, an trú và giải thoát nơi sự xuất ly, khi thấy rằng đây là an tịnh.’",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:7.13",
+      "finding_ids": [
+        "F05"
+      ],
+      "before": "Thế rồi, này Ānanda, sau một thời gian, sau khi thấy sự nguy hại trong các dục, Ta đã làm cho sung mãn điều ấy; sau khi chứng được lợi ích trong sự xuất ly, Ta đã thực hành điều ấy.",
+      "after": "Thế rồi, này Ānanda, sau một thời gian, sau khi thấy sự nguy hại trong các dục, Ta đã làm cho sung mãn sự thấy ấy; sau khi chứng đạt lợi ích trong sự xuất ly, Ta đã thực hành điều ấy.",
+      "reason": "Làm rõ quy chiếu 'taṁ' -> 'sự thấy ấy' trong 'disvā taṁ bahulamakāsiṁ' và đổi 'chứng được' -> 'chứng đạt' cho 'adhigamma' đi với 'ānisaṁsaṁ'."
+    },
+    {
+      "seg_id": "an9.41:7.14",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "Khi ấy, này Ānanda, tâm Ta vươn tới, tịnh tín, an trú và giải thoát nơi sự xuất ly, khi thấy rằng đây là an tịnh.",
+      "after": "Khi ấy, này Ānanda, tâm Ta phóng tới, tịnh tín, an trú và giải thoát nơi sự xuất ly, khi thấy rằng đây là an tịnh.",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:8.1",
+      "finding_ids": [
+        "F09"
+      ],
+      "before": "Rồi này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "after": "Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "reason": "Thêm dấu phẩy ngăn cách trước hô ngữ 'này Ānanda' cho đồng bộ với 7.13–7.16."
+    },
+    {
+      "seg_id": "an9.41:8.2",
+      "finding_ids": [
+        "F10"
+      ],
+      "before": "‘Ta hãy do lắng dịu tầm và tứ… chứng và trú Thiền thứ hai.’",
+      "after": "‘Hay là Ta do lắng dịu tầm và tứ… chứng và trú Thiền thứ hai?’",
+      "reason": "Đổi cấu trúc khả năng cách tự vấn 'yannūnāhaṁ ... vihareyyaṁ' từ mệnh lệnh 'Ta hãy ... .' sang nghi vấn 'Hay là Ta ... ?'."
+    },
+    {
+      "seg_id": "an9.41:8.3",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "Thế nhưng, này Ānanda, tâm Ta không vươn tới, không tịnh tín, không an trú và không giải thoát nơi trạng thái không tầm, khi thấy rằng đây là an tịnh.",
+      "after": "Thế nhưng, này Ānanda, tâm Ta không phóng tới, không tịnh tín, không an trú và không giải thoát nơi trạng thái không tầm, khi thấy rằng đây là an tịnh.",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:8.4",
+      "finding_ids": [
+        "F09"
+      ],
+      "before": "Rồi này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "after": "Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "reason": "Thêm dấu phẩy ngăn cách trước hô ngữ 'này Ānanda' cho đồng bộ với 7.13–7.16."
+    },
+    {
+      "seg_id": "an9.41:8.5",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "‘Do nhân gì, do duyên gì mà tâm Ta không vươn tới, không tịnh tín, không an trú và không giải thoát nơi trạng thái không tầm, khi thấy rằng đây là an tịnh?’",
+      "after": "‘Do nhân gì, do duyên gì mà tâm Ta không phóng tới, không tịnh tín, không an trú và không giải thoát nơi trạng thái không tầm, khi thấy rằng đây là an tịnh?’",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:8.6",
+      "finding_ids": [
+        "F09"
+      ],
+      "before": "Rồi này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "after": "Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "reason": "Thêm dấu phẩy ngăn cách trước hô ngữ 'này Ānanda' cho đồng bộ với 7.13–7.16."
+    },
+    {
+      "seg_id": "an9.41:8.7",
+      "finding_ids": [
+        "F05"
+      ],
+      "before": "‘Sự nguy hại trong các tầm chưa được Ta thấy, và điều ấy chưa được Ta làm cho sung mãn; lợi ích trong trạng thái không tầm chưa được Ta chứng đắc, và điều ấy chưa được Ta thực hành.",
+      "after": "‘Sự nguy hại trong các tầm chưa được Ta thấy, và sự thấy ấy chưa được Ta làm cho sung mãn; lợi ích trong trạng thái không tầm chưa được Ta chứng đạt, và điều ấy chưa được Ta thực hành.",
+      "reason": "Làm rõ chủ thể quy chiếu 'so' -> 'sự thấy ấy' (chỉ sự thấy sự nguy hại, tránh hiểu nhầm làm sung mãn sự nguy hại; giữ sát bản MS khuyết 'me' tại 11.7, 12.7) và đổi 'chứng đắc' -> 'chứng đạt' cho 'anadhigato' đi với 'ānisaṁso'."
+    },
+    {
+      "seg_id": "an9.41:8.8",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "Bởi vậy, tâm Ta không vươn tới, không tịnh tín, không an trú và không giải thoát nơi trạng thái không tầm, khi thấy rằng đây là an tịnh.’",
+      "after": "Bởi vậy, tâm Ta không phóng tới, không tịnh tín, không an trú và không giải thoát nơi trạng thái không tầm, khi thấy rằng đây là an tịnh.’",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:8.9",
+      "finding_ids": [
+        "F09"
+      ],
+      "before": "Rồi này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "after": "Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "reason": "Thêm dấu phẩy ngăn cách trước hô ngữ 'này Ānanda' cho đồng bộ với 7.13–7.16."
+    },
+    {
+      "seg_id": "an9.41:8.10",
+      "finding_ids": [
+        "F08",
+        "F05"
+      ],
+      "before": "‘Nếu sau khi thấy sự nguy hại trong các tầm, Ta làm cho sung mãn điều ấy; sau khi chứng được lợi ích trong trạng thái không tầm, Ta thực hành điều ấy, thì sự việc này có thể xảy ra là tâm Ta sẽ vươn tới, tịnh tín, an trú và giải thoát nơi trạng thái không tầm, khi thấy rằng đây là an tịnh.’",
+      "after": "‘Nếu sau khi thấy sự nguy hại trong các tầm, Ta làm cho sung mãn sự thấy ấy; sau khi chứng đạt lợi ích trong trạng thái không tầm, Ta thực hành điều ấy, thì sự việc này có thể xảy ra là tâm Ta sẽ phóng tới, tịnh tín, an trú và giải thoát nơi trạng thái không tầm, khi thấy rằng đây là an tịnh.’",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati'). Làm rõ quy chiếu 'taṁ' -> 'sự thấy ấy' trong 'disvā taṁ bahulaṁ kareyyaṁ' và đổi 'chứng được' -> 'chứng đạt' cho 'adhigamma' đi với 'ānisaṁsaṁ'."
+    },
+    {
+      "seg_id": "an9.41:8.11",
+      "finding_ids": [
+        "F05"
+      ],
+      "before": "Thế rồi, này Ānanda, sau một thời gian, sau khi thấy sự nguy hại trong các tầm, Ta đã làm cho sung mãn điều ấy; sau khi chứng được lợi ích trong trạng thái không tầm, Ta đã thực hành điều ấy.",
+      "after": "Thế rồi, này Ānanda, sau một thời gian, sau khi thấy sự nguy hại trong các tầm, Ta đã làm cho sung mãn sự thấy ấy; sau khi chứng đạt lợi ích trong trạng thái không tầm, Ta đã thực hành điều ấy.",
+      "reason": "Làm rõ quy chiếu 'taṁ' -> 'sự thấy ấy' trong 'disvā taṁ bahulamakāsiṁ' và đổi 'chứng được' -> 'chứng đạt' cho 'adhigamma' đi với 'ānisaṁsaṁ'."
+    },
+    {
+      "seg_id": "an9.41:8.12",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "Khi ấy, này Ānanda, tâm Ta vươn tới, tịnh tín, an trú và giải thoát nơi trạng thái không tầm, khi thấy rằng đây là an tịnh.",
+      "after": "Khi ấy, này Ānanda, tâm Ta phóng tới, tịnh tín, an trú và giải thoát nơi trạng thái không tầm, khi thấy rằng đây là an tịnh.",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:9.1",
+      "finding_ids": [
+        "F09"
+      ],
+      "before": "Rồi này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "after": "Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "reason": "Thêm dấu phẩy ngăn cách trước hô ngữ 'này Ānanda' cho đồng bộ với 7.13–7.16."
+    },
+    {
+      "seg_id": "an9.41:9.2",
+      "finding_ids": [
+        "F10"
+      ],
+      "before": "‘Ta hãy do ly hỷ, trú xả, chánh niệm, tỉnh giác, thân cảm thọ niềm lạc, chứng và trú Thiền thứ ba, trạng thái mà các bậc Thánh tuyên thuyết rằng “Bậc trú xả, có chánh niệm, sống an lạc”.’",
+      "after": "‘Hay là Ta do ly hỷ, trú xả, chánh niệm, tỉnh giác, thân cảm thọ niềm lạc, chứng và trú Thiền thứ ba, trạng thái mà các bậc Thánh tuyên thuyết rằng “Bậc trú xả, có chánh niệm, sống an lạc”?’",
+      "reason": "Đổi cấu trúc khả năng cách tự vấn 'yannūnāhaṁ ... vihareyyaṁ' từ mệnh lệnh 'Ta hãy ... .' sang nghi vấn 'Hay là Ta ... ?'."
+    },
+    {
+      "seg_id": "an9.41:9.3",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "Thế nhưng, này Ānanda, tâm Ta không vươn tới, không tịnh tín, không an trú và không giải thoát nơi trạng thái không hỷ, khi thấy rằng đây là an tịnh.",
+      "after": "Thế nhưng, này Ānanda, tâm Ta không phóng tới, không tịnh tín, không an trú và không giải thoát nơi trạng thái không hỷ, khi thấy rằng đây là an tịnh.",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:9.4",
+      "finding_ids": [
+        "F09"
+      ],
+      "before": "Rồi này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "after": "Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "reason": "Thêm dấu phẩy ngăn cách trước hô ngữ 'này Ānanda' cho đồng bộ với 7.13–7.16."
+    },
+    {
+      "seg_id": "an9.41:9.5",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "‘Do nhân gì, do duyên gì mà tâm Ta không vươn tới, không tịnh tín, không an trú và không giải thoát nơi trạng thái không hỷ, khi thấy rằng đây là an tịnh?’",
+      "after": "‘Do nhân gì, do duyên gì mà tâm Ta không phóng tới, không tịnh tín, không an trú và không giải thoát nơi trạng thái không hỷ, khi thấy rằng đây là an tịnh?’",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:9.6",
+      "finding_ids": [
+        "F09"
+      ],
+      "before": "Rồi này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "after": "Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "reason": "Thêm dấu phẩy ngăn cách trước hô ngữ 'này Ānanda' cho đồng bộ với 7.13–7.16."
+    },
+    {
+      "seg_id": "an9.41:9.7",
+      "finding_ids": [
+        "F05"
+      ],
+      "before": "‘Sự nguy hại trong hỷ chưa được Ta thấy, và điều ấy chưa được Ta làm cho sung mãn; lợi ích trong trạng thái không hỷ chưa được Ta chứng đắc, và điều ấy chưa được Ta thực hành.",
+      "after": "‘Sự nguy hại trong hỷ chưa được Ta thấy, và sự thấy ấy chưa được Ta làm cho sung mãn; lợi ích trong trạng thái không hỷ chưa được Ta chứng đạt, và điều ấy chưa được Ta thực hành.",
+      "reason": "Làm rõ chủ thể quy chiếu 'so' -> 'sự thấy ấy' (chỉ sự thấy sự nguy hại, tránh hiểu nhầm làm sung mãn sự nguy hại; giữ sát bản MS khuyết 'me' tại 11.7, 12.7) và đổi 'chứng đắc' -> 'chứng đạt' cho 'anadhigato' đi với 'ānisaṁso'."
+    },
+    {
+      "seg_id": "an9.41:9.8",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "Bởi vậy, tâm Ta không vươn tới, không tịnh tín, không an trú và không giải thoát nơi trạng thái không hỷ, khi thấy rằng đây là an tịnh.’",
+      "after": "Bởi vậy, tâm Ta không phóng tới, không tịnh tín, không an trú và không giải thoát nơi trạng thái không hỷ, khi thấy rằng đây là an tịnh.’",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:9.9",
+      "finding_ids": [
+        "F09"
+      ],
+      "before": "Rồi này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "after": "Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "reason": "Thêm dấu phẩy ngăn cách trước hô ngữ 'này Ānanda' cho đồng bộ với 7.13–7.16."
+    },
+    {
+      "seg_id": "an9.41:9.10",
+      "finding_ids": [
+        "F08",
+        "F05"
+      ],
+      "before": "‘Nếu sau khi thấy sự nguy hại trong hỷ, Ta làm cho sung mãn điều ấy; sau khi chứng được lợi ích trong trạng thái không hỷ, Ta thực hành điều ấy, thì sự việc này có thể xảy ra là tâm Ta sẽ vươn tới, tịnh tín, an trú và giải thoát nơi trạng thái không hỷ, khi thấy rằng đây là an tịnh.’",
+      "after": "‘Nếu sau khi thấy sự nguy hại trong hỷ, Ta làm cho sung mãn sự thấy ấy; sau khi chứng đạt lợi ích trong trạng thái không hỷ, Ta thực hành điều ấy, thì sự việc này có thể xảy ra là tâm Ta sẽ phóng tới, tịnh tín, an trú và giải thoát nơi trạng thái không hỷ, khi thấy rằng đây là an tịnh.’",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati'). Làm rõ quy chiếu 'taṁ' -> 'sự thấy ấy' trong 'disvā taṁ bahulaṁ kareyyaṁ' và đổi 'chứng được' -> 'chứng đạt' cho 'adhigamma' đi với 'ānisaṁsaṁ'."
+    },
+    {
+      "seg_id": "an9.41:9.11",
+      "finding_ids": [
+        "F05"
+      ],
+      "before": "Thế rồi, này Ānanda, sau một thời gian, sau khi thấy sự nguy hại trong hỷ, Ta đã làm cho sung mãn điều ấy; sau khi chứng được lợi ích trong trạng thái không hỷ, Ta đã thực hành điều ấy.",
+      "after": "Thế rồi, này Ānanda, sau một thời gian, sau khi thấy sự nguy hại trong hỷ, Ta đã làm cho sung mãn sự thấy ấy; sau khi chứng đạt lợi ích trong trạng thái không hỷ, Ta đã thực hành điều ấy.",
+      "reason": "Làm rõ quy chiếu 'taṁ' -> 'sự thấy ấy' trong 'disvā taṁ bahulamakāsiṁ' và đổi 'chứng được' -> 'chứng đạt' cho 'adhigamma' đi với 'ānisaṁsaṁ'."
+    },
+    {
+      "seg_id": "an9.41:9.12",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "Khi ấy, này Ānanda, tâm Ta vươn tới, tịnh tín, an trú và giải thoát nơi trạng thái không hỷ, khi thấy rằng đây là an tịnh.",
+      "after": "Khi ấy, này Ānanda, tâm Ta phóng tới, tịnh tín, an trú và giải thoát nơi trạng thái không hỷ, khi thấy rằng đây là an tịnh.",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:10.1",
+      "finding_ids": [
+        "F09"
+      ],
+      "before": "Rồi này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "after": "Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "reason": "Thêm dấu phẩy ngăn cách trước hô ngữ 'này Ānanda' cho đồng bộ với 7.13–7.16."
+    },
+    {
+      "seg_id": "an9.41:10.2",
+      "finding_ids": [
+        "F10"
+      ],
+      "before": "‘Ta hãy do đoạn trừ lạc và đoạn trừ khổ, cùng với sự chấm dứt trước đó của hỷ và ưu, chứng và trú Thiền thứ tư, không khổ không lạc, xả niệm thanh tịnh.’",
+      "after": "‘Hay là Ta do đoạn trừ lạc và đoạn trừ khổ, cùng với sự chấm dứt trước đó của hỷ và ưu, chứng và trú Thiền thứ tư, không khổ không lạc, xả niệm thanh tịnh?’",
+      "reason": "Đổi cấu trúc khả năng cách tự vấn 'yannūnāhaṁ ... vihareyyaṁ' từ mệnh lệnh 'Ta hãy ... .' sang nghi vấn 'Hay là Ta ... ?'."
+    },
+    {
+      "seg_id": "an9.41:10.3",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "Thế nhưng, này Ānanda, tâm Ta không vươn tới, không tịnh tín, không an trú và không giải thoát nơi trạng thái không khổ không lạc, khi thấy rằng đây là an tịnh.",
+      "after": "Thế nhưng, này Ānanda, tâm Ta không phóng tới, không tịnh tín, không an trú và không giải thoát nơi trạng thái không khổ không lạc, khi thấy rằng đây là an tịnh.",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:10.4",
+      "finding_ids": [
+        "F09"
+      ],
+      "before": "Rồi này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "after": "Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "reason": "Thêm dấu phẩy ngăn cách trước hô ngữ 'này Ānanda' cho đồng bộ với 7.13–7.16."
+    },
+    {
+      "seg_id": "an9.41:10.5",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "‘Do nhân gì, do duyên gì mà tâm Ta không vươn tới, không tịnh tín, không an trú và không giải thoát nơi trạng thái không khổ không lạc, khi thấy rằng đây là an tịnh?’",
+      "after": "‘Do nhân gì, do duyên gì mà tâm Ta không phóng tới, không tịnh tín, không an trú và không giải thoát nơi trạng thái không khổ không lạc, khi thấy rằng đây là an tịnh?’",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:10.6",
+      "finding_ids": [
+        "F09"
+      ],
+      "before": "Rồi này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "after": "Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "reason": "Thêm dấu phẩy ngăn cách trước hô ngữ 'này Ānanda' cho đồng bộ với 7.13–7.16."
+    },
+    {
+      "seg_id": "an9.41:10.7",
+      "finding_ids": [
+        "F05"
+      ],
+      "before": "‘Sự nguy hại trong lạc đi kèm xả chưa được Ta thấy, và điều ấy chưa được Ta làm cho sung mãn; lợi ích trong trạng thái không khổ không lạc chưa được Ta chứng đắc, và điều ấy chưa được Ta thực hành.",
+      "after": "‘Sự nguy hại trong lạc đi kèm xả chưa được Ta thấy, và sự thấy ấy chưa được Ta làm cho sung mãn; lợi ích trong trạng thái không khổ không lạc chưa được Ta chứng đạt, và điều ấy chưa được Ta thực hành.",
+      "reason": "Làm rõ chủ thể quy chiếu 'so' -> 'sự thấy ấy' (chỉ sự thấy sự nguy hại, tránh hiểu nhầm làm sung mãn sự nguy hại; giữ sát bản MS khuyết 'me' tại 11.7, 12.7) và đổi 'chứng đắc' -> 'chứng đạt' cho 'anadhigato' đi với 'ānisaṁso'."
+    },
+    {
+      "seg_id": "an9.41:10.8",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "Bởi vậy, tâm Ta không vươn tới, không tịnh tín, không an trú và không giải thoát nơi trạng thái không khổ không lạc, khi thấy rằng đây là an tịnh.’",
+      "after": "Bởi vậy, tâm Ta không phóng tới, không tịnh tín, không an trú và không giải thoát nơi trạng thái không khổ không lạc, khi thấy rằng đây là an tịnh.’",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:10.9",
+      "finding_ids": [
+        "F09"
+      ],
+      "before": "Rồi này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "after": "Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "reason": "Thêm dấu phẩy ngăn cách trước hô ngữ 'này Ānanda' cho đồng bộ với 7.13–7.16."
+    },
+    {
+      "seg_id": "an9.41:10.10",
+      "finding_ids": [
+        "F08",
+        "F05"
+      ],
+      "before": "‘Nếu sau khi thấy sự nguy hại trong lạc đi kèm xả, Ta làm cho sung mãn điều ấy; sau khi chứng được lợi ích trong trạng thái không khổ không lạc, Ta thực hành điều ấy, thì sự việc này có thể xảy ra là tâm Ta sẽ vươn tới, tịnh tín, an trú và giải thoát nơi trạng thái không khổ không lạc, khi thấy rằng đây là an tịnh.’",
+      "after": "‘Nếu sau khi thấy sự nguy hại trong lạc đi kèm xả, Ta làm cho sung mãn sự thấy ấy; sau khi chứng đạt lợi ích trong trạng thái không khổ không lạc, Ta thực hành điều ấy, thì sự việc này có thể xảy ra là tâm Ta sẽ phóng tới, tịnh tín, an trú và giải thoát nơi trạng thái không khổ không lạc, khi thấy rằng đây là an tịnh.’",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati'). Làm rõ quy chiếu 'taṁ' -> 'sự thấy ấy' trong 'disvā taṁ bahulaṁ kareyyaṁ' và đổi 'chứng được' -> 'chứng đạt' cho 'adhigamma' đi với 'ānisaṁsaṁ'."
+    },
+    {
+      "seg_id": "an9.41:10.11",
+      "finding_ids": [
+        "F05"
+      ],
+      "before": "Thế rồi, này Ānanda, sau một thời gian, sau khi thấy sự nguy hại trong lạc đi kèm xả, Ta đã làm cho sung mãn điều ấy; sau khi chứng được lợi ích trong trạng thái không khổ không lạc, Ta đã thực hành điều ấy.",
+      "after": "Thế rồi, này Ānanda, sau một thời gian, sau khi thấy sự nguy hại trong lạc đi kèm xả, Ta đã làm cho sung mãn sự thấy ấy; sau khi chứng đạt lợi ích trong trạng thái không khổ không lạc, Ta đã thực hành điều ấy.",
+      "reason": "Làm rõ quy chiếu 'taṁ' -> 'sự thấy ấy' trong 'disvā taṁ bahulamakāsiṁ' và đổi 'chứng được' -> 'chứng đạt' cho 'adhigamma' đi với 'ānisaṁsaṁ'."
+    },
+    {
+      "seg_id": "an9.41:10.12",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "Khi ấy, này Ānanda, tâm Ta vươn tới, tịnh tín, an trú và giải thoát nơi trạng thái không khổ không lạc, khi thấy rằng đây là an tịnh.",
+      "after": "Khi ấy, này Ānanda, tâm Ta phóng tới, tịnh tín, an trú và giải thoát nơi trạng thái không khổ không lạc, khi thấy rằng đây là an tịnh.",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:11.1",
+      "finding_ids": [
+        "F09"
+      ],
+      "before": "Rồi này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "after": "Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "reason": "Thêm dấu phẩy ngăn cách trước hô ngữ 'này Ānanda' cho đồng bộ với 7.13–7.16."
+    },
+    {
+      "seg_id": "an9.41:11.2",
+      "finding_ids": [
+        "F10"
+      ],
+      "before": "‘Ta hãy do vượt qua hoàn toàn các sắc tưởng, chấm dứt các hữu đối tưởng, không tác ý đến các tưởng sai biệt, với ý niệm “Hư không là vô biên”, chứng và trú Không vô biên xứ.’",
+      "after": "‘Hay là Ta do vượt qua hoàn toàn các sắc tưởng, chấm dứt các hữu đối tưởng, không tác ý đến các tưởng sai biệt, với ý niệm “Hư không là vô biên”, chứng và trú Không vô biên xứ?’",
+      "reason": "Đổi cấu trúc khả năng cách tự vấn 'yannūnāhaṁ ... vihareyyaṁ' từ mệnh lệnh 'Ta hãy ... .' sang nghi vấn 'Hay là Ta ... ?'."
+    },
+    {
+      "seg_id": "an9.41:11.3",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "Thế nhưng, này Ānanda, tâm Ta không vươn tới, không tịnh tín, không an trú và không giải thoát nơi Không vô biên xứ, khi thấy rằng đây là an tịnh.",
+      "after": "Thế nhưng, này Ānanda, tâm Ta không phóng tới, không tịnh tín, không an trú và không giải thoát nơi Không vô biên xứ, khi thấy rằng đây là an tịnh.",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:11.4",
+      "finding_ids": [
+        "F09"
+      ],
+      "before": "Rồi này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "after": "Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "reason": "Thêm dấu phẩy ngăn cách trước hô ngữ 'này Ānanda' cho đồng bộ với 7.13–7.16."
+    },
+    {
+      "seg_id": "an9.41:11.5",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "‘Do nhân gì, do duyên gì mà tâm Ta không vươn tới, không tịnh tín, không an trú và không giải thoát nơi Không vô biên xứ, khi thấy rằng đây là an tịnh?’",
+      "after": "‘Do nhân gì, do duyên gì mà tâm Ta không phóng tới, không tịnh tín, không an trú và không giải thoát nơi Không vô biên xứ, khi thấy rằng đây là an tịnh?’",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:11.6",
+      "finding_ids": [
+        "F09"
+      ],
+      "before": "Rồi này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "after": "Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "reason": "Thêm dấu phẩy ngăn cách trước hô ngữ 'này Ānanda' cho đồng bộ với 7.13–7.16."
+    },
+    {
+      "seg_id": "an9.41:11.7",
+      "finding_ids": [
+        "F05"
+      ],
+      "before": "‘Sự nguy hại trong các sắc chưa được Ta thấy, và điều ấy chưa được Ta làm cho sung mãn; lợi ích trong Không vô biên xứ chưa được Ta chứng đắc, và điều ấy chưa được Ta thực hành.",
+      "after": "‘Sự nguy hại trong các sắc chưa được Ta thấy, và sự thấy ấy chưa được làm cho sung mãn; lợi ích trong Không vô biên xứ chưa được Ta chứng đạt, và điều ấy chưa được Ta thực hành.",
+      "reason": "Làm rõ chủ thể quy chiếu 'so' -> 'sự thấy ấy' (chỉ sự thấy sự nguy hại, tránh hiểu nhầm làm sung mãn sự nguy hại; giữ sát bản MS khuyết 'me' tại 11.7, 12.7) và đổi 'chứng đắc' -> 'chứng đạt' cho 'anadhigato' đi với 'ānisaṁso'."
+    },
+    {
+      "seg_id": "an9.41:11.8",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "Bởi vậy, tâm Ta không vươn tới, không tịnh tín, không an trú và không giải thoát nơi Không vô biên xứ, khi thấy rằng đây là an tịnh.’",
+      "after": "Bởi vậy, tâm Ta không phóng tới, không tịnh tín, không an trú và không giải thoát nơi Không vô biên xứ, khi thấy rằng đây là an tịnh.’",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:11.9",
+      "finding_ids": [
+        "F09"
+      ],
+      "before": "Rồi này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "after": "Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "reason": "Thêm dấu phẩy ngăn cách trước hô ngữ 'này Ānanda' cho đồng bộ với 7.13–7.16."
+    },
+    {
+      "seg_id": "an9.41:11.10",
+      "finding_ids": [
+        "F08",
+        "F05"
+      ],
+      "before": "‘Nếu sau khi thấy sự nguy hại trong các sắc, Ta làm cho sung mãn điều ấy; sau khi chứng được lợi ích trong Không vô biên xứ, Ta thực hành điều ấy, thì sự việc này có thể xảy ra là tâm Ta sẽ vươn tới, tịnh tín, an trú và giải thoát nơi Không vô biên xứ, khi thấy rằng đây là an tịnh.’",
+      "after": "‘Nếu sau khi thấy sự nguy hại trong các sắc, Ta làm cho sung mãn sự thấy ấy; sau khi chứng đạt lợi ích trong Không vô biên xứ, Ta thực hành điều ấy, thì sự việc này có thể xảy ra là tâm Ta sẽ phóng tới, tịnh tín, an trú và giải thoát nơi Không vô biên xứ, khi thấy rằng đây là an tịnh.’",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati'). Làm rõ quy chiếu 'taṁ' -> 'sự thấy ấy' trong 'disvā taṁ bahulaṁ kareyyaṁ' và đổi 'chứng được' -> 'chứng đạt' cho 'adhigamma' đi với 'ānisaṁsaṁ'."
+    },
+    {
+      "seg_id": "an9.41:11.11",
+      "finding_ids": [
+        "F05"
+      ],
+      "before": "Thế rồi, này Ānanda, sau một thời gian, sau khi thấy sự nguy hại trong các sắc, Ta đã làm cho sung mãn điều ấy; sau khi chứng được lợi ích trong Không vô biên xứ, Ta đã thực hành điều ấy.",
+      "after": "Thế rồi, này Ānanda, sau một thời gian, sau khi thấy sự nguy hại trong các sắc, Ta đã làm cho sung mãn sự thấy ấy; sau khi chứng đạt lợi ích trong Không vô biên xứ, Ta đã thực hành điều ấy.",
+      "reason": "Làm rõ quy chiếu 'taṁ' -> 'sự thấy ấy' trong 'disvā taṁ bahulamakāsiṁ' và đổi 'chứng được' -> 'chứng đạt' cho 'adhigamma' đi với 'ānisaṁsaṁ'."
+    },
+    {
+      "seg_id": "an9.41:11.12",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "Khi ấy, này Ānanda, tâm Ta vươn tới, tịnh tín, an trú và giải thoát nơi Không vô biên xứ, khi thấy rằng đây là an tịnh.",
+      "after": "Khi ấy, này Ānanda, tâm Ta phóng tới, tịnh tín, an trú và giải thoát nơi Không vô biên xứ, khi thấy rằng đây là an tịnh.",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:12.1",
+      "finding_ids": [
+        "F09"
+      ],
+      "before": "Rồi này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "after": "Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "reason": "Thêm dấu phẩy ngăn cách trước hô ngữ 'này Ānanda' cho đồng bộ với 7.13–7.16."
+    },
+    {
+      "seg_id": "an9.41:12.2",
+      "finding_ids": [
+        "F10"
+      ],
+      "before": "‘Ta hãy do vượt qua hoàn toàn Không vô biên xứ, với ý niệm “Thức là vô biên”, chứng và trú Thức vô biên xứ.’",
+      "after": "‘Hay là Ta do vượt qua hoàn toàn Không vô biên xứ, với ý niệm “Thức là vô biên”, chứng và trú Thức vô biên xứ?’",
+      "reason": "Đổi cấu trúc khả năng cách tự vấn 'yannūnāhaṁ ... vihareyyaṁ' từ mệnh lệnh 'Ta hãy ... .' sang nghi vấn 'Hay là Ta ... ?'."
+    },
+    {
+      "seg_id": "an9.41:12.3",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "Thế nhưng, này Ānanda, tâm Ta không vươn tới, không tịnh tín, không an trú và không giải thoát nơi Thức vô biên xứ, khi thấy rằng đây là an tịnh.",
+      "after": "Thế nhưng, này Ānanda, tâm Ta không phóng tới, không tịnh tín, không an trú và không giải thoát nơi Thức vô biên xứ, khi thấy rằng đây là an tịnh.",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:12.4",
+      "finding_ids": [
+        "F09"
+      ],
+      "before": "Rồi này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "after": "Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "reason": "Thêm dấu phẩy ngăn cách trước hô ngữ 'này Ānanda' cho đồng bộ với 7.13–7.16."
+    },
+    {
+      "seg_id": "an9.41:12.5",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "‘Do nhân gì, do duyên gì mà tâm Ta không vươn tới, không tịnh tín, không an trú và không giải thoát nơi Thức vô biên xứ, khi thấy rằng đây là an tịnh?’",
+      "after": "‘Do nhân gì, do duyên gì mà tâm Ta không phóng tới, không tịnh tín, không an trú và không giải thoát nơi Thức vô biên xứ, khi thấy rằng đây là an tịnh?’",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:12.6",
+      "finding_ids": [
+        "F09"
+      ],
+      "before": "Rồi này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "after": "Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "reason": "Thêm dấu phẩy ngăn cách trước hô ngữ 'này Ānanda' cho đồng bộ với 7.13–7.16."
+    },
+    {
+      "seg_id": "an9.41:12.7",
+      "finding_ids": [
+        "F05"
+      ],
+      "before": "‘Sự nguy hại trong Không vô biên xứ chưa được Ta thấy, và điều ấy chưa được Ta làm cho sung mãn; lợi ích trong Thức vô biên xứ chưa được Ta chứng đắc, và điều ấy chưa được Ta thực hành.",
+      "after": "‘Sự nguy hại trong Không vô biên xứ chưa được Ta thấy, và sự thấy ấy chưa được làm cho sung mãn; lợi ích trong Thức vô biên xứ chưa được Ta chứng đạt, và điều ấy chưa được Ta thực hành.",
+      "reason": "Làm rõ chủ thể quy chiếu 'so' -> 'sự thấy ấy' (chỉ sự thấy sự nguy hại, tránh hiểu nhầm làm sung mãn sự nguy hại; giữ sát bản MS khuyết 'me' tại 11.7, 12.7) và đổi 'chứng đắc' -> 'chứng đạt' cho 'anadhigato' đi với 'ānisaṁso'."
+    },
+    {
+      "seg_id": "an9.41:12.8",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "Bởi vậy, tâm Ta không vươn tới, không tịnh tín, không an trú và không giải thoát nơi Thức vô biên xứ, khi thấy rằng đây là an tịnh.’",
+      "after": "Bởi vậy, tâm Ta không phóng tới, không tịnh tín, không an trú và không giải thoát nơi Thức vô biên xứ, khi thấy rằng đây là an tịnh.’",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:12.9",
+      "finding_ids": [
+        "F09"
+      ],
+      "before": "Rồi này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "after": "Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "reason": "Thêm dấu phẩy ngăn cách trước hô ngữ 'này Ānanda' cho đồng bộ với 7.13–7.16."
+    },
+    {
+      "seg_id": "an9.41:12.10",
+      "finding_ids": [
+        "F08",
+        "F05"
+      ],
+      "before": "‘Nếu sau khi thấy sự nguy hại trong Không vô biên xứ, Ta làm cho sung mãn điều ấy; sau khi chứng được lợi ích trong Thức vô biên xứ, Ta thực hành điều ấy, thì sự việc này có thể xảy ra là tâm Ta sẽ vươn tới, tịnh tín, an trú và giải thoát nơi Thức vô biên xứ, khi thấy rằng đây là an tịnh.’",
+      "after": "‘Nếu sau khi thấy sự nguy hại trong Không vô biên xứ, Ta làm cho sung mãn sự thấy ấy; sau khi chứng đạt lợi ích trong Thức vô biên xứ, Ta thực hành điều ấy, thì sự việc này có thể xảy ra là tâm Ta sẽ phóng tới, tịnh tín, an trú và giải thoát nơi Thức vô biên xứ, khi thấy rằng đây là an tịnh.’",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati'). Làm rõ quy chiếu 'taṁ' -> 'sự thấy ấy' trong 'disvā taṁ bahulaṁ kareyyaṁ' và đổi 'chứng được' -> 'chứng đạt' cho 'adhigamma' đi với 'ānisaṁsaṁ'."
+    },
+    {
+      "seg_id": "an9.41:12.11",
+      "finding_ids": [
+        "F05"
+      ],
+      "before": "Thế rồi, này Ānanda, sau một thời gian, sau khi thấy sự nguy hại trong Không vô biên xứ, Ta đã làm cho sung mãn điều ấy; sau khi chứng được lợi ích trong Thức vô biên xứ, Ta đã thực hành điều ấy.",
+      "after": "Thế rồi, này Ānanda, sau một thời gian, sau khi thấy sự nguy hại trong Không vô biên xứ, Ta đã làm cho sung mãn sự thấy ấy; sau khi chứng đạt lợi ích trong Thức vô biên xứ, Ta đã thực hành điều ấy.",
+      "reason": "Làm rõ quy chiếu 'taṁ' -> 'sự thấy ấy' trong 'disvā taṁ bahulamakāsiṁ' và đổi 'chứng được' -> 'chứng đạt' cho 'adhigamma' đi với 'ānisaṁsaṁ'."
+    },
+    {
+      "seg_id": "an9.41:12.12",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "Khi ấy, này Ānanda, tâm Ta vươn tới, tịnh tín, an trú và giải thoát nơi Thức vô biên xứ, khi thấy rằng đây là an tịnh.",
+      "after": "Khi ấy, này Ānanda, tâm Ta phóng tới, tịnh tín, an trú và giải thoát nơi Thức vô biên xứ, khi thấy rằng đây là an tịnh.",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:13.1",
+      "finding_ids": [
+        "F09"
+      ],
+      "before": "Rồi này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "after": "Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "reason": "Thêm dấu phẩy ngăn cách trước hô ngữ 'này Ānanda' cho đồng bộ với 7.13–7.16."
+    },
+    {
+      "seg_id": "an9.41:13.2",
+      "finding_ids": [
+        "F10",
+        "F15"
+      ],
+      "before": "‘Ta hãy do vượt qua hoàn toàn Thức vô biên xứ, với ý niệm “Không có vật gì”, chứng và trú Vô sở hữu xứ.’",
+      "after": "‘Hay là Ta do vượt qua hoàn toàn Thức vô biên xứ, với ý niệm “Không có gì cả”, chứng và trú Vô sở hữu xứ?’",
+      "reason": "Đổi cấu trúc khả năng cách tự vấn 'yannūnāhaṁ ... vihareyyaṁ' từ mệnh lệnh 'Ta hãy ... .' sang nghi vấn 'Hay là Ta ... ?'. Đổi 'Không có vật gì' -> 'Không có gì cả' cho đúng sắc thái 'natthi kiñci' trong cảnh giới vô sắc (Vô sở hữu xứ)."
+    },
+    {
+      "seg_id": "an9.41:13.3",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "Thế nhưng, này Ānanda, tâm Ta không vươn tới, không tịnh tín, không an trú và không giải thoát nơi Vô sở hữu xứ, khi thấy rằng đây là an tịnh.",
+      "after": "Thế nhưng, này Ānanda, tâm Ta không phóng tới, không tịnh tín, không an trú và không giải thoát nơi Vô sở hữu xứ, khi thấy rằng đây là an tịnh.",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:13.4",
+      "finding_ids": [
+        "F09"
+      ],
+      "before": "Rồi này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "after": "Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "reason": "Thêm dấu phẩy ngăn cách trước hô ngữ 'này Ānanda' cho đồng bộ với 7.13–7.16."
+    },
+    {
+      "seg_id": "an9.41:13.5",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "‘Do nhân gì, do duyên gì mà tâm Ta không vươn tới, không tịnh tín, không an trú và không giải thoát nơi Vô sở hữu xứ, khi thấy rằng đây là an tịnh?’",
+      "after": "‘Do nhân gì, do duyên gì mà tâm Ta không phóng tới, không tịnh tín, không an trú và không giải thoát nơi Vô sở hữu xứ, khi thấy rằng đây là an tịnh?’",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:13.6",
+      "finding_ids": [
+        "F09"
+      ],
+      "before": "Rồi này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "after": "Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "reason": "Thêm dấu phẩy ngăn cách trước hô ngữ 'này Ānanda' cho đồng bộ với 7.13–7.16."
+    },
+    {
+      "seg_id": "an9.41:13.7",
+      "finding_ids": [
+        "F05"
+      ],
+      "before": "‘Sự nguy hại trong Thức vô biên xứ chưa được Ta thấy, và điều ấy chưa được Ta làm cho sung mãn; lợi ích trong Vô sở hữu xứ chưa được Ta chứng đắc, và điều ấy chưa được Ta thực hành.",
+      "after": "‘Sự nguy hại trong Thức vô biên xứ chưa được Ta thấy, và sự thấy ấy chưa được Ta làm cho sung mãn; lợi ích trong Vô sở hữu xứ chưa được Ta chứng đạt, và điều ấy chưa được Ta thực hành.",
+      "reason": "Làm rõ chủ thể quy chiếu 'so' -> 'sự thấy ấy' (chỉ sự thấy sự nguy hại, tránh hiểu nhầm làm sung mãn sự nguy hại; giữ sát bản MS khuyết 'me' tại 11.7, 12.7) và đổi 'chứng đắc' -> 'chứng đạt' cho 'anadhigato' đi với 'ānisaṁso'."
+    },
+    {
+      "seg_id": "an9.41:13.8",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "Bởi vậy, tâm Ta không vươn tới, không tịnh tín, không an trú và không giải thoát nơi Vô sở hữu xứ, khi thấy rằng đây là an tịnh.’",
+      "after": "Bởi vậy, tâm Ta không phóng tới, không tịnh tín, không an trú và không giải thoát nơi Vô sở hữu xứ, khi thấy rằng đây là an tịnh.’",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:13.9",
+      "finding_ids": [
+        "F09"
+      ],
+      "before": "Rồi này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "after": "Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "reason": "Thêm dấu phẩy ngăn cách trước hô ngữ 'này Ānanda' cho đồng bộ với 7.13–7.16."
+    },
+    {
+      "seg_id": "an9.41:13.10",
+      "finding_ids": [
+        "F08",
+        "F05"
+      ],
+      "before": "‘Nếu sau khi thấy sự nguy hại trong Thức vô biên xứ, Ta làm cho sung mãn điều ấy; sau khi chứng được lợi ích trong Vô sở hữu xứ, Ta thực hành điều ấy, thì sự việc này có thể xảy ra là tâm Ta sẽ vươn tới, tịnh tín, an trú và giải thoát nơi Vô sở hữu xứ, khi thấy rằng đây là an tịnh.’",
+      "after": "‘Nếu sau khi thấy sự nguy hại trong Thức vô biên xứ, Ta làm cho sung mãn sự thấy ấy; sau khi chứng đạt lợi ích trong Vô sở hữu xứ, Ta thực hành điều ấy, thì sự việc này có thể xảy ra là tâm Ta sẽ phóng tới, tịnh tín, an trú và giải thoát nơi Vô sở hữu xứ, khi thấy rằng đây là an tịnh.’",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati'). Làm rõ quy chiếu 'taṁ' -> 'sự thấy ấy' trong 'disvā taṁ bahulaṁ kareyyaṁ' và đổi 'chứng được' -> 'chứng đạt' cho 'adhigamma' đi với 'ānisaṁsaṁ'."
+    },
+    {
+      "seg_id": "an9.41:13.11",
+      "finding_ids": [
+        "F05"
+      ],
+      "before": "Thế rồi, này Ānanda, sau một thời gian, sau khi thấy sự nguy hại trong Thức vô biên xứ, Ta đã làm cho sung mãn điều ấy; sau khi chứng được lợi ích trong Vô sở hữu xứ, Ta đã thực hành điều ấy.",
+      "after": "Thế rồi, này Ānanda, sau một thời gian, sau khi thấy sự nguy hại trong Thức vô biên xứ, Ta đã làm cho sung mãn sự thấy ấy; sau khi chứng đạt lợi ích trong Vô sở hữu xứ, Ta đã thực hành điều ấy.",
+      "reason": "Làm rõ quy chiếu 'taṁ' -> 'sự thấy ấy' trong 'disvā taṁ bahulamakāsiṁ' và đổi 'chứng được' -> 'chứng đạt' cho 'adhigamma' đi với 'ānisaṁsaṁ'."
+    },
+    {
+      "seg_id": "an9.41:13.12",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "Khi ấy, này Ānanda, tâm Ta vươn tới, tịnh tín, an trú và giải thoát nơi Vô sở hữu xứ, khi thấy rằng đây là an tịnh.",
+      "after": "Khi ấy, này Ānanda, tâm Ta phóng tới, tịnh tín, an trú và giải thoát nơi Vô sở hữu xứ, khi thấy rằng đây là an tịnh.",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:13.13",
+      "finding_ids": [
+        "F15"
+      ],
+      "before": "Thế rồi, này Ānanda, do vượt qua hoàn toàn Thức vô biên xứ, với ý niệm ‘Không có vật gì’, Ta chứng và trú Vô sở hữu xứ.",
+      "after": "Thế rồi, này Ānanda, do vượt qua hoàn toàn Thức vô biên xứ, với ý niệm ‘Không có gì cả’, Ta chứng và trú Vô sở hữu xứ.",
+      "reason": "Đổi 'Không có vật gì' -> 'Không có gì cả' cho đúng sắc thái 'natthi kiñci' trong cảnh giới vô sắc (Vô sở hữu xứ)."
+    },
+    {
+      "seg_id": "an9.41:14.1",
+      "finding_ids": [
+        "F09"
+      ],
+      "before": "Rồi này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "after": "Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "reason": "Thêm dấu phẩy ngăn cách trước hô ngữ 'này Ānanda' cho đồng bộ với 7.13–7.16."
+    },
+    {
+      "seg_id": "an9.41:14.2",
+      "finding_ids": [
+        "F10"
+      ],
+      "before": "‘Ta hãy do vượt qua hoàn toàn Vô sở hữu xứ, chứng và trú Phi tưởng phi phi tưởng xứ.’",
+      "after": "‘Hay là Ta do vượt qua hoàn toàn Vô sở hữu xứ, chứng và trú Phi tưởng phi phi tưởng xứ?’",
+      "reason": "Đổi cấu trúc khả năng cách tự vấn 'yannūnāhaṁ ... vihareyyaṁ' từ mệnh lệnh 'Ta hãy ... .' sang nghi vấn 'Hay là Ta ... ?'."
+    },
+    {
+      "seg_id": "an9.41:14.3",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "Thế nhưng, này Ānanda, tâm Ta không vươn tới, không tịnh tín, không an trú và không giải thoát nơi Phi tưởng phi phi tưởng xứ, khi thấy rằng đây là an tịnh.",
+      "after": "Thế nhưng, này Ānanda, tâm Ta không phóng tới, không tịnh tín, không an trú và không giải thoát nơi Phi tưởng phi phi tưởng xứ, khi thấy rằng đây là an tịnh.",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:14.4",
+      "finding_ids": [
+        "F09"
+      ],
+      "before": "Rồi này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "after": "Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "reason": "Thêm dấu phẩy ngăn cách trước hô ngữ 'này Ānanda' cho đồng bộ với 7.13–7.16."
+    },
+    {
+      "seg_id": "an9.41:14.5",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "‘Do nhân gì, do duyên gì mà tâm Ta không vươn tới, không tịnh tín, không an trú và không giải thoát nơi Phi tưởng phi phi tưởng xứ, khi thấy rằng đây là an tịnh?’",
+      "after": "‘Do nhân gì, do duyên gì mà tâm Ta không phóng tới, không tịnh tín, không an trú và không giải thoát nơi Phi tưởng phi phi tưởng xứ, khi thấy rằng đây là an tịnh?’",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:14.6",
+      "finding_ids": [
+        "F09"
+      ],
+      "before": "Rồi này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "after": "Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "reason": "Thêm dấu phẩy ngăn cách trước hô ngữ 'này Ānanda' cho đồng bộ với 7.13–7.16."
+    },
+    {
+      "seg_id": "an9.41:14.7",
+      "finding_ids": [
+        "F05"
+      ],
+      "before": "‘Sự nguy hại trong Vô sở hữu xứ chưa được Ta thấy, và điều ấy chưa được Ta làm cho sung mãn; lợi ích trong Phi tưởng phi phi tưởng xứ chưa được Ta chứng đắc, và điều ấy chưa được Ta thực hành.",
+      "after": "‘Sự nguy hại trong Vô sở hữu xứ chưa được Ta thấy, và sự thấy ấy chưa được Ta làm cho sung mãn; lợi ích trong Phi tưởng phi phi tưởng xứ chưa được Ta chứng đạt, và điều ấy chưa được Ta thực hành.",
+      "reason": "Làm rõ chủ thể quy chiếu 'so' -> 'sự thấy ấy' (chỉ sự thấy sự nguy hại, tránh hiểu nhầm làm sung mãn sự nguy hại; giữ sát bản MS khuyết 'me' tại 11.7, 12.7) và đổi 'chứng đắc' -> 'chứng đạt' cho 'anadhigato' đi với 'ānisaṁso'."
+    },
+    {
+      "seg_id": "an9.41:14.8",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "Bởi vậy, tâm Ta không vươn tới, không tịnh tín, không an trú và không giải thoát nơi Phi tưởng phi phi tưởng xứ, khi thấy rằng đây là an tịnh.’",
+      "after": "Bởi vậy, tâm Ta không phóng tới, không tịnh tín, không an trú và không giải thoát nơi Phi tưởng phi phi tưởng xứ, khi thấy rằng đây là an tịnh.’",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:14.9",
+      "finding_ids": [
+        "F09"
+      ],
+      "before": "Rồi này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "after": "Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "reason": "Thêm dấu phẩy ngăn cách trước hô ngữ 'này Ānanda' cho đồng bộ với 7.13–7.16."
+    },
+    {
+      "seg_id": "an9.41:14.10",
+      "finding_ids": [
+        "F08",
+        "F05"
+      ],
+      "before": "‘Nếu sau khi thấy sự nguy hại trong Vô sở hữu xứ, Ta làm cho sung mãn điều ấy; sau khi chứng được lợi ích trong Phi tưởng phi phi tưởng xứ, Ta thực hành điều ấy, thì sự việc này có thể xảy ra là tâm Ta sẽ vươn tới, tịnh tín, an trú và giải thoát nơi Phi tưởng phi phi tưởng xứ, khi thấy rằng đây là an tịnh.’",
+      "after": "‘Nếu sau khi thấy sự nguy hại trong Vô sở hữu xứ, Ta làm cho sung mãn sự thấy ấy; sau khi chứng đạt lợi ích trong Phi tưởng phi phi tưởng xứ, Ta thực hành điều ấy, thì sự việc này có thể xảy ra là tâm Ta sẽ phóng tới, tịnh tín, an trú và giải thoát nơi Phi tưởng phi phi tưởng xứ, khi thấy rằng đây là an tịnh.’",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati'). Làm rõ quy chiếu 'taṁ' -> 'sự thấy ấy' trong 'disvā taṁ bahulaṁ kareyyaṁ' và đổi 'chứng được' -> 'chứng đạt' cho 'adhigamma' đi với 'ānisaṁsaṁ'."
+    },
+    {
+      "seg_id": "an9.41:14.11",
+      "finding_ids": [
+        "F05"
+      ],
+      "before": "Thế rồi, này Ānanda, sau một thời gian, sau khi thấy sự nguy hại trong Vô sở hữu xứ, Ta đã làm cho sung mãn điều ấy; sau khi chứng được lợi ích trong Phi tưởng phi phi tưởng xứ, Ta đã thực hành điều ấy.",
+      "after": "Thế rồi, này Ānanda, sau một thời gian, sau khi thấy sự nguy hại trong Vô sở hữu xứ, Ta đã làm cho sung mãn sự thấy ấy; sau khi chứng đạt lợi ích trong Phi tưởng phi phi tưởng xứ, Ta đã thực hành điều ấy.",
+      "reason": "Làm rõ quy chiếu 'taṁ' -> 'sự thấy ấy' trong 'disvā taṁ bahulamakāsiṁ' và đổi 'chứng được' -> 'chứng đạt' cho 'adhigamma' đi với 'ānisaṁsaṁ'."
+    },
+    {
+      "seg_id": "an9.41:14.12",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "Khi ấy, này Ānanda, tâm Ta vươn tới, tịnh tín, an trú và giải thoát nơi Phi tưởng phi phi tưởng xứ, khi thấy rằng đây là an tịnh.",
+      "after": "Khi ấy, này Ānanda, tâm Ta phóng tới, tịnh tín, an trú và giải thoát nơi Phi tưởng phi phi tưởng xứ, khi thấy rằng đây là an tịnh.",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:15.1",
+      "finding_ids": [
+        "F09"
+      ],
+      "before": "Rồi này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "after": "Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "reason": "Thêm dấu phẩy ngăn cách trước hô ngữ 'này Ānanda' cho đồng bộ với 7.13–7.16."
+    },
+    {
+      "seg_id": "an9.41:15.2",
+      "finding_ids": [
+        "F10"
+      ],
+      "before": "‘Ta hãy vượt qua Phi tưởng phi phi tưởng xứ, chứng và trú Diệt thọ tưởng định.’",
+      "after": "‘Hay là Ta vượt qua Phi tưởng phi phi tưởng xứ, chứng và trú Diệt thọ tưởng định?’",
+      "reason": "Đổi cấu trúc khả năng cách tự vấn 'yannūnāhaṁ ... vihareyyaṁ' từ mệnh lệnh 'Ta hãy ... .' sang nghi vấn 'Hay là Ta ... ?'."
+    },
+    {
+      "seg_id": "an9.41:15.3",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "Thế nhưng, này Ānanda, tâm Ta không vươn tới, không tịnh tín, không an trú và không giải thoát nơi Diệt thọ tưởng định, khi thấy rằng đây là an tịnh.",
+      "after": "Thế nhưng, này Ānanda, tâm Ta không phóng tới, không tịnh tín, không an trú và không giải thoát nơi Diệt thọ tưởng định, khi thấy rằng đây là an tịnh.",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:15.4",
+      "finding_ids": [
+        "F09"
+      ],
+      "before": "Rồi này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "after": "Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "reason": "Thêm dấu phẩy ngăn cách trước hô ngữ 'này Ānanda' cho đồng bộ với 7.13–7.16."
+    },
+    {
+      "seg_id": "an9.41:15.5",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "‘Do nhân gì, do duyên gì mà tâm Ta không vươn tới, không tịnh tín, không an trú và không giải thoát nơi Diệt thọ tưởng định, khi thấy rằng đây là an tịnh?’",
+      "after": "‘Do nhân gì, do duyên gì mà tâm Ta không phóng tới, không tịnh tín, không an trú và không giải thoát nơi Diệt thọ tưởng định, khi thấy rằng đây là an tịnh?’",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:15.6",
+      "finding_ids": [
+        "F09"
+      ],
+      "before": "Rồi này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "after": "Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "reason": "Thêm dấu phẩy ngăn cách trước hô ngữ 'này Ānanda' cho đồng bộ với 7.13–7.16."
+    },
+    {
+      "seg_id": "an9.41:15.7",
+      "finding_ids": [
+        "F05"
+      ],
+      "before": "‘Sự nguy hại trong Phi tưởng phi phi tưởng xứ chưa được Ta thấy, và điều ấy chưa được Ta làm cho sung mãn; lợi ích trong Diệt thọ tưởng định chưa được Ta chứng đắc, và điều ấy chưa được Ta thực hành.",
+      "after": "‘Sự nguy hại trong Phi tưởng phi phi tưởng xứ chưa được Ta thấy, và sự thấy ấy chưa được Ta làm cho sung mãn; lợi ích trong Diệt thọ tưởng định chưa được Ta chứng đạt, và điều ấy chưa được Ta thực hành.",
+      "reason": "Làm rõ chủ thể quy chiếu 'so' -> 'sự thấy ấy' (chỉ sự thấy sự nguy hại, tránh hiểu nhầm làm sung mãn sự nguy hại; giữ sát bản MS khuyết 'me' tại 11.7, 12.7) và đổi 'chứng đắc' -> 'chứng đạt' cho 'anadhigato' đi với 'ānisaṁso'."
+    },
+    {
+      "seg_id": "an9.41:15.8",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "Bởi vậy, tâm Ta không vươn tới, không tịnh tín, không an trú và không giải thoát nơi Diệt thọ tưởng định, khi thấy rằng đây là an tịnh.’",
+      "after": "Bởi vậy, tâm Ta không phóng tới, không tịnh tín, không an trú và không giải thoát nơi Diệt thọ tưởng định, khi thấy rằng đây là an tịnh.’",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:15.9",
+      "finding_ids": [
+        "F09"
+      ],
+      "before": "Rồi này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "after": "Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:",
+      "reason": "Thêm dấu phẩy ngăn cách trước hô ngữ 'này Ānanda' cho đồng bộ với 7.13–7.16."
+    },
+    {
+      "seg_id": "an9.41:15.10",
+      "finding_ids": [
+        "F08",
+        "F05"
+      ],
+      "before": "‘Nếu sau khi thấy sự nguy hại trong Phi tưởng phi phi tưởng xứ, Ta làm cho sung mãn điều ấy; sau khi chứng được lợi ích trong Diệt thọ tưởng định, Ta thực hành điều ấy, thì sự việc này có thể xảy ra là tâm Ta sẽ vươn tới, tịnh tín, an trú và giải thoát nơi Diệt thọ tưởng định, khi thấy rằng đây là an tịnh.’",
+      "after": "‘Nếu sau khi thấy sự nguy hại trong Phi tưởng phi phi tưởng xứ, Ta làm cho sung mãn sự thấy ấy; sau khi chứng đạt lợi ích trong Diệt thọ tưởng định, Ta thực hành điều ấy, thì sự việc này có thể xảy ra là tâm Ta sẽ phóng tới, tịnh tín, an trú và giải thoát nơi Diệt thọ tưởng định, khi thấy rằng đây là an tịnh.’",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati'). Làm rõ quy chiếu 'taṁ' -> 'sự thấy ấy' trong 'disvā taṁ bahulaṁ kareyyaṁ' và đổi 'chứng được' -> 'chứng đạt' cho 'adhigamma' đi với 'ānisaṁsaṁ'."
+    },
+    {
+      "seg_id": "an9.41:15.11",
+      "finding_ids": [
+        "F05"
+      ],
+      "before": "Thế rồi, này Ānanda, sau một thời gian, sau khi thấy sự nguy hại trong Phi tưởng phi phi tưởng xứ, Ta đã làm cho sung mãn điều ấy; sau khi chứng được lợi ích trong Diệt thọ tưởng định, Ta đã thực hành điều ấy.",
+      "after": "Thế rồi, này Ānanda, sau một thời gian, sau khi thấy sự nguy hại trong Phi tưởng phi phi tưởng xứ, Ta đã làm cho sung mãn sự thấy ấy; sau khi chứng đạt lợi ích trong Diệt thọ tưởng định, Ta đã thực hành điều ấy.",
+      "reason": "Làm rõ quy chiếu 'taṁ' -> 'sự thấy ấy' trong 'disvā taṁ bahulamakāsiṁ' và đổi 'chứng được' -> 'chứng đạt' cho 'adhigamma' đi với 'ānisaṁsaṁ'."
+    },
+    {
+      "seg_id": "an9.41:15.12",
+      "finding_ids": [
+        "F08"
+      ],
+      "before": "Khi ấy, này Ānanda, tâm Ta vươn tới, tịnh tín, an trú và giải thoát nơi Diệt thọ tưởng định, khi thấy rằng đây là an tịnh.",
+      "after": "Khi ấy, này Ānanda, tâm Ta phóng tới, tịnh tín, an trú và giải thoát nơi Diệt thọ tưởng định, khi thấy rằng đây là an tịnh.",
+      "reason": "Đổi 'vươn tới' -> 'phóng tới' cho sát nghĩa 'pa + √khand' (đối ứng hình ảnh vực thẳm) và đồng bộ an4_b30 (an4.178); giữ 'tịnh tín' và 'giải thoát' ('vimuccati')."
+    },
+    {
+      "seg_id": "an9.41:16.1",
+      "finding_ids": [
+        "F11"
+      ],
+      "before": "Này Ānanda, chừng nào Ta chưa nhập và chưa xuất khỏi chín chứng đạt thứ đệ trú này theo cả chiều thuận lẫn chiều nghịch như vậy, thì chừng ấy, này Ānanda, trong thế giới này với Thiên giới, Ma giới, Phạm thiên giới, cùng quần chúng Sa-môn, Bà-la-môn, chư Thiên và loài người, Ta chưa tuyên bố rằng ‘Ta đã chứng ngộ vô thượng Chánh Đẳng Giác’.",
+      "after": "Này Ānanda, chừng nào Ta chưa nhập và chưa xuất khỏi chín pháp chứng đạt thứ đệ trú này theo cả chiều thuận lẫn chiều nghịch như vậy, thì chừng ấy, này Ānanda, trong thế giới này với Thiên giới, Ma giới, Phạm thiên giới, cùng quần chúng Sa-môn, Bà-la-môn, chư Thiên và loài người, Ta chưa tuyên bố rằng ‘Ta đã chứng ngộ vô thượng Chánh Đẳng Giác’.",
+      "reason": "Đổi 'chín chứng đạt thứ đệ trú này' -> 'chín pháp chứng đạt thứ đệ trú này' cho chuẩn cú pháp danh từ và giữ liên kết nhan đề an9.33."
+    },
+    {
+      "seg_id": "an9.41:16.2",
+      "finding_ids": [
+        "F11"
+      ],
+      "before": "Và khi nào, này Ānanda, Ta đã nhập và đã xuất khỏi chín chứng đạt thứ đệ trú này theo cả chiều thuận lẫn chiều nghịch như vậy, thì bấy giờ, này Ānanda, trong thế giới này với Thiên giới, Ma giới, Phạm thiên giới, cùng quần chúng Sa-môn, Bà-la-môn, chư Thiên và loài người, Ta mới tuyên bố rằng ‘Ta đã chứng ngộ vô thượng Chánh Đẳng Giác’.",
+      "after": "Và khi nào, này Ānanda, Ta đã nhập và đã xuất khỏi chín pháp chứng đạt thứ đệ trú này theo cả chiều thuận lẫn chiều nghịch như vậy, thì bấy giờ, này Ānanda, trong thế giới này với Thiên giới, Ma giới, Phạm thiên giới, cùng quần chúng Sa-môn, Bà-la-môn, chư Thiên và loài người, Ta mới tuyên bố rằng ‘Ta đã chứng ngộ vô thượng Chánh Đẳng Giác’.",
+      "reason": "Đổi 'chín chứng đạt thứ đệ trú này' -> 'chín pháp chứng đạt thứ đệ trú này' cho chuẩn cú pháp danh từ và giữ liên kết nhan đề an9.33."
+    }
+  ],
+  "philological_notes": [
+    "Khóa cấu trúc Bilara 1–1 & chuẩn tiêu đề Phẩm 4 (an9.41:0.1–0.3, 177 đoạn): Bảo toàn 177/177 khóa phân đoạn khớp 1–1 nguyên bản Mahāsaṅgīti (an9.41:0.1 .. an9.41:17.4), khóa cứng :0.1 = ‘Tăng Chi Bộ 9’, :0.2 = ‘4. Phẩm Lớn’, :0.3 = ‘Kinh Tapussa’ đúng config.py. Mở đầu 1.1 bám nguyên bản MS ‘Ekaṁ samayaṁ...’ (không tự thêm ‘Tôi đã nghe như vầy:’).",
+    "Giải tỏa triệt để 3 cảnh báo mềm NEGATION_REVIEW (an9.41:3.2, 4.3, 6.2): Cả ba trường hợp đều do từ ‘no’ trong Pāli — ở đây là đại từ nhân xưng ngôi thứ nhất số nhiều hình thái phụ (enclitic oblique ‘cho/của chúng con/chúng ta’, đồng vị ‘amhākaṁ’ ở 3.2 và 6.2), hoàn toàn không phải tiểu từ phủ định ‘no’.",
+    "Hiệu đính liên từ ‘yāvāhaṁ’ và tiểu từ ‘idheva’ (an9.41:1.4, 1.6; F01, F06): Trong cặp tương quan ‘idheva tāva tvaṁ ... hohi, yāvāhaṁ ... ajjhogāhāmi’ (thì hiện tại), ‘yāva’ chỉ khoảng thời gian đồng thời (‘trong lúc Ta đi sâu vào’), không phải ‘cho đến khi’; ‘idheva’ nhấn mạnh ‘ngay tại đây’. Khôi phục từ nối ‘Atha kho’ → ‘Rồi’ ở đầu 1.6.",
+    "Sửa lỗi ngắt ngoặc bất thường của bản MS trong lời thuật lại của Tôn giả Ānanda (an9.41:6.1–6.4; F02–F04): Bản MS đặt dấu đóng ngoặc ‘’’ sớm cuối 6.2 và thiếu đóng ngoặc cuối 6.3, phá vỡ cấu trúc lồng ba tầng so với 3.1–3.4. Bản final khôi phục trọn vẹn tầng trích dẫn cấp 2 của Tapussa (‘6.2–6.4’), bọc lời Tapussa nghe bằng ngoặc kép luân phiên cấp 3 (“...”) khép cuối 6.3, đạt cân bằng hoàn hảo (“: 2, ”: 2, ‘: 1, ’: 1).",
+    "Làm rõ quy chiếu ‘so ca me abahulīkato’ & sắc thái ‘anadhigato’ (27 đoạn ở mục 7–15; F05): Đại từ ‘so’/‘taṁ’ quy chiếu về hành động thấy biết sự nguy hại (‘ādīnavaṁ disvā’), nên dịch ‘sự thấy ấy chưa được Ta làm cho sung mãn’ để triệt tiêu nguy cơ hiểu nhầm là ‘làm cho sự nguy hại sung mãn’ mà vẫn sát nghĩa ‘bahulaṁ karoti’. Riêng 11.7 và 12.7 bảo toàn nét khuyết ‘me’ của bản MS (‘chưa được làm cho sung mãn’). Đổi ‘chứng đắc’/‘chứng được’ đi với ‘ānisaṁsa’ (lợi ích) sang ‘chứng đạt’.",
+    "Ẩn dụ ‘pakkhandati’ ↔ ‘papāto’ và sắc thái ‘pasīdati’ (47 đoạn; F08): Động từ ‘pakkhandati’ (pa + √khand: phóng tới, nhảy vào) đối ứng trực tiếp với hình ảnh ‘vực thẳm’ (‘papāto’) ở 3.2; đổi ‘vươn tới’ sang ‘phóng tới’ đồng bộ với bản chốt an4.178 (an4_b30). Giữ ‘tịnh tín’ (đồng bộ an4_b30, an9_b05, an9_b07 và HTMC) kèm lưu ý biên độ nghĩa lắng dịu, trong sáng, vững tin của ‘pasīdati’ trong tiến trình thiền định; giữ ‘giải thoát’ đúng MS ‘vimuccati’ (khác ‘adhimuccati’ của an4.178).",
+    "Chuẩn hóa dấu câu hô ngữ, xưng hô và trật tự đại từ (F07, F09, F14): Đồng bộ ‘Bạch Tôn giả Ānanda,’ ở 3.1 và 6.2; thêm dấu phẩy trước hô ngữ ở toàn bộ 35 câu lặp ‘Rồi, này Ānanda, Ta khởi lên ý nghĩ như sau:’ (khớp 7.13–7.16); chỉnh trật tự ‘những người tại gia ... như chúng con’ ở 3.2 và 6.2 để đại từ ‘tesaṁ ... amhākaṁ’ không bị hiểu nhầm quy chiếu vào ‘các dục’.",
+    "Sắc thái khả năng cách tự vấn ‘yannūnāhaṁ’ & ‘natthi kiñci’ (F10, F15): Chuyển 8 mệnh đề khởi ý nâng tầng định (8.2–15.2) từ mệnh lệnh cứng ‘Ta hãy ... .’ sang nghi vấn tự vấn ‘Hay là Ta ... ?’ đúng tinh thần ‘yannūna’ + optative; đổi ‘Không có vật gì’ ở 13.2, 13.13 sang ‘Không có gì cả’ cho chuẩn cảnh giới vô sắc (‘kiñci’ phiếm định, không chỉ vật hữu hình).",
+    "Thuật ngữ ‘anupubbavihārasamāpatti’ & tuyên bố giác ngộ (an9.41:16.1–16.4; F11): Chỉnh thành ‘chín pháp chứng đạt thứ đệ trú này’ để chuẩn cú pháp danh từ tiếng Việt, đồng bộ nhan đề an9.33 (‘Kinh Chứng Đạt Thứ Đệ Trú’) và giữ trọn phạm vi ‘samāpatti’ gồm cả Diệt thọ tưởng định; bảo toàn đối xứng phủ định/khẳng định ‘Yāvakīvañcāhaṁ ... Yato ca kho ahaṁ ...’, khóa cứng ‘vô thượng Chánh Đẳng Giác’, ‘tâm giải thoát’, và chính tả ‘sinh khởi’ / ‘tái sinh’.",
+    "Hoàn tất Phẩm 4 (Mahāvagga) & bài kệ tóm tắt uddāna (an9.41:16.5–17.4; F12, F16): Giữ đầy đủ ‘Thứ mười.’, ‘Phẩm Lớn là phẩm thứ tư.’ và 4 câu kệ tóm tắt trọn 10 bài kinh (an9.32–9.41). Lưu ý MS viết gọn ‘Dve vihārā’ (chỉ an9.32–9.33) và ‘devo’ số ít (từ khóa đại diện cho an9.39 ‘Devāsurasaṅgāmasutta’ vốn là số nhiều ‘devā’ tại an9.39:1.1–1.3); bản dịch giữ ‘Hai kinh Thứ đệ trú và Niết-bàn,’ và ‘chư Thiên’ để chỉ rõ chính xác nhan đề các kinh trong Phẩm 4."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an9.41:1.4, 1.6",
+      "update": "Cập nhật từ T2 (F01, F06): sửa ‘yāvāhaṁ’ sang ‘trong lúc’ và bổ sung ‘ngay tại đây’ cho ‘idheva’ ở 1.4; phục hồi ‘Atha kho’ → ‘Rồi’ đầu 1.6."
+    },
+    {
+      "seg_id": "an9.41:3.1–3.2, 6.2–6.4",
+      "update": "Cập nhật từ T2 (F02–F04, F07, F14): tái lập ngoặc lồng 3 tầng chuẩn xác xuyên suốt 6.1–6.4 (bỏ ‘’’ đóng sớm cuối 6.2, bọc lời Tapussa nghe ở 6.3 bằng ngoặc cấp 3 “...”, giữ ‘’’” cuối 6.4); đồng bộ ‘Bạch Tôn giả Ānanda,’ và trật tự ‘những người tại gia ... như chúng con’ ở 3.1–3.2, 6.2."
+    },
+    {
+      "seg_id": "an9.41:3.3, 6.3, 7.4–15.12 (47 đoạn)",
+      "update": "Cập nhật từ T2 (F08): đổi ‘vươn tới’ → ‘phóng tới’ cho ‘pakkhandati/pakkhandeyya’ (khớp an4_b30 và ẩn dụ vực thẳm ở 3.2); giữ ‘tịnh tín’ và ‘giải thoát’ (‘vimuccati’)."
+    },
+    {
+      "seg_id": "an9.41:7.8, 7.11, 7.13 & mục 8–15 các đoạn .7/.10/.11 (27 đoạn)",
+      "update": "Cập nhật từ T2 (F05): đổi ‘điều ấy’ → ‘sự thấy ấy’ để làm rõ chủ thể quy chiếu của ‘so/taṁ’ (riêng 11.7, 12.7 giữ ‘chưa được làm cho sung mãn’ sát bản MS khuyết ‘me’); đổi ‘chứng đắc’/‘chứng được’ → ‘chứng đạt’ cho ‘anadhigato/adhigamma’ đi với ‘ānisaṁsa’."
+    },
+    {
+      "seg_id": "an9.41:7.5 & 34 đoạn song song; 8.2–15.2 (8 đoạn); 13.2, 13.13; 16.1–16.2",
+      "update": "Cập nhật từ T2 (F09–F11, F15): thêm dấu phẩy trước hô ngữ ở 35 đoạn ‘Rồi, này Ānanda,’; đổi 8 đoạn ‘yannūnāhaṁ’ sang ‘Hay là Ta ... ?’; đổi ‘Không có vật gì’ → ‘Không có gì cả’ (13.2, 13.13); đổi ‘chín chứng đạt thứ đệ trú này’ → ‘chín pháp chứng đạt thứ đệ trú này’ (16.1–16.2)."
+    }
+  ],
+  "gate2_status": "PASS (hard_errors=0, warnings=3, sha256=5bc26d992298c1cd39ddc565f020cf64c1f9a0a71360a5c9144c0b1da15a55a0; 3 cảnh báo mềm NEGATION_REVIEW ở 3.2, 4.3, 6.2 đã giải tỏa — đại từ 'no')",
+  "gate2_report": {
+    "passed": true,
+    "segment_count": 177,
+    "hard_error_count": 0,
+    "warning_count": 3,
+    "sha256": "5bc26d992298c1cd39ddc565f020cf64c1f9a0a71360a5c9144c0b1da15a55a0"
+  }
+}

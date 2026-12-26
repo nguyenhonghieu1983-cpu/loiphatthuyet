@@ -1,0 +1,503 @@
+{
+  "batch_id": "sn2_b04",
+  "phase": "phase4_01",
+  "final_sha256": "ec5a3c5e76ae1f4d505d3e7b5503cea0721ec2aa1e9d5ac7e282f94f1d31d1d3",
+  "summary": {
+    "total_r1": 23,
+    "accepted": 13,
+    "modified": 7,
+    "rejected": 3,
+    "high": 0,
+    "medium": 5,
+    "low": 18,
+    "gate1_warnings_reviewed": 0,
+    "gate1_warnings_resolved": 0,
+    "segments_total": 56,
+    "segments_modified": 22,
+    "modified_seg_ids": [
+      "sn2.20:1.1",
+      "sn2.20:2.2",
+      "sn2.20:2.3",
+      "sn2.20:3.2",
+      "sn2.20:4.4",
+      "sn2.20:5.1",
+      "sn2.20:5.2",
+      "sn2.20:5.3",
+      "sn2.20:5.4",
+      "sn2.20:7.2",
+      "sn2.20:7.3",
+      "sn2.20:8.2",
+      "sn2.20:8.3",
+      "sn2.20:9.2",
+      "sn2.20:10.4",
+      "sn2.20:11.1",
+      "sn2.20:11.2",
+      "sn2.20:11.3",
+      "sn2.20:11.4",
+      "sn2.20:13.1",
+      "sn2.20:13.4",
+      "sn2.20:14.5"
+    ],
+    "final_sha256": "ec5a3c5e76ae1f4d505d3e7b5503cea0721ec2aa1e9d5ac7e282f94f1d31d1d3",
+    "quote_balance": {
+      "double_curly": "4/4 (diff=0, min=0, max=1)",
+      "single_curly": "1/1 (diff=0, min=0, max=1)",
+      "parens": "3/3 (diff=0, min=0, max=1)",
+      "straight_double": 0,
+      "straight_single": 0
+    },
+    "sn2_20_mirror_verified": "16/16 exact match (sn2.20:2.1–5.4 vs sn2.20:8.1–11.4)",
+    "philological_notes_count": 10,
+    "diff_notes_updates_count": 14,
+    "tm_locks_reused": {
+      "anāthapiṇḍika": "Anāthapiṇḍika (sn1.1:1.2, sn2.1:1.2, mn143_b02)",
+      "padakkhiṇaṁ_katvā": "đi vòng quanh giữ phía hữu hướng về Ngài/Ta (sn1.1:3.4, sn2.8:7.2, sn2.8:14.1)",
+      "imaṁ_rattiṁ": "đêm vừa qua (dn32:12.2, sn2_b01)",
+      "tattha": "trong đó (sn1.48:3.4)",
+      "evaṁ_vutte": "Khi nghe nói như vậy (sn1.11:4.1)",
+      "vagga_colophon": "Phẩm thứ hai là Phẩm Anāthapiṇḍika (Anāthapiṇḍikavagga). (mẫu sn1.50:13.5)"
+    },
+    "gate2_passed": true,
+    "gate2_hard_errors": 0,
+    "gate2_warnings": 0
+  },
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "seg_id": "sn2.20:0.3",
+      "affected_segs": ["sn2.20:0.2", "sn2.20:0.3", "sn2.20:13.6"],
+      "severity": "LOW",
+      "category": "proper_noun_policy",
+      "pali_evidence": "Anāthapiṇḍikasutta / Anāthapiṇḍikavaggo dutiyo.",
+      "issue": "Tên riêng 'Anāthapiṇḍika' chưa khóa trong proper_noun_canonical_map (Hiến pháp v1.1.0-LOCKED); R1 nêu cân nhắc giữa 'Anāthapiṇḍika' và 'Cấp Cô Độc' cũng như việc bỏ chú '(Anāthapiṇḍikavagga)' tại 13.6.",
+      "decision": "REJECTED",
+      "rationale": "Giữ thống nhất 'Anāthapiṇḍika' cả 9 chỗ (hợp lệ theo nhánh 2 của Hiến pháp v1.1.0-LOCKED) để đồng bộ khóa TM đã chốt trong sn1.1:1.2, sn2.1:1.2 và thân văn mn143_b02; đồng thời giữ chú '(Anāthapiṇḍikavagga)' ở 13.6 theo đúng mẫu colophon sn1.50:13.5. Không tự sửa Từ điển đã khóa v1.1.0-LOCKED; ghi kiến nghị cập nhật ở philological_notes.",
+      "before": "Kinh Anāthapiṇḍika (Anāthapiṇḍikasutta)",
+      "after": "Kinh Anāthapiṇḍika (Anāthapiṇḍikasutta)"
+    },
+    {
+      "id": "R1-02",
+      "seg_id": "sn2.20:1.1",
+      "affected_segs": ["sn2.20:1.1"],
+      "severity": "LOW",
+      "category": "word_choice",
+      "pali_evidence": "Ekamantaṁ ṭhito kho anāthapiṇḍiko devaputto bhagavato santike imā gāthāyo abhāsi:",
+      "issue": "'ṭhito' là phân từ tĩnh ('đứng một bên', không có 'sang') và 'abhāsi' (aorist của bhāsati) sát nghĩa 'nói lên' hơn 'đọc'.",
+      "decision": "ACCEPTED",
+      "rationale": "Đổi 'Đứng sang một bên' thành 'Đứng một bên' sát phân từ tĩnh ṭhito (khác động từ hữu định aṭṭhāsi ở 7.2) và đổi 'đọc' thành 'nói lên' sát nghĩa bhāsati khi Thiên tử tự thốt ra kệ. Đồng bộ 100% với 7.3 (R1-12).",
+      "before": "Đứng sang một bên, Thiên tử Anāthapiṇḍika đọc những bài kệ này trước mặt Thế Tôn:",
+      "after": "Đứng một bên, Thiên tử Anāthapiṇḍika nói lên những bài kệ này trước mặt Thế Tôn:"
+    },
+    {
+      "id": "R1-03",
+      "seg_id": "sn2.20:2.2",
+      "affected_segs": ["sn2.20:2.2"],
+      "severity": "LOW",
+      "category": "style_verse_register",
+      "pali_evidence": "isisaṅghanisevitaṁ;",
+      "issue": "Bị động 'được ... lui tới' lặp với 'được ... cư trú' ở 2.3; 'isi' có thể hiểu rộng, 'nisevitaṁ' gợi 'thường lui tới'.",
+      "decision": "MODIFIED",
+      "rationale": "Bỏ cấu trúc bị động 'được' bằng 'nơi' và bổ sung sắc thái tần suất 'thường lui tới' cho tiếp đầu ngữ ni- trong nisevitaṁ; tuy nhiên giữ nguyên 'hội chúng các bậc ẩn sĩ' (thay vì 'các bậc hiền thánh') để sát gốc isi và khớp mn143:17.4 / sn1.48:1.2. Đồng bộ 100% với 8.2.",
+      "before": "được hội chúng các bậc ẩn sĩ lui tới;",
+      "after": "nơi hội chúng các bậc ẩn sĩ thường lui tới;"
+    },
+    {
+      "id": "R1-04",
+      "seg_id": "sn2.20:2.3",
+      "affected_segs": ["sn2.20:2.3"],
+      "severity": "LOW",
+      "category": "style_verse_register",
+      "pali_evidence": "Āvutthaṁ dhammarājena,",
+      "issue": "Bị động 'được bậc Pháp Vương cư trú' gượng cú pháp và lặp 'được' với 2.2.",
+      "decision": "MODIFIED",
+      "rationale": "Đổi 'được' thành 'chốn' (khử bị động và tránh lặp từ 'nơi' ở 2.2 và 2.4), nhưng giữ 'cư trú' sát gốc āvutthaṁ (√vas) và khớp mn143:17.5 thay vì nâng thành 'an trụ'. Đồng bộ 100% với 8.3.",
+      "before": "được bậc Pháp Vương cư trú,",
+      "after": "chốn bậc Pháp Vương cư trú,"
+    },
+    {
+      "id": "R1-05",
+      "seg_id": "sn2.20:3.2",
+      "affected_segs": ["sn2.20:3.2"],
+      "severity": "LOW",
+      "category": "nuance_ambiguity",
+      "pali_evidence": "sīlaṁ jīvitamuttamaṁ;",
+      "issue": "'jīvita' sát nghĩa 'đời sống' hơn 'nếp sống' (dễ nghiêng về ājīva/sinh kế); ghi nhận khả năng đọc đồng vị tổng kết ứng với đại từ số ít Etena ở 3.3.",
+      "decision": "ACCEPTED",
+      "rationale": "Chuyển 'nếp sống tối thượng' thành 'đời sống tối thượng' để phân biệt rõ jīvita (√jīv) với ājīva (sinh kế/chánh mạng), đồng thời giữ cấu trúc tiếng Việt trung tính cho phép đọc liệt kê 5 pháp hoặc đồng vị tổng kết (không tự chèn 'chính là' ngoài nguyên bản MS). Đồng bộ 100% với 9.2.",
+      "before": "giới và nếp sống tối thượng;",
+      "after": "giới và đời sống tối thượng;"
+    },
+    {
+      "id": "R1-06",
+      "seg_id": "sn2.20:4.4",
+      "affected_segs": ["sn2.20:4.4"],
+      "severity": "MEDIUM",
+      "category": "semantic_clarity",
+      "pali_evidence": "evaṁ tattha visujjhati.",
+      "issue": "'tattha' là định vị cách hồi chỉ của đại từ tad (chỉ dhammaṁ ở 4.3), không phải địa điểm Kỳ Viên ở khổ kệ 2; dịch 'nơi ấy' dễ gây nhầm.",
+      "decision": "ACCEPTED",
+      "rationale": "Chuyển 'nơi ấy' thành 'trong đó', chuẩn ngữ pháp hồi chỉ Pāli và đồng bộ tuyệt đối với bản duyệt sn1.48:3.4. Đồng bộ 100% với 10.4.",
+      "before": "như vậy sẽ được thanh tịnh nơi ấy.",
+      "after": "như vậy sẽ được thanh tịnh trong đó."
+    },
+    {
+      "id": "R1-07",
+      "seg_id": "sn2.20:5.1",
+      "affected_segs": ["sn2.20:5.1", "sn2.20:5.2"],
+      "severity": "MEDIUM",
+      "category": "sandhi_syntax_ambiguity",
+      "pali_evidence": "Sāriputtova paññāya, / sīlena upasamena ca;",
+      "issue": "Sandhi 'Sāriputtova' có hai cách tách (eva vs iva); dấu chấm phẩy sau 5.2 làm 5.1–5.2 bị treo lơ lửng thiếu vị ngữ trong tiếng Việt.",
+      "decision": "MODIFIED",
+      "rationale": "Giữ lối dịch iva 'Như Xá-lợi-phất' để bảo toàn tính nhất quán liên kinh với sn1.48:4.1 và mn143:17.15 mà không tự chèn động từ ngoài gốc Pāli (ghi chú rõ cách tách eva trong philological_notes); đồng thời bỏ dấu phẩy sau 'Xá-lợi-phất' ở 5.1 và thay dấu ';' ở 5.2 bằng dấu ',' để nối liền mạch kệ 5.1–5.2 sang 5.3–5.4. Đồng bộ 100% với 11.1–11.2.",
+      "before": "Như Xá-lợi-phất, về trí tuệ, / về giới và về sự tịch tịnh;",
+      "after": "Như Xá-lợi-phất về trí tuệ, / về giới và về sự tịch tịnh,"
+    },
+    {
+      "id": "R1-08",
+      "seg_id": "sn2.20:5.3",
+      "affected_segs": ["sn2.20:5.3"],
+      "severity": "LOW",
+      "category": "style_verse_register",
+      "pali_evidence": "Yopi pāraṅgato bhikkhu,",
+      "issue": "Cụm 'ngay cả vị Tỷ-kheo nào' hơi nặng do từ 'nào' tách khỏi vế hô ứng.",
+      "decision": "ACCEPTED",
+      "rationale": "Chỉnh thành 'dù là vị Tỷ-kheo đã sang đến bờ bên kia,' gọn mạch thơ, giữ đủ sắc thái yo pi và pāraṅgato. Đồng bộ 100% với 11.3.",
+      "before": "ngay cả vị Tỷ-kheo nào đã sang đến bờ bên kia,",
+      "after": "dù là vị Tỷ-kheo đã sang đến bờ bên kia,"
+    },
+    {
+      "id": "R1-09",
+      "seg_id": "sn2.20:5.4",
+      "affected_segs": ["sn2.20:5.4"],
+      "severity": "LOW",
+      "category": "style_verse_register",
+      "pali_evidence": "etāvaparamo siyā”ti.",
+      "issue": "Từ 'tối đa' mang sắc thái kỹ thuật/hành chính, hơi lệch âm hưởng trang nghiêm của bài kệ.",
+      "decision": "ACCEPTED",
+      "rationale": "Đổi 'tối đa' thành 'cao nhất' sát nghĩa paramo ('tột bậc/cao nhất') và hòa hợp với từ vựng kệ (tối thượng, hữu tử, tịch tịnh). Đồng bộ 100% với 11.4.",
+      "before": "tối đa cũng chỉ đến chừng ấy.”",
+      "after": "cao nhất cũng chỉ đến chừng ấy.”"
+    },
+    {
+      "id": "R1-10",
+      "seg_id": "sn2.20:6.2",
+      "affected_segs": ["sn2.20:6.2"],
+      "severity": "LOW",
+      "category": "style_prose",
+      "pali_evidence": "Idaṁ vatvā bhagavantaṁ abhivādetvā padakkhiṇaṁ katvā tatthevantaradhāyi.",
+      "issue": "R1 đề xuất đổi cụm 'đi vòng quanh giữ phía hữu hướng về Ngài' thành 'đi vòng quanh Ngài, giữ phía phải hướng về Ngài'.",
+      "decision": "REJECTED",
+      "rationale": "Bảo toàn công thức TM đã khóa toàn SN cho padakkhiṇaṁ katvā ('đi vòng quanh giữ phía hữu hướng về Ngài') tại sn1.1:3.4, sn2.1:3.3 và sn2.8:7.2; phương án gợi ý còn lặp từ 'Ngài' hai lần sát nhau và làm mất sắc thái trang trọng 'phía hữu'.",
+      "before": "Sau khi nói điều ấy, vị ấy đảnh lễ Thế Tôn, đi vòng quanh giữ phía hữu hướng về Ngài, rồi biến mất ngay tại đó.",
+      "after": "Sau khi nói điều ấy, vị ấy đảnh lễ Thế Tôn, đi vòng quanh giữ phía hữu hướng về Ngài, rồi biến mất ngay tại đó."
+    },
+    {
+      "id": "R1-11",
+      "seg_id": "sn2.20:7.2",
+      "affected_segs": ["sn2.20:7.2"],
+      "severity": "MEDIUM",
+      "category": "temporal_sense",
+      "pali_evidence": "“imaṁ, bhikkhave, rattiṁ aññataro devaputto",
+      "issue": "'đêm nay' sau 7.1 ('Rồi khi đêm ấy đã qua') lệch trục thời gian sang tối sắp tới; ngữ cảnh chỉ đêm vừa trôi qua.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đổi 'đêm nay' thành 'đêm vừa qua', đúng trục thời gian hồi cứu và khớp tuyệt đối khóa TM dn32:12.2 (tái dùng trong sn2_b01).",
+      "before": "“Này các Tỷ-kheo, đêm nay, khi đêm đã về khuya, có một vị Thiên tử với dung sắc thù thắng, chiếu sáng toàn bộ Kỳ Viên, đi đến chỗ Ta; sau khi đến, đảnh lễ Ta rồi đứng sang một bên.",
+      "after": "“Này các Tỷ-kheo, đêm vừa qua, khi đêm đã về khuya, có một vị Thiên tử với dung sắc thù thắng, chiếu sáng toàn bộ Kỳ Viên, đi đến chỗ Ta; sau khi đến, đảnh lễ Ta rồi đứng sang một bên."
+    },
+    {
+      "id": "R1-12",
+      "seg_id": "sn2.20:7.3",
+      "affected_segs": ["sn2.20:7.3"],
+      "severity": "LOW",
+      "category": "word_choice",
+      "pali_evidence": "Ekamantaṁ ṭhito kho, bhikkhave, so devaputto mama santike imā gāthāyo abhāsi:",
+      "issue": "Đối xứng với 1.1: 'ṭhito' tĩnh ('Đứng một bên') và 'abhāsi' sát nghĩa 'nói lên' hơn 'đọc'.",
+      "decision": "ACCEPTED",
+      "rationale": "Đồng bộ hoàn toàn với R1-02 (1.1); tách sắc thái tĩnh của ṭhito ở 7.3 với động từ hữu định aṭṭhāsi ('đứng sang một bên') ở 7.2.",
+      "before": "Đứng sang một bên, này các Tỷ-kheo, vị Thiên tử ấy đọc những bài kệ này trước mặt Ta:",
+      "after": "Đứng một bên, này các Tỷ-kheo, vị Thiên tử ấy nói lên những bài kệ này trước mặt Ta:"
+    },
+    {
+      "id": "R1-13",
+      "seg_id": "sn2.20:8.2",
+      "affected_segs": ["sn2.20:8.2"],
+      "severity": "LOW",
+      "category": "symmetry_verse_register",
+      "pali_evidence": "isisaṅghanisevitaṁ;",
+      "issue": "Đối xứng hoàn toàn với 2.2 (R1-03).",
+      "decision": "MODIFIED",
+      "rationale": "Đồng bộ từng ký tự với phương án chốt tại sn2.20:2.2 (R1-03).",
+      "before": "được hội chúng các bậc ẩn sĩ lui tới;",
+      "after": "nơi hội chúng các bậc ẩn sĩ thường lui tới;"
+    },
+    {
+      "id": "R1-14",
+      "seg_id": "sn2.20:8.3",
+      "affected_segs": ["sn2.20:8.3"],
+      "severity": "LOW",
+      "category": "symmetry_verse_register",
+      "pali_evidence": "Āvutthaṁ dhammarājena,",
+      "issue": "Đối xứng hoàn toàn với 2.3 (R1-04).",
+      "decision": "MODIFIED",
+      "rationale": "Đồng bộ từng ký tự với phương án chốt tại sn2.20:2.3 (R1-04).",
+      "before": "được bậc Pháp Vương cư trú,",
+      "after": "chốn bậc Pháp Vương cư trú,"
+    },
+    {
+      "id": "R1-15",
+      "seg_id": "sn2.20:9.2",
+      "affected_segs": ["sn2.20:9.2"],
+      "severity": "LOW",
+      "category": "symmetry_nuance_ambiguity",
+      "pali_evidence": "sīlaṁ jīvitamuttamaṁ;",
+      "issue": "Đối xứng hoàn toàn với 3.2 (R1-05).",
+      "decision": "ACCEPTED",
+      "rationale": "Đồng bộ từng ký tự với phương án chốt tại sn2.20:3.2 (R1-05).",
+      "before": "giới và nếp sống tối thượng;",
+      "after": "giới và đời sống tối thượng;"
+    },
+    {
+      "id": "R1-16",
+      "seg_id": "sn2.20:10.4",
+      "affected_segs": ["sn2.20:10.4"],
+      "severity": "MEDIUM",
+      "category": "symmetry_semantic_clarity",
+      "pali_evidence": "evaṁ tattha visujjhati.",
+      "issue": "Đối xứng hoàn toàn với 4.4 (R1-06): 'tattha' hồi chỉ dhammaṁ ở 10.3.",
+      "decision": "ACCEPTED",
+      "rationale": "Đồng bộ từng ký tự với phương án chốt tại sn2.20:4.4 (R1-06) và sn1.48:3.4.",
+      "before": "như vậy sẽ được thanh tịnh nơi ấy.",
+      "after": "như vậy sẽ được thanh tịnh trong đó."
+    },
+    {
+      "id": "R1-17",
+      "seg_id": "sn2.20:11.1",
+      "affected_segs": ["sn2.20:11.1", "sn2.20:11.2"],
+      "severity": "MEDIUM",
+      "category": "symmetry_sandhi_syntax",
+      "pali_evidence": "Sāriputtova paññāya, / sīlena upasamena ca;",
+      "issue": "Đối xứng hoàn toàn với 5.1–5.2 (R1-07).",
+      "decision": "MODIFIED",
+      "rationale": "Đồng bộ từng ký tự với phương án chốt tại sn2.20:5.1–5.2 (R1-07).",
+      "before": "Như Xá-lợi-phất, về trí tuệ, / về giới và về sự tịch tịnh;",
+      "after": "Như Xá-lợi-phất về trí tuệ, / về giới và về sự tịch tịnh,"
+    },
+    {
+      "id": "R1-18",
+      "seg_id": "sn2.20:11.3",
+      "affected_segs": ["sn2.20:11.3"],
+      "severity": "LOW",
+      "category": "symmetry_verse_register",
+      "pali_evidence": "Yopi pāraṅgato bhikkhu,",
+      "issue": "Đối xứng hoàn toàn với 5.3 (R1-08).",
+      "decision": "ACCEPTED",
+      "rationale": "Đồng bộ từng ký tự với phương án chốt tại sn2.20:5.3 (R1-08).",
+      "before": "ngay cả vị Tỷ-kheo nào đã sang đến bờ bên kia,",
+      "after": "dù là vị Tỷ-kheo đã sang đến bờ bên kia,"
+    },
+    {
+      "id": "R1-19",
+      "seg_id": "sn2.20:11.4",
+      "affected_segs": ["sn2.20:11.4"],
+      "severity": "LOW",
+      "category": "symmetry_verse_register",
+      "pali_evidence": "etāvaparamo siyā’ti.",
+      "issue": "Đối xứng hoàn toàn với 5.4 (R1-09), giữ dấu ngoặc đơn đóng ’.",
+      "decision": "ACCEPTED",
+      "rationale": "Đồng bộ từng ký tự với phương án chốt tại sn2.20:5.4 (R1-09), bảo toàn ngoặc đơn đóng ’ cho trích dẫn lồng.",
+      "before": "tối đa cũng chỉ đến chừng ấy.’",
+      "after": "cao nhất cũng chỉ đến chừng ấy.’"
+    },
+    {
+      "id": "R1-20",
+      "seg_id": "sn2.20:12.2",
+      "affected_segs": ["sn2.20:12.2"],
+      "severity": "LOW",
+      "category": "symmetry_style_prose",
+      "pali_evidence": "Idaṁ vatvā maṁ abhivādetvā padakkhiṇaṁ katvā tatthevantaradhāyī”ti.",
+      "issue": "Đối xứng hoàn toàn với 6.2 (R1-10).",
+      "decision": "REJECTED",
+      "rationale": "Bảo toàn công thức TM đã khóa toàn SN cho padakkhiṇaṁ katvā ('đi vòng quanh giữ phía hữu hướng về Ta') tại sn1.1:3.4 và sn2.8:14.1, đồng thời giữ đại từ 'Ta' và ngoặc kép đóng ”.",
+      "before": "Sau khi nói điều ấy, vị ấy đảnh lễ Ta, đi vòng quanh giữ phía hữu hướng về Ta, rồi biến mất ngay tại đó.”",
+      "after": "Sau khi nói điều ấy, vị ấy đảnh lễ Ta, đi vòng quanh giữ phía hữu hướng về Ta, rồi biến mất ngay tại đó.”"
+    },
+    {
+      "id": "R1-21",
+      "seg_id": "sn2.20:13.1",
+      "affected_segs": ["sn2.20:13.1"],
+      "severity": "LOW",
+      "category": "style_prose",
+      "pali_evidence": "Evaṁ vutte, āyasmā ānando bhagavantaṁ etadavoca:",
+      "issue": "'Khi được nói như vậy' dễ gợi hiểu nhầm Tôn giả Ānanda bị gọi nói riêng; thực tế Thế Tôn nói với chung các Tỷ-kheo.",
+      "decision": "ACCEPTED",
+      "rationale": "Chỉnh thành 'Khi nghe nói như vậy,' tự nhiên hơn với sở cách tuyệt đối Evaṁ vutte, phản ánh đúng đối tượng nghe chung và khớp bản duyệt sn1.11:4.1.",
+      "before": "Khi được nói như vậy, Tôn giả Ānanda bạch Thế Tôn:",
+      "after": "Khi nghe nói như vậy, Tôn giả Ānanda bạch Thế Tôn:"
+    },
+    {
+      "id": "R1-22",
+      "seg_id": "sn2.20:13.4",
+      "affected_segs": ["sn2.20:13.4"],
+      "severity": "LOW",
+      "category": "word_order_style",
+      "pali_evidence": "“Sādhu sādhu, ānanda, yāvatakaṁ kho, ānanda, takkāya pattabbaṁ anuppattaṁ taṁ tayā.",
+      "issue": "Hai hô ngữ 'này Ānanda; này Ānanda,' đứng sát nhau và cụm tương quan yāvatakaṁ ... taṁ chưa mượt.",
+      "decision": "MODIFIED",
+      "rationale": "Tách hai hô ngữ 'này Ānanda' đúng vị trí nguyên bản MS (dấu chấm điềm đạm sau câu khen khớp mn143:20.4, không dùng dấu '!'), đồng thời giữ nguyên danh từ số ít 'điều' và cặp tương quan 'đến chừng nào ... đến chừng ấy' khớp mn143:20.5 thay vì đổi sang số nhiều 'Những gì ... mức nào'.",
+      "before": "“Lành thay, lành thay, này Ānanda; này Ānanda, điều có thể đạt được bằng sự suy luận đến chừng nào, ông đã đạt đến chừng ấy.",
+      "after": "“Lành thay, lành thay, này Ānanda. Điều có thể đạt được bằng sự suy luận đến chừng nào, này Ānanda, ông đã đạt đến chừng ấy."
+    },
+    {
+      "id": "R1-23",
+      "seg_id": "sn2.20:14.5",
+      "affected_segs": ["sn2.20:14.5"],
+      "severity": "LOW",
+      "category": "style_verse_register",
+      "pali_evidence": "Uttaro navamo vutto,",
+      "issue": "Cụm bị động 'được nói là' hơi cứng trong kệ tóm tắt uddāna.",
+      "decision": "ACCEPTED",
+      "rationale": "Chỉnh thành 'thứ chín được nêu là Uttara,' trôi chảy và sát nghĩa phân từ vutto (√vac) trong văn phong kệ tóm tắt.",
+      "before": "thứ chín được nói là Uttara,",
+      "after": "thứ chín được nêu là Uttara,"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "sn2.20:0.1-0.3, 13.6",
+      "topic": "Quy chuẩn tên riêng Anāthapiṇḍika và colophon kết Phẩm 2",
+      "note": "Bác bỏ R1-01 để giữ 'Anāthapiṇḍika' nhất quán ở cả 9 vị trí (0.2, 0.3, 1.1, 6.1, 13.2, 13.3, 13.5, 13.6, 14.6), đồng bộ khóa TM sn1.1:1.2, sn2.1:1.2 và thân văn mn143_b02. Colophon 13.6 giữ mẫu sn1.50:13.5 kèm '(Anāthapiṇḍikavagga)'. Kiến nghị Ban biên tập chốt mục 'Anāthapiṇḍika' vào proper_noun_canonical_map ở đợt nâng cấp Từ điển tiếp theo."
+    },
+    {
+      "seg_id": "sn2.20:1.1, 7.3",
+      "topic": "Phân biệt ṭhito / aṭṭhāsi và số nhiều imā gāthāyo abhāsi",
+      "note": "Chốt 'Đứng một bên ... nói lên những bài kệ này' cho 1.1 và 7.3 (ṭhito = phân từ tĩnh, abhāsi = nói lên/xướng lên, khác aṭṭhāsi ở 7.2 là động từ hữu định 'đứng sang một bên'), đồng thời khôi phục số nhiều 'những bài kệ này' (sửa lỗi số ít và lỗi OCR 'bài lệ này' của HTMC)."
+    },
+    {
+      "seg_id": "sn2.20:2.2-2.3, 8.2-8.3",
+      "topic": "Khử cú pháp bị động trong isisaṅghanisevitaṁ và āvutthaṁ dhammarājena",
+      "note": "Thay 'được ... được ...' bằng 'nơi hội chúng các bậc ẩn sĩ thường lui tới; / chốn bậc Pháp Vương cư trú,'. Giữ 'các bậc ẩn sĩ' (isi) theo mn143:17.4 và sn1.48:1.2, làm rõ sắc thái thường xuyên của ni-sevati và giữ 'cư trú' sát gốc āvutthaṁ (√vas)."
+    },
+    {
+      "seg_id": "sn2.20:3.2, 9.2",
+      "topic": "Phân biệt jīvita với ājīva và tính lưỡng nghĩa của Etena",
+      "note": "Đổi 'nếp sống tối thượng' thành 'đời sống tối thượng' để phản ánh đúng gốc jīvita (√jīv), tránh nhầm với ājīva (sinh kế/chánh mạng). Vì vế này không có tiểu từ 'ca', cấu trúc tiếng Việt 'giới và đời sống tối thượng;' vẫn bảo toàn khả năng đọc cả liệt kê 5 pháp lẫn đồng vị tổng kết ứng với đại từ số ít Etena ở 3.3/9.3."
+    },
+    {
+      "seg_id": "sn2.20:4.4, 10.4",
+      "topic": "Định vị cách hồi chỉ tattha",
+      "note": "'tattha' quy chiếu về 'dhammaṁ' (Pháp ở 4.3/10.3) chứ không quay về địa danh Kỳ Viên ở khổ kệ 2/8. Đổi 'nơi ấy' thành 'trong đó' theo đúng bản duyệt sn1.48:3.4."
+    },
+    {
+      "seg_id": "sn2.20:5.1-5.4, 11.1-11.4",
+      "topic": "Sandhi Sāriputtova, nối mạch kệ và nâng sắc thái pāraṅgato / etāvaparamo",
+      "note": "Tổ hợp 'Sāriputtova' có hai cách tách hợp lệ: 'Sāriputto + eva' (nhấn mạnh: 'Chính Xá-lợi-phất') hoặc 'Sāriputto + iva' (so sánh: 'Như Xá-lợi-phất'). T2 giữ 'Như Xá-lợi-phất' để đồng bộ liên kinh sn1.48:4.1 và mn143:17.15 mà không chèn động từ ngoài nguyên bản MS, đồng thời bỏ dấu phẩy ở 5.1/11.1 và thay dấu ';' ở 5.2/11.2 bằng ',' để gỡ câu treo. Đổi 'ngay cả vị Tỷ-kheo nào' thành 'dù là vị Tỷ-kheo' và 'tối đa' thành 'cao nhất', bảo toàn 16/16 dòng đối xứng giữa 2.1–5.4 và 8.1–11.4."
+    },
+    {
+      "seg_id": "sn2.20:6.2, 12.2",
+      "topic": "Khóa công thức padakkhiṇaṁ katvā và dị biệt với MN 143",
+      "note": "Giữ nguyên công thức 'đi vòng quanh giữ phía hữu hướng về Ngài/Ta, rồi biến mất ngay tại đó' theo khóa TM sn1.1:3.4, sn2.1:3.3, sn2.8:7.2 và sn2.8:14.1. Khác với mn143:18.2–18.4 và 19.21, nguyên bản Pāli MS của SN 2.20 không có câu 'Samanuñño satthā ahosi' / 'Samanuñño me satthā’ti nên bản dịch giữ trung thành 1–1 theo MS."
+    },
+    {
+      "seg_id": "sn2.20:7.2",
+      "topic": "Trục thời gian hồi cứu của imaṁ rattiṁ",
+      "note": "Đặt sau 'tassā rattiyā accayena' (7.1: đêm ấy đã qua), cụm 'imaṁ rattiṁ' chỉ đêm vừa kết thúc sáng hôm đó. Hiệu đính 'đêm nay' thành 'đêm vừa qua', khớp khóa TM dn32:12.2."
+    },
+    {
+      "seg_id": "sn2.20:13.1-13.5",
+      "topic": "Sở cách tuyệt đối Evaṁ vutte, đính chính câu hỏi HTMC và tương quan yāvatakaṁ ... taṁ",
+      "note": "Đổi 'Khi được nói như vậy' thành 'Khi nghe nói như vậy' theo sn1.11:4.1 vì Thế Tôn đang thuyết chung cho chúng Tỷ-kheo. Bảo toàn việc đính chính hai câu hỏi sai của HTMC ở 13.2–13.3 (ghi nhận 13.3 không có 'bhante' khác mn143:20.3); tại 13.4 tách hai hô ngữ 'này Ānanda' bằng dấu chấm điềm đạm và giữ cấu trúc tương quan đơn 'đến chừng nào ... đến chừng ấy' khớp mn143:20.5; tại 13.5 giữ tiểu từ nhấn mạnh 'hi' ('quả thật chính là')."
+    },
+    {
+      "seg_id": "sn2.20:14.0-14.6",
+      "topic": "Kệ tóm tắt Tassuddānaṁ cuối Phẩm 2 và miễn trừ đồng âm Kakudha",
+      "note": "Khôi phục đầy đủ kệ tóm tắt 10 kinh sn2.11–2.20 (không có ở EN Sujato và HTMC), giữ nguyên dấu phụ MS cho cả 10 Thiên tử; tinh chỉnh vutto (phân từ √vac) thành 'được nêu là' tại 14.5. Xác nhận tên Thiên tử 'Kakudha' (14.4, giống đực kakudhena ca) không bị bắt lỗi nhầm với sông Kakudhā (DN 16, giống cái) nhờ ngoại lệ đồng âm đã cài tại audit_gate.py:2245."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "sn2.20:1.1",
+      "t1_rendering": "Đứng sang một bên, Thiên tử Anāthapiṇḍika đọc những bài kệ này trước mặt Thế Tôn:",
+      "final_rendering": "Đứng một bên, Thiên tử Anāthapiṇḍika nói lên những bài kệ này trước mặt Thế Tôn:",
+      "reason": "R1-02 (ACCEPTED): chuẩn hóa ṭhito (tĩnh) và abhāsi (nói lên)."
+    },
+    {
+      "seg_id": "sn2.20:2.2",
+      "t1_rendering": "được hội chúng các bậc ẩn sĩ lui tới;",
+      "final_rendering": "nơi hội chúng các bậc ẩn sĩ thường lui tới;",
+      "reason": "R1-03 (MODIFIED): bỏ bị động 'được', giữ 'các bậc ẩn sĩ' theo mn143:17.4, làm rõ ni-sevati."
+    },
+    {
+      "seg_id": "sn2.20:2.3",
+      "t1_rendering": "được bậc Pháp Vương cư trú,",
+      "final_rendering": "chốn bậc Pháp Vương cư trú,",
+      "reason": "R1-04 (MODIFIED): bỏ bị động 'được', tránh lặp 'nơi', giữ 'cư trú' theo mn143:17.5."
+    },
+    {
+      "seg_id": "sn2.20:3.2",
+      "t1_rendering": "giới và nếp sống tối thượng;",
+      "final_rendering": "giới và đời sống tối thượng;",
+      "reason": "R1-05 (ACCEPTED): jīvita = 'đời sống', phân biệt với ājīva."
+    },
+    {
+      "seg_id": "sn2.20:4.4",
+      "t1_rendering": "như vậy sẽ được thanh tịnh nơi ấy.",
+      "final_rendering": "như vậy sẽ được thanh tịnh trong đó.",
+      "reason": "R1-06 (ACCEPTED): tattha hồi chỉ dhammaṁ, đồng bộ sn1.48:3.4."
+    },
+    {
+      "seg_id": "sn2.20:5.1-5.2",
+      "t1_rendering": "Như Xá-lợi-phất, về trí tuệ, / về giới và về sự tịch tịnh;",
+      "final_rendering": "Như Xá-lợi-phất về trí tuệ, / về giới và về sự tịch tịnh,",
+      "reason": "R1-07 (MODIFIED): giữ iva theo sn1.48:4.1/mn143:17.15, gỡ dấu phẩy và đổi ';' thành ','."
+    },
+    {
+      "seg_id": "sn2.20:5.3",
+      "t1_rendering": "ngay cả vị Tỷ-kheo nào đã sang đến bờ bên kia,",
+      "final_rendering": "dù là vị Tỷ-kheo đã sang đến bờ bên kia,",
+      "reason": "R1-08 (ACCEPTED): gọn mạch thơ, bỏ 'nào' tách hô ứng."
+    },
+    {
+      "seg_id": "sn2.20:5.4",
+      "t1_rendering": "tối đa cũng chỉ đến chừng ấy.”",
+      "final_rendering": "cao nhất cũng chỉ đến chừng ấy.”",
+      "reason": "R1-09 (ACCEPTED): đổi 'tối đa' thành 'cao nhất' hợp âm hưởng kệ."
+    },
+    {
+      "seg_id": "sn2.20:7.2",
+      "t1_rendering": "“Này các Tỷ-kheo, đêm nay, khi đêm đã về khuya, có một vị Thiên tử với dung sắc thù thắng, chiếu sáng toàn bộ Kỳ Viên, đi đến chỗ Ta; sau khi đến, đảnh lễ Ta rồi đứng sang một bên.",
+      "final_rendering": "“Này các Tỷ-kheo, đêm vừa qua, khi đêm đã về khuya, có một vị Thiên tử với dung sắc thù thắng, chiếu sáng toàn bộ Kỳ Viên, đi đến chỗ Ta; sau khi đến, đảnh lễ Ta rồi đứng sang một bên.",
+      "reason": "R1-11 (ACCEPTED): imaṁ rattiṁ hồi cứu sau 7.1, khớp TM dn32:12.2."
+    },
+    {
+      "seg_id": "sn2.20:7.3",
+      "t1_rendering": "Đứng sang một bên, này các Tỷ-kheo, vị Thiên tử ấy đọc những bài kệ này trước mặt Ta:",
+      "final_rendering": "Đứng một bên, này các Tỷ-kheo, vị Thiên tử ấy nói lên những bài kệ này trước mặt Ta:",
+      "reason": "R1-12 (ACCEPTED): đồng bộ 1.1 (ṭhito / abhāsi)."
+    },
+    {
+      "seg_id": "sn2.20:8.2-8.3, 9.2, 10.4, 11.1-11.4",
+      "t1_rendering": "được ... / nếp sống / nơi ấy / Như Xá-lợi-phất, ...; / ngay cả vị Tỷ-kheo nào / tối đa ...",
+      "final_rendering": "nơi ... thường lui tới; / chốn ... cư trú, / đời sống / trong đó / Như Xá-lợi-phất ... , / dù là vị Tỷ-kheo / cao nhất ...",
+      "reason": "R1-13 đến R1-19: đồng bộ đối xứng tuyệt đối 16/16 dòng với 2.1–5.4 (giữ ngoặc đơn đóng ’ tại 11.4)."
+    },
+    {
+      "seg_id": "sn2.20:13.1",
+      "t1_rendering": "Khi được nói như vậy, Tôn giả Ānanda bạch Thế Tôn:",
+      "final_rendering": "Khi nghe nói như vậy, Tôn giả Ānanda bạch Thế Tôn:",
+      "reason": "R1-21 (ACCEPTED): Evaṁ vutte tự nhiên, đồng bộ sn1.11:4.1."
+    },
+    {
+      "seg_id": "sn2.20:13.4",
+      "t1_rendering": "“Lành thay, lành thay, này Ānanda; này Ānanda, điều có thể đạt được bằng sự suy luận đến chừng nào, ông đã đạt đến chừng ấy.",
+      "final_rendering": "“Lành thay, lành thay, này Ānanda. Điều có thể đạt được bằng sự suy luận đến chừng nào, này Ānanda, ông đã đạt đến chừng ấy.",
+      "reason": "R1-22 (MODIFIED): tách hai hô ngữ 'này Ānanda' bằng dấu chấm điềm đạm, giữ cấu trúc đơn 'đến chừng nào ... đến chừng ấy' khớp mn143:20.4–20.5."
+    },
+    {
+      "seg_id": "sn2.20:14.5",
+      "t1_rendering": "thứ chín được nói là Uttara,",
+      "final_rendering": "thứ chín được nêu là Uttara,",
+      "reason": "R1-23 (ACCEPTED): làm mượt văn phong kệ tóm tắt uddāna cho vutto."
+    }
+  ]
+}

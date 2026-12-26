@@ -1,0 +1,415 @@
+{
+  "batch_id": "mn86_b01",
+  "phase": "phase3_09",
+  "sha256_final": "50ea5dd46e99320ca950772550e9fb8d1067a42ce0873ed5f9a2a5374795505e",
+  "final_sha256": "50ea5dd46e99320ca950772550e9fb8d1067a42ce0873ed5f9a2a5374795505e",
+  "summary": {
+    "total_findings": 13,
+    "accepted": 10,
+    "modified": 2,
+    "rejected": 1,
+    "gate1_warnings": 0,
+    "gate2_hard_errors": 0,
+    "gate2_warnings": 0,
+    "philological_notes_count": 9,
+    "segments_total": 101,
+    "segments_modified": 31,
+    "modified_segment_ids": [
+      "mn86:2.1",
+      "mn86:2.2",
+      "mn86:3.2",
+      "mn86:3.3",
+      "mn86:3.6",
+      "mn86:3.7",
+      "mn86:3.9",
+      "mn86:3.10",
+      "mn86:3.14",
+      "mn86:3.16",
+      "mn86:3.17",
+      "mn86:4.2",
+      "mn86:4.5",
+      "mn86:4.7",
+      "mn86:5.1",
+      "mn86:5.2",
+      "mn86:5.3",
+      "mn86:5.5",
+      "mn86:5.10",
+      "mn86:5.11",
+      "mn86:6.1",
+      "mn86:6.10",
+      "mn86:6.11",
+      "mn86:6.14",
+      "mn86:6.16",
+      "mn86:6.18",
+      "mn86:8.2",
+      "mn86:8.3",
+      "mn86:8.5",
+      "mn86:10.2",
+      "mn86:10.3"
+    ],
+    "mandatory_tm_sync_segments": [],
+    "quote_balance": {
+      "double_curly": "23/23",
+      "single_curly": "2/2",
+      "parens": "0/0",
+      "dq_diff": 0,
+      "dq_min_depth": 0,
+      "dq_max_depth": 1,
+      "dq_end_depth": 0,
+      "sq_diff": 0,
+      "sq_min_depth": 0,
+      "sq_max_depth": 1,
+      "sq_end_depth": 0,
+      "paren_diff": 0,
+      "paren_min_depth": 0,
+      "paren_max_depth": 0,
+      "paren_end_depth": 0,
+      "straight_quotes": 0,
+      "guillemets": 0,
+      "double_sq_closing": 0,
+      "nesting_errors": 0,
+      "em_dash_vi": 0,
+      "em_dash_pali": 1,
+      "ascii_ellipsis": 0,
+      "u00d0": 0,
+      "non_nfc": 0,
+      "hidden_chars": 0,
+      "double_spaces": 0,
+      "bad_dialect": 0,
+      "html": 0,
+      "square_brackets": 0,
+      "ai_cliches": 0
+    }
+  },
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "finding_id": "R1-01",
+      "seg_id": "mn86:5.2",
+      "source": "R1",
+      "severity": "B",
+      "category": "terminology_constitution",
+      "issue": "Từ 'tác ý' trong 00_TU_DIEN_THUAT_NGU_CHUAN.json (mục sammamanasikara, strict_audit=true) được khóa riêng cho phạm trù manasikāra / manasi-karoti. Gốc Pāli ở đây là iddhābhisaṅkhāraṁ abhisaṅkhāsi (tạo tác/thực hiện một thần thông hành), không phải manasikāra; dùng 'thần thông tác ý' dễ gây lẫn thuật ngữ giữa abhisaṅkhāra và manasikāra.",
+      "pali_evidence": "tathārūpaṁ iddhābhisaṅkhāraṁ abhisaṅkhāsi",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận hoàn toàn chẩn đoán lỗi hạng B: từ khóa 'tác ý' trong Hiến pháp v1.1.0-LOCKED (mục sammamanasikara, strict_audit=true) được dành riêng cho manasikāra / manasi-karoti nên phải loại bỏ khỏi cụm dịch iddhābhisaṅkhāraṁ abhisaṅkhāsi. Tinh chỉnh phương án gợi ý của R1 thành 'tác tạo một thần thông hành như vậy' để bảo toàn đồng thời tính từ tương ứng tathārūpaṁ ('như vậy') và cặp đồng căn abhisaṅkhāraṁ abhisaṅkhāsi ('tác tạo ... thần thông hành'), tránh hàm ý biến hóa hình tướng và tương thông với lối dịch 'tác tạo' ở mn49:26.8; đồng bộ 'tên cướp' theo R1-02.",
+      "before": "Rồi Thế Tôn vận dụng thần thông tác ý đến mức dù Thế Tôn chỉ bước đi bình thường, tướng cướp Aṅgulimāla dốc hết sức đuổi theo cũng không thể bắt kịp.",
+      "after": "Rồi Thế Tôn tác tạo một thần thông hành như vậy đến mức dù Thế Tôn chỉ bước đi bình thường, tên cướp Aṅgulimāla dốc hết sức đuổi theo cũng không thể bắt kịp."
+    },
+    {
+      "id": "R1-02",
+      "finding_id": "R1-02",
+      "seg_id": "mn86:2.1",
+      "source": "R1",
+      "severity": "C",
+      "category": "literalness_nuance",
+      "issue": "Danh từ số ít coro nghĩa gốc là tên cướp/kẻ cướp (trong kinh Aṅgulimāla hành động đơn độc, không có băng nhóm); 'tướng cướp' là cách dịch quen thuộc nhưng hơi gợi sắc thái thủ lĩnh băng cướp. Ngoài ra pahata đi sau hata mang nghĩa chém/đả thương nhiều hơn 'đánh đập'.",
+      "pali_evidence": "coro aṅgulimālo nāma ... hatapahate niviṭṭho",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Đổi 'tướng cướp' sang 'tên cướp' bám sát danh từ số ít coro (kẻ cướp đơn độc), khớp 100% với mn86:18.39 trong phần hai của cùng bài kinh ('Thuở trước ta vốn là tên cướp'), khớp mn84:8.3, 8.11 và cách dịch HTMC. Đồng thời đổi 'chuyên việc giết chóc và đánh đập' thành 'chuyên việc giết chóc, đả thương' để sát sắc thái hatapahate niviṭṭho trên cả 5 đoạn định hình (2.1, 3.6, 3.14, 8.2, 10.2) và đồng bộ 'tên cướp' trên toàn bộ 17 đoạn xuất hiện trong lô.",
+      "before": "Lúc bấy giờ, trong vương quốc của vua Pasenadi xứ Kiều-tát-la có một tướng cướp tên là Aṅgulimāla, hung bạo, tay vấy máu, chuyên việc giết chóc và đánh đập, không có lòng thương xót đối với các sinh vật.",
+      "after": "Lúc bấy giờ, trong vương quốc của vua Pasenadi xứ Kiều-tát-la có một tên cướp tên là Aṅgulimāla, hung bạo, tay vấy máu, chuyên việc giết chóc, đả thương, không có lòng thương xót đối với các sinh vật.",
+      "co_synced_segments": [
+        "mn86:3.2",
+        "mn86:3.3",
+        "mn86:3.6",
+        "mn86:3.10",
+        "mn86:3.14",
+        "mn86:3.17",
+        "mn86:4.2",
+        "mn86:5.1",
+        "mn86:5.2",
+        "mn86:5.3",
+        "mn86:5.10",
+        "mn86:6.1",
+        "mn86:6.14",
+        "mn86:6.16",
+        "mn86:8.2",
+        "mn86:10.2"
+      ]
+    },
+    {
+      "id": "R1-03",
+      "finding_id": "R1-03",
+      "seg_id": "mn86:2.2",
+      "source": "R1",
+      "severity": "C",
+      "category": "omission_particle",
+      "issue": "Tiểu từ nhấn mạnh -pi (= api: ngay cả, đến cả) ở cả ba vế chưa được thể hiện rõ; quá khứ phân từ bị động katā (bị làm cho/biến thành) được làm nhẹ thành 'trở thành'.",
+      "pali_evidence": "Tena gāmāpi agāmā katā, nigamāpi anigamā katā, janapadāpi ajanapadā katā.",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận nhận xét thiếu tiểu từ nhấn mạnh -pi và làm nhẹ phân từ bị động katā; tinh chỉnh gợi ý của R1 để khôi phục rõ cả hai yếu tố bằng cụm 'cả ... cũng bị biến thành không còn là ...' đồng bộ cả 5 đoạn lặp (mn86:2.2, 3.7, 3.14, 8.3, 10.3).",
+      "before": "Bởi hắn, các làng trở thành không còn là làng, các thị trấn trở thành không còn là thị trấn, các xứ sở trở thành không còn là xứ sở.",
+      "after": "Bởi hắn, cả các làng cũng bị biến thành không còn là làng, cả các thị trấn cũng bị biến thành không còn là thị trấn, cả các xứ sở cũng bị biến thành không còn là xứ sở.",
+      "co_synced_segments": [
+        "mn86:3.7",
+        "mn86:3.14",
+        "mn86:8.3",
+        "mn86:10.3"
+      ]
+    },
+    {
+      "id": "R1-04",
+      "finding_id": "R1-04",
+      "seg_id": "mn86:3.2",
+      "source": "R1",
+      "severity": "C",
+      "category": "wording_nuance",
+      "issue": "Cụm 'vào buổi chiều sau bữa ăn' hơi trùng nghĩa vì pacchābhattaṁ vốn chỉ thời điểm sau bữa ăn trưa (đầu giờ chiều), không nhất thiết mang nghĩa chiều muộn. Từ ghép addhānamagga mang thêm sắc thái 'đường dài/lộ trình' chứ không chỉ 'con đường'.",
+      "pali_evidence": "pacchābhattaṁ piṇḍapātapaṭikkanto ... tenaddhānamaggaṁ paṭipajji",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Rút gọn 'vào buổi chiều sau bữa ăn' thành 'sau bữa ăn' nhất quán với chuẩn dịch pacchābhattaṁ ở các lô đã chốt (dn10:2.5.3, dn14:1.1.3, dn16:3.1.2); bổ sung 'dài' cho addhānamaggaṁ ('con đường dài') và đồng bộ 'tên cướp' theo R1-02.",
+      "before": "Sau khi đi khất thực ở Xá-vệ, vào buổi chiều sau bữa ăn, khi từ chỗ khất thực trở về, Thế Tôn thu xếp chỗ nằm ngồi, mang theo y bát rồi bước vào con đường hướng đến chỗ tướng cướp Aṅgulimāla.",
+      "after": "Sau khi đi khất thực ở Xá-vệ, sau bữa ăn, khi từ chỗ khất thực trở về, Thế Tôn thu xếp chỗ nằm ngồi, mang theo y bát rồi bước vào con đường dài hướng đến chỗ tên cướp Aṅgulimāla."
+    },
+    {
+      "id": "R1-05",
+      "finding_id": "R1-05",
+      "seg_id": "mn86:3.9",
+      "source": "R1",
+      "severity": "C",
+      "category": "style_phrasing",
+      "issue": "Số học 10/20/30/40/50 hoàn toàn chính xác. Tuy nhiên cụm 'kết thành từng nhóm cùng nhau' hơi thừa ý giữa 'nhóm' và 'cùng nhau' và dễ gây cảm giác chia một toán mười người thành nhiều nhóm nhỏ.",
+      "pali_evidence": "dasapi purisā vīsampi purisā tiṁsampi purisā cattārīsampi purisā paññāsampi purisā saṅkaritvā saṅkaritvā paṭipajjanti",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Đổi 'kết thành từng nhóm cùng nhau' thành 'kết thành đoàn cùng nhau' đồng bộ trên cả 3 đoạn (3.9, 3.16, 4.5), giữ đủ năm mốc số 10/20/30/40/50 và tránh cách hiểu tách nhỏ thành nhiều toán lẻ.",
+      "before": "Này Sa-môn, ngay cả mười người, hai mươi người, ba mươi người, bốn mươi người hay năm mươi người cũng phải kết thành từng nhóm cùng nhau mới đi trên con đường này.",
+      "after": "Này Sa-môn, ngay cả mười người, hai mươi người, ba mươi người, bốn mươi người hay năm mươi người cũng phải kết thành đoàn cùng nhau mới đi trên con đường này.",
+      "co_synced_segments": [
+        "mn86:3.16",
+        "mn86:4.5"
+      ]
+    },
+    {
+      "id": "R1-06",
+      "finding_id": "R1-06",
+      "seg_id": "mn86:4.7",
+      "source": "R1",
+      "severity": "C",
+      "category": "addition_nuance",
+      "issue": "Nguyên bản Pāli không có động từ chỉ ý muốn ('muốn'); pasayha (bất định phân từ: dùng sức mạnh/cưỡng bức/ngang nhiên lấn lướt) + maññe (tưởng chừng/dường như) + āgacchati (đi tới).",
+      "pali_evidence": "pasayha maññe āgacchati",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Lược bỏ từ 'muốn' không có trong nguyên bản Pāli pasayha maññe āgacchati để sát cú pháp và sắc thái.",
+      "before": "Ấy thế mà vị Sa-môn này lại đi một mình, không có ai đi cùng, dường như muốn dùng sức áp đảo mà tiến tới.",
+      "after": "Ấy thế mà vị Sa-môn này lại đi một mình, không có ai đi cùng, dường như dùng sức áp đảo mà tiến tới."
+    },
+    {
+      "id": "R1-07",
+      "finding_id": "R1-07",
+      "seg_id": "mn86:5.5",
+      "source": "R1",
+      "severity": "C",
+      "category": "lexical_precision",
+      "issue": "Tương phản từ vựng với mn86:5.6: ở 5.5 động từ là gaṇhāmi (bắt lấy/tóm được), mạnh hơn sampāpuṇituṁ (đuổi kịp/tới kịp) ở 5.6. Dịch cả hai thành 'bắt kịp' làm mờ nét tương phản giữa việc trước kia bắt gọn con mồi đang chạy và nay không đuổi kịp nổi người đi bộ bình thường.",
+      "pali_evidence": "anupatitvā gaṇhāmi",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Đổi cả 4 vế (voi, ngựa, xe, nai) ở mn86:5.5 sang 'đuổi theo bắt được' để làm rõ tương phản từ vựng với 'bắt kịp' (sampāpuṇituṁ) ở mn86:5.6.",
+      "before": "Trước đây, ngay cả voi đang chạy ta cũng đuổi theo bắt kịp, ngựa đang chạy ta cũng đuổi theo bắt kịp, xe đang chạy ta cũng đuổi theo bắt kịp, nai đang chạy ta cũng đuổi theo bắt kịp;",
+      "after": "Trước đây, ngay cả voi đang chạy ta cũng đuổi theo bắt được, ngựa đang chạy ta cũng đuổi theo bắt được, xe đang chạy ta cũng đuổi theo bắt được, nai đang chạy ta cũng đuổi theo bắt được;"
+    },
+    {
+      "id": "R1-08",
+      "finding_id": "R1-08",
+      "seg_id": "mn86:5.11",
+      "source": "R1",
+      "severity": "C",
+      "category": "lexical_precision",
+      "issue": "paṭiññā mang nghĩa lời cam kết/tuyên xưng/tôn chỉ tự nhận, không phải nghĩa hoàn tất ('giữ trọn').",
+      "pali_evidence": "saccavādino saccapaṭiññā",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Đổi 'giữ trọn sự chân thật' thành 'cam kết với sự chân thật' để phản ánh đúng nghĩa gốc của paṭiññā (lời cam kết, tôn chỉ tự nhận).",
+      "before": "“Những vị Sa-môn dòng họ Thích-ca này vốn nói lời chân thật, giữ trọn sự chân thật.",
+      "after": "“Những vị Sa-môn dòng họ Thích-ca này vốn nói lời chân thật, cam kết với sự chân thật."
+    },
+    {
+      "id": "R1-09",
+      "finding_id": "R1-09",
+      "seg_id": "mn86:6.1",
+      "source": "R1",
+      "severity": "C",
+      "category": "register_consistency",
+      "issue": "Tại thời điểm 6.1, Aṅgulimāla chưa quy phục và ngay ở 6.2–6.5 vẫn gọi Đức Phật bằng 'Sa-môn / ông' xưng 'tôi'. Chữ 'thưa' hơi đi trước diễn biến cung kính ở 6.10–6.16.",
+      "pali_evidence": "Atha kho coro aṅgulimālo bhagavantaṁ gāthāya ajjhabhāsi:",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Bỏ từ 'thưa' tại mn86:6.1 cho đồng bộ mạch tự sự với 'nói với Thế Tôn' ở mn86:5.7 trước thời điểm quy phục (6.10–6.16), và đồng bộ 'tên cướp' theo R1-02.",
+      "before": "Rồi tướng cướp Aṅgulimāla nói kệ thưa với Thế Tôn:",
+      "after": "Rồi tên cướp Aṅgulimāla nói kệ với Thế Tôn:"
+    },
+    {
+      "id": "R1-10",
+      "finding_id": "R1-10",
+      "seg_id": "mn86:6.10",
+      "source": "R1",
+      "severity": "C",
+      "category": "capitalization_consistency",
+      "issue": "Không đồng nhất quy tắc viết hoa danh hiệu Đức Phật trong cùng chuỗi kệ: 'Đại tiên' chỉ viết hoa âm tiết đầu, còn 'Thiện Thệ' và 'Đạo Sư' viết hoa cả hai âm tiết.",
+      "pali_evidence": "mahesī (6.10), mahesi (6.18) vs sugatassa (6.16), satthā (6.19)",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Thống nhất viết hoa 'Đại Tiên' tại cả mn86:6.10 và mn86:6.18 cho đồng bộ với 'Thiện Thệ' (6.16) và 'Đạo Sư' (6.19). Giữ 'Thật lâu rồi với tôi' tại 6.10 vì bám sát nhịp 10 chữ và cấu trúc đảo ngữ Cirassaṁ vata me mà không thêm từ ngoài nguyên bản.",
+      "before": "“Thật lâu rồi với tôi, bậc Đại tiên tôn kính,",
+      "after": "“Thật lâu rồi với tôi, bậc Đại Tiên tôn kính,",
+      "co_synced_segments": [
+        "mn86:6.18"
+      ]
+    },
+    {
+      "id": "R1-11",
+      "finding_id": "R1-11",
+      "seg_id": "mn86:6.11",
+      "source": "R1",
+      "severity": "C",
+      "category": "poetic_literalness",
+      "issue": "mahāvanaṁ nghĩa sát là 'khu rừng lớn' (đại lâm), không bắt buộc hàm ý 'sâu'; tuy nhiên 'rừng sâu' chấp nhận được về nhịp thơ 10 chữ.",
+      "pali_evidence": "Mahāvanaṁ pāpuṇi saccavādī;",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận. Đổi 'rừng sâu' sang 'rừng lớn' sát nghĩa gốc mahāvanaṁ ('đại lâm', tránh đưa thêm yếu tố 'sâu' không có trong Pāli) mà vẫn giữ trọn nhịp kệ 10 chữ (5/5).",
+      "before": "Người nói lời chân thật đã đến chốn rừng sâu;",
+      "after": "Người nói lời chân thật đã đến chốn rừng lớn;"
+    },
+    {
+      "id": "R1-12",
+      "finding_id": "R1-12",
+      "seg_id": "mn86:8.2",
+      "source": "R1",
+      "severity": "C",
+      "category": "lexical_distinction",
+      "issue": "Bản dịch gom hai danh xưng hoàng gia khác nhau của Pāli (deva do dân chúng kêu cứu và mahārāja do Thế Tôn/Tôn giả xưng hô) về cùng từ 'Đại vương'. Không sai nghĩa nhưng hơi giảm độ phân biệt từ vựng.",
+      "pali_evidence": "deva (8.2), devo (8.5) vs mahārāja (9.4, 11.1, 12.3, 12.6, 12.10, 12.12)",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Dùng 'Bệ hạ' cho deva/devo ở mn86:8.2 và mn86:8.5 (lời dân chúng tâu vua), tách bạch rõ với mahārāja ('Đại vương' do Thế Tôn và Tôn giả Aṅgulimāla dùng ở 9.4, 11.1, 12.3, 12.6, 12.10, 12.12), đồng thời khớp chuẩn đã chốt trong Trung Bộ tại mn84:8.3, 8.11 ('Tâu Bệ hạ'); đồng bộ 'tên cướp' và 'đả thương' theo R1-02.",
+      "before": "“Tâu Đại vương, trong vương quốc của Đại vương có một tướng cướp tên là Aṅgulimāla, hung bạo, tay vấy máu, chuyên việc giết chóc và đánh đập, không có lòng thương xót đối với các sinh vật.",
+      "after": "“Tâu Bệ hạ, trong vương quốc của Bệ hạ có một tên cướp tên là Aṅgulimāla, hung bạo, tay vấy máu, chuyên việc giết chóc, đả thương, không có lòng thương xót đối với các sinh vật.",
+      "co_synced_segments": [
+        "mn86:8.5"
+      ]
+    },
+    {
+      "id": "R1-13",
+      "finding_id": "R1-13",
+      "seg_id": "mn86:12.6",
+      "source": "R1",
+      "severity": "C",
+      "category": "literalness_nuance",
+      "issue": "bhayaṁ trong ngữ cảnh này là mối nguy/nguyên nhân gây sợ hãi (không chỉ tính chất 'đáng sợ'); câu dịch vẫn đúng ý và tự nhiên.",
+      "pali_evidence": "natthi te ito bhayan”ti.",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ đề xuất tùy chọn để bảo toàn tiếng vang đồng căn bhāyi / bhayaṁ (mā bhāyi ... natthi te ito bhayaṁ) và liên kết từ vựng chặt chẽ với bhayaṁ ở hai câu liền kề (mn86:12.4 'sinh lòng sợ hãi' và mn86:12.7 'nỗi sợ hãi'). Cụm 'không có điều gì đáng sợ cho Đại vương từ nơi vị này đâu' vẫn diễn đạt chuẩn xác ý nghĩa và thuận văn phong Nikāya.",
+      "before": "“Này Đại vương, chớ sợ; không có điều gì đáng sợ cho Đại vương từ nơi vị này đâu.”",
+      "after": "“Này Đại vương, chớ sợ; không có điều gì đáng sợ cho Đại vương từ nơi vị này đâu.”"
+    }
+  ],
+  "gate1_warnings_resolved": [],
+  "philological_notes": [
+    {
+      "seg_id": "mn86:1.1–1.2, 7.1–7.3",
+      "note": "Kế thừa nguyên văn TM ở công thức mở đầu (mn86:1.1–1.2) và du hành trở về Xá-vệ (mn86:7.2–7.3); chuẩn hóa địa danh theo Hiến pháp v1.1.0-LOCKED (Xá-vệ, Kỳ Viên, Kiều-tát-la), bảo toàn dấu phụ Mahāsaṅgīti cho Anāthapiṇḍika, Pasenadi, Aṅgulimāla và chính tả toàn dân 'sinh vật' (pāṇabhūtesu)."
+    },
+    {
+      "seg_id": "mn86:2.1, 2.3, 3.2, 3.6, 3.14, 8.2, 10.2",
+      "note": "Chấp nhận R1-02 chuẩn hóa coro thành 'tên cướp' trên toàn bộ 17 phân đoạn (khớp danh từ số ít trong Pāli, mn86:18.39 ở phần 2, mn84:8.3/8.11 và HTMC) và hatapahate niviṭṭho thành 'chuyên việc giết chóc, đả thương' ở 5 đoạn định hình. Giữ phân biệt từ đồng âm mālaṁ = nữ tính mālā ('vòng ngón tay') thay vì mục từ māla ('khoảnh sân tròn') trong dict_lookup.json. Chấp nhận R1-04 lược từ trùng 'vào buổi chiều' cho pacchābhattaṁ (khớp dn10/dn14/dn16) và dịch addhānamaggaṁ là 'con đường dài'."
+    },
+    {
+      "seg_id": "mn86:2.2, 3.7, 3.14, 8.3, 10.3",
+      "note": "Điều chỉnh R1-03 đồng bộ cả 5 đoạn lặp 'Tena gāmāpi agāmā katā, nigamāpi anigamā katā, janapadāpi ajanapadā katā': bổ sung đồng thời tiểu từ nhấn mạnh -pi ('cả ... cũng') và sắc thái bị động của katā ('bị biến thành không còn là ...')."
+    },
+    {
+      "seg_id": "mn86:3.9–3.17, 4.5–4.7",
+      "note": "Khóa đủ 5 mốc số Pāli 10/20/30/40/50 (hiệu đính chỗ bản cũ HTMC [SC 3] bỏ sót paññāsampi = năm mươi); giữ tỉnh lược peyyāla ở mn86:3.12 và dịch đủ 1–1 lần lặp thứ ba (3.14–3.17 vốn bị để trống trong bản EN Sujato). Chấp nhận R1-05 ('kết thành đoàn cùng nhau' ở 3.9, 3.16, 4.5) và R1-06 bỏ động từ thêm 'muốn' ở pasayha maññe āgacchati (4.7)."
+    },
+    {
+      "seg_id": "mn86:5.2",
+      "note": "Khắc phục dứt điểm lỗi hạng B (R1-01): loại bỏ hoàn toàn từ khóa 'tác ý' (được Hiến pháp v1.1.0-LOCKED khóa chặt cho manasikāra / manasi-karoti) khỏi cụm tathārūpaṁ iddhābhisaṅkhāraṁ abhisaṅkhāsi, điều chỉnh thành 'tác tạo một thần thông hành như vậy' để bảo toàn tathārūpaṁ và cặp đồng căn abhisaṅkhāraṁ abhisaṅkhāsi, không lấn sang nghĩa biến hóa hình tướng."
+    },
+    {
+      "seg_id": "mn86:5.5–5.14",
+      "note": "Chấp nhận R1-07 phân biệt rõ gaṇhāmi ('đuổi theo bắt được' ở cả 4 vế mn86:5.5) với sampāpuṇituṁ ('bắt kịp' ở mn86:5.6). Chấp nhận R1-08 hiệu đính saccapaṭiññā thành 'cam kết với sự chân thật' (thay 'giữ trọn sự chân thật'). Bảo toàn cặp ngoặc đơn lồng trong ngoặc kép tại mn86:5.12–5.14."
+    },
+    {
+      "seg_id": "mn86:6.1–6.21",
+      "note": "Hoàn thiện khối kệ quy phục: chấp nhận R1-09 bỏ chữ 'thưa' trước thời điểm quy phục (6.1); chấp nhận R1-10 thống nhất viết hoa 'Đại Tiên' (6.10, 6.18) đồng bộ 'Thiện Thệ' (6.16) và 'Đạo Sư' (6.19), tránh bẫy đồng âm mahesī ('hoàng hậu') trong dict_lookup.json (thực chất là danh từ nam tính mahesi kéo dài theo luật thi kệ); chấp nhận R1-11 sát nghĩa mahāvanaṁ ('chốn rừng lớn'). Bảo toàn narake = 'vực thẳm' (6.15), 'Đức Phật' cho buddho (6.18), 'Đạo Sư' cho satthā (6.19, phân biệt sattha trung tính) và gạch nối 'Tỷ-kheo' (6.20–6.21)."
+    },
+    {
+      "seg_id": "mn86:8.1–10.5",
+      "note": "Chấp nhận R1-12 tách bạch lời tâu của dân chúng deva/devo ('Bệ hạ' ở 8.2, 8.5, khớp mn84:8.3/8.11) với mahārāja ('Đại vương' ở 9.4, 11.1, 12.3, 12.6, 12.10, 12.12). Khóa số pañcamattehi assasatehi = khoảng năm trăm kỵ binh (500) và divā divassa = 'giữa ban ngày' (sửa lỗi 'sáng sớm' trong HTMC [SC 18]). Đặc biệt bảo toàn khẳng định paṭisedhissāmī ('tôi sẽ dẹp trừ hắn') ở mn86:10.5 theo nguyên bản Mahāsaṅgīti (khác dị bản phủ định 'napatisedhissami' trong HTMC [SC 20]). Chuẩn hóa Ma-kiệt-đà, Tỳ-xá-ly, Seniya Bimbisāra, Licchavī."
+    },
+    {
+      "seg_id": "mn86:11.1–12.14 & kiểm toán cơ học 101/101 đoạn",
+      "note": "Bác bỏ R1-13 ở mn86:12.6 để giữ tiếng vang đồng căn bhāyi/bhayaṁ xuyên suốt 12.4–12.7. Bảo toàn dấu phụ Mahāsaṅgīti cho Gagga, Mantāṇī và Mantāṇiputta (12.12–12.14). Hậu kiểm toàn lô 101/101 đoạn: 31 đoạn hiệu đính (13 findings R1: 10 ACCEPTED, 2 MODIFIED, 1 REJECTED), DQ=23/23 (diff=0, min=0, max=1, end=0), SQ=2/2 (diff=0, min=0, max=1, end=0), PR=0/0, nest_err=0, straight=0, guillemets=0, dbl_sq=0, em_dash VI/Pāli=0/1, ascii_ell=0, U+00D0=0, non_nfc=0, hidden=0, dbl_spaces=0, bad_dialect=0, HTML=0, square_brackets=0, ai_cliches=0, còn lại 0 'tướng cướp', 0 'tác ý'."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "mn86:2.1",
+      "before_t1": "Lúc bấy giờ, trong vương quốc của vua Pasenadi xứ Kiều-tát-la có một tướng cướp tên là Aṅgulimāla, hung bạo, tay vấy máu, chuyên việc giết chóc và đánh đập, không có lòng thương xót đối với các sinh vật.",
+      "after_final": "Lúc bấy giờ, trong vương quốc của vua Pasenadi xứ Kiều-tát-la có một tên cướp tên là Aṅgulimāla, hung bạo, tay vấy máu, chuyên việc giết chóc, đả thương, không có lòng thương xót đối với các sinh vật.",
+      "reason": "Chấp nhận R1-02: coro -> 'tên cướp' (đồng bộ 17 đoạn) và hatapahate niviṭṭho -> 'chuyên việc giết chóc, đả thương' (5 đoạn: 2.1, 3.6, 3.14, 8.2, 10.2)."
+    },
+    {
+      "seg_id": "mn86:2.2",
+      "before_t1": "Bởi hắn, các làng trở thành không còn là làng, các thị trấn trở thành không còn là thị trấn, các xứ sở trở thành không còn là xứ sở.",
+      "after_final": "Bởi hắn, cả các làng cũng bị biến thành không còn là làng, cả các thị trấn cũng bị biến thành không còn là thị trấn, cả các xứ sở cũng bị biến thành không còn là xứ sở.",
+      "reason": "Điều chỉnh R1-03 đồng bộ 5 đoạn (2.2, 3.7, 3.14, 8.3, 10.3): khôi phục -pi ('cả ... cũng') và bị động katā ('bị biến thành')."
+    },
+    {
+      "seg_id": "mn86:3.2",
+      "before_t1": "Sau khi đi khất thực ở Xá-vệ, vào buổi chiều sau bữa ăn, khi từ chỗ khất thực trở về, Thế Tôn thu xếp chỗ nằm ngồi, mang theo y bát rồi bước vào con đường hướng đến chỗ tướng cướp Aṅgulimāla.",
+      "after_final": "Sau khi đi khất thực ở Xá-vệ, sau bữa ăn, khi từ chỗ khất thực trở về, Thế Tôn thu xếp chỗ nằm ngồi, mang theo y bát rồi bước vào con đường dài hướng đến chỗ tên cướp Aṅgulimāla.",
+      "reason": "Chấp nhận R1-04 (bỏ trùng 'vào buổi chiều', thêm 'dài' cho addhānamaggaṁ) và đồng bộ 'tên cướp' theo R1-02."
+    },
+    {
+      "seg_id": "mn86:3.9",
+      "before_t1": "Này Sa-môn, ngay cả mười người, hai mươi người, ba mươi người, bốn mươi người hay năm mươi người cũng phải kết thành từng nhóm cùng nhau mới đi trên con đường này.",
+      "after_final": "Này Sa-môn, ngay cả mười người, hai mươi người, ba mươi người, bốn mươi người hay năm mươi người cũng phải kết thành đoàn cùng nhau mới đi trên con đường này.",
+      "reason": "Chấp nhận R1-05 đồng bộ 3 đoạn (3.9, 3.16, 4.5): 'kết thành từng nhóm cùng nhau' -> 'kết thành đoàn cùng nhau'."
+    },
+    {
+      "seg_id": "mn86:4.7",
+      "before_t1": "Ấy thế mà vị Sa-môn này lại đi một mình, không có ai đi cùng, dường như muốn dùng sức áp đảo mà tiến tới.",
+      "after_final": "Ấy thế mà vị Sa-môn này lại đi một mình, không có ai đi cùng, dường như dùng sức áp đảo mà tiến tới.",
+      "reason": "Chấp nhận R1-06: bỏ từ 'muốn' không có trong Pāli pasayha maññe āgacchati."
+    },
+    {
+      "seg_id": "mn86:5.2",
+      "before_t1": "Rồi Thế Tôn vận dụng thần thông tác ý đến mức dù Thế Tôn chỉ bước đi bình thường, tướng cướp Aṅgulimāla dốc hết sức đuổi theo cũng không thể bắt kịp.",
+      "after_final": "Rồi Thế Tôn tác tạo một thần thông hành như vậy đến mức dù Thế Tôn chỉ bước đi bình thường, tên cướp Aṅgulimāla dốc hết sức đuổi theo cũng không thể bắt kịp.",
+      "reason": "Điều chỉnh R1-01 (lỗi hạng B): loại bỏ từ khóa 'tác ý' vốn khóa cho manasikāra, đổi thành 'tác tạo một thần thông hành như vậy' bám sát tathārūpaṁ iddhābhisaṅkhāraṁ abhisaṅkhāsi; đồng bộ 'tên cướp'."
+    },
+    {
+      "seg_id": "mn86:5.5",
+      "before_t1": "Trước đây, ngay cả voi đang chạy ta cũng đuổi theo bắt kịp, ngựa đang chạy ta cũng đuổi theo bắt kịp, xe đang chạy ta cũng đuổi theo bắt kịp, nai đang chạy ta cũng đuổi theo bắt kịp;",
+      "after_final": "Trước đây, ngay cả voi đang chạy ta cũng đuổi theo bắt được, ngựa đang chạy ta cũng đuổi theo bắt được, xe đang chạy ta cũng đuổi theo bắt được, nai đang chạy ta cũng đuổi theo bắt được;",
+      "reason": "Chấp nhận R1-07: phân biệt gaṇhāmi ('bắt được') ở 5.5 với sampāpuṇituṁ ('bắt kịp') ở 5.6."
+    },
+    {
+      "seg_id": "mn86:5.11",
+      "before_t1": "“Những vị Sa-môn dòng họ Thích-ca này vốn nói lời chân thật, giữ trọn sự chân thật.",
+      "after_final": "“Những vị Sa-môn dòng họ Thích-ca này vốn nói lời chân thật, cam kết với sự chân thật.",
+      "reason": "Chấp nhận R1-08: hiệu đính saccapaṭiññā."
+    },
+    {
+      "seg_id": "mn86:6.1",
+      "before_t1": "Rồi tướng cướp Aṅgulimāla nói kệ thưa với Thế Tôn:",
+      "after_final": "Rồi tên cướp Aṅgulimāla nói kệ với Thế Tôn:",
+      "reason": "Chấp nhận R1-09 (bỏ 'thưa' trước khi quy phục) và đồng bộ 'tên cướp' theo R1-02."
+    },
+    {
+      "seg_id": "mn86:6.10",
+      "before_t1": "“Thật lâu rồi với tôi, bậc Đại tiên tôn kính,",
+      "after_final": "“Thật lâu rồi với tôi, bậc Đại Tiên tôn kính,",
+      "reason": "Chấp nhận R1-10 đồng bộ 6.10 và 6.18: thống nhất viết hoa 'Đại Tiên'."
+    },
+    {
+      "seg_id": "mn86:6.11",
+      "before_t1": "Người nói lời chân thật đã đến chốn rừng sâu;",
+      "after_final": "Người nói lời chân thật đã đến chốn rừng lớn;",
+      "reason": "Chấp nhận R1-11: sát nghĩa gốc mahāvanaṁ."
+    },
+    {
+      "seg_id": "mn86:8.2",
+      "before_t1": "“Tâu Đại vương, trong vương quốc của Đại vương có một tướng cướp tên là Aṅgulimāla, hung bạo, tay vấy máu, chuyên việc giết chóc và đánh đập, không có lòng thương xót đối với các sinh vật.",
+      "after_final": "“Tâu Bệ hạ, trong vương quốc của Bệ hạ có một tên cướp tên là Aṅgulimāla, hung bạo, tay vấy máu, chuyên việc giết chóc, đả thương, không có lòng thương xót đối với các sinh vật.",
+      "reason": "Chấp nhận R1-12 (deva/devo -> 'Bệ hạ' tại 8.2 và 8.5, khớp mn84:8.3/8.11) và đồng bộ R1-02."
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "batch_id": "an7_b03",
+  "phase": "phase5_14",
+  "role": "T2",
+  "sutta_range": "an7.11–an7.20",
+  "label": "AN 7.11–7.20 Trọn Phẩm 2 (Anusayavagga — Phẩm Tùy Miên) (185 đoạn)",
+  "segment_count": 185,
+  "final_sha256": "c45a4118970d776691d89a2f3e95964f55579923d734220f81746131abfec3a6",
+  "gate1_note": "gate1_report.json ghi nhận passed=true, hard_error_count=0, warning_count=0 trên 185 phân đoạn T1 (sha256=d3ef15a6f8da0ed2d86750467d3fa9c3d58d2138ae51fd88a115f37357932129).",
+  "gate1_warnings_adjudicated": [],
+  "r1_total_findings": 8,
+  "decision_counts": {
+    "ACCEPTED": 4,
+    "MODIFIED": 3,
+    "REJECTED": 1
+  },
+  "edited_segments_count": 25,
+  "title_changes_for_config": {
+    "an7.20": {
+      "old_title": "Kinh Nền Tảng Của Bậc Không Tái Sinh",
+      "new_title": "Kinh Nền Tảng Viên Mãn",
+      "reason": "Đồng bộ với dn33:2.3.16 và dn34:1.8.48 ('Bảy nền tảng viên mãn'), sửa lỗi gây nhầm niddasa với anāgāmī (bậc Bất Lai)."
+    }
+  },
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "seg_id": "an7.12:2.1, an7.12:2.7, an7.12:2.8",
+      "severity": "LOW",
+      "category": "SYNTAX_PUNCTUATION",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn. Trong câu tương quan 'Yato ca kho ... Ayaṁ vuccati ...' (2.1–2.8), việc giữ dấu ';' cuối 2.1 và 2.7 mà thiếu liên từ tương ứng khiến mệnh đề 'khi nào ...' bị khựng; không thể đóng dấu '.' cuối 2.7 vì sẽ biến 'Khi nào ...' thành câu cụt. Bổ sung 'thì ' đầu 2.8 nối liền mạch cú pháp tiếng Việt, đồng thời đồng bộ thể bị động 'bị làm cho như gốc cây thốt nốt, bị làm cho không còn hiện hữu' ở 2.1 và 2.7 khớp sát phân từ quá khứ bị động '-kato' song song với 'đã bị cắt đứt tận gốc rễ'.",
+      "applied_change": "an7.12:2.1, 2.7: 'làm cho như gốc cây thốt nốt, làm cho không còn hiện hữu' → 'bị làm cho như gốc cây thốt nốt, bị làm cho không còn hiện hữu'; an7.12:2.8: 'vị Tỷ-kheo này...' → 'thì vị Tỷ-kheo này...'."
+    },
+    {
+      "id": "R1-02",
+      "seg_id": "an7.13:1.1, an7.13:1.4, an7.13:2.1, an7.13:2.4",
+      "severity": "LOW",
+      "category": "LITERAL_FIDELITY",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận bỏ chữ 'thăm' không có mặt trong nguyên bản Pāli ('anupagantvā vā nālaṁ/alaṁ upagantuṁ'), đồng thời điều chỉnh mở rộng phạm vi sửa sang hai câu kết tương ứng an7.13:1.4 và an7.13:2.4 mà R1 bỏ sót để bảo đảm thống nhất tuyệt đối trong toàn bài kinh.",
+      "applied_change": "an7.13:1.1, 1.4, 2.1, 2.4: bỏ 'thăm' sau 'đi đến' ('không đáng đi đến thăm' → 'không đáng đi đến'; 'đáng đi đến thăm' → 'đáng đi đến')."
+    },
+    {
+      "id": "R1-03",
+      "seg_id": "an7.15:3.2, an7.15:4.2, an7.15:5.2, an7.15:6.2, an7.15:7.2, an7.15:8.2",
+      "severity": "LOW",
+      "category": "STYLE_ETYMOLOGY",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn. Theo dict_lookup.json, động từ 'ummujjati' vừa mang nghĩa 'nổi lên trên mặt nước' vừa có nét nghĩa phụ 'khởi ý nghĩ, quan niệm'. Cụm T1 'nổi lên rằng:' thiếu danh từ/động từ dẫn tư duy nên đọc gượng; chuyển đồng bộ 6 phân đoạn sang 'nổi lên với ý nghĩ rằng:' giữ trọn ẩn dụ nước mà tự nhiên trong tiếng Việt.",
+      "applied_change": "an7.15:3.2, 4.2, 5.2, 6.2, 7.2, 8.2: 'nổi lên rằng:' → 'nổi lên với ý nghĩ rằng:'."
+    },
+    {
+      "id": "R1-04",
+      "seg_id": "an7.16:3.2–3.5, an7.19:3.2–3.5",
+      "severity": "LOW",
+      "category": "DOCTRINAL_TERMINOLOGY",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận loại bỏ lối dịch cũ 'bậc Tổn hại Niết-bàn' (dễ gây hiểu nhầm nghiêm trọng trong tiếng Việt hiện đại thành 'gây tổn hại cho Niết-bàn'), nhưng điều chỉnh phương án theo chuẩn liên kho đã khóa trên 9 lô (an3_b21, dn33_b05, sn46_b01, sn48_b02/03/09, sn51_b05, sn54_b01, sn55_b06 và NCPED/PED): chuyển 'upahaccaparinibbāyī' thành 'bậc Bát-niết-bàn sau nửa thọ mạng'. Đồng thời đồng bộ 3 hạng song song 3.2, 3.4, 3.5 từ 'Niết-bàn' sang 'Bát-niết-bàn' ở cả an7.16 và an7.19 (giữ kiểu viết hoa danh hiệu khớp an4_b24 'Trung gian Bát-niết-bàn' và 'Thượng lưu' tại 3.6) để nhất quán nội kinh lẫn liên bộ.",
+      "applied_change": "an7.16:3.2–3.5 và an7.19:3.2–3.5: 'Trung gian Niết-bàn' → 'Trung gian Bát-niết-bàn'; 'Tổn hại Niết-bàn' → 'Bát-niết-bàn sau nửa thọ mạng'; 'Vô hành Niết-bàn' → 'Vô hành Bát-niết-bàn'; 'Hữu hành Niết-bàn' → 'Hữu hành Bát-niết-bàn'."
+    },
+    {
+      "id": "R1-05",
+      "seg_id": "an7.11:0.1–an7.20:0.1",
+      "severity": "LOW",
+      "category": "HEADER_CONVENTION",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ theo quy ước tiêu đề khóa cứng toàn AN 6–AN 7 (đồng bộ an6_b24 R1-07, an7_b01 và an7_b02): khóa ':0.1' luôn ghi gọn 'Tăng Chi Bộ 7', không gắn số kinh phụ.",
+      "applied_change": "Không sửa; giữ nguyên 'Tăng Chi Bộ 7' ở cả 10 khóa :0.1."
+    },
+    {
+      "id": "R1-06",
+      "seg_id": "an7.20:0.3, an7.20:1.1, an7.20:1.10, an7.20:2.4",
+      "severity": "INFO",
+      "category": "ETYMOLOGY_TITLE_ERROR",
+      "decision": "MODIFIED",
+      "rationale": "Bác bỏ gợi ý giữ nguyên của R1 và hiệu đính dứt điểm cả tiêu đề ':0.3' lẫn thân kinh 1.1, 1.10 và kệ tóm tắt 2.4. Cách dịch T1 'Bậc Không Tái Sinh' sai lệch nghĩa từ nguyên 'niddasa' và gây nhầm lẫn giáo nghĩa nghiêm trọng với bậc Bất Lai (anāgāmī = không trở lại dục giới / không tái sinh). Trong khi đó, ngữ căn 'niddasa' (ni- + dasa = vượt mốc mười hạ/mười pháp, vị trưởng thành/A-la-hán; Sujato: 'qualifications for graduation'; Bodhi: 'bases for being ten-less'; HT. Thích Minh Châu dịch thoáng: 'sự thù diệu') đã được chính dự án khóa chuẩn liên kinh tại dn33:2.3.16 ('Bảy nền tảng viên mãn.') và dn34:1.8.48 ('Bảy nền tảng viên mãn—'). Đồng bộ sang 'Nền Tảng Viên Mãn' vừa tránh nhầm anāgāmī, tránh lối dịch hiện đại lạc điệu ('tốt nghiệp'), bảo toàn nhịp 7 tiếng của câu kệ 2.4 ('Kinh Niết-bàn, Nền Tảng Viên Mãn.'), vừa thống nhất 100% DN–AN. Đề nghị điều phối viên cập nhật config.py dòng an7.20 theo tiêu đề mới.",
+      "applied_change": "an7.20:0.3: 'Kinh Nền Tảng Của Bậc Không Tái Sinh' → 'Kinh Nền Tảng Viên Mãn'; an7.20:1.1, 1.10: 'nền tảng của bậc không tái sinh' → 'nền tảng viên mãn'; an7.20:2.4: 'Kinh Niết-bàn, Nền Tảng Bậc Không Tái Sinh.' → 'Kinh Niết-bàn, Nền Tảng Viên Mãn.'."
+    },
+    {
+      "id": "R1-07",
+      "seg_id": "an7.19:1.3",
+      "severity": "INFO",
+      "category": "SOURCE_VARIANT_NOTE",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận ghi nhận ngữ văn. Nguyên bản Pāli Mahāsaṅgīti Bilara tại an7.19:1.3 thực sự lược chữ 'anuttaraṁ' ('…pe… puññakkhettaṁ lokassa.'), khác với an7.19:2.3, 3.7 và 3.8 có đầy đủ 'anuttaraṁ'. Bản dịch giữ trung thực 1–1 'là ruộng phước ở đời.', không tự ý thêm 'vô thượng'.",
+      "applied_change": "Không sửa; giữ nguyên 'là ruộng phước ở đời.' tại an7.19:1.3."
+    },
+    {
+      "id": "R1-08",
+      "seg_id": "an7.15:8.1",
+      "severity": "INFO",
+      "category": "SOURCE_PUNCTUATION_FIX",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận xác nhận hiệu đính dấu câu. Nguyên bản Mahāsaṅgīti mở bằng đại từ nghi vấn 'Kathañca' nhưng gõ nhầm dấu '.' thay cho '?' (khác 6 câu song song 2.1–7.1); bản T1 đã phục hồi đúng dấu '?'.",
+      "applied_change": "Không sửa; giữ nguyên dấu '?' cuối an7.15:8.1."
+    }
+  ],
+  "philological_notes": [
+    "an7.11–7.20:0.1–0.3 — Giữ nguyên quy chuẩn tiêu đề AN 7: ':0.1' = 'Tăng Chi Bộ 7' (bác bỏ R1-05), ':0.2' = '2. Phẩm Tùy Miên' (Anusayavagga), 10 tựa ':0.3' thuần Việt sạch không ngoặc đơn. Tách riêng chính xác 4 bài kinh an7.16–7.19 vốn bị bản HTMC gộp nhầm nhan đề và hiệu đính 'Aniccānupassīsutta' thành 'Kinh Quán Vô Thường' thay cho 'Không Thường Xuyên'. Đặc biệt sửa an7.20:0.3 từ 'Kinh Nền Tảng Của Bậc Không Tái Sinh' sang 'Kinh Nền Tảng Viên Mãn' (đồng bộ dn33/dn34; đề nghị cập nhật config.py).",
+    "an7.11:1.3 — Chuẩn hóa danh sách bảy tùy miên (sattānusayā): 'dục tham, sân hận, kiến, nghi, mạn, hữu tham, vô minh' khớp 100% với bản đã khóa dn33:2.3.46 và dn34:1.8.29 (ghi chú sắc thái: 'paṭigha' thiên về tâm đối ngại/kháng cự, được thống nhất dùng 'sân hận tùy miên' theo đồng bộ DN–AN).",
+    "an7.12:1.1–1.9 — Hiệu đính tặng cách chỉ mục đích 'pahānāya samucchedāya' ('để từ bỏ, để cắt đứt tận gốc'), sửa lỗi bản HTMC dịch lẫn sang công cụ cách ('do đoạn tận, do cắt đứt...').",
+    "an7.12:2.1, 2.7, 2.8 — Hiệu đính 'tālāvatthukato' (cây thốt nốt, không phải cây sàla như bản HTMC), 'anabhāvaṅkato' (làm cho không còn hiện hữu), 'vivattayi saṁyojanaṁ' (đã tháo gỡ kiết sử, không phải 'giải tỏa tùy miên') và chuẩn chính tả 'chánh hiện quán' (thay 'chơn chánh'). Theo R1-01, thêm liên từ tương ứng 'thì ' đầu 2.8 và đồng bộ bị động 'bị làm cho như gốc cây thốt nốt, bị làm cho không còn hiện hữu' ở 2.1 và 2.7.",
+    "an7.13:1.1–2.4 — Hiệu đính 'santamassa pariguhanti' ('những gì mình có thì đem giấu đi', khắc phục lỗi 'có chỗ ngồi đem giấu đi' của HTMC) và bổ sung trọn vẹn vế thuận an7.13:2.1–2.4 bị khuyết hoàn toàn trong bản HTMC. Theo R1-02 (MODIFIED), bỏ chữ 'thăm' ngoài nguyên bản ở cả 4 câu 1.1, 1.4, 2.1, 2.4 ('nếu chưa đi đến, không đáng đi đến' / 'đáng đi đến').",
+    "an7.14:1.3 — Giữ chuẩn hệ thống bảy hạng Thánh nhân: Câu phần giải thoát (ubhatobhāgavimutto), Tuệ giải thoát (paññāvimutto), Thân chứng (kāyasakkhī), Kiến chí (diṭṭhippatto), Tín giải thoát (saddhāvimutto), Tùy pháp hành (dhammānusārī), Tùy tín hành (saddhānusārī), trùng khớp thứ tự với dn33:2.3.44.",
+    "an7.15:3.2–8.2 & 8.1 — Hiệu đính theo R1-03 cả 6 phân đoạn dẫn 'ummujjati sādhu saddhā...' thành 'nổi lên với ý nghĩ rằng:' dựa trên hai nghĩa của 'ummujjati' trong dict_lookup.json (nổi lên mặt nước / khởi lên ý nghĩ), giữ trọn hình ảnh ví dụ nước và tự nhiên tiếng Việt. Xác nhận phục hồi dấu '?' tại an7.15:8.1 thay cho lỗi chấm '.' của Bilara (R1-08).",
+    "an7.16:3.2–3.6 & an7.19:3.2–3.6 — Theo R1-04 (MODIFIED), loại bỏ lối dịch gây hiểu nhầm 'bậc Tổn hại Niết-bàn' và đồng bộ chuẩn liên kho an3_b21, dn33_b05, sn46_b01, sn48_b02/03/09, sn51_b05, sn54_b01, sn55_b06: 'upahaccaparinibbāyī' → 'bậc Bát-niết-bàn sau nửa thọ mạng' (ghi nhận dị giải học thuật: Sujato dịch 'extinguished upon landing' theo từ nguyên upa-han; truyền thống Pāli–NCPED giải là nhập Bát-niết-bàn ở nửa sau thọ mạng tại cõi Tịnh Cư, đối xứng với 'antarāparinibbāyī' ở nửa đầu thọ mạng, tránh nhầm 'thân trung ấm'). Đồng bộ 'Bát-niết-bàn' trên cả 4 mục 3.2–3.5 ở an7.16 và an7.19, giữ nguyên TM 'bậc Thượng lưu hướng đến cõi Sắc Cứu Cánh' ở 3.6.",
+    "an7.17–7.19 — Bảo toàn dị biệt Mahāsaṅgīti tại an7.18:1.1 dùng 'sabbesu dhammesu' ('trong tất cả các pháp') khác với 'sabbasaṅkhāresu' ('trong tất cả các hành') ở an7.16–7.17; bảo toàn trung thực 1–1 việc lược tính từ 'anuttaraṁ' tại an7.19:1.3 ('là ruộng phước ở đời.', R1-07) so với các câu 2.3, 3.7, 3.8 có đầy đủ 'ruộng phước vô thượng ở đời'.",
+    "an7.20:0.3, 1.1–1.10, 2.4 — Thẩm định từ nguyên hiếm 'niddasavatthu': theo Chú giải Manorathapūraṇī và DPD, 'niddasa' (ni- + dasa = không còn tính theo mốc mười hạ lạp / vượt mười pháp, còn có cách giải niḥ-daśā = thoát khỏi các giai đoạn kiếp sống hoặc đồng hướng niddosa = không tỳ vết; Sujato: 'graduation'; Bodhi: 'being ten-less'; HTMC: 'sự thù diệu') KHÔNG phải 'anāgāmī' (bậc không tái sinh). Đồng bộ cả 4 vị trí theo chuẩn đã khóa tại dn33:2.3.16 và dn34:1.8.48 ('nền tảng viên mãn'), bảo toàn 'avigatapemo' ('vẫn không mất đi lòng yêu mến'), 'diṭṭhipaṭivedhe' ('việc thể nhập tri kiến', khớp dn34:1.8.55 không chêm 'chánh') và khôi phục nhịp 7 tiếng trọn vẹn cho câu kệ kết 2.4 ('Kinh Niết-bàn, Nền Tảng Viên Mãn.')."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an7.12:2.1, 2.7, 2.8",
+      "update": "Bổ sung 'thì ' đầu 2.8 nối câu tương quan 'khi nào ... thì ...' và đồng bộ thể bị động 'bị làm cho như gốc cây thốt nốt, bị làm cho không còn hiện hữu' tại 2.1 và 2.7 (R1-01 ACCEPTED)."
+    },
+    {
+      "seg_id": "an7.13:1.1, 1.4, 2.1, 2.4",
+      "update": "Bỏ chữ 'thăm' không có trong Pāli 'upagantuṁ' trên cả 4 câu 1.1, 1.4, 2.1, 2.4 (mở rộng phạm vi R1 nêu thiếu 1.4 và 2.4) (R1-02 MODIFIED)."
+    },
+    {
+      "seg_id": "an7.15:3.2, 4.2, 5.2, 6.2, 7.2, 8.2",
+      "update": "Chuyển 'nổi lên rằng:' → 'nổi lên với ý nghĩ rằng:' đồng bộ 6 đoạn theo đa nghĩa của 'ummujjati' (R1-03 ACCEPTED)."
+    },
+    {
+      "seg_id": "an7.16:3.2–3.5, an7.19:3.2–3.5",
+      "update": "Hiệu đính 'upahaccaparinibbāyī' từ 'bậc Tổn hại Niết-bàn' → 'bậc Bát-niết-bàn sau nửa thọ mạng' và đồng bộ 'Bát-niết-bàn' ở 3.2, 3.4, 3.5 khớp chuẩn DN–SN–AN đã khóa (R1-04 MODIFIED)."
+    },
+    {
+      "seg_id": "an7.20:0.3, 1.1, 1.10, 2.4",
+      "update": "Hiệu đính dứt điểm 'Nền Tảng Của Bậc Không Tái Sinh' → 'Nền Tảng Viên Mãn' (tiêu đề ':0.3', thân kinh 1.1/1.10 và kệ tóm tắt 2.4) khớp dn33:2.3.16 và dn34:1.8.48; báo điều phối viên đồng bộ config.py (R1-06 MODIFIED)."
+    },
+    {
+      "seg_id": "an7.11:0.1–an7.20:0.1; an7.15:8.1; an7.19:1.3",
+      "update": "Giữ nguyên ':0.1' = 'Tăng Chi Bộ 7' theo chuẩn AN (R1-05 REJECTED); xác nhận phục hồi dấu '?' tại an7.15:8.1 (R1-08 ACCEPTED) và lược 'anuttaraṁ' trung thực MS tại an7.19:1.3 (R1-07 ACCEPTED)."
+    }
+  ]
+}

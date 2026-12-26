@@ -1,0 +1,263 @@
+{
+  "batch_id": "sn47_b05",
+  "phase": "phase4_19",
+  "uids": [
+    "sn47.16",
+    "sn47.17",
+    "sn47.18",
+    "sn47.19",
+    "sn47.20"
+  ],
+  "glossary_version": "1.1.0-LOCKED",
+  "summary_counts": {
+    "total_r1": 10,
+    "total_r1_findings": 8,
+    "total_r1_info": 2,
+    "total_gate1_warnings": 1,
+    "total_adjudications": 11,
+    "accepted": 5,
+    "modified": 0,
+    "rejected": 6,
+    "high": 0,
+    "critical": 0,
+    "major": 0,
+    "medium": 2,
+    "minor": 6,
+    "info": 2,
+    "warning_gate1": 1,
+    "gate1_hard_errors": 0,
+    "gate1_warnings_total": 1,
+    "segments_total": 123,
+    "segments_modified": 7,
+    "propagated_edits": 1,
+    "titles_0_2_modified": 0,
+    "titles_0_3_modified": 0,
+    "quotes_double": "15/15",
+    "quotes_single": "13/13",
+    "straight_quotes": 0,
+    "quotes_by_sutta": {
+      "sn47.16": {
+        "double": "3/3",
+        "single": "0/0"
+      },
+      "sn47.17": {
+        "double": "1/1",
+        "single": "0/0"
+      },
+      "sn47.18": {
+        "double": "3/3",
+        "single": "0/0"
+      },
+      "sn47.19": {
+        "double": "3/3",
+        "single": "8/8"
+      },
+      "sn47.20": {
+        "double": "5/5",
+        "single": "5/5"
+      }
+    }
+  },
+  "propagated_consistency_edits": [
+    {
+      "term": "Cụm từ 'bát dầu đầy bằng miệng' cho samatittiko telapatto (R1-07)",
+      "seg_ids": [
+        "sn47.20:2.6",
+        "sn47.20:3.3"
+      ],
+      "description": "Khử sắc thái 'tràn' không có trong gốc samatittika và đồng bộ cả hai lần xuất hiện (trong ví dụ 2.6 và trong phần giải nghĩa 3.3)."
+    }
+  ],
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "seg_id": "sn47.17:0.3",
+      "severity": "MEDIUM",
+      "category": "TITLE_LOCK_PRECEDENT",
+      "decision": "REJECTED",
+      "rationale": "Không sửa đổi tiêu đề 0.3 đã khóa cứng trong phase4_19_headers.json: giữ 'Kinh Bậc Thánh (Ariyasutta)' khớp tuyệt đối với config.py (dòng 5407) và tiền lệ đồng dạng sn46.19:0.3 ('Kinh Bậc Thánh (Ariyasutta)', config.py dòng 5319, lô phase4_18). Trong thân kinh (sn47.17:1.1 và 1.7), ariyā vẫn được dịch chuẩn xác là tính từ 'có tính Thánh thiện' bổ nghĩa cho bốn niệm xứ. Chức năng tính từ của ariyā được giải thích rõ trong philological_notes.",
+      "before": "Kinh Bậc Thánh (Ariyasutta)",
+      "after": "Kinh Bậc Thánh (Ariyasutta)"
+    },
+    {
+      "id": "R1-02",
+      "seg_id": "sn47.20:4.3",
+      "severity": "MEDIUM",
+      "category": "UDDANA_TITLE_SYNC",
+      "decision": "REJECTED",
+      "rationale": "Không sửa đổi: giữ 'Uttiya, Bậc Thánh, Phạm Thiên,' trong kệ tóm tắt uddāna để đồng bộ 1–1 với tiêu đề khóa cứng sn47.17:0.3 ('Kinh Bậc Thánh (Ariyasutta)'), config.py dòng 5407 và tiền lệ sn46.19:0.3 ở phase4_18. Vai trò ngữ pháp của ariyo/ariyā như tính từ phẩm tính của bốn niệm xứ được ghi nhận trong philological_notes.",
+      "before": "Uttiya, Bậc Thánh, Phạm Thiên,",
+      "after": "Uttiya, Bậc Thánh, Phạm Thiên,"
+    },
+    {
+      "id": "R1-03",
+      "seg_id": "sn47.16:0.2",
+      "severity": "MINOR",
+      "category": "CONSTITUTION_PROPER_NOUN_SYNC",
+      "decision": "REJECTED",
+      "rationale": "Không sửa đổi: giữ nguyên chính tả 'Nālandā' (chữ l thường) tại toàn bộ 7 vị trí trong lô (sn47.16:0.2, 47.17:0.2, 47.18:0.2, 47.19:0.2, 47.20:0.2, 47.20:3.8, 47.20:4.1) để khớp 1–1 với nguyên bản Mahāsaṅgīti Bilara của SN 47 (Nālandavagga, Nālandavaggo, nālandaṁ) và tiêu đề khóa cứng phase4_19_headers.json. Ngoại lệ dị bản chính tả MS (SN 47 chữ l thường ≠ DN 1 / SN 35 chữ ḷ uốn lưỡi) đã được audit_gate.py dòng 3022–3024 thiết lập chính thức và nhất quán với lô sn47_b04.",
+      "before": "2. Phẩm Nālandā",
+      "after": "2. Phẩm Nālandā"
+    },
+    {
+      "id": "R1-04",
+      "seg_id": "sn47.18:1.1",
+      "severity": "MINOR",
+      "category": "TAUTOLOGY",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận loại bỏ lặp nghĩa (tautology) ở cụm 'cây đa Ajapālanigrodha' (thành tố nigrodha trong Pāli đã mang nghĩa cây đa/cây bàng). Chuyển thành 'dưới gốc Ajapālanigrodha.' giữ trọn tên riêng đủ dấu phụ MS, khử hoàn toàn lặp chữ và không chèn chú thích ngoặc đơn vào thân kinh (nhất quán tiền lệ xử lý Pāvārikambavana ở sn47_b04 R1-02). Nghĩa thành tố ajapāla (người chăn dê) + nigrodha (cây đa) được ghi chú trong philological_notes.",
+      "before": "Một thời, khi mới giác ngộ, Thế Tôn trú tại Uruvelā, trên bờ sông Nerañjarā, dưới cây đa Ajapālanigrodha.",
+      "after": "Một thời, khi mới giác ngộ, Thế Tôn trú tại Uruvelā, trên bờ sông Nerañjarā, dưới gốc Ajapālanigrodha."
+    },
+    {
+      "id": "R1-05",
+      "seg_id": "sn47.20:4.2",
+      "severity": "MINOR",
+      "category": "UDDANA_EXPANSION_CHECK",
+      "decision": "REJECTED",
+      "rationale": "Không sửa đổi sau khi đối chiếu nguyên bản: kiểm chứng sn47_b04/pali_root.json tại sn47.14:1.1 xác nhận danh từ giống cái trong MS là 'ukkacelāyaṁ' (trường âm ā ở cuối: Ukkacelā, rút ngắn trong từ ghép Ukkacelasutta), khớp tuyệt đối tiêu đề khóa cứng sn47.14:0.3 ('Kinh Ukkacelā (Ukkacelasutta)'). Quy ước bung đầy đủ tên bài từ từ khóa rút gọn theo luật thi kệ được áp dụng đối xứng ở cả 4.2 (celañca → Ukkacelā) lẫn 4.4 (janapadena → Mỹ Nhân Trong Xứ), đúng phương án cho phép của R1-05.",
+      "before": "Cunda, Ukkacelā cùng Bāhiya;",
+      "after": "Cunda, Ukkacelā cùng Bāhiya;"
+    },
+    {
+      "id": "R1-06",
+      "seg_id": "sn47.20:2.2–2.3",
+      "severity": "MINOR",
+      "category": "QUOTATION_BOUNDARY_AND_GRAMMAR",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hiệu đính vị trí dấu mở ngoặc đơn ‘ và phản ánh thức nguyên vọng panassa (pana + assa, nguyên vọng ngôi 3 số ít của √as): mệnh đề 2.2 nối tiếp lời kể giả định 'Seyyathāpi ... sannipateyya' của người thuyết chứ không phải tiếng reo trực tiếp của đám đông (chỉ bắt đầu ở 2.3 'Janapadakalyāṇī naccati gāyatī’ti'). Chuyển ‘ từ đầu 2.2 sang đầu 2.3, dịch panassa là 'giả sử', bảo đảm ngoặc đơn cân bằng diff=0/0 ngay trong 2.3 (tiền lệ hiệu đính lỗi đặt ngoặc MS ở sn47_b04 R1-01 và sn47.12:5.4).",
+      "before": "2.2: ‘Và mỹ nhân trong xứ ấy lại cực kỳ quyến rũ trong điệu múa, cực kỳ quyến rũ trong lời ca. || 2.3: Mỹ nhân trong xứ đang múa và hát!’ — bởi vậy, này các Tỷ-kheo, một đám đông còn lớn hơn nhiều tụ tập lại.",
+      "after": "2.2: Và giả sử mỹ nhân trong xứ ấy cực kỳ quyến rũ trong điệu múa, cực kỳ quyến rũ trong lời ca. || 2.3: ‘Mỹ nhân trong xứ đang múa và hát!’ Bởi vậy, này các Tỷ-kheo, một đám đông còn lớn hơn nhiều tụ tập lại."
+    },
+    {
+      "id": "R1-07",
+      "seg_id": "sn47.20:2.6",
+      "severity": "MINOR",
+      "category": "NUANCE_PRECISION",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hiệu đính sắc thái của samatittika (sama + tittika = đầy bằng/ngang miệng bát, brimful), không hàm ý tràn ra ngoài như từ 'tràn' trong T1, giúp giữ trọn tương phản với câu 2.8 'thokampi chaḍḍessati' (làm đổ dù chỉ một chút). Đổi thành 'bát dầu đầy bằng miệng' đồng bộ tại cả sn47.20:2.6 và sn47.20:3.3.",
+      "before": "2.6: ‘Này ông kia, đây là bát dầu đầy tràn đến miệng; ông phải bưng nó đi qua khoảng giữa đám đông lớn và mỹ nhân trong xứ. || 3.3: này các Tỷ-kheo, ‘bát dầu đầy tràn đến miệng’ là tên gọi đồng nghĩa với thân hành niệm.",
+      "after": "2.6: ‘Này ông kia, đây là bát dầu đầy bằng miệng; ông phải bưng nó đi qua khoảng giữa đám đông lớn và mỹ nhân trong xứ. || 3.3: này các Tỷ-kheo, ‘bát dầu đầy bằng miệng’ là tên gọi đồng nghĩa với thân hành niệm."
+    },
+    {
+      "id": "R1-08",
+      "seg_id": "sn47.20:3.2",
+      "severity": "MINOR",
+      "category": "PUNCTUATION_CONSISTENCY",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đồng bộ khoảng trắng quanh dấu gạch ngang dài (—) theo chuẩn toàn lô (' — ' tại sn47.16:3.2, sn47.18:1.3/2.6/3.1/3.4/4.6, sn47.19:3.2/3.5): thêm khoảng trắng trước '—' ở sn47.20:3.2 ('như sau—' → 'như sau —'). Đồng thời rà soát và bỏ dấu ' — ' tự chèn không có trong Pāli gốc ở sn47.20:2.3 ('!' — bởi vậy,' → '!' Bởi vậy,'), tuân thủ chặt quy chuẩn anti_ai_rules.",
+      "before": "3.2: Và ý nghĩa ở đây là như sau— || 2.3: Mỹ nhân trong xứ đang múa và hát!’ — bởi vậy, này các Tỷ-kheo, một đám đông còn lớn hơn nhiều tụ tập lại.",
+      "after": "3.2: Và ý nghĩa ở đây là như sau — || 2.3: ‘Mỹ nhân trong xứ đang múa và hát!’ Bởi vậy, này các Tỷ-kheo, một đám đông còn lớn hơn nhiều tụ tập lại."
+    },
+    {
+      "id": "R1-09",
+      "seg_id": "sn47.18:6.2",
+      "severity": "INFO",
+      "category": "STYLE_POLISH",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận trau chuốt câu kệ dịch hitānukampī (hita = lợi ích + anukampī = thương tưởng, từ mẫn) từ 'Thương điều lợi ích' sang 'Thương tưởng lợi ích', giúp nhịp thơ tự nhiên, trang nghiêm và gợi rõ sắc thái từ mẫn của anukampā (hài hòa với 'lòng thương tưởng' tại sn47.19:3.5).",
+      "before": "Thương điều lợi ích, thấu rõ đường độc nhất;",
+      "after": "Thương tưởng lợi ích, thấu rõ đường độc nhất;"
+    },
+    {
+      "id": "R1-10",
+      "seg_id": "sn47.20:2.1",
+      "severity": "INFO",
+      "category": "OMITTED_REPETITION",
+      "decision": "REJECTED",
+      "rationale": "Không sửa đổi: giữ một lần hô ngữ 'này các Tỷ-kheo' trong câu ví dụ ngắn dù MS lặp hai lần 'bhikkhave', giúp câu tiếng Việt tự nhiên mà không mất nghĩa hay lệch đối tượng. Ghi nhận lại trong philological_notes để đối chiếu token.",
+      "before": "“Ví như, này các Tỷ-kheo, với lời reo ‘Mỹ nhân trong xứ! Mỹ nhân trong xứ!’, một đám đông lớn tụ tập lại.",
+      "after": "“Ví như, này các Tỷ-kheo, với lời reo ‘Mỹ nhân trong xứ! Mỹ nhân trong xứ!’, một đám đông lớn tụ tập lại."
+    },
+    {
+      "id": "G1-01",
+      "seg_id": "sn47.20:3.5",
+      "severity": "WARNING",
+      "category": "NEGATION_REVIEW",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ cảnh báo dương tính giả của regex Gate 1: từ 'no' trong 'kāyagatā sati no bhāvitā bhavissati ... susamāraddhā’ti' KHÔNG phải tiểu từ phủ định (khác với 'No hetaṁ, bhante' ở sn47.20:2.11), mà là đại từ nhân xưng hậu tiếp (enclitic) ngôi thứ nhất số nhiều ở cách gián tiếp (dạng không trọng âm của amha/mayaṁ = của chúng ta / bởi chúng ta), đứng ở vị trí thứ hai trong mệnh đề (luật Wackernagel) và làm tác thể cho chuỗi bảy phân từ thụ động. Cả câu mang nghĩa khẳng định tích cực ('sẽ được chúng ta tu tập, làm cho sung mãn...'). Giữ nguyên bản dịch T1.",
+      "before": "‘Thân hành niệm sẽ được chúng ta tu tập, làm cho sung mãn, làm thành cỗ xe, làm thành nền tảng, kiên trì an trú, tích tập và khéo thực hiện.’",
+      "after": "‘Thân hành niệm sẽ được chúng ta tu tập, làm cho sung mãn, làm thành cỗ xe, làm thành nền tảng, kiên trì an trú, tích tập và khéo thực hiện.’"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "sn47.17:0.3, 1.1, 1.7; 47.20:4.3",
+      "note": "Chức năng tính từ của 'ariyā' và tiêu đề khóa cứng 'Kinh Bậc Thánh (Ariyasutta)' (R1-01, R1-02 REJECTED): trong thân kinh sn47.17:1.1 và 1.7, 'ariyā' là tính từ giống đực số nhiều (đồng cách với 'cattāro satipaṭṭhānā' và 'niyyānikā'), chỉ phẩm tính cao thượng/Thánh thiện của pháp môn bốn niệm xứ chứ không nêu một nhân vật nào — do đó thân kinh dịch chuẩn xác là 'có tính Thánh thiện'. Riêng tiêu đề 0.3 ('Kinh Bậc Thánh (Ariyasutta)') và dòng uddāna sn47.20:4.3 ('Uttiya, Bậc Thánh, Phạm Thiên,') được giữ nguyên không sửa để tuân thủ khóa cứng phase4_19_headers.json, config.py (dòng 5407) và tiền lệ đồng dạng sn46.19:0.3 (config.py dòng 5319, lô phase4_18)."
+    },
+    {
+      "seg_id": "sn47.16:0.2–20:0.2, 20:3.8, 20:4.1",
+      "note": "Phân biệt chính tả MS 'Nālandā' (SN 47) ≠ 'Nāḷandā' (DN 1 / SN 35) (R1-03 REJECTED): toàn bộ 7 vị trí trong lô đều giữ chữ l thường 'Nālandā' khớp nguyên bản Mahāsaṅgīti Bilara của SN 47 (Nālandavagga, Nālandavaggo, nālandaṁ), tiêu đề khóa cứng phase4_19_headers.json, tiền lệ lô sn47_b04 và ngoại lệ chính thức tại audit_gate.py dòng 3022–3024."
+    },
+    {
+      "seg_id": "sn47.20:3.5",
+      "note": "Giải phẫu ngữ pháp đại từ hậu tiếp (enclitic) 'no' giải tỏa cảnh báo Gate 1 NEGATION_REVIEW (G1-01 REJECTED): từ 'no' trong Pāli là đồng hình (homograph) giữa (1) tiểu từ phủ định 'không' (như 'No hetaṁ, bhante' tại sn47.20:2.11) và (2) đại từ nhân xưng hậu tiếp ngôi thứ nhất số nhiều ở cách gián tiếp (dạng không trọng âm của amha/mayaṁ = của chúng ta / bởi chúng ta). Tại sn47.20:3.5 ('kāyagatā sati no bhāvitā bhavissati...'), 'no' đứng ở vị trí thứ hai của mệnh đề theo luật Wackernagel, giữ vai trò tác thể cho chuỗi 7 phân từ thụ động (bhāvitā, bahulīkatā, yānīkatā, vatthukatā, anuṭṭhitā, paricitā, susamāraddhā), nên toàn câu hoàn toàn khẳng định và bản dịch T1 chính xác tuyệt đối."
+    },
+    {
+      "seg_id": "sn47.20:2.2–2.3",
+      "note": "Ngữ pháp nguyên vọng 'panassa' và hiệu đính dấu mở ngoặc MS (R1-06, R1-08 ACCEPTED): cụm 'panassa' (= pana + assa, động từ nguyên vọng ngôi 3 số ít của √as) cho thấy mệnh đề 2.2 tiếp nối bối cảnh giả định ('Seyyathāpi ... sannipateyya') của người kể chuyện, không phải lời hô trực tiếp của đám đông như 2.3 ('Janapadakalyāṇī naccati gāyatī’ti'). T2 chuyển dấu ‘ từ đầu 2.2 sang đầu 2.3, dịch 'giả sử' để giữ sắc thái nguyên vọng, bảo toàn cân bằng diff=0/0 và bỏ dấu ' — ' tự chèn không có trong Pāli gốc ở 2.3."
+    },
+    {
+      "seg_id": "sn47.18:1.1",
+      "note": "Khử lặp nghĩa danh xưng 'Ajapālanigrodha' (R1-04 ACCEPTED): từ ghép Ajapālanigrodha gồm ajapāla (người chăn dê) + nigrodha (cây đa/cây bàng), nên cụm 'cây đa Ajapālanigrodha' ở T1 lặp chữ. T2 đổi thành 'dưới gốc Ajapālanigrodha.', giữ đủ dấu phụ chuẩn MS (Uruvelā, Nerañjarā, Ajapālanigrodha) và không chèn ngoặc đơn bình chú vào chánh kinh."
+    },
+    {
+      "seg_id": "sn47.20:2.6, 3.3",
+      "note": "Độ chính xác từ vựng 'samatittika' và giới từ 'antarena' (R1-07 ACCEPTED): tính từ samatittika (sama + tittika = đầy ngang/bằng miệng bát, brimful) khác với trạng thái tràn đổ, nên T2 đổi đồng bộ 'đầy tràn đến miệng' → 'đầy bằng miệng' ở cả 2.6 và 3.3 để giữ tương phản sắc nét với 'thokampi chaḍḍessati' (làm đổ dù chỉ một chút) tại 2.8. Cụm 'antarena ca ... antarena ca' được giữ chuẩn xác 'khoảng giữa' (khắc phục lỗi 'đi vòng quanh' của bản HTMC)."
+    },
+    {
+      "seg_id": "sn47.20:4.1–4.4",
+      "note": "Luật rút gọn thi kệ uddāna và kiểm chứng trường âm 'Ukkacelā' (R1-05 REJECTED): trong kệ tóm tắt MS, 'celañca' (celaṁ + ca) rút gọn tên Ukkacelasutta (sn47.14) và 'janapadena' rút gọn Janapadakalyāṇīsutta (sn47.20). Đối chiếu sn47_b04/pali_root.json tại sn47.14:1.1 xác nhận danh từ riêng là 'ukkacelāyaṁ' (trường âm ā ở cuối: Ukkacelā, khớp tiêu đề khóa cứng sn47.14:0.3). Bản dịch mở rộng đối xứng cả hai dòng 4.2 ('Ukkacelā') và 4.4 ('Mỹ Nhân Trong Xứ') cho thống nhất toàn bài."
+    },
+    {
+      "seg_id": "sn47.18:1.3, 2.2–2.5, 6.1–6.4",
+      "note": "Cú pháp sandhi, thức nguyện vọng và trau chuốt kệ Sahampati (R1-09 ACCEPTED): giữ 'con đường độc nhất' cho sandhi ekāyanvāyaṁ (ekāyano + ayaṁ), khôi phục đủ 'khổ ưu' (dukkhadomanassānaṁ), giữ đúng thức nguyện vọng vihareyya với liên từ vā (không tự thêm hô ngữ bhikkhave như bản HTMC). Trong kệ kết, phục nguyên chủ ngữ jātikhayantadassī ('Bậc thấy chỗ đoạn tận của sinh') và trau chuốt hitānukampī thành 'Thương tưởng lợi ích'."
+    },
+    {
+      "seg_id": "sn47.19:1.1, 1.3, 1.8, 1.12, 2.2–2.3, 3.3, 3.6",
+      "note": "Chính tả địa danh MS 'Sedaka' và khôi phục câu lược EN Sujato: giữ đúng 'Sedaka' (chữ d, khác 'Setaka' ở sn46.30 và sửa lỗi đảo âm 'Desakà' trong bản HTMC sn47.19); dùng xưng hô trung tính cho 'medakathālikā antevāsī' (giữ thông tin dòng caṇḍāla tại 1.3); thống nhất 'lợi lộc' (lābha, 1.8 & 1.12); bảo toàn ngôi thứ nhất số ít 'rakkhissāmi' (2.2–2.3, 3.7–3.8); và dịch đầy đủ 3.3, 3.6 vốn bị để trống trong bản tiếng Anh Sujato."
+    },
+    {
+      "seg_id": "sn47.16:1.2–1.3, 3.1–3.3; 47.17:1.1; 47.20:2.1, 2.10, 3.2",
+      "note": "Bảo toàn cấu trúc MS, thuật ngữ khóa cứng và nhất quán dấu câu (R1-08 ACCEPTED, R1-10 REJECTED): giữ nguyên dấu tỉnh lược …pe… ở sn47.16:1.2; khôi phục đầy đủ các đoạn bị lược trong bản HTMC (sn47.16:1.3–2.5, 3.1–3.3); không tự thêm 'Sāvatthinidānaṁ' ở sn47.17:1.1; khóa cứng 'amanasikaritvā' = 'không tác ý' (sn47.20:2.10, thuộc manasikāra); giữ một lần hô ngữ 'này các Tỷ-kheo' (sn47.20:2.1) cho tự nhiên; và chuẩn hóa khoảng trắng ' — ' tại sn47.20:3.2."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "sn47.16:0.2–20:0.2, 20:3.8, 20:4.1–4.2",
+      "minh_chau": "Nālanda / Ukkacela (kệ tóm tắt rút gọn celañca)",
+      "new_vi": "Giữ 'Nālandā' (chữ l thường đúng MS SN 47 và ngoại lệ audit_gate.py dòng 3022–3024); xác nhận 'Ukkacelā' (trường âm ā theo ukkacelāyaṁ tại sn47.14:1.1) mở rộng đối xứng với 'Mỹ Nhân Trong Xứ' ở 4.4.",
+      "reason": "R1-03, R1-05 REJECTED."
+    },
+    {
+      "seg_id": "sn47.17:0.3, 47.20:4.3",
+      "minh_chau": "Kinh Thánh / Bậc Thánh (Ariyasutta)",
+      "new_vi": "Giữ nguyên tiêu đề khóa cứng 'Kinh Bậc Thánh (Ariyasutta)' và đồng bộ kệ tóm tắt 'Uttiya, Bậc Thánh, Phạm Thiên,' theo config.py dòng 5407 và tiền lệ sn46.19:0.3; thân kinh 1.1 & 1.7 dịch chuẩn tính từ ariyā = 'có tính Thánh thiện'.",
+      "reason": "R1-01, R1-02 REJECTED."
+    },
+    {
+      "seg_id": "sn47.18:1.1, 6.2",
+      "minh_chau": "cây bàng ajapāla / thương tưởng đến lợi ích (dùng sanh)",
+      "new_vi": "1.1 đổi 'dưới cây đa Ajapālanigrodha.' → 'dưới gốc Ajapālanigrodha.' (khử lặp nghĩa nigrodha); 6.2 trau chuốt 'Thương điều lợi ích,' → 'Thương tưởng lợi ích,'.",
+      "reason": "R1-04, R1-09 ACCEPTED."
+    },
+    {
+      "seg_id": "sn47.20:2.1–2.3",
+      "minh_chau": "HTMC tách 2.2 khỏi lời hô; T1 chép ngoặc MS ‘ từ đầu 2.2 và chèn dấu — ở 2.3",
+      "new_vi": "2.1 giữ một hô ngữ 'này các Tỷ-kheo' tự nhiên; chuyển dấu ‘ từ đầu 2.2 sang đầu 2.3, dịch nguyên vọng panassa → 'giả sử' và bỏ dấu ' — ' tự thêm ở 2.3 ('‘Mỹ nhân trong xứ đang múa và hát!’ Bởi vậy,...').",
+      "reason": "R1-06, R1-08 ACCEPTED; R1-10 REJECTED."
+    },
+    {
+      "seg_id": "sn47.20:2.6, 3.2, 3.3",
+      "minh_chau": "đi vòng quanh (sai antarena) / bát dầu đầy tràn đến miệng / như sau—",
+      "new_vi": "2.6 & 3.3 đổi đồng bộ 'đầy tràn đến miệng' → 'đầy bằng miệng' (sát samatittika); 3.2 thêm khoảng trắng trước '—' ('Và ý nghĩa ở đây là như sau —').",
+      "reason": "R1-07, R1-08 ACCEPTED (kèm lan tỏa đồng bộ 3.3)."
+    },
+    {
+      "seg_id": "sn47.20:3.5",
+      "minh_chau": "Thân hành niệm của chúng ta được tu tập...",
+      "new_vi": "Giữ nguyên bản dịch khẳng định 'Thân hành niệm sẽ được chúng ta tu tập...'; ghi nhận cảnh báo Gate 1 NEGATION_REVIEW là dương tính giả do đồng hình đại từ hậu tiếp 'no' = 'chúng ta'.",
+      "reason": "G1-01 REJECTED."
+    }
+  ]
+}

@@ -1,0 +1,355 @@
+{
+  "batch_id": "mn113_b01",
+  "phase": "phase3_11",
+  "sha256_final": "8ae09e6df455c41fefc612bef28fb20b765ef6fdf1eea2a775393d0981d02e73",
+  "final_sha256": "8ae09e6df455c41fefc612bef28fb20b765ef6fdf1eea2a775393d0981d02e73",
+  "gate1_warning_resolutions": [],
+  "gate1_warnings_resolved": [],
+  "summary": {
+    "total_findings": 9,
+    "high_findings": 0,
+    "medium_findings": 0,
+    "low_findings": 9,
+    "accepted": 4,
+    "modified": 3,
+    "rejected": 2,
+    "gate1_warnings_resolved": 0,
+    "gate2_hard_errors": 0,
+    "gate2_warnings": 0,
+    "philological_notes_count": 9,
+    "segments_total": 114,
+    "segments_modified": 21,
+    "final_sha256": "8ae09e6df455c41fefc612bef28fb20b765ef6fdf1eea2a775393d0981d02e73",
+    "final_sha256_short12": "8ae09e6df455",
+    "modified_segment_ids": [
+      "mn113:2.1",
+      "mn113:2.2",
+      "mn113:2.3",
+      "mn113:3.11",
+      "mn113:4-6.1",
+      "mn113:4-6.2",
+      "mn113:4-6.12",
+      "mn113:7.10",
+      "mn113:8.1",
+      "mn113:8.3",
+      "mn113:8.8",
+      "mn113:8.10",
+      "mn113:9.10",
+      "mn113:10.4",
+      "mn113:10.7",
+      "mn113:10.10",
+      "mn113:11.4",
+      "mn113:11.7",
+      "mn113:11.10",
+      "mn113:12.10",
+      "mn113:13.10"
+    ],
+    "quote_balance": {
+      "double_curly": "5/4",
+      "single_curly": "18/18",
+      "parens": "0/0",
+      "dq_diff": 1,
+      "dq_min_depth": 0,
+      "dq_max_depth": 1,
+      "dq_end_depth": 1,
+      "sq_diff": 0,
+      "sq_min_depth": 0,
+      "sq_max_depth": 1,
+      "sq_end_depth": 0,
+      "paren_diff": 0,
+      "paren_min_depth": 0,
+      "paren_max_depth": 0,
+      "paren_end_depth": 0,
+      "straight_quotes": 0,
+      "guillemets": 0,
+      "double_sq_closing": 0,
+      "nesting_errors": 0,
+      "em_dash_vi": 0,
+      "em_dash_pali": 1,
+      "ascii_ellipsis": 0,
+      "u00d0": 0,
+      "non_nfc": 0,
+      "hidden_chars": 0,
+      "double_spaces": 0,
+      "bad_dialect": 0,
+      "html": 0,
+      "square_brackets": 0,
+      "ai_cliche": 0
+    }
+  },
+  "adjudications": [
+    {
+      "id": "R1-001",
+      "finding_id": "R1-001",
+      "seg_id": "mn113:1.2",
+      "affected_segs": [
+        "mn113:1.2"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "proper_noun_consistency",
+      "tm_status": "TM_HIT (preserved per v1.1.0-LOCKED proper_noun_canonical_map)",
+      "issue": "Trong cùng một câu, Sāvatthī (Xá-vệ) và Jetavana (Kỳ Viên) dùng tên Hán-Việt quen thuộc theo proper_noun_canonical_map, còn Anāthapiṇḍika giữ Pāli đủ dấu phụ (đúng chính tả MS: ā, ṇ, ḍ). Dù Anāthapiṇḍika chưa nằm trong danh sách khóa v1.1.0-LOCKED, theo tiêu chí (1) của proper_noun_policy (ưu tiên tên quen thuộc sâu rộng trong Phật học Việt Nam), nhân danh này rất phổ biến với tên “Cấp Cô Độc”, nên đặt cạnh “Xá-vệ, ở Kỳ Viên” tạo độ pha trộn nhẹ.",
+      "pali_evidence": "sāvatthiyaṁ viharati jetavane anāthapiṇḍikassa ārāme.",
+      "decision": "REJECTED",
+      "rationale": "Từ chối đổi đơn lẻ trong lô vì Anāthapiṇḍika không nằm trong bảng proper_noun_canonical_map.familiar_vietnamese_canonical của từ điển v1.1.0-LOCKED, trùng khớp nguyên văn tm_matches.json và nhất quán tuyệt đối với kho bản chuẩn hiện có (112 lượt 'Anāthapiṇḍika' / 110 lượt 'ông Anāthapiṇḍika' so với chỉ 2 lượt 'Cấp Cô Độc' trên 337 lô final). Nếu muốn chuyển sang 'Cấp Cô Độc', cần đề xuất cập nhật từ điển khóa toàn cục thay vì sửa cục bộ một lô.",
+      "before": "Một thời, Thế Tôn trú tại Xá-vệ, ở Kỳ Viên, khu vườn của ông Anāthapiṇḍika.",
+      "after": "Một thời, Thế Tôn trú tại Xá-vệ, ở Kỳ Viên, khu vườn của ông Anāthapiṇḍika."
+    },
+    {
+      "id": "R1-002",
+      "finding_id": "R1-002",
+      "seg_id": "mn113:1.5",
+      "affected_segs": [
+        "mn113:2.3"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "internal_consistency",
+      "tm_status": "TM_HIT (intra-batch alignment with mn113:1.5 and majority TM)",
+      "issue": "Thiếu nhất quán nội bộ ở cụm lặp lại “te bhikkhū bhagavato paccassosuṁ”: mn113:1.5 dịch “các Tỷ-kheo ấy”, trong khi mn113:2.3 lại thêm lượng từ “vị” thành “các vị Tỷ-kheo ấy”.",
+      "pali_evidence": "“Bhadante”ti te bhikkhū bhagavato paccassosuṁ.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận thống nhất cụm lặp 'te bhikkhū bhagavato paccassosuṁ' tại mn113:1.5 và mn113:2.3 về đúng 'các Tỷ-kheo ấy vâng đáp Thế Tôn.' (giữ nguyên mn113:1.5, bỏ lượng từ 'vị' dư ở mn113:2.3). Phương án này đồng thời khớp đa số trong kho bản chuẩn (37 lượt 'các Tỷ-kheo ấy vâng đáp' so với 26 lượt 'các vị Tỷ-kheo ấy vâng đáp').",
+      "before": "“Thưa vâng, bạch Thế Tôn,” các vị Tỷ-kheo ấy vâng đáp Thế Tôn.",
+      "after": "“Thưa vâng, bạch Thế Tôn,” các Tỷ-kheo ấy vâng đáp Thế Tôn."
+    },
+    {
+      "id": "R1-003",
+      "finding_id": "R1-003",
+      "seg_id": "mn113:1.6",
+      "affected_segs": [
+        "mn113:1.6",
+        "mn113:2.4"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "lexical_precision",
+      "tm_status": "TM_HIT (dominant corpus formula preserved)",
+      "issue": "Động từ etadavoca (etaṁ avoca) nghĩa gốc là “đã nói điều này / nói như sau”, khác với desessāmi (“sẽ giảng”) ở mn113:2.1. Dịch “thuyết giảng” hơi tăng nghĩa và làm mờ phân biệt từ vựng (áp dụng tương tự cho mn113:2.4).",
+      "pali_evidence": "Bhagavā etadavoca:",
+      "decision": "REJECTED",
+      "rationale": "Từ chối sửa vì 'Thế Tôn thuyết giảng như sau:' trùng khớp nguyên văn tm_matches.json ở cả mn113:1.6 và mn113:2.4, đồng thời là công thức TM áp đảo trong kho bản chuẩn (59 lượt so với 5 lượt 'Thế Tôn nói như sau:' và 5 lượt 'Thế Tôn thuyết như sau:'). Giữ nguyên công thức TM để bảo đảm đồng bộ toàn bộ (tương tự tiền lệ từ chối R1-17 ở mn100_b02); ghi chú sắc thái nghĩa gốc 'etadavoca' trong philological_notes.",
+      "before": "Thế Tôn thuyết giảng như sau:",
+      "after": "Thế Tôn thuyết giảng như sau:"
+    },
+    {
+      "id": "R1-004",
+      "finding_id": "R1-004",
+      "seg_id": "mn113:2.1",
+      "affected_segs": [
+        "mn113:2.1"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "register_style",
+      "tm_status": "NO_TM_HIT (aligns with 32 corpus / 22 MN final occurrences of 'cho các vị')",
+      "issue": "Đại từ nhân xưng “các ông” (dịch vo) mang sắc thái khẩu ngữ hơi suồng sã khi đứng cạnh lối mở lời trang nghiêm “Này các Tỷ-kheo, Ta…”, chưa thật hài hòa với style_constitution.register (“Trang nghiêm, chuẩn mực, trong sáng, thuận tự nhiên tiếng Việt hiện đại”).",
+      "pali_evidence": "“sappurisadhammañca vo, bhikkhave, desessāmi asappurisadhammañca.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận nâng văn phong 'cho các ông' lên 'cho các vị' theo style_constitution.register (trang nghiêm, chuẩn mực, trong sáng), tránh sắc thái khẩu ngữ suồng sã khi đứng sau 'Này các Tỷ-kheo, Ta...' và tránh lặp danh từ 'Tỷ-kheo' hai lần sát nhau trong cùng câu. Cụm 'cho các vị' đã có 32 lượt trong kho final (22 lượt ở Trung Bộ) và đoạn mn113:2.1 không phải mục TM khóa.",
+      "before": "“Này các Tỷ-kheo, Ta sẽ giảng cho các ông pháp của bậc chân nhân và pháp của người không phải chân nhân.",
+      "after": "“Này các Tỷ-kheo, Ta sẽ giảng cho các vị pháp của bậc chân nhân và pháp của người không phải chân nhân."
+    },
+    {
+      "id": "R1-005",
+      "finding_id": "R1-005",
+      "seg_id": "mn113:2.2",
+      "affected_segs": [
+        "mn113:2.2"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "lexical_precision",
+      "tm_status": "TM_HIT (precision refinement matching 4 MN / 12 corpus final hits)",
+      "issue": "Hai động từ khác gốc là desessāmi (mn113:2.1, giảng/thuyết bày) và bhāsissāmi (mn113:2.2, nói/trình bày) đều được dịch thành “sẽ giảng”, làm mất nét phân biệt nhẹ của nguyên bản (ghi nhận cụm “khéo tác ý” đã đúng khóa v1.1.0-LOCKED).",
+      "pali_evidence": "Taṁ suṇātha, sādhukaṁ manasi karotha, bhāsissāmī”ti.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đổi 'Ta sẽ giảng.”' thành 'Ta sẽ nói.”' để tách bạch rạch ròi hai động từ liền kề khác gốc trong Pāli: 'desessāmi' (mn113:2.1, 'sẽ giảng') và 'bhāsissāmi' (mn113:2.2, 'sẽ nói'). Phương án này giữ nguyên khóa 'khéo tác ý' (v1.1.0-LOCKED), bảo toàn vị trí dấu ngoặc kép, và đồng bộ với 4 lô MN final (12 lượt 'Ta sẽ nói' toàn kho).",
+      "before": "Hãy lắng nghe điều ấy, khéo tác ý, Ta sẽ giảng.”",
+      "after": "Hãy lắng nghe điều ấy, khéo tác ý, Ta sẽ nói.”"
+    },
+    {
+      "id": "R1-006",
+      "finding_id": "R1-006",
+      "seg_id": "mn113:3.11",
+      "affected_segs": [
+        "mn113:3.11",
+        "mn113:4-6.12",
+        "mn113:7.10",
+        "mn113:8.10",
+        "mn113:9.10",
+        "mn113:10.10",
+        "mn113:11.10",
+        "mn113:12.10",
+        "mn113:13.10"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "pali_nuance_and_syntax",
+      "tm_status": "NO_TM_HIT",
+      "issue": "Lặp lại ở cả 9 đoạn mẫu (mn113:3.11, 4-6.12, 7.10, 8.10, 9.10, 10.10, 11.10, 12.10, 13.10): (1) “paṭipadaṁyeva antaraṁ karitvā” nhấn mạnh tính duy nhất của yeva (“chỉ lấy đạo lộ thực hành…”) và nghĩa gốc của antaraṁ karitvā (“đặt làm cốt lõi / để ở bên trong / đặt làm trọng tâm”), trong khi “Lấy chính… làm trọng yếu” hơi nhạt sắc thái giới hạn của yeva; (2) cách ngắt “không nhân … mà tự đề cao mình, không khinh chê người khác” hơi làm mờ cặp phủ định nhấn mạnh “neva … na …” và phạm vi dùng chung của giới từ “nhân … ấy mà” cho cả hai động từ.",
+      "pali_evidence": "So paṭipadaṁyeva antaraṁ karitvā tāya uccākulīnatāya nevattānukkaṁseti na paraṁ vambheti.",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận cải thiện cả hai vế trên toàn bộ 9 đoạn song song (3.11, 4-6.12, 7.10, 8.10, 9.10, 10.10, 11.10, 12.10, 13.10): dùng 'Chỉ' để khôi phục tiểu từ giới hạn 'yeva', dùng 'làm cốt lõi' để sát nghĩa 'antaraṁ karitvā' (Chú giải MA: abbhantaraṁ katvā = đặt ở bên trong làm cốt lõi), và điều chỉnh từ đề xuất 'chẳng' thành 'không ... cũng không ...' để giữ văn phong trang nghiêm trung tính, đồng thời nêu rõ cặp phủ định nhấn mạnh 'neva ... na ...' cùng phạm vi chi phối chung của giới từ 'nhân ... ấy mà'.",
+      "before": "Lấy chính đạo lộ thực hành làm trọng yếu, vị ấy không nhân sự xuất thân từ gia đình cao quý ấy mà tự đề cao mình, không khinh chê người khác.",
+      "after": "Chỉ lấy đạo lộ thực hành làm cốt lõi, vị ấy không nhân sự xuất thân từ gia đình cao quý ấy mà tự đề cao mình, cũng không khinh chê người khác."
+    },
+    {
+      "id": "R1-007",
+      "finding_id": "R1-007",
+      "seg_id": "mn113:4-6.1",
+      "affected_segs": [
+        "mn113:4-6.1",
+        "mn113:4-6.2"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "editorial_elision_marker",
+      "tm_status": "NO_TM_HIT (aligns with mn100_b02 R1-10 and 42 MN final hits)",
+      "issue": "Dấu tỉnh lược …pe… (peyyāla) trong Pāli chỉ việc lặp lại toàn bộ khuôn mẫu mn113:3.3–3.12 (áp dụng cả cho mn113:4-6.2: mahābhogakulā pabbajito hoti …pe…), nhưng bản dịch chỉ thay bằng “…” đứng sau một khoảng trắng mà không kèm ký hiệu “(lược)” hay “(như trên)”, dễ gây cảm giác câu bỏ lửng hoặc lỗi cắt văn bản cho người đọc.",
+      "pali_evidence": "Puna caparaṁ, bhikkhave, asappuriso mahākulā pabbajito hoti …pe…",
+      "decision": "MODIFIED",
+      "rationale": "Đồng ý dấu '…' đứng trơ ở T1 bị lược mất ký hiệu peyyāla của Mahāsaṅgīti, nhưng không chèn thêm lời biên tập '(lược như trên)' không có trong nguyên bản Pāli (theo anti_ai_rules). Thay bằng khôi phục nguyên văn '…pe…' tại mn113:4-6.1 và mn113:4-6.2, đúng theo tiền lệ mn100_b02 (R1-10) và quy chuẩn áp đảo của kho MN final (42 lượt '…pe…' so với chỉ 1 lượt '(lược)').",
+      "before": "Lại nữa, này các Tỷ-kheo, người không phải chân nhân xuất gia từ một gia đình lớn …",
+      "after": "Lại nữa, này các Tỷ-kheo, người không phải chân nhân xuất gia từ một gia đình lớn …pe…"
+    },
+    {
+      "id": "R1-008",
+      "finding_id": "R1-008",
+      "seg_id": "mn113:8.1",
+      "affected_segs": [
+        "mn113:8.1",
+        "mn113:8.3",
+        "mn113:8.8"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "lexical_precision",
+      "tm_status": "NO_TM_HIT (aligns with 2 MN hits 'thuốc men và vật dụng cho người bệnh')",
+      "issue": "Áp dụng nhất quán cho cả mn113:8.1, 8.3 và 8.8: (1) gilānappaccayabhesajjaparikkhārānaṁ nghĩa sát là thuốc men và các vật dụng trợ duyên cho người bệnh (gồm cả đồ bồi dưỡng/tiện nghi khi ốm đau), nên “vật dụng trị bệnh” hơi thu hẹp nghĩa thành công cụ chữa bệnh; (2) lābhī mang nghĩa thường xuyên nhận được/được dồi dào lợi dưỡng, dịch “nhận được” hơi nhẹ sắc thái tần suất.",
+      "pali_evidence": "lābhī hoti cīvarapiṇḍapātasenāsanagilānappaccayabhesajjaparikkhārānaṁ.",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận mở rộng 'vật dụng trị bệnh' thành 'vật dụng cho người bệnh' để bao quát đúng hợp từ 'gilānappaccayabhesajjaparikkhārānaṁ' (thuốc men và các vật dụng trợ duyên cho người bệnh, không thu hẹp thành dụng cụ chữa bệnh; đã có 2 lượt trong kho MN final) và bổ sung 'thường' để phản ánh sắc thái tần suất của 'lābhī' (dict_lookup: one who gains much). Điều chỉnh cú pháp bỏ chữ 'là người' ngay trước 'thường' ở 8.1 (và dùng 'Ta thường nhận được / không thường nhận được' ở 8.3, 8.8) để tránh cụm 'người thường' dễ gây đọc nhầm nghĩa 'ordinary person' trong tiếng Việt.",
+      "before": "Lại nữa, này các Tỷ-kheo, người không phải chân nhân là người nhận được y phục, đồ ăn khất thực, sàng tọa, thuốc men và vật dụng trị bệnh.",
+      "after": "Lại nữa, này các Tỷ-kheo, người không phải chân nhân thường nhận được y phục, đồ ăn khất thực, sàng tọa, thuốc men và vật dụng cho người bệnh."
+    },
+    {
+      "id": "R1-009",
+      "finding_id": "R1-009",
+      "seg_id": "mn113:10.4",
+      "affected_segs": [
+        "mn113:10.4",
+        "mn113:10.7",
+        "mn113:10.10",
+        "mn113:11.4",
+        "mn113:11.7",
+        "mn113:11.10"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "lexical_precision",
+      "tm_status": "NO_TM_HIT",
+      "issue": "Hậu tố trừu tượng -tta trong vinayadharattena (mn113:10.4, 10.7, 10.10) và dhammakathikattena (mn113:11.4, 11.7, 11.10) chỉ tư cách/phẩm tính “là người trì luật / là người thuyết pháp” (song song với cách dịch “hạnh sống ở rừng” ở 12.4 và “hạnh mặc y phấn tảo” ở 13.4). Cụm “sự trì luật” và “sự thuyết pháp” nghe hơi nghiêng về hành vi đơn lẻ hơn là tư cách chuyên môn mà vị ấy tự mãn.",
+      "pali_evidence": "So tena vinayadharattena attānukkaṁseti, paraṁ vambheti.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đổi 'sự trì luật' thành 'tư cách người trì luật' (10.4, 10.7, 10.10) và 'sự thuyết pháp' thành 'tư cách người thuyết pháp' (11.4, 11.7, 11.10) để diễn đạt đúng hậu tố trừu tượng chỉ tư cách/phẩm tính '-tta' (vinayadharatta, dhammakathikatta), tương xứng với 'hạnh sống ở rừng' (āraññikatta, mục 12) và 'hạnh mặc y phấn tảo' (paṁsukūlikatta, mục 13).",
+      "before": "Vị ấy nhân sự trì luật ấy mà tự đề cao mình, khinh chê người khác. | Vị ấy nhân sự thuyết pháp ấy mà tự đề cao mình, khinh chê người khác.",
+      "after": "Vị ấy nhân tư cách người trì luật ấy mà tự đề cao mình, khinh chê người khác. | Vị ấy nhân tư cách người thuyết pháp ấy mà tự đề cao mình, khinh chê người khác."
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "mn113:0.1–1.6 (R1-001, R1-003)",
+      "note": "Giữ tiêu đề chuẩn 'Trung Bộ Kinh 113 / Kinh Chân Nhân' (Sappurisasutta) và trọn bộ duyên khởi TM: 'Tôi đã nghe như vầy:', 'Xá-vệ', 'Kỳ Viên', 'ông Anāthapiṇḍika' (từ chối R1-001 vì không thuộc bảng Việt hóa khóa v1.1.0-LOCKED và áp đảo 112/2 trong kho final), và 'Thế Tôn thuyết giảng như sau:' (từ chối R1-003 theo 59 lượt TM kho chuẩn, lưu ý nghĩa gốc động từ 'etadavoca' là 'đã nói điều này'). Khắc phục hoàn toàn lỗi mã chữ 'Ð' (U+00D0) và chú thích ngoặc đơn '(Cấp Cô Ðộc)' của bản cũ."
+    },
+    {
+      "seg_id": "mn113:2.1–2.4 (R1-002, R1-004, R1-005)",
+      "note": "Thống nhất xưng hô trang nghiêm và tách biệt động từ: nâng 'cho các ông' thành 'cho các vị' tại 2.1 (R1-004, khớp 32 lượt final / 22 MN), tách 'bhāsissāmi' tại 2.2 thành 'Ta sẽ nói.”' để phân biệt với 'desessāmi' ('sẽ giảng') tại 2.1 (R1-005, giữ khóa 'khéo tác ý'), và bỏ lượng từ 'vị' dư tại 2.3 để đồng nhất câu 'te bhikkhū bhagavato paccassosuṁ' với 1.5 (R1-002, khớp 37 lượt final)."
+    },
+    {
+      "seg_id": "mn113:3.1–3.12 (R1-006)",
+      "note": "Chuẩn hóa cặp thuật ngữ trục chính xuyên suốt kinh: 'bậc chân nhân' (sappurisa, 35 lượt final) và 'người không phải chân nhân' (asappurisa), thay lối viết hoa thiếu nhất quán của bản cũ. Dịch sát ngữ pháp 'tattha' (vị cách của ta(d)) là 'về điều ấy' (3.10) thay vì 'ở đây', và chuẩn hóa 'sāmīcippaṭipanno' thành 'thực hành chân chính'. Sửa khuôn câu 3.11 (áp dụng cả 9 mục) thành 'Chỉ lấy đạo lộ thực hành làm cốt lõi, vị ấy không nhân ... ấy mà tự đề cao mình, cũng không khinh chê người khác.' (phản ánh đủ 'yeva', 'antaraṁ karitvā' theo Chú giải MA và cặp phủ định 'neva ... na ...')."
+    },
+    {
+      "seg_id": "mn113:4-6.1–4-6.13 (R1-006, R1-007)",
+      "note": "Phân biệt chính xác bốn bậc gia thế xuất thân mà bản cũ gộp mờ: 'uccākula' (gia đình cao quý), 'mahākula' (gia đình lớn), 'mahābhogakula' (gia đình giàu có lớn), và 'uḷārabhogakula' (gia đình giàu sang vượt trội, bảo toàn yếu tố 'bhoga' tài sản thay vì dịch lệch 'quý phái'). Khôi phục nguyên văn dấu tỉnh lược Mahāsaṅgīti '…pe…' tại 4-6.1 và 4-6.2 (R1-007, đúng tiền lệ mn100_b02 R1-10 và 42 lượt MN final). Phục hồi sắc thái 'cũng' tương ứng 'Ayampi' tại 4-6.7 và 4-6.13."
+    },
+    {
+      "seg_id": "mn113:7.1–7.11 (R1-006)",
+      "note": "Giữ cặp đối lập sắc nét giữa 'ñāto yasassī' ('được biết đến và có danh vọng') và 'appaññātā appesakkhā' ('ít được biết đến và ít uy thế') tại 7.3, chuyển danh từ trừu tượng 'ñattena' (7.4, 7.7, 7.10) nhất quán thành 'sự nổi tiếng'. Áp dụng khuôn câu 7.10 theo R1-006 và duy trì cân bằng dấu ngoặc đơn '‘…’' cho lời suy xét 7.3 và 7.7–7.9."
+    },
+    {
+      "seg_id": "mn113:8.1–8.11 (R1-006, R1-008)",
+      "note": "Hiệu đính trọn vẹn danh sách tứ sự 'cīvarapiṇḍapātasenāsanagilānappaccayabhesajjaparikkhārānaṁ' tại 8.1, 8.3 và 8.8: khôi phục yếu tố 'parikkhāra' và chuẩn hóa chính tả 'bệnh' (xóa 'bịnh' của bản cũ), đồng thời đổi 'vật dụng trị bệnh' thành 'vật dụng cho người bệnh' (bao quát mọi vật dụng trợ duyên cho người bệnh, khớp 2 lượt MN final) và bổ sung sắc thái tần suất 'thường nhận được' cho 'lābhī' (dict_lookup: one who gains much) với cấu trúc tránh cụm đọc nhầm 'người thường'."
+    },
+    {
+      "seg_id": "mn113:9.1–11.11 (R1-006, R1-009)",
+      "note": "Phân biệt rõ 'bāhusaccena' (9.4/9.7/9.10: 'sự nghe nhiều', tương xứng 'bahussuto' = 'người nghe nhiều') với hai danh từ mang hậu tố tư cách '-tta': 'vinayadharattena' (10.4/10.7/10.10) và 'dhammakathikattena' (11.4/11.7/11.10). Chấp nhận R1-009 đổi 'sự trì luật' / 'sự thuyết pháp' thành 'tư cách người trì luật' / 'tư cách người thuyết pháp', giúp diễn đạt chuẩn xác sự tự mãn về cương vị chuyên môn chứ không chỉ hành vi đơn lẻ."
+    },
+    {
+      "seg_id": "mn113:12.1–13.11 (R1-006)",
+      "note": "Dịch sát hai hạnh đầu-đà: 'āraññiko' là 'người sống ở rừng' (không thêm chữ 'núi' như bản cũ) và bổ sung dấu phẩy ngữ pháp tiếng Việt tại 12.3 (MS in thiếu dấu phẩy sau 'āraññiko'); 'paṁsukūliko' là 'người mặc y phấn tảo', dùng 'hạnh sống ở rừng' và 'hạnh mặc y phấn tảo' song hành với hậu tố '-tta'. Áp dụng khuôn câu 12.10, 13.10 theo R1-006."
+    },
+    {
+      "seg_id": "Ranh giới DQ=+1, khuyến nghị đồng bộ mn113_b02 & hậu kiểm Code Gate 2",
+      "note": "Lô kết thúc giữa bài thuyết mở tại mn113:3.1 nên bảo toàn ranh giới DQ=+1, SQ=0 chờ mn113_b02 đóng DQ=-1. Khuyến nghị khi xử lý T2 cho mn113_b02 đồng bộ các khuôn lặp cùng kinh với mn113_b01: đại từ 'Ta' (thay 'Tôi'), 'tự đề cao mình, khinh chê người khác' (thay 'tự khen mình, chê người khác'), 'đúng pháp và tùy pháp' (thay 'thuận pháp'), 'về điều ấy' (thay 'ở nơi ấy'), 'Dầu' (thay 'Dù'), và 'Chỉ lấy đạo lộ thực hành làm cốt lõi, vị ấy không nhân ... ấy mà tự đề cao mình, cũng không khinh chê người khác.'. Hậu kiểm 114/114 đoạn: SHA-256 8ae09e6df455, Gate 2 PASS (hard_errors=0, warnings=0), DQ=5/4 (end=+1, min=0, max=1), SQ=18/18 (end=0, min=0, max=1), PR=0/0, nest_err=0, straight=0, guillemets=0, dbl_sq=0, em_dash VI/Pāli=0/1 (Evaṁ me sutaṁ— dịch dấu hai chấm theo v1.1.0-LOCKED), ascii_ell=0, U+00D0=0, non_nfc=0, hidden=0, dbl_sp=0, dialect=0, HTML=0, brackets=0, ai_cliche=0."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "mn113:1.2",
+      "minh_chau": "tại tịnh xá ông Anāthapiṇḍika (Cấp Cô Ðộc).",
+      "new_vi": "Một thời, Thế Tôn trú tại Xá-vệ, ở Kỳ Viên, khu vườn của ông Anāthapiṇḍika.",
+      "reason": "Từ chối R1-001: giữ nguyên TM và khóa v1.1.0-LOCKED ('ông Anāthapiṇḍika': 110 lượt final so với 2 lượt 'Cấp Cô Độc'); bỏ chú thích ngoặc đơn và sửa chữ 'Ð' U+00D0."
+    },
+    {
+      "seg_id": "mn113:1.6",
+      "minh_chau": "Thế Tôn nói như sau: [2.4: Thế Tôn giảng như sau]",
+      "new_vi": "Thế Tôn thuyết giảng như sau:",
+      "reason": "Từ chối R1-003: bảo toàn công thức TM áp đảo toàn kho ('Thế Tôn thuyết giảng như sau:': 59 lượt so với 5 lượt 'nói như sau', 5 lượt 'thuyết như sau') tại cả 1.6 và 2.4."
+    },
+    {
+      "seg_id": "mn113:2.1",
+      "minh_chau": "Ta sẽ giảng cho các Ông Chân nhân pháp và phi Chân nhân pháp.",
+      "new_vi": "“Này các Tỷ-kheo, Ta sẽ giảng cho các vị pháp của bậc chân nhân và pháp của người không phải chân nhân.",
+      "reason": "Chấp nhận R1-004: nâng đại từ 'cho các ông' (T1) lên 'cho các vị' cho trang nghiêm, chuẩn mực (32 lượt final / 22 MN)."
+    },
+    {
+      "seg_id": "mn113:2.2",
+      "minh_chau": "Các Ông hãy nghe và suy nghiệm kỹ, Ta sẽ giảng",
+      "new_vi": "Hãy lắng nghe điều ấy, khéo tác ý, Ta sẽ nói.”",
+      "reason": "Chấp nhận R1-005: đổi 'Ta sẽ giảng.”' (T1) thành 'Ta sẽ nói.”' để tách bạch 'bhāsissāmi' với 'desessāmi' (2.1), giữ khóa 'khéo tác ý' (khớp 4 lô MN final / 12 lượt toàn kho)."
+    },
+    {
+      "seg_id": "mn113:2.3",
+      "minh_chau": "“Thưa vâng, bạch Thế Tôn”. Các Tỷ-kheo ấy vâng đáp Thế Tôn.",
+      "new_vi": "“Thưa vâng, bạch Thế Tôn,” các Tỷ-kheo ấy vâng đáp Thế Tôn.",
+      "reason": "Chấp nhận R1-002: bỏ chữ 'vị' dư ở T1 để thống nhất hoàn toàn 'các Tỷ-kheo ấy vâng đáp Thế Tôn.' giữa 1.5 và 2.3 (37 lượt final)."
+    },
+    {
+      "seg_id": "mn113:3.11",
+      "minh_chau": "Người ấy, sau khi lấy đạo lộ (patipadam) làm chánh yếu (antaram), không khen mình chê người vì tự mình thuộc vào gia đình cao sang.",
+      "new_vi": "Chỉ lấy đạo lộ thực hành làm cốt lõi, vị ấy không nhân sự xuất thân từ gia đình cao quý ấy mà tự đề cao mình, cũng không khinh chê người khác.",
+      "reason": "Điều chỉnh R1-006 (áp dụng cả 9 đoạn 3.11, 4-6.12, 7.10, 8.10, 9.10, 10.10, 11.10, 12.10, 13.10): khôi phục 'yeva' ('Chỉ'), 'antaraṁ karitvā' ('làm cốt lõi') và cặp phủ định 'neva ... na ...' ('không ... cũng không ...')."
+    },
+    {
+      "seg_id": "mn113:4-6.1",
+      "minh_chau": "xuất gia từ một gia đình lớn … xuất gia từ một gia đình đại phú …",
+      "new_vi": "Lại nữa, này các Tỷ-kheo, người không phải chân nhân xuất gia từ một gia đình lớn …pe… | xuất gia từ một gia đình giàu có lớn …pe…",
+      "reason": "Điều chỉnh R1-007: khôi phục nguyên văn dấu tỉnh lược Mahāsaṅgīti '…pe…' tại 4-6.1 và 4-6.2 (theo mn100_b02 R1-10 và 42 lượt MN final), không thêm lời biên tập ngoài nguyên bản."
+    },
+    {
+      "seg_id": "mn113:8.1",
+      "minh_chau": "được các vật (cúng dường) như y phục, đồ ăn khất thực, sàng tọa, y liệu trị bệnh. [SC 9: y liệu trị bịnh]",
+      "new_vi": "Lại nữa, này các Tỷ-kheo, người không phải chân nhân thường nhận được y phục, đồ ăn khất thực, sàng tọa, thuốc men và vật dụng cho người bệnh.",
+      "reason": "Điều chỉnh R1-008 (áp dụng cả 8.1, 8.3, 8.8): thêm sắc thái tần suất 'thường nhận được' cho 'lābhī' (tránh cụm đọc nhầm 'người thường') và đổi 'vật dụng trị bệnh' thành 'vật dụng cho người bệnh' sát hợp từ 'gilānappaccayabhesajjaparikkhārānaṁ'."
+    },
+    {
+      "seg_id": "mn113:10.4",
+      "minh_chau": "Do tự mình trì luật, người ấy khen mình chê người. [SC 14: Vì tự mình là người thuyết pháp]",
+      "new_vi": "Vị ấy nhân tư cách người trì luật ấy mà tự đề cao mình, khinh chê người khác. | Vị ấy nhân tư cách người thuyết pháp ấy mà tự đề cao mình, khinh chê người khác.",
+      "reason": "Chấp nhận R1-009 (áp dụng cả 10.4, 10.7, 10.10 và 11.4, 11.7, 11.10): đổi 'sự trì luật' / 'sự thuyết pháp' thành 'tư cách người trì luật' / 'tư cách người thuyết pháp' sát hậu tố trừu tượng '-tta'."
+    }
+  ]
+}

@@ -1,0 +1,528 @@
+{
+  "batch_id": "mn95_b01",
+  "phase": "phase3_10",
+  "sha256_final": "8afc3319f51dca90bc0a4614947a758e10d35e0bb955637ceeb7deca0fd8846f",
+  "final_sha256": "8afc3319f51dca90bc0a4614947a758e10d35e0bb955637ceeb7deca0fd8846f",
+  "gate1_warnings_resolved": 1,
+  "gate1_warning_resolutions": [
+    {
+      "check": "NEGATION_REVIEW",
+      "seg_id": "mn95:9.27",
+      "resolution": "FALSE_POSITIVE_ENCLITIC_PRONOUN",
+      "pali_excerpt": "Ye kho te samaṇā vā brāhmaṇā vā amhākaṁ gāmakkhettaṁ āgacchanti, atithī no te honti.",
+      "vi_final": "Những Sa-môn hay Bà-la-môn nào đến địa phận làng của chúng ta đều là khách của chúng ta.",
+      "rationale": "Cảnh báo mềm do regex PALI_NEG_RE bắt nhầm tiểu từ enclitic ngôi thứ nhất số nhiều 'no' (= 'amhākaṁ', 'của chúng ta / đối với chúng ta' trong 'atithī no te honti' = 'họ là khách của chúng ta'), không phải phó từ phủ định 'no' ('không'). Đối chiếu EN Sujato ('is our guest') và văn cảnh 9.28–9.30 xác nhận câu mang nghĩa khẳng định; giữ nguyên bản dịch tiếng Việt không thêm phủ định."
+    }
+  ],
+  "summary": {
+    "total_findings": 18,
+    "accepted": 13,
+    "modified": 4,
+    "rejected": 1,
+    "gate1_warnings_resolved": 1,
+    "t2_extra_refinements": 0,
+    "gate2_hard_errors": 0,
+    "gate2_warnings": 1,
+    "philological_notes_count": 10,
+    "segments_total": 139,
+    "segments_modified": 26,
+    "final_sha256": "8afc3319f51dca90bc0a4614947a758e10d35e0bb955637ceeb7deca0fd8846f",
+    "final_sha256_short12": "8afc3319f51d",
+    "modified_segment_ids": [
+      "mn95:1.3",
+      "mn95:2.1",
+      "mn95:3.2",
+      "mn95:3.5",
+      "mn95:4.1",
+      "mn95:5.2",
+      "mn95:5.3",
+      "mn95:5.4",
+      "mn95:6.1",
+      "mn95:7.5",
+      "mn95:8.15",
+      "mn95:8.16",
+      "mn95:9.4",
+      "mn95:9.10",
+      "mn95:9.15",
+      "mn95:9.21",
+      "mn95:9.22",
+      "mn95:9.25",
+      "mn95:9.26",
+      "mn95:9.29",
+      "mn95:11.7",
+      "mn95:11.9",
+      "mn95:12.3",
+      "mn95:12.10",
+      "mn95:12.11",
+      "mn95:13.17"
+    ],
+    "quote_balance": {
+      "double_curly": "24/24",
+      "single_curly": "13/13",
+      "parens": "1/1",
+      "dq_diff": 0,
+      "dq_min_depth": 0,
+      "dq_max_depth": 1,
+      "dq_end_depth": 0,
+      "sq_diff": 0,
+      "sq_min_depth": 0,
+      "sq_max_depth": 1,
+      "sq_end_depth": 0,
+      "paren_diff": 0,
+      "paren_min_depth": 0,
+      "paren_max_depth": 1,
+      "paren_end_depth": 0,
+      "straight_quotes": 0,
+      "guillemets": 0,
+      "double_sq_closing": 0,
+      "q_outside_dq": 0,
+      "q_inside_dq": 7,
+      "nesting_errors": 0,
+      "em_dash_vi": 4,
+      "em_dash_pali": 5,
+      "ascii_ellipsis": 0,
+      "no_space_ellipsis": 0,
+      "u00d0": 0,
+      "non_nfc": 0,
+      "hidden_chars": 0,
+      "double_spaces": 0,
+      "bad_dialect": 0,
+      "html": 0,
+      "square_brackets": 0
+    }
+  },
+  "adjudications": [
+    {
+      "id": "F01",
+      "finding_id": "F01",
+      "seg_id": "mn95:9.4",
+      "affected_segs": [
+        "mn95:9.4"
+      ],
+      "source": "R1",
+      "severity": "MEDIUM",
+      "severity_tier": "B",
+      "category": "consistency_register",
+      "issue": "Trong cùng bài đáp của Bà-la-môn Caṅkī, tiếng gọi `bho` ở 18+ câu song song (`mn95:9.2`, `9.5`, `9.7`–`9.9`, `9.11`–`9.26`, `9.33`, `9.37`) đều dịch thống nhất là `này các Hiền giả` / `Này các Hiền giả`, nhưng riêng `mn95:9.4` (và `9.10`) lại đột ngột chuyển sang `Thưa chư vị`, làm lệch giọng điệu tôn ti của lãnh chúa Caṅkī (như lời người quản gia thưa gửi).",
+      "pali_evidence": "Samaṇo khalu, bho, gotamo ubhato sujāto mātito ca pitito ca saṁsuddhagahaṇiko yāva sattamā pitāmahayugā akkhitto anupakkuṭṭho jātivādena.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Trong cùng bài đáp của Bà-la-môn Caṅkī, hô ngữ 'bho' ở hơn 20 câu song song (9.2, 9.5, 9.7–9.9, 9.11–9.26, 9.33, 9.37) đều dịch thống nhất là 'này các Hiền giả' / 'Này các Hiền giả'. Riêng 9.4 và 9.10 kế thừa lệch từ TM ('Thưa chư vị', vốn mang giọng kính cẩn của người dưới như DN 5), làm đứt mạch tôn ti lãnh chúa của Caṅkī. Ghi đè TM để đồng bộ 100% thành 'Này các Hiền giả'.",
+      "before": "Thưa chư vị, thật vậy, Sa-môn Gotama xuất thân cao quý cả hai bên mẫu hệ lẫn phụ hệ, dòng giống thanh tịnh suốt bảy đời tổ phụ, không bị chê trách, không bị dị nghị nào về dòng dõi xuất sinh.",
+      "after": "Này các Hiền giả, thật vậy, Sa-môn Gotama xuất thân cao quý cả hai bên mẫu hệ lẫn phụ hệ, dòng giống thanh tịnh suốt bảy đời tổ phụ, không bị chê trách, không bị dị nghị nào về dòng dõi xuất sinh."
+    },
+    {
+      "id": "F02",
+      "finding_id": "F02",
+      "seg_id": "mn95:9.10",
+      "affected_segs": [
+        "mn95:9.10"
+      ],
+      "source": "R1",
+      "severity": "MEDIUM",
+      "severity_tier": "B",
+      "category": "consistency_register",
+      "issue": "Cùng lỗi bất nhất xưng hô như `mn95:9.4`: `bho` dịch `Thưa chư vị` thay vì `Này các Hiền giả` như toàn bộ các đoạn còn lại trong cùng lời phát biểu của Caṅkī.",
+      "pali_evidence": "Samaṇo khalu, bho, gotamo abhirūpo dassanīyo pāsādiko paramāya vaṇṇapokkharatāya samannāgato brahmavaṇṇī brahmavacchasī akhuddāvakāso dassanāya …pe…",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn cùng căn cứ ngữ dụng như F01: thay 'Thưa chư vị' (lệch từ TM) bằng 'Này các Hiền giả' để nhất quán xưng hô 'bho' xuyên suốt bài đáp của Bà-la-môn Caṅkī (phối hợp với F04 chuẩn hóa khoảng trắng trước '…').",
+      "before": "Thưa chư vị, thật vậy, Sa-môn Gotama đoan trang, khả ái, tạo niềm hoan hỷ, sở hữu dung sắc tuyệt mỹ, dung mạo và oai quang rạng ngời như Phạm thiên, dáng vẻ cao quý đáng ngưỡng vọng…",
+      "after": "Này các Hiền giả, thật vậy, Sa-môn Gotama đoan trang, khả ái, tạo niềm hoan hỷ, sở hữu dung sắc tuyệt mỹ, dung mạo và oai quang rạng ngời như Phạm thiên, dáng vẻ cao quý đáng ngưỡng vọng …"
+    },
+    {
+      "id": "F03",
+      "finding_id": "F03",
+      "seg_id": "mn95:12.3",
+      "affected_segs": [
+        "mn95:12.3"
+      ],
+      "source": "R1",
+      "severity": "MEDIUM",
+      "severity_tier": "B",
+      "category": "discourse_logic",
+      "issue": "`tathā hi` là liên từ viện dẫn căn cứ/chứng cứ (`bởi lẽ / bằng chứng là / thật vậy, vì`), nêu lý do khiến Thế Tôn suy luận ở `mn95:12.2` rằng Kāpaṭika *sẽ* bàn luận về Veda. Dịch thành `Thế nên ... mới ...` đảo sang quan hệ kết quả sau thì tương lai `sẽ bàn luận`, hơi gượng về logic mạch văn; đồng thời `sampurekkharonti` có sắc thái `đưa lên trước / tiến cử làm đại diện`.",
+      "pali_evidence": "Tathā hi naṁ brāhmaṇā sampurekkharontī”ti.",
+      "decision": "MODIFIED",
+      "rationale": "Tiếp nhận chẩn đoán xác đáng của R1: 'tathā hi' là liên từ viện dẫn căn cứ/bằng chứng giải thích cho suy luận tương lai ở 12.2 ('addhā kho ... kathā bhavissati'), không phải quan hệ kết quả ('Thế nên ... mới ...'); đồng thời 'sampurekkharonti' (sam-puras-karoti) có sắc thái 'đưa lên phía trước / trọng vọng'. Tinh chỉnh gợi ý 'cử chàng ra' thành 'Bởi lẽ các vị Bà-la-môn đề cao và đưa chàng ra phía trước như vậy.”' để sát nghĩa nguyên căn *puras-karoti* và tránh giọng hành chính.",
+      "before": "Thế nên các vị Bà-la-môn mới đề cao chàng như vậy.”",
+      "after": "Bởi lẽ các vị Bà-la-môn đề cao và đưa chàng ra phía trước như vậy.”"
+    },
+    {
+      "id": "F04",
+      "finding_id": "F04",
+      "seg_id": "mn95:9.10",
+      "affected_segs": [
+        "mn95:9.10"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "severity_tier": "C",
+      "category": "formatting_punctuation",
+      "issue": "Thiếu khoảng trắng trước dấu lược `…` (`ngưỡng vọng…`). Toàn bộ 26 đoạn lược `…pe…` khác trong lô (`mn95:8.7`–`8.14`, `9.7`–`9.9`, `9.11`–`9.25`) đều có khoảng trắng trước `…`.",
+      "pali_evidence": "akhuddāvakāso dassanāya …pe…",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Bổ sung khoảng trắng trước dấu lược '…' ('ngưỡng vọng …') để đồng bộ với 26/26 đoạn lược '…pe…' khác trong lô (như 8.9, 9.7–9.9, 9.11–9.25).",
+      "before": "Thưa chư vị, thật vậy, Sa-môn Gotama đoan trang, khả ái, tạo niềm hoan hỷ, sở hữu dung sắc tuyệt mỹ, dung mạo và oai quang rạng ngời như Phạm thiên, dáng vẻ cao quý đáng ngưỡng vọng…",
+      "after": "Này các Hiền giả, thật vậy, Sa-môn Gotama đoan trang, khả ái, tạo niềm hoan hỷ, sở hữu dung sắc tuyệt mỹ, dung mạo và oai quang rạng ngời như Phạm thiên, dáng vẻ cao quý đáng ngưỡng vọng …"
+    },
+    {
+      "id": "F05",
+      "finding_id": "F05",
+      "seg_id": "mn95:1.3",
+      "affected_segs": [
+        "mn95:1.3",
+        "mn95:3.2",
+        "mn95:4.1",
+        "mn95:5.2",
+        "mn95:5.4",
+        "mn95:6.1",
+        "mn95:9.26",
+        "mn95:9.29"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "severity_tier": "C",
+      "category": "terminology_typography",
+      "issue": "Từ `sāla` để chữ thường không in nghiêng nhưng vẫn mang dấu phụ Pāli giữa câu tiếng Việt (lặp lại ở `mn95:3.2`, `4.1`, `5.2`, `5.4`, `6.1`, `9.26`, `9.29`). Đây là tên loài cây phổ biến trong kinh điển Việt ngữ, nên Việt hóa thành `cây sa-la` (hoặc in nghiêng *sāla*) cho đồng bộ và dễ đọc.",
+      "pali_evidence": "devavane sālavane.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn và đồng bộ cả 8/8 phân đoạn. Kiểm toán toàn kho các bản '_final.json' cho thấy cách Việt hóa 'sa-la' đã phổ biến hơn ('sa-la': 27 lượt/10 lô, gồm DN 16, DN 21, MN 1, MN 21, Dhp) so với để chữ thường có dấu phụ 'sāla' (22 lượt/9 lô). Chuyển 'rừng cây sāla' thành 'rừng cây sa-la' giúp câu văn mạch lạc, đồng bộ với 'cà-sa' (9.9), trong khi vẫn bảo toàn tên rừng riêng 'Devavana'.",
+      "before": "mn95:1.3: Tại nơi ấy, Thế Tôn an trú ở Opāsāda, phía bắc Opāsāda, tại rừng Devavana, rừng cây sāla.; mn95:3.2: “Này chư vị, nghe nói Sa-môn Gotama, người con dòng Sakya, xuất gia từ gia tộc Sakya, đang du hành trong xứ Kiều-tát-la cùng với đại chúng Tỷ-kheo, đã đến Opāsāda và đang an trú ở Opāsāda, phía bắc Opāsāda, tại rừng Devavana, rừng cây sāla.; mn95:4.1: Rồi các Bà-la-môn và gia chủ ở Opāsāda rời khỏi Opāsāda, tụ họp thành từng đoàn từng nhóm, hướng về phía bắc đi đến rừng Devavana, rừng cây sāla. (+5 segs)",
+      "after": "mn95:1.3: Tại nơi ấy, Thế Tôn an trú ở Opāsāda, phía bắc Opāsāda, tại rừng Devavana, rừng cây sa-la.; mn95:3.2: “Này chư vị, nghe nói Sa-môn Gotama, người con dòng Sakya, xuất gia từ gia tộc Sakya, đang du hành trong xứ Kiều-tát-la cùng với đại chúng Tỷ-kheo, đã đến Opāsāda và đang an trú ở Opāsāda, phía bắc Opāsāda, tại rừng Devavana, rừng cây sa-la.; mn95:4.1: Rồi các Bà-la-môn và gia chủ ở Opāsāda rời khỏi Opāsāda, tụ họp thành từng đoàn từng nhóm, hướng về phía bắc đi đến rừng Devavana, rừng cây sa-la. (+5 segs)"
+    },
+    {
+      "id": "F06",
+      "finding_id": "F06",
+      "seg_id": "mn95:2.1",
+      "affected_segs": [
+        "mn95:2.1",
+        "mn95:8.15",
+        "mn95:8.16"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "severity_tier": "C",
+      "category": "lexical_precision",
+      "issue": "Hai sắc thái nhẹ (lặp lại ở `mn95:8.15`, `8.16`): (1) `ajjhāvasati` trong ngữ cảnh lãnh ấp mang nghĩa `cai quản / làm chủ và cư trú tại`, không chỉ `cư trú`; (2) `brahmadeyyaṁ` vừa gợi nghĩa lịch sử đất miễn thuế ban cho Bà-la-môn, vừa mang nghĩa chú giải Pāli (*seṭṭhadeyya*) là `ân tứ tối thượng / trọn quyền`. Dịch hiện tại chấp nhận được nhưng hơi bó hẹp sắc thái *brahma* = tối thượng.",
+      "pali_evidence": "opāsādaṁ ajjhāvasati ... rājadāyaṁ brahmadeyyaṁ.",
+      "decision": "MODIFIED",
+      "rationale": "Tiếp nhận vế (1) và điều chỉnh vế (2). Với 'ajjhāvasati' (chỉ lãnh chúa cai quản thái ấp tại 2.1, 8.15, 8.16; KHÔNG sửa 7.1 vì gốc là 'paṭivasanti' — tạm cư trú), nâng từ 'đang cư trú tại Opāsāda' thành 'đang cư trú và cai quản tại Opāsāda' cho khớp dn4:1.4, dn5:1.4, dn12:1.3 và dn23:1.4. Với 'brahmadeyyaṁ', giữ 'đất ban riêng cho Bà-la-môn' khớp tiền lệ dn12:1.3 (cùng công thức vua Pasenadi xứ Kiều-tát-la) thay vì diễn giải rộng 'phần ban tặng trọn quyền' hoặc dùng từ tối nghĩa 'phạm thí tối thượng'; ghi chú thêm nghĩa chú giải *seṭṭhadeyya* ('ân tứ tối thượng') tại philological_notes.",
+      "before": "mn95:2.1: Lúc bấy giờ, Bà-la-môn Caṅkī đang cư trú tại Opāsāda, một nơi đông đúc dân cư, dồi dào cỏ, củi, nước và ngũ cốc, là sản nghiệp hoàng gia do vua Pasenadi xứ Kiều-tát-la ban tặng làm ân tứ của nhà vua, đất ban riêng cho Bà-la-môn.; mn95:8.15: bởi vì Tôn giả Caṅkī đang cư trú tại Opāsāda, một nơi đông đúc dân cư, dồi dào cỏ, củi, nước và ngũ cốc, là sản nghiệp hoàng gia do vua Pasenadi xứ Kiều-tát-la ban tặng làm ân tứ của nhà vua, đất ban riêng cho Bà-la-môn.; mn95:8.16: Chính vì Tôn giả Caṅkī đang cư trú tại Opāsāda, một nơi đông đúc dân cư, dồi dào cỏ, củi, nước và ngũ cốc, là sản nghiệp hoàng gia do vua Pasenadi xứ Kiều-tát-la ban tặng làm ân tứ của nhà vua, đất ban riêng cho Bà-la-môn, nên xét theo yếu tố này thì không xứng đáng khi Tôn giả Caṅkī phải đi đến yết kiến Sa-môn Gotama;",
+      "after": "mn95:2.1: Lúc bấy giờ, Bà-la-môn Caṅkī đang cư trú và cai quản tại Opāsāda, một nơi đông đúc dân cư, dồi dào cỏ, củi, nước và ngũ cốc, là sản nghiệp hoàng gia do vua Pasenadi xứ Kiều-tát-la ban tặng làm ân tứ của nhà vua, đất ban riêng cho Bà-la-môn.; mn95:8.15: bởi vì Tôn giả Caṅkī đang cư trú và cai quản tại Opāsāda, một nơi đông đúc dân cư, dồi dào cỏ, củi, nước và ngũ cốc, là sản nghiệp hoàng gia do vua Pasenadi xứ Kiều-tát-la ban tặng làm ân tứ của nhà vua, đất ban riêng cho Bà-la-môn.; mn95:8.16: Chính vì Tôn giả Caṅkī đang cư trú và cai quản tại Opāsāda, một nơi đông đúc dân cư, dồi dào cỏ, củi, nước và ngũ cốc, là sản nghiệp hoàng gia do vua Pasenadi xứ Kiều-tát-la ban tặng làm ân tứ của nhà vua, đất ban riêng cho Bà-la-môn, nên xét theo yếu tố này thì không xứng đáng khi Tôn giả Caṅkī phải đi đến yết kiến Sa-môn Gotama;"
+    },
+    {
+      "id": "F07",
+      "finding_id": "F07",
+      "seg_id": "mn95:3.5",
+      "affected_segs": [
+        "mn95:3.5"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "severity_tier": "C",
+      "category": "naturalness",
+      "issue": "Cách nói `tuyên thuyết thế giới này` hơi sát cấu trúc ngoại động từ Pāli; trong tiếng Việt tự nhiên hơn khi thêm giới từ `về`.",
+      "pali_evidence": "So imaṁ lokaṁ sadevakaṁ ... sayaṁ abhiññā sacchikatvā pavedeti.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Thêm giới từ 'về' ('tuyên thuyết về thế giới này') cho tự nhiên trong cú pháp tiếng Việt và đồng bộ trực tiếp với hai bài kinh liền kề trong Brāhmaṇavagga là mn91:3.5 và mn92:2.5 (dù các lô DN cũ hơn để 'tuyên thuyết thế giới này').",
+      "before": "Ngài tự mình dùng thắng trí chứng ngộ rồi tuyên thuyết thế giới này cùng với chư Thiên, Ma vương và Phạm thiên, cùng với quần chúng gồm các Sa-môn, Bà-la-môn, chư Thiên và loài người.",
+      "after": "Ngài tự mình dùng thắng trí chứng ngộ rồi tuyên thuyết về thế giới này cùng với chư Thiên, Ma vương và Phạm thiên, cùng với quần chúng gồm các Sa-môn, Bà-la-môn, chư Thiên và loài người."
+    },
+    {
+      "id": "F08",
+      "finding_id": "F08",
+      "seg_id": "mn95:5.3",
+      "affected_segs": [
+        "mn95:5.3"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "severity_tier": "C",
+      "category": "consistency_pronoun",
+      "issue": "Đại từ chỉ Bà-la-môn Caṅkī không nhất quán trong lời kể: `mn95:5.3` dùng `vị ấy`, trong khi `mn95:10.1`–`10.2` dùng `ông` (và `mn95:6.8` cũng dùng `ông` cho người quản gia).",
+      "pali_evidence": "Disvā khattaṁ āmantesi:",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Đổi đại từ trần thuật chỉ Bà-la-môn Caṅkī từ 'vị ấy' (kế thừa TM) thành 'ông' để thống nhất với mn95:10.1 và 10.2 (vốn đã chỉnh từ TM 'anh' sang 'ông'). Đại từ 'ông' ở 6.8 chỉ người quản gia trong phân đoạn độc lập, không gây mơ hồ.",
+      "before": "Thấy vậy, vị ấy liền gọi người quản gia đến hỏi:",
+      "after": "Thấy vậy, ông liền gọi người quản gia đến hỏi:"
+    },
+    {
+      "id": "F09",
+      "finding_id": "F09",
+      "seg_id": "mn95:7.5",
+      "affected_segs": [
+        "mn95:7.5"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "severity_tier": "C",
+      "category": "naturalness",
+      "issue": "Trật tự `Có thật chăng Tôn giả Caṅkī sẽ đi...` hơi gượng, mang dấu vết cú pháp Pāli (`saccaṁ kira ...`).",
+      "pali_evidence": "“saccaṁ kira bhavaṁ caṅkī samaṇaṁ gotamaṁ dassanāya upasaṅkamissatī”ti?",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Sắp lại trật tự nghi vấn 'Có thật là Tôn giả Caṅkī sẽ đi đến yết kiến Sa-môn Gotama chăng?' cho thoát dấu vết cú pháp Pāli ('saccaṁ kira ...') và tự nhiên hơn trong tiếng Việt, đồng thời giữ nguyên sắc thái kính trọng 'Tôn giả Caṅkī'.",
+      "before": "“Có thật chăng Tôn giả Caṅkī sẽ đi đến yết kiến Sa-môn Gotama?”",
+      "after": "“Có thật là Tôn giả Caṅkī sẽ đi đến yết kiến Sa-môn Gotama chăng?”"
+    },
+    {
+      "id": "F10",
+      "finding_id": "F10",
+      "seg_id": "mn95:9.15",
+      "affected_segs": [
+        "mn95:9.15"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "severity_tier": "C",
+      "category": "anti_embellishment",
+      "issue": "Từ ghép `apāpapurekkhāro` (không lấy điều ác làm tôn chỉ / không có ác ý) được tách thành hai vế (`luôn hướng điều thiện lành` và `không ác ý`), hơi dư diễn giải so với nguyên văn Pāli.",
+      "pali_evidence": "apāpapurekkhāro brahmaññāya pajāya …pe…",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Hợp từ phủ định 'apāpapurekkhāro' (a-pāpa-purekkhāra) chỉ việc không lấy điều ác làm tôn chỉ / không đặt điều ác lên hàng đầu. Cụm TM kế thừa từ dn4:6.16 ('luôn hướng điều thiện lành và không ác ý') tách làm hai vế và tự thêm ý khẳng định không có mặt trong nguyên bản MS. Sửa thành 'không đặt điều ác lên hàng đầu đối với cộng đồng Bà-la-môn …' bám sát nguyên chữ MS và Hiến pháp chống diễn giải thêm.",
+      "before": "Này các Hiền giả, thật vậy, Sa-môn Gotama là bậc thuyết về nghiệp, thuyết về hành động, luôn hướng điều thiện lành và không ác ý đối với cộng đồng Bà-la-môn …",
+      "after": "Này các Hiền giả, thật vậy, Sa-môn Gotama là bậc thuyết về nghiệp, thuyết về hành động, không đặt điều ác lên hàng đầu đối với cộng đồng Bà-la-môn …"
+    },
+    {
+      "id": "F11",
+      "finding_id": "F11",
+      "seg_id": "mn95:9.21",
+      "affected_segs": [
+        "mn95:9.21"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "severity_tier": "C",
+      "category": "consistency_formula",
+      "issue": "Bất nhất nhỏ trong câu tụng danh hiệu lặp lại: `mn95:9.21` thêm chữ `thật` (`thật là`), còn `mn95:3.4` và `mn95:6.3` là `Thế Tôn ấy là bậc A-la-hán...`.",
+      "pali_evidence": "‘itipi so bhagavā arahaṁ sammāsambuddho ... buddho bhagavā’ti …pe…",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Bỏ chữ 'thật' thừa trong công thức tán thán 'itipi so bhagavā...' kế thừa từ TM, đồng bộ nguyên văn 3/3 lượt trong lô tại mn95:3.4, 6.3 và 9.21 ('Thế Tôn ấy là bậc A-la-hán, ...').",
+      "before": "‘Thế Tôn ấy thật là bậc A-la-hán, Chánh Đẳng Giác, Minh Hạnh Túc, Thiện Thệ, Thế Gian Giải, Vô Thượng Điều Ngự Trượng Phu, Thiên Nhân Sư, Phật, Thế Tôn’ …",
+      "after": "‘Thế Tôn ấy là bậc A-la-hán, Chánh Đẳng Giác, Minh Hạnh Túc, Thiện Thệ, Thế Gian Giải, Vô Thượng Điều Ngự Trượng Phu, Thiên Nhân Sư, Phật, Thế Tôn’ …"
+    },
+    {
+      "id": "F12",
+      "finding_id": "F12",
+      "seg_id": "mn95:9.22",
+      "affected_segs": [
+        "mn95:9.22"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "severity_tier": "C",
+      "category": "consistency_capitalization",
+      "issue": "Viết thường `đại nhân`, không đồng bộ với `các tướng Đại nhân` ở `mn95:8.8` và `mn95:11.2`.",
+      "pali_evidence": "dvattiṁsamahāpurisalakkhaṇehi samannāgato …pe…",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Viết hoa 'Đại nhân' ('bậc Đại nhân') để thống nhất 100% với mn95:8.8, 11.2 và toàn bộ kiểm toán kho MN/DN liền kề (mn91_b01: 16/16, mn92_b01: 10/10, mn93_b01: 2/2, dn30_b01: 29/29 = 'Đại nhân').",
+      "before": "Này các Hiền giả, thật vậy, Sa-môn Gotama đầy đủ ba mươi hai tướng tốt của bậc đại nhân …",
+      "after": "Này các Hiền giả, thật vậy, Sa-môn Gotama đầy đủ ba mươi hai tướng tốt của bậc Đại nhân …"
+    },
+    {
+      "id": "F13",
+      "finding_id": "F13",
+      "seg_id": "mn95:9.25",
+      "affected_segs": [
+        "mn95:9.25"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "severity_tier": "C",
+      "category": "lexical_precision",
+      "issue": "`saputtadāro` nghĩa trung tính là `cùng với vợ con`. Dùng `thê thiếp` khá hợp với hai vị vua ở `mn95:9.23`–`9.24`, nhưng hơi lệch sắc thái với một vị Bà-la-môn như Pokkharasāti.",
+      "pali_evidence": "brāhmaṇo pokkharasāti saputtadāro pāṇehi saraṇaṁ gato …pe…",
+      "decision": "MODIFIED",
+      "rationale": "Tiếp nhận nhận xét tinh tế rằng 'thê thiếp' hợp với hai vị vua Bimbisāra (9.23) và Pasenadi (9.24) nhưng hơi lệch sắc thái với Bà-la-môn Pokkharasāti (9.25). Điều chỉnh gợi ý 'vợ con' thành 'cùng với con cái và thê tử' để vừa sát trật tự hợp từ 'saputtadāro' (putta = con cái, dāra = vợ/thê tử), vừa giữ nguyên cấu trúc điệp song hành trang nghiêm với 9.23–9.24.",
+      "before": "Này các Hiền giả, thật vậy, Bà-la-môn Pokkharasāti cùng với con cái và thê thiếp đã trọn đời quy y Sa-môn Gotama …",
+      "after": "Này các Hiền giả, thật vậy, Bà-la-môn Pokkharasāti cùng với con cái và thê tử đã trọn đời quy y Sa-môn Gotama …"
+    },
+    {
+      "id": "F14",
+      "finding_id": "F14",
+      "seg_id": "mn95:11.7",
+      "affected_segs": [
+        "mn95:11.7",
+        "mn95:12.10"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "severity_tier": "C",
+      "category": "register_consistency",
+      "issue": "Ghi nhận tùy chọn về sắc thái (lặp ở `mn95:12.10` với Kāpaṭika): `bạch Thế Tôn` là lối dịch quen thuộc của kinh điển Việt ngữ, nhưng ở đây người đối thoại là Bà-la-môn ngoại đạo gọi Ngài là `Tôn giả Gotama` (`bhavaṁ gotamo` / `bho gotama`). Dùng `thưa với Thế Tôn` / `nói với Thế Tôn` sẽ khớp hơn với sắc thái lời thoại trực tiếp phía sau.",
+      "pali_evidence": "Evaṁ vutte, caṅkī brāhmaṇo bhagavantaṁ etadavoca:",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn và áp dụng đồng bộ cho cả Bà-la-môn Caṅkī (11.7) lẫn thanh niên Kāpaṭika (12.10). Trong lời thoại trực tiếp ngay sau, hai nhân vật ngoại đạo này đều gọi Đức Phật là 'Tôn giả Gotama' ('bho gotama' / 'bhavaṁ gotamo'). Dùng 'thưa với Thế Tôn:' khớp sắc thái hơn 'bạch Thế Tôn:' và đồng bộ trực tiếp với tiền lệ mn93:5.2 ('thanh niên Assalāyana thưa với Thế Tôn:').",
+      "before": "mn95:11.7: Nghe nói vậy, Bà-la-môn Caṅkī bạch Thế Tôn:; mn95:12.10: Rồi thanh niên Kāpaṭika bạch Thế Tôn:",
+      "after": "mn95:11.7: Nghe nói vậy, Bà-la-môn Caṅkī thưa với Thế Tôn:; mn95:12.10: Rồi thanh niên Kāpaṭika thưa với Thế Tôn:"
+    },
+    {
+      "id": "F15",
+      "finding_id": "F15",
+      "seg_id": "mn95:11.9",
+      "affected_segs": [
+        "mn95:11.9"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "severity_tier": "C",
+      "category": "consistency_terminology",
+      "issue": "Cùng tính từ `kalyāṇavākkaraṇo` nhưng ở `mn95:8.11` và `mn95:9.12` dịch `cách phát âm tao nhã`, sang `mn95:11.9` lại chuyển sang `có tài diễn đạt tao nhã`.",
+      "pali_evidence": "kalyāṇavākkaraṇo ca kāpaṭiko māṇavo",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Thống nhất thuật ngữ 'kalyāṇavākkaraṇo' giữa mn95:8.11, 9.12 và 11.9 thành 'cách phát âm tao nhã' thay vì đổi sang 'có tài diễn đạt tao nhã' tại 11.9.",
+      "before": "Thanh niên Kāpaṭika là con nhà danh giá, thanh niên Kāpaṭika lại đa văn, thanh niên Kāpaṭika lại sáng suốt, thanh niên Kāpaṭika lại có tài diễn đạt tao nhã, và thanh niên Kāpaṭika đủ khả năng đối đáp với Tôn giả Gotama về điều này.”",
+      "after": "Thanh niên Kāpaṭika là con nhà danh giá, thanh niên Kāpaṭika lại đa văn, thanh niên Kāpaṭika lại sáng suốt, thanh niên Kāpaṭika lại có cách phát âm tao nhã, và thanh niên Kāpaṭika đủ khả năng đối đáp với Tôn giả Gotama về điều này.”"
+    },
+    {
+      "id": "F16",
+      "finding_id": "F16",
+      "seg_id": "mn95:12.11",
+      "affected_segs": [
+        "mn95:12.11"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "severity_tier": "C",
+      "category": "naturalness_repetition",
+      "issue": "Lặp từ `truyền` ba lần liên tiếp (`truyền thừa ... tương truyền ... truyền thống`), hơi nặng nhịp.",
+      "pali_evidence": "itihitihaparamparāya piṭakasampadāya",
+      "decision": "MODIFIED",
+      "rationale": "Tiếp nhận phê bình chính xác về lỗi điệp từ 'truyền' ba lần liên tiếp ('truyền thừa ... tương truyền ... truyền thống'). Tuy nhiên, gợi ý của R1 ('lưu truyền ... khẩu truyền ... truyền thống') vẫn giữ nguyên ba chữ 'truyền'! Tinh chỉnh thành 'được lưu giữ qua lối tương truyền nối tiếp và uy tín thánh tạng': giảm còn đúng một chữ 'truyền', giữ sắc thái nguyên căn *iti-ha-iti-ha* ('tương truyền nối tiếp' hơn là 'khẩu truyền'), và đồng bộ 'uy tín thánh tạng' cho 'piṭakasampadāya' với tiền lệ mn76:24.2 ('uy tín kinh tạng').",
+      "before": "“Thưa Tôn giả Gotama, đối với những lời thánh chú cổ xưa của các Bà-la-môn được truyền thừa qua tương truyền nối tiếp và truyền thống thánh tạng, trong đó các Bà-la-môn quả quyết đi đến kết luận:",
+      "after": "“Thưa Tôn giả Gotama, đối với những lời thánh chú cổ xưa của các Bà-la-môn được lưu giữ qua lối tương truyền nối tiếp và uy tín thánh tạng, trong đó các Bà-la-môn quả quyết đi đến kết luận:"
+    },
+    {
+      "id": "F17",
+      "finding_id": "F17",
+      "seg_id": "mn95:13.17",
+      "affected_segs": [
+        "mn95:13.17"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "severity_tier": "C",
+      "category": "naturalness_syntax",
+      "issue": "Cấu trúc `của các vị tôn sư nào của các Bà-la-môn` chồng hai chữ `của` liền nhau, kém mạch lạc so với câu hỏi song song `mn95:13.5`.",
+      "pali_evidence": "natthi koci brāhmaṇānaṁ ekācariyopi ekācariyapācariyopi, yāva sattamā ācariyamahayugāpi, yo evamāha:",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Đảo 'giữa các Bà-la-môn' lên đầu mệnh đề để khử lỗi chồng hai chữ 'của' liền nhau ('của các vị tôn sư nào của các Bà-la-môn') và khôi phục cấu trúc song hành tuyệt đối với câu hỏi 13.5 và câu tóm 13.14.",
+      "before": "không có lấy một vị tôn sư nào, hay một vị tôn sư của các vị tôn sư nào của các Bà-la-môn, ngược lên đến bảy đời đại tôn sư, nói như vầy:",
+      "after": "giữa các Bà-la-môn không có lấy một vị tôn sư nào, hay một vị tôn sư của các vị tôn sư nào, ngược lên đến bảy đời đại tôn sư, nói như vầy:"
+    },
+    {
+      "id": "F18",
+      "finding_id": "F18",
+      "seg_id": "mn95:13.25",
+      "affected_segs": [
+        "mn95:13.25"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "severity_tier": "C",
+      "category": "consistency_pronoun",
+      "issue": "Thanh niên Kāpaṭika (dòng họ Bhāradvāja) mới khoảng 16 tuổi (`mn95:11.2`), lời kể gọi `chàng` (`11.2`, `11.3`, `12.3`) và Thế Tôn từng gọi là `Hiền giả Bhāradvāja` (`11.5`–`11.6`). Dùng đại từ `ông` ở đây hơi cứng theo khuôn mẫu `taṁ kiṁ maññasi`.",
+      "pali_evidence": "Taṁ kiṁ maññasi, bhāradvāja,",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ có căn cứ ngữ văn và liên lô rõ ràng. (1) Tại mn95:11.5–11.6, Đức Phật dùng danh xưng ngôi ba lịch thiệp pha ý khiển trách 'āyasmā bhāradvājo' ('Hiền giả Bhāradvāja'), còn từ 13.1–13.25 Ngài chuyển sang hô ngữ trực tiếp ngôi hai không có 'āyasmā' ('bhāradvāja' = 'Này Bhāradvāja'). (2) Phần 2/2 liền mạch ngay sau của chính bài kinh ('mn95_b02_t1.json') dùng 'ông' 37/37 lượt cho Bhāradvāja ('mn95:14.2: Trước hết, này Bhāradvāja, ông đã dựa vào lòng tin...') và 0 lượt 'Hiền giả'. (3) Tiền lệ đã chốt 'mn93_b02_final.json' (thanh niên Bà-la-môn Assalāyana cũng 16 tuổi) dùng 'Này Assalāyana, ông nghĩ thế nào?' 7/7 lượt. Kết hợp 'Này Bhāradvāja' với 'Hiền giả' sẽ tạo xung đột sắc thái và đứt mạch với phần 2/2; giữ nguyên 'Này Bhāradvāja, ông nghĩ thế nào,'.",
+      "before": "Này Bhāradvāja, ông nghĩ thế nào,",
+      "after": "Này Bhāradvāja, ông nghĩ thế nào,"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "mn95:0.1–0.2 & danh từ riêng MS",
+      "note": "Chuẩn hóa 100% chính tả danh từ riêng theo nguyên bản Mahāsaṅgīti và Hiến pháp v1.1.0-LOCKED: ‘Kinh Caṅkī (Caṅkīsutta)’, ‘Opāsāda’, ‘Caṅkī’, ‘Kāpaṭika’, ‘Bhāradvāja’, ‘Pokkharasāti’, ‘Pasenadi’, ‘Kiều-tát-la’, ‘Ma-kiệt-đà’, ‘Devavana’; khử triệt để lỗi bản cũ HTMC (‘Cankì’, ‘Candi’, ‘Opasada’, ‘Kapathika/Kapathipa/Kapathia’, ‘Pokkarasati’, ‘Yamatagggi’, ETH ‘Ð’ U+00D0, ‘sanh’, ‘Thiên Nhơn Sư’). Danh sách 10 vị ẩn sĩ thuở xưa tại 13.9 & 13.20 bảo toàn chính tả MS: Aṭṭhaka, Vāmaka, Vāmadeva, Vessāmitta, Yamataggi (không theo dị bản Yamadaggi của EN Sujato), Aṅgīrasa, Bhāradvāja, Vāseṭṭha, Kassapa, Bhagu."
+    },
+    {
+      "seg_id": "mn95:1.3, 3.2, 4.1, 5.2, 5.4, 6.1, 9.26, 9.29 (F05)",
+      "note": "Chấp nhận F05 chuẩn hóa ‘rừng cây sāla’ → ‘rừng cây sa-la’ trên toàn bộ 8/8 phân đoạn. Kiểm toán toàn kho các bản ‘_final.json’ cho thấy ‘sa-la’ chiếm ưu thế (27 lượt/10 lô so với ‘sāla’ 22 lượt/9 lô) và hài hòa với từ mượn Việt hóa chuẩn (‘cà-sa’ tại 9.9), đồng thời bảo toàn tên rừng riêng ‘Devavana’."
+    },
+    {
+      "seg_id": "mn95:2.1, 8.15 & 8.16 (F06)",
+      "note": "Công thức thái ấp hoàng gia ‘sattussadaṁ satiṇakaṭṭhodakaṁ sadhaññaṁ rājabhoggaṁ raññā pasenadinā kosalena dinnaṁ rājadāyaṁ brahmadeyyaṁ’: giữ chính xác nghĩa ‘đông đúc dân cư’ cho ‘sattussadaṁ’ (đã được regex audit_gate.py loại trừ tránh lỗi giả với DN 30). Điều chỉnh F06: thêm ‘và cai quản’ cho ‘ajjhāvasati’ tại 2.1, 8.15, 8.16 (khớp DN 4, 5, 12, 23; giữ nguyên ‘đang cư trú’ tại 7.1 cho ‘paṭivasanti’). Riêng ‘brahmadeyyaṁ’ giữ ‘đất ban riêng cho Bà-la-môn’ đồng bộ dn12:1.3; ghi nhận sắc thái chú giải Pāli (*seṭṭhadeyya*, ‘ân tứ tối thượng / trọn quyền’) tại đây."
+    },
+    {
+      "seg_id": "mn95:3.5, 5.3, 7.5 & 9.21 (F07–F09, F11)",
+      "note": "Tinh chỉnh tự nhiên và nhất quán công thức lặp: tại 3.5 đổi ‘tuyên thuyết thế giới này’ → ‘tuyên thuyết về thế giới này’ (khớp hai kinh liền kề trong Brāhmaṇavagga là mn91:3.5 và mn92:2.5); tại 5.3 đổi ‘vị ấy’ → ‘ông’ thống nhất đại từ trần thuật chỉ Caṅkī với 10.1–10.2; tại 7.5 đảo nghi vấn ‘Có thật là ... chăng?’ thoát dấu vết cú pháp Pāli ‘saccaṁ kira’; tại 9.21 lược chữ ‘thật’ thừa để 3/3 công thức ‘itipi so bhagavā’ (3.4, 6.3, 9.21) khớp nguyên văn."
+    },
+    {
+      "seg_id": "mn95:9.4 & 9.10 (F01, F02, F04)",
+      "note": "Sửa hai lỗi mức MEDIUM do kế thừa TM lệch ngữ vực: trong bài đáp của lãnh chúa Caṅkī, hô ngữ ‘bho’ tại 9.4 và 9.10 bị giữ là ‘Thưa chư vị’ (lệch với hơn 20 câu song song dùng ‘Này các Hiền giả’); chấp nhận F01, F02 ghi đè TM để thống nhất 100% thành ‘Này các Hiền giả’. Đồng thời chấp nhận F04 bổ sung khoảng trắng trước ‘…’ tại 9.10 (‘ngưỡng vọng …’) khớp 26/26 đoạn lược ‘…pe…’ khác trong lô."
+    },
+    {
+      "seg_id": "mn95:9.15, 9.22 & 9.25 (F10, F12, F13)",
+      "note": "Chốt chuẩn từ vựng và chống diễn giải thừa: tại 9.15 sửa hợp từ phủ định ‘apāpapurekkhāro’ (ghi đè TM dn4:6.16 có chêm vế khẳng định ‘luôn hướng điều thiện lành’) thành ‘không đặt điều ác lên hàng đầu đối với cộng đồng Bà-la-môn …’; tại 9.22 viết hoa ‘bậc Đại nhân’ đồng bộ 8.8, 11.2 và 100% kiểm toán MN 91–93/DN 30 (57/57 lượt); tại 9.25 điều chỉnh ‘thê thiếp’ (phù hợp hai vị vua 9.23–9.24) thành ‘cùng với con cái và thê tử’ cho Bà-la-môn Pokkharasāti, bảo toàn trật tự hợp từ ‘saputtadāro’ và cấu trúc song hành."
+    },
+    {
+      "seg_id": "mn95:9.27 (Cảnh báo mềm Gate 1/2)",
+      "note": "Giải trình cảnh báo duy nhất NEGATION_REVIEW tại mn95:9.27: Pāli ‘atithī no te honti’ chứa đại từ enclitic ngôi thứ nhất số nhiều ‘no’ (= ‘amhākaṁ’, ‘của chúng ta’), hoàn toàn không phải từ phủ định. Giữ nguyên câu khẳng định ‘Những Sa-môn hay Bà-la-môn nào đến địa phận làng của chúng ta đều là khách của chúng ta.’ và bảo toàn cấu trúc 4 động từ kính trọng tại 9.28/9.30 (khác 5 động từ có ‘apacito’ tại 8.13–8.14)."
+    },
+    {
+      "seg_id": "mn95:11.7, 11.9 & 12.10 (F14, F15)",
+      "note": "Điều chỉnh khung lời dẫn đối thoại ngoại đạo: chấp nhận F14 đổi ‘bạch Thế Tôn:’ → ‘thưa với Thế Tôn:’ tại 11.7 (Caṅkī) và 12.10 (Kāpaṭika) cho hài hòa với hô ngữ ‘Tôn giả Gotama’ ngay sau đó và đồng bộ với tiền lệ mn93:5.2. Chấp nhận F15 thống nhất tính từ ‘kalyāṇavākkaraṇo’ = ‘cách phát âm tao nhã’ trên cả 3/3 lượt tại 8.11, 9.12 và 11.9."
+    },
+    {
+      "seg_id": "mn95:12.3 & 12.11 (F03, F16)",
+      "note": "Hai tinh chỉnh ngữ văn MODIFIED quan trọng: tại 12.3 sửa liên từ căn cứ ‘tathā hi’ (vốn bị dịch ngược sang kết quả ‘Thế nên ... mới ...’) và sắc thái *sam-puras-karoti* của ‘sampurekkharonti’ thành ‘Bởi lẽ các vị Bà-la-môn đề cao và đưa chàng ra phía trước như vậy.”’. Tại 12.11 khử điệp từ ba lần ‘truyền’ (gợi ý R1 vẫn giữ ba chữ ‘truyền’) thành ‘được lưu giữ qua lối tương truyền nối tiếp và uy tín thánh tạng’, giữ sát *iti-ha-iti-ha* và đồng bộ ‘uy tín thánh tạng’ (‘piṭakasampadāya’) với mn76:24.2 (‘uy tín kinh tạng’)."
+    },
+    {
+      "seg_id": "mn95:13.17, 13.25 & hậu kiểm cơ học 139/139 đoạn (F17, F18)",
+      "note": "Chấp nhận F17 tại 13.17 đảo ‘giữa các Bà-la-môn’ lên đầu để khử chồng hai chữ ‘của’ và khớp song hành 13.5/13.14; bác bỏ F18 tại 13.25 (giữ ‘Này Bhāradvāja, ông nghĩ thế nào,’) để bảo toàn phân biệt ‘āyasmā’ (11.5–11.6) vs hô ngữ trần ‘bhāradvāja’ (13.1–13.25), đồng bộ 37/37 lượt ‘ông’ trong phần 2/2 (‘mn95_b02_t1.json’) và 7/7 lượt ‘ông’ trong ‘mn93_b02_final.json’. Kiểm toán cơ học độc lập 139/139 đoạn (26 đoạn chỉnh sửa): Gate 2 PASS (hard_errors=0, warnings=1 false positive 9.27), SHA-256 8afc3319f51d, DQ=24/24 [0,1] end=0, SQ=13/13 [0,1] end=0, PR=1/1 [0,1] end=0, nest_err=0, q_in=7, q_out=0, straight=0, guillemets=0, dbl_sq=0, em_dash VI/Pāli=4/5 (chênh 1 tại 1.1 ‘Evaṁ me sutaṁ—’ → ‘:’), ascii_ell=0, no_sp_ell=0, U+00D0=0, non_nfc=0, hidden=0, dbl_space=0, bad_dialect=0, HTML=0, sq_brk=0."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "mn95:1.3, 3.2, 4.1, 5.2, 5.4, 6.1, 9.26, 9.29",
+      "minh_chau": "… rừng cây sāla … (T1)",
+      "new_vi": "… rừng cây sa-la …",
+      "reason": "Chấp nhận F05: Việt hóa đồng bộ loài cây phổ biến 'sa-la' theo đa số toàn kho (27/10 vs 22/9), giữ nguyên tên rừng riêng 'Devavana'."
+    },
+    {
+      "seg_id": "mn95:2.1, 8.15, 8.16",
+      "minh_chau": "… đang cư trú tại Opāsāda … đất ban riêng cho Bà-la-môn. (T1)",
+      "new_vi": "… đang cư trú và cai quản tại Opāsāda … đất ban riêng cho Bà-la-môn.",
+      "reason": "Điều chỉnh F06 (MODIFIED): bổ sung 'và cai quản' cho 'ajjhāvasati' khớp DN 4, 5, 12, 23 (không chạm 7.1 'paṭivasanti'); giữ 'đất ban riêng cho Bà-la-môn' khớp dn12:1.3."
+    },
+    {
+      "seg_id": "mn95:3.5, 5.3, 7.5",
+      "minh_chau": "tuyên thuyết thế giới này (3.5); vị ấy (5.3); Có thật chăng Tôn giả Caṅkī sẽ đi đến yết kiến Sa-môn Gotama? (7.5) (T1)",
+      "new_vi": "tuyên thuyết về thế giới này (3.5); ông (5.3); Có thật là Tôn giả Caṅkī sẽ đi đến yết kiến Sa-môn Gotama chăng? (7.5)",
+      "reason": "Chấp nhận F07 (đồng bộ mn91:3.5, mn92:2.5), F08 (đồng bộ đại từ Caṅkī với 10.1–10.2), F09 (trật tự nghi vấn tự nhiên tiếng Việt)."
+    },
+    {
+      "seg_id": "mn95:9.4, 9.10",
+      "minh_chau": "Thưa chư vị, thật vậy, … đáng ngưỡng vọng… (9.10) (T1)",
+      "new_vi": "Này các Hiền giả, thật vậy, … đáng ngưỡng vọng … (9.10)",
+      "reason": "Chấp nhận F01, F02 (sửa lệch ngữ vực TM cho hô ngữ 'bho' trong bài đáp của Caṅkī) và F04 (thêm khoảng trắng trước dấu lược '…')."
+    },
+    {
+      "seg_id": "mn95:9.15, 9.21, 9.22, 9.25",
+      "minh_chau": "luôn hướng điều thiện lành và không ác ý (9.15); thật là bậc A-la-hán (9.21); bậc đại nhân (9.22); con cái và thê thiếp (9.25) (T1)",
+      "new_vi": "không đặt điều ác lên hàng đầu (9.15); là bậc A-la-hán (9.21); bậc Đại nhân (9.22); con cái và thê tử (9.25)",
+      "reason": "Chấp nhận F10 (bỏ diễn giải thừa TM cho 'apāpapurekkhāro'), F11 (đồng bộ 3.4/6.3), F12 (đồng bộ 57/57 'Đại nhân'); điều chỉnh F13 (MODIFIED: giữ trật tự 'putta-dāra' với 'thê tử' cho Pokkharasāti)."
+    },
+    {
+      "seg_id": "mn95:11.7, 11.9, 12.10",
+      "minh_chau": "bạch Thế Tôn: (11.7, 12.10); có tài diễn đạt tao nhã (11.9) (T1)",
+      "new_vi": "thưa với Thế Tôn: (11.7, 12.10); có cách phát âm tao nhã (11.9)",
+      "reason": "Chấp nhận F14 (đồng bộ lời dẫn đối thoại ngoại đạo theo mn93:5.2) và F15 (thống nhất 'kalyāṇavākkaraṇo' với 8.11, 9.12)."
+    },
+    {
+      "seg_id": "mn95:12.3",
+      "minh_chau": "Thế nên các vị Bà-la-môn mới đề cao chàng như vậy.” (T1)",
+      "new_vi": "Bởi lẽ các vị Bà-la-môn đề cao và đưa chàng ra phía trước như vậy.”",
+      "reason": "Điều chỉnh F03 (MODIFIED): sửa logic liên từ căn cứ 'tathā hi' ('Bởi lẽ') và bảo toàn nghĩa gốc 'sampurekkharonti' ('đề cao và đưa chàng ra phía trước')."
+    },
+    {
+      "seg_id": "mn95:12.11",
+      "minh_chau": "… được truyền thừa qua tương truyền nối tiếp và truyền thống thánh tạng … (T1)",
+      "new_vi": "“Thưa Tôn giả Gotama, đối với những lời thánh chú cổ xưa của các Bà-la-môn được lưu giữ qua lối tương truyền nối tiếp và uy tín thánh tạng, trong đó các Bà-la-môn quả quyết đi đến kết luận:",
+      "reason": "Điều chỉnh F16 (MODIFIED): khử điệp từ 3 lần 'truyền' (cả trong gợi ý R1), giữ sắc thái *itihitihaparamparā* và đồng bộ 'uy tín thánh tạng' với mn76:24.2."
+    },
+    {
+      "seg_id": "mn95:13.17",
+      "minh_chau": "không có lấy một vị tôn sư nào, hay một vị tôn sư của các vị tôn sư nào của các Bà-la-môn, ngược lên đến bảy đời đại tôn sư, nói như vầy: (T1)",
+      "new_vi": "giữa các Bà-la-môn không có lấy một vị tôn sư nào, hay một vị tôn sư của các vị tôn sư nào, ngược lên đến bảy đời đại tôn sư, nói như vầy:",
+      "reason": "Chấp nhận F17: đảo 'giữa các Bà-la-môn' lên đầu, khử chồng hai chữ 'của' và đồng bộ song hành với 13.5, 13.14. (F18 tại 13.25 REJECTED: giữ 'ông' theo mn95_b02 và mn93_b02.)"
+    }
+  ]
+}

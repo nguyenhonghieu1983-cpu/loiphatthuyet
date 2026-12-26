@@ -1,0 +1,256 @@
+{
+  "batch_id": "sn33_b02",
+  "phase": "phase4_12",
+  "uids": [
+    "sn33.11-15",
+    "sn33.16-20",
+    "sn33.21-25",
+    "sn33.26-30",
+    "sn33.31-35",
+    "sn33.36-40",
+    "sn33.41-45",
+    "sn33.46-50",
+    "sn33.51-54",
+    "sn33.55"
+  ],
+  "glossary_version": "1.1.0-LOCKED",
+  "summary_counts": {
+    "segments_total": 104,
+    "segments_modified_from_t1": 0,
+    "r1_total": 8,
+    "r1_accepted": 0,
+    "r1_modified": 0,
+    "r1_rejected": 8,
+    "r1_high": 0,
+    "r1_medium": 0,
+    "r1_low": 8,
+    "gate1_warnings_total": 0,
+    "pe_remaining_in_final": 0,
+    "views_in_sn33_55_1_7": 10,
+    "quote_diff_all_10_articles": "0/0",
+    "ms_imbalanced_articles_fixed": 9,
+    "ms_missing_closing_dq_restored": 20
+  },
+  "cross_batch_sync_needed": [
+    {
+      "target": "sn33_b01 (6 vị trí: sn33.1:1.5–sn33.6-10:1.5) & sn33_b02 (sn33.51:1.6)",
+      "issue": "Vị trí dấu hỏi '?' ngoài ngoặc kép đóng ('sau khi chết’”?') bám MS '”ti?' nhưng thiểu số so với toàn kho (batches/*/*_final.json: 2.413 lượt '?”' vs 57 lượt '”?'; riêng 'chết’?”' 28 vs 13 lượt 'chết’”?'; canonical_tm.json: 1.752 vs 68).",
+      "recommendation": "Hiện giữ '’”?' tại sn33.51:1.6 để đồng bộ 100% nội bộ SN 33 với sn33_b01_final.json và tm_matches.json. Nếu chuẩn hóa dấu câu tiếng Việt toàn kho, cần cập nhật đồng loạt cả 7 vị trí này sang '’?”'."
+    },
+    {
+      "target": "00_TU_DIEN_THUAT_NGU_CHUAN.json (phiên bản tương lai nếu mở khóa)",
+      "issue": "Kính ngữ bho gotama hiện dịch thống nhất 'Thưa Tôn giả Gotama' (300:1 ở *_final.json; 258:1 ở canonical_tm.json), dễ gần với cách dịch āyasmā.",
+      "recommendation": "Ghi nhận đề xuất cân nhắc 'Thưa Ngài Gotama' cho bho gotama nếu mở khóa Hiến pháp từ điển ở đợt rà soát cấp toàn bộ."
+    },
+    {
+      "target": "config.py (sn33.26-30..sn33.46-50 vi_title_canon) & sn33_b02",
+      "issue": "Bốn thuật ngữ phủ định nhận thức được R1 đề xuất tinh chỉnh văn phong: asamapekkhaṇā ('không xét nghiệm' → 'không thẩm sát' / 'không xem xét kỹ'), appaccupalakkhaṇā ('không phân biệt' → 'không phân biệt rõ' / 'không quán biệt'), appaccupekkhaṇā ('không cân nhắc' → 'không phản quán' / 'không quán xét lại'), asallakkhaṇā ('không nhận định' → 'không nhận rõ' / 'không tường sát').",
+      "recommendation": "Hiện giữ nguyên để đồng bộ 100% giữa config.py (vi_title_canon), tiêu đề 0.3, chính văn và kệ uddāna sn33.55:2.3–2.5. Nếu chỉnh (đặc biệt 'không xét nghiệm' → 'không thẩm sát'), phải cập nhật đồng loạt config.py và sn33_b02."
+    },
+    {
+      "target": "config.py (sn33.6-10..sn33.51-54 vi_title_canon), sn33_b01 & sn33_b02",
+      "issue": "Trật tự tiêu đề gộp 'Kinh Năm Bài …' / 'Kinh Bốn Bài …' ngược nhẹ so với các tương ưng lân cận ('Mười Bài Kinh', 'Ba Bài Kinh' ở sn29–sn32).",
+      "recommendation": "Hiện giữ nguyên khớp config.py và sn33_b01_final.json (sn33.6-10:0.3). Nếu muốn mượt hơn ('Năm Bài Kinh …' / 'Bốn Bài Kinh …'), cập nhật đồng loạt config.py cùng cả sn33_b01 và sn33_b02."
+    }
+  ],
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "source": "R1",
+      "seg_id": "sn33.51:1.6",
+      "severity": "LOW",
+      "category": "punctuation_consistency",
+      "decision": "REJECTED",
+      "before": "hay ‘Như Lai không phải tồn tại cũng không phải không tồn tại sau khi chết’”?",
+      "after": "hay ‘Như Lai không phải tồn tại cũng không phải không tồn tại sau khi chết’”?",
+      "rationale": "Bác bỏ để bảo đảm nhất quán 100% nội bộ Vacchagottasaṁyutta: cả 6/6 bài trong sn33_b01_final.json (sn33.1:1.5–sn33.6-10:1.5) lẫn tm_matches.json đều đặt '’”?' theo đúng ký pháp '”ti?' của nguyên bản Bilara Mahāsaṅgīti. Hai câu sn33.16:1.3 và sn33.21-25:1.1 là câu hỏi rút gọn không có '”ti?' và không có trích dẫn đơn '‘…’' ở cuối nên dùng '…?”' tự nhiên. Ghi nhận trong cross_batch_sync_needed rằng dạng '?”' chiếm ưu thế trên toàn kho (2.413 vs 57 lượt trong *_final.json; 1.752 vs 68 ở canonical_tm.json) nếu muốn cập nhật đồng loạt cả sn33_b01 lẫn sn33_b02."
+    },
+    {
+      "id": "R1-02",
+      "source": "R1",
+      "seg_id": "sn33.16:1.3; sn33.21-25:1.1; sn33.51:1.4",
+      "severity": "LOW",
+      "category": "register_address",
+      "decision": "REJECTED",
+      "before": "Thưa Tôn giả Gotama",
+      "after": "Thưa Tôn giả Gotama",
+      "rationale": "Bác bỏ để giữ đồng bộ 100% với sn33_b01_final.json (đã phán quyết chốt 'Thưa Tôn giả Gotama' ở R1-02 lô 1/2), tm_matches.json và chuẩn thực chứng áp đảo của toàn dự án (300 lượt 'Thưa Tôn giả Gotama' so với chỉ 1 lượt 'Thưa Ngài Gotama' tại snp_b29 trong batches/*/*_final.json; 258:1 trong canonical_tm.json). Cách xưng hô này biểu thị thái độ kính trọng của du sĩ ngoài Tăng đoàn (bho gotama) mà không chồng lấn bhante ('bạch Thế Tôn') hay āvuso ('này chư Hiền')."
+    },
+    {
+      "id": "R1-03",
+      "source": "R1",
+      "seg_id": "sn33.41-45:0.3; sn33.41-45:1.2; sn33.55:2.5",
+      "severity": "LOW",
+      "category": "terminology_register",
+      "decision": "REJECTED",
+      "before": "Kinh Năm Bài Không Xét Nghiệm Về Sắc v.v. / do không xét nghiệm",
+      "after": "Kinh Năm Bài Không Xét Nghiệm Về Sắc v.v. / do không xét nghiệm",
+      "rationale": "Bác bỏ để khóa đồng bộ 3 tầng giữa config.py (vi_title_canon cho sn33.41-45), tiêu đề 0.3, chính văn 1.2 và kệ uddāna sn33.55:2.5 (tránh lệch giữa nhãn xuất bản và thân kinh). Về ngữ nghĩa, 'xét nghiệm' vẫn truyền đạt nghĩa gốc sam-apekkhaṇa (quan sát/kiểm tra kỹ), dù nhận xét của R1 về liên tưởng y học trong tiếng Việt hiện đại là xác đáng; ghi nhận phương án 'không thẩm sát' trong cross_batch_sync_needed nếu đợt hiệu đính sau cập nhật config.py."
+    },
+    {
+      "id": "R1-04",
+      "source": "R1",
+      "seg_id": "sn33.36-40:0.3; sn33.36-40:1.2; sn33.55:2.4",
+      "severity": "LOW",
+      "category": "terminology_nuance",
+      "decision": "REJECTED",
+      "before": "Kinh Năm Bài Không Phân Biệt Về Sắc v.v. / do không phân biệt",
+      "after": "Kinh Năm Bài Không Phân Biệt Về Sắc v.v. / do không phân biệt",
+      "rationale": "Bác bỏ để giữ đồng bộ 100% với config.py (vi_title_canon cho sn33.36-40), tiêu đề 0.3, chính văn 1.2 và kệ uddāna sn33.55:2.4. Trong ngữ cảnh 'do không phân biệt về sắc …' (appaccupalakkhaṇā, đối chiếu với tiền tố paṭi-upa-√lakkh), nghĩa khiếm khuyết nhận thức vẫn rõ nhờ kết cấu nhân quả 'do không … khiến những kiến chấp … sinh khởi', khó gây nhầm sang 'vô phân biệt'. Ghi nhận 'không phân biệt rõ' / 'không quán biệt' trong cross_batch_sync_needed."
+    },
+    {
+      "id": "R1-05",
+      "source": "R1",
+      "seg_id": "sn33.46-50:0.3; sn33.46-50:1.2; sn33.55:2.5",
+      "severity": "LOW",
+      "category": "terminology_nuance",
+      "decision": "REJECTED",
+      "before": "Kinh Năm Bài Không Cân Nhắc Về Sắc v.v. / do không cân nhắc",
+      "after": "Kinh Năm Bài Không Cân Nhắc Về Sắc v.v. / do không cân nhắc",
+      "rationale": "Bác bỏ để giữ đồng bộ 100% với config.py (vi_title_canon cho sn33.46-50), tiêu đề 0.3, chính văn 1.2 và kệ uddāna sn33.55:2.5. Nghĩa 'cân nhắc' vẫn nắm bắt được sắc thái thẩm định phản chiếu của appaccupekkhaṇā (paṭi-upa-√ikkh, không nhìn lại/suy xét kỹ) và tách biệt rõ với 'xét nghiệm' (asamapekkhaṇā) đứng ngay trước. Ghi nhận 'không phản quán' / 'không quán xét lại' trong cross_batch_sync_needed."
+    },
+    {
+      "id": "R1-06",
+      "source": "R1",
+      "seg_id": "sn33.26-30:0.3; sn33.26-30:1.2; sn33.55:2.3",
+      "severity": "LOW",
+      "category": "terminology_nuance",
+      "decision": "REJECTED",
+      "before": "Kinh Năm Bài Không Nhận Định Về Sắc v.v. / do không nhận định",
+      "after": "Kinh Năm Bài Không Nhận Định Về Sắc v.v. / do không nhận định",
+      "rationale": "Bác bỏ để giữ đồng bộ 100% với config.py (vi_title_canon cho sn33.26-30), tiêu đề 0.3, chính văn 1.2 và kệ uddāna sn33.55:2.3. 'Nhận định' chuyển tải rõ nghĩa nhận ra và xác định đặc tính của asallakkhaṇā (saṁ-√lakkh), đồng thời phân biệt rành mạch với 'quán xét' (anupalakkhaṇā) và 'phân biệt' (appaccupalakkhaṇā) ở hai nhóm liền sau. Ghi nhận 'không nhận rõ' / 'không tường sát' trong cross_batch_sync_needed."
+    },
+    {
+      "id": "R1-07",
+      "source": "R1",
+      "seg_id": "sn33.51:1.4; sn33.55:1.3; sn33.55:1.6",
+      "severity": "LOW",
+      "category": "lexical_precision",
+      "decision": "REJECTED",
+      "before": "những kiến chấp khác nhau này",
+      "after": "những kiến chấp khác nhau này",
+      "rationale": "Bác bỏ để giữ đồng bộ 100% với sn33_b01_final.json (16/16 phân đoạn đã chấp thuận ở R1-05 lô 1/2), tm_matches.json và tiền lệ mn8_b01. Kết hợp số nhiều 'những …' + 'khác nhau' diễn đạt trung tính và đầy đủ tính đa dạng của anekavihitāni (aneka + vihita) mà không mang sắc thái tiêu cực dư thừa."
+    },
+    {
+      "id": "R1-08",
+      "source": "R1",
+      "seg_id": "sn33.11:0.3; sn33.16:0.3; sn33.21-25:0.3; sn33.26-30:0.3; sn33.31-35:0.3; sn33.36-40:0.3; sn33.41-45:0.3; sn33.46-50:0.3; sn33.51:0.3",
+      "severity": "LOW",
+      "category": "title_syntax",
+      "decision": "REJECTED",
+      "before": "Kinh Năm Bài … / Kinh Bốn Bài …",
+      "after": "Kinh Năm Bài … / Kinh Bốn Bài …",
+      "rationale": "Bác bỏ để giữ đồng bộ 100% với trường vi_title_canon trong config.py (dòng 4682–4690) và với sn33_b01_final.json (sn33.6-10:0.3 'Kinh Năm Bài Không Thấy Về Sắc v.v.', đã bác bỏ đề xuất tương tự ở R1-07 lô 1/2). Ghi nhận tiền lệ 'Mười Bài Kinh' / 'Ba Bài Kinh' ở sn29–sn32 trong cross_batch_sync_needed để nếu tinh chỉnh thì sửa đồng loạt cả config.py lẫn hai lô sn33_b01–sn33_b02."
+    }
+  ],
+  "gate_warning_adjudications": [],
+  "philological_notes": [
+    {
+      "seg_id": "sn33.11:0.3–sn33.55:0.3; sn33.55:2.1–2.6",
+      "pali": "aññāṇā, adassanā, anabhisamayā, ananubodhā, appaṭivedhā, asallakkhaṇā, anupalakkhaṇā (uddāna: -ena), appaccupalakkhaṇā, asamapekkhaṇā, appaccupekkhaṇā, appaccakkhakammā",
+      "note": "Hệ thống trọn vẹn 11 danh từ phủ định nguyên nhân (biến cách xuất xứ số ít -ā, tiền tố phủ định a-/an-) xuyên suốt toàn bộ SN 33.1–33.55: (1) aññāṇā (√ñā) = do không biết; (2) adassanā (√dis) = do không thấy; (3) anabhisamayā (abhi-sam-√i) = do không minh kiến; (4) ananubodhā (anu-√budh) = do không giác ngộ; (5) appaṭivedhā (paṭi-√vyadh) = do không thông đạt; (6) asallakkhaṇā (saṁ-√lakkh) = do không nhận định; (7) anupalakkhaṇā (upa-√lakkh) = do không quán xét; (8) appaccupalakkhaṇā (paṭi-upa-√lakkh) = do không phân biệt; (9) asamapekkhaṇā (sam-ava-√ikkh) = do không xét nghiệm; (10) appaccupekkhaṇā (paṭi-upa-√ikkh) = do không cân nhắc; (11) appaccakkhakammā (paccakkha-kamma) = do không trực chứng. Cả 11 mục được khóa đồng bộ ba tầng giữa config.py (vi_title_canon), tiêu đề 0.3, chính văn và kệ uddāna. Đồng thời hiệu đính các lỗi chính tả/đánh máy của bản HT. Thích Minh Châu: thiếu tiền tố an- và dấu ')' ở sn33.16 ('anubodha (1-5'), lỗi 'appativebha' ở sn33.21-25, lỗi 'asamapekkana' thiếu 'h'/'ṇ' ở sn33.41-45, và ký tự 'Ð' (U+00D0) thay vì 'Đ'."
+    },
+    {
+      "seg_id": "sn33.16:1.2–1.4; sn33.17–19:1.2; sn33.20:1.2–1.3; sn33.21-25:1.1",
+      "pali": "rūpe kho, vaccha, ananubodhā …pe… “rūpanirodhagāminiyā paṭipadāya ananubodhā …pe….",
+      "note": "Dị bản lỗi đặt ngoặc trong nguyên bản Bilara Mahāsaṅgīti tại sn33.16:1.4: dấu mở ngoặc kép '“' bị đẩy nhầm vào giữa câu ngay trước 'rūpanirodhagāminiyā' thay vì đứng đầu lời Thế Tôn trước 'rūpe kho, vaccha'. Bản final chuyển '“' về đầu câu ('“Này Vaccha, do không giác ngộ về sắc …') và đóng '”' cuối câu. Ngoài ra MS lược dấu ngoặc ở câu hỏi sn33.16:1.3 và sn33.21-25:1.1 (bản final bổ sung '“...?”' cân bằng) và thiếu dấu chấm cuối sn33.20:1.3 (bản final đóng '….”'). Riêng sn33.17–19:1.2 giữ nguyên cấu trúc lược của MS ('“Này Vaccha, về thọ ….”') mà không tự suy diễn chèn thêm động từ."
+    },
+    {
+      "seg_id": "sn33.11-15..sn33.51-54 & sn33.55",
+      "pali": "MS root-pli-ms quote counts across 10 sutta files",
+      "note": "Kiểm toán đóng ngoặc toàn bộ 10 tệp kinh trong sn33_b02: nguyên bản Bilara MS bị thiếu tổng cộng 20 dấu đóng '”' trên 9 tệp — sn33.11-15 (5/0, +5), sn33.16-20 (5/0, +5), sn33.21-25 (1/0, +1), sn33.26-30 (1/0, +1), sn33.31-35 (1/0, +1), sn33.36-40 (1/0, +1), sn33.41-45 (1/0, +1), sn33.46-50 (1/0, +1), sn33.51-54 (5/1, +4) — chỉ riêng sn33.55 cân bằng (1/1, 0). Sau khi đóng '”' cuối các lời đáp lược và bổ sung 2 cặp ngoặc cho lời hỏi rút gọn ở sn33.16:1.3 và sn33.21-25:1.1, cả 10/10 tệp đạt diff=0/0 tuyệt đối (dq: 5/5, 6/6, 2/2, 1/1×5, 5/5, 1/1; sq: 2/2 ở sn33.51-54 và 13/13 ở sn33.55; straight quotes: 0)."
+    },
+    {
+      "seg_id": "sn33.55:2.0–2.7",
+      "pali": "Tassuddānaṁ / Aññāṇā adassanā ceva, Anabhisamayā ananubodhā; Appaṭivedhā asallakkhaṇā, Anupalakkhaṇena appaccupalakkhaṇā; Asamapekkhaṇā appaccupekkhaṇā, Appaccakkhakammanti. Vacchagottasaṁyuttaṁ samattaṁ.",
+      "note": "Khôi phục trọn vẹn kệ tóm tắt phẩm (uddāna) 6 dòng và câu kết Tương Ưng Vacchagotta (bản HT. Thích Minh Châu lược bỏ toàn bộ). Lưu ý biến cách thi luật ở sn33.55:2.4: 10 danh từ còn lại đều giữ cách xuất xứ số ít (-ā), riêng anupalakkhaṇena chuyển sang cách công cụ số ít (-ena) để đáp ứng nhịp kệ vatta/śloka nhưng vẫn mang cùng chức năng nhân quả ('do không quán xét'). Chuyển hóa chuẩn 11/11 thuật ngữ khớp tuyệt đối với tiêu đề 0.3 và chính văn của sn33_b01–sn33_b02."
+    },
+    {
+      "seg_id": "sn33.55:2.1; sn33.55:1.5",
+      "pali": "aññāṇā & vāti (vā + iti)",
+      "note": "Ghi nhận hai lỗi nghiêm trọng trong từ điển tự động dict_lookup.json: (1) 'aññāṇā -> aññāṇa' bị chú sai thành '(neuter) knowledge' do bỏ sót tiền tố phủ định a- (thực tế a- + ñāṇa = không biết, đồng phát hiện với sn33_b01); (2) 'vāti' bị phân tích nhầm thành động từ đồng âm '(vā + a) blows; emits some smell' (từ căn √vā = thổi gió/tỏa mùi), trong khi tại sn33.55:1.5 ('neva hoti na na hoti tathāgato paraṁ maraṇāti vāti.') đây là liên từ tuyển lựa 'vā' ('hay') kết hợp tiểu từ trích dẫn 'iti' qua luật sandhi (vā + iti → vāti) đóng chuỗi 10 kiến chấp. Ngoài ra các mục 'anantavā', 'nisīdi', 'upasaṅkamitvā' bị bỏ trống định nghĩa trong dict_lookup.json."
+    },
+    {
+      "seg_id": "sn33.51:1.6 vs sn33.16:1.3 & sn33.21-25:1.1",
+      "pali": "neva hoti na na hoti tathāgato paraṁ maraṇāti vā”ti?",
+      "note": "Kiểm toán dấu hỏi liên lô: sn33.51:1.6 giữ 'sau khi chết’”?' khớp nguyên văn 6/6 vị trí trong sn33_b01_final.json (sn33.1:1.5–sn33.6-10:1.5), tm_matches.json và vị trí '”ti?' của Bilara MS; trong khi sn33.16:1.3 và sn33.21-25:1.1 là câu hỏi rút gọn không có '”ti?' lẫn '‘…’' nên đặt '…?”' trong ngoặc kép. Đã thống kê thực chứng toàn kho (batches/*/*_final.json: 2.413 lượt '?”' vs 57 lượt '”?'; canonical_tm.json: 1.752 vs 68) để phục vụ đợt chuẩn hóa chéo liên lô nếu dự án quyết định đồng bộ sang '?”'."
+    },
+    {
+      "seg_id": "sn33.16:1.2–1.3; sn33.21-25:1.1; sn33.51:1.2–1.4",
+      "pali": "vacchagotto paribbājako bhagavantaṁ etadavoca: “ko nu kho, bho gotama, hetu, ko paccayo",
+      "note": "Nhất quán tuyệt đối với sn33_b01_final.json và khuyến nghị của sn33_b01_audit_log.json: 'du sĩ ngoại đạo Vacchagotta' chỉ xuất hiện ở câu mở lại trọn khung tự sự sn33.51:1.2, còn câu etadavoca sn33.16:1.2 và sn33.51:1.3 rút gọn thành 'du sĩ Vacchagotta nói với Thế Tôn:' (sát bare paribbājako, tránh ngữ vực đệ tử của 'thưa'). Kính ngữ bho gotama khóa là 'Thưa Tôn giả Gotama' theo ưu thế 300:1 ở *_final.json và 258:1 ở canonical_tm.json."
+    },
+    {
+      "seg_id": "sn33.55:1.2–1.7",
+      "pali": "asassato lokoti vā … hoti ca na ca hoti … neva hoti na na hoti tathāgato paraṁ maraṇāti vā / nirodha",
+      "note": "Bảo toàn trọn vẹn và chuẩn xác giáo lý cả 10/10 kiến chấp bất định tại sn33.55:1.7 (bản HT. Thích Minh Châu tóm tắt thành một dòng '(Như trên...)'), khớp từng ký tự với sn33.1:1.5 của sn33_b01_final.json: 'asassato loko' = 'thế giới là không thường còn' (tuyệt đối không lẫn sang 'vô thường' anicca), 'neva hoti na na hoti' = 'không phải tồn tại cũng không phải không tồn tại', đủ cả vế thứ 9 'vừa tồn tại vừa không tồn tại', và 'nirodha' = 'sự diệt' (khác 'uccheda' = 'đoạn diệt')."
+    },
+    {
+      "seg_id": "sn33.51:1.4; sn33.55:1.3, 1.6; toàn lô sn33_b02",
+      "pali": "anekavihitāni diṭṭhigatāni / …pe… (peyyāla)",
+      "note": "Giữ nguyên cụm 'những kiến chấp khác nhau này' cho anekavihitāni diṭṭhigatāni ở cả 3 vị trí (sn33.51:1.4, sn33.55:1.3, sn33.55:1.6), khớp 16/16 lượt trong sn33_b01_final.json và tiền lệ mn8_b01 (aneka + vihita mang nghĩa đa dạng trung tính). Toàn bộ các dấu lược peyyāla đều đã Việt hóa thành dấu lược thuần Việt '…' (0 chữ 'pe' còn sót, không chèn chú thích '(lược)' trong chánh văn)."
+    },
+    {
+      "seg_id": "sn33.11:0.3–sn33.55:0.3; sn33.15:1.3–sn33.55:1.9",
+      "pali": "Rūpaanabhisamayādisuttapañcaka … Viññāṇaappaccakkhakammasutta; Pannarasamaṁ … Pañcapaññāsamaṁ; Vacchagottavaggo paṭhamo",
+      "note": "Đối chiếu tự động xác nhận 10/10 tiêu đề 0.3 khớp từng ký tự với config.py (vi_title_canon dòng 4682–4691) và giữ song song chuẩn 'Kinh Năm Bài …' / 'Kinh Bốn Bài …' với sn33.6-10:0.3 của sn33_b01_final.json. Mười số thứ tự kết bài (Pannarasamaṁ 15, Vīsatimaṁ 20, Pañcavīsatimaṁ 25, Tiṁsatimaṁ 30, Pañcatiṁsatimaṁ 35, Cattālīsamaṁ 40, Pañcacattālīsamaṁ 45, Paññāsamaṁ 50, Catupaññāsamaṁ 54, Pañcapaññāsamaṁ 55) và dòng kết phẩm 'Phẩm Vacchagotta thứ nhất.' đều được khôi phục đầy đủ, chính xác."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "sn33.51:1.6",
+      "t1": "hay ‘Như Lai không phải tồn tại cũng không phải không tồn tại sau khi chết’”?",
+      "final": "hay ‘Như Lai không phải tồn tại cũng không phải không tồn tại sau khi chết’”?",
+      "reason": "T2 bác bỏ R1-01: giữ nguyên '’”?' đồng bộ 100% với sn33_b01_final.json (6/6), tm_matches.json và MS '”ti?'; ghi chú số liệu 2.413:57 trong cross_batch_sync_needed."
+    },
+    {
+      "seg_id": "sn33.16:1.3; sn33.21-25:1.1; sn33.51:1.4",
+      "t1": "Thưa Tôn giả Gotama",
+      "final": "Thưa Tôn giả Gotama",
+      "reason": "T2 bác bỏ R1-02: giữ nguyên khóa 'Thưa Tôn giả Gotama' theo sn33_b01_final.json (R1-02 lô 1/2), ưu thế 300:1 ở *_final.json và 258:1 ở canonical_tm.json."
+    },
+    {
+      "seg_id": "sn33.41-45:0.3; sn33.41-45:1.2; sn33.55:2.5",
+      "t1": "Kinh Năm Bài Không Xét Nghiệm Về Sắc v.v. / do không xét nghiệm",
+      "final": "Kinh Năm Bài Không Xét Nghiệm Về Sắc v.v. / do không xét nghiệm",
+      "reason": "T2 bác bỏ R1-03: giữ đồng bộ 3 tầng config.py 0.3 — chính văn — uddāna; lưu phương án 'không thẩm sát' vào cross_batch_sync_needed."
+    },
+    {
+      "seg_id": "sn33.36-40:0.3; sn33.36-40:1.2; sn33.55:2.4",
+      "t1": "Kinh Năm Bài Không Phân Biệt Về Sắc v.v. / do không phân biệt",
+      "final": "Kinh Năm Bài Không Phân Biệt Về Sắc v.v. / do không phân biệt",
+      "reason": "T2 bác bỏ R1-04: giữ đồng bộ 3 tầng config.py 0.3 — chính văn — uddāna; lưu phương án 'không phân biệt rõ' vào cross_batch_sync_needed."
+    },
+    {
+      "seg_id": "sn33.46-50:0.3; sn33.46-50:1.2; sn33.55:2.5",
+      "t1": "Kinh Năm Bài Không Cân Nhắc Về Sắc v.v. / do không cân nhắc",
+      "final": "Kinh Năm Bài Không Cân Nhắc Về Sắc v.v. / do không cân nhắc",
+      "reason": "T2 bác bỏ R1-05: giữ đồng bộ 3 tầng config.py 0.3 — chính văn — uddāna; lưu phương án 'không phản quán' vào cross_batch_sync_needed."
+    },
+    {
+      "seg_id": "sn33.26-30:0.3; sn33.26-30:1.2; sn33.55:2.3",
+      "t1": "Kinh Năm Bài Không Nhận Định Về Sắc v.v. / do không nhận định",
+      "final": "Kinh Năm Bài Không Nhận Định Về Sắc v.v. / do không nhận định",
+      "reason": "T2 bác bỏ R1-06: giữ đồng bộ 3 tầng config.py 0.3 — chính văn — uddāna; lưu phương án 'không nhận rõ' vào cross_batch_sync_needed."
+    },
+    {
+      "seg_id": "sn33.51:1.4; sn33.55:1.3; sn33.55:1.6",
+      "t1": "những kiến chấp khác nhau này",
+      "final": "những kiến chấp khác nhau này",
+      "reason": "T2 bác bỏ R1-07: giữ đồng bộ 100% với sn33_b01_final.json (16/16), tm_matches.json và mn8_b01."
+    },
+    {
+      "seg_id": "sn33.11:0.3..sn33.51:0.3 (9 tiêu đề gộp)",
+      "t1": "Kinh Năm Bài … / Kinh Bốn Bài …",
+      "final": "Kinh Năm Bài … / Kinh Bốn Bài …",
+      "reason": "T2 bác bỏ R1-08: giữ đồng bộ 100% với config.py (vi_title_canon) và sn33_b01_final.json (sn33.6-10:0.3)."
+    },
+    {
+      "seg_id": "sn33.55:2.0–2.7 & dict_lookup.json (aññāṇā, vāti)",
+      "t1": "kệ uddāna & ghi chú aññāṇā",
+      "final": "kệ uddāna & ghi chú bổ sung vāti (vā + iti) + anupalakkhaṇena (thi luật)",
+      "reason": "Bổ sung phát hiện lỗi dict_lookup.json cho 'vāti' (bị gán nhầm động từ 'blows', thực chất là sandhi vā + iti) bên cạnh 'aññāṇā' và lưu ý cách công cụ thi luật 'anupalakkhaṇena' trong uddāna."
+    }
+  ],
+  "modified_segments": []
+}

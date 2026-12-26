@@ -1,0 +1,262 @@
+{
+  "batch_id": "an8_b02",
+  "phase": "phase5_16",
+  "role": "T2",
+  "uids": [
+    "an8.6",
+    "an8.7"
+  ],
+  "sutta_range": "an8.6..an8.7",
+  "label": "AN 8.6–8.7 Phẩm 1 (Mettāvagga, phần 2/4) (133 đoạn)",
+  "segment_count": 133,
+  "final_sha256": "eb69cfb74e059e608467195f23de4f7455882de1cb75b0f319f9323946f8595b",
+  "gate1_note": "PASS: hard_errors=0, warnings=1 (false positive no=pronoun)",
+  "gate1_warnings_adjudicated": [
+    {
+      "seg_id": "an8.6:2.4",
+      "check": "NEGATION_REVIEW",
+      "verdict": "FALSE_POSITIVE",
+      "rationale": "Trong “Bhagavaṁmūlakā no, bhante, dhammā”, “no” là đại từ nhân xưng sở hữu ngôi thứ nhất số nhiều (“của chúng con”), không phải từ phủ định. Bản dịch [TM] “Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm gốc rễ...” hoàn toàn chính xác."
+    }
+  ],
+  "r1_total_findings": 22,
+  "decision_counts": {
+    "ACCEPTED": 12,
+    "MODIFIED": 6,
+    "REJECTED": 4
+  },
+  "edited_segments_count": 39,
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "seg_id": "an8.6:2.2",
+      "severity": "M",
+      "category": "omission_nuance",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận khôi phục sắc thái bao hàm/đối chiếu của trợ từ “-pi” trong “Sutavatopi” (tương phản trực tiếp với “Assutavato” không có “-pi” ở an8.6:2.1, khớp Sujato “And so does…” và HTMC “cũng sanh ra”).",
+      "applied_change": "an8.6:2.2: “đều khởi lên.” → “cũng đều khởi lên.”"
+    },
+    {
+      "id": "R1-02",
+      "seg_id": "an8.6:4.1",
+      "severity": "M",
+      "category": "idiom_mistranslation",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận loại bỏ “mà an trú” vì “tiṭṭhati” sau bất định phân từ “pariyādāya” là trợ động từ chỉ trạng thái kéo dài/chiếm cứ thường trực (NCPED), không mang nghĩa “an trú” tích cực trong tiếng Việt Phật học. Tuy nhiên chọn “chiếm lĩnh và ngự trị tâm” thay vì “chế ngự” (vốn gợi sắc thái tự chủ tích cực) hoặc chỉ “luôn chiếm lĩnh tâm”, nhằm đồng bộ cả 30 mục “pariyādāya tiṭṭhati” trong canonical_tm.json (“xâm chiếm và ngự trị tâm”) lẫn “tâm bị chiếm lĩnh” (pariyādinnacitto) ở an8.7.",
+      "applied_change": "an8.6:4.1 (đủ 8 vế): “chiếm lĩnh tâm mà an trú” → “chiếm lĩnh và ngự trị tâm”"
+    },
+    {
+      "id": "R1-03",
+      "seg_id": "an8.6:6.1",
+      "severity": "M",
+      "category": "idiom_mistranslation",
+      "decision": "MODIFIED",
+      "rationale": "Đồng bộ với R1-02, bỏ “mà an trú” và dùng cấu trúc phủ định song song “không chiếm lĩnh, không ngự trị tâm” (theo canonical_tm.json: “không xâm chiếm, không ngự trị tâm”) để tránh mơ hồ phạm vi phủ định.",
+      "applied_change": "an8.6:6.1 (đủ 8 vế): “không chiếm lĩnh tâm mà an trú” → “không chiếm lĩnh, không ngự trị tâm”"
+    },
+    {
+      "id": "R1-04",
+      "seg_id": "an8.6:4.2",
+      "severity": "M",
+      "category": "terminology_awkward",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận đổi cặp từ gượng “thuận ứng / nghịch ứng” sang “ưa thuận / chống đối” sát nghĩa gốc “anurujjhati” (approves of, is pleased) và “paṭivirujjhati” (is hostile, opposes) trong NCPED, đồng thời khớp đúng mục “Anurodhavirodhavippahīno” trong canonical_tm.json (“ưa thuận và chống đối”). Bảo toàn thứ tự đảo “tán thán” trước “chỉ trích” ở 4.4 và 6.4.",
+      "applied_change": "an8.6:4.2–4.5 & 6.2–6.5: “thuận ứng với … nghịch ứng với …” → “ưa thuận với … chống đối với …”"
+    },
+    {
+      "id": "R1-05",
+      "seg_id": "an8.6:4.6",
+      "severity": "M",
+      "category": "terminology_awkward",
+      "decision": "ACCEPTED",
+      "rationale": "Đồng bộ hóa danh từ ghép “anurodhavirodha” theo R1-04 và canonical_tm.json tại cả 3 vị trí an8.6:4.6, 6.6 và 9.1.",
+      "applied_change": "an8.6:4.6, 6.6: “thuận ứng và nghịch ứng” → “ưa thuận và chống đối”; an8.6:9.1: “thuận ứng hoặc nghịch ứng” → “ưa thuận hoặc chống đối”"
+    },
+    {
+      "id": "R1-06",
+      "seg_id": "an8.6:9.4",
+      "severity": "M",
+      "category": "syntax_ambiguity",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận thêm dấu phẩy ngăn cách chủ ngữ “bhavassa pāragū” với động từ “sammappajānāti” để tránh đọc nhầm thành cụm “hữu hiểu biết”, đồng thời đồng bộ “rõ biết” cho “pajānāti” như ở văn xuôi (3.7, 3.17, 5.4, 5.14).",
+      "applied_change": "an8.6:9.4: “Bậc đã vượt qua hữu hiểu biết chân chánh.”” → “Bậc đã vượt qua hữu, chân chánh rõ biết.””"
+    },
+    {
+      "id": "R1-07",
+      "seg_id": "an8.6:0.1",
+      "severity": "L",
+      "category": "header_consistency",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ vì chuẩn tiêu đề toàn dự án xuyên suốt AN 1–7 và an8.5:0.1 đều khóa cứng :0.1 là “Tăng Chi Bộ 8” (không nối số kinh “.6”).",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "R1-08",
+      "seg_id": "an8.7:0.1",
+      "severity": "L",
+      "category": "header_consistency",
+      "decision": "REJECTED",
+      "rationale": "Tương tự R1-07, giữ nguyên chuẩn toàn dự án “Tăng Chi Bộ 8” (không nối “.7”).",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "R1-09",
+      "seg_id": "an8.6:3.2",
+      "severity": "L",
+      "category": "punctuation",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận đặt dấu phẩy nối mệnh đề tường thuật ra ngoài dấu ngoặc đóng theo đúng chính tả xuất bản tiếng Việt và đa số tuyệt đối trong canonical_tm.json (2.144 lượt dấu phẩy ngoài ngoặc so với 415 lượt trong ngoặc).",
+      "applied_change": "an8.6:3.2: “Thưa vâng, bạch Thế Tôn,” → “Thưa vâng, bạch Thế Tôn”,; an8.6:3.7, 3.17, 5.4, 5.14: “biến hoại,’” → “biến hoại’,”"
+    },
+    {
+      "id": "R1-10",
+      "seg_id": "an8.6:7.1",
+      "severity": "L",
+      "category": "verse_rhythm",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận thu gọn nhịp kệ ở 7.1, 7.2 và 8.1 bằng cách bỏ các từ đệm “cùng”, “có”, “khi” (đưa về nhịp đều 10/10/9/8 và 10/8). Bác bỏ phương án thay bằng “bất lợi / vô danh” (lệch nghĩa của alābha/ayasa và phá tính nhất quán thuật ngữ) cũng như từ đệm “mang sẵn … này”.",
+      "applied_change": "an8.6:7.1: bỏ “cùng”; an8.6:7.2: bỏ “cùng”; an8.6:8.1: “Bậc có chánh niệm, thiện trí, khi biết rõ những pháp này,” → “Bậc chánh niệm, thiện trí, biết rõ những pháp này,”"
+    },
+    {
+      "id": "R1-11",
+      "seg_id": "an8.6:8.3",
+      "severity": "L",
+      "category": "word_choice",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên văn cả hai câu [TM] an8.6:8.3–8.4 nhằm bảo toàn sự khớp nhau 100% với canonical_tm.json và an8.5:3.3–3.4 (cùng bài kệ kết của hai kinh Pháp Thế Gian). Ghi nhận sắc thái từ nguyên “√manth” (khuấy đảo) và “paṭighāta” (đối ngại/sân hận) trong philological_notes.",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "R1-12",
+      "seg_id": "an8.6:9.2",
+      "severity": "L",
+      "category": "word_choice",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận đổi “lắng mất” (từ ghép gượng) sang “lặn mất”, sát hình ảnh nguyên nghĩa “atthaṅgatā” (lặn xuống, khuất tắt như mặt trời lặn) và tránh lẫn với “diệt mất”.",
+      "applied_change": "an8.6:9.2: “Đã tiêu tan, lắng mất, không còn nữa;” → “Đã tiêu tan, lặn mất, không còn nữa;”"
+    },
+    {
+      "id": "R1-13",
+      "seg_id": "an8.7:1.1",
+      "severity": "L",
+      "category": "wording_redundancy",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận sửa lỗi lặp ý tu từ (“vừa mới … không bao lâu”) ngay trong chuỗi [TM] để dịch chuẩn và gọn cụm “acirapakkante devadatte” (khớp mẫu phổ biến trong canonical_tm.json: “không lâu sau khi … rời đi”).",
+      "applied_change": "an8.7:1.1: “sau khi Devadatta vừa mới rời đi không bao lâu.” → “không lâu sau khi Devadatta rời đi.”"
+    },
+    {
+      "id": "R1-14",
+      "seg_id": "an8.7:1.3",
+      "severity": "L",
+      "category": "syntax_naturalness",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận bổ sung liên từ “nếu” ở an8.7:1.3–1.6 để làm rõ tính khuyến tấn/quy phạm của cấu trúc “sādhu … paccavekkhitā hoti” (tách bạch với lối dịch optative “vihareyya” = “nên” ở 3.1). Giữ “thỉnh thoảng” tự nhiên thay vì lối dịch sát “từng thời”.",
+      "applied_change": "an8.7:1.3–1.6: “này các Tỷ-kheo, vị Tỷ-kheo” → “này các Tỷ-kheo, nếu vị Tỷ-kheo”"
+    },
+    {
+      "id": "R1-15",
+      "seg_id": "an8.7:3.1",
+      "severity": "L",
+      "category": "wording_nuance",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận thay “liên tiếp” (gợi chuỗi kế tiếp) bằng “liên tục” đồng bộ cả đầu lẫn cuối bốn chuỗi lặp (3.1/3.8, 4.1/4.8, 5.9/5.16, 6.2/6.9), bỏ chữ “luôn” thừa ở các đoạn kết chuỗi, giữ đại từ “chúng” để mệnh đề rõ tân ngữ thay vì lược mất, và đặc biệt khôi phục trợ từ tương lai “sẽ” của động từ “viharissāmā” bị rơi tại an8.7:6.9. Ghi chú thêm sắc thái lặp “abhibhuyya abhibhuyya” (“hết lần này đến lần khác”) trong philological_notes.",
+      "applied_change": "an8.7:3.1, 4.1, 5.9, 6.2: “sống liên tiếp chinh phục” → “sống liên tục chinh phục”; an8.7:3.8, 4.8, 5.16: “luôn liên tiếp chinh phục chúng mà sống” → “liên tục chinh phục chúng mà sống”; an8.7:6.9: “luôn liên tiếp chinh phục chúng mà sống.’ → “sẽ liên tục chinh phục chúng mà sống.’"
+    },
+    {
+      "id": "R1-16",
+      "seg_id": "an8.7:5.1",
+      "severity": "L",
+      "category": "syntax_clarity",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận thêm dấu phẩy sau “như vậy” và phục hồi đại từ enclitic “-sa” (= assa, “nơi vị ấy”) trong “evaṁsa” tại cả an8.7:5.1 và 5.8.",
+      "applied_change": "an8.7:5.1, 5.8: “như vậy … ấy không có.” → “như vậy, … ấy không có nơi vị ấy.”"
+    },
+    {
+      "id": "R1-17",
+      "seg_id": "an8.6:1.3",
+      "severity": "I",
+      "category": "alternative_rendering",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận phương án giữ nguyên “lợi dưỡng / không lợi dưỡng, danh vọng / không danh vọng” để bảo toàn cấu trúc đối xứng tiền tố phủ định “a-” giữa an8.5, an8.6 và an8.7; ghi nhận nghĩa mở rộng (“được lợi / thất lợi”, “danh tiếng / tai tiếng”) trong philological_notes.",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "R1-18",
+      "seg_id": "an8.6:2.3",
+      "severity": "I",
+      "category": "term_note",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận giữ nguyên [TM] “điểm vượt trội” cho “adhippayāso” (đồng bộ an8.6:2.3 và 6.8), đồng thời ghi chú nghĩa gốc từ điển (“nỗ lực đặc thù / particular effort”) trong philological_notes.",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "R1-19",
+      "seg_id": "an8.6:6.8",
+      "severity": "I",
+      "category": "quote_structure",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận giữ nguyên bố cục ngoặc kép cân bằng khớp nguyên bản Mahāsaṅgīti (mở “ ở an8.6:3.4, không đóng tại 6.8, chỉ đóng ” ở cuối kệ an8.6:9.4).",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "R1-20",
+      "seg_id": "an8.6:3.8",
+      "severity": "I",
+      "category": "peyyala_policy",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận giữ quy ước chuyển dấu tỉnh lược “…pe…” thành dấu ba chấm sạch “…” không chèn nhãn “[lược]” tại toàn bộ 8 vị trí (an8.6:3.8, 5.5; an8.7:2.3, 3.2, 4.2, 5.2, 5.10, 6.3); khớp 1-1 toàn bộ 48/48 dấu lược giữa Pāli và Việt.",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "R1-21",
+      "seg_id": "an8.7:1.7",
+      "severity": "I",
+      "category": "term_clarity",
+      "decision": "REJECTED",
+      "rationale": "Giữ “trọn một kiếp” cho “kappaṭṭho” vì nguyên bản chỉ ghi “kappa” (không có “mahā” = “đại”), khớp cả 10/10 mục tương ứng trong canonical_tm.json (“trú trọn một kiếp, không thể cứu chữa”); giữ “ác bằng hữu” cô đọng theo Hán-Việt. Ghi nhận rõ nghĩa “kiếp/aeon” và sắc thái danh từ trừu tượng hậu tố “-tā” (“sự thân cận bạn ác”) trong philological_notes.",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "R1-22",
+      "seg_id": "an8.7:5.1",
+      "severity": "I",
+      "category": "alternative_rendering",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận nhận định rằng “sự tổn hại” hơi thiên về hư hại vật chất/pháp lý so với sắc thái bức bách nội tâm của “vighāta”. Chọn “khổ hại” (thay vì “sự tàn hại” hay “tổn não”) để đồng bộ tuyệt đối với 32/32 mục “āsavā vighātapariḷāhā” trong canonical_tm.json.",
+      "applied_change": "an8.7:5.1, 5.8: “các lậu hoặc, sự tổn hại và nhiệt não” → “các lậu hoặc, khổ hại và nhiệt não” (2 lần/đoạn)"
+    }
+  ],
+  "philological_notes": [
+    "Chuẩn tiêu đề :0.1 & cảnh báo giả Gate 1 (R1-07, R1-08) — Khóa cứng :0.1 là “Tăng Chi Bộ 8” ở cả an8.6 và an8.7 khớp toàn bộ AN 1–7 và an8.5:0.1 (không thêm “.6”/“.7”). Cảnh báo mềm duy nhất của Gate 1 (an8.6:2.4 NEGATION_REVIEW) là dương tính giả: “no” trong “Bhagavaṁmūlakā no, bhante, dhammā” là đại từ sở hữu số nhiều (“của chúng con”), không phải từ phủ định.",
+    "an8.6:2.1–2.3, 6.8 (Sutavatopi, adhippayāso, cặp pháp thế gian; R1-01, R1-17, R1-18) — Khôi phục “cũng” cho enclitic “-pi” gắn vào “Sutavatopi” ở 2.2 tương phản với “Assutavato” ở 2.1. Giữ “lợi dưỡng/không lợi dưỡng, danh vọng/không danh vọng” bảo toàn đối xứng tiền tố “a-” (ghi nhận sắc thái mở rộng “được lợi/thất lợi, danh tiếng/tai tiếng”). Giữ [TM] “điểm vượt trội” cho “adhippayāso” (nghĩa gốc từ điển NCPED: “particular effort / nỗ lực đặc thù”).",
+    "an8.6:4.1, 6.1 (cittaṁ pariyādāya tiṭṭhati; R1-02, R1-03) — Trong Pāli, “tiṭṭhati” đi sau bất định phân từ “pariyādāya” là trợ động từ chỉ trạng thái kéo dài/chiếm cứ thường trực, không mang nghĩa “an trú”. Hiệu đính thành “chiếm lĩnh và ngự trị tâm” (4.1) và “không chiếm lĩnh, không ngự trị tâm” (6.1), đồng bộ canonical_tm.json (“xâm chiếm và ngự trị tâm”) lẫn “tâm bị chiếm lĩnh” (pariyādinnacitto) ở an8.7, đồng thời sửa lỗi cú pháp tách câu nghiêm trọng và bỏ ngoặc đóng thừa trong bản tham chiếu HT. Thích Minh Châu.",
+    "an8.6:4.2–4.6, 6.2–6.6, 9.1 (anurujjhati / paṭivirujjhati / anurodhavirodha; R1-04, R1-05) — Chuyển cặp từ gượng “thuận ứng / nghịch ứng” sang “ưa thuận / chống đối” sát nghĩa từ điển và khớp mục “Anurodhavirodhavippahīno” trong canonical_tm.json (“ưa thuận và chống đối”). Bảo toàn thứ tự đảo “tán thán” trước “chỉ trích” ở 4.4 và 6.4 (khác với 1.3, 2.1–2.2, 4.1, 6.1, 7.2).",
+    "an8.6:3.2, 3.7, 3.17, 5.4, 5.14, 6.8, 9.4 (Quy cách dấu câu & trích dẫn; R1-06, R1-09, R1-19) — Đặt dấu phẩy nối mệnh đề tường thuật ra ngoài dấu ngoặc đóng (khớp chuẩn xuất bản tiếng Việt và đa số 2.144:415 trong canonical_tm.json). Giữ nguyên ngoặc kép mở tại an8.6:3.4 không đóng ở 6.8 vì lời thuyết chảy liền sang kệ 7.1–9.4 theo Mahāsaṅgīti. Riêng 9.4 thêm dấu phẩy tách chủ ngữ “Bậc đã vượt qua hữu,” (bhavassa pāragū) khỏi vị ngữ “chân chánh rõ biết.” (sammappajānāti) để tránh đọc nhầm cụm “hữu hiểu biết”.",
+    "an8.6:7.1–9.2 (Kệ tổng kết Pháp thế gian; R1-10, R1-11, R1-12) — Thu gọn nhịp 7.1, 7.2, 8.1 bỏ từ đệm (“cùng”, “có”, “khi”) mà giữ nguyên thuật ngữ khóa “không lợi dưỡng / không danh vọng”; giữ nguyên hai câu [TM] 8.3–8.4 khớp canonical_tm.json và an8.5:3.3–3.4 (ghi nhận nghĩa gốc “√manth” = khuấy đảo và “paṭighāta” = đối ngại/sân hận); đổi “lắng mất” → “lặn mất” ở 9.2 sát ẩn dụ mặt trời lặn của “atthaṅgatā” (và tách bạch động từ “na santi” với danh từ “santi” = bình an).",
+    "an8.7:1.1–1.7, 2.3 (Bối cảnh, khuyến tấn, lỗi số hóa HTMC & kappaṭṭho; R1-13, R1-14, R1-21) — Tinh gọn câu [TM] 1.1 bỏ lặp ý “vừa mới … không bao lâu” thành “không lâu sau khi Devadatta rời đi.”. Thêm “nếu” tại 1.3–1.6 làm rõ sắc thái quy phạm của “sādhu … paccavekkhitā hoti”. Giữ “trọn một kiếp” cho “kappaṭṭho” (Pāli không có “mahā”; khớp 10/10 mục TM; cần hiểu là một kiếp/aeon chứ không phải đời người) và “ác bằng hữu” cho “pāpamittatā” (sát nghĩa danh từ trừu tượng: sự thân cận bạn ác). Duy trì bản hiệu đính khôi phục “không lợi dưỡng” (alābhena, 2.3, 5.10) và “không danh vọng” (ayasaṁ, 5.4, 5.12) bị sai/lược trong HTMC.",
+    "an8.7:3.1–6.9 (abhibhuyya abhibhuyya, thì tương lai viharissāmā & vighātapariḷāhā; R1-15, R1-16, R1-22) — Đổi “liên tiếp” → “liên tục” đồng bộ 8 vị trí (nghĩa sát của phân từ lặp: chinh phục hết lần này đến lần khác), bỏ “luôn” thừa ở 3.8, 4.8, 5.16, 6.9 (vẫn giữ “chúng”), và khôi phục trợ từ tương lai “sẽ” tại an8.7:6.9 (“sẽ liên tục chinh phục chúng mà sống.’”). Tại 5.1 và 5.8 đổi “sự tổn hại” → “khổ hại” khớp 32/32 mục TM cho “āsavā vighātapariḷāhā”, đồng thời thêm dấu phẩy sau “như vậy” và phục hồi “nơi vị ấy” cho enclitic “-sa” trong “evaṁsa”.",
+    "Kiểm chứng kỹ thuật toàn lô an8_b02_final.json (133 đoạn, 2 kinh) — Khớp khóa Bilara 133/133 đúng thứ tự; Unicode NFC sạch 100%; ngoặc kép cong cân bằng tuyệt đối từng kinh (an8.6: “=5/”=5, ‘=6/’=6; an8.7: “=1/”=1, ‘=1/’=1; tổng diff=0/0); 0 ngoặc thẳng ASCII, 0 “Ð” (U+00D0), 0 “sanh”/“nhứt”/“Tỳ-kheo”/“Tì-kheo”/“chơn chánh”/“…pe…”/HTML/“—”/“–”/AI clichés; 0 lỗi thiếu gạch nối; khớp 1-1 toàn bộ 48/48 dấu lược “…” (0 sai lệch từng phân đoạn)."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an8.6:2.2",
+      "update": "Khôi phục “cũng” cho enclitic “-pi” trong “Sutavatopi” (“cũng đều khởi lên.”) (R1-01)."
+    },
+    {
+      "seg_id": "an8.6:4.1, 6.1",
+      "update": "Sửa trợ động từ “tiṭṭhati” từ “mà an trú” → “chiếm lĩnh và ngự trị tâm” (4.1) / “không chiếm lĩnh, không ngự trị tâm” (6.1), đồng bộ canonical_tm.json và an8.7 (R1-02, R1-03)."
+    },
+    {
+      "seg_id": "an8.6:4.2–4.6, 6.2–6.6, 9.1",
+      "update": "Đổi đồng bộ “thuận ứng / nghịch ứng” → “ưa thuận / chống đối” theo NCPED và canonical_tm.json (R1-04, R1-05)."
+    },
+    {
+      "seg_id": "an8.6:3.2, 3.7, 3.17, 5.4, 5.14, 7.1–7.2, 8.1, 9.2, 9.4",
+      "update": "Đưa dấu phẩy ra ngoài ngoặc đóng (R1-09); thu gọn nhịp kệ 7.1, 7.2, 8.1 bỏ từ đệm (R1-10); đổi “lắng mất” → “lặn mất” (9.2, R1-12); thêm dấu phẩy chủ–vị và đồng bộ “rõ biết” (9.4, R1-06)."
+    },
+    {
+      "seg_id": "an8.7:1.1, 1.3–1.6, 3.1, 3.8, 4.1, 4.8, 5.1, 5.8–5.9, 5.16, 6.2, 6.9",
+      "update": "Bỏ lặp ý ở 1.1 (R1-13); thêm “nếu” ở 1.3–1.6 (R1-14); đồng bộ “liên tục chinh phục”, bỏ “luôn” thừa và khôi phục “sẽ” tại 6.9 (R1-15); đổi “sự tổn hại” → “khổ hại”, thêm phẩy sau “như vậy” và phục hồi “nơi vị ấy” ở 5.1, 5.8 (R1-16, R1-22)."
+    }
+  ]
+}

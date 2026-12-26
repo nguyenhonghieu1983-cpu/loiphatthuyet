@@ -1,0 +1,191 @@
+{
+  "batch_id": "an6_b23",
+  "phase": "phase5_13",
+  "role": "T2",
+  "sutta_range": "an6.107..an6.116",
+  "label": "AN 6.107–6.116 Trọn Phẩm 11 (Tikavagga) (126 đoạn)",
+  "segment_count": 126,
+  "final_sha256": "1a5f9db247ac8d3295538dd30185e45ba22c392cee92ac760af34e0e291a1c03",
+  "config_sync_required": [
+    "an6.115:0.3 đã đổi từ 'Kinh Khó Nói' sang 'Kinh Khó Dạy Bảo' — cần đồng bộ pali_translator_pipeline/config.py dòng 9385."
+  ],
+  "gate1_note": "gate1_report.json ghi nhận passed=True, hard_error_count=0, warning_count=0 trên 126 phân đoạn T1 (sha256=e0385cd5c10dfb3c1629d598ec8cbcbcf87e30971f5d631c276fe31f3a6bee44).",
+  "gate1_warnings_adjudicated": [],
+  "r1_total_findings": 15,
+  "decision_counts": {
+    "ACCEPTED": 11,
+    "MODIFIED": 1,
+    "REJECTED": 3
+  },
+  "edited_segments_count": 8,
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "seg_id": "an6.115:0.3",
+      "severity": "MAJOR",
+      "category": "terminology_semantic",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn. Trong tiếng Việt hiện đại, ‘Kinh Khó Nói’ dễ gây hiểu nhầm sang việc khó mở lời hay khó diễn đạt, lệch nghĩa gốc Pāli ‘dovacassatā’ (du + vacas + -ya + -tā: tính khó tiếp thu lời khuyên dạy, đối lập ‘sovacassatā’). Đổi thành ‘Kinh Khó Dạy Bảo’ (sạch, không ngoặc đơn), đồng bộ trực tiếp với tiền lệ dự án tại an6.21:4.6 (‘khó dạy bảo’), an6.22:1.3 (‘dễ dạy bảo’), an2.94–95, an5.156:2.1/7.1, dn33:1.9.9–10 và dn34:1.3.15/18. Lưu ý: cần đồng bộ tiêu đề an6.115 trong pali_translator_pipeline/config.py dòng 9385.",
+      "applied_change": "an6.115:0.3: ‘Kinh Khó Nói’ → ‘Kinh Khó Dạy Bảo’."
+    },
+    {
+      "id": "R1-02",
+      "seg_id": "an6.115:1.3",
+      "severity": "MAJOR",
+      "category": "terminology_semantic",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn. Đồng bộ ‘dovacassatā’ thành ‘Khó dạy bảo’ khớp nhan đề an6.115:0.3, thân kinh an6.115:1.7 và tiền lệ an6.21:4.6 (‘an6_b05_final.json’). Cụm ‘tình bạn ác’ trong cùng phân đoạn được xử lý riêng tại R1-10.",
+      "applied_change": "an6.115:1.3: ‘Khó nói’ → ‘Khó dạy bảo’."
+    },
+    {
+      "id": "R1-03",
+      "seg_id": "an6.115:1.7",
+      "severity": "MAJOR",
+      "category": "terminology_semantic",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn. Cặp đối lập ‘dovacassatā’ / ‘sovacassatā’ (NCPED: ‘sovacassatā’ = suavity, obedience) đổi từ ‘khó nói’ / ‘dễ nói’ sang ‘khó dạy bảo’ / ‘dễ dạy bảo’, đảm bảo chính xác ngữ nghĩa tiếp nhận lời khuyên giáo và khớp tiền lệ an6.21:4.6 / an6.22:1.3. Cặp ‘tình bạn ác’ / ‘tình bạn lành’ được xử lý riêng tại R1-11.",
+      "applied_change": "an6.115:1.7: ‘khó nói’ → ‘khó dạy bảo’; ‘dễ nói’ → ‘dễ dạy bảo’."
+    },
+    {
+      "id": "R1-04",
+      "seg_id": "an6.112:1.3",
+      "severity": "MAJOR",
+      "category": "terminology_compound",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn. Từ ghép Pāli ‘attānudiṭṭhi’ có cấu trúc ‘atta’ (tự ngã) + ‘anudiṭṭhi’ (kiến chấp bám theo/liên quan đến). Cách dịch T1 ‘tùy ngã kiến’ đặt tiền tố ‘tùy’ (anu-) trước ‘ngã’ làm đảo cấu trúc hợp từ thành anu + atta + diṭṭhi, tối nghĩa và lệch với vế song song ‘Kiến chấp về vị ngọt’ (‘assādadiṭṭhi’). Đổi thành ‘kiến chấp về tự ngã’, vừa giữ đúng thuật ngữ khóa cứng ‘diṭṭhi’ = ‘kiến chấp’ trong Hiến pháp v1.1.0-LOCKED, vừa khớp tiền lệ dn15:26.3, 26.6, 26.9, 26.12 (‘dn15_b02_final.json’).",
+      "applied_change": "an6.112:1.3: ‘tùy ngã kiến’ → ‘kiến chấp về tự ngã’."
+    },
+    {
+      "id": "R1-05",
+      "seg_id": "an6.112:1.7",
+      "severity": "MAJOR",
+      "category": "terminology_compound",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn. Đồng bộ 1–1 cách dịch ‘attānudiṭṭhi’ thành ‘kiến chấp về tự ngã’ như R1-04, tạo song hành chặt chẽ với ‘kiến chấp về vị ngọt’ ở vế trước và đối ứng trực tiếp với ‘tưởng vô ngã’ (‘anattasaññā’).",
+      "applied_change": "an6.112:1.7: ‘tùy ngã kiến’ → ‘kiến chấp về tự ngã’."
+    },
+    {
+      "id": "R1-06",
+      "seg_id": "an6.109:0.3",
+      "severity": "LOW",
+      "category": "internal_consistency",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ đổi tiêu đề. Từ Hán-Việt ‘tầm tư’ (尋思) là dịch ngữ chuẩn mực cho riêng ‘vitakka’ (khác với ‘tầm tứ’ 尋伺 = vitakkavicāra), giúp tiêu đề rõ nghĩa khi đứng độc lập thay vì quá cụt (‘Kinh Tầm’), đồng thời khớp 100% với pali_translator_pipeline/config.py dòng 9379 và tiền lệ iti38:0.4 (‘Kinh Tầm Tư’). Thân kinh an6.109:1.3, 1.7 vẫn giữ ‘dục tầm, sân tầm, hại tầm’ đồng bộ an6.74:1.3 và chuỗi an6.109–6.111.",
+      "applied_change": "Không sửa; giữ nguyên ‘Kinh Tầm Tư’."
+    },
+    {
+      "id": "R1-07",
+      "seg_id": "an6.116:2.1",
+      "severity": "LOW",
+      "category": "internal_consistency",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ theo phán quyết R1-06. Giữ ‘Tầm tư’ trong kệ tóm tắt uddāna để đồng bộ 1–1 với nhan đề an6.109:0.3 (‘Kinh Tầm Tư’) và bảo đảm nhịp kệ cô đọng.",
+      "applied_change": "Không sửa; giữ nguyên ‘Tham, Ác hạnh, Tầm tư,’."
+    },
+    {
+      "id": "R1-08",
+      "seg_id": "an6.113:1.3",
+      "severity": "LOW",
+      "category": "register_clarity",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Trong tiếng Việt Phật học hiện đại, ‘pháp hành’ thường chỉ ‘paṭipatti’ (thực hành giáo pháp, đối lập ‘pháp học’), nên ‘phi pháp hành’ dễ gây hiểu nhầm. Đổi ‘adhammacariyā’ sang ‘hành phi pháp’ sát nghĩa lối sống/hành xử trái pháp, đồng thời khớp tiền lệ mn41:5.1, 7.1, 8.1, 8.5, 9.1, 9.6 (‘mn41_b01_final.json’).",
+      "applied_change": "an6.113:1.3: ‘phi pháp hành’ → ‘hành phi pháp’."
+    },
+    {
+      "id": "R1-09",
+      "seg_id": "an6.113:1.7",
+      "severity": "LOW",
+      "category": "register_clarity",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Đồng bộ cặp ‘adhammacariyā’ / ‘dhammacariyā’ thành ‘hành phi pháp’ / ‘hành đúng pháp’ khớp R1-08 và dict_lookup.json (‘dhammacariyā’: right action, virtuous behavior), tránh chèn chữ ‘chánh’ vốn tương ứng ‘sammā’.",
+      "applied_change": "an6.113:1.7: ‘phi pháp hành’ → ‘hành phi pháp’; ‘pháp hành’ → ‘hành đúng pháp’."
+    },
+    {
+      "id": "R1-10",
+      "seg_id": "an6.115:1.3",
+      "severity": "LOW",
+      "category": "register_naturalness",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Hậu tố trừu tượng ‘-tā’ của ‘pāpamittatā’ chỉ sự thân cận, giao du với người xấu (dict_lookup.json: association with wicked people); cụm ‘tình bạn ác’ nghe cứng trong tiếng Việt tự nhiên. Đổi thành ‘giao du bạn ác’ khớp nguyên văn tiền lệ AN 6 tại an6.21:4.6 (‘an6_b05_final.json’).",
+      "applied_change": "an6.115:1.3: ‘tình bạn ác’ → ‘giao du bạn ác’."
+    },
+    {
+      "id": "R1-11",
+      "seg_id": "an6.115:1.7",
+      "severity": "LOW",
+      "category": "register_naturalness",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Đồng bộ cặp ‘pāpamittatā’ / ‘kalyāṇamittatā’ thành ‘giao du bạn ác’ / ‘giao du bạn lành’, khớp R1-10 và tiền lệ AN 6 tại an6.21:4.6 / an6.22:1.3 (‘an6_b05_final.json’).",
+      "applied_change": "an6.115:1.7: ‘tình bạn ác’ → ‘giao du bạn ác’; ‘tình bạn lành’ → ‘giao du bạn lành’."
+    },
+    {
+      "id": "R1-12",
+      "seg_id": "an6.116:2.4",
+      "severity": "LOW",
+      "category": "uddana_number_ambiguity",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận triệt tiêu sự mơ hồ số đếm ở câu kệ ‘Duve ca uddhaccena vaggoti.’. Cách dịch T1 (‘Và hai kinh với Trạo cử thành một phẩm.’) dễ bị đọc nhầm thành 2 + 1 = 3 kinh (cộng 8 kinh ở ba câu trên thành 11, trái với ‘Dasamaṁ’ / ‘Thứ mười.’ ở an6.116:1.9). Điều chỉnh bổ sung chữ ‘cuối’ so với đề xuất R1 để định vị dứt khoát ‘duve’ chính là 2 kinh cuối (6.115 Dovacassatā không nêu tên và 6.116 Uddhacca khép phẩm), khóa chặt tổng số 8 + 2 = 10 kinh.",
+      "applied_change": "an6.116:2.4: ‘Và hai kinh với Trạo cử thành một phẩm.’ → ‘Và hai kinh cuối, tính đến Trạo cử, thành một phẩm.’."
+    },
+    {
+      "id": "R1-13",
+      "seg_id": "an6.107:0.1",
+      "severity": "INFO",
+      "category": "header_completeness",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ phương án bổ sung số kinh ‘.107’–‘.116’ vào dòng ‘:0.1’. Theo đúng quy ước khóa tiêu đề của dự án và toàn bộ các lô AN 6 trước đó (như an6_b18), dòng ‘:0.1’ giữ gọn chuẩn ‘Tăng Chi Bộ 6’ trên cả 10 kinh an6.107–an6.116.",
+      "applied_change": "Không sửa; giữ nguyên ‘Tăng Chi Bộ 6’ trên cả 10 kinh."
+    },
+    {
+      "id": "R1-14",
+      "seg_id": "an6.109:1.3",
+      "severity": "INFO",
+      "category": "terminology_overlap",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận ghi nhận ngữ văn. ‘Byāpāda’ / ‘abyāpāda’ (an6.109–6.111:1.3, 1.7) mang sắc thái ác ý rộng hơn ‘dosa’ (an6.107:1.3, 1.7). Giữ nguyên cặp dịch kinh điển ‘sân’ / ‘vô sân’ để bảo toàn nhịp bộ ba dục–sân–hại quen thuộc và khớp tiền lệ an6.74:1.3, 2.3; đã ghi rõ phân biệt trong philological_notes.",
+      "applied_change": "Không sửa chánh văn; bổ sung ghi chú phân biệt ‘byāpāda’ với ‘dosa’ trong philological_notes."
+    },
+    {
+      "id": "R1-15",
+      "seg_id": "an6.107:1.8",
+      "severity": "INFO",
+      "category": "demonstrative_idiom",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận giữ nguyên. Việc chuyển đại từ ‘ime’/‘imesaṁ’ thành ‘ấy’ ở ‘:1.4’ và ‘:1.8’ của cả 10 kinh giúp phân biệt rõ ràng giữa ba pháp cần đoạn trừ và ba pháp cần tu tập trong tiếng Việt tự nhiên.",
+      "applied_change": "Không sửa chánh văn; giữ nguyên đối ứng ‘ấy’ / ‘này’."
+    }
+  ],
+  "philological_notes": [
+    "an6.107–6.116:0.1–0.3 — Khóa chuẩn tiêu đề: giữ ‘:0.1’ = ‘Tăng Chi Bộ 6’, ‘:0.2’ = ‘11. Phẩm Ba Pháp’, ‘:0.3’ sạch không ngoặc đơn. Đổi an6.115:0.3 từ ‘Kinh Khó Nói’ → ‘Kinh Khó Dạy Bảo’ (cần đồng bộ pali_translator_pipeline/config.py dòng 9385); giữ an6.109:0.3 = ‘Kinh Tầm Tư’ (tầm tư 尋思 ≠ tầm tứ 尋伺, khớp config.py dòng 9379 và iti38:0.4).",
+    "an6.107:1.4, 1.7, 1.8 — Dịch ‘asubhā’ = ‘quán bất tịnh’ (không chèn chữ ‘tưởng’ vì nguyên bản Mahāsaṅgīti là asubhā, không phải asubhasaññā), ‘mettā’ = ‘tâm từ’, ‘paññā’ = ‘trí tuệ’. Giữ chuyển đại từ ‘ime’/‘imesaṁ’ → ‘ấy’ tại ‘:1.4’ và ‘:1.8’ của cả 10 kinh để đối ứng rạch ròi với ba pháp cần tu tập (‘ba pháp này’).",
+    "an6.108:0.3, 1.3, 1.7 — Chuẩn hóa ‘duccarita’ / ‘sucarita’ thành ‘ác hạnh’ / ‘thiện hạnh’, đồng bộ nguyên văn tm_matches.json tại an6.108:1.3 và tiêu đề ‘Kinh Ác Hạnh’.",
+    "an6.109–6.111:1.1–1.9 — Phục hồi trọn vẹn thân kinh an6.110 và an6.111 bị lược và dính lỗi gõ ‘tâm’ thay ‘tầm’ trong bản tham khảo HT. Thích Minh Châu. Ghi nhận ‘byāpāda’ / ‘abyāpāda’ (ác ý / không ác ý) khác gốc với ‘dosa’ (an6.107), nhưng giữ ‘sân’ / ‘vô sân’ để bảo toàn nhịp bộ ba dục–sân–hại và khớp an6.74:1.3, 2.3.",
+    "an6.112:1.3, 1.7 — Giữ ‘assādadiṭṭhi’ = ‘kiến chấp về vị ngọt’ (sửa ‘thỏa mãn kiến’ của HTMC). Hiệu đính ‘attānudiṭṭhi’ từ ‘tùy ngã kiến’ → ‘kiến chấp về tự ngã’ đúng cấu trúc Pāli ‘atta + anudiṭṭhi’, khóa chặt ‘diṭṭhi’ = ‘kiến chấp’, đối xứng ‘anattasaññā’ (‘tưởng vô ngã’) và khớp tiền lệ dn15:26.3, 26.6, 26.9, 26.12.",
+    "an6.113:1.3, 1.7 — Giữ ‘muditā’ = ‘tùy hỷ’ (tránh nhầm với ‘pīti’). Hiệu đính ‘adhammacariyā’ / ‘dhammacariyā’ từ ‘phi pháp hành’ / ‘pháp hành’ → ‘hành phi pháp’ / ‘hành đúng pháp’ để tránh nhầm sang ‘paṭipatti’ (pháp hành đối lập pháp học), sát nghĩa ‘right action / unrighteous conduct’ và khớp tiền lệ mn41:5.1–9.6.",
+    "an6.114:1.3, 1.7 — Giữ hiệu đính ‘mahicchatā’ / ‘appicchatā’ = ‘nhiều ham muốn’ / ‘ít ham muốn’, sát từ gốc ‘icchā’ (phân biệt ‘kāma’ = dục) và giữ đối xứng hoàn chỉnh với cặp ‘không biết đủ / biết đủ’ và ‘không tỉnh giác / tỉnh giác’.",
+    "an6.115:0.3, 1.3, 1.7 — Hiệu đính triệt để ‘dovacassatā’ / ‘sovacassatā’ từ ‘khó nói / dễ nói’ → ‘khó dạy bảo / dễ dạy bảo’ (du/su + vacas + -ya + -tā, khớp an6.21:4.6, an6.22:1.3, an2.94–95, an5.156, dn33–34) và ‘pāpamittatā’ / ‘kalyāṇamittatā’ từ ‘tình bạn ác / tình bạn lành’ → ‘giao du bạn ác / giao du bạn lành’ (sát hậu tố ‘-tā’, khớp an6.21:4.6, an6.22:1.3). Giữ ‘tâm tán loạn’ cho ‘cetaso vikkhepo’.",
+    "an6.116:1.3–2.4 — Giữ hiệu đính ‘asaṁvaro / saṁvaro’ = ‘không thu thúc / thu thúc’ (sửa lỗi nhầm gốc √rakkh trong HTMC) và ‘samatho’ = ‘chỉ tịnh’. Phục hồi dòng kết phẩm và kệ uddāna bị lược; sửa an6.116:2.4 (‘Duve ca uddhaccena vaggoti.’) thành ‘Và hai kinh cuối, tính đến Trạo cử, thành một phẩm.’ để làm rõ tổng 8 + 2 = 10 kinh (6.115 ẩn tên + 6.116 Trạo cử), triệt tiêu cách đọc nhầm thành 11 kinh."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an6.109:0.3, an6.116:2.1",
+      "update": "Xác nhận giữ nguyên ‘Kinh Tầm Tư’ (an6.109:0.3) và ‘Tầm tư’ (an6.116:2.1) khớp config.py dòng 9379 và iti38:0.4; bổ sung lưu ý ‘tầm tư’ (尋思) khác ‘tầm tứ’ (尋伺) và phân biệt gốc ‘byāpāda’ với ‘dosa’ (R1-06, R1-07, R1-14)."
+    },
+    {
+      "seg_id": "an6.112:1.3, an6.112:1.7",
+      "update": "Đính chính ghi chú T1: bỏ cách dịch đảo cấu trúc ‘tùy ngã kiến’, đổi ‘attānudiṭṭhi’ → ‘kiến chấp về tự ngã’ đúng hợp từ ‘atta + anudiṭṭhi’, song song với ‘kiến chấp về vị ngọt’ và khớp dn15:26.3–12 (R1-04, R1-05)."
+    },
+    {
+      "seg_id": "an6.113:1.3, an6.113:1.7",
+      "update": "Đính chính ghi chú T1: đổi ‘phi pháp hành’ / ‘pháp hành’ → ‘hành phi pháp’ / ‘hành đúng pháp’ tránh nhầm với ‘paṭipatti’ và khớp mn41:5.1–9.6 (R1-08, R1-09)."
+    },
+    {
+      "seg_id": "an6.115:0.3, an6.115:1.3, an6.115:1.7",
+      "update": "Đính chính ghi chú T1: đổi ‘Kinh Khó Nói’ → ‘Kinh Khó Dạy Bảo’ (cần đồng bộ config.py dòng 9385), ‘khó nói / dễ nói’ → ‘khó dạy bảo / dễ dạy bảo’, và ‘tình bạn ác / tình bạn lành’ → ‘giao du bạn ác / giao du bạn lành’ khớp an6.21:4.6 và an6.22:1.3 (R1-01, R1-02, R1-03, R1-10, R1-11)."
+    },
+    {
+      "seg_id": "an6.116:2.4",
+      "update": "Cập nhật câu kết kệ uddāna thành ‘Và hai kinh cuối, tính đến Trạo cử, thành một phẩm.’ để làm rõ phép đếm 8 + 2 = 10 kinh khớp ‘Dasamaṁ’ (R1-12)."
+    }
+  ]
+}

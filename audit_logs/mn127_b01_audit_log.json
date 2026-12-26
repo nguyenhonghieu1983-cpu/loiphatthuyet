@@ -1,0 +1,843 @@
+{
+  "batch_id": "mn127_b01",
+  "phase": "phase3_12",
+  "sha256_final": "44cbd1ebe03a11907947a3ecf23d7282b0bd443e8a8f5a79bac14439ad5d55c3",
+  "final_sha256": "44cbd1ebe03a11907947a3ecf23d7282b0bd443e8a8f5a79bac14439ad5d55c3",
+  "gate1_warnings_reviewed": [],
+  "gate1_warning_resolutions": [],
+  "gate1_warnings_resolved": [],
+  "summary": {
+    "total_findings": 37,
+    "high_findings": 0,
+    "medium_findings": 2,
+    "low_findings": 35,
+    "accepted": 31,
+    "modified": 5,
+    "rejected": 1,
+    "gate1_warnings_reviewed": 0,
+    "gate1_warnings_resolved": 0,
+    "verification_mode": "t2_python_readback_no_audit_gate_script",
+    "philological_notes_count": 10,
+    "segments_total": 147,
+    "segments_modified": 43,
+    "final_sha256": "44cbd1ebe03a11907947a3ecf23d7282b0bd443e8a8f5a79bac14439ad5d55c3",
+    "final_sha256_short12": "44cbd1ebe03a",
+    "modified_segment_ids": [
+      "mn127:2.1",
+      "mn127:2.2",
+      "mn127:2.5",
+      "mn127:2.6",
+      "mn127:2.8",
+      "mn127:2.10",
+      "mn127:2.11",
+      "mn127:6.2",
+      "mn127:7.2",
+      "mn127:7.5",
+      "mn127:8.2",
+      "mn127:8.4",
+      "mn127:8.6",
+      "mn127:8.8",
+      "mn127:8.10",
+      "mn127:8.12",
+      "mn127:8.14",
+      "mn127:8.16",
+      "mn127:9.4",
+      "mn127:9.6",
+      "mn127:9.8",
+      "mn127:9.10",
+      "mn127:11.2",
+      "mn127:13.5",
+      "mn127:14.2",
+      "mn127:14.7",
+      "mn127:14.12",
+      "mn127:14.16",
+      "mn127:14.20",
+      "mn127:14.24",
+      "mn127:14.25",
+      "mn127:14.27",
+      "mn127:14.28",
+      "mn127:15.4",
+      "mn127:16.5",
+      "mn127:16.8",
+      "mn127:16.9",
+      "mn127:16.11",
+      "mn127:16.14",
+      "mn127:16.15",
+      "mn127:17.5",
+      "mn127:17.8",
+      "mn127:17.10"
+    ],
+    "quote_balance": {
+      "double_curly": "30/30",
+      "single_curly": "45/45",
+      "parens": "0/0",
+      "dq_diff": 0,
+      "dq_min_depth": 0,
+      "dq_max_depth": 1,
+      "dq_end_depth": 0,
+      "sq_diff": 0,
+      "sq_min_depth": 0,
+      "sq_max_depth": 1,
+      "sq_end_depth": 0,
+      "paren_diff": 0,
+      "paren_min_depth": 0,
+      "paren_max_depth": 0,
+      "paren_end_depth": 0,
+      "straight_quotes": 0,
+      "guillemets": 0,
+      "nesting_errors": 0,
+      "em_dash_vi": 13,
+      "em_dash_pali": 14,
+      "pe_vi": 0,
+      "pe_pali": 0,
+      "ellipsis_vi": 2,
+      "ellipsis_pali": 2,
+      "ascii_ellipsis": 0,
+      "u00d0": 0,
+      "non_nfc": 0,
+      "hidden_chars": 0,
+      "double_spaces": 0,
+      "bad_dialect": 0,
+      "html": 0,
+      "utm_source": 0,
+      "square_brackets": 0,
+      "ai_cliche": 0
+    }
+  },
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "finding_id": "R1-01",
+      "seg_id": "mn127:16.14",
+      "affected_segs": [
+        "mn127:16.14"
+      ],
+      "source": "R1",
+      "severity": "MEDIUM",
+      "category": "syntax_ambiguity",
+      "pali_evidence": "So kāyaduṭṭhullassapi suppaṭippassaddhattā thinamiddhassapi susamūhatattā uddhaccakukkuccassapi suppaṭivinītattā na andhandhaṁ viya jhāyati.",
+      "issue": "Cụm “vị ấy không thiền định như thể lu mờ” dễ bị đọc nhầm cấu trúc phủ định thành “không [thiền định]”, thay vì đúng nghĩa Pāli na andhandhaṁ viya jhāyati (thiền định *không* mờ tối/mờ mịt); từ “lu mờ” cũng chưa sát hình ảnh ánh sáng tối mờ của andhandhaṁ.",
+      "decision": "MODIFIED",
+      "rationale": "Tiếp nhận sửa cấu trúc phủ định và đổi 'lu mờ' sang 'mờ tối' sát hình ảnh andhandhaṁ viya, đồng thời thêm liên từ 'mà' ('thiền định mà không như thể mờ tối') để tránh khựng nghĩa và triệt tiêu hoàn toàn cách đọc nhầm phủ định vào động từ 'thiền định' (jhāyati); bảo toàn nguyên vẹn tiểu từ viya ('như thể').",
+      "before": "Vì sự thô nặng nơi thân được khéo lắng dịu, vì hôn trầm thụy miên được khéo nhổ trừ, vì trạo cử hối quá được khéo nhiếp phục, vị ấy không thiền định như thể lu mờ.",
+      "after": "Vì sự thô nặng nơi thân được khéo lắng dịu, vì hôn trầm thụy miên được khéo nhổ trừ, vì trạo cử hối quá được khéo nhiếp phục, vị ấy thiền định mà không như thể mờ tối."
+    },
+    {
+      "id": "R1-02",
+      "finding_id": "R1-02",
+      "seg_id": "mn127:17.10",
+      "affected_segs": [
+        "mn127:17.10"
+      ],
+      "source": "R1",
+      "severity": "MEDIUM",
+      "category": "semantics",
+      "pali_evidence": "‘dīgharattaṁ kho me, āvuso kaccāna, tāhi devatāhi saddhiṁ sannivutthapubbañceva sallapitapubbañca sākacchā ca samāpajjitapubbā’”ti.",
+      "issue": "Trạng từ dīgharattaṁ chỉ *thời lượng* (“trong một thời gian dài”), không phải chỉ mốc quá khứ “Từ lâu rồi”; ghép “Từ lâu rồi ... tôi trước đây đã từng” vừa lặp ý quá khứ vừa dễ gợi hiểu việc giao tiếp đã chấm dứt từ lâu.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận sửa 'Từ lâu rồi ... tôi trước đây đã từng' thành 'Trong một thời gian dài ... tôi đã từng' vì trạng từ dīgharattaṁ chỉ thời lượng ('for a long time'), không chỉ mốc thời gian kết thúc trong quá khứ; động từ 'đã từng' tự nó đã chuyển tải trọn vẹn sắc thái quá khứ của hậu tố -pubba (sannivutthapubbaṁ).",
+      "before": "‘Từ lâu rồi, này Hiền giả Kaccāna, tôi trước đây đã từng chung sống, từng đàm thoại và từng đàm luận với những vị Thiên ấy’.”",
+      "after": "‘Trong một thời gian dài, này Hiền giả Kaccāna, tôi đã từng chung sống, từng đàm thoại và từng đàm luận với những vị Thiên ấy’.”"
+    },
+    {
+      "id": "R1-03",
+      "finding_id": "R1-03",
+      "seg_id": "mn127:1.2",
+      "affected_segs": [
+        "mn127:1.2"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "terminology_consistency",
+      "pali_evidence": "ekaṁ samayaṁ bhagavā sāvatthiyaṁ viharati jetavane anāthapiṇḍikassa ārāme.",
+      "issue": "Văn bản đã Việt hóa Sāvatthī (“Xá-vệ”) và Jetavana (“Kỳ Viên”) nhưng giữ nguyên Pāli “Anāthapiṇḍika” dù nhân danh này có tên Hán-Việt quen thuộc (“Cấp Cô Độc”); tuy nhiên Anāthapiṇḍika hiện chưa nằm trong proper_noun_canonical_map.",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ việc đổi 'Anāthapiṇḍika' sang 'Cấp Cô Độc' trong phạm vi lô này vì nhân danh Anāthapiṇḍika chưa nằm trong proper_noun_canonical_map của Hiến pháp v1.1.0-LOCKED và bộ nhớ dịch TM chuẩn (tm_matches.json) đang khóa cố định câu mở đầu 'khu vườn của ông Anāthapiṇḍika'. Bảo lưu để thống nhất toàn bộ kho kinh nếu về sau cập nhật từ điển.",
+      "before": "Một thời, Thế Tôn trú tại Xá-vệ, ở Kỳ Viên, khu vườn của ông Anāthapiṇḍika.",
+      "after": "Một thời, Thế Tôn trú tại Xá-vệ, ở Kỳ Viên, khu vườn của ông Anāthapiṇḍika."
+    },
+    {
+      "id": "R1-04",
+      "finding_id": "R1-04",
+      "seg_id": "mn127:2.1",
+      "affected_segs": [
+        "mn127:2.1"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "nuance_style",
+      "pali_evidence": "Atha kho pañcakaṅgo thapati aññataraṁ purisaṁ āmantesi:",
+      "issue": "Cụm aññataraṁ purisaṁ (giới thiệu nhân vật lần đầu) dịch “một người kia” hơi kém tự nhiên trong tiếng Việt hiện đại.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đổi 'một người kia' sang 'một người nọ' để giới thiệu tự nhiên nhân vật chưa xác định (aññataraṁ purisaṁ) trong tiếng Việt tự sự.",
+      "before": "Bấy giờ, thợ mộc trưởng Pañcakaṅga bảo một người kia:",
+      "after": "Bấy giờ, thợ mộc trưởng Pañcakaṅga bảo một người nọ:"
+    },
+    {
+      "id": "R1-05",
+      "finding_id": "R1-05",
+      "seg_id": "mn127:2.2",
+      "affected_segs": [
+        "mn127:2.2"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "nuance_style",
+      "pali_evidence": "“ehi tvaṁ, ambho purisa, yenāyasmā anuruddho tenupasaṅkama; upasaṅkamitvā mama vacanena āyasmato anuruddhassa pāde sirasā vandāhi:",
+      "issue": "Hô cách ambho purisa dịch “này người kia” khi gọi trực diện người đang đứng trước mặt nghe gượng và lặp chữ từ 2.1; cụm “đảnh lễ dưới chân Tôn giả Anuruddha rằng:” thiếu động từ dẫn lời trước trích dẫn 2.3.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đổi hô cách trực diện ambho purisa thành 'này anh' (tự nhiên, tránh lặp 'người kia' ở 2.1 và phù hợp vị thế thợ mộc trưởng sai người hầu) và thêm động từ dẫn lời 'và thưa rằng:' trước lời trích dẫn trực tiếp ở 2.3 (tiểu từ iti hàm ẩn).",
+      "before": "“Hãy đến đây, này người kia, đi đến chỗ Tôn giả Anuruddha; khi đến nơi, hãy nhân danh ta cúi đầu đảnh lễ dưới chân Tôn giả Anuruddha rằng:",
+      "after": "“Hãy đến đây, này anh, đi đến chỗ Tôn giả Anuruddha; khi đến nơi, hãy nhân danh ta cúi đầu đảnh lễ dưới chân Tôn giả Anuruddha và thưa rằng:"
+    },
+    {
+      "id": "R1-06",
+      "finding_id": "R1-06",
+      "seg_id": "mn127:2.5",
+      "affected_segs": [
+        "mn127:2.5"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "omission_addition",
+      "pali_evidence": "‘adhivāsetu kira, bhante, āyasmā anuruddho pañcakaṅgassa thapatissa svātanāya attacatuttho bhattaṁ;",
+      "issue": "Pāli pañcakaṅgassa thapatissa ... bhattaṁ không có chữ “tại nhà” (chỉ nêu bữa cơm cúng dường của thợ mộc trưởng Pañcakaṅga, dù ngữ cảnh 3.1 xác nhận đến nhà ông).",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận bỏ cụm 'tại nhà' không có mặt trực tiếp trong câu Pāli (chỉ dùng sở hữu cách pañcakaṅgassa thapatissa ... bhattaṁ) và diễn đạt chuẩn xác thành 'do thợ mộc trưởng Pañcakaṅga cúng dường;'.",
+      "before": "‘Thưa Tôn giả, kính mong Tôn giả Anuruddha cùng ba vị nữa nhận lời thọ trai vào ngày mai tại nhà thợ mộc trưởng Pañcakaṅga;",
+      "after": "‘Thưa Tôn giả, kính mong Tôn giả Anuruddha cùng ba vị nữa nhận lời thọ trai vào ngày mai do thợ mộc trưởng Pañcakaṅga cúng dường;"
+    },
+    {
+      "id": "R1-07",
+      "finding_id": "R1-07",
+      "seg_id": "mn127:2.6",
+      "affected_segs": [
+        "mn127:2.6"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "omission_addition",
+      "pali_evidence": "yena ca kira, bhante, āyasmā anuruddho pagevataraṁ āgaccheyya;",
+      "issue": "Lược bỏ hô cách bhante trong câu yena ca kira, bhante, āyasmā anuruddho pagevataraṁ āgaccheyya;.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận khôi phục hô cách bhante bị lược trong T1 ('và thưa Tôn giả,'), bảo toàn 1–1 cấu trúc xưng hô lặp đầy đủ ba mệnh đề 2.5–2.7 của nguyên bản Mahāsaṅgīti.",
+      "before": "và kính mong Tôn giả Anuruddha đến sớm hơn đôi chút;",
+      "after": "và thưa Tôn giả, kính mong Tôn giả Anuruddha đến sớm hơn đôi chút;"
+    },
+    {
+      "id": "R1-08",
+      "finding_id": "R1-08",
+      "seg_id": "mn127:2.8",
+      "affected_segs": [
+        "mn127:2.8"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "punctuation_quotes",
+      "pali_evidence": "“Evaṁ, bhante”ti kho so puriso pañcakaṅgassa thapatissa paṭissutvā yenāyasmā anuruddho tenupasaṅkami; upasaṅkamitvā āyasmantaṁ anuruddhaṁ abhivādetvā ekamantaṁ nisīdi. Ekamantaṁ nisinno kho so puriso āyasmantaṁ anuruddhaṁ etadavoca:",
+      "issue": "Dấu phẩy đặt bên trong ngoặc kép kiểu Anh (“Thưa vâng, thưa ngài,”) chưa đồng nhất quy tắc dấu câu tự sự tiếng Việt.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận chuyển dấu phẩy ra ngoài dấu ngoặc kép đóng (“Thưa vâng, thưa ngài”, người ấy...) cho đúng quy tắc dấu câu tiếng Việt và khớp ranh giới trích dẫn “Evaṁ, bhante”ti.",
+      "before": "“Thưa vâng, thưa ngài,” người ấy vâng lời thợ mộc trưởng Pañcakaṅga, đi đến chỗ Tôn giả Anuruddha; khi đến nơi, người ấy đảnh lễ Tôn giả Anuruddha rồi ngồi xuống một bên. Ngồi xuống một bên, người ấy thưa với Tôn giả Anuruddha:",
+      "after": "“Thưa vâng, thưa ngài”, người ấy vâng lời thợ mộc trưởng Pañcakaṅga, đi đến chỗ Tôn giả Anuruddha; khi đến nơi, người ấy đảnh lễ Tôn giả Anuruddha rồi ngồi xuống một bên. Ngồi xuống một bên, người ấy thưa với Tôn giả Anuruddha:"
+    },
+    {
+      "id": "R1-09",
+      "finding_id": "R1-09",
+      "seg_id": "mn127:2.10",
+      "affected_segs": [
+        "mn127:2.10"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "omission_addition",
+      "pali_evidence": "‘adhivāsetu kira, bhante, āyasmā anuruddho pañcakaṅgassa thapatissa svātanāya attacatuttho bhattaṁ;",
+      "issue": "Tương tự mn127:2.5, thêm “tại nhà” không có mặt trực tiếp trong nguyên bản Pāli.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đồng bộ hoàn toàn với mn127:2.5: bỏ 'tại nhà', dịch 'do thợ mộc trưởng Pañcakaṅga cúng dường;' sát sở hữu cách pañcakaṅgassa thapatissa ... bhattaṁ.",
+      "before": "‘Thưa Tôn giả, kính mong Tôn giả Anuruddha cùng ba vị nữa nhận lời thọ trai vào ngày mai tại nhà thợ mộc trưởng Pañcakaṅga;",
+      "after": "‘Thưa Tôn giả, kính mong Tôn giả Anuruddha cùng ba vị nữa nhận lời thọ trai vào ngày mai do thợ mộc trưởng Pañcakaṅga cúng dường;"
+    },
+    {
+      "id": "R1-10",
+      "finding_id": "R1-10",
+      "seg_id": "mn127:2.11",
+      "affected_segs": [
+        "mn127:2.11"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "omission_addition",
+      "pali_evidence": "yena ca kira, bhante, āyasmā anuruddho pagevataraṁ āgaccheyya;",
+      "issue": "Tương tự mn127:2.6, lược bỏ hô cách bhante.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đồng bộ với mn127:2.6: khôi phục hô cách bhante ('và thưa Tôn giả,').",
+      "before": "và kính mong Tôn giả Anuruddha đến sớm hơn đôi chút;",
+      "after": "và thưa Tôn giả, kính mong Tôn giả Anuruddha đến sớm hơn đôi chút;"
+    },
+    {
+      "id": "R1-11",
+      "finding_id": "R1-11",
+      "seg_id": "mn127:6.2",
+      "affected_segs": [
+        "mn127:6.2"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "omission_addition",
+      "pali_evidence": "Tadamināpetaṁ, gahapati, pariyāyena veditabbaṁ yathā ime dhammā nānatthā ceva nānābyañjanā ca.",
+      "issue": "Tadamināpetaṁ (tad + aminā + api + etaṁ) có tiểu từ api (“cũng/nữa”) bị lược; ngoài ra pariyāyena (phương cách/lối trình bày) dịch “pháp môn này” dễ trùng với dhammapariyāyaṁ ở 18.3.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận khôi phục tiểu từ api trong hợp từ tadamināpetaṁ (tad + aminā + api + etaṁ = 'Cũng qua...') và phân biệt pariyāyena ('phương cách này') với dhammapariyāyaṁ ('pháp môn này') ở mn127:18.3.",
+      "before": "Qua pháp môn này, này Gia chủ, nên hiểu rằng các pháp này vừa khác nghĩa, vừa khác văn tự.",
+      "after": "Cũng qua phương cách này, này Gia chủ, nên hiểu rằng các pháp này vừa khác nghĩa, vừa khác văn tự."
+    },
+    {
+      "id": "R1-12",
+      "finding_id": "R1-12",
+      "seg_id": "mn127:7.2",
+      "affected_segs": [
+        "mn127:7.2"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "nuance_style",
+      "pali_evidence": "Idha, gahapati, bhikkhu mettāsahagatena cetasā ekaṁ disaṁ pharitvā viharati, tathā dutiyaṁ tathā tatiyaṁ tathā catutthaṁ; iti uddhamadho tiriyaṁ sabbadhi sabbattatāya sabbāvantaṁ lokaṁ mettāsahagatena cetasā vipulena mahaggatena appamāṇena averena abyābajjhena pharitvā viharati.",
+      "issue": "sabbattatāya (nguyên nghĩa sabba + attatāya: đối với tất cả như chính mình) dịch “đối với tất cả như một” hơi rút gọn sắc thái tự thân bình đẳng.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đổi 'đối với tất cả như một' thành 'đối với tất cả như chính mình' vì bám sát cấu tạo sabba + attatāya (coi tất cả như tự thân bình đẳng), tránh nhầm sang sắc thái ekattatā ('như một').",
+      "before": "Ở đây, này Gia chủ, vị Tỷ-kheo với tâm câu hữu với từ biến mãn một phương rồi an trú, cũng vậy phương thứ hai, cũng vậy phương thứ ba, cũng vậy phương thứ tư; như vậy, trên, dưới, bề ngang, khắp mọi nơi, đối với tất cả như một, vị ấy với tâm câu hữu với từ rộng lớn, quảng đại, vô lượng, không oán hận, không sân hại biến mãn toàn bộ thế giới rồi an trú.",
+      "after": "Ở đây, này Gia chủ, vị Tỷ-kheo với tâm câu hữu với từ biến mãn một phương rồi an trú, cũng vậy phương thứ hai, cũng vậy phương thứ ba, cũng vậy phương thứ tư; như vậy, trên, dưới, bề ngang, khắp mọi nơi, đối với tất cả như chính mình, vị ấy với tâm câu hữu với từ rộng lớn, quảng đại, vô lượng, không oán hận, không sân hại biến mãn toàn bộ thế giới rồi an trú."
+    },
+    {
+      "id": "R1-13",
+      "finding_id": "R1-13",
+      "seg_id": "mn127:7.5",
+      "affected_segs": [
+        "mn127:7.5"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "nuance_style",
+      "pali_evidence": "upekkhāsahagatena cetasā ekaṁ disaṁ pharitvā viharati, tathā dutiyaṁ tathā tatiyaṁ tathā catutthaṁ; iti uddhamadho tiriyaṁ sabbadhi sabbattatāya sabbāvantaṁ lokaṁ upekkhāsahagatena cetasā vipulena mahaggatena appamāṇena averena abyābajjhena pharitvā viharati.",
+      "issue": "Tương tự mn127:7.2 đối với sắc thái sabbattatāya.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đồng bộ với mn127:7.2 ('đối với tất cả như chính mình' cho sabbattatāya).",
+      "before": "với tâm câu hữu với xả biến mãn một phương rồi an trú, cũng vậy phương thứ hai, cũng vậy phương thứ ba, cũng vậy phương thứ tư; như vậy, trên, dưới, bề ngang, khắp mọi nơi, đối với tất cả như một, vị ấy với tâm câu hữu với xả rộng lớn, quảng đại, vô lượng, không oán hận, không sân hại biến mãn toàn bộ thế giới rồi an trú.",
+      "after": "với tâm câu hữu với xả biến mãn một phương rồi an trú, cũng vậy phương thứ hai, cũng vậy phương thứ ba, cũng vậy phương thứ tư; như vậy, trên, dưới, bề ngang, khắp mọi nơi, đối với tất cả như chính mình, vị ấy với tâm câu hữu với xả rộng lớn, quảng đại, vô lượng, không oán hận, không sân hại biến mãn toàn bộ thế giới rồi an trú."
+    },
+    {
+      "id": "R1-14",
+      "finding_id": "R1-14",
+      "seg_id": "mn127:8.2",
+      "affected_segs": [
+        "mn127:8.2"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "punctuation_quotes",
+      "pali_evidence": "Idha, gahapati, bhikkhu yāvatā ekaṁ rukkhamūlaṁ mahaggatanti pharitvā adhimuccitvā viharati.",
+      "issue": "Thiếu ngoặc đơn cong quanh ‘quảng đại’ (tương ứng mahaggatanti), không nhất quán với loạt câu song song mn127:14.4–14.27 (đều dùng là ‘quảng đại’), dù Bilara Pāli gốc cũng thiếu ngoặc ở đoạn 8.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận bổ sung ngoặc đơn cong quanh ‘quảng đại’ (tương ứng mahaggatanti) để đồng nhất quy ước đánh dấu đề mục tâm quán với loạt câu song song 14.4–14.27 (và 9.3–9.9, 16.6/16.12).",
+      "before": "Ở đây, này Gia chủ, vị Tỷ-kheo biến mãn, thắng giải phạm vi một gốc cây là quảng đại rồi an trú.",
+      "after": "Ở đây, này Gia chủ, vị Tỷ-kheo biến mãn, thắng giải phạm vi một gốc cây là ‘quảng đại’ rồi an trú."
+    },
+    {
+      "id": "R1-15",
+      "finding_id": "R1-15",
+      "seg_id": "mn127:8.4",
+      "affected_segs": [
+        "mn127:8.4"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "punctuation_quotes",
+      "pali_evidence": "Idha pana, gahapati, bhikkhu yāvatā dve vā tīṇi vā rukkhamūlāni mahaggatanti pharitvā adhimuccitvā viharati.",
+      "issue": "Tương tự mn127:8.2, thiếu ngoặc đơn cong quanh ‘quảng đại’.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đồng bộ ngoặc đơn cong ‘quảng đại’ với mn127:8.2 và chuỗi 14.4–14.27.",
+      "before": "Lại nữa, ở đây, này Gia chủ, vị Tỷ-kheo biến mãn, thắng giải phạm vi hai hay ba gốc cây là quảng đại rồi an trú.",
+      "after": "Lại nữa, ở đây, này Gia chủ, vị Tỷ-kheo biến mãn, thắng giải phạm vi hai hay ba gốc cây là ‘quảng đại’ rồi an trú."
+    },
+    {
+      "id": "R1-16",
+      "finding_id": "R1-16",
+      "seg_id": "mn127:8.6",
+      "affected_segs": [
+        "mn127:8.6"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "punctuation_quotes",
+      "pali_evidence": "Idha pana, gahapati, bhikkhu yāvatā ekaṁ gāmakkhettaṁ mahaggatanti pharitvā adhimuccitvā viharati.",
+      "issue": "Tương tự mn127:8.2, thiếu ngoặc đơn cong quanh ‘quảng đại’.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đồng bộ ngoặc đơn cong ‘quảng đại’ với mn127:8.2 và chuỗi 14.4–14.27.",
+      "before": "Lại nữa, ở đây, này Gia chủ, vị Tỷ-kheo biến mãn, thắng giải phạm vi một vùng đất làng là quảng đại rồi an trú.",
+      "after": "Lại nữa, ở đây, này Gia chủ, vị Tỷ-kheo biến mãn, thắng giải phạm vi một vùng đất làng là ‘quảng đại’ rồi an trú."
+    },
+    {
+      "id": "R1-17",
+      "finding_id": "R1-17",
+      "seg_id": "mn127:8.8",
+      "affected_segs": [
+        "mn127:8.8"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "punctuation_quotes",
+      "pali_evidence": "Idha pana, gahapati, bhikkhu yāvatā dve vā tīṇi vā gāmakkhettāni mahaggatanti pharitvā adhimuccitvā viharati.",
+      "issue": "Tương tự mn127:8.2, thiếu ngoặc đơn cong quanh ‘quảng đại’.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đồng bộ ngoặc đơn cong ‘quảng đại’ với mn127:8.2 và chuỗi 14.4–14.27.",
+      "before": "Lại nữa, ở đây, này Gia chủ, vị Tỷ-kheo biến mãn, thắng giải phạm vi hai hay ba vùng đất làng là quảng đại rồi an trú.",
+      "after": "Lại nữa, ở đây, này Gia chủ, vị Tỷ-kheo biến mãn, thắng giải phạm vi hai hay ba vùng đất làng là ‘quảng đại’ rồi an trú."
+    },
+    {
+      "id": "R1-18",
+      "finding_id": "R1-18",
+      "seg_id": "mn127:8.10",
+      "affected_segs": [
+        "mn127:8.10"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "punctuation_quotes",
+      "pali_evidence": "Idha pana, gahapati, bhikkhu yāvatā ekaṁ mahārajjaṁ mahaggatanti pharitvā adhimuccitvā viharati.",
+      "issue": "Tương tự mn127:8.2, thiếu ngoặc đơn cong quanh ‘quảng đại’.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đồng bộ ngoặc đơn cong ‘quảng đại’ với mn127:8.2 và chuỗi 14.4–14.27.",
+      "before": "Lại nữa, ở đây, này Gia chủ, vị Tỷ-kheo biến mãn, thắng giải phạm vi một đại vương quốc là quảng đại rồi an trú.",
+      "after": "Lại nữa, ở đây, này Gia chủ, vị Tỷ-kheo biến mãn, thắng giải phạm vi một đại vương quốc là ‘quảng đại’ rồi an trú."
+    },
+    {
+      "id": "R1-19",
+      "finding_id": "R1-19",
+      "seg_id": "mn127:8.12",
+      "affected_segs": [
+        "mn127:8.12"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "punctuation_quotes",
+      "pali_evidence": "Idha pana, gahapati, bhikkhu yāvatā dve vā tīṇi vā mahārajjāni mahaggatanti pharitvā adhimuccitvā viharati.",
+      "issue": "Tương tự mn127:8.2, thiếu ngoặc đơn cong quanh ‘quảng đại’.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đồng bộ ngoặc đơn cong ‘quảng đại’ với mn127:8.2 và chuỗi 14.4–14.27.",
+      "before": "Lại nữa, ở đây, này Gia chủ, vị Tỷ-kheo biến mãn, thắng giải phạm vi hai hay ba đại vương quốc là quảng đại rồi an trú.",
+      "after": "Lại nữa, ở đây, này Gia chủ, vị Tỷ-kheo biến mãn, thắng giải phạm vi hai hay ba đại vương quốc là ‘quảng đại’ rồi an trú."
+    },
+    {
+      "id": "R1-20",
+      "finding_id": "R1-20",
+      "seg_id": "mn127:8.14",
+      "affected_segs": [
+        "mn127:8.14",
+        "mn127:14.25",
+        "mn127:14.27"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "punctuation_quotes",
+      "pali_evidence": "Idha pana, gahapati, bhikkhu yāvatā samuddapariyantaṁ pathaviṁ mahaggatanti pharitvā adhimuccitvā viharati.",
+      "issue": "Thiếu ngoặc đơn cong quanh ‘quảng đại’ như 8.2; ngoài ra thêm chữ “toàn bộ” (Pāli yāvatā samuddapariyantaṁ pathaviṁ không có sabba; tương tự 14.25, 14.27).",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận bổ sung ngoặc đơn cong ‘quảng đại’ và bỏ chữ 'toàn bộ' dư (yāvatā samuddapariyantaṁ pathaviṁ không có sabba); đồng thời đồng bộ bỏ 'toàn bộ' ở mn127:14.25 và mn127:14.27 để cả ba câu có cùng nguyên văn đều nhất quán.",
+      "before": "Lại nữa, ở đây, này Gia chủ, vị Tỷ-kheo biến mãn, thắng giải phạm vi toàn bộ mặt đất có đại dương làm biên giới là quảng đại rồi an trú.",
+      "after": "Lại nữa, ở đây, này Gia chủ, vị Tỷ-kheo biến mãn, thắng giải phạm vi mặt đất có đại dương làm biên giới là ‘quảng đại’ rồi an trú."
+    },
+    {
+      "id": "R1-21",
+      "finding_id": "R1-21",
+      "seg_id": "mn127:8.16",
+      "affected_segs": [
+        "mn127:8.16"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "terminology_consistency",
+      "pali_evidence": "Iminā kho etaṁ, gahapati, pariyāyena veditabbaṁ yathā ime dhammā nānatthā ceva nānābyañjanā ca.",
+      "issue": "Tương tự mn127:6.2, pariyāyena mang nghĩa phương cách/lối giải thích, nên phân biệt với dhammapariyāyaṁ (“pháp môn”) ở 18.3.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đồng bộ với mn127:6.2: đổi 'pháp môn này' thành 'phương cách này' (pariyāyena), tách biệt rõ với dhammapariyāyaṁ ('pháp môn') ở mn127:18.3.",
+      "before": "Qua pháp môn này, này Gia chủ, nên hiểu rằng các pháp này vừa khác nghĩa, vừa khác văn tự.",
+      "after": "Qua phương cách này, này Gia chủ, nên hiểu rằng các pháp này vừa khác nghĩa, vừa khác văn tự."
+    },
+    {
+      "id": "R1-22",
+      "finding_id": "R1-22",
+      "seg_id": "mn127:9.4",
+      "affected_segs": [
+        "mn127:9.4"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "omission_addition",
+      "pali_evidence": "So kāyassa bhedā paraṁ maraṇā parittābhānaṁ devānaṁ sahabyataṁ upapajjati.",
+      "issue": "Pāli sahabyataṁ upapajjati chỉ nghĩa “tái sinh cộng trú với”, không có chữ “cõi”. Vì 14.1, 14.29, 16.1, 16.16 nhấn mạnh cả bốn nhóm thuộc cùng một Thiên chúng (ekaṁ devanikāyaṁ), thêm “cõi” dễ gợi nhầm bốn cõi riêng biệt.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận lược chữ 'cõi' trong 'tái sinh vào cõi cộng trú' (Pāli chỉ có sahabyataṁ upapajjati = cộng trú với), tránh gợi hiểu nhầm bốn cõi riêng biệt khi 14.1, 14.29, 16.1, 16.16 khẳng định đều thuộc cùng một Thiên chúng (ekaṁ devanikāyaṁ).",
+      "before": "Sau khi thân hoại mạng chung, người ấy tái sinh vào cõi cộng trú với chư Thiên có hào quang hạn lượng.",
+      "after": "Sau khi thân hoại mạng chung, người ấy tái sinh cộng trú với chư Thiên có hào quang hạn lượng."
+    },
+    {
+      "id": "R1-23",
+      "finding_id": "R1-23",
+      "seg_id": "mn127:9.6",
+      "affected_segs": [
+        "mn127:9.6"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "omission_addition",
+      "pali_evidence": "So kāyassa bhedā paraṁ maraṇā appamāṇābhānaṁ devānaṁ sahabyataṁ upapajjati.",
+      "issue": "Tương tự mn127:9.4, thêm chữ “cõi” không có trong sahabyataṁ upapajjati.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đồng bộ lược chữ 'cõi' theo mn127:9.4 (sahabyataṁ upapajjati).",
+      "before": "Sau khi thân hoại mạng chung, người ấy tái sinh vào cõi cộng trú với chư Thiên có hào quang vô lượng.",
+      "after": "Sau khi thân hoại mạng chung, người ấy tái sinh cộng trú với chư Thiên có hào quang vô lượng."
+    },
+    {
+      "id": "R1-24",
+      "finding_id": "R1-24",
+      "seg_id": "mn127:9.8",
+      "affected_segs": [
+        "mn127:9.8"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "omission_addition",
+      "pali_evidence": "So kāyassa bhedā paraṁ maraṇā saṅkiliṭṭhābhānaṁ devānaṁ sahabyataṁ upapajjati.",
+      "issue": "Tương tự mn127:9.4, thêm chữ “cõi” không có trong sahabyataṁ upapajjati.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đồng bộ lược chữ 'cõi' theo mn127:9.4 (sahabyataṁ upapajjati).",
+      "before": "Sau khi thân hoại mạng chung, người ấy tái sinh vào cõi cộng trú với chư Thiên có hào quang tạp nhiễm.",
+      "after": "Sau khi thân hoại mạng chung, người ấy tái sinh cộng trú với chư Thiên có hào quang tạp nhiễm."
+    },
+    {
+      "id": "R1-25",
+      "finding_id": "R1-25",
+      "seg_id": "mn127:9.10",
+      "affected_segs": [
+        "mn127:9.10"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "omission_addition",
+      "pali_evidence": "So kāyassa bhedā paraṁ maraṇā parisuddhābhānaṁ devānaṁ sahabyataṁ upapajjati.",
+      "issue": "Tương tự mn127:9.4, thêm chữ “cõi” không có trong sahabyataṁ upapajjati.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đồng bộ lược chữ 'cõi' theo mn127:9.4 (sahabyataṁ upapajjati).",
+      "before": "Sau khi thân hoại mạng chung, người ấy tái sinh vào cõi cộng trú với chư Thiên có hào quang thanh tịnh.",
+      "after": "Sau khi thân hoại mạng chung, người ấy tái sinh cộng trú với chư Thiên có hào quang thanh tịnh."
+    },
+    {
+      "id": "R1-26",
+      "finding_id": "R1-26",
+      "seg_id": "mn127:11.2",
+      "affected_segs": [
+        "mn127:11.2"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "nuance_style",
+      "pali_evidence": "Seyyathāpi, gahapati, puriso tāni sambahulāni telappadīpāni tamhā gharā nīhareyya.",
+      "issue": "Cụm “nhiều ngọn đèn dầu ấy” (tāni sambahulāni telappadīpāni) hơi gượng về cú pháp tiếng Việt.",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận bỏ lượng từ gượng 'nhiều' trước cụm chỉ định, nhưng dùng 'các ngọn đèn dầu ấy' thay vì 'các ngọn đèn dầu đó' để tránh lặp 'đó ... đó' với 'ngôi nhà đó' ở cuối câu và đồng bộ hồi chỉ với 'các ngọn đèn ấy' ở mn127:10.3 và mn127:11.3.",
+      "before": "Ví như, này Gia chủ, có người mang nhiều ngọn đèn dầu ấy ra khỏi ngôi nhà đó.",
+      "after": "Ví như, này Gia chủ, có người mang các ngọn đèn dầu ấy ra khỏi ngôi nhà đó."
+    },
+    {
+      "id": "R1-27",
+      "finding_id": "R1-27",
+      "seg_id": "mn127:13.5",
+      "affected_segs": [
+        "mn127:13.5"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "nuance_style",
+      "pali_evidence": "“Tadaṅgena kho, āvuso kaccāna, santettha ekaccā devatā parittābhā, santi panettha ekaccā devatā appamāṇābhā”ti.",
+      "issue": "Tadaṅgena (tad + aṅga: do yếu tố/đặc trưng ấy) dịch “xét theo từng trường hợp” hơi rộng, mờ nét yếu tố quy định.",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận làm rõ nghĩa nhân tố của tadaṅgena (tad + aṅga = yếu tố/đặc trưng ấy) và chọn cụm gãy gọn 'xét theo yếu tố ấy,' thay vì 'tùy theo yếu tố ấy' hoặc cụm dài 'tùy trường hợp và yếu tố ấy', nối mạch tự nhiên sang câu hỏi truy nguyên nhân-duyên ở mn127:14.1.",
+      "before": "“Này Hiền giả Kaccāna, xét theo từng trường hợp, trong đó có một số vị Thiên có hào quang hạn lượng, nhưng cũng có một số vị Thiên có hào quang vô lượng.”",
+      "after": "“Này Hiền giả Kaccāna, xét theo yếu tố ấy, trong đó có một số vị Thiên có hào quang hạn lượng, nhưng cũng có một số vị Thiên có hào quang vô lượng.”"
+    },
+    {
+      "id": "R1-28",
+      "finding_id": "R1-28",
+      "seg_id": "mn127:14.2",
+      "affected_segs": [
+        "mn127:14.2"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "nuance_style",
+      "pali_evidence": "“Tena hāvuso kaccāna, taṁyevettha paṭipucchissāmi. Yathā te khameyya tathā naṁ byākareyyāsi.",
+      "issue": "Yathā te khameyya dịch “hợp ý” hơi gợi sở thích cá nhân hơn là sự xác tín hợp lý; đồng thời lược nhẹ từ nhấn yeva trong taṁyevettha (“chính Hiền giả”).",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận khôi phục sắc thái nhấn mạnh yeva trong taṁyevettha ('chính Hiền giả') và đổi 'hợp ý' sang 'hợp lý' (khameyya trong tranh luận triết học chỉ sự tán đồng có cơ sở, không phải sở thích cá nhân).",
+      "before": "“Nếu vậy, này Hiền giả Kaccāna, về việc này tôi sẽ hỏi lại Hiền giả. Hiền giả thấy thế nào là hợp ý thì hãy trả lời như thế.",
+      "after": "“Nếu vậy, này Hiền giả Kaccāna, về việc này tôi sẽ hỏi lại chính Hiền giả. Hiền giả thấy thế nào là hợp lý thì hãy trả lời như thế."
+    },
+    {
+      "id": "R1-29",
+      "finding_id": "R1-29",
+      "seg_id": "mn127:14.7",
+      "affected_segs": [
+        "mn127:14.7",
+        "mn127:14.12",
+        "mn127:14.16",
+        "mn127:14.20",
+        "mn127:14.24",
+        "mn127:14.28"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "nuance_style",
+      "pali_evidence": "ayaṁ imāsaṁ ubhinnaṁ cittabhāvanānaṁ mahaggatatarā”ti.",
+      "issue": "imāsaṁ (“này”) chuyển thành “ấy” và trật tự “sự tu tập tâm này trong hai sự tu tập tâm ấy” hơi cứng (áp dụng chung cho chuỗi đáp 14.12, 14.16, 14.20, 14.24, 14.28).",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đảo trật tự sang 'trong hai sự tu tập tâm ấy, sự tu tập tâm này quảng đại hơn.' cho tự nhiên và tránh lặp 'này ... này'; áp dụng đồng bộ trên toàn bộ 6 câu trả lời 14.7, 14.12, 14.16, 14.20, 14.24, 14.28.",
+      "before": "sự tu tập tâm này trong hai sự tu tập tâm ấy quảng đại hơn.”",
+      "after": "trong hai sự tu tập tâm ấy, sự tu tập tâm này quảng đại hơn.”"
+    },
+    {
+      "id": "R1-30",
+      "finding_id": "R1-30",
+      "seg_id": "mn127:15.4",
+      "affected_segs": [
+        "mn127:15.4"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "nuance_style",
+      "pali_evidence": "“Tadaṅgena kho, āvuso kaccāna, santettha ekaccā devatā saṅkiliṭṭhābhā, santi panettha ekaccā devatā parisuddhābhā”ti.",
+      "issue": "Tương tự mn127:13.5 đối với Tadaṅgena.",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận đồng bộ hoàn toàn với mn127:13.5: đổi 'xét theo từng trường hợp,' sang 'xét theo yếu tố ấy,' sát cấu trúc tadaṅgena.",
+      "before": "“Này Hiền giả Kaccāna, xét theo từng trường hợp, trong đó có một số vị Thiên có hào quang tạp nhiễm, nhưng cũng có một số vị Thiên có hào quang thanh tịnh.”",
+      "after": "“Này Hiền giả Kaccāna, xét theo yếu tố ấy, trong đó có một số vị Thiên có hào quang tạp nhiễm, nhưng cũng có một số vị Thiên có hào quang thanh tịnh.”"
+    },
+    {
+      "id": "R1-31",
+      "finding_id": "R1-31",
+      "seg_id": "mn127:16.5",
+      "affected_segs": [
+        "mn127:16.5"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "nuance_style",
+      "pali_evidence": "So telassapi aparisuddhattā vaṭṭiyāpi aparisuddhattā andhandhaṁ viya jhāyati;",
+      "issue": "andhandhaṁ viya (“mờ tối/tối mờ”) dịch “như thể lu mờ” hơi nghiêng nghĩa bóng (phai nhạt vị thế), kém sát hình ảnh ánh lửa đèn dầu.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đổi 'lu mờ' sang 'mờ tối' sát hình ảnh vật lý ngọn đèn dầu (andhandhaṁ viya = mờ tối, tối mờ) và bảo đảm nhất quán với bộ bốn câu ví dụ-pháp dụ 16.5, 16.8, 16.11, 16.14.",
+      "before": "Vì dầu không thanh tịnh, tim đèn cũng không thanh tịnh, ngọn đèn ấy cháy như thể lu mờ;",
+      "after": "Vì dầu không thanh tịnh, tim đèn cũng không thanh tịnh, ngọn đèn ấy cháy như thể mờ tối;"
+    },
+    {
+      "id": "R1-32",
+      "finding_id": "R1-32",
+      "seg_id": "mn127:16.8",
+      "affected_segs": [
+        "mn127:16.8"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "nuance_style",
+      "pali_evidence": "So kāyaduṭṭhullassapi na suppaṭippassaddhattā thinamiddhassapi na susamūhatattā uddhaccakukkuccassapi na suppaṭivinītattā andhandhaṁ viya jhāyati.",
+      "issue": "Tương tự mn127:16.5, “thiền định như thể lu mờ” (andhandhaṁ viya jhāyati).",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đồng bộ với mn127:16.5: đổi 'thiền định như thể lu mờ' sang 'thiền định như thể mờ tối' (andhandhaṁ viya jhāyati).",
+      "before": "Vì sự thô nặng nơi thân không được khéo lắng dịu, vì hôn trầm thụy miên không được khéo nhổ trừ, vì trạo cử hối quá không được khéo nhiếp phục, vị ấy thiền định như thể lu mờ.",
+      "after": "Vì sự thô nặng nơi thân không được khéo lắng dịu, vì hôn trầm thụy miên không được khéo nhổ trừ, vì trạo cử hối quá không được khéo nhiếp phục, vị ấy thiền định như thể mờ tối."
+    },
+    {
+      "id": "R1-33",
+      "finding_id": "R1-33",
+      "seg_id": "mn127:16.9",
+      "affected_segs": [
+        "mn127:16.9"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "omission_addition",
+      "pali_evidence": "So kāyassa bhedā paraṁ maraṇā saṅkiliṭṭhābhānaṁ devānaṁ sahabyataṁ upapajjati.",
+      "issue": "Tương tự mn127:9.4, thêm chữ “cõi” không có trong sahabyataṁ upapajjati.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đồng bộ lược chữ 'cõi' theo chuỗi mn127:9.4–9.10 (sahabyataṁ upapajjati).",
+      "before": "Sau khi thân hoại mạng chung, vị ấy tái sinh vào cõi cộng trú với chư Thiên có hào quang tạp nhiễm.",
+      "after": "Sau khi thân hoại mạng chung, vị ấy tái sinh cộng trú với chư Thiên có hào quang tạp nhiễm."
+    },
+    {
+      "id": "R1-34",
+      "finding_id": "R1-34",
+      "seg_id": "mn127:16.11",
+      "affected_segs": [
+        "mn127:16.11"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "nuance_style",
+      "pali_evidence": "So telassapi parisuddhattā vaṭṭiyāpi parisuddhattā na andhandhaṁ viya jhāyati;",
+      "issue": "“không cháy như thể lu mờ” (na andhandhaṁ viya jhāyati) kém mượt bằng chuyển vị trí phủ định và đổi “lu mờ”.",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận chuyển vị trí phủ định để na phủ định andhandhaṁ viya (không phủ định jhāyati) và đổi 'lu mờ' sang 'mờ tối', đồng thời thêm 'mà' ('ngọn đèn ấy cháy mà không như thể mờ tối;') để trôi chảy, tránh nhịp khựng 'cháy không', đồng bộ cấu trúc với mn127:16.14.",
+      "before": "Vì dầu thanh tịnh, tim đèn cũng thanh tịnh, ngọn đèn ấy không cháy như thể lu mờ;",
+      "after": "Vì dầu thanh tịnh, tim đèn cũng thanh tịnh, ngọn đèn ấy cháy mà không như thể mờ tối;"
+    },
+    {
+      "id": "R1-35",
+      "finding_id": "R1-35",
+      "seg_id": "mn127:16.15",
+      "affected_segs": [
+        "mn127:16.15"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "omission_addition",
+      "pali_evidence": "So kāyassa bhedā paraṁ maraṇā parisuddhābhānaṁ devānaṁ sahabyataṁ upapajjati.",
+      "issue": "Tương tự mn127:9.4, thêm chữ “cõi” không có trong sahabyataṁ upapajjati.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đồng bộ lược chữ 'cõi' theo chuỗi mn127:9.4–9.10 (sahabyataṁ upapajjati).",
+      "before": "Sau khi thân hoại mạng chung, vị ấy tái sinh vào cõi cộng trú với chư Thiên có hào quang thanh tịnh.",
+      "after": "Sau khi thân hoại mạng chung, vị ấy tái sinh cộng trú với chư Thiên có hào quang thanh tịnh."
+    },
+    {
+      "id": "R1-36",
+      "finding_id": "R1-36",
+      "seg_id": "mn127:17.5",
+      "affected_segs": [
+        "mn127:17.5"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "nuance_style",
+      "pali_evidence": "atha ca pana, bhante, āyasmā anuruddho ‘evampi tā devatā, itipi tā devatā’tveva bhāsati.",
+      "issue": "tveva (ti + eva) dịch “chỉ nói rằng” hơi hạ nhẹ sắc thái khẳng định trực tiếp, khi câu này đang đối lập với lời nghe đồn/suy đoán ở 17.4.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đổi 'chỉ nói rằng' sang 'nói rõ ràng rằng' để bảo toàn lực nhấn khẳng định trực tiếp của tveva (ti + eva) trong thế đối lập với lối nghe đồn/suy đoán ở mn127:17.4.",
+      "before": "nhưng ngược lại, thưa Tôn giả, Tôn giả Anuruddha chỉ nói rằng ‘những vị Thiên ấy là thế này, những vị Thiên ấy là thế kia’.",
+      "after": "nhưng ngược lại, thưa Tôn giả, Tôn giả Anuruddha nói rõ ràng rằng ‘những vị Thiên ấy là thế này, những vị Thiên ấy là thế kia’."
+    },
+    {
+      "id": "R1-37",
+      "finding_id": "R1-37",
+      "seg_id": "mn127:17.8",
+      "affected_segs": [
+        "mn127:17.8"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "nuance_style",
+      "pali_evidence": "“Addhā kho ayaṁ, āvuso kaccāna, āsajja upanīya vācā bhāsitā,",
+      "issue": "Cụm āsajja upanīya dịch “mạo phạm và đường đột” tự nhiên nhưng hơi mờ sắc thái upanīya (nói thẳng/nhắm sát vào đối phương).",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đổi 'đường đột' sang 'nhắm thẳng vào tôi' để diễn đạt rõ hơn sắc thái trực chỉ của phân từ bất biến upanīya (đi cùng āsajja = mạo phạm).",
+      "before": "“Này Hiền giả Kaccāna, lời nói này quả thật có phần mạo phạm và đường đột,",
+      "after": "“Này Hiền giả Kaccāna, lời nói này quả thật có phần mạo phạm và nhắm thẳng vào tôi,"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "mn127:0.2, 1.2, 2.1 & 13.1",
+      "note": "Bảo toàn chuẩn tên riêng Mahāsaṅgīti kèm dấu phụ Pāli đầy đủ: Kinh Anuruddha (thay phiên âm cũ 'A-na-luật'), thợ mộc trưởng Pañcakaṅga, và Tôn giả Sabhiya Kaccāna (khác dị bản 'Abhiya Kaccāna' ở một số bản dịch cũ). Riêng mn127:1.2 giữ nguyên chuỗi TM khóa cứng 'Xá-vệ, ở Kỳ Viên, khu vườn của ông Anāthapiṇḍika' (bác bỏ đề xuất R1 đổi sang 'Cấp Cô Độc' cho tới khi Hiến pháp từ điển cập nhật mục này)."
+    },
+    {
+      "seg_id": "mn127:2.1–2.12",
+      "note": "Chuẩn hóa sắc thái hội thoại và khôi phục nguyên văn 1–1 lời thuật lại của người hầu (2.9–2.12 bị bản EN Sujato lược trống): dịch attacatuttho là 'cùng ba vị nữa' (tránh dịch lỏng thành Tăng đoàn), giữ 'Thưa vâng, thưa ngài' cho Evaṁ, bhante nói với gia chủ Pañcakaṅga, bỏ 'tại nhà' dư thừa ở 2.5/2.10, khôi phục vocative bhante ở 2.6/2.11 và chỉnh dấu phẩy ngoài ngoặc kép ở 2.8 khớp ranh giới “Evaṁ, bhante”ti."
+    },
+    {
+      "seg_id": "mn127:4.2–8.16 (pariyāya vs dhammapariyāya)",
+      "note": "Phân định thuật ngữ locked: appamāṇā cetovimutti ('vô lượng tâm giải thoát') khác nghĩa và khác văn tự với mahaggatā cetovimutti ('quảng đại tâm giải thoát', tránh cụm cũ 'đại hành tâm giải thoát'). Đồng thời tách bạch phương tiện diễn giải pariyāyena ('phương cách này' tại 6.2/8.16, khôi phục tiểu từ api trong tadamināpetaṁ ở 6.2) khỏi dhammapariyāyaṁ ('pháp môn này' tại 18.3)."
+    },
+    {
+      "seg_id": "mn127:7.2 & 7.5 (sabbattatāya)",
+      "note": "Bảo toàn đầy đủ chuỗi tính từ vipulena mahaggatena appamāṇena averena abyābajjhena và chuẩn hóa sabbattatāya thành 'đối với tất cả như chính mình' (thay 'như một'), phản ánh trung thực ngữ căn sabba + attatāya (tự thân bình đẳng, phân biệt với ekattatā) theo truyền thống chú giải và các bản dịch học thuật hiện đại."
+    },
+    {
+      "seg_id": "mn127:8.2–8.15 & 14.25–14.27",
+      "note": "Thống nhất ngoặc đơn cong quanh ‘quảng đại’ (mahaggatanti) ở 8.2–8.14 khớp loạt câu song song 14.4–14.27 dù bản Bilara Mahāsaṅgīti bỏ nháy đơn ở mục 8. Khôi phục hai phân đoạn bị bản cũ lược bỏ (8.14–8.15) và đồng bộ bỏ chữ 'toàn bộ' dư (yāvatā samuddapariyantaṁ pathaviṁ không có sabba) ở cả 8.14, 14.25 và 14.27."
+    },
+    {
+      "seg_id": "mn127:9.4–9.10 & 16.9, 16.15 (sahabyataṁ upapajjati)",
+      "note": "Sửa đồng bộ 6 phân đoạn lược chữ 'cõi' dư ('tái sinh cộng trú với chư Thiên...') vì Pāli chỉ dùng sahabyataṁ upapajjati và kinh nhấn mạnh bốn nhóm cùng thuộc một Thiên chúng (ekaṁ devanikāyaṁ tại 14.1, 14.29, 16.1, 16.16). Bảo vệ chuẩn giáo lý tách bạch parisuddhābhā ('hào quang thanh tịnh') khỏi Biến Tịnh Quang (Subhakiṇhā)."
+    },
+    {
+      "seg_id": "mn127:10.1–12.6 (ví dụ đèn dầu và đàn ruồi)",
+      "note": "Bảo toàn độ chính xác song song trong dụ ngôn ánh sáng: vaṇṇanānatta/accinānatta ('màu sắc / ngọn lửa') khác ābhānānatta ('hào quang / ánh sáng'); chỉnh hồi chỉ 'các ngọn đèn dầu ấy' ở 11.2 tránh lặp 'đó ... đó' và khớp 10.3/11.3. Khử triệt để lỗi mã hóa Ð (U+00D0) và dịch đúng cặp abhinivisanti ... abhiramanti ('bám vào ... vui thích')."
+    },
+    {
+      "seg_id": "mn127:13.5, 14.2, 14.7–14.28 & 15.4",
+      "note": "Dịch chuẩn hóa tadaṅgena ('xét theo yếu tố ấy,') gắn chặt sang câu hỏi nhân-duyên ở 14.1/16.1; phục hồi nhấn mạnh yeva ('chính Hiền giả') và sửa khameyya ('hợp lý' thay vì 'hợp ý'/'kham nhẫn') tại 14.2. Đảo trật tự chuỗi đáp 14.7–14.28 thành 'trong hai sự tu tập tâm ấy, sự tu tập tâm này quảng đại hơn' và chuyển dấu '?' lỗi in ấn Bilara ở 14.28 sang dấu chấm."
+    },
+    {
+      "seg_id": "mn127:16.5, 16.8, 16.11 & 16.14 (andhandhaṁ viya jhāyati)",
+      "note": "Phân giải song nghĩa của động từ jhāyati (ngọn đèn: 'cháy'; vị Tỷ-kheo: 'thiền định') cùng phó từ lặp âm andhandhaṁ viya ('như thể mờ tối', thay 'lu mờ'), đồng thời khắc phục triệt để lỗi cú pháp M ở 16.14 (và đồng bộ 16.11) bằng 'mà không như thể mờ tối', giữ rõ na phủ định chất lượng mờ tối chứ không phủ định việc thiền định/cháy. Ghi nhận kāyaduṭṭhulla = 'sự thô nặng nơi thân' (dauṣṭhulya), bác bỏ hoàn toàn lỗi cũ 'thân dâm hạnh'."
+    },
+    {
+      "seg_id": "mn127:17.5, 17.8, 17.10 & 18.3",
+      "note": "Phục hồi lực khẳng định trực tiếp của tveva ('nói rõ ràng rằng' tại 17.5), sắc thái chỉ hướng trực diện của upanīya ('nhắm thẳng vào tôi' tại 17.8), và đặc biệt sửa lỗi ngữ nghĩa M về trạng từ thời lượng dīgharattaṁ ('Trong một thời gian dài' thay vì 'Từ lâu rồi ... trước đây' tại 17.10). Ghi nhận pahāsi tại 18.3 là aorist của pajahati ('đoạn trừ'), loại trừ từ đồng âm pahāsa trong dict_lookup.json."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "mn127:2.1–2.2",
+      "minh_chau": "một người kia / này người kia ... đảnh lễ dưới chân Tôn giả Anuruddha rằng:",
+      "new_vi": "một người nọ: / “Hãy đến đây, này anh, ... đảnh lễ dưới chân Tôn giả Anuruddha và thưa rằng:",
+      "reason": "Chấp nhận R1 (mn127:2.1, 2.2): diễn đạt tự nhiên aññataraṁ purisaṁ, ambho purisa và bổ sung động từ dẫn lời trước trích dẫn 2.3."
+    },
+    {
+      "seg_id": "mn127:2.5–2.6, 2.10–2.11",
+      "minh_chau": "[T1: tại nhà thợ mộc trưởng Pañcakaṅga / lược bhante ở 2.6, 2.11]",
+      "new_vi": "do thợ mộc trưởng Pañcakaṅga cúng dường; / và thưa Tôn giả, kính mong Tôn giả Anuruddha đến sớm hơn đôi chút;",
+      "reason": "Chấp nhận R1 (mn127:2.5, 2.6, 2.10, 2.11): bỏ bổ sung 'tại nhà' và khôi phục hô cách bhante."
+    },
+    {
+      "seg_id": "mn127:6.2 & 8.16",
+      "minh_chau": "[T1: Qua pháp môn này, này Gia chủ,]",
+      "new_vi": "6.2: Cũng qua phương cách này... / 8.16: Qua phương cách này...",
+      "reason": "Chấp nhận R1 (mn127:6.2, 8.16): khôi phục api trong tadamināpetaṁ và phân biệt pariyāyena với dhammapariyāyaṁ (18.3)."
+    },
+    {
+      "seg_id": "mn127:7.2 & 7.5",
+      "minh_chau": "[T1: đối với tất cả như một,]",
+      "new_vi": "đối với tất cả như chính mình,",
+      "reason": "Chấp nhận R1 (mn127:7.2, 7.5): bám sát cấu tạo sabba + attatāya."
+    },
+    {
+      "seg_id": "mn127:8.2–8.14 & 14.25–14.27",
+      "minh_chau": "[T1: là quảng đại / phạm vi toàn bộ mặt đất...]",
+      "new_vi": "là ‘quảng đại’ / phạm vi mặt đất có đại dương làm biên giới là ‘quảng đại’",
+      "reason": "Chấp nhận R1 (mn127:8.2–8.14): thống nhất ngoặc đơn cong với chuỗi 14.4–14.27 và đồng bộ bỏ 'toàn bộ' dư ở 8.14, 14.25, 14.27."
+    },
+    {
+      "seg_id": "mn127:9.4–9.10, 16.9 & 16.15",
+      "minh_chau": "[T1: tái sinh vào cõi cộng trú với chư Thiên...]",
+      "new_vi": "tái sinh cộng trú với chư Thiên...",
+      "reason": "Chấp nhận R1 (mn127:9.4–9.10, 16.9, 16.15): bám sát sahabyataṁ upapajjati và tránh mâu thuẫn với ekaṁ devanikāyaṁ."
+    },
+    {
+      "seg_id": "mn127:13.5, 14.2, 14.7–14.28 & 15.4",
+      "minh_chau": "[T1: xét theo từng trường hợp / hợp ý / sự tu tập tâm này trong hai sự tu tập tâm ấy]",
+      "new_vi": "xét theo yếu tố ấy, / hỏi lại chính Hiền giả ... hợp lý / trong hai sự tu tập tâm ấy, sự tu tập tâm này quảng đại hơn.”",
+      "reason": "Điều chỉnh/chấp nhận R1: sát tadaṅgena, khôi phục yeva + nghĩa chuẩn khameyya, làm mượt chuỗi đáp 14.7–14.28."
+    },
+    {
+      "seg_id": "mn127:16.5, 16.8, 16.11 & 16.14",
+      "minh_chau": "[T1: như thể lu mờ / không thiền định như thể lu mờ]",
+      "new_vi": "16.5/16.8: như thể mờ tối / 16.11/16.14: cháy (thiền định) mà không như thể mờ tối",
+      "reason": "Điều chỉnh R1 (16.14 MEDIUM, 16.11 LOW) và chấp nhận (16.5, 16.8 LOW): khử hoàn toàn mơ hồ cú pháp phủ định và chuẩn hóa hình ảnh andhandhaṁ viya."
+    },
+    {
+      "seg_id": "mn127:17.5, 17.8 & 17.10",
+      "minh_chau": "[T1: chỉ nói rằng / đường đột / Từ lâu rồi ... tôi trước đây đã từng]",
+      "new_vi": "nói rõ ràng rằng / nhắm thẳng vào tôi / ‘Trong một thời gian dài, này Hiền giả Kaccāna, tôi đã từng...",
+      "reason": "Chấp nhận R1 (17.10 MEDIUM, 17.5 & 17.8 LOW): sửa nghĩa thời lượng dīgharattaṁ, lực nhấn tveva và sắc thái trực chỉ upanīya."
+    }
+  ]
+}

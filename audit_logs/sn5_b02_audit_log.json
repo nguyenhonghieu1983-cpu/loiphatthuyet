@@ -1,0 +1,413 @@
+{
+  "batch_id": "sn5_b02",
+  "phase": "phase4_02",
+  "final_sha256": "430a6d2575cea8dc52204bdec911a8c94251d3af5cafb692eb90ee6109821b01",
+  "summary": {
+    "total_r1": 14,
+    "accepted": 10,
+    "modified": 3,
+    "rejected": 1,
+    "high": 0,
+    "medium": 4,
+    "low": 10,
+    "gate1_warnings_reviewed": 0,
+    "gate1_warnings_resolved": 0,
+    "segments_total": 110,
+    "segments_modified": 15,
+    "modified_seg_ids": [
+      "sn5.3:1.3",
+      "sn5.3:5.1",
+      "sn5.4:4.4",
+      "sn5.4:5.2",
+      "sn5.4:5.3",
+      "sn5.4:6.1",
+      "sn5.4:6.3",
+      "sn5.4:6.4",
+      "sn5.5:2.4",
+      "sn5.5:4.2",
+      "sn5.5:4.4",
+      "sn5.6:3.4",
+      "sn5.6:4.1",
+      "sn5.6:4.2",
+      "sn5.6:5.1"
+    ],
+    "final_sha256": "430a6d2575cea8dc52204bdec911a8c94251d3af5cafb692eb90ee6109821b01",
+    "quote_balance": {
+      "sn5.3": "dq=6/6 (diff=0, min=0, max=1); sq=0/0 (diff=0, min=0, max=0); parens=2/2 (diff=0, min=0, max=1)",
+      "sn5.4": "dq=6/6 (diff=0, min=0, max=1); sq=0/0 (diff=0, min=0, max=0); parens=2/2 (diff=0, min=0, max=1)",
+      "sn5.5": "dq=6/6 (diff=0, min=0, max=1); sq=0/0 (diff=0, min=0, max=0); parens=2/2 (diff=0, min=0, max=1)",
+      "sn5.6": "dq=5/5 (diff=0, min=0, max=1); sq=1/1 (diff=0, min=0, max=1); parens=2/2 (diff=0, min=0, max=1)",
+      "total": "dq=23/23 (diff=0, min=0, max=1); sq=1/1 (diff=0, min=0, max=1); parens=8/8 (diff=0, min=0, max=1)"
+    },
+    "hygiene_check": {
+      "bad_eth_D": 0,
+      "html_tags": 0,
+      "em_dash": 0,
+      "straight_double": 0,
+      "straight_single": 0,
+      "sanh": 0,
+      "nhut": 0,
+      "ty_kheo_wrong": 0,
+      "ai_cliches": 0
+    },
+    "cross_nikaya_sync": {
+      "chambhitatta_vs_sn4_2_sn4_3_sn5_1_sn5_2": "Giữ nguyên khóa đồng bộ ‘chambhitattaṁ’ = ‘kinh hãi tê cứng’ tại 6 phân đoạn (sn5.3:1.5, 3.4; sn5.4:1.4, 3.4; sn5.5:1.4, 3.4) theo sn4_b01 R1-09 và sn5_b01 R1-05 (R1-06 REJECTED).",
+      "mara_vs_papima_vs_sn5_1_sn5_2": "Phân biệt rạch ròi hô cách ‘māra’ = ‘Ma vương’ (sn5.4:4.4, sn5.5:4.4) với ‘pāpima’ = ‘Ác ma’ (sn5.1:4.3) và ‘māro pāpimā’ = ‘Ma vương Ác ma’ đồng bộ với sn5.2:5.4.",
+      "andhavana_divavihara_vs_sn5_2": "Gọt lặp ‘upasaṅkamitvā’ ở sn5.3:1.3 để khớp nguyên văn công thức sn5.2:1.3 (‘vị ấy đi đến rừng Andhavana để an trú ban ngày.’).",
+      "rupupaga_sn5_4_vs_sn5_6": "Đồng bộ hoàn toàn câu kệ song song ‘Ye ca rūpūpagā sattā,’ = ‘Còn những chúng sinh đạt đến cõi sắc,’ giữa sn5.4:6.1 và sn5.6:5.1."
+    },
+    "philological_notes_count": 10,
+    "diff_notes_updates_count": 14,
+    "gate2_status": "PENDING_ORCHESTRATOR (không chạy audit_gate.py để tránh xung đột ghi đồng thời translation_state.json)"
+  },
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "seg_id": "sn5.3:5.1",
+      "affected_segs": [
+        "sn5.3:5.1"
+      ],
+      "severity": "MEDIUM",
+      "category": "Mơ hồ cú pháp & Đối xứng chơi chữ",
+      "pali_evidence": "“Accantaṁ mataputtāmhi,",
+      "issue": "Cụm ‘Chuyện mất con ta đã dứt hẳn rồi’ dễ bị đọc nhầm thành ‘chuyện mất [con ta]’ và hơi lỏng liên kết đối xứng với ‘mataputtāva’ (sn5.3:2.1).",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận phê bình về tính mơ hồ cú pháp và bảo toàn nghĩa dứt khoát của phó từ ‘accantaṁ’ kết hợp tính từ sở hữu cách ‘mataputtā’ (theo Spk: chấm dứt hoàn toàn vòng mất con trong luân hồi). Tuy nhiên thay vì đặt chủ đề kèm dấu phẩy (‘Cảnh mất con, ta…’) hay thêm ẩn dụ không gian ‘vượt’, đưa thẳng chủ ngữ ‘Ta’ lên đầu câu: ‘“Ta đã dứt hẳn cảnh mất con rồi,’ — xóa triệt để khả năng đọc nhầm, cân nhịp 8 âm tiết với câu 5.2 (‘chuyện đàn ông cũng chấm dứt tại đây;’).",
+      "before": "“Chuyện mất con ta đã dứt hẳn rồi,",
+      "after": "“Ta đã dứt hẳn cảnh mất con rồi,"
+    },
+    {
+      "id": "R1-02",
+      "seg_id": "sn5.4:6.1",
+      "affected_segs": [
+        "sn5.4:6.1"
+      ],
+      "severity": "MEDIUM",
+      "category": "Chính xác ngữ nghĩa",
+      "pali_evidence": "Ye ca rūpūpagā sattā,",
+      "issue": "‘rūpūpagā’ (rūpa + upaga, gốc √gam) chỉ chúng sinh đi đến, đạt đến hoặc tái sinh nơi cõi sắc, không chỉ là ý hướng tinh thần (‘hướng về’).",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận và chọn phương án ‘đạt đến cõi sắc’ thay vì ‘sinh về cõi sắc’ để tránh lặp sát ‘chúng sinh sinh về’, đồng thời bao quát đúng cả nghĩa tái sinh cõi sắc lẫn chứng đạt cõi sắc và không phóng tác thêm ‘luminous’ như EN Sujato.",
+      "before": "Còn những chúng sinh hướng về cõi sắc,",
+      "after": "Còn những chúng sinh đạt đến cõi sắc,"
+    },
+    {
+      "id": "R1-03",
+      "seg_id": "sn5.4:6.3",
+      "affected_segs": [
+        "sn5.4:6.3",
+        "sn5.4:6.4"
+      ],
+      "severity": "MEDIUM",
+      "category": "Số ít/số nhiều, Đại từ & Liên kết cú pháp",
+      "pali_evidence": "Yā ca santā samāpatti, / sabbattha vihato tamo”ti.",
+      "issue": "‘Yā ca santā samāpatti’ là đại từ quan hệ số ít giống cái (‘và thiền chứng an tịnh nào’), không có chỉ từ ‘ấy’ và không ở số nhiều; dịch thành ‘những thiền chứng an tịnh ấy’ làm sai số, thêm từ và khiến 6.1–6.3 lửng lơ khi nối vào 6.4.",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận chỉnh sn5.4:6.3 về đúng số ít và bỏ chỉ từ ‘ấy’ không có trong Pāli (‘và bất kỳ thiền chứng an tịnh nào,’). Tại sn5.4:6.4, tinh chỉnh thành ‘khắp nơi ấy, tăm tối đã bị diệt trừ.”’ (gọn hơn ‘khắp mọi nơi ấy’, giữ dấu phẩy nối nhịp, giữ ‘bị’ bảo toàn thể bị động của quá khứ phân từ ‘vihato’ đồng bộ với sn5.3:6.1).",
+      "before": "sn5.4:6.3: và những thiền chứng an tịnh ấy, | sn5.4:6.4: khắp nơi tăm tối đã bị diệt trừ.”",
+      "after": "sn5.4:6.3: và bất kỳ thiền chứng an tịnh nào, | sn5.4:6.4: khắp nơi ấy, tăm tối đã bị diệt trừ.”"
+    },
+    {
+      "id": "R1-04",
+      "seg_id": "sn5.6:5.1",
+      "affected_segs": [
+        "sn5.6:5.1"
+      ],
+      "severity": "MEDIUM",
+      "category": "Chính xác ngữ nghĩa & Đồng bộ nội bộ",
+      "pali_evidence": "Ye ca rūpūpagā sattā,",
+      "issue": "Lặp lại đúng câu kệ sn5.4:6.1; trong mạch sn5.6:5.3–5.4 (‘không thấu biết sự đoạn diệt, họ còn phải trở lại tái sinh’), cách dịch ‘hướng về’ làm nhẹ trạng thái hiện hữu/chứng đắc ở cõi sắc.",
+      "decision": "ACCEPTED",
+      "rationale": "Đồng bộ chính xác với sn5.4:6.1 (R1-02): ‘Còn những chúng sinh đạt đến cõi sắc,’.",
+      "before": "Còn những chúng sinh hướng về cõi sắc,",
+      "after": "Còn những chúng sinh đạt đến cõi sắc,"
+    },
+    {
+      "id": "R1-05",
+      "seg_id": "sn5.3:1.3",
+      "affected_segs": [
+        "sn5.3:1.3"
+      ],
+      "severity": "LOW",
+      "category": "Văn phong & Dị bản dấu câu MS",
+      "pali_evidence": "yena andhavanaṁ tenupasaṅkami, upasaṅkamitvā divāvihārāya.",
+      "issue": "Cụm ‘; đến nơi để an trú ban ngày.’ bị ngắt đoạn và lặp chữ ‘đến’ do bám sát phân từ thừa ‘upasaṅkamitvā’ trong bản Mahāsaṅgīti.",
+      "decision": "ACCEPTED",
+      "rationale": "Gọt gọn thành ‘vị ấy đi đến rừng Andhavana để an trú ban ngày.’ để khớp nguyên văn sn5.2:1.3 và mạch tiếng Việt tự nhiên; ghi nhận rõ dị bản ‘upasaṅkamitvā’ của MS trong chú thích ngữ văn.",
+      "before": "vị ấy đi đến rừng Andhavana; đến nơi để an trú ban ngày.",
+      "after": "vị ấy đi đến rừng Andhavana để an trú ban ngày."
+    },
+    {
+      "id": "R1-06",
+      "seg_id": "sn5.3:1.5",
+      "affected_segs": [],
+      "severity": "LOW",
+      "category": "Văn phong / Khóa đồng bộ liên lô",
+      "pali_evidence": "bhayaṁ chambhitattaṁ lomahaṁsaṁ",
+      "issue": "Nhận xét lặp âm ‘hãi’ giữa ‘sợ hãi’ và ‘kinh hãi tê cứng’ ở 6 đoạn song song (sn5.3:1.5, 3.4; sn5.4:1.4, 3.4; sn5.5:1.4, 3.4), đề xuất đổi sang ‘khiếp đảm tê cứng’.",
+      "decision": "REJECTED",
+      "rationale": "Cụm ‘kinh hãi tê cứng’ cho ‘chambhitattaṁ’ đã được khóa cứng liên lô tại sn4_b01 R1-09 (sn4.2:1.4, sn4.3:1.4) và tái xác nhận tại sn5_b01 R1-05 (sn5.1:1.5, 3.4; sn5.2:1.5, 3.4). Sửa lẻ trong sn5_b02 sẽ phá vỡ tính nhất quán toàn bộ SN 4–5; nếu muốn tối ưu nhịp từ cần cập nhật đồng loạt trong bộ nhớ dịch/từ điển.",
+      "before": "sự sợ hãi, kinh hãi tê cứng, lông tóc dựng ngược,",
+      "after": "sự sợ hãi, kinh hãi tê cứng, lông tóc dựng ngược,"
+    },
+    {
+      "id": "R1-07",
+      "seg_id": "sn5.4:4.4",
+      "affected_segs": [
+        "sn5.4:4.4"
+      ],
+      "severity": "LOW",
+      "category": "Sắc thái thuật ngữ & Đồng bộ liên lô",
+      "pali_evidence": "māra nāhaṁ tenatthikā.",
+      "issue": "Nguyên văn hô cách dùng ‘māra’ (không phải ‘pāpima’), dù từ điển cho phép cả ‘Ma vương / Ác ma’ nhưng phân biệt rạch ròi sẽ chuẩn hơn.",
+      "decision": "ACCEPTED",
+      "rationale": "Đổi sang ‘này Ma vương,’ để phân biệt nhất quán ‘māra’ = ‘Ma vương’ (sn5.2:5.4) với ‘pāpima’ = ‘Ác ma’ (sn5.1:4.3) và ‘māro pāpimā’ = ‘Ma vương Ác ma’. Giữ đại từ ‘chúng’ tự nhiên cho ‘tena’ (số ít quy chiếu chung 5 dục trần).",
+      "before": "này Ác ma, ta chẳng cần đến chúng.",
+      "after": "này Ma vương, ta chẳng cần đến chúng."
+    },
+    {
+      "id": "R1-08",
+      "seg_id": "sn5.4:5.2",
+      "affected_segs": [
+        "sn5.4:5.2"
+      ],
+      "severity": "LOW",
+      "category": "Nhịp điệu kệ",
+      "pali_evidence": "bhindanena pabhaṅgunā;",
+      "issue": "‘dễ hư hoại mong manh’ hơi rườm rà khi dịch một tính từ ‘pabhaṅgunā’ (giòn, dễ vỡ, mong manh).",
+      "decision": "ACCEPTED",
+      "rationale": "Gọt gọn thành ‘dễ tan rã, thật mong manh,’ (6 âm tiết), giữ đúng cặp nghĩa ‘bhindana’ (tan rã) và ‘pabhaṅguna’ (mong manh/dễ vỡ) và cân nhịp kệ với câu 5.3.",
+      "before": "hay tan rã, dễ hư hoại mong manh,",
+      "after": "dễ tan rã, thật mong manh,"
+    },
+    {
+      "id": "R1-09",
+      "seg_id": "sn5.4:5.3",
+      "affected_segs": [
+        "sn5.4:5.3"
+      ],
+      "severity": "LOW",
+      "category": "Sắc thái từ vựng",
+      "pali_evidence": "Aṭṭīyāmi harāyāmi,",
+      "issue": "‘Harāyāmi’ nghĩa là hổ thẹn, xấu hổ, ghê ngượng trước thân bất tịnh; từ ‘tủi hổ’ mang thêm sắc thái tủi thân/chịu nhục không có trong nguyên văn.",
+      "decision": "ACCEPTED",
+      "rationale": "Đổi sang ‘ta nhàm ghét, ta hổ thẹn,’ sát nghĩa gốc của ‘harāyati’ trong tổ hợp tu từ kinh điển ‘aṭṭīyati harāyati (jigucchati)’.",
+      "before": "ta nhàm ghét, ta tủi hổ,",
+      "after": "ta nhàm ghét, ta hổ thẹn,"
+    },
+    {
+      "id": "R1-10",
+      "seg_id": "sn5.5:2.4",
+      "affected_segs": [
+        "sn5.5:2.4"
+      ],
+      "severity": "LOW",
+      "category": "Văn phong & Tránh thêm từ",
+      "pali_evidence": "Bāle na tvaṁ bhāyasi dhuttakānan”ti.",
+      "issue": "Hô cách giống cái ‘bāle’ không có thành tố ‘gái’ (‘cô gái khờ’ mang sắc thái khẩu ngữ hiện đại).",
+      "decision": "ACCEPTED",
+      "rationale": "Đổi sang ‘này nàng khờ, nàng không sợ bọn du đãng sao?”’ — sát giống cái của ‘bāle’, giữ giọng trêu ghẹo của Ma vương và bỏ yếu tố khẩu ngữ thêm ngoài Pāli.",
+      "before": "này cô gái khờ, nàng không sợ bọn du đãng sao?”",
+      "after": "này nàng khờ, nàng không sợ bọn du đãng sao?”"
+    },
+    {
+      "id": "R1-11",
+      "seg_id": "sn5.5:4.2",
+      "affected_segs": [
+        "sn5.5:4.2"
+      ],
+      "severity": "LOW",
+      "category": "Lặp từ câu kệ",
+      "pali_evidence": "Idhāgatā tādisakā bhaveyyuṁ;",
+      "issue": "Lặp động từ ‘có’ sát nhau giữa sn5.5:4.1 (‘Dù có cả trăm ngàn…’) và sn5.5:4.2 (‘… có đến nơi đây’).",
+      "decision": "ACCEPTED",
+      "rationale": "Đổi sang ‘hạng như vậy tụ đến nơi đây,’ — xóa lặp chữ ‘có’, hợp ngữ cảnh số đông ‘trăm ngàn kẻ du đãng’ và không thêm sắc thái hung hăng của ‘kéo đến’.",
+      "before": "hạng như vậy có đến nơi đây,",
+      "after": "hạng như vậy tụ đến nơi đây,"
+    },
+    {
+      "id": "R1-12",
+      "seg_id": "sn5.5:4.4",
+      "affected_segs": [
+        "sn5.5:4.4"
+      ],
+      "severity": "LOW",
+      "category": "Sắc thái thuật ngữ & Đồng bộ liên lô",
+      "pali_evidence": "Na māra bhāyāmi tamekikāpi.",
+      "issue": "Tương tự R1-07, hô cách nguyên bản dùng ‘māra’ thay vì ‘pāpima’.",
+      "decision": "ACCEPTED",
+      "rationale": "Đổi sang ‘này Ma vương,’ để đồng bộ tuyệt đối với sn5.4:4.4 (R1-07) và sn5.2:5.4 (‘māro’ = ‘Ma vương’, ‘pāpima’ = ‘Ác ma’).",
+      "before": "này Ác ma, dù một mình ta vẫn chẳng sợ ông.",
+      "after": "này Ma vương, dù một mình ta vẫn chẳng sợ ông."
+    },
+    {
+      "id": "R1-13",
+      "seg_id": "sn5.6:3.4",
+      "affected_segs": [
+        "sn5.6:3.4"
+      ],
+      "severity": "LOW",
+      "category": "Ngữ pháp / Ngôi của nguyện cách",
+      "pali_evidence": "tasmā jātiṁ na rocaye.",
+      "issue": "Động từ ‘rocaye’ có thể hiểu ngôi 1 số ít (‘ta không ưa thích’, đáp thẳng 1.6 và 2.1) hoặc ngôi 3 tổng quát (‘không nên ưa thích’); bản T1 khuyết chủ ngữ nhẹ.",
+      "decision": "ACCEPTED",
+      "rationale": "Chọn lối đọc ngôi 1 số ít: ‘vì vậy ta không ưa thích sự sinh.’ — nối trực tiếp và lặp đúng motif ngôn từ của sn5.6:1.6 (‘ta không ưa thích sự sinh’) và 2.1 (‘nàng không ưa thích sự sinh’), đồng thời ghi nhận cách hiểu tổng quát trong chú thích ngữ văn.",
+      "before": "vì vậy không nên ưa thích sự sinh.",
+      "after": "vì vậy ta không ưa thích sự sinh."
+    },
+    {
+      "id": "R1-14",
+      "seg_id": "sn5.6:4.2",
+      "affected_segs": [
+        "sn5.6:4.1",
+        "sn5.6:4.2"
+      ],
+      "severity": "LOW",
+      "category": "Ngữ pháp / Đối cách đồng vị vs Tặng cách mục đích",
+      "pali_evidence": "Buddho dhammamadesesi, / jātiyā samatikkamaṁ; / Sabbadukkhappahānāya,",
+      "issue": "‘jātiyā samatikkamaṁ’ ở đối cách (bổ nghĩa/đồng vị trực tiếp với ‘dhammaṁ’), khác tặng cách mục đích ‘sabbadukkhappahānāya’ ở 4.3; dịch cả hai bằng ‘để…’ làm mờ cấu trúc gốc.",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận tách bạch ngữ pháp giữa 4.2 (đồng vị đối cách) và 4.3 (tặng cách mục đích), nhưng tránh lặp ‘sự … sự’ (‘sự vượt qua sự sinh’) hay thêm từ ‘con đường’ không có trong Pāli. Dùng chính danh từ ‘pháp’ làm ngữ đồng vị: sn5.6:4.1 ‘Đức Phật đã thuyết giảng Pháp,’ / sn5.6:4.2 ‘pháp vượt qua sự sinh,’ — vừa sáng rõ ngữ pháp, vừa giữ nguyên ‘sự sinh’ xuyên suốt toàn bài.",
+      "before": "sn5.6:4.1: Đức Phật đã thuyết giảng Pháp | sn5.6:4.2: để vượt qua sự sinh,",
+      "after": "sn5.6:4.1: Đức Phật đã thuyết giảng Pháp, | sn5.6:4.2: pháp vượt qua sự sinh,"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "sn5.3:1.3",
+      "topic": "Dị bản phân từ ‘upasaṅkamitvā’ trong MS Bilara và ‘divāvihārāya’",
+      "note": "Bản Mahāsaṅgīti ghi ‘yena andhavanaṁ tenupasaṅkami, upasaṅkamitvā divāvihārāya.’ (dư/nhấn mạnh phân từ ‘upasaṅkamitvā’ nối sang 1.4, khác công thức chuẩn ở sn5.2:1.3 chỉ có ‘tenupasaṅkami divāvihārāya.’). Bản final gọt theo sn5.2:1.3 (‘vị ấy đi đến rừng Andhavana để an trú ban ngày.’) để văn mạch tự nhiên (R1-05) và bảo toàn ‘an trú ban ngày’ thay vì ‘nghỉ ban ngày’ của HTMC."
+    },
+    {
+      "seg_id": "sn5.3:1.5, 3.4; sn5.4:1.4, 3.4; sn5.5:1.4, 3.4",
+      "topic": "Khóa đồng bộ liên lô ‘chambhitattaṁ’ = ‘kinh hãi tê cứng’",
+      "note": "Dù R1-06 lưu ý lặp âm ‘hãi’ giữa ‘sợ hãi’ và ‘kinh hãi tê cứng’, bản final bác bỏ sửa lẻ để bảo toàn tuyệt đối khóa đồng bộ toàn bộ SN 4–5 đã chốt tại sn4_b01 R1-09 (sn4.2:1.4, sn4.3:1.4) và sn5_b01 R1-05 (sn5.1:1.5, 3.4; sn5.2:1.5, 3.4)."
+    },
+    {
+      "seg_id": "sn5.3:2.1, 5.1–5.2, 6.1, 6.3",
+      "topic": "Lối chơi chữ ‘mataputtā’, ‘nandī’ và lỗi từ điển đồng âm ‘senaṁ’",
+      "note": "Tại sn5.3:5.1, ‘Accantaṁ mataputtāmhi’ đối ứng trực tiếp ‘mataputtāva’ (2.1), hiệu đính bản cũ tối nghĩa (‘Con hại, đã qua rồi’) và sửa độ mơ hồ cú pháp của T1 thành ‘Ta đã dứt hẳn cảnh mất con rồi,’ (R1-01). Tại 6.1 giữ sát ‘nandī’ = ‘sự thích thú’ (không thêm ‘ái’ như HTMC). Lưu ý mục dict_lookup bắt nhầm đồng âm ‘senaṁ’ → ‘hawk’ (chim ưng); ngữ cảnh ‘maccuno senaṁ’ (6.3) là ‘senā’ (đội quân của Tử thần)."
+    },
+    {
+      "seg_id": "sn5.4:1.4, 2.3, 4.4; sn5.5:4.4",
+      "topic": "Phân biệt hô cách ‘māra’ ↔ ‘pāpima’, ‘pañcaṅgikena turiyena’ và lỗi OCR HTMC",
+      "note": "Đổi ‘này Ác ma’ → ‘này Ma vương’ tại sn5.4:4.4 và sn5.5:4.4 (R1-07, R1-12) để phân biệt tuyệt đối ‘māra’ (‘Ma vương’, khớp sn5.2:5.4) với ‘pāpima’ (‘Ác ma’, khớp sn5.1:4.3). Giữ ‘dàn nhạc năm bộ’ (thay ‘cung đàn năm điệu’), sửa lỗi chính tả cấm ‘Tỳ-kheo-ni’ và lỗi OCR ‘Aijayà’ của HTMC (sn5.4:1.4, 7.1)."
+    },
+    {
+      "seg_id": "sn5.4:5.1–5.3",
+      "topic": "Ngữ nghĩa ‘pūtikāya’, ‘bhindana pabhaṅguna’ và ‘aṭṭīyāmi harāyāmi’",
+      "note": "Giữ sát ‘pūtikāyena’ = ‘tấm thân hôi thối’; gọt gọn ‘bhindanena pabhaṅgunā’ thành ‘dễ tan rã, thật mong manh,’ (R1-08); hiệu đính ‘harāyāmi’ từ ‘tủi hổ’ sang ‘hổ thẹn’ (R1-09), đúng sắc thái nhàm chán, xấu hổ trước thân bất tịnh thay vì cảm giác tủi thân."
+    },
+    {
+      "seg_id": "sn5.4:6.1–6.4; sn5.6:5.1–5.2",
+      "topic": "Từ nguyên ‘rūpūpagā’, số ít ‘yā ca santā samāpatti’ và ‘sabbattha’",
+      "note": "Chỉnh ‘rūpūpagā sattā’ từ ‘hướng về’ sang ‘đạt đến cõi sắc’ ở cả sn5.4:6.1 và sn5.6:5.1 (R1-02, R1-04), tránh thêm ‘luminous’ như EN Sujato và tránh lặp ‘chúng sinh sinh về’ (lưu ý dict_lookup bắt nhầm đồng âm ‘sattā’ → ‘seven’). Tại sn5.4:6.3 trả về đúng số ít ‘và bất kỳ thiền chứng an tịnh nào,’ (không thêm ‘ấy’/‘những’) và nối gọn 6.4 ‘khắp nơi ấy, tăm tối đã bị diệt trừ.”’ (R1-03)."
+    },
+    {
+      "seg_id": "sn5.5:1.3, 2.2–2.4, 4.2, 5.3",
+      "topic": "Hiệu đính thực vật ‘sāla’, hô cách ‘bāle’, ‘dhuttakānaṁ’ và dòng kệ thừa HTMC",
+      "note": "Sửa nhầm lẫn thực vật học ở HTMC (‘cây tala’/thốt nốt → ‘cây sa-la’, Shorea robusta). Chỉnh ‘bāle’ thành ‘này nàng khờ’ (R1-10), ‘dhuttakānaṁ’ = ‘du đãng’ (thay ‘cám dỗ’), ‘tādisakā’ = ‘hạng như vậy tụ đến’ (R1-11, không thêm ‘như ông’ như Sujato/HTMC), và giữ sát gốc ‘pakhumantarikāyampi’ = ‘giữa hàng mi’. Lược bỏ các dòng kệ thêm ngoài MS ở HTMC (sau 5.5:2.3 và 5.5:6.4)."
+    },
+    {
+      "seg_id": "sn5.3:5.4; sn5.5:5.2, 6.1",
+      "topic": "Sửa lỗi số nhiều ‘các Ông’ và lỗi chính tả ‘khéo khiếp phục’ ở HTMC",
+      "note": "MS dùng đại từ ngôi 2 số ít ‘taṁ’ (sn5.3:5.4) và ‘te’ (sn5.5:5.2), nên hiệu đính toàn bộ ‘các Ông’ của HTMC sang ‘ông’. Tại sn5.5:6.1 sửa lỗi in tối nghĩa ‘khéo khiếp phục’ của HTMC thành ‘đã làm chủ được tâm mình’ (‘Cittasmiṁ vasībhūtāmhi’)."
+    },
+    {
+      "seg_id": "sn5.6:1.6, 2.2, 3.3–3.4",
+      "topic": "Lỗi phân vai nhân vật ở sn5.6:2.2, trật tự MS 3.3 và nguyện cách ‘rocaye’",
+      "note": "Sửa lỗi nghiêm trọng ở HTMC tách dòng sn5.6:2.2 (‘jāto kāmāni bhuñjati’) thành lời Tỷ-kheo-ni Cālā; theo MS cả 4 dòng 2.1–2.4 đều là lời Ma vương. Giữ đúng trật tự và đủ 3 vế ‘bandhaṁ vadhaṁ pariklesaṁ’ (‘trói buộc, giết hại, khổ lụy’, khác trật tự đảo của Sujato và bản cũ). Với ‘rocaye’ (3.4), chọn đọc ngôi 1 số ít ‘ta không ưa thích sự sinh’ khớp mạch 1.6–2.1 (R1-13), có thể đồng thời hiểu như câu gnomic tổng quát."
+    },
+    {
+      "seg_id": "sn5.6:4.1–4.3",
+      "topic": "Khóa thuật ngữ ‘Buddho’ và đối cách đồng vị ‘jātiyā samatikkamaṁ’",
+      "note": "Vì nguyên bản ghi ‘Buddho’ (không phải ‘bhagavā’), dịch chuẩn Hiến pháp v1.1.0-LOCKED là ‘Đức Phật’. Tại 4.1–4.2 tách rõ đồng vị ngữ đối cách (‘Đức Phật đã thuyết giảng Pháp, / pháp vượt qua sự sinh,’) khỏi tặng cách mục đích ở 4.3 (‘sabbadukkhappahānāya’ = ‘để đoạn trừ tất cả khổ đau;’) (R1-14). Lưu ý mục dict_lookup gán nhầm ‘jātiyā’ → tính từ ‘jātiya’ thay vì sở/tặng cách của danh từ ‘jāti’."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "sn5.3:5.1",
+      "t1_rendering": "“Chuyện mất con ta đã dứt hẳn rồi,",
+      "final_rendering": "“Ta đã dứt hẳn cảnh mất con rồi,",
+      "reason": "R1-01 MEDIUM (MODIFIED): xóa mơ hồ cú pháp ‘mất [con ta]’, cân nhịp 8 âm tiết với 5.2 và sát nghĩa ‘accantaṁ mataputtāmhi’."
+    },
+    {
+      "seg_id": "sn5.4:6.1",
+      "t1_rendering": "Còn những chúng sinh hướng về cõi sắc,",
+      "final_rendering": "Còn những chúng sinh đạt đến cõi sắc,",
+      "reason": "R1-02 MEDIUM (ACCEPTED): chuẩn nghĩa hậu tố ‘-upaga’ (√gam), tránh lặp ‘sinh sinh’ và không thêm ‘luminous’."
+    },
+    {
+      "seg_id": "sn5.4:6.3 & sn5.4:6.4",
+      "t1_rendering": "và những thiền chứng an tịnh ấy, / khắp nơi tăm tối đã bị diệt trừ.”",
+      "final_rendering": "và bất kỳ thiền chứng an tịnh nào, / khắp nơi ấy, tăm tối đã bị diệt trừ.”",
+      "reason": "R1-03 MEDIUM (MODIFIED): trả ‘yā … samāpatti’ về đúng số ít, bỏ ‘ấy’ thêm thừa, nối mạch ‘khắp nơi ấy’ và giữ thể bị động ‘đã bị diệt trừ’."
+    },
+    {
+      "seg_id": "sn5.6:5.1",
+      "t1_rendering": "Còn những chúng sinh hướng về cõi sắc,",
+      "final_rendering": "Còn những chúng sinh đạt đến cõi sắc,",
+      "reason": "R1-04 MEDIUM (ACCEPTED): đồng bộ hoàn toàn với sn5.4:6.1 (R1-02)."
+    },
+    {
+      "seg_id": "sn5.3:1.3",
+      "t1_rendering": "vị ấy đi đến rừng Andhavana; đến nơi để an trú ban ngày.",
+      "final_rendering": "vị ấy đi đến rừng Andhavana để an trú ban ngày.",
+      "reason": "R1-05 (ACCEPTED): gọt lặp phân từ ‘upasaṅkamitvā’ của MS, đồng bộ nguyên văn sn5.2:1.3."
+    },
+    {
+      "seg_id": "sn5.3:1.5, 3.4; sn5.4:1.4, 3.4; sn5.5:1.4, 3.4",
+      "t1_rendering": "sự sợ hãi, kinh hãi tê cứng, lông tóc dựng ngược,",
+      "final_rendering": "sự sợ hãi, kinh hãi tê cứng, lông tóc dựng ngược,",
+      "reason": "R1-06 (REJECTED): bảo toàn khóa đồng bộ liên lô SN 4–5 (‘chambhitattaṁ’ = ‘kinh hãi tê cứng’, sn4_b01 R1-09 & sn5_b01 R1-05)."
+    },
+    {
+      "seg_id": "sn5.4:4.4",
+      "t1_rendering": "này Ác ma, ta chẳng cần đến chúng.",
+      "final_rendering": "này Ma vương, ta chẳng cần đến chúng.",
+      "reason": "R1-07 (ACCEPTED): phân biệt hô cách ‘māra’ (‘Ma vương’) với ‘pāpima’ (‘Ác ma’) đồng bộ sn5.1:4.3 & sn5.2:5.4."
+    },
+    {
+      "seg_id": "sn5.4:5.2",
+      "t1_rendering": "hay tan rã, dễ hư hoại mong manh,",
+      "final_rendering": "dễ tan rã, thật mong manh,",
+      "reason": "R1-08 (ACCEPTED): gọn nhịp câu kệ 6 âm tiết, sát ‘bhindanena pabhaṅgunā’."
+    },
+    {
+      "seg_id": "sn5.4:5.3",
+      "t1_rendering": "ta nhàm ghét, ta tủi hổ,",
+      "final_rendering": "ta nhàm ghét, ta hổ thẹn,",
+      "reason": "R1-09 (ACCEPTED): ‘harāyāmi’ mang nghĩa hổ thẹn/ghê ngượng trước thân bất tịnh, bỏ sắc thái tủi thân."
+    },
+    {
+      "seg_id": "sn5.5:2.4",
+      "t1_rendering": "này cô gái khờ, nàng không sợ bọn du đãng sao?”",
+      "final_rendering": "này nàng khờ, nàng không sợ bọn du đãng sao?”",
+      "reason": "R1-10 (ACCEPTED): bỏ yếu tố khẩu ngữ ‘cô gái’ thêm ngoài Pāli, sát hô cách giống cái ‘bāle’."
+    },
+    {
+      "seg_id": "sn5.5:4.2",
+      "t1_rendering": "hạng như vậy có đến nơi đây,",
+      "final_rendering": "hạng như vậy tụ đến nơi đây,",
+      "reason": "R1-11 (ACCEPTED): xóa lặp động từ ‘có’ với 4.1, tự nhiên với số đông trăm ngàn."
+    },
+    {
+      "seg_id": "sn5.5:4.4",
+      "t1_rendering": "này Ác ma, dù một mình ta vẫn chẳng sợ ông.",
+      "final_rendering": "này Ma vương, dù một mình ta vẫn chẳng sợ ông.",
+      "reason": "R1-12 (ACCEPTED): đồng bộ ‘māra’ = ‘Ma vương’ với sn5.4:4.4 (R1-07) và sn5.2:5.4."
+    },
+    {
+      "seg_id": "sn5.6:3.4",
+      "t1_rendering": "vì vậy không nên ưa thích sự sinh.",
+      "final_rendering": "vì vậy ta không ưa thích sự sinh.",
+      "reason": "R1-13 (ACCEPTED): đọc nguyện cách ‘rocaye’ ở ngôi 1 số ít, lặp motif thẳng từ 1.6 và 2.1."
+    },
+    {
+      "seg_id": "sn5.6:4.1 & sn5.6:4.2",
+      "t1_rendering": "Đức Phật đã thuyết giảng Pháp / để vượt qua sự sinh,",
+      "final_rendering": "Đức Phật đã thuyết giảng Pháp, / pháp vượt qua sự sinh,",
+      "reason": "R1-14 (MODIFIED): tách bạch đối cách đồng vị ‘samatikkamaṁ’ với tặng cách mục đích ‘sabbadukkhappahānāya’ (4.3), tránh lặp ‘sự … sự’ và không thêm ‘con đường’."
+    }
+  ]
+}

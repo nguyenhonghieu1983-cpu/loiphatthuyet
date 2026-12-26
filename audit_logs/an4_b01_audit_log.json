@@ -1,0 +1,247 @@
+{
+  "batch_id": "an4_b01",
+  "phase": "phase5_05",
+  "sutta_range": "an4.1–an4.5",
+  "sutta_titles": [
+    "AN 4.1 — Kinh Giác Ngộ (Anubuddhasutta)",
+    "AN 4.2 — Kinh Rơi Khỏi (Papatitasutta)",
+    "AN 4.3 — Kinh Mất Gốc Thứ Nhất (Paṭhamakhatasutta)",
+    "AN 4.4 — Kinh Mất Gốc Thứ Hai (Dutiyakhatasutta)",
+    "AN 4.5 — Kinh Thuận Dòng (Anusotasutta)"
+  ],
+  "segment_count": 150,
+  "final_sha256": "ca7365841bff3c14b66efd4d1bcbbbe6e315a4b7eeb4a360e6d0757f682b6d01",
+  "r1_summary": {
+    "total": 15,
+    "HIGH": 0,
+    "MEDIUM": 2,
+    "LOW": 8,
+    "INFO": 5
+  },
+  "t2_summary": {
+    "total": 15,
+    "ACCEPTED": 8,
+    "MODIFIED": 4,
+    "REJECTED": 3
+  },
+  "known_gate_false_positives": [
+    {
+      "check": "EM_DASH_COUNT",
+      "seg_id": "an4.1:1.1",
+      "reason": "Bản Pāli MS có 1 dấu ‘—’ ở ‘Evaṁ me sutaṁ—’, còn bản Việt dùng dấu hai chấm theo công thức khóa cứng ‘Tôi đã nghe như vầy:’ (0 dấu ‘—’ ở an4.1 so với 1 trong Pāli; an4.3 khớp 2/2)."
+    },
+    {
+      "check": "SINGLE_QUOTE_COUNT",
+      "seg_id": "an4.5:6.4, 7.4, 8.4",
+      "reason": "Bản dịch bổ sung 3 cặp ngoặc đơn cong cân bằng (‘hạng người đi ngược dòng’, ‘hạng người trụ vững’, ‘bậc đi đến tận cùng thế gian, bậc đã qua bờ bên kia’) cho 3 trích dẫn đánh dấu ‘ti’ trong Pāli (tổng ‘/’ là 3/3 so với 0/0 trong Pāli, diff=0/0)."
+    }
+  ],
+  "adjudications": [
+    {
+      "id": "F01",
+      "seg_id": "an4.3:5.1-5.2",
+      "severity": "MEDIUM",
+      "category": "arithmetic_ambiguity",
+      "verdict": "MODIFIED",
+      "reason": "Giữ nguyên ‘Một trăm ngàn nirabbuda,’ tại 5.1 (khớp tuyệt đối regex audit_gate.py, không chèn chữ ‘thời’ giữa ‘ngàn’ và ‘nirabbuda’). Đổi 5.2 thành ‘Cùng ba mươi sáu và năm abbuda;’ để nối mạch với 5.1 (tương đồng sn6.9:5.2 và sn6.10:10.2), giữ đúng cấu trúc mặt chữ Pāli và khớp regex audit_gate.py (ba mươi sáu và năm abbuda). Không chèn chú thích ‘[nirabbuda]’ trong chính văn kệ để tránh phá cổng kiểm tra và tránh áp đặt một cách giải duy nhất; ghi chú rõ cả hai cách hiểu (100.036 nirabbuda + 5 abbuda theo chú giải vs 36 + 5 = 41 abbuda theo mặt chữ), tỷ lệ 20 abbuda = 1 nirabbuda (sn6.10:6.3) và dị biệt với EN Sujato trong philological_notes."
+    },
+    {
+      "id": "F02",
+      "seg_id": "an4.3:5.3",
+      "severity": "MEDIUM",
+      "category": "syntax_omission",
+      "verdict": "ACCEPTED",
+      "reason": "Đổi thành ‘Suốt chừng ấy lâu, kẻ phỉ báng bậc Thánh đọa địa ngục,’ nhằm khôi phục chức năng liên kết thời lượng của đại từ quan hệ ‘yaṁ’ trong hợp âm ‘Yamariyagarahī’ (= yaṁ + ariyagarahī), đồng bộ nguyên văn với bản đã chốt sn6.9:5.3 và sn6.10:10.3."
+    },
+    {
+      "id": "F03",
+      "seg_id": "an4.1:4.3",
+      "severity": "LOW",
+      "category": "number_plural",
+      "verdict": "MODIFIED",
+      "reason": "Đổi ‘Pháp này được giác ngộ,’ thành ‘Các pháp này được ngộ,’ (không dùng ‘Các pháp này giác ngộ,’ như gợi ý để tránh hiểu nhầm sang thể chủ động). Bản sửa bảo toàn đầy đủ số nhiều ‘ime dhammā’, thể bị động của quá khứ phân từ ‘anubuddhā’ và giữ đúng nhịp 6 âm tiết cân xứng với câu 4.2 và 4.4."
+    },
+    {
+      "id": "F04",
+      "seg_id": "an4.3:1.1, 1.7, 2.1, 2.7; an4.4:1.1, 1.3-1.5, 2.1, 2.3-2.5",
+      "severity": "LOW",
+      "category": "addition_and_idiom",
+      "verdict": "ACCEPTED",
+      "reason": "Bỏ từ so sánh không có trong Pāli (‘như kẻ’ / ‘như người’) trên cả 12 đoạn, đổi thành ‘tự giữ bản thân mất gốc, bị thương tổn’ và ‘tự giữ bản thân không mất gốc, không bị thương tổn’ (khớp tiền lệ AN 2 và AN 3 trong canonical_tm.json không dùng ví von). Giữ cụm ‘mất gốc’ để đồng bộ tiêu đề khóa cứng ‘Kinh Mất Gốc Thứ Nhất/Thứ Hai’ trong config.py và giải thích nghĩa rộng của ‘khata’ (bị bứng gốc / hư hại, sứt mẻ) trong philological_notes."
+    },
+    {
+      "id": "F05",
+      "seg_id": "an4.3:1.1, 1.7, 2.1, 2.7; an4.4:1.1, 1.3-1.5, 2.1, 2.3-2.5",
+      "severity": "LOW",
+      "category": "vietnamese_fluency_and_number",
+      "verdict": "ACCEPTED",
+      "reason": "Khử lặp liên từ ‘và ... , và’ và khôi phục số nhiều ‘viññūnaṁ’ trên cả 12 đoạn: đổi thành ‘có lỗi, đáng bị các bậc trí quở trách và tạo ra nhiều điều vô phước.’ (6 đoạn tiêu cực) và ‘không lỗi, không đáng bị các bậc trí quở trách và tạo ra nhiều điều phước đức.’ (6 đoạn tích cực)."
+    },
+    {
+      "id": "F06",
+      "seg_id": "an4.3:4.5",
+      "severity": "LOW",
+      "category": "grammar_preposition_and_meter",
+      "verdict": "MODIFIED",
+      "reason": "Đổi ‘Khởi tâm sân hận các bậc Thiện Thệ.’ thành ‘Khởi ác tâm với các bậc Thiện Thệ.’ (8 âm tiết): bổ sung giới từ ‘với’ cho định sở cách ‘sugatesu’, chuyển ‘sân hận’ sang ‘ác tâm’ sát sắc thái ‘manaṁ padosaye’ (làm ô nhiễm tâm/khởi ác ý), đồng thời giữ nguyên số nhiều ‘các bậc Thiện Thệ’ (chỉnh nhẹ so với gợi ý số ít của R1 để trung thành tuyệt đối với số nhiều Pāli, tương đồng cấu trúc sn6.9:4.5)."
+    },
+    {
+      "id": "F07",
+      "seg_id": "an4.4:3.6, 5.6",
+      "severity": "LOW",
+      "category": "vietnamese_fluency",
+      "verdict": "MODIFIED",
+      "reason": "Làm mượt hai cặp câu 3.5–3.6 và 5.5–5.6 để tránh đảo ngữ gượng: ‘Tích tạo rất nhiều điều vô phước, / Con người hành xử như thế.’ và ‘Tích tạo rất nhiều điều phước đức, / Con người hành xử như thế.’ (bỏ thán từ ‘thay’ so với gợi ý R1 nhằm giữ âm hưởng điềm tĩnh, trang nghiêm)."
+    },
+    {
+      "id": "F08",
+      "seg_id": "an4.4:4.1-4.2, 6.1-6.2",
+      "severity": "LOW",
+      "category": "punctuation_syntax",
+      "verdict": "ACCEPTED",
+      "reason": "Bỏ dấu phẩy cuối dòng 4.1 (‘Bởi hành xử phi pháp như thế’) và 6.1 (‘Bởi hành xử đúng pháp như thế’) để không cắt rời mệnh đề hành xử khỏi bổ ngữ ‘Với mẹ cha’ ở dòng dưới."
+    },
+    {
+      "id": "F09",
+      "seg_id": "an4.5:1.3, 3.1, 3.3, 7.4",
+      "severity": "LOW",
+      "category": "terminology_consistency",
+      "verdict": "ACCEPTED",
+      "reason": "Đổi ‘tự đứng vững’ thành ‘trụ vững’ (bỏ chữ ‘tự’ mang sắc thái thế tục, giữ hình ảnh ẩn dụ dừng lại vững chãi trước dòng chảy luân hồi, hòa hợp với TM ‘vững trú/vững chãi’) và thống nhất danh xưng ‘hạng người trụ vững’ trên cả văn xuôi (1.3, 3.1, 3.3) lẫn câu kệ (7.4)."
+    },
+    {
+      "id": "F10",
+      "seg_id": "an4.5:6.4, 7.4",
+      "severity": "LOW",
+      "category": "voice_consistency",
+      "verdict": "ACCEPTED",
+      "reason": "Bổ sung ‘được’ ở cả 6.4 (‘Người ấy được gọi là ‘hạng người đi ngược dòng’.’) và 7.4 (‘Chính người ấy được gọi là ‘hạng người trụ vững’.’) để đồng nhất với 8.4 và giữ thể bị động chuẩn của ‘tamāhu’/‘pavuccati’; thêm ‘Chính’ ở đầu 7.4 để bảo toàn tự nhiên sắc thái nhấn mạnh của tiểu từ ‘ve’."
+    },
+    {
+      "id": "F11",
+      "seg_id": "an4.1:1.6",
+      "severity": "INFO",
+      "category": "style_consistency",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên ‘Thế Tôn thuyết giảng như sau:’ vì canonical_tm.json khóa thống nhất công thức ‘Bhagavā etadavoca:’ thành ‘Thế Tôn thuyết giảng như sau:’."
+    },
+    {
+      "id": "F12",
+      "seg_id": "an4.1:5.2",
+      "severity": "INFO",
+      "category": "number_poetic",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên ‘Thuyết pháp cho Tỷ-kheo;’ để đảm bảo sự tự nhiên và đúng nhịp 5 âm tiết của bài kệ (lược ‘cho’ như gợi ý khiến câu gượng); ghi nhận ‘bhikkhunaṁ’ là dạng số nhiều theo vần luật của ‘bhikkhūnaṁ’ trong philological_notes."
+    },
+    {
+      "id": "F13",
+      "seg_id": "an4.2:2.7-3.1; an4.3:2.7-3.1; an4.4:2.5-3.1; an4.5:4.4-5.1, 6.4, 7.4, 8.4",
+      "severity": "INFO",
+      "category": "quotation_convention",
+      "verdict": "ACCEPTED",
+      "reason": "Xác nhận giữ nguyên quy ước ngoặc chuẩn Mahāsaṅgīti Bilara (một cặp ngoặc kép mở tại 1.1 và đóng cuối kệ cho an4.2–an4.5) cùng 3 cặp ngoặc đơn cong cân bằng ‘…’ tại an4.5:6.4, 7.4, 8.4 để đánh dấu rõ lời trích ‘iti’. Toàn lô cân bằng tuyệt đối diff=0/0 theo từng kinh; ghi nhận chênh lệch số lượng ngoặc đơn so với Pāli an4.5 (3/3 vs 0/0) trong known_gate_false_positives."
+    },
+    {
+      "id": "F14",
+      "seg_id": "an4.5:8.1-8.2",
+      "severity": "INFO",
+      "category": "lexical_nuance",
+      "verdict": "ACCEPTED",
+      "reason": "Giữ nguyên câu kệ đã khóa trong canonical_tm.json (‘Với vị ấy, các pháp cao thấp đã được thấu hiểu, / Đã bị thiêu rụi, chấm dứt, không còn hiện hữu;’) và bổ sung ghi chú ngữ văn rõ ràng về ‘paroparā dhammā’ cùng ‘vidhūpitā’ trong philological_notes để độc giả không hiểu nhầm sang thiện pháp siêu thế."
+    },
+    {
+      "id": "F15",
+      "seg_id": "an4.1:2.1, 2.3-2.7",
+      "severity": "INFO",
+      "category": "terminology_nuance",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên ‘thể nhập’ cho ‘paṭivedha’ / ‘appaṭivedhā’ để bảo toàn nhất quán tuyệt đối toàn kho canonical_tm.json (DN, SN, AN đều dùng ‘không giác ngộ, không thể nhập’)."
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "an4.1:0.2, 1.2",
+      "term": "Bhaṇḍagāmavagga / Bhaṇḍagāma",
+      "note": "Hiệu đính lỗi chính tả ‘Bhandagana’ và lược tên ‘Bhanda’ của bản HTMC thành đúng dấu phụ Mahāsaṅgīti ‘Bhaṇḍagāmavagga’ / ‘Bhaṇḍagāma’ (khớp danh sách kiểm tra dấu phụ trong audit_gate.py)."
+    },
+    {
+      "seg_id": "an4.1:2.1–2.7",
+      "term": "ananubodhā appaṭivedhā / tayidaṁ / Giới→Định→Tuệ→Giải thoát / bhavataṇhā",
+      "note": "Khôi phục thứ tự MS Giới → Định → Tuệ → Giải thoát tại 2.7 (HTMC đảo Tuệ trước Định), sửa ‘tayidaṁ’ (‘nay ... này’ thay vì ‘khi nào’), đổi ‘tái sanh’ thành ‘tái sinh’, mở rộng đầy đủ 2.4–2.6, khóa ‘hữu ái’ (bhavataṇhā) và giữ ‘thể nhập’ cho ‘paṭivedha’ đồng bộ canonical_tm.json (bác F15)."
+    },
+    {
+      "seg_id": "an4.1:4.3–5.4",
+      "term": "anubuddhā ime dhammā / gotamena yasassinā / bhikkhunaṁ / parinibbuto",
+      "note": "Sửa 4.3 thành ‘Các pháp này được ngộ,’ (F03 MODIFIED) để giữ số nhiều ‘ime dhammā’, thể bị động ‘anubuddhā’ và nhịp 6 âm tiết. Hiệu đính ‘yasassinā’ = ‘lừng danh’ (khác HTMC ‘danh xưng’), ‘parinibbuto’ = ‘tịch diệt’ (sát hơn ‘tịch tịnh’). Giữ ‘Thuyết pháp cho Tỷ-kheo;’ ở 5.2 (bác F12) vì nhịp 5 chữ tự nhiên; ghi nhận ‘bhikkhunaṁ’ là dạng số nhiều theo vần luật của ‘bhikkhūnaṁ’."
+    },
+    {
+      "seg_id": "an4.2:0.3, 1.1–3.4",
+      "term": "papatito / dhammavinayā / giddhā ca punarāgatā / rammaṁ",
+      "note": "Chuẩn hóa tiêu đề ‘Kinh Rơi Khỏi’ (khớp config.py) thay vì ‘Rời Khỏi’ của HTMC để sát nghĩa ‘papatito’ (bị rơi khỏi/rớt khỏi); dịch ‘dhammavinayā’ là ‘Pháp và Luật’ (tránh nhầm ‘pháp luật’ thế tục). Mở rộng đủ 1.4–1.6, 2.4–2.6 và bám sát 4 dòng kệ MS tại 3.1–3.4 (bỏ cụm thêm ‘Một lần nữa tái sanh’ của HTMC)."
+    },
+    {
+      "seg_id": "an4.3:1.1–2.7; an4.4:1.1–2.5",
+      "term": "khataṁ upahataṁ attānaṁ pariharati / sāvajjo sānuvajjo viññūnaṁ",
+      "note": "Bỏ từ so sánh ‘như kẻ/như người’ không có trong gốc (F04 ACCEPTED, khớp tiền lệ AN 2/AN 3 trong canonical_tm.json) và khử lặp ‘và ... , và’ cùng số nhiều ‘các bậc trí’ cho ‘viññūnaṁ’ (F05 ACCEPTED) trên cả 12 đoạn. Giữ ‘mất gốc’ khớp tiêu đề khóa config.py nhưng lưu ý ‘khata’ theo từ điển ưu tiên nghĩa ‘bị thương hại, sứt mẻ, tổn hại’ bên cạnh từ nguyên √khan (‘bị đào bới/bứng gốc’). Bảo lưu việc khôi phục chi thứ ba bị HTMC lặp mất tại an4.3:2.5."
+    },
+    {
+      "seg_id": "an4.3:4.3–4.5",
+      "term": "sabbassāpi sahāpi attanā / sugatesu manaṁ padosaye",
+      "note": "Bảo lưu đính chính lỗi dịch sai nặng của HTMC tại 4.3 (‘sabbassa’ = toàn bộ tài sản/của cải, không phải ‘tất cả mọi người’). Tại 4.5, sửa thành ‘Khởi ác tâm với các bậc Thiện Thệ.’ (F06 MODIFIED) để đủ giới từ cho định sở cách ‘sugatesu’, giữ số nhiều ‘các bậc Thiện Thệ’ và diễn đạt chuẩn sắc thái ‘manaṁ padosaye’."
+    },
+    {
+      "seg_id": "an4.3:5.1–5.3",
+      "term": "sataṁ sahassānaṁ nirabbudānaṁ / chattiṁsatī pañca ca abbudāni / Yamariyagarahī",
+      "note": "Giữ ‘Một trăm ngàn nirabbuda, / Cùng ba mươi sáu và năm abbuda;’ (F01 MODIFIED) bảo toàn chính xác số học mặt chữ Pāli và khớp quy tắc audit_gate.py (không chèn chữ ‘thời’ giữa ‘ngàn’ và ‘nirabbuda’, không gộp thành ‘41’). Về cú pháp: bề mặt câu 5.2 đọc nối ‘chattiṁsatī’ (36) và ‘pañca’ (5) với ‘abbudāni’ (= 41 abbuda), trong khi truyền thống chú giải (cũng ghi nhận tại sn6_b03_audit_log.json) đọc ‘chattiṁsatī’ quy chiếu về ‘nirabbudānaṁ’ ở dòng trên (= 100.036 nirabbuda và 5 abbuda; theo sn6.10:6.3 thì 1 nirabbuda = 20 abbuda). Khác biệt với bản EN Sujato (‘five hundred and thirty-six...’). Tại 5.3, thêm ‘Suốt chừng ấy lâu,’ (F02 ACCEPTED) khôi phục liên kết thời lượng của ‘yaṁ’ trong ‘Yamariyagarahī’, đồng bộ sn6.9:5.3 và sn6.10:10.3."
+    },
+    {
+      "seg_id": "an4.4:3.5–3.6, 4.1–4.2, 5.5–5.6, 6.1–6.2",
+      "term": "tādiso naro / adhammacariyāya / dhammacariyāya",
+      "note": "Chỉnh mượt hai cặp câu 3.5–3.6 và 5.5–5.6 (F07 MODIFIED) thành ‘Tích tạo rất nhiều điều vô phước [phước đức], / Con người hành xử như thế.’ để loại bỏ vết đảo ngữ cứng. Bỏ dấu phẩy cuối dòng 4.1 và 6.1 (F08 ACCEPTED) để nối liền ‘hành xử phi pháp/đúng pháp như thế’ với bổ ngữ ‘Với mẹ cha’."
+    },
+    {
+      "seg_id": "an4.5:1.3–4.3, 5.2, 6.4, 7.1–7.4",
+      "term": "ṭhitatto / avītarāgā / kilesāni pañca / aparihānadhammo / ve",
+      "note": "Đổi ‘tự đứng vững’ thành ‘trụ vững’ và thống nhất ‘hạng người trụ vững’ cả văn xuôi lẫn kệ (F09 ACCEPTED) để giữ ẩn dụ dòng nước và tránh sắc thái thế tục; thêm ‘được’ ở 6.4, 7.4 cùng ‘Chính’ (giữ sắc thái tiểu từ ‘ve’) ở 7.4 (F10 ACCEPTED). Bảo lưu đính chính phủ định kép của HTMC tại 5.2 (‘avītarāgā’ = chưa lìa tham), không thêm ‘kiết sử’ vào ‘kilesāni pañca’ tại 7.1, và giữ ‘không thể thoái chuyển’ (aparihānadhammo) cùng ‘đã tự tại tâm’ (cetovasippatto)."
+    },
+    {
+      "seg_id": "an4.5:8.1–8.4",
+      "term": "paroparā dhammā / vidhūpitā atthagatā na santi / lokantagū pāragato",
+      "note": "Giữ nguyên câu kệ đã khóa trong canonical_tm.json (‘Với vị ấy, các pháp cao thấp đã được thấu hiểu, / Đã bị thiêu rụi, chấm dứt, không còn hiện hữu;’; F14 ACCEPTED). Về nghĩa, ‘paroparā dhammā’ chỉ các pháp hữu vi / phiền não cao thấp trong vòng sinh tử (không phải thiện pháp siêu thế cần bảo tồn); ‘vidhūpitā’ có cả nghĩa chú giải ‘bị thiêu rụi/hun tan’ lẫn nghĩa từ điển ‘bị xua tan/quạt sạch’. Xưng hiệu ‘lokantagū pāragato’ được đánh dấu ngoặc đơn cong cân bằng tương ứng tiểu từ ‘ti’."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an4.1:4.3",
+      "update": "Đổi ‘Pháp này được giác ngộ,’ → ‘Các pháp này được ngộ,’ (F03 MODIFIED)."
+    },
+    {
+      "seg_id": "an4.3:1.1, 1.7, 2.1, 2.7; an4.4:1.1, 1.3–1.5, 2.1, 2.3–2.5",
+      "update": "Trên cả 12 đoạn: bỏ ‘như kẻ/như người’ thành ‘tự giữ bản thân [không] mất gốc, [không] bị thương tổn’ (F04 ACCEPTED), khử lặp ‘và ... , và’ và đổi ‘bậc trí’ → ‘các bậc trí’ (F05 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.3:4.5",
+      "update": "Đổi ‘Khởi tâm sân hận các bậc Thiện Thệ.’ → ‘Khởi ác tâm với các bậc Thiện Thệ.’ (F06 MODIFIED)."
+    },
+    {
+      "seg_id": "an4.3:5.2–5.3",
+      "update": "Đổi 5.2 thành ‘Cùng ba mươi sáu và năm abbuda;’ (giữ 5.1 ‘Một trăm ngàn nirabbuda,’ và giải thích rõ chú giải/mặt chữ trong philological_notes; F01 MODIFIED) và đổi 5.3 thành ‘Suốt chừng ấy lâu, kẻ phỉ báng bậc Thánh đọa địa ngục,’ (F02 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.4:3.5–3.6, 5.5–5.6",
+      "update": "Đổi thành ‘Tích tạo rất nhiều điều vô phước [phước đức], / Con người hành xử như thế.’ (F07 MODIFIED)."
+    },
+    {
+      "seg_id": "an4.4:4.1, 6.1",
+      "update": "Bỏ dấu phẩy cuối dòng 4.1 và 6.1 để nối liền với ‘Với mẹ cha’ ở dòng kế (F08 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.5:1.3, 3.1, 3.3, 6.4, 7.4",
+      "update": "Đổi ‘tự đứng vững’ → ‘trụ vững’ và thống nhất ‘hạng người trụ vững’ tại 1.3, 3.1, 3.3, 7.4 (F09 ACCEPTED); thêm ‘được gọi là’ tại 6.4, 7.4 và ‘Chính’ đầu câu 7.4 (F10 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.1:1.6, 2.1–2.7, 5.2; an4.5:8.1–8.2",
+      "update": "Giữ nguyên theo canonical_tm.json và nhịp kệ (bác F11, F12, F15); bổ sung ghi chú ngữ văn cho paroparā dhammā / vidhūpitā (F14 ACCEPTED) và xác nhận quy ước ngoặc chuẩn Bilara (F13 ACCEPTED)."
+    }
+  ]
+}

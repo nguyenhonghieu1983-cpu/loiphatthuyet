@@ -1,0 +1,286 @@
+{
+  "batch_id": "an4_b19",
+  "phase": "phase5_06",
+  "sutta_range": "an4.103–an4.107",
+  "sutta_titles": [
+    "an4.103: Kinh Cái Ghè (Kumbhasutta)",
+    "an4.104: Kinh Hồ Nước (Udakarahadasutta)",
+    "an4.105: Kinh Trái Xoài (Ambasutta)",
+    "an4.106: [Kinh Trái Xoài Thứ Hai] ([Dutiyaambasutta])",
+    "an4.107: Kinh Loài Chuột (Mūsikasutta)"
+  ],
+  "segment_count": 176,
+  "final_sha256": "17fe24840268724abe84ea7a11b2814b199b86540bd4c2f0fa88c5013ac49729",
+  "r1_summary": {
+    "total_findings": 13,
+    "by_severity": {
+      "HIGH": 0,
+      "MEDIUM": 4,
+      "LOW": 4,
+      "INFO": 5
+    },
+    "critical_focus": "0 lỗi HIGH; 4 lỗi MEDIUM thừa chữ ‘cũng’ sau mệnh đề khẳng định tại an4.103:2.3, 104:2.3, 105:2.3, 107:2.4 (R1-01..R1-04); 4 mục LOW gồm ‘giống như ví dụ ấy’ (R1-05) và vị trí đại từ ‘ấy’ ở an4.107:2.6, 4.6, 5.6 (R1-06..R1-08); 5 ghi nhận INFO (R1-09..R1-13)."
+  },
+  "t2_summary": {
+    "verdict_counts": {
+      "ACCEPTED": 4,
+      "MODIFIED": 3,
+      "REJECTED": 6
+    },
+    "edited_segments_count": 8,
+    "edited_segments": [
+      "an4.103:2.3",
+      "an4.104:2.3",
+      "an4.105:2.3",
+      "an4.107:2.4",
+      "an4.107:2.6",
+      "an4.107:3.6",
+      "an4.107:4.6",
+      "an4.107:5.6"
+    ],
+    "quote_balance": {
+      "double": "4/4",
+      "single": "32/32",
+      "nesting_errors": 0,
+      "by_sutta": {
+        "an4.103": {
+          "double": "1/1",
+          "single": "8/8"
+        },
+        "an4.104": {
+          "double": "1/1",
+          "single": "8/8"
+        },
+        "an4.105": {
+          "double": "1/1",
+          "single": "8/8"
+        },
+        "an4.106": {
+          "double": "0/0",
+          "single": "0/0"
+        },
+        "an4.107": {
+          "double": "1/1",
+          "single": "8/8"
+        }
+      }
+    },
+    "hygiene_clean": true,
+    "em_dash_balance": "0/0",
+    "em_dash_note": "0 dấu gạch ngang dài (—) trong toàn bộ bản dịch an4_b19_final.json.",
+    "ms_variants_locked": [
+      "Valāhakavagga",
+      "Kumbhasutta",
+      "Udakarahadasutta",
+      "Ambasutta",
+      "[Dutiyaambasutta]",
+      "()",
+      "Mūsikasutta"
+    ]
+  },
+  "known_gate_false_positives": [],
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "seg_id": "an4.103:2.3",
+      "severity": "MEDIUM",
+      "category": "polarity_conjunction",
+      "verdict": "ACCEPTED",
+      "reason": "Nguyên bản Pāli chỉ ghi ‘So … nappajānāti’ (không có pi/ca), ngay sau mệnh đề khẳng định ở an4.103:2.2 (‘có dáng vẻ khả ái’). Bỏ chữ ‘cũng’ thừa để đúng logic tiếng Việt và đồng bộ an4.102:2.4 (24 tiền lệ ‘không như thật rõ biết’ trong canonical_tm.json so với duy nhất 1 ‘cũng không như thật rõ biết’ thuộc ngữ cảnh sau phủ định).",
+      "applied_segs": [
+        "an4.103:2.3"
+      ],
+      "final_text": "Người ấy không như thật rõ biết: ‘Đây là khổ’ … không như thật rõ biết: ‘Đây là con đường đưa đến khổ diệt’."
+    },
+    {
+      "id": "R1-02",
+      "seg_id": "an4.104:2.3",
+      "severity": "MEDIUM",
+      "category": "polarity_conjunction",
+      "verdict": "ACCEPTED",
+      "reason": "Nguyên bản Pāli chỉ ghi ‘So … nappajānāti’ (không có pi/ca), ngay sau mệnh đề khẳng định ở an4.104:2.2. Bỏ chữ ‘cũng’ thừa để khớp cực tính câu trước và đồng bộ với an4.102:2.4 cùng an4.103:2.3.",
+      "applied_segs": [
+        "an4.104:2.3"
+      ],
+      "final_text": "Người ấy không như thật rõ biết: ‘Đây là khổ’ … không như thật rõ biết: ‘Đây là con đường đưa đến khổ diệt’."
+    },
+    {
+      "id": "R1-03",
+      "seg_id": "an4.105:2.3",
+      "severity": "MEDIUM",
+      "category": "polarity_conjunction",
+      "verdict": "ACCEPTED",
+      "reason": "Nguyên bản Pāli chỉ ghi ‘So … nappajānāti’ (không có pi/ca), ngay sau mệnh đề khẳng định ở an4.105:2.2. Bỏ chữ ‘cũng’ thừa để khớp cực tính câu trước và đồng bộ với an4.102:2.4 cùng an4.103–104:2.3.",
+      "applied_segs": [
+        "an4.105:2.3"
+      ],
+      "final_text": "Người ấy không như thật rõ biết: ‘Đây là khổ’ … không như thật rõ biết: ‘Đây là con đường đưa đến khổ diệt’."
+    },
+    {
+      "id": "R1-04",
+      "seg_id": "an4.107:2.4",
+      "severity": "MEDIUM",
+      "category": "polarity_conjunction",
+      "verdict": "ACCEPTED",
+      "reason": "Nguyên bản Pāli chỉ ghi ‘So … nappajānāti’ (không có pi/ca), ngay sau mệnh đề khẳng định ở an4.107:2.2 (‘học thuộc lòng Pháp’). Bỏ chữ ‘cũng’ thừa để đúng logic tiếng Việt và đồng bộ an4.102:2.4 cùng an4.103–105:2.3.",
+      "applied_segs": [
+        "an4.107:2.4"
+      ],
+      "final_text": "Người ấy không như thật rõ biết: ‘Đây là khổ’ … không như thật rõ biết: ‘Đây là con đường đưa đến khổ diệt’."
+    },
+    {
+      "id": "R1-05",
+      "seg_id": "an4.103:2.6",
+      "severity": "LOW",
+      "category": "style",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên ‘giống như ví dụ ấy.’ ở cả 16 đoạn (an4.103/104/105:2.6, 3.6, 4.6, 5.6 và an4.107:2.7, 3.7, 4.7, 5.7). Hợp từ ‘tathūpama’ mang thành tố ‘upamā’ (ví dụ/phép dụ), khớp đa số canonical_tm.json (13/19 lượt ‘tathūpamāhaṁ’ dùng ‘ví dụ ấy/đó’, 18 tiền lệ ‘ví dụ ấy’, 0 lượt ‘cũng ví như vậy’) và đồng bộ phán quyết R1-11 của an4_b18 (an4.101–102).",
+      "applied_segs": [],
+      "final_text": "này các Tỷ-kheo, Ta nói hạng người này giống như ví dụ ấy."
+    },
+    {
+      "id": "R1-06",
+      "seg_id": "an4.107:2.6",
+      "severity": "LOW",
+      "category": "clarity",
+      "verdict": "MODIFIED",
+      "reason": "Chấp thuận đưa đại từ ‘ấy’ (dịch ‘sā’ bổ nghĩa ‘mūsikā’) về sát danh từ ‘con chuột’ tại cả an4.107:2.6 và an4.107:3.6 để khử mơ hồ nơi chốn/tân ngữ (‘không ở ấy’, ‘không đào hang ấy’). Điều chỉnh bỏ dấu hai chấm biên tập không có trong nguyên bản Pāli để mạch câu tự nhiên hơn.",
+      "applied_segs": [
+        "an4.107:2.6",
+        "an4.107:3.6"
+      ],
+      "final_text": "Ví như, này các Tỷ-kheo, con chuột ấy đào hang, không ở;"
+    },
+    {
+      "id": "R1-07",
+      "seg_id": "an4.107:4.6",
+      "severity": "LOW",
+      "category": "clarity",
+      "verdict": "MODIFIED",
+      "reason": "Chấp thuận đưa đại từ ‘ấy’ về sát danh từ ‘con chuột’ để tránh đọc nhầm cụm ‘cũng không ở ấy’ thành nghĩa chỉ nơi chốn. Điều chỉnh bỏ dấu hai chấm biên tập không có trong Pāli để thống nhất với an4.107:2.6, 3.6, 5.6.",
+      "applied_segs": [
+        "an4.107:4.6"
+      ],
+      "final_text": "Ví như, này các Tỷ-kheo, con chuột ấy không đào hang, cũng không ở;"
+    },
+    {
+      "id": "R1-08",
+      "seg_id": "an4.107:5.6",
+      "severity": "LOW",
+      "category": "clarity",
+      "verdict": "MODIFIED",
+      "reason": "Chấp thuận đưa đại từ ‘ấy’ về sát danh từ ‘con chuột’ để tránh đọc nhầm cụm ‘vừa ở ấy’ thành nghĩa chỉ nơi chốn. Điều chỉnh bỏ dấu hai chấm biên tập không có trong Pāli để đồng bộ cả bốn câu ví dụ của an4.107.",
+      "applied_segs": [
+        "an4.107:5.6"
+      ],
+      "final_text": "Ví như, này các Tỷ-kheo, con chuột ấy vừa đào hang, vừa ở;"
+    },
+    {
+      "id": "R1-09",
+      "seg_id": "an4.103:4.3",
+      "severity": "INFO",
+      "category": "consistency",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên ‘cũng không như thật rõ biết’ ở cả 4 đoạn hạng thứ ba (an4.103:4.3, an4.104:4.3, an4.105:4.3, an4.107:4.4). Khác với hạng thứ nhất, mệnh đề đứng trước ở đây đều phủ định nên chữ ‘cũng’ tạo mạch liên kết tự nhiên trong tiếng Việt và đồng bộ tuyệt đối với an4.102:4.4.",
+      "applied_segs": [],
+      "final_text": "Người ấy cũng không như thật rõ biết: ‘Đây là khổ’ … không như thật rõ biết: ‘Đây là con đường đưa đến khổ diệt’."
+    },
+    {
+      "id": "R1-10",
+      "seg_id": "an4.103:2.2",
+      "severity": "INFO",
+      "category": "terminology",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên ‘dáng vẻ khả ái’ tại 12 đoạn (an4.103/104/105:2.2, 3.2, 4.2, 5.2), khớp đa số áp đảo trong canonical_tm.json (15/20 tiền lệ ‘pāsādika’ dịch ‘khả ái’ so với 4 ‘khả kính’ và 0 ‘trang nhã’). Ghi nhận sắc thái gây thiện cảm/tịnh tín trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "Ở đây, này các Tỷ-kheo, có một hạng người có dáng vẻ khả ái khi bước tới, khi quay lui, khi nhìn thẳng, khi nhìn sang bên, khi co duỗi tay chân, khi mang y tăng-già-lê, bình bát và y."
+    },
+    {
+      "id": "R1-11",
+      "seg_id": "an4.106:1.1",
+      "severity": "INFO",
+      "category": "structure",
+      "verdict": "REJECTED",
+      "reason": "Không chỉnh sửa đoạn dịch (đồng thuận bảo toàn nguyên trạng cấu trúc Bilara Mahāsaṅgīti đối với kinh khuyết văn bản): giữ ‘[Kinh Trái Xoài Thứ Hai]’ tại an4.106:0.3, ‘()’ tại an4.106:1.1 và số thứ tự nhảy từ ‘Thứ năm.’ (an4.105:5.8) sang ‘Thứ bảy.’ (an4.107:5.9). Ghi nhận đề xuất chú thích biên tập ngoài dòng song ngữ trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "()"
+    },
+    {
+      "id": "R1-12",
+      "seg_id": "an4.107:2.2",
+      "severity": "INFO",
+      "category": "terminology",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên ‘học thuộc lòng Pháp:’ / ‘không học thuộc lòng Pháp:’ tại an4.107:2.2–5.2, khớp 3/3 (100%) tiền lệ chính xác cho ‘pariyāpuṇāti’ trong canonical_tm.json (27 lượt ‘học thuộc lòng’). Ghi nhận sắc thái học kỹ, thông thuộc trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "Ở đây, này các Tỷ-kheo, có một hạng người học thuộc lòng Pháp:"
+    },
+    {
+      "id": "R1-13",
+      "seg_id": "an4.107:2.3",
+      "severity": "INFO",
+      "category": "terminology",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên ‘Phương quảng’ cho ‘vedallaṁ’ cùng trọn vẹn cửu phần giáo pháp tại an4.107:2.3–5.3, khớp 4/4 (100%) tiền lệ ‘vedalla’ trong canonical_tm.json và đồng bộ hoàn toàn an4.102:2.3–5.3. Ghi nhận đối chiếu Hán-Việt truyền thống (‘vaipulya’) với nghĩa Pāli kinh vấn đáp trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "Kinh, Ứng tụng, Giải thuyết, Kệ tụng, Cảm hứng ngữ, Như thị ngữ, Bổn sinh, Vị tằng hữu pháp, Phương quảng."
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "an4.103:0.2–0.3; an4.104:0.2–0.3; an4.105:0.2–0.3; an4.106:0.2–0.3; an4.107:0.2–0.3",
+      "term": "11. Valāhakavagga / Kumbha..Mūsikasutta",
+      "note": "Đồng bộ 100% tên phẩm :0.2 là ‘11. Phẩm Mây Mưa’ theo an4.101–102 và khóa đủ 5 nhan đề theo config.py: ‘Kinh Cái Ghè’, ‘Kinh Hồ Nước’, ‘Kinh Trái Xoài’, ‘[Kinh Trái Xoài Thứ Hai]’ (giữ ngoặc vuông biên tập tương ứng ‘[Dutiyaambasutta]’ của MS) và ‘Kinh Loài Chuột’."
+    },
+    {
+      "seg_id": "an4.103:2.2–5.2; an4.104:2.2–5.2; an4.105:2.2–5.2",
+      "term": "pāsādikaṁ ... samiñjitaṁ pasāritaṁ saṅghāṭipattacīvaradhāraṇaṁ",
+      "note": "Khắc phục lỗi đảo cực nghiêm trọng ở HTMC (an4.103 TTC 3–4) và phục hồi câu đầy đủ ở cả 12 đoạn thay vì rút gọn; giữ ‘dáng vẻ khả ái’ (15/20 tiền lệ TM cho ‘pāsādika’, sắc thái oai nghi gây thiện cảm/tịnh tín) (R1-10) và ‘khi co duỗi tay chân’ không thu hẹp riêng vào tay."
+    },
+    {
+      "seg_id": "an4.103:2.3, 4.3; an4.104:2.3, 4.3; an4.105:2.3, 4.3; an4.107:2.4, 4.4",
+      "term": "So ‘idaṁ dukkhan’ti yathābhūtaṁ nappajānāti",
+      "note": "Loại bỏ chữ ‘cũng’ thừa sau mệnh đề khẳng định ở cả 4 đoạn hạng thứ nhất (an4.103/104/105:2.3 và an4.107:2.4) để đúng cú pháp MS không có ‘pi’/‘ca’ và khớp an4.102:2.4 (24 tiền lệ ‘không như thật rõ biết’ trong TM) (R1-01..R1-04). Riêng 4 đoạn hạng thứ ba theo sau mệnh đề phủ định nên giữ ‘cũng không như thật rõ biết’ để mạch tiếng Việt tự nhiên và khớp an4.102:4.4 (R1-09). Đồng thời tẩy lỗi mã ‘Ð’ (U+00D0) thành ‘Đ’ (U+0110)."
+    },
+    {
+      "seg_id": "an4.103:2.6–5.6; an4.104:2.6–5.6; an4.105:2.6–5.6; an4.107:2.7–5.7",
+      "term": "tathūpamāhaṁ, bhikkhave, imaṁ puggalaṁ vadāmi",
+      "note": "Bảo toàn công thức ‘này các Tỷ-kheo, Ta nói hạng người này giống như ví dụ ấy.’ tại cả 16 đoạn (bao gồm an4.107:3.7 bị lỗi phẩy MS ‘imaṁ, puggalaṁ’), do từ ghép ‘tathūpama’ chứa thành tố ‘upamā’ (ví dụ/phép dụ), khớp 13/19 lượt ‘tathūpamāhaṁ’ (18 tiền lệ ‘ví dụ ấy’) trong TM và phán quyết R1-11 của an4_b18 (R1-05)."
+    },
+    {
+      "seg_id": "an4.104:1.3–5.7",
+      "term": "uttāno gambhīrobhāso / gambhīro uttānobhāso",
+      "note": "Khôi phục trọn vẹn phần thân và kết an4.104:1.8–5.8 bị bản HTMC bỏ sót; dịch sát yếu tố ‘obhāso’ (vẻ ngoài hiện ra) thành ‘cạn nhưng trông sâu / sâu nhưng trông cạn / cạn và trông cạn / sâu và trông sâu’, tách biệt rõ với sắc thái bề ngoài/màu sắc của ‘vaṇṇī’ trong an4.105."
+    },
+    {
+      "seg_id": "an4.105:0.3–5.8",
+      "term": "āmo pakkavaṇṇī / pakko āmavaṇṇī",
+      "note": "Chỉnh lỗi lệch đánh số giữa HTMC và Mahāsaṅgīti (HTMC gắn hồ nước vào 4.105 và đẩy trái xoài sang 4.106); dịch đầy đủ Ambasutta ở đúng vị trí 4.105 với khung đối xứng ‘chưa chín nhưng có vẻ chín / chín nhưng có vẻ chưa chín / chưa chín và có vẻ chưa chín / chín và có vẻ chín’."
+    },
+    {
+      "seg_id": "an4.106:0.3, 1.1; an4.107:5.9",
+      "term": "[Dutiyaambasutta] / () / Sattamaṁ",
+      "note": "Bảo toàn tuyệt đối dấu khuyết văn bản ‘()’ tại an4.106:1.1 và tiêu đề trong ngoặc vuông ‘[Kinh Trái Xoài Thứ Hai]’ theo bản Mahāsaṅgīti Bilara, không tự ý bổ sung nội dung. Vì vậy số kết kinh nhảy từ ‘Thứ năm.’ (an4.105:5.8) sang ‘Thứ bảy.’ (an4.107:5.9); tầng xuất bản có thể bổ sung chú thích ngắn ngoài dòng song ngữ nếu hỗ trợ (R1-11)."
+    },
+    {
+      "seg_id": "an4.107:1.3–1.6, 2.6, 3.6, 4.6, 5.6",
+      "term": "gādhaṁ kattā / vasitā / Seyyathāpi sā, bhikkhave, mūsikā",
+      "note": "Phân tích đúng hai danh từ chỉ tác nhân ‘gādhaṁ kattā’ (đào hang) và ‘vasitā’ (ở), khôi phục trọn vẹn 4 mục bị HTMC lược (‘xem như kinh 102’). Chỉnh vị trí đại từ ‘ấy’ (dịch ‘sā’) về sát danh từ ‘con chuột’ ở cả 4 câu ví dụ (2.6, 3.6, 4.6, 5.6) để loại hẳn cách hiểu nhầm thành nơi chốn/tân ngữ (‘không ở ấy’, ‘không đào hang ấy’, ‘cũng không ở ấy’, ‘vừa ở ấy’) (R1-06..R1-08)."
+    },
+    {
+      "seg_id": "an4.107:2.2–5.3",
+      "term": "pariyāpuṇāti / cửu phần giáo pháp / udānaṁ / vedallaṁ",
+      "note": "Giữ nguyên ‘học thuộc lòng Pháp:’ theo đúng 3/3 (100%) tiền lệ chính xác ‘pariyāpuṇāti’ trong TM (27 lượt ‘học thuộc lòng’), dù nghĩa từ nguyên rộng hơn là học kỹ, nắm vững (R1-12). Chuẩn hóa cửu phần giáo pháp khớp TM và an4.102:2.3 (‘Cảm hứng ngữ’ khóa từ điển, ‘Bổn sinh’ chuẩn chính tả ‘sinh’); giữ ‘Phương quảng’ cho ‘vedallaṁ’ theo 4/4 tiền lệ TM (đối chiếu Hán-Việt truyền thống với ‘vaipulya’, khác nghĩa Pāli là kinh vấn đáp) (R1-13)."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an4.103:2.3; an4.104:2.3; an4.105:2.3; an4.107:2.4",
+      "update": "Bỏ chữ ‘cũng’ thừa sau mệnh đề khẳng định (‘Người ấy cũng không như thật rõ biết’ → ‘Người ấy không như thật rõ biết’) bám sát MS không có ‘pi’/‘ca’ và đồng bộ an4.102:2.4 (R1-01..R1-04 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.107:2.6, 3.6, 4.6, 5.6",
+      "update": "Đưa đại từ ‘ấy’ về sát danh từ ‘con chuột’ ở cả 4 câu ví dụ (‘con chuột ấy đào hang, không ở;’ / ‘ở, không đào hang;’ / ‘không đào hang, cũng không ở;’ / ‘vừa đào hang, vừa ở;’), khử mơ hồ nơi chốn/tân ngữ và bỏ dấu hai chấm biên tập (R1-06..R1-08 MODIFIED)."
+    }
+  ]
+}

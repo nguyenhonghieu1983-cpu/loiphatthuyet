@@ -1,0 +1,502 @@
+{
+  "batch_id": "sn4_b04",
+  "phase": "phase4_02",
+  "final_sha256": "bfda2aaacd954bb2c143114e4951b094b7c7024cdca72d9a90664ae37344c83b",
+  "summary": {
+    "total_r1": 18,
+    "accepted": 10,
+    "modified": 6,
+    "rejected": 2,
+    "high": 1,
+    "medium": 4,
+    "low": 13,
+    "gate1_warnings_reviewed": 0,
+    "gate1_warnings_resolved": 0,
+    "gate2_warnings_reviewed": 0,
+    "gate2_warnings_explained": [],
+    "segments_total": 114,
+    "segments_modified": 37,
+    "modified_seg_ids": [
+      "sn4.17:2.5",
+      "sn4.17:3.2",
+      "sn4.17:3.4",
+      "sn4.17:4.2",
+      "sn4.17:4.3",
+      "sn4.17:4.4",
+      "sn4.18:1.4",
+      "sn4.18:2.1",
+      "sn4.18:3.1",
+      "sn4.18:3.2",
+      "sn4.18:3.3",
+      "sn4.18:3.4",
+      "sn4.18:4.2",
+      "sn4.18:4.3",
+      "sn4.18:4.4",
+      "sn4.19:2.4",
+      "sn4.19:3.2",
+      "sn4.19:3.4",
+      "sn4.19:3.6",
+      "sn4.19:3.7",
+      "sn4.19:3.8",
+      "sn4.19:3.10",
+      "sn4.19:4.1",
+      "sn4.19:4.3",
+      "sn4.19:4.4",
+      "sn4.19:5.1",
+      "sn4.19:5.2",
+      "sn4.19:5.4",
+      "sn4.20:1.1",
+      "sn4.20:2.5",
+      "sn4.20:2.6",
+      "sn4.20:3.2",
+      "sn4.20:3.3",
+      "sn4.20:4.1",
+      "sn4.20:4.2",
+      "sn4.20:4.3",
+      "sn4.20:4.4"
+    ],
+    "final_sha256": "bfda2aaacd954bb2c143114e4951b094b7c7024cdca72d9a90664ae37344c83b",
+    "quote_balance": {
+      "double_curly": "26/26 (diff=0, min=0, max=1)",
+      "single_curly": "4/4 (diff=0, min=0, max=1)",
+      "parens": "11/11 (diff=0, min=0, max=1)",
+      "straight_double": 0,
+      "straight_single": 0
+    },
+    "hygiene_check": {
+      "bad_eth_D": 0,
+      "html_tags": 0,
+      "em_dash": 0,
+      "sanh": 0,
+      "nhut": 0,
+      "ty_kheo_wrong": 0,
+      "ai_cliches": 0
+    },
+    "philological_notes_count": 9,
+    "diff_notes_updates_count": 11,
+    "gate2_passed": true,
+    "gate2_hard_errors": 0,
+    "gate2_warnings": 0
+  },
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "seg_id": "sn4.19:5.2",
+      "affected_segs": [
+        "sn4.19:5.2"
+      ],
+      "severity": "HIGH",
+      "category": "grammar_doctrinal",
+      "pali_evidence": "ye vadanti na te ahaṁ;",
+      "issue": "Câu Pāli 'ye vadanti na te ahaṁ;' có đại từ 'te' ở cách chủ/bổ ngữ số nhiều (đối ứng trực tiếp với 'ye', song song cặp 'yaṁ ... taṁ' ở câu 5.1), KHÔNG phải cách sở hữu 'tesaṁ'. Bản dịch 'những ai nói như vậy, Ta chẳng thuộc về họ;' làm sai lệch quan hệ ngữ pháp và sắc thái nghĩa (biến 'Ta không phải là họ / không phải hạng người ấy' thành 'Ta không thuộc quyền sở hữu của họ').",
+      "decision": "MODIFIED",
+      "rationale": "Tiếp thu trọn vẹn chẩn đoán ngữ pháp trọng yếu: ‘te’ là cách chủ/bổ ngữ số nhiều đối ứng ‘ye’ (khác ‘tesaṁ’ sở hữu và tương phản với ‘mayhaṁ’ ở 5.1), nên sửa ‘Ta chẳng thuộc về họ’ → ‘Ta chẳng phải là họ’. Gọt nhẹ ‘như vậy’ → ‘vậy’ để nhịp kệ 9 chữ cân đối với 5.1/5.3/5.4 (8/9/8/8) và tránh lặp sát ‘như vậy:’ ở 5.3.",
+      "before": "những ai nói như vậy, Ta chẳng thuộc về họ;",
+      "after": "những ai nói vậy, Ta chẳng phải là họ;"
+    },
+    {
+      "id": "R1-02",
+      "seg_id": "sn4.20:2.6",
+      "affected_segs": [
+        "sn4.20:2.6"
+      ],
+      "severity": "MEDIUM",
+      "category": "terminology_semantic",
+      "pali_evidence": "himavantaṁ pabbatarājaṁ suvaṇṇaṁ tveva adhimucceyya suvaṇṇañca panassā”ti.",
+      "issue": "Trong ngữ cảnh 'bốn thần túc' (sn4.20:2.5), 'adhimucceyya' chỉ sự định tâm quyết giải / quyết ý bằng năng lực thiền định, không phải 'quyết định' mang sắc thái hành chính thông thường. Đồng thời cụm 'vua các loài núi' (pabbatarājaṁ) dùng từ 'loài' chưa tự nhiên trong tiếng Việt (thường dùng cho sinh vật).",
+      "decision": "ACCEPTED",
+      "rationale": "Đổi ‘quyết định’ → ‘định tâm quyết ý’ để phản ánh đúng năng lực thắng giải thiền định của ‘adhimucceyya’ gắn với ‘bốn thần túc’ (2.5); đổi ‘vua các loài núi’ → ‘vua các ngọn núi’ cho tự nhiên tiếng Việt (giữ liền mạch mở ngoặc kép từ 2.5).",
+      "before": "Và bạch Thế Tôn, nếu muốn, Thế Tôn có thể quyết định rằng Tuyết Sơn, vua các loài núi, là vàng, thì núi ấy sẽ trở thành vàng.”",
+      "after": "Và bạch Thế Tôn, nếu muốn, Thế Tôn có thể định tâm quyết ý rằng Tuyết Sơn, vua các ngọn núi, là vàng, thì núi ấy sẽ trở thành vàng.”"
+    },
+    {
+      "id": "R1-03",
+      "seg_id": "sn4.18:4.2",
+      "affected_segs": [
+        "sn4.18:4.2"
+      ],
+      "severity": "MEDIUM",
+      "category": "lexical_precision",
+      "pali_evidence": "yesaṁ no natthi kiñcanaṁ;",
+      "issue": "Cụm 'yesaṁ no natthi kiñcanaṁ;' dịch là 'Không gì gọi của ta;' làm hẹp nghĩa gốc của 'kiñcanaṁ' (chướng ngại, chút vướng bận/chấp giữ, sở hữu như tham sân si; khác với 'mama' = của ta), đồng thời chuyển ngôi số nhiều 'yesaṁ no' (nối tiếp 'chúng ta' ở 4.1) sang dạng nghe như số ít 'của ta'.",
+      "decision": "ACCEPTED",
+      "rationale": "Sửa ‘Không gì gọi của ta;’ → ‘chẳng có chút vướng bận;’ (viết thường đầu dòng theo quy chuẩn câu R1-04), khôi phục đúng phạm trù nghĩa rộng của ‘kiñcanaṁ’ (chướng ngại, vướng bận, chấp giữ) và giữ mạch số nhiều ‘chúng ta’ (4.1) của song bản Dhp 200.",
+      "before": "Không gì gọi của ta;",
+      "after": "chẳng có chút vướng bận;"
+    },
+    {
+      "id": "R1-04",
+      "seg_id": "sn4.17:4.1",
+      "affected_segs": [
+        "sn4.17:4.2",
+        "sn4.17:4.3",
+        "sn4.17:4.4",
+        "sn4.18:3.2",
+        "sn4.18:3.3",
+        "sn4.18:4.2",
+        "sn4.18:4.3",
+        "sn4.18:4.4"
+      ],
+      "severity": "MEDIUM",
+      "category": "formatting_consistency",
+      "pali_evidence": "sn4.17:3.1–4.4, sn4.18:3.1–4.4, sn4.19:4.1–5.4, sn4.20:3.1–4.4",
+      "issue": "Quy tắc viết hoa đầu dòng [KỆ] thiếu nhất quán trong toàn lô và ngay trong cùng một bài kệ: sn4.17:3.1–3.4 viết kiểu câu ('“Các'/'các'/'đây'/'nơi') nhưng sn4.17:4.1–4.4 đột ngột chuyển sang viết hoa từng dòng ('Vượt'/'Chánh'/'Vượt'/'Chói') giữa câu; sn4.18:3.1–3.4 lẫn lộn ('“Ma'/'Xúc'/'Ngươi'/'‘ác') còn 4.1–4.4 viết hoa từng dòng; sn4.19:4–5 và sn4.20:3–4 lại viết kiểu câu.",
+      "decision": "ACCEPTED",
+      "rationale": "Thống nhất 100% quy tắc viết hoa đầu dòng [KỆ] theo kiểu câu (chỉ viết hoa đầu câu/sau dấu chấm, hỏi, cảm thán hoặc mở ngoặc kép đầu lời thoại), đồng bộ tuyệt đối với sn4_b01_final và sn4_b03_final. Giữ viết hoa tên kinh trong kệ tóm tắt uddāna sn4.20:6.1–6.4.",
+      "before": "sn4.17:4.2–4.4: Chánh/Vượt/Chói | sn4.18:3.2–3.3: Xúc/Ngươi | sn4.18:4.2–4.4: Không/Sẽ/Như",
+      "after": "sn4.17:4.2–4.4: đệ/vượt/chói | sn4.18:3.2–3.3: xúc/ngươi | sn4.18:4.2–4.4: chẳng/sẽ/như"
+    },
+    {
+      "id": "R1-05",
+      "seg_id": "sn4.17:3.2",
+      "affected_segs": [
+        "sn4.17:3.2",
+        "sn4.17:3.4",
+        "sn4.17:4.2",
+        "sn4.17:4.3",
+        "sn4.18:3.1",
+        "sn4.18:3.4",
+        "sn4.19:4.1",
+        "sn4.19:4.3",
+        "sn4.19:4.4",
+        "sn4.19:5.1",
+        "sn4.19:5.4",
+        "sn4.20:3.3",
+        "sn4.20:4.1",
+        "sn4.20:4.2",
+        "sn4.20:4.3",
+        "sn4.20:4.4"
+      ],
+      "severity": "MEDIUM",
+      "category": "poetic_quality",
+      "pali_evidence": "śloka (sn4.17–4.19, 4.20:3) & triṣṭubh (sn4.20:4)",
+      "issue": "Nhịp thơ và cú pháp các bài [KỆ] trong lô không đồng đều: sn4.17:3.1–3.4 có 5/7/7/8 chữ ('các xúc và các pháp hết thảy;' đặt 'hết thảy' cuối câu gượng); sn4.17:4.1–4.4 có 5/5/6/5 chữ ('Chánh niệm, đệ tử Phật;' đảo ngữ cụt, còn 'lãnh vực Ma vương' phá nhịp 5 chữ và dùng biến thể 'lãnh vực' thay vì 'lĩnh vực' phổ thông hơn); sn4.18:3 là 7/6/6/9 còn sn4.18:4 là 5/5/6/6; sn4.19:4–5 (8–13 chữ) và sn4.20:4 (11–13 chữ) ngả hẳn sang văn xuôi.",
+      "decision": "MODIFIED",
+      "rationale": "Tiếp thu gọt nhịp và trật tự từ trên toàn lô, giữ vững nghĩa gốc từng từ Pāli: sn4.17:3 (5/5/7/7) và 4 (5/5/5/5, dùng ‘cõi Ma vương’ cho ‘Māradheyyaṁ’, bỏ ‘lãnh vực’); sn4.18:3 (6/6/6/7, giữ ‘đã’ cho aorist ‘pasavi’) và 4 (5/5/6/6); sn4.19:4 (8/8/8/8, đổi ‘tâm’ → ‘ý’ đồng bộ ‘mano’) và 5 (8/9/8/8); sn4.20:3 (5/5/7/6) và 4 (8/8/8/8, gọn nhịp trang nghiêm mà vẫn giữ độ đầy của thể thơ triṣṭubh 11 âm tiết gốc).",
+      "before": "sn4.17:3 (5/7/7/8), 4 (5/5/6/5) | sn4.18:3 (7/6/6/9), 4 (5/5/6/6) | sn4.19:4 (10/8/9/10), 5 (8/10/8/13) | sn4.20:3 (5/6/9/6), 4 (13/11/11/11)",
+      "after": "sn4.17:3 (5/5/7/7), 4 (5/5/5/5) | sn4.18:3 (6/6/6/7), 4 (5/5/6/6) | sn4.19:4 (8/8/8/8), 5 (8/9/8/8) | sn4.20:3 (5/5/7/6), 4 (8/8/8/8)"
+    },
+    {
+      "id": "R1-06",
+      "seg_id": "sn4.17:2.2",
+      "affected_segs": [
+        "sn4.17:2.2"
+      ],
+      "severity": "LOW",
+      "category": "ms_variant",
+      "pali_evidence": "sandasseti samādapeti samuttejeti sappahaṁseti.",
+      "issue": "Nguyên bản Mahāsaṅgīti ở sn4.17:2.2 chép dị dạng chính tả 'sappahaṁseti' (đồng hóa âm) thay vì 'sampahaṁseti' như ở sn4.17:1.2 và sn4.19:1.2. Bản dịch T1 đã giữ thống nhất 'làm cho hoan hỷ' là chuẩn xác.",
+      "decision": "ACCEPTED",
+      "rationale": "Giữ nguyên bản dịch thống nhất ‘làm cho hoan hỷ’ như sn4.17:1.2 và sn4.19:1.2; bổ sung ghi chú dị bản đồng hóa âm MS ‘sappahaṁseti / sampahaṁseti’ vào philological_notes.",
+      "before": "“Sa-môn Gotama này đang giảng giải, khích lệ, làm cho phấn khởi và làm cho hoan hỷ các Tỷ-kheo bằng bài Pháp thoại liên quan đến sáu xúc xứ.",
+      "after": "“Sa-môn Gotama này đang giảng giải, khích lệ, làm cho phấn khởi và làm cho hoan hỷ các Tỷ-kheo bằng bài Pháp thoại liên quan đến sáu xúc xứ."
+    },
+    {
+      "id": "R1-07",
+      "seg_id": "sn4.19:2.10",
+      "affected_segs": [
+        "sn4.19:2.10",
+        "sn4.19:2.11",
+        "sn4.19:2.12"
+      ],
+      "severity": "LOW",
+      "category": "ms_variant",
+      "pali_evidence": "mameva, samaṇa, ghānaṁ, mama gandhā; ... jivhā ... kāyo ...",
+      "issue": "Trong Mahāsaṅgīti Bilara, ba phân đoạn sn4.19:2.10, 2.11, 2.12 lược bỏ mệnh đề thứ ba ('mama [ghāna/jivhā/kāya]samphassaviññāṇāyatanaṁ') mà không ghi '…pe…', trong khi 2.7, 2.13 và 3.3–3.8 có đầy đủ. Bản dịch T1 đã khôi phục đầy đủ song song cả sáu căn: chuẩn về nghĩa, nhưng nên ghi chú minh bạch đối chiếu bản MS.",
+      "decision": "ACCEPTED",
+      "rationale": "Giữ nguyên phần khôi phục đối xứng đủ 3 mệnh đề trên cả 6 căn (mắt–tai–mũi–lưỡi–thân–ý); ghi chú minh bạch việc MS Bilara lược ẩn mệnh đề thứ ba không kèm ‘…pe…’ tại sn4.19:2.10–2.12 trong philological_notes.",
+      "before": "này Sa-môn, mũi chính là của ta, hương là của ta, thức xứ do mũi xúc chạm là của ta;",
+      "after": "này Sa-môn, mũi chính là của ta, hương là của ta, thức xứ do mũi xúc chạm là của ta;"
+    },
+    {
+      "id": "R1-08",
+      "seg_id": "sn4.17:2.4",
+      "affected_segs": [
+        "sn4.17:2.4",
+        "sn4.17:2.9",
+        "sn4.19:2.3"
+      ],
+      "severity": "LOW",
+      "category": "contextual_addition",
+      "pali_evidence": "vicakkhukammāyā”ti. / tumhākaṁ vicakkhukammāya āgato”ti.",
+      "issue": "Trong 'vicakkhukammāyā”ti', nguyên văn Pāli không ghi tân ngữ 'các vị Tỷ-kheo ấy' (cùng hiện tượng ở sn4.19:2.3, dù sn4.17:2.9 có 'tumhākaṁ' xác nhận đối tượng là các Tỷ-kheo). Ngoài ra, thành ngữ 'làm mờ mắt' tiếng Việt dễ gợi sắc thái phụ 'mê muội vì lợi lộc', trong khi 'vicakkhukamma' nghĩa gốc là làm mù/mất sáng suốt/che mắt.",
+      "decision": "REJECTED",
+      "rationale": "Giữ nhất quán quán ngữ ‘làm mờ mắt’ trên toàn Phẩm Thứ Hai (Dutiyavagga), nối mạch sn4_b03 R1-12 (sn4.12:2.3, 4.14:2.3, 4.16:2.4, 4.16:3.7) với sn4.17:2.4, 2.9 và sn4.19:2.3. Tân ngữ ‘các vị Tỷ-kheo ấy’ đã được ‘te ca bhikkhū’ (4.17:2.3, 4.19:2.2) và ‘tumhākaṁ’ (4.17:2.9) xác nhận trực tiếp; ghi chú sắc thái gốc rộng của ‘vicakkhukamma’ trong philological_notes.",
+      "before": "Vậy ta hãy đi đến chỗ Sa-môn Gotama để làm mờ mắt các vị Tỷ-kheo ấy.”",
+      "after": "Vậy ta hãy đi đến chỗ Sa-môn Gotama để làm mờ mắt các vị Tỷ-kheo ấy.”"
+    },
+    {
+      "id": "R1-09",
+      "seg_id": "sn4.17:2.5",
+      "affected_segs": [
+        "sn4.17:2.5"
+      ],
+      "severity": "LOW",
+      "category": "register_style",
+      "pali_evidence": "upasaṅkamitvā bhagavato avidūre mahantaṁ bhayabheravaṁ saddamakāsi,",
+      "issue": "Trong lời trần thuật, dùng đại từ 'hắn' chỉ Ma vương Ác ma ('hắn tạo ra một tiếng động lớn...') hơi mang sắc thái khẩu ngữ so với văn phong trang nghiêm, chuẩn mực của Hiến pháp v1.1.0-LOCKED.",
+      "decision": "MODIFIED",
+      "rationale": "Bỏ đại từ khẩu ngữ ‘hắn’ thay bằng ‘Ác ma’ cho trang nghiêm; giữ ‘ở không xa Thế Tôn’ thay vì đề xuất ‘đứng không xa’ vì Pāli ‘bhagavato avidūre’ không có động từ ‘ṭhitvā’ (đứng).",
+      "before": "Rồi Ma vương Ác ma đi đến chỗ Thế Tôn; sau khi đến, ở không xa Thế Tôn, hắn tạo ra một tiếng động lớn, kinh khiếp, rùng rợn, đến nỗi tưởng chừng như mặt đất bị nứt vỡ. Rồi một vị Tỷ-kheo nói với một vị Tỷ-kheo khác:",
+      "after": "Rồi Ma vương Ác ma đi đến chỗ Thế Tôn; sau khi đến, ở không xa Thế Tôn, Ác ma tạo ra một tiếng động lớn, kinh khiếp, rùng rợn, đến nỗi tưởng chừng như mặt đất bị nứt vỡ. Rồi một vị Tỷ-kheo nói với một vị Tỷ-kheo khác:"
+    },
+    {
+      "id": "R1-10",
+      "seg_id": "sn4.17:1.3",
+      "affected_segs": [
+        "sn4.17:1.3",
+        "sn4.17:2.3",
+        "sn4.19:1.3",
+        "sn4.19:2.2"
+      ],
+      "severity": "LOW",
+      "category": "lexical_precision",
+      "pali_evidence": "manasi katvā sabbacetasā samannāharitvā",
+      "issue": "Cụm 'sabbacetasā samannāharitvā' dịch là 'tập trung trọn vẹn tâm tư' (lặp lại ở sn4.17:2.3 và sn4.19:1.3); từ 'tâm tư' thiên về nỗi niềm, tình cảm riêng tư, hơi lệch nhẹ so với 'cetas' (tâm/tâm ý).",
+      "decision": "REJECTED",
+      "rationale": "Không đổi ngược ‘tâm tư’ về ‘tâm ý’ để tránh hồi quy lỗi lặp ‘chuyên tâm tác ý, tập trung trọn vẹn tâm ý’ đã được xử lý ở sn4_b03 R1-19 (ACCEPTED trên sn4.16:1.3, 2.3). Giữ thống nhất toàn câu công thức chuẩn xuyên suốt sn4.16, 4.17 và 4.19.",
+      "before": "Và các vị Tỷ-kheo ấy hết lòng chú trọng, chuyên tâm tác ý, tập trung trọn vẹn tâm tư, lắng tai nghe Pháp.",
+      "after": "Và các vị Tỷ-kheo ấy hết lòng chú trọng, chuyên tâm tác ý, tập trung trọn vẹn tâm tư, lắng tai nghe Pháp."
+    },
+    {
+      "id": "R1-11",
+      "seg_id": "sn4.18:1.4",
+      "affected_segs": [
+        "sn4.18:1.4"
+      ],
+      "severity": "LOW",
+      "category": "naturalness",
+      "pali_evidence": "mārena pāpimatā anvāviṭṭhā bhavanti:",
+      "issue": "Từ 'anvāviṭṭhā' dịch là 'bị Ma vương Ác ma xâm nhập:' mang sắc thái hơi hiện đại/kỹ thuật (như xâm nhập trái phép) khi nói về thế lực phi nhân tác động vào tâm trí người.",
+      "decision": "ACCEPTED",
+      "rationale": "Đổi ‘xâm nhập:’ (hơi hiện đại/kỹ thuật) → ‘ám nhập:’ sát nghĩa ‘anvāviṭṭha’ (bị phi nhân nhập vào) và tự nhiên trước lời dẫn thoại.",
+      "before": "Lúc bấy giờ, các Bà-la-môn và gia chủ ở Pañcasālā bị Ma vương Ác ma xâm nhập:",
+      "after": "Lúc bấy giờ, các Bà-la-môn và gia chủ ở Pañcasālā bị Ma vương Ác ma ám nhập:"
+    },
+    {
+      "id": "R1-12",
+      "seg_id": "sn4.18:2.1",
+      "affected_segs": [
+        "sn4.18:2.1"
+      ],
+      "severity": "LOW",
+      "category": "naturalness_tense",
+      "pali_evidence": "yathādhotena pattena ... pāvisi tathādhotena pattena paṭikkami.",
+      "issue": "Cấu trúc 'với bình bát được rửa sạch như thế nào, Ngài đã quay trở về với bình bát còn nguyên rửa sạch như thế ấy.' hơi nặng nề ở cụm 'còn nguyên rửa sạch', và thêm 'đã' ở thì quá khứ kể chuyện ('paṭikkami') không đồng bộ với 'đi vào' ('pāvisi') trước đó.",
+      "decision": "MODIFIED",
+      "rationale": "Tiếp thu làm mượt cấu trúc và bỏ ‘đã’ lệch thì kể chuyện; giữ ‘rửa sạch’ (thay ‘sạch sẽ’) ở vế đầu để bảo toàn nghĩa quá khứ phân từ ‘dhota’ (đã rửa), vế sau ‘vẫn sạch nguyên như thế ấy’.",
+      "before": "Rồi Thế Tôn đi vào làng Bà-la-môn Pañcasālā để khất thực với bình bát được rửa sạch như thế nào, Ngài đã quay trở về với bình bát còn nguyên rửa sạch như thế ấy.",
+      "after": "Rồi Thế Tôn khi đi vào làng Bà-la-môn Pañcasālā để khất thực bình bát rửa sạch như thế nào, lúc quay trở về bình bát vẫn sạch nguyên như thế ấy."
+    },
+    {
+      "id": "R1-13",
+      "seg_id": "sn4.19:2.4",
+      "affected_segs": [
+        "sn4.19:2.4"
+      ],
+      "severity": "LOW",
+      "category": "lexical_precision",
+      "pali_evidence": "sāṇasāṭinivattho kaddamamakkhitehi pādehi",
+      "issue": "Cụm 'sāṇasāṭinivattho' dịch 'mặc áo vải gai' hơi hẹp vì 'sāṭi' là tấm vải/y phục (không chỉ riêng áo); 'kaddamamakkhitehi pādehi' dịch 'đôi chân lấm bùn nhơ' thêm chữ 'nhơ' không có trực tiếp trong 'kaddama' (bùn).",
+      "decision": "MODIFIED",
+      "rationale": "Tiếp thu mở rộng ‘áo’ → ‘y phục’ (sāṭi) và lược ‘nhơ’ (không có trong ‘kaddama’); bỏ thêm tính từ ‘thô’ trong gợi ý của R1 vì nguyên văn ‘sāṇasāṭi’ không ghi trực tiếp từ ‘thô’.",
+      "before": "Rồi Ma vương Ác ma hóa hiện hình dáng một người nông phu, vác một cái cày lớn trên vai, tay cầm cây gậy dài thúc bò, đầu tóc rối bù, mặc áo vải gai, đôi chân lấm bùn nhơ, đi đến chỗ Thế Tôn; sau khi đến, liền nói với Thế Tôn:",
+      "after": "Rồi Ma vương Ác ma hóa hiện hình dáng một người nông phu, vác một cái cày lớn trên vai, tay cầm cây gậy dài thúc bò, đầu tóc rối bù, mặc y phục vải gai, đôi chân lấm bùn, đi đến chỗ Thế Tôn; sau khi đến, liền nói với Thế Tôn:"
+    },
+    {
+      "id": "R1-14",
+      "seg_id": "sn4.19:3.2",
+      "affected_segs": [
+        "sn4.19:3.2",
+        "sn4.19:3.4",
+        "sn4.19:3.6",
+        "sn4.19:3.7",
+        "sn4.19:3.8",
+        "sn4.19:3.10"
+      ],
+      "severity": "LOW",
+      "category": "lexical_precision",
+      "pali_evidence": "agati tava tattha, pāpima.",
+      "issue": "Cụm 'agati tava tattha, pāpima' dịch 'thì chỗ ấy không có hành xứ của ngươi, này Ác ma.' (lặp ở 3.4, 3.6, 3.7, 3.8, 3.10). Dù kế thừa lối dịch quen thuộc của cố HT. Thích Minh Châu, 'hành xứ' tương ứng sát hơn với 'gocara', còn 'agati' nghĩa gốc là không có lối vào / không có đường đi tới.",
+      "decision": "ACCEPTED",
+      "rationale": "Chỉnh cả 6 vị trí thành ‘thì chỗ ấy ngươi không có lối vào, này Ác ma.’ để bám sát từ nguyên ‘a-gati’ (√gam, đối ứng trực tiếp ‘gantvā’ ở 2.8 và 2.14), tránh lẫn với ‘gocara’ (hành xứ); ghi chú lối dịch truyền thống HTMC trong philological_notes.",
+      "before": "Và này Ác ma, chỗ nào không có mắt, không có sắc, không có thức xứ do mắt xúc chạm, thì chỗ ấy không có hành xứ của ngươi, này Ác ma.",
+      "after": "Và này Ác ma, chỗ nào không có mắt, không có sắc, không có thức xứ do mắt xúc chạm, thì chỗ ấy ngươi không có lối vào, này Ác ma."
+    },
+    {
+      "id": "R1-15",
+      "seg_id": "sn4.20:1.1",
+      "affected_segs": [
+        "sn4.20:1.1"
+      ],
+      "severity": "LOW",
+      "category": "redundancy",
+      "pali_evidence": "himavantapadese araññakuṭikāyaṁ.",
+      "issue": "Cụm 'vùng núi Tuyết Sơn (Himavanta)' lặp nhẹ nghĩa giữa 'núi' và 'Sơn'.",
+      "decision": "ACCEPTED",
+      "rationale": "Lược từ lặp ‘núi’ trước ‘Tuyết Sơn’ → ‘vùng Tuyết Sơn (Himavanta).’.",
+      "before": "Một thời, Thế Tôn trú tại xứ Kiều-tát-la, trong một am thất nhỏ nơi rừng thuộc vùng núi Tuyết Sơn (Himavanta).",
+      "after": "Một thời, Thế Tôn trú tại xứ Kiều-tát-la, trong một am thất nhỏ nơi rừng thuộc vùng Tuyết Sơn (Himavanta)."
+    },
+    {
+      "id": "R1-16",
+      "seg_id": "sn4.20:2.5",
+      "affected_segs": [
+        "sn4.20:2.5"
+      ],
+      "severity": "LOW",
+      "category": "lexical_precision",
+      "pali_evidence": "anuṭṭhitā paricitā susamāraddhā.",
+      "issue": "Từ 'susamāraddhā' dịch là 'khéo áp dụng trọn vẹn' nghe hơi hiện đại/hành chính và lệch nhẹ nghĩa gốc 'su-sam-ā-raddha' (khéo khởi sự, khéo tinh cần, khéo thực hành trọn vẹn).",
+      "decision": "ACCEPTED",
+      "rationale": "Đổi ‘khéo áp dụng trọn vẹn’ (hành chính) → ‘khéo thực hiện trọn vẹn’ (phương án của R1), sát nghĩa từ điển ‘susamāraddha’ (thoroughly undertaken) và không lặp từ ‘thực hành’ ở mệnh đề trước.",
+      "before": "“Bạch Thế Tôn, bốn thần túc đã được Thế Tôn tu tập, làm cho sung mãn, làm thành cỗ xe, làm thành nền tảng, kiên trì thực hành, tích tập thuần thục và khéo áp dụng trọn vẹn.",
+      "after": "“Bạch Thế Tôn, bốn thần túc đã được Thế Tôn tu tập, làm cho sung mãn, làm thành cỗ xe, làm thành nền tảng, kiên trì thực hành, tích tập thuần thục và khéo thực hiện trọn vẹn."
+    },
+    {
+      "id": "R1-17",
+      "seg_id": "sn4.20:3.2",
+      "affected_segs": [
+        "sn4.20:3.2"
+      ],
+      "severity": "LOW",
+      "category": "redundancy",
+      "pali_evidence": "jātarūpassa kevalo;",
+      "issue": "Cụm 'toàn bằng vàng ròng nguyên chất' (jātarūpassa kevalo) hơi chồng từ đồng nghĩa giữa 'ròng' và 'nguyên chất' (lưu ý thêm dạng số một cách chủ 'kevalo' trong MS đi song hành 'pabbatassa jātarūpassa' thường hiểu là trọn vẹn cả ngọn núi vàng).",
+      "decision": "MODIFIED",
+      "rationale": "Khử chồng từ ‘ròng nguyên chất’ và phản ánh nghĩa ‘kevalo’ (trọn vẹn cả ngọn núi); dùng ‘trọn vẹn là vàng ròng,’ thay ‘bằng vàng ròng’ để tránh lặp cụm ‘bằng vàng’ ngay sau 3.1.",
+      "before": "toàn bằng vàng ròng nguyên chất,",
+      "after": "trọn vẹn là vàng ròng,"
+    },
+    {
+      "id": "R1-18",
+      "seg_id": "sn4.20:4.4",
+      "affected_segs": [
+        "sn4.20:4.4"
+      ],
+      "severity": "LOW",
+      "category": "register_style",
+      "pali_evidence": "Tasseva jantu vinayāya sikkhe”ti.",
+      "issue": "Từ 'sikkhe' dịch là 'hãy học tập' trong câu kệ nghe hơi hiện đại/học đường so với giọng kệ Nikāya trang nghiêm.",
+      "decision": "ACCEPTED",
+      "rationale": "Đổi ‘hãy học tập’ (giọng học đường hiện đại) → ‘hãy tu học để loại trừ.’ đúng sắc thái tu tập Nikāya và gọn nhịp 8 chữ của khổ kệ 4.1–4.4.",
+      "before": "con người ấy hãy học tập để loại trừ chính nó.”",
+      "after": "người ấy hãy tu học để loại trừ.”"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "sn4.17:0.2–0.3, 1.3, 2.2–2.5, 2.9, 5.1",
+      "topic": "Dị bản MS sappahaṁseti, nhất quán Phẩm 2 (làm mờ mắt, tâm tư) và văn phong Ác ma",
+      "note": "Thống nhất ‘2. Phẩm Thứ Hai (Dutiyavagga)’ và ‘Kinh Sáu Xúc Xứ (Chaphassāyatanasutta)’. Tại 2.2, nguyên bản MS ghi dị dạng đồng hóa âm ‘sappahaṁseti’ (= sampahaṁseti ở 1.2 và sn4.19:1.2), giữ nguyên ‘làm cho hoan hỷ’ (R1-06). Duy trì ‘làm mờ mắt’ (4.17:2.4, 2.9; 4.19:2.3) khớp sn4_b03 R1-12 (lưu ý ‘vicakkhukamma’ mang nghĩa rộng là làm rối loạn/mất sáng suốt và tân ngữ ‘các vị Tỷ-kheo ấy’ xác nhận từ ‘te ca bhikkhū’ và ‘tumhākaṁ’, R1-08 REJECTED). Giữ ‘tâm tư’ (4.17:1.3, 2.3; 4.19:1.3, 2.2) tránh lặp sát ‘tác ý’ theo sn4_b03 R1-19 (R1-10 REJECTED). Tại 2.5, thay ‘hắn’ → ‘Ác ma’ và giữ ‘ở không xa Thế Tôn’ (không thêm ‘đứng’, R1-09)."
+    },
+    {
+      "seg_id": "sn4.17:3.1–4.4, sn4.18:3.1–4.4, sn4.19:4.1–5.4, sn4.20:3.1–4.4",
+      "topic": "Chuẩn hóa viết hoa kiểu câu và cân bằng thể thơ śloka / triṣṭubh",
+      "note": "Đồng bộ 100% viết hoa kiểu câu cho mọi dòng [KỆ] trong lô khớp sn4_b01 và sn4_b03 (R1-04). Gọt nhịp tránh gượng đảo ngữ/câu văn xuôi: sn4.17:3 (5/5/7/7) & 4 (5/5/5/5, ‘Māradheyyaṁ’ → ‘cõi Ma vương’, bỏ ‘lãnh vực’); sn4.18:3 (6/6/6/7) & 4 (5/5/6/6); sn4.19:4 (8/8/8/8, ‘mano’ → ‘ý’ đồng bộ văn xuôi) & 5 (8/9/8/8); sn4.20:3 (5/5/7/6) & 4 (8/8/8/8, ghi nhận nguyên bản đổi từ śloka 8 âm sang triṣṭubh 11 âm tiết ở sn4.20:4.1–4.4)."
+    },
+    {
+      "seg_id": "sn4.18:0.3, 1.2, 1.4, 2.1, 2.3–2.6",
+      "topic": "Khử ETH ‘Ð’, anvāviṭṭhā, cặp yathādhota/tathādhota và chuyển đổi đại từ",
+      "note": "Chuẩn hóa tên kinh ‘Kinh Khất Thực (Piṇḍasutta)’, giữ chính xác giống cái ‘kumārikānaṁ’ (các thiếu nữ). Chỉnh ‘anvāviṭṭhā’ từ ‘xâm nhập’ sang ‘ám nhập’ (R1-11). Tại 2.1, khử cụm nặng ‘còn nguyên rửa sạch’ và thì lệch ‘đã’ → ‘bình bát rửa sạch như thế nào, lúc quay trở về bình bát vẫn sạch nguyên như thế ấy’ (giữ sắc thái ‘dhota’, R1-12). Bảo toàn sự chuyển giọng xưng hô của Ác ma từ ‘tvaṁ, samaṇa’ (‘ông’, 2.3) sang giả cung kính ‘bhante, bhagavā’ (‘bạch Thế Tôn’, 2.5–2.6)."
+    },
+    {
+      "seg_id": "sn4.18:3.4, 4.1–4.4",
+      "topic": "Đại từ ‘me’, phạm trù nghĩa kiñcanaṁ (song bản Dhp 200) và cõi Quang Âm",
+      "note": "Giữ đúng đại từ ‘me’ ở 3.4 (‘ác nghiệp ta không trổ quả’ chăng?, sửa hiểu nhầm ‘hại Ta’ trong HTMC). Tại 4.2, sửa ‘Không gì gọi của ta’ → ‘chẳng có chút vướng bận;’ (R1-03): ‘kiñcanaṁ’ chỉ chướng ngại, chấp giữ, tham-sân-si (hẹp hơn nếu dịch sở hữu ‘của ta’) và ‘yesaṁ no’ giữ ngôi số nhiều nối tiếp ‘chúng ta sống’ (4.1). Loại bỏ dòng lặp/thêm giải nghĩa ở HTMC tại 4.4 và khóa ‘cõi Quang Âm’ cho ‘ābhassarā’."
+    },
+    {
+      "seg_id": "sn4.19:2.4, 2.9–2.12",
+      "topic": "Chi tiết trang phục người nông phu và lược ẩn MS ở các căn giữa",
+      "note": "Chỉnh ‘sāṇasāṭinivattho kaddamamakkhitehi pādehi’ → ‘mặc y phục vải gai, đôi chân lấm bùn’ (mở rộng ‘áo’ → ‘y phục’, bỏ ‘nhơ’ và không thêm ‘thô’, R1-13); bảo toàn tính từ ‘dīgha’ (dài) và số nhiều ‘balībadde’. Ghi nhận trong MS Bilara, ba phân đoạn sn4.19:2.10–2.12 (mũi, lưỡi, thân) lược ẩn mệnh đề thứ ba ‘mama [...]-samphassaviññāṇāyatanaṁ’ mà không chèn ‘…pe…’; T2 giữ trọn phần khôi phục đối xứng đủ 6 căn theo 2.7, 2.13 và 3.3–3.8 (R1-07)."
+    },
+    {
+      "seg_id": "sn4.19:3.2, 3.4, 3.6–3.8, 3.10",
+      "topic": "Từ nguyên agati (√gam) đối ứng gantvā và phân biệt với gocara",
+      "note": "Thay cụm truyền thống HTMC ‘không có hành xứ của ngươi’ bằng ‘ngươi không có lối vào’ trên cả 6 phân đoạn (R1-14). ‘Agati’ (a- + gati, ngữ căn √gam) nghĩa gốc là không có đường đi tới/lối vào, đối ứng trực tiếp với lời thách thức ‘kuhiṁ me, samaṇa, gantvā mokkhasi?’ (ông đi đâu mà thoát khỏi ta?) ở 2.8 và 2.14, khác với ‘gocara’ (hành xứ/phạm vi lui tới). Đồng thời bảo toàn phần khai triển ‘…pe…’ ở 3.7–3.8 và bỏ lặp ‘này Ác ma’ ở 3.10."
+    },
+    {
+      "seg_id": "sn4.19:5.1–5.4",
+      "topic": "Hiệu đính trọng yếu ‘ye vadanti na te ahaṁ;’ (R1-01 HIGH) và thức mệnh lệnh jānāhi",
+      "note": "Trong cặp song song ‘yaṁ vadanti na taṁ mayhaṁ / ye vadanti na te ahaṁ’, câu 5.1 dùng sở hữu cách ‘mayhaṁ’ (của Ta), còn câu 5.2 dùng chủ/bổ ngữ số nhiều ‘te’ đối ứng ‘ye’ (không phải sở hữu ‘tesaṁ’). Bản T1 dịch ‘Ta chẳng thuộc về họ’ làm lệch quan hệ ngữ pháp; T2 sửa thành ‘những ai nói vậy, Ta chẳng phải là họ;’ (đối chiếu Sujato ‘I’m not someone who speaks like that’, Bodhi ‘I am not one of those who speak’). Khẳng định lại thức mệnh lệnh ‘jānāhi’ (‘hãy biết’, không phải câu hỏi như HTMC) và gọt 5.4 thành ‘ngay đường Ta đi, ngươi cũng chẳng thấy.’."
+    },
+    {
+      "seg_id": "sn4.20:1.1, 1.3, 2.1, 2.4–2.6",
+      "topic": "Địa danh Tuyết Sơn, khóa bốn thần túc, susamāraddhā và nghĩa thiền định của adhimucceyya",
+      "note": "Khử lặp nghĩa ‘núi Tuyết Sơn’ → ‘vùng Tuyết Sơn (Himavanta)’ (R1-15). Tránh bẫy lemmatizer ‘ajinaṁ’ (a-jinaṁ = không chinh phục), ‘kāretu’ (mệnh lệnh) và sandhi ‘panassā’ (= pana + assa); phục hồi câu lặp bị trống ở EN Sujato (2.4) và cụm ‘cetasā’ (2.1). Giữ ‘bốn thần túc’ đồng bộ DN 33/MN 77; đổi ‘susamāraddhā’ → ‘khéo thực hiện trọn vẹn’ (R1-16); chỉnh ‘adhimucceyya’ → ‘định tâm quyết ý’ và ‘pabbatarājaṁ’ → ‘vua các ngọn núi’ (R1-02)."
+    },
+    {
+      "seg_id": "sn4.20:3.2, 4.3–4.4, 5.2, 6.0–6.4",
+      "topic": "Tautology vàng ròng, chính tả sinh y, tu học (sikkhe) và phục hồi Tassuddānaṁ",
+      "note": "Sửa ‘toàn bằng vàng ròng nguyên chất’ → ‘trọn vẹn là vàng ròng’ khử chồng nghĩa và giữ ‘kevalo’ (R1-17). Khóa chính tả toàn dân ‘sinh y’ (thay ‘sanh y’ ở HTMC) và nâng ‘học tập’ → ‘tu học’ cho ‘sikkhe’ (R1-18). Bảo toàn trọn vẹn dòng kết Phẩm 2 và 5 dòng kệ tóm tắt Tassuddānaṁ bị bỏ trống ở cả HTMC lẫn EN Sujato; tên 10 kinh khớp 100% với tiêu đề sn4_b03_final (SN 4.11–4.16) và sn4_b04_final (SN 4.17–4.20)."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "sn4.17:2.5",
+      "t1_rendering": "sau khi đến, ở không xa Thế Tôn, hắn tạo ra một tiếng động lớn...",
+      "final_rendering": "sau khi đến, ở không xa Thế Tôn, Ác ma tạo ra một tiếng động lớn...",
+      "reason": "R1-09 (MODIFIED): thay đại từ khẩu ngữ ‘hắn’ bằng ‘Ác ma’, giữ ‘ở không xa’ (không thêm ‘đứng’)."
+    },
+    {
+      "seg_id": "sn4.17:3.2, 3.4 & 4.2–4.4",
+      "t1_rendering": "các xúc và các pháp hết thảy / Chánh niệm, đệ tử Phật; / Vượt khỏi lãnh vực Ma vương, / Chói sáng...",
+      "final_rendering": "hết thảy xúc và pháp / đệ tử Phật chánh niệm; / vượt khỏi cõi Ma vương, / chói sáng...",
+      "reason": "R1-04 (ACCEPTED) + R1-05 (MODIFIED): thống nhất viết hoa kiểu câu và cân nhịp 5/5/7/7, 5/5/5/5."
+    },
+    {
+      "seg_id": "sn4.18:1.4",
+      "t1_rendering": "bị Ma vương Ác ma xâm nhập:",
+      "final_rendering": "bị Ma vương Ác ma ám nhập:",
+      "reason": "R1-11 (ACCEPTED): tránh sắc thái kỹ thuật của ‘xâm nhập’ cho ‘anvāviṭṭhā’."
+    },
+    {
+      "seg_id": "sn4.18:2.1",
+      "t1_rendering": "với bình bát được rửa sạch như thế nào, Ngài đã quay trở về với bình bát còn nguyên rửa sạch như thế ấy.",
+      "final_rendering": "khi đi vào ... bình bát rửa sạch như thế nào, lúc quay trở về bình bát vẫn sạch nguyên như thế ấy.",
+      "reason": "R1-12 (MODIFIED): bỏ ‘đã’ lệch thì, làm mượt cú pháp và giữ ‘rửa sạch’ cho ‘dhota’."
+    },
+    {
+      "seg_id": "sn4.18:3.1–3.4 & 4.2–4.4",
+      "t1_rendering": "đã tạo điều phi phước / Xúc / Ngươi / ‘ác nghiệp của ta sẽ không trổ quả’ chăng? / Không gì gọi của ta; / Sẽ / Như",
+      "final_rendering": "đã tạo phi phước / xúc / ngươi / ‘ác nghiệp ta không trổ quả’ chăng? / chẳng có chút vướng bận; / sẽ / như",
+      "reason": "R1-03 (ACCEPTED) sát nghĩa ‘kiñcanaṁ’ & số nhiều ‘yesaṁ no’, R1-04 (ACCEPTED) viết hoa kiểu câu, R1-05 (MODIFIED) cân nhịp 6/6/6/7 & 5/5/6/6."
+    },
+    {
+      "seg_id": "sn4.19:2.4",
+      "t1_rendering": "mặc áo vải gai, đôi chân lấm bùn nhơ,",
+      "final_rendering": "mặc y phục vải gai, đôi chân lấm bùn,",
+      "reason": "R1-13 (MODIFIED): mở rộng ‘sāṭi’ → ‘y phục’, bỏ thêm từ ‘nhơ’ và không thêm ‘thô’."
+    },
+    {
+      "seg_id": "sn4.19:3.2, 3.4, 3.6–3.8, 3.10",
+      "t1_rendering": "thì chỗ ấy không có hành xứ của ngươi, này Ác ma.",
+      "final_rendering": "thì chỗ ấy ngươi không có lối vào, này Ác ma.",
+      "reason": "R1-14 (ACCEPTED): sát từ nguyên ‘a-gati’ (√gam) đối ứng ‘gantvā’, lưu vết ‘hành xứ’ HTMC."
+    },
+    {
+      "seg_id": "sn4.19:4.1, 4.3–4.4 & 5.1–5.2, 5.4",
+      "t1_rendering": "Cái mà người ta nói... / nếu tâm ý của ông vẫn ở nơi đây, / này Sa-môn, ông sẽ không thoát khỏi ta đâu. / Cái mà họ nói... / Ta chẳng thuộc về họ; / ngay cả dấu đường đi của Ta, ngươi cũng chẳng thấy được đâu.",
+      "final_rendering": "Điều họ nói... / nếu ý ông vẫn còn ở nơi ấy, / này Sa-môn, chẳng thoát khỏi ta đâu. / Điều họ nói... / những ai nói vậy, Ta chẳng phải là họ; / ngay đường Ta đi, ngươi cũng chẳng thấy.",
+      "reason": "R1-01 HIGH (MODIFIED): sửa lỗi chủ/sở hữu cách ‘ye vadanti na te ahaṁ’ (gọt ‘như vậy’ → ‘vậy’ tránh lặp 5.3); R1-05 (MODIFIED): cân nhịp 8/8/8/8 và 8/9/8/8."
+    },
+    {
+      "seg_id": "sn4.20:1.1",
+      "t1_rendering": "vùng núi Tuyết Sơn (Himavanta).",
+      "final_rendering": "vùng Tuyết Sơn (Himavanta).",
+      "reason": "R1-15 (ACCEPTED): khử lặp ‘núi’ trước ‘Sơn’."
+    },
+    {
+      "seg_id": "sn4.20:2.5–2.6",
+      "t1_rendering": "khéo áp dụng trọn vẹn. / có thể quyết định rằng Tuyết Sơn, vua các loài núi,",
+      "final_rendering": "khéo thực hiện trọn vẹn. / có thể định tâm quyết ý rằng Tuyết Sơn, vua các ngọn núi,",
+      "reason": "R1-16 (ACCEPTED) cho ‘susamāraddhā’ và R1-02 (ACCEPTED) cho ‘adhimucceyya’ / ‘pabbatarājaṁ’."
+    },
+    {
+      "seg_id": "sn4.20:3.2–3.3 & 4.1–4.4",
+      "t1_rendering": "toàn bằng vàng ròng nguyên chất, / dẫu gấp đôi cũng chẳng đủ cho một người; / Ai đã thấy rõ khổ đau... / ...hãy học tập để loại trừ chính nó.”",
+      "final_rendering": "trọn vẹn là vàng ròng, / gấp đôi cũng chẳng đủ một người; / Ai đã thấy khổ từ đâu sinh khởi, / ...hãy tu học để loại trừ.”",
+      "reason": "R1-17 (MODIFIED) khử tautology, R1-18 (ACCEPTED) đổi ‘học tập’ → ‘tu học’, R1-05 (MODIFIED) cân nhịp 5/5/7/6 và 8/8/8/8."
+    }
+  ]
+}

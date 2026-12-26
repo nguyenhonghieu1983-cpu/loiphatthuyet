@@ -1,0 +1,283 @@
+{
+  "batch_id": "mn38_b01",
+  "final_sha256": "addf6319e10c494475c2ddf7cbddbedf2b67799910e535dd3a84f0082e51cc8a",
+  "summary": {
+    "total_findings": 11,
+    "accepted": 4,
+    "modified": 3,
+    "rejected": 4,
+    "gate1_warnings_total": 0,
+    "gate1_warnings_false_positive": 0,
+    "philological_notes_count": 9,
+    "segments_modified": 27,
+    "modified_segment_ids": [
+      "mn38:2.2",
+      "mn38:3.3",
+      "mn38:3.5",
+      "mn38:3.6",
+      "mn38:3.7",
+      "mn38:3.8",
+      "mn38:3.12",
+      "mn38:4.3",
+      "mn38:4.5",
+      "mn38:4.7",
+      "mn38:4.8",
+      "mn38:4.10",
+      "mn38:4.11",
+      "mn38:4.15",
+      "mn38:5.6",
+      "mn38:5.7",
+      "mn38:5.8",
+      "mn38:5.9",
+      "mn38:5.15",
+      "mn38:7.9",
+      "mn38:9.3",
+      "mn38:10.3",
+      "mn38:11.3",
+      "mn38:12.3",
+      "mn38:13.3",
+      "mn38:14.1",
+      "mn38:14.3"
+    ],
+    "mandatory_tm_sync_segments": [
+      "mn38:5.15",
+      "mn38:7.9"
+    ],
+    "do_not_overwrite_shared_tm_segments": [],
+    "quote_balance": {
+      "double_curly": "57/57 (diff=0, min_depth=0, max_depth=2)",
+      "single_curly": "25/25 (diff=0, min_depth=0, max_depth=1)",
+      "parens": "2/2 (diff=0, min_depth=0, max_depth=1)",
+      "brackets": "0/0 (diff=0, min_depth=0, max_depth=0)",
+      "straight_quotes": 0,
+      "em_dashes": "0 (pali_root.json có 1 tại mn38:1.1, lược theo mẫu khóa cứng evam_me_sutam)",
+      "en_dashes": 0,
+      "ellipses": 0,
+      "eth_char_u00d0": 0,
+      "nesting_errors": 0
+    }
+  },
+  "gate1_warning_resolutions": [],
+  "adjudications": [
+    {
+      "finding_id": "R1-01",
+      "seg_id": "mn38:2.2, 3.3, 3.6, 3.7, 3.12, 4.3, 4.5, 4.8, 4.10, 4.15, 5.8, 5.9",
+      "source": "R1-BLIND",
+      "severity": "MODERATE",
+      "category": "clarity_lexicon",
+      "issue": "Lặp lại tại 12 phân đoạn. Cụm 'chính thức này' dễ đọc nhầm sang từ đồng âm thông dụng 'chính thức' (official/formal), gây vấp ngữ nghĩa khi đọc và làm mờ sắc thái chỉ định đồng nhất bất biến của tadevidaṁ (tad + eva + idaṁ).",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận phát hiện lỗi đồng âm nghiêm trọng của R1 và chốt một phương án thống nhất trên cả 12 phân đoạn: chọn 'chính cái thức này' thay vì 'chính cùng một thức này'. Cách dịch 'chính cái thức này' vừa khử triệt để bẫy đồng âm 'chính thức' (official), vừa bám sát trực tiếp tổ hợp tad + eva + idaṁ mà không tự thêm số từ 'một' (eka), lại thuận miệng và tự nhiên hơn trong tiếng Việt kinh điển.",
+      "before": "chính thức này dong ruổi, luân chuyển, không phải thức khác",
+      "after": "chính cái thức này dong ruổi, luân chuyển, không phải thức khác"
+    },
+    {
+      "finding_id": "R1-02",
+      "seg_id": "mn38:9.3, 10.3, 11.3, 12.3, 13.3",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "grammar_discourse",
+      "issue": "Lặp lại tại 5 phân đoạn (.3 của các cụm 9–13). Hợp từ tadāhārasambhavaṁ dịch lặp đại từ 'ấy' hai lần ('Điều ấy' và 'thức ăn ấy'), khiến 'thức ăn ấy' xuất hiện đột ngột khi danh từ 'thức ăn' chưa có tiền ngữ ở câu .1.",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận nhận xét mạch diễn ngôn của R1 và chọn dứt khoát phương án gọn sạch '‘Điều ấy sinh khởi do thức ăn’' (không thêm 'của nó') trên cả 5 đoạn mn38:9.3, 10.3, 11.3, 12.3, 13.3. Nhờ vậy, cụm 'thức ăn ấy' (tadāhāranirodhā) tại cả 5 đoạn .5 kế tiếp có tiền ngữ minh bạch tuyệt đối.",
+      "before": "‘Điều ấy sinh khởi do thức ăn ấy’",
+      "after": "‘Điều ấy sinh khởi do thức ăn’"
+    },
+    {
+      "finding_id": "R1-03",
+      "seg_id": "mn38:3.5, 4.7, 5.7",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "style_syntax",
+      "issue": "Lặp lại tại 3 phân đoạn. Trật tự 'có thật chăng nghe nói...' ứng sát mặt chữ saccaṁ kira nhưng hơi gượng trong tiếng Việt tự nhiên.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn trên cả 3 phân đoạn (3.5, 4.7, 5.7). Đảo câu sang '..., nghe nói ... sinh khởi ác tà kiến như thế này, có thật chăng:' giúp mạch văn tự nhiên, giữ nguyên sắc thái nghi vấn của saccaṁ và đồng bộ liên kinh với mn21:5.1 cùng mn22:3.2, 3.28, 5.7.",
+      "before": "3.5/4.7: Này Hiền giả Sāti, có thật chăng nghe nói Hiền giả sinh khởi ác tà kiến như thế này: | 5.7: Này Sāti, có thật chăng nghe nói ông sinh khởi ác tà kiến như thế này:",
+      "after": "3.5/4.7: Này Hiền giả Sāti, nghe nói Hiền giả sinh khởi ác tà kiến như thế này, có thật chăng: | 5.7: Này Sāti, nghe nói ông sinh khởi ác tà kiến như thế này, có thật chăng:"
+    },
+    {
+      "finding_id": "R1-04",
+      "seg_id": "mn38:7.7",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "quote_alignment",
+      "issue": "T1 dời dấu đóng ngoặc kép '”' từ cuối mn38:7.7 (trong Bilara Mahāsaṅgīti) xuống cuối mn38:7.9 rồi mở lại tại mn38:8.1.",
+      "decision": "REJECTED",
+      "rationale": "Không chỉnh sửa chính văn vì xử lý của T1 là chính xác về ngữ cảnh: mn38:7.8–7.9 vẫn là lời Thế Tôn trực tiếp thuyết giảng (dùng đại từ 'amhe' = Ta), nên đóng ngoặc ở cuối 7.9 và mở lại ở 8.1 bảo đảm cân bằng ngoặc kép toàn lô (diff=0/0/0) và khớp cách ngắt mạch của en_sujato.json. Ghi nhận minh bạch dị biệt dấu câu nguồn Bilara tại mn38:7.7 trong philological_notes.",
+      "before": "...không có sự sinh khởi của thức. [7.9] ...cho kẻ ngu muội ấy.”",
+      "after": "...không có sự sinh khởi của thức. [7.9] ...cho kẻ ngu muội ấy.”"
+    },
+    {
+      "finding_id": "R1-05",
+      "seg_id": "mn38:1.2",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "proper_noun_policy",
+      "issue": "Giữ nguyên Pāli đủ dấu phụ 'Anāthapiṇḍika' thay vì tên quen thuộc 'Cấp Cô Độc' khi đi cùng 'Xá-vệ, Kỳ Viên'.",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên 'Anāthapiṇḍika' để tuân thủ tuyệt đối proper_noun_canonical_map v1.1.0-LOCKED (chưa liệt kê Cấp Cô Độc), khớp tm_matches.json và đồng nhất toàn bộ kho Trung Bộ Kinh đã khóa (mn2_b01 đến mn22_b01). Ghi nhận đề xuất xem xét bổ sung ở phiên bản từ điển tương lai trong philological_notes.",
+      "before": "Một thời, Thế Tôn trú tại Xá-vệ, ở Kỳ Viên, khu vườn của ông Anāthapiṇḍika.",
+      "after": "Một thời, Thế Tôn trú tại Xá-vệ, ở Kỳ Viên, khu vườn của ông Anāthapiṇḍika."
+    },
+    {
+      "finding_id": "R1-06",
+      "seg_id": "mn38:2.1",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "annotation_policy",
+      "issue": "Cụm '(con của người đánh cá)' giải thích nghĩa biệt hiệu kevaṭṭaputta trong ngoặc đơn không có cấu trúc ngoặc tương ứng trong Pāli gốc.",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên chú giải ngắn ở lần xuất hiện đầu tiên tại mn38:2.1 vì song hành với quy ước tiền lệ của mn22:2.1 ('Ariṭṭha, trước kia làm nghề bẫy kền kền (Gaddhabādhipubba)'), giúp độc giả Việt hiểu ngay biệt hiệu 'con của người đánh cá' trong khi toàn bộ 20 phân đoạn lặp sau vẫn giữ sạch chính tả Mahāsaṅgīti 'Sāti Kevaṭṭaputta'.",
+      "before": "một vị Tỷ-kheo tên là Sāti Kevaṭṭaputta (con của người đánh cá)",
+      "after": "một vị Tỷ-kheo tên là Sāti Kevaṭṭaputta (con của người đánh cá)"
+    },
+    {
+      "finding_id": "R1-07",
+      "seg_id": "mn38:5.6",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "style_tense",
+      "issue": "nisinnaṁ là quá khứ phân từ chỉ tư thế đã an tọa; 'đang ngồi xuống một bên' lặp động tác chuyển tiếp với câu trước ('rồi ngồi xuống một bên').",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Sửa 'đang ngồi xuống một bên:' → 'đang ngồi một bên:' bám sát quá khứ phân từ nisinnaṁ và khớp nguyên văn phân đoạn song đối mn22:5.6.",
+      "before": "Thế Tôn nói với Tỷ-kheo Sāti Kevaṭṭaputta đang ngồi xuống một bên:",
+      "after": "Thế Tôn nói với Tỷ-kheo Sāti Kevaṭṭaputta đang ngồi một bên:"
+    },
+    {
+      "finding_id": "R1-08",
+      "seg_id": "mn38:5.11",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "lexicon_nuance",
+      "issue": "'chủ thể nói, cảm thọ' phản ánh đúng sự chuyển giống đực yo ayaṁ từ trung tính viññāṇaṁ, nhưng hơi mang sắc thái triết học hiện đại.",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên 'chủ thể nói, cảm thọ'. Dù mn2:8.8 dịch 'kẻ biết nói, biết cảm thọ', trong ngữ cảnh mn38:5.11 chính Sāti đang trình bày kính cẩn với Thế Tôn về cái 'thức thường hằng' mà ông tôn tin nên dùng 'kẻ' dễ gợi sắc thái hạ thấp ngoài ý Sāti, còn 'cái' lại làm mất tính nhân cách hóa của đại từ giống đực yo ayaṁ. Ghi nhận đối chiếu liên kinh mn2:8.8 trong philological_notes.",
+      "before": "“Bạch Thế Tôn, đó là chủ thể nói, cảm thọ, thọ lãnh quả báo của các nghiệp thiện và ác ở chỗ này, chỗ kia.”",
+      "after": "“Bạch Thế Tôn, đó là chủ thể nói, cảm thọ, thọ lãnh quả báo của các nghiệp thiện và ác ở chỗ này, chỗ kia.”"
+    },
+    {
+      "finding_id": "R1-09",
+      "seg_id": "mn38:5.15, 7.9",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "lexicon_nuance",
+      "issue": "Lặp lại tại mn38:5.15 và mn38:7.9 (kế thừa từ tm_matches.json). ahita nghĩa sát là điều bất lợi/không lợi ích (đối lập hita = lợi ích, an lạc); 'bất hạnh' nghiêng sang nghĩa không may mắn.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn trên cả mn38:5.15 và mn38:7.9. Đổi 'bất hạnh' → 'bất lợi' bám sát từ nguyên ahita (đối lập hita trong cặp hitāya sukhāya) và đồng nhất với dn23 (25.16, 27.20, 29.43), dn30:1.25.3 cùng mn34:3.4. Đưa mn38:5.15 và mn38:7.9 vào mandatory_tm_sync_segments để đợt tái đóng băng TM sau đồng bộ chuẩn xác (và lưu ý xem xét đồng bộ mn22:6.15, 8.15, 10.7, 10.23 ở cấp toàn kho).",
+      "before": "bất hạnh và đau khổ lâu dài",
+      "after": "bất lợi và đau khổ lâu dài"
+    },
+    {
+      "finding_id": "R1-10",
+      "seg_id": "mn38:3.8, 4.11",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "register_pronoun",
+      "issue": "Lời kể và lời các Tỷ-kheo bạch trình gọi Sāti bằng 'ông', trong khi mn38:5.4 gọi vị Tỷ-kheo đưa tin bằng 'vị ấy'.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn trên cả mn38:3.8 và mn38:4.11. Sửa 'khuyên bảo ông:' → 'khuyên bảo vị ấy:' để đồng nhất đại từ trần thuật ngôi thứ ba trung tính chỉ Tỷ-kheo trong bài kinh (khớp mn38:5.4), tách rạch ròi với đại từ ngôi thứ hai 'ông' (tvaṁ/te) trong đối thoại trực tiếp của Thế Tôn. Ghi nhận liên kinh mn22:3.5, 3.32 vẫn dùng 'ông' trong philological_notes.",
+      "before": "cật vấn, truy hỏi kỹ và khuyên bảo ông:",
+      "after": "cật vấn, truy hỏi kỹ và khuyên bảo vị ấy:"
+    },
+    {
+      "finding_id": "R1-11",
+      "seg_id": "mn38:14.1, 14.3",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "style_syntax",
+      "issue": "Cấu trúc đặt bổ ngữ 'đối với tri kiến này' sau chuỗi 4 động từ ('dính mắc vào, ..., xem là của mình đối với') hơi nặng; lặp lại dạng phủ định tại mn38:14.3.",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận nhu cầu làm mượt cú pháp cho cả mn38:14.1 và mn38:14.3, nhưng điều chỉnh gợi ý R1 để tránh cụm gượng 'như vậy này'. Đưa bổ ngữ trực tiếp lên đầu câu sát đúng cú pháp đảo đề của Pāli (Imañce tumhe, bhikkhave, diṭṭhiṁ evaṁ parisuddhaṁ evaṁ pariyodātaṁ) và bỏ giới từ 'vào' thừa sau 'dính mắc'.",
+      "before": "14.1: “Này các Tỷ-kheo, nếu các ông dính mắc vào, nâng niu vui thích, quý tiếc như tài sản và xem là của mình đối với tri kiến này, vốn thanh tịnh như vậy, trong sáng như vậy, ...” | 14.3: dạng phủ định tương ứng",
+      "after": "14.1: “Này các Tỷ-kheo, đối với tri kiến này, vốn thanh tịnh như vậy, trong sáng như vậy, nếu các ông dính mắc, nâng niu vui thích, quý tiếc như tài sản và xem là của mình, ...” | 14.3: dạng phủ định tương ứng"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "mn38:0.1–1.2, mn38:2.1",
+      "note": "Khung mở đầu Mahātaṇhāsaṅkhayasutta (Đại Kinh Đoạn Tận Ái) tại Xá-vệ, Kỳ Viên, khu vườn của ông Anāthapiṇḍika: bảo toàn chính tả chuẩn map v1.1.0-LOCKED (bác bỏ R1-05, lưu ý đề xuất 'Cấp Cô Độc' cho phiên bản từ điển tiếp theo), lược dấu '—' của mn38:1.1 đúng mẫu khóa cứng evam_me_sutam. Tại mn38:2.1 giữ chú giải biệt hiệu lần đầu 'Sāti Kevaṭṭaputta (con của người đánh cá)' song hành tiền lệ mn22:2.1 (bác bỏ R1-06); 20 đoạn lặp kế tiếp giữ sạch 'Sāti Kevaṭṭaputta'."
+    },
+    {
+      "seg_id": "mn38:2.2–5.9 (12 đoạn tadevidaṁ)",
+      "note": "Hiệu đính trọng tâm R1-01 (M, MODIFIED): thay toàn bộ 12 vị trí cụm đồng âm nguy hiểm 'chính thức này' (dễ đọc nhầm thành official/formal) thành 'chính cái thức này' (mn38:2.2, 3.3, 3.6, 3.7, 3.12, 4.3, 4.5, 4.8, 4.10, 4.15, 5.8, 5.9). Bám sát tổ hợp tad + eva + idaṁ mà không chèn 'một' (eka), không dịch viññāṇa là linh hồn, và giữ rạch ròi anaññaṁ ('không phải thức khác')."
+    },
+    {
+      "seg_id": "mn38:3.5, 3.8, 4.7, 4.11, 5.6, 5.7",
+      "note": "Tinh chỉnh cú pháp và đại từ trần thuật: (1) chấp nhận R1-03 đảo trật tự 'có thật chăng' ra cuối mệnh đề hỏi tại 3.5, 4.7, 5.7 (đồng bộ mn21:5.1, mn22:3.2/3.28/5.7); (2) chấp nhận R1-10 đổi 'khuyên bảo ông:' → 'khuyên bảo vị ấy:' tại 3.8, 4.11 (khớp ngôi 3 trung tính tại 5.4; lưu ý mn22:3.5, 3.32 vẫn còn 'ông'); (3) chấp nhận R1-07 đổi 'đang ngồi xuống một bên:' → 'đang ngồi một bên:' tại 5.6 sát quá khứ phân từ nisinnaṁ và khớp mn22:5.6."
+    },
+    {
+      "seg_id": "mn38:3.10–7.7 (paṭiccasamuppanna & satthā)",
+      "note": "Bảo toàn độ chuẩn xác giáo lý và tránh bẫy dict_lookup.json: phân biệt quá khứ phân từ paṭiccasamuppanna ('duyên sinh') với danh từ paṭiccasamuppāda ('Duyên khởi'); giữ satthā = 'bậc Đạo sư' (5.3, 5.5), vuttaṁ/vutte = 'được nói', ārocema = 'bạch trình sự việc này lên Thế Tôn' (4.16, sửa lỗi 'hỏi' ở bản số hóa cũ), paññāyissasi = 'ông sẽ bị nhận ra' (6.8). Ghi nhận dị bản chính tả nhỏ Mahāsaṅgīti parāmāsā (3.11) / parāmasā (4.14)."
+    },
+    {
+      "seg_id": "mn38:5.11 (yvāyaṁ vado vedeyyo)",
+      "note": "Giữ nguyên 'chủ thể nói, cảm thọ, thọ lãnh quả báo của các nghiệp thiện và ác ở chỗ này, chỗ kia' (bác bỏ R1-08): bảo toàn sự chuyển giống đực yo ayaṁ từ trung tính viññāṇaṁ (Sāti nhân cách hóa thức thành tác nhân thường hằng) mà không vấp sắc thái hơi hạ thấp của 'kẻ' khi Sāti đang bạch kính Thế Tôn. Ghi nhận đối chiếu liên kinh mn2:8.8 ('kẻ biết nói, biết cảm thọ') để minh bạch hệ quy chiếu Trung Bộ Kinh."
+    },
+    {
+      "seg_id": "mn38:5.15, 7.7–7.9",
+      "note": "Chấp nhận R1-09 sửa 'bất hạnh' → 'bất lợi và đau khổ lâu dài' tại mn38:5.15 và mn38:7.9 sát từ nguyên a-hita (đối lập hita) và đồng bộ dn23, dn30:1.25.3, mn34:3.4; ghi vào mandatory_tm_sync_segments để đợt tái đóng băng TM sau đồng bộ (cũng lưu ý mn22:6.15, 8.15, 10.7, 10.23 còn 'bất hạnh'). Về dấu ngoặc (bác bỏ R1-04): Bilara Mahāsaṅgīti đóng '”' sớm tại 7.7 dù 7.8–7.9 vẫn là lời Phật trực tiếp ('amhe' = Ta); bản final giữ đóng tại 7.9 và mở lại tại 8.1 khớp mạch en_sujato.json."
+    },
+    {
+      "seg_id": "mn38:6.3–6.7, mn38:8.1–8.21",
+      "note": "Khớp chuẩn xác với mn22_b01 cho usmīkata ('tia ấm', 6.3) và đủ 6 tính trạng của Sāti (6.6–6.7: im lặng, hổ thẹn, rũ vai, cúi đầu, ủ rũ suy tư, không biết nói gì). Đoạn ví dụ lửa (8.8–8.14) giữ sát 6 nhiên liệu (củi, mảnh gỗ vụn [sakalika], cỏ, phân bò khô [gomaya], trấu, rác [saṅkāra]). Bảo toàn sự khác biệt Pāli giữa 8.1 (có viññāṇantveva) và 8.15 (khuyết viññāṇantveva); dịch đầy đủ 1–1 các đoạn lặp 8.16–8.21 không lược '…'."
+    },
+    {
+      "seg_id": "mn38:9.1–13.6",
+      "note": "Phục hồi trọn vẹn 5 bộ ba vấn đáp thanh tịnh tri kiến (9.1–13.6), sửa lỗi chép nhầm câu nghi vấn mục 10 sang mục 11 trong bản số hóa tham khảo HT. Minh Châu ([SC 53]–[SC 57]) và thống nhất chính tả 'sinh' / 'thức ăn' (āhāra). Hiệu đính R1-02 (MODIFIED) tại cả 5 đoạn .3 (9.3, 10.3, 11.3, 12.3, 13.3): đổi 'Điều ấy sinh khởi do thức ăn ấy' → 'Điều ấy sinh khởi do thức ăn', bỏ lặp 'ấy' để tiền ngữ 'thức ăn' đỡ trực tiếp cho 'thức ăn ấy' ở các đoạn .5 kế tiếp."
+    },
+    {
+      "seg_id": "mn38:14.1–14.4 & Hậu kiểm hình thức Gate 2",
+      "note": "Hiệu đính R1-11 (MODIFIED) tại 14.1 và 14.3: đảo đề sát cú pháp Pāli 'đối với tri kiến này, vốn thanh tịnh như vậy, trong sáng như vậy, nếu các ông [không] dính mắc, [không] nâng niu vui thích, [không] quý tiếc như tài sản và [không] xem là của mình,' giữ chuẩn nghĩa kelāyetha/dhanāyetha và phục hồi trọn vẹn 14.3 bị hỏng trong [SC 72], đồng bộ ví dụ chiếc bè với mn22:13.1. Hậu kiểm 122/122 khóa Bilara: dq=57/57, sq=25/25, parens=2/2, brackets=0/0 (đều diff=0, min_depth=0), 0 ngoặc thẳng, 0 '—'/'–'/'…'/Ð/sanh/nhứt/Tỳ-kheo/HTML/AI clichés, 0 'chính thức này'. SHA-256: addf6319e10c494475c2ddf7cbddbedf2b67799910e535dd3a84f0082e51cc8a."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "mn38:2.2, 3.3, 3.6, 3.7, 3.12, 4.3, 4.5, 4.8, 4.10, 4.15, 5.8, 5.9",
+      "minh_chau": "thức này dong ruổi, luân chuyển nhưng không đổi khác (T1: chính thức này dong ruổi, luân chuyển, không phải thức khác)",
+      "new_vi": "chính cái thức này dong ruổi, luân chuyển, không phải thức khác",
+      "reason": "T2 điều chỉnh R1-01 (MODERATE): khử bẫy từ đồng âm 'chính thức' (official) trên cả 12 phân đoạn, bám sát tad + eva + idaṁ không thêm số từ 'một'."
+    },
+    {
+      "seg_id": "mn38:3.5, 4.7, 5.7",
+      "minh_chau": "có đúng sự thật chăng / có thật chăng (T1: có thật chăng nghe nói...)",
+      "new_vi": "3.5/4.7: “/‘Này Hiền giả Sāti, nghe nói Hiền giả sinh khởi ác tà kiến như thế này, có thật chăng: | 5.7: “Này Sāti, nghe nói ông sinh khởi ác tà kiến như thế này, có thật chăng:",
+      "reason": "T2 chấp nhận R1-03 (MINOR): trật tự tiếng Việt tự nhiên hơn, đồng bộ mn21:5.1 và mn22:3.2, 3.28, 5.7."
+    },
+    {
+      "seg_id": "mn38:3.8, 4.11",
+      "minh_chau": "cật vấn, nạn vấn lý do, thảo luận (T1: khuyên bảo ông:)",
+      "new_vi": "cật vấn, truy hỏi kỹ và khuyên bảo vị ấy:",
+      "reason": "T2 chấp nhận R1-10 (MINOR): đồng nhất đại từ trần thuật ngôi thứ ba trung tính chỉ Tỷ-kheo với mn38:5.4."
+    },
+    {
+      "seg_id": "mn38:5.6",
+      "minh_chau": "đang ngồi xuống một bên (T1: đang ngồi xuống một bên:)",
+      "new_vi": "đang ngồi một bên:",
+      "reason": "T2 chấp nhận R1-07 (MINOR): bám sát quá khứ phân từ nisinnaṁ và khớp mn22:5.6."
+    },
+    {
+      "seg_id": "mn38:5.15, 7.9",
+      "minh_chau": "bất hạnh và đau khổ lâu dài (TM/T1: bất hạnh và đau khổ lâu dài)",
+      "new_vi": "bất lợi và đau khổ lâu dài",
+      "reason": "T2 chấp nhận R1-09 (MINOR): sát từ nguyên ahita (đối lập hita), đồng bộ dn23/dn30/mn34; ghi vào mandatory_tm_sync_segments."
+    },
+    {
+      "seg_id": "mn38:9.3, 10.3, 11.3, 12.3, 13.3",
+      "minh_chau": "sự tác thành sanh vật do món ăn ấy (T1: ‘Điều ấy sinh khởi do thức ăn ấy’)",
+      "new_vi": "‘Điều ấy sinh khởi do thức ăn’",
+      "reason": "T2 điều chỉnh R1-02 (MINOR): bỏ đại từ 'ấy' lặp kép khi tiền ngữ 'thức ăn' chưa xuất hiện, giữ 'thức ăn ấy' riêng cho câu .5 kế tiếp."
+    },
+    {
+      "seg_id": "mn38:14.1, 14.3",
+      "minh_chau": "[SC 71] lấy làm hãnh diện, truy cầu; [SC 72] lỗi lặp hỏng (T1: đặt 'đối với tri kiến này' sau 4 động từ)",
+      "new_vi": "14.1: “Này các Tỷ-kheo, đối với tri kiến này, vốn thanh tịnh như vậy, trong sáng như vậy, nếu các ông dính mắc, nâng niu vui thích, quý tiếc như tài sản và xem là của mình, ...” | 14.3: dạng phủ định tương ứng",
+      "reason": "T2 điều chỉnh R1-11 (MINOR): đảo đề sát cú pháp Pāli Imañce... diṭṭhiṁ..., bỏ cụm gượng 'như vậy này' và giới từ 'vào' thừa."
+    },
+    {
+      "seg_id": "mn38:1.2, 2.1, 5.11, 7.7",
+      "minh_chau": "Anāthapiṇḍika (Cấp Cô Ðộc) / con của người đánh cá / chính thức ấy nói cảm thọ",
+      "new_vi": "Giữ nguyên T1",
+      "reason": "T2 bác bỏ R1-04, R1-05, R1-06, R1-08 (MINOR): giữ đóng ngoặc tại 7.9 (khớp 'amhe' 7.8), giữ Anāthapiṇḍika (đúng map v1.1.0-LOCKED), giữ chú giải biệt hiệu lần đầu ở 2.1 (song hành mn22:2.1), giữ 'chủ thể nói, cảm thọ' (sát yo ayaṁ ở 5.11)."
+    }
+  ]
+}

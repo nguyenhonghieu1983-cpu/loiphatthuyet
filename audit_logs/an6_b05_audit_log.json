@@ -1,0 +1,155 @@
+{
+  "batch_id": "an6_b05",
+  "phase": "phase5_12",
+  "role": "T2",
+  "sutta_range": "an6.21..an6.25",
+  "label": "AN 6.21–6.25 Phẩm 3 phần 1 (Anuttariyavagga) (127 đoạn)",
+  "segment_count": 127,
+  "final_sha256": "e826221312b451b2459c16fc7b559940bf95d8fa586df3fccbe59a92f295d7de",
+  "gate1_note": "gate1_report.json ghi nhận passed=true, hard_error_count=0, warning_count=0 trên 127 phân đoạn T1 (sha256=0651143f1dfaee7d9450b7dbff89dfe6bd11f893cc489a3f068dd0b1f4932977).",
+  "gate1_warnings_reviewed": [],
+  "r1_total_findings": 10,
+  "decision_counts": {
+    "ACCEPTED": 5,
+    "MODIFIED": 1,
+    "REJECTED": 4
+  },
+  "edited_segments_count": 11,
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "seg_id": "an6.21:3.8",
+      "severity": "minor",
+      "category": "pronoun_register",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Bản T1 kéo 'ngài' từ tm_matches.json (tiền lệ an4.21:12.2), gây lệch sắc thái và bất nhất với chính an6.21:1.2, 3.2 ('vị ấy') và 2.7, 3.7 ('vị Thiên ấy') khi thuật lại vị Thiên vô danh (aññatarā devatā). Đổi sang 'vị ấy' đồng bộ với an5.100:4.9, dn14:3.25.12, sn2.8:14.1, sn2.20:12.2 và sn6.10:4.5.",
+      "applied_change": "an6.21:3.8: 'Nói xong, ngài đảnh lễ Ta...' → 'Nói xong, vị ấy đảnh lễ Ta...'."
+    },
+    {
+      "id": "R1-02",
+      "seg_id": "an6.21:3.2",
+      "severity": "minor",
+      "category": "tense_idiom",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Ngay sau an6.21:3.1 ('tassā rattiyā accayena' = khi đêm ấy đã qua, tức buổi sáng hôm sau), cụm 'imaṁ, bhikkhave, rattiṁ' phải là 'đêm qua' cho tự nhiên và đúng thời điểm trong tiếng Việt; khớp tiền lệ canonical_tm.json và an4.46:1.2, sn6.10:4.2.",
+      "applied_change": "an6.21:3.2: '“Này các Tỷ-kheo, đêm nay, một vị Thiên...' → '“Này các Tỷ-kheo, đêm qua, một vị Thiên...'."
+    },
+    {
+      "id": "R1-03",
+      "seg_id": "an6.21:3.9",
+      "severity": "minor",
+      "category": "semantic_precision",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Cặp thành ngữ 'alābhā ... dulladdhaṁ' đối nghĩa trực tiếp với 'lābhā ... suladdhaṁ' (an6.25:5.2: lợi đắc ... khéo lợi đắc). Bản T1 ('thiệt thòi ... chẳng có lợi gì') làm nhòe và đảo nghĩa hai vế. Đổi thành 'thật bất lợi ... thật bất hạnh' khớp nguyên văn tiền lệ đã chốt ở an3.91:2.2, 3.7 và dn16:4.42.3.",
+      "applied_change": "an6.21:3.9: 'thật thiệt thòi thay cho các ông, thật chẳng có lợi gì cho các ông,' → 'thật bất lợi thay cho các ông, thật bất hạnh thay cho các ông,'."
+    },
+    {
+      "id": "R1-04",
+      "seg_id": "an6.24:0.3",
+      "severity": "minor",
+      "category": "style_pleonasm",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. 'Kinh Núi Tuyết Sơn' bị lặp nghĩa Hán-Việt ('Núi' + 'Sơn'). Đổi thành 'Kinh Tuyết Sơn' vừa gọn, thuần chuẩn Phật học Việt Nam, vừa đồng bộ với tiền lệ sn46.1:0.3 ('Kinh Tuyết Sơn (Himavantasutta)') và tên 'Tuyết Sơn' tại an3.48, an5.40, dn3:1.15.10, 1.15.14. Cảnh báo đồng bộ config.py (mục an6.24 hiện ghi 'Kinh Núi Tuyết Sơn').",
+      "applied_change": "an6.24:0.3: 'Kinh Núi Tuyết Sơn' → 'Kinh Tuyết Sơn'."
+    },
+    {
+      "id": "R1-05",
+      "seg_id": "an6.24:1.1, an6.24:1.4",
+      "severity": "minor",
+      "category": "style_pleonasm",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận bỏ lỗi lặp nghĩa Hán-Việt 'vua núi Tuyết Sơn', nhưng bác bỏ cả phương án 'núi chúa Tuyết Sơn' (vẫn lặp 'núi' + 'Sơn') lẫn 'vua núi Tuyết'. Chuẩn hóa cả hai phân đoạn thành 'Tuyết Sơn, vua các ngọn núi' để khớp nguyên văn tiền lệ đã chốt cho 'Himavantaṁ pabbatarājaṁ' tại an3.48:1.1, 1.4 (và gần sát an5.40:1.1, 1.8) đồng thời đồng nhất với tiêu đề an6.24:0.3 ('Kinh Tuyết Sơn').",
+      "applied_change": "an6.24:1.1, an6.24:1.4: 'vua núi Tuyết Sơn' → 'Tuyết Sơn, vua các ngọn núi'."
+    },
+    {
+      "id": "R1-06",
+      "seg_id": "an6.25:1.4",
+      "severity": "minor",
+      "category": "peyyala_consistency",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ để bảo toàn tính nhất quán liên chương và canonical_tm.json. Thứ nhất, quy ước bung trọn 3 công thức ân đức Tam Bảo (itipi so bhagavā …pe…, svākkhāto …pe…, suppaṭipanno …pe…) mà vẫn giữ '…' cho các đoạn lược khác đã được áp dụng đồng bộ tại an3_b17 (an3.70:12.3), an5_b08 (an5.47:2.3), sn40_b02 (sn40.10:13.2..23.2) và an6.10:2.3, 3.2, 4.2; không chèn ngoặc vuông vào chánh văn. Thứ hai, câu an6.25:1.4 không thêm 'Quả thật,' nhằm giữ nguyên chuỗi TM khóa cứng trên hơn 22 phân đoạn đã chốt (theo đúng phán quyết R1-002 trong sn40_b02_audit_log.json). Sắc thái 'itipi' và quy ước bung '…pe…' được ghi nhận trong philological_notes.",
+      "applied_change": "Không sửa; giữ nguyên câu TM đầy đủ 9 hồng danh và giữ '…' ở các vị trí lược không thuộc công thức Tam Bảo."
+    },
+    {
+      "id": "R1-07",
+      "seg_id": "an6.25:2.2",
+      "severity": "minor",
+      "category": "addition_precision",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ để giữ nguyên công thức tùy niệm Pháp đã khóa trong tm_matches.json / canonical_tm.json. Cả hai phán quyết trước đó (sn40_b02_audit_log.json R1-004 và an4_b10_audit_log.json an4_b10_R1_12) đều đã từ chối đổi 'Chánh pháp' thành 'Pháp' trong công thức 'svākkhāto bhagavatā dhammo…', xác nhận sự phối hợp giữa 'Pháp' ở câu dẫn (an6.25:2.1, 2.3) và 'Chánh pháp' trong bài kệ tán dương (an6.25:2.2, khớp an6.10:3.2, an4.52:2.2, dn16:2.9.6, sn40.10:9.2..22.2) là trang nghiêm, chuẩn mực Nikāya Việt ngữ.",
+      "applied_change": "Không sửa; giữ nguyên 'Chánh pháp được Thế Tôn khéo thuyết giảng...'."
+    },
+    {
+      "id": "R1-08",
+      "seg_id": "an6.25:1.8, an6.25:2.6, an6.25:3.6, an6.25:4.5, an6.25:7.4",
+      "severity": "minor",
+      "category": "semantic_precision",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Nguyên bản Pāli 'Idampi kho' (idaṁ + api) mang sắc thái bao hàm/cộng thêm giữa 6 tùy niệm xứ ('điều này nữa / cũng điều này'). Cụm 'chính nhờ lấy điều này' của T1 dễ mang nghĩa loại trừ; đổi thành 'cũng nhờ lấy điều này' ở cả 5 phân đoạn giúp sát nghĩa từ nguyên và mạch pháp.",
+      "applied_change": "an6.25:1.8, 2.6, 3.6, 4.5, 7.4: 'chính nhờ lấy điều này làm đối tượng' → 'cũng nhờ lấy điều này làm đối tượng'."
+    },
+    {
+      "id": "R1-09",
+      "seg_id": "an6.21:0.1..an6.25:0.1",
+      "severity": "info",
+      "category": "header_completeness",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ. Nhãn tiêu đề bộ ':0.1' không kèm số kinh ('Tăng Chi Bộ 6') là quy ước cố định đồng bộ xuyên suốt các lô an6_b01..an6_b04 và tiền lệ an5_b44..an5_b45 ('Tăng Chi Bộ 5', được khóa tại an5_b45_audit_log.json mục I2).",
+      "applied_change": "Không sửa; giữ nguyên 'Tăng Chi Bộ 6' trên cả 5 bài kinh."
+    },
+    {
+      "id": "R1-10",
+      "seg_id": "an6.23:2.2, an6.23:2.8",
+      "severity": "info",
+      "category": "idiom_precision",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ đề xuất thay đổi. Phương án 'tham dục' sẽ đụng trực tiếp với 'dục tham' (kāmarāga) ngay phía trước thành cụm lặp khó nghe ('say đắm bởi dục tham, bị trói buộc bởi tham dục'), còn phương án 'dục ái' mượn từ khóa 'ái' vốn dành cho 'taṇhā' trong Hiến pháp v1.1.0-LOCKED (ở đây gốc là 'chanda', không phải 'taṇhā'). Cách dịch 'lòng tham muốn' của T1 đã thể hiện đủ hai thành tố 'tham' (rāga) và 'muốn' (chanda) mà vẫn phân biệt gọn với 'dục tham'.",
+      "applied_change": "Không sửa; giữ nguyên 'bị trói buộc bởi lòng tham muốn'."
+    }
+  ],
+  "philological_notes": [
+    "an6.21:0.1–an6.25:0.3 — Tiêu đề chuẩn thuần Việt sạch trên cả 5 bài: `:0.1`=`Tăng Chi Bộ 6` đồng bộ an6_b01–b04; `:0.2`=`3. Phẩm Vô Thượng` (Anuttariyavagga, không kèm ngoặc Pāli); `:0.3` bảo toàn dấu phụ NFC `ā` (U+0101) ở `Kinh Sāmaka` và đổi `Kinh Núi Tuyết Sơn` → **`Kinh Tuyết Sơn`** ở `an6.24:0.3` (khớp `sn46.1:0.3`).",
+    "an6.21:1.1, 1.2, 3.2, 3.8 — Giữ `làng nhỏ Sāmagāmaka` (`-ka` giảm tiểu, NFC `ā`) và `bên hồ sen` (`pokkharaṇiyāyaṁ`). Sửa `đêm nay` → `đêm qua` (`imaṁ rattiṁ` sau `tassā rattiyā accayena`, `3.2`) và `ngài` → `vị ấy` (`3.8`, khắc phục bản kéo `tm_matches.json` từ `an4.21:12.2`).",
+    "an6.21:3.9 & an6.25:5.2 — Đối chiếu cặp thành ngữ đối xứng Pāli: `alābhā ... dulladdhaṁ` (`3.9`: `thật bất lợi ... thật bất hạnh`, khớp `an3.91` và `dn16:4.42.3`) đối nghĩa trực tiếp với `lābhā ... suladdhaṁ` (`an6.25:5.2`: `Thật lợi đắc thay ... Thật khéo lợi đắc thay`).",
+    "an6.21:4.2, 4.6 & an6.22:1.3 — Tuân thủ thuật ngữ khóa cứng `khéo tác ý` (`sādhukaṁ manasi karotha`, `4.2`); giữ hiệu đính nghĩa cặp đối lập `dovacassatā` = `khó dạy bảo` (`an6.21:4.6`) và `sovacassatā` = `dễ dạy bảo` (`an6.22:1.3`) thay vì `ác ngôn / thiện ngôn` trong bản cũ; sửa thì quá khứ tại `an6.21:5.1` (`parihāyiṁsu`).",
+    "an6.23:1.1–2.8 — Khóa 6 tên đồng nghĩa (`adhivacanaṁ`) của các dục (`sợ hãi`, `khổ`, `bệnh`, `ung nhọt`, `sự dính mắc`, `bùn lầy`), phân biệt `kāmarāgaratta` (`say đắm bởi dục tham`) với `chandarāgavinibaddha` (`bị trói buộc bởi lòng tham muốn`, tránh lặp `tham dục` và tránh dùng `ái` vốn khóa cho `taṇhā`).",
+    "an6.23:3.1–5.4 — Xác nhận 3 khổ kệ ngũ ngôn (12 dòng × đúng 5 tiếng), bám sát `ubhayaṁ` (`Cả`), `satto` (`vướng mắc`, không nhầm số 7), `upādāne` (`chấp thủ`), `anupādā vimuccanti` (`Không chấp thủ, giải thoát`), `diṭṭhadhammābhinibbutā` (`Tịch tịnh ngay hiện đời`), `sabbaverabhayātītā` (`Vượt mọi oán, sợ hãi`), `upaccaguṁ` (`Siêu thoát`), chính tả toàn dân `sinh tử`.",
+    "an6.24:1.1, 1.3, 1.4 — Hiệu đính lỗi lặp nghĩa Hán-Việt `vua núi Tuyết Sơn` → **`Tuyết Sơn, vua các ngọn núi`** (`Himavantaṁ pabbatarājaṁ`, khớp `an3.48:1.1, 1.4` và `an5.40:1.1, 1.8`). Giữ đủ 6 thiện xảo về định (`samādhissa`), phân biệt chuẩn xác `kallita` (`sự sẵn sàng`) và `abhinīhāra` (`sự hướng tâm`).",
+    "an6.25:1.4, 2.2, 3.2, 4.1, 5.2–5.5, 6.2–6.7 — Bảo lưu quy ước bung đủ 3 công thức Tam Bảo chuẩn TM (giữ nguyên chuỗi khóa không thêm `Quả thật,` cho `itipi` tại `1.4` theo `sn40_b02` R1-002; giữ `Chánh pháp` cho `dhammo` tại `2.2` theo `sn40_b02` R1-004 và `an4_b10_R1_12`; ghi chú nghĩa nguyên tự `itipi` = 'quả thật như vậy/vì lẽ này' và `dhammo` = 'Pháp'). Giữ `…` tại các đoạn lược khác (`an6.22:1.1`, `an6.23:2.3–2.6`, `an6.25:4.1, 5.2, 5.4, 6.4–6.6`). Đầy đủ 6 cõi trời + `chư Thiên Phạm chúng` + `chư Thiên cao hơn nữa` (`tatuttari`) khớp 100% Hiến pháp v1.1.0-LOCKED.",
+    "an6.25:1.8, 2.6, 3.6, 4.5, 7.4 & cảnh báo đồng bộ `config.py` — Đổi đồng loạt `chính nhờ lấy điều này` → **`cũng nhờ lấy điều này`** trên cả 5 câu lặp để phản ánh đúng tiểu từ bao hàm `api` trong `Idampi kho` (`idaṁ + api`). Đồng thời báo cáo điều phối viên cập nhật mục `an6.24` (`Himavantasutta`) trong `config.py` từ `'Kinh Núi Tuyết Sơn'` thành **`'Kinh Tuyết Sơn'`** cho khớp bản chốt `an6_b05_final.json`."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an6.21:3.2",
+      "update": "Đổi `đêm nay` → `đêm qua` (`imaṁ rattiṁ` sau `tassā rattiyā accayena`) (R1-02)."
+    },
+    {
+      "seg_id": "an6.21:3.8",
+      "update": "Đổi `ngài` → `vị ấy` cho đồng bộ với `an6.21:1.2, 3.2` (ghi đè `tm_matches.json` kéo từ `an4.21:12.2`) (R1-01)."
+    },
+    {
+      "seg_id": "an6.21:3.9",
+      "update": "Sửa `thật thiệt thòi thay cho các ông, thật chẳng có lợi gì cho các ông,` → `thật bất lợi thay cho các ông, thật bất hạnh thay cho các ông,` khớp cặp đối nghĩa `alābhā / dulladdhaṁ` với `lābhā / suladdhaṁ` (`an6.25:5.2`) và tiền lệ `an3.91`, `dn16:4.42.3` (R1-03)."
+    },
+    {
+      "seg_id": "an6.24:0.3",
+      "update": "Bỏ lặp nghĩa Hán-Việt: `Kinh Núi Tuyết Sơn` → **`Kinh Tuyết Sơn`** (R1-04), khớp `sn46.1:0.3`."
+    },
+    {
+      "seg_id": "an6.24:1.1, an6.24:1.4",
+      "update": "Bỏ lặp nghĩa Hán-Việt: `vua núi Tuyết Sơn` → **`Tuyết Sơn, vua các ngọn núi`** (`Himavantaṁ pabbatarājaṁ`), khớp tiền lệ `an3.48:1.1, 1.4` và `an5.40:1.1, 1.8` (R1-05)."
+    },
+    {
+      "seg_id": "an6.25:1.8, 2.6, 3.6, 4.5, 7.4",
+      "update": "Đổi cả 5 câu lặp `chính nhờ lấy điều này` → **`cũng nhờ lấy điều này`** để giữ đúng sắc thái cộng thêm của `Idampi kho` (`idaṁ + api`) (R1-08)."
+    },
+    {
+      "seg_id": "an6.25:1.4, 2.2",
+      "update": "Giữ nguyên chuỗi khóa `canonical_tm.json` (không thêm `Quả thật,` cho `itipi`, giữ `Chánh pháp` cho `dhammo`) khớp `sn40_b02` R1-002/R1-004, `an4_b10_R1_12` và `an6.10:2.3, 3.2` (R1-06, R1-07)."
+    },
+    {
+      "seg_id": "config.py (an6.24)",
+      "update": "Cảnh báo đồng bộ hạ tầng: mục `('an6.24', ... 'Himavantasutta', ...)` trong `config.py` hiện ghi `'Kinh Núi Tuyết Sơn'`, đề nghị cập nhật thành **`'Kinh Tuyết Sơn'`** cho khớp `an6.24:0.3`."
+    }
+  ]
+}

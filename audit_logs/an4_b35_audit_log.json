@@ -1,0 +1,419 @@
+{
+  "batch_id": "an4_b35",
+  "phase": "phase5_07",
+  "sutta_range": "an4.193–an4.194",
+  "sutta_titles": [
+    "an4.193: Kinh Bhaddiya (Bhaddiyasutta)",
+    "an4.194: Kinh Sāmugiya (Sāmugiyasutta)"
+  ],
+  "segment_count": 120,
+  "final_sha256": "60f214a465238ec8e28368179af7b819c543a5d03d6c9f385a4a00aa7e072320",
+  "r1_summary": {
+    "total_findings": 14,
+    "by_severity": {
+      "HIGH": 0,
+      "MEDIUM": 4,
+      "LOW": 6,
+      "INFO": 4
+    },
+    "gate1_warnings": 2,
+    "critical_focus": "0 lỗi HIGH; 4 mục MEDIUM gồm F01 (sahadhammiko vādānupāto), F02 (piṭakasampadānena tránh lạc niên đại 'kinh tạng'), F03 (samādapeti → 'xúi giục' cho ác nghiệp), F04 (an4.194:6.2–6.3); 6 tinh chỉnh LOW (F05–F10); 4 ghi nhận INFO (F11–F14); cùng 2 cảnh báo mềm NEGATION_REVIEW của Gate 1 (đại từ rút gọn 'no' tại an4.193:6.10, 11.10)."
+  },
+  "t2_summary": {
+    "total_adjudications": 16,
+    "decision_counts": {
+      "MODIFIED": 6,
+      "ACCEPTED": 7,
+      "REJECTED": 3
+    },
+    "edited_segments_count": 25,
+    "edited_segments": [
+      "an4.193:1.1",
+      "an4.193:2.4",
+      "an4.193:3.1",
+      "an4.193:4.4",
+      "an4.193:5.2",
+      "an4.193:5.4",
+      "an4.193:7.2",
+      "an4.193:7.4",
+      "an4.193:8.1",
+      "an4.193:9.4",
+      "an4.193:10.1",
+      "an4.193:10.3",
+      "an4.193:12.2",
+      "an4.193:12.4",
+      "an4.193:13.3",
+      "an4.193:13.5",
+      "an4.193:13.7",
+      "an4.193:13.8",
+      "an4.193:13.9",
+      "an4.193:15.5",
+      "an4.193:16.5",
+      "an4.194:1.2",
+      "an4.194:5.2",
+      "an4.194:6.2",
+      "an4.194:6.3"
+    ],
+    "quote_balance": {
+      "double": "45/45",
+      "single": "17/17",
+      "diff_double": 0,
+      "diff_single": 0,
+      "by_sutta": {
+        "an4.193": {
+          "double": "44/44",
+          "single": "11/11",
+          "diff_double": 0,
+          "diff_single": 0
+        },
+        "an4.194": {
+          "double": "1/1",
+          "single": "6/6",
+          "diff_double": 0,
+          "diff_single": 0
+        }
+      }
+    },
+    "hygiene_clean": true,
+    "em_dash_balance": "0/0",
+    "ms_variants_locked": [
+      "Mahāvagga",
+      "Bhaddiyasutta",
+      "Sāmugiya",
+      "Sāmuga",
+      "Byagghapajja",
+      "Kūṭāgārasālā (dòng Pāli)"
+    ]
+  },
+  "known_gate_false_positives": [
+    {
+      "check": "NEGATION_REVIEW",
+      "seg_id": "an4.193:6.10",
+      "detail": "Đại từ rút gọn 'no' (= amhākaṁ) trong 'Evaṁ no ettha hotī”ti.', không phải từ phủ định."
+    },
+    {
+      "check": "NEGATION_REVIEW",
+      "seg_id": "an4.193:11.10",
+      "detail": "Đại từ rút gọn 'no' (= amhākaṁ) trong 'Evaṁ no ettha hotī”ti.', không phải từ phủ định."
+    }
+  ],
+  "adjudications": [
+    {
+      "id": "F01",
+      "source": "R1",
+      "seg_id": "an4.193:2.4",
+      "severity": "MEDIUM",
+      "category": "terminology_register",
+      "decision": "MODIFIED",
+      "reason": "Sửa lỗi sắc thái pháp lý hiện đại của 'hợp pháp' đối với 'sahadhammiko' và bổ sung dấu phẩy sau 'Vì' ('Vì, bạch Thế Tôn,'). Tinh chỉnh cụm R1 gợi ý thành 'chính đáng, hợp theo Pháp' để giữ sát ngữ căn 'saha-dhamma' và tránh lặp lại nguyên văn cụm 'đúng theo Pháp' ngay trước đó ('dhammassa ca anudhammaṁ').",
+      "applied_segs": [
+        "an4.193:2.4"
+      ],
+      "final_text": "‘Sa-môn Gotama là người dùng huyễn thuật, biết huyễn thuật lôi cuốn, nhờ đó lôi cuốn các đệ tử của ngoại đạo’, bạch Thế Tôn, những vị ấy có phải nói đúng điều Thế Tôn đã nói, không vu khống Thế Tôn bằng điều không thật, giải thích đúng theo Pháp, và không có lý lẽ phản bác chính đáng, hợp theo Pháp nào đưa đến chỗ đáng chê trách không? Vì, bạch Thế Tôn, chúng con không muốn vu khống Thế Tôn.”"
+    },
+    {
+      "id": "F02",
+      "source": "R1",
+      "seg_id": "an4.193:3.1, 7.2, 8.1, 12.2",
+      "severity": "MEDIUM",
+      "category": "terminology_anachronism",
+      "decision": "MODIFIED",
+      "reason": "Loại bỏ hoàn toàn lỗi lạc niên đại 'kinh tạng' cho 'piṭakasampadānena' (dễ gây đồng nhất với Kinh tạng Phật giáo Sutta Piṭaka) tại cả 4 phân đoạn; chốt thành 'sự phù hợp với kinh điển' để đồng bộ 100% với bản đã khóa an3_b15_final.json (an3.65:4.1, 25.3, 26.1, 41.3; an3.66:2.1) thay vì kéo dài thành 'kinh điển truyền thừa' hoặc 'bộ kinh thư'.",
+      "applied_segs": [
+        "an4.193:3.1",
+        "an4.193:7.2",
+        "an4.193:8.1",
+        "an4.193:12.2"
+      ],
+      "final_text": "chớ dựa vào sự phù hợp với kinh điển,"
+    },
+    {
+      "id": "F03",
+      "source": "R1",
+      "seg_id": "an4.193:4.4, 5.4, 9.4, 10.3",
+      "severity": "MEDIUM",
+      "category": "word_choice_connotation",
+      "decision": "ACCEPTED",
+      "reason": "Đổi 'khích lệ' (sắc thái tích cực) thành 'xúi giục' cho 'samādapeti' (dict_lookup.json: instigates) trong ngữ cảnh ác nghiệp (sát sinh, trộm cắp, tà dâm, nói dối) tại cả 4 đoạn 4.4, 5.4, 9.4, 10.3; giữ nguyên 'khích lệ' tại an4.193:13.1 khi bậc chân nhân khuyến khích đệ tử tu tập.",
+      "applied_segs": [
+        "an4.193:4.4",
+        "an4.193:5.4",
+        "an4.193:9.4",
+        "an4.193:10.3"
+      ],
+      "final_text": "và cũng xúi giục người khác làm như vậy; | và cũng không xúi giục người khác làm như vậy;"
+    },
+    {
+      "id": "F04",
+      "source": "R1",
+      "seg_id": "an4.194:6.2, 6.3",
+      "severity": "MEDIUM",
+      "category": "consistency_and_ambiguity",
+      "decision": "ACCEPTED",
+      "reason": "Thống nhất giới từ 'khỏi' và cấu trúc động từ 'giải thoát tâm khỏi' giữa 6.2 và 6.3 cho cùng cụm gốc 'vimocanīyesu dhammesu cittaṁ vimoceti/vimocetvā', đồng thời bỏ lối diễn đạt bị động mơ hồ 'các pháp cần được giải thoát' thành 'các pháp cần thoát ly'.",
+      "applied_segs": [
+        "an4.194:6.2",
+        "an4.194:6.3"
+      ],
+      "final_text": "Này các Byagghapajja, vị Thánh đệ tử ấy, thành tựu chi phần tinh cần thanh tịnh về giới này, thành tựu chi phần tinh cần thanh tịnh về tâm này, và thành tựu chi phần tinh cần thanh tịnh về kiến này, làm cho tâm ly tham đối với các pháp dễ gây tham luyến, và giải thoát tâm khỏi các pháp cần thoát ly. | Sau khi đã làm cho tâm ly tham đối với các pháp dễ gây tham luyến và giải thoát tâm khỏi các pháp cần thoát ly, vị ấy chứng chạm chánh giải thoát."
+    },
+    {
+      "id": "F05",
+      "source": "R1",
+      "seg_id": "an4.193:5.2, 5.4, 10.1, 10.3, 13.8, 13.9",
+      "severity": "LOW",
+      "category": "semantic_nuance",
+      "decision": "ACCEPTED",
+      "reason": "Điều chỉnh 'hung bạo' thành 'hung hăng' cho 'sārambha'/'sāraddha' (impetuosity, aggression) ở cả 6 đoạn lặp để tránh thu hẹp vào bạo lực thể chất và hài hòa với bộ 4 pháp tham, sân, si, hung hăng.",
+      "applied_segs": [
+        "an4.193:5.2",
+        "an4.193:5.4",
+        "an4.193:10.1",
+        "an4.193:10.3",
+        "an4.193:13.8",
+        "an4.193:13.9"
+      ],
+      "final_text": "sự hung hăng / người hung hăng / không hung hăng / người không hung hăng"
+    },
+    {
+      "id": "F06",
+      "source": "R1",
+      "seg_id": "an4.193:3.1, 7.2, 8.1, 12.2",
+      "severity": "LOW",
+      "category": "phrasing_clarity",
+      "decision": "MODIFIED",
+      "reason": "Chấp thuận bỏ lối dịch cứng 'vẻ ngoài có năng lực' cho 'bhabbarūpatāya'; chốt thành 'vẻ ngoài đáng tin cậy' để gọn tự nhiên (tránh lặp chữ 'vẻ' trong 'vẻ ngoài có vẻ đáng tin') và đồng bộ 100% với bản đã khóa an3_b15_final.json (an3.65, an3.66).",
+      "applied_segs": [
+        "an4.193:3.1",
+        "an4.193:7.2",
+        "an4.193:8.1",
+        "an4.193:12.2"
+      ],
+      "final_text": "chớ dựa vào vẻ ngoài đáng tin cậy,"
+    },
+    {
+      "id": "F07",
+      "source": "R1",
+      "seg_id": "an4.193:1.1",
+      "severity": "LOW",
+      "category": "glossary_consistency",
+      "decision": "ACCEPTED",
+      "reason": "Bỏ chú ngoặc dư thừa '(Kūṭāgārasālā)' (dù thừa kế từ tm_matches.json cũ) để đồng bộ đối xứng với 'Đại Lâm' (không kèm '(Mahāvana)') và gọn sạch trong bố cục song ngữ 1-1.",
+      "applied_segs": [
+        "an4.193:1.1"
+      ],
+      "final_text": "Một thời, Thế Tôn trú tại Tỳ-xá-ly, trong Đại Lâm, tại giảng đường Trùng Các."
+    },
+    {
+      "id": "F08",
+      "source": "R1",
+      "seg_id": "an4.194:1.2",
+      "severity": "LOW",
+      "category": "tense_aspect",
+      "decision": "ACCEPTED",
+      "reason": "Sửa phân từ quá khứ 'nisinne' từ 'đang ngồi xuống một bên ấy' thành 'đã ngồi một bên ấy' để phản ánh đúng tư thế đã an tọa khi Tôn giả Ānanda cất lời.",
+      "applied_segs": [
+        "an4.194:1.2"
+      ],
+      "final_text": "Bấy giờ, nhiều vị dòng dõi Koliya ở Sāmuga đi đến chỗ Tôn giả Ānanda; sau khi đến, đảnh lễ Tôn giả Ānanda rồi ngồi xuống một bên. Tôn giả Ānanda nói với các vị dòng dõi Koliya ở Sāmuga đã ngồi một bên ấy:"
+    },
+    {
+      "id": "F09",
+      "source": "R1",
+      "seg_id": "an4.194:2.1, 2.3, 3.1, 3.4, 4.1, 4.4, 5.1, 5.4, 6.1, 6.2, 6.5, 7.1",
+      "severity": "LOW",
+      "category": "compound_clarity",
+      "decision": "REJECTED",
+      "reason": "Giữ gọn thuật ngữ chuẩn truyền thống 'chi phần tinh cần thanh tịnh' xuyên suốt an4.194 (bao gồm cả 3 hợp từ tại an4.194:6.2 mà R1 sót trong danh sách seg_id) để tránh kéo dài rườm rà trong chuỗi lặp; giải thích rõ quan hệ ngữ pháp mục đích (tatpuruṣa: tinh cần hướng đến thanh tịnh) trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "chi phần tinh cần thanh tịnh"
+    },
+    {
+      "id": "F10",
+      "source": "R1",
+      "seg_id": "an4.193:16.5",
+      "severity": "LOW",
+      "category": "orthography_diacritics",
+      "decision": "ACCEPTED",
+      "reason": "Chuẩn hóa chính tả Pāli đủ dấu phụ 'cây sāla lớn' (2 lần tại an4.193:16.5) thay cho 'cây sala lớn', thống nhất với nguyên tắc bảo toàn dấu phụ của Hiến pháp v1.1.0-LOCKED; giữ nguyên dấu tỉnh lược '(…)' theo Mahāsaṅgīti.",
+      "applied_segs": [
+        "an4.193:16.5"
+      ],
+      "final_text": "Này Bhaddiya, giá như những cây sāla lớn này có được lôi cuốn bởi huyễn thuật lôi cuốn này để từ bỏ các pháp bất thiện và thành tựu các pháp thiện, thì điều ấy cũng đưa đến lợi ích và an lạc lâu dài cho những cây sāla lớn này (…)."
+    },
+    {
+      "id": "F11",
+      "source": "R1",
+      "seg_id": "an4.193:2.2, 3.1, 7.2, 8.1, 12.2, 13.9, 15.6; an4.194:5.2",
+      "severity": "INFO",
+      "category": "punctuation_consistency",
+      "decision": "ACCEPTED",
+      "reason": "Đưa dấu chấm vào bên trong ngoặc đơn cong tại an4.194:5.2 ('‘Đây là con đường đưa đến khổ diệt.’') để đồng bộ với các câu trích trọn ý sau dấu hai chấm (an4.193:2.2, 13.9, 15.6 và tiền lệ an4_b31 F06); giữ dấu chấm bên ngoài đối với mệnh đề phụ lồng câu (an4.193:3.1, 7.2, 8.1, 12.2).",
+      "applied_segs": [
+        "an4.194:5.2"
+      ],
+      "final_text": "Ở đây, này các Byagghapajja, vị Tỷ-kheo như thật rõ biết: ‘Đây là khổ’… như thật rõ biết: ‘Đây là con đường đưa đến khổ diệt.’"
+    },
+    {
+      "id": "F12",
+      "source": "R1",
+      "seg_id": "an4.193:7.2–7.4, 12.2–12.4",
+      "severity": "INFO",
+      "category": "source_quote_quirk",
+      "decision": "MODIFIED",
+      "reason": "Thay vì giữ nguyên vết thiếu dấu đóng ngoặc của Bilara Mahāsaṅgīti sau 'saṁvattantīti', khôi phục hệ ngoặc lồng chuẩn 3 tầng khớp cú pháp 3.3/8.3 và bản đã khóa an3_b15_final.json (an3.65:25.2–25.5, 41.2–41.5): mở ngoặc tầng 2 '‘' đầu 7.2/12.2, dùng ngoặc tầng 3 '“...”' cho lời nghĩ và mệnh đề 'Các pháp này...', đóng '”' trước ', thì khi ấy' rồi đóng '’' cuối 7.4/12.4; bảo toàn cân bằng tuyệt đối diff=0/0 và lồng đúng thứ tự.",
+      "applied_segs": [
+        "an4.193:7.2",
+        "an4.193:7.4",
+        "an4.193:12.2",
+        "an4.193:12.4"
+      ],
+      "final_text": "“Các pháp này là bất thiện, các pháp này là đáng chê trách, các pháp này bị người trí quở trách, các pháp này khi được thọ trì và thực hành trọn vẹn sẽ đưa đến bất lợi và khổ đau”, thì khi ấy, này Bhaddiya, các ông hãy từ bỏ chúng’, | “Các pháp này là thiện, các pháp này không đáng chê trách, các pháp này được người trí tán thán, các pháp này khi được thọ trì và thực hành trọn vẹn sẽ đưa đến lợi ích và an lạc”, thì khi ấy, này Bhaddiya, các ông hãy chứng đạt và an trú’,"
+    },
+    {
+      "id": "F13",
+      "source": "R1",
+      "seg_id": "an4.193:2.2, 2.4, 15.5, 15.6",
+      "severity": "INFO",
+      "category": "register_and_tense",
+      "decision": "MODIFIED",
+      "reason": "Chấp thuận mục (c): bỏ 'đã' tại an4.193:15.5 để sát thì hiện tại 'abbhācikkhanti' (sự vu khống hiện hành của ngoại đạo). Giữ nguyên 'người dùng huyễn thuật' cho 'māyāvī' (mục a, trung tính nhưng giữ mạch chơi chữ ở 15.7–15.8) và cấu trúc 'có phải ... không?' cho 'kacci' (mục b, không tự thêm đại từ 'con'), đồng thời ghi chú sắc thái gốc trong philological_notes.",
+      "applied_segs": [
+        "an4.193:15.5"
+      ],
+      "final_text": "“Này Bhaddiya, khi Ta nói như vậy, khi Ta tuyên thuyết như vậy, có một số Sa-môn và Bà-la-môn vu khống Ta một cách sai lạc, trống rỗng, dối trá, không thật rằng:"
+    },
+    {
+      "id": "F14",
+      "source": "R1",
+      "seg_id": "an4.193:4.1, 5.1, 6.1, 9.1, 11.1, 13.3, 13.5, 13.7, 13.9",
+      "severity": "INFO",
+      "category": "minor_style_consistency",
+      "decision": "MODIFIED",
+      "reason": "Chấp thuận mục (b): đổi 'bằng thân, lời nói và ý' thành 'bằng thân, khẩu và ý' tại cả 4 đoạn 13.3, 13.5, 13.7, 13.9 để cân đối âm điệu Hán-Việt kinh điển. Giữ nguyên phân biệt dấu ':' (tách dòng: 4.1, 5.1, 9.1) và ',' (liền dòng: 6.1, 11.1) ở mục (a).",
+      "applied_segs": [
+        "an4.193:13.3",
+        "an4.193:13.5",
+        "an4.193:13.7",
+        "an4.193:13.9"
+      ],
+      "final_text": "bằng thân, khẩu và ý."
+    },
+    {
+      "id": "G1-W01",
+      "source": "GATE1",
+      "seg_id": "an4.193:6.10",
+      "severity": "WARNING",
+      "category": "NEGATION_REVIEW",
+      "decision": "REJECTED",
+      "reason": "Bác bỏ cảnh báo giả dương tính của Gate 1: từ 'no' trong 'Evaṁ no ettha hotī”ti.' là đại từ nhân xưng ngôi thứ nhất số nhiều rút gọn (= amhākaṁ, 'đối với chúng con'), không phải tiểu từ phủ định. Đồng bộ nguyên văn với bản đã khóa an3_b15_final.json (an3.65:24.2).",
+      "applied_segs": [],
+      "final_text": "Về điều này chúng con thấy như vậy.”"
+    },
+    {
+      "id": "G1-W02",
+      "source": "GATE1",
+      "seg_id": "an4.193:11.10",
+      "severity": "WARNING",
+      "category": "NEGATION_REVIEW",
+      "decision": "REJECTED",
+      "reason": "Bác bỏ cảnh báo giả dương tính của Gate 1: từ 'no' trong 'Evaṁ no ettha hotī”ti.' là đại từ nhân xưng ngôi thứ nhất số nhiều rút gọn (= amhākaṁ, 'đối với chúng con'), không phải tiểu từ phủ định. Đồng bộ nguyên văn với bản đã khóa an3_b15_final.json (an3.65:40.2).",
+      "applied_segs": [],
+      "final_text": "Về điều này chúng con thấy như vậy.”"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "an4.193:2.4",
+      "term": "sahadhammiko vādānupāto / kacci",
+      "note": "Hiệu đính 'hợp pháp' (sắc thái luật định hiện đại) thành 'chính đáng, hợp theo Pháp' cho 'sahadhammiko' (khác nghĩa danh từ 'bạn đồng tu' trong dict_lookup.json), miêu tả 'vādānupāto' (lý lẽ/hệ quả phản bác phát sinh từ lời tuyên thuyết), đồng thời tránh lặp 'đúng theo Pháp' ('anudhammaṁ'). Ghi nhận tiểu từ nghi vấn 'kacci' mang hàm ý kỳ vọng điều lành ('mong rằng...')."
+    },
+    {
+      "seg_id": "an4.193:3.1, 7.2, 8.1, 12.2",
+      "term": "piṭakasampadānena / bhabbarūpatāya",
+      "note": "Tránh thuật ngữ lạc niên đại 'kinh tạng' (dễ bị đồng nhất với Kinh tạng Phật giáo Sutta Piṭaka chưa hình thành lúc thuyết kinh); chốt 'sự phù hợp với kinh điển' (piṭaka = kho/tập hợp kinh thư truyền thừa) và 'vẻ ngoài đáng tin cậy' cho 'bhabbarūpatāya' (dáng vẻ có khả năng/đáng tin), đồng bộ 100% với bản đã khóa an3_b15_final.json (an3.65, an3.66)."
+    },
+    {
+      "seg_id": "an4.193:4.4, 5.4, 9.4, 10.3, 13.1",
+      "term": "samādapeti (dual register)",
+      "note": "Phân tách chuẩn xác sắc thái của 'samādapeti' theo ngữ cảnh đạo đức: đổi thành 'xúi giục' (dict_lookup.json: instigates) ở 4.4, 5.4, 9.4, 10.3 khi quy chiếu đến ác nghiệp (sát sinh, trộm cắp, tà dâm, nói dối — ghi nhận an3_b15 cũ còn dùng 'khích lệ'), và giữ 'khích lệ' ở 13.1 khi bậc chân nhân khuyên dạy đệ tử điều phục tham, sân, si, hung hăng. Bảo toàn phủ định 'na' bị bản HTMC đánh rơi tại 9.4 và 10.3."
+    },
+    {
+      "seg_id": "an4.193:5.2, 5.4, 10.1, 10.3, 13.8, 13.9",
+      "term": "sārambha / sāraddha",
+      "note": "Chốt 'hung hăng' thay 'hung bạo' để bao quát sắc thái bốc đồng, nóng nảy, gây hấn và hiếu thắng của 'sārambha' (không thu hẹp vào bạo lực thể chất). Lưu ý 'sāraddho' ở 5.4 (và 'asāraddho' ở 10.3) đối ứng trực tiếp với 'sārambha', không mang nghĩa tích cực 'nhiệt tình/nồng ấm' như một nghĩa rời của 'sāraddha' trong từ điển."
+    },
+    {
+      "seg_id": "an4.193:6.10, 11.10",
+      "term": "Evaṁ no ettha hotī”ti",
+      "note": "Từ 'no' là đại từ nhân xưng rút gọn ngôi thứ nhất số nhiều (cách thuộc/dative của 'mayaṁ', tương đương 'amhākaṁ' = 'đối với chúng con'), khác hoàn toàn với tiểu từ phủ định 'no' trong 'no vā?' (6.7, 11.7) và 'No hetaṁ' (15.4). Giải thích dứt điểm 2 cảnh báo mềm NEGATION_REVIEW của Gate 1."
+    },
+    {
+      "seg_id": "an4.193:7.2–7.4, 12.2–12.4",
+      "term": "Bilara MS quote boundary omission",
+      "note": "Nguyên bản Bilara Mahāsaṅgīti lược thiếu dấu đóng ngoặc sau 'saṁvattantīti' tại 7.4 và 12.4 (khác 3.3 và 8.3). T2 phục hồi cấu trúc ngoặc lồng 3 tầng chuẩn mực (‘... “...” ...’) giống an3_b15_final.json để tách bạch rõ mệnh đề tự tri bên trong với vế kết luận 'thì khi ấy, này Bhaddiya...', giữ cân bằng tuyệt đối mọi cặp ngoặc."
+    },
+    {
+      "seg_id": "an4.193:1.1, 15.5, 16.5",
+      "term": "Kūṭāgārasālā / asatā abbhācikkhanti / mahāsālā",
+      "note": "Gỡ bỏ chú ngoặc '(Kūṭāgārasālā)' dư thừa ở 1.1 cho đồng bộ với 'Đại Lâm'. Tại 15.5 xác định 'asatā' là tạo cách của 'asant' (sai lạc, không thật; tránh đồng âm 'asati' = ăn) và bỏ 'đã' để khớp thì hiện tại 'abbhācikkhanti'. Tại 16.5 chuẩn hóa 'cây sāla lớn' đủ dấu phụ (tránh đồng âm 'mahāsāla' = đại phú gia) và bảo toàn dấu tỉnh lược '(…)' của MS, không chèn mệnh đề Chú giải 'nếu chúng có thể suy nghĩ được'."
+    },
+    {
+      "seg_id": "an4.194:0.3, 1.1, 1.2",
+      "term": "Sāmuga / Sāmugiya; nisinne",
+      "note": "Khóa cứng dị bản Mahāsaṅgīti 'Sāmuga' (thị trấn) và 'Sāmugiya' (những người Koliya ở Sāmuga), tuyệt đối không đổi sang biến thể 'Sāpūga'/'Sàpùga' của HTMC và EN Sujato. Chỉnh phân từ quá khứ 'nisinne' tại 1.2 từ 'đang ngồi xuống' thành 'đã ngồi' đúng trạng thái đã an tọa."
+    },
+    {
+      "seg_id": "an4.194:2.1–7.1",
+      "term": "pārisuddhipadhāniyaṅga / jānatā passatā / anuggahessāmi",
+      "note": "Giữ gọn 'chi phần tinh cần thanh tịnh' xuyên suốt kinh (kể cả 3 lần tại 6.2), hiểu theo quan hệ hợp từ mục đích (tatpuruṣa: chi phần tinh cần hướng đến sự thanh tịnh, xác chứng qua câu nguyện 'aparipūraṁ vā paripūressāmi...'). Bảo toàn cụm khóa cứng 'Bậc Biết, Bậc Thấy' được khôi phục tại 2.1, nghĩa 'nâng đỡ' cho 'anuggahessāmi', và 7 yếu tố tinh cần (giữ sát 'sati' = 'niệm')."
+    },
+    {
+      "seg_id": "an4.194:6.2, 6.3",
+      "term": "vimocanīyesu dhammesu cittaṁ vimoceti / sammāvimuttiṁ phusati",
+      "note": "Thống nhất cú pháp 'giải thoát tâm khỏi các pháp cần thoát ly' ở cả 6.2 và 6.3 nhằm loại bỏ sự bất nhất 'đối với'/'khỏi' và xóa bỏ nghĩa mơ hồ bị động ('các pháp cần được giải thoát'). Bảo toàn 'chứng chạm chánh giải thoát' cho 'sammāvimuttiṁ phusati' (tránh từ 'cảm xúc' dễ lệch nghĩa)."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an4.193:1.1",
+      "update": "Gỡ bỏ '(Kūṭāgārasālā)' thừa từ tm_matches.json, đồng bộ với 'Đại Lâm' (F07 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.193:2.4",
+      "update": "Đổi 'hợp pháp' → 'chính đáng, hợp theo Pháp' và thêm dấu phẩy 'Vì, bạch Thế Tôn,' (F01 MODIFIED)."
+    },
+    {
+      "seg_id": "an4.193:3.1, 7.2, 8.1, 12.2",
+      "update": "Đổi 'kinh tạng' → 'kinh điển' (F02 MODIFIED) và 'vẻ ngoài có năng lực' → 'vẻ ngoài đáng tin cậy' (F06 MODIFIED), đồng bộ an3_b15_final.json."
+    },
+    {
+      "seg_id": "an4.193:4.4, 5.4, 9.4, 10.3",
+      "update": "Đổi 'khích lệ' → 'xúi giục' trong ngữ cảnh ác nghiệp; giữ 'khích lệ' tại 13.1 (F03 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.193:5.2, 5.4, 10.1, 10.3, 13.8, 13.9",
+      "update": "Đổi 'hung bạo' → 'hung hăng' cho 'sārambha'/'sāraddha' (F05 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.193:7.2, 7.4, 12.2, 12.4",
+      "update": "Chuẩn hóa ngoặc lồng 3 tầng (‘... “...” ...’) khắc phục vết thiếu dấu đóng sau 'saṁvattantīti' trong Bilara MS (F12 MODIFIED)."
+    },
+    {
+      "seg_id": "an4.193:13.3, 13.5, 13.7, 13.9",
+      "update": "Đổi 'bằng thân, lời nói và ý.' → 'bằng thân, khẩu và ý.' (F14 MODIFIED)."
+    },
+    {
+      "seg_id": "an4.193:15.5",
+      "update": "Đổi 'đã vu khống Ta' → 'vu khống Ta' khớp thì hiện tại 'abbhācikkhanti' (F13 MODIFIED)."
+    },
+    {
+      "seg_id": "an4.193:16.5",
+      "update": "Đổi 'cây sala lớn' → 'cây sāla lớn' (2 chỗ), giữ dấu tỉnh lược '(…)' MS (F10 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.194:1.2, 5.2, 6.2, 6.3",
+      "update": "1.2: 'đang ngồi xuống' → 'đã ngồi' (F08 ACCEPTED); 5.2: 'khổ diệt’.' → 'khổ diệt.’' (F11 ACCEPTED); 6.2–6.3: thống nhất 'giải thoát tâm khỏi các pháp cần thoát ly' (F04 ACCEPTED)."
+    }
+  ]
+}

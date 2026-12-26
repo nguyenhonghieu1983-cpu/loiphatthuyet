@@ -1,0 +1,374 @@
+{
+  "batch_id": "an4_b22",
+  "phase": "phase5_06",
+  "sutta_range": "an4.117–an4.122",
+  "sutta_titles": [
+    "an4.117: Kinh Phòng Hộ (Ārakkhasutta)",
+    "an4.118: Kinh Xúc Động (Saṁvejanīyasutta)",
+    "an4.119: Kinh Sợ Hãi Thứ Nhất (Paṭhamabhayasutta)",
+    "an4.120: Kinh Sợ Hãi Thứ Hai (Dutiyabhayasutta)",
+    "an4.121: Kinh Tự Trách (Attānuvādasutta)",
+    "an4.122: Kinh Sợ Hãi Sóng Biển (Ūmibhayasutta)"
+  ],
+  "segment_count": 145,
+  "final_sha256": "ee16cf66b4460ba62047e4f1c3e6ea5c95cd36de16b17487f0da4683239c406e",
+  "r1_summary": {
+    "total_findings": 15,
+    "by_severity": {
+      "HIGH": 0,
+      "MEDIUM": 2,
+      "LOW": 8,
+      "INFO": 5
+    },
+    "critical_focus": "0 lỗi HIGH; 2 mục MEDIUM gồm F01 ('na ca pana samaṇavacanahetupi gacchatī’ti' tại an4.117:2.1 — đã sửa) và F02 (nhan đề 'Kinh Sợ Hãi Sóng Biển' tại an4.122:0.3 — giữ khóa config.py, ghi lưu ý tùy chọn cho PUBLISH_AN_4); 8 tinh chỉnh LOW (F03–F10) và 5 ghi nhận INFO (F11–F15)."
+  },
+  "t2_summary": {
+    "verdict_counts": {
+      "ACCEPTED": 7,
+      "MODIFIED": 4,
+      "REJECTED": 4
+    },
+    "edited_segments_count": 20,
+    "edited_segments": [
+      "an4.117:2.1",
+      "an4.118:1.6",
+      "an4.121:2.4",
+      "an4.121:3.4",
+      "an4.121:4.3",
+      "an4.121:5.2",
+      "an4.121:5.3",
+      "an4.121:5.4",
+      "an4.121:6.5",
+      "an4.122:2.4",
+      "an4.122:2.9",
+      "an4.122:3.4",
+      "an4.122:3.8",
+      "an4.122:3.9",
+      "an4.122:3.10",
+      "an4.122:3.11",
+      "an4.122:3.13",
+      "an4.122:4.4",
+      "an4.122:5.4",
+      "an4.122:5.8"
+    ],
+    "quote_balance": {
+      "double": "6/6",
+      "single": "25/25",
+      "nesting_errors": 0,
+      "by_sutta": {
+        "an4.117": {
+          "double": "1/1",
+          "single": "4/4"
+        },
+        "an4.118": {
+          "double": "1/1",
+          "single": "4/4"
+        },
+        "an4.119": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.120": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.121": {
+          "double": "1/1",
+          "single": "4/4"
+        },
+        "an4.122": {
+          "double": "1/1",
+          "single": "13/13"
+        }
+      }
+    },
+    "hygiene_clean": true,
+    "em_dash_balance": "3/3",
+    "em_dash_note": "3 dấu gạch ngang dài (—) tương ứng 1–1 với nguyên bản MS tại an4.119:1.3, an4.120:1.3 và an4.122:1.3.",
+    "ms_variants_locked": [
+      "Kesivagga",
+      "Bhayavagga",
+      "Ārakkhasutta",
+      "Saṁvejanīyasutta",
+      "Paṭhamabhayasutta",
+      "Dutiyabhayasutta",
+      "Attānuvādasutta",
+      "Ūmibhayasutta",
+      "Kesi",
+      "Rāhu",
+      "eraka"
+    ]
+  },
+  "known_gate_false_positives": [],
+  "adjudications": [
+    {
+      "id": "F01",
+      "seg_id": "an4.117:2.1",
+      "severity": "MEDIUM",
+      "category": "fidelity",
+      "verdict": "MODIFIED",
+      "reason": "Tiếp thu trọng tâm sửa lỗi MEDIUM của R1 đối với thành ngữ 'na ca pana samaṇavacanahetupi gacchatī’ti': thay 'ngả theo ... của các Sa-môn' (dễ hiểu nhầm là đồng tình giáo thuyết hoặc chỉ chư Tăng Phật giáo) bằng 'bị cuốn theo dù chỉ vì lời nói của các Sa-môn khác.' để diễn đạt tự nhiên và chính xác nghĩa động từ 'gacchati' (bị cuốn đi/bị tác động theo) cùng chủ thể đối lập ngoài Tăng đoàn (ghi chú rõ từ 'khác' là làm rõ theo ngữ cảnh vì MS không có 'añña').",
+      "applied_segs": [
+        "an4.117:2.1"
+      ],
+      "final_text": "Khi nào, này các Tỷ-kheo, tâm của vị Tỷ-kheo đối với các pháp gây tham đắm không tham đắm vì đã ly tham, đối với các pháp gây sân hận không sân hận vì đã ly sân, đối với các pháp gây si mê không si mê vì đã ly si, đối với các pháp gây say sưa không say sưa vì đã ly say sưa, thì vị ấy không sững sờ, không dao động, không run rẩy, không rơi vào hoảng sợ, và cũng không bị cuốn theo dù chỉ vì lời nói của các Sa-môn khác.”"
+    },
+    {
+      "id": "F02",
+      "seg_id": "an4.122:0.3",
+      "severity": "MEDIUM",
+      "category": "terminology_title",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên nhan đề khóa cứng trong pali_translator_pipeline/config.py (an4.122 → 'Kinh Sợ Hãi Sóng Biển') để đồng bộ hệ thống tệp xuất bản. Ghi nhận lưu ý biên tập tùy chọn cho mốc PUBLISH_AN_4: nguyên bản 'ūmi' chỉ có nghĩa 'sóng/sóng dữ' (không có 'biển', khớp 'udakorohantassa' ở 1.1) và thân kinh dịch 'bhaya' là 'mối nguy', nên ban biên tập có thể cân nhắc chuẩn hóa thành 'Kinh Mối Nguy Của Sóng Dữ' hoặc 'Kinh Sợ Hãi Sóng Dữ' nếu rà soát lại config.py toàn cục.",
+      "applied_segs": [],
+      "final_text": "Kinh Sợ Hãi Sóng Biển"
+    },
+    {
+      "id": "F03",
+      "seg_id": "an4.117:2.1",
+      "severity": "LOW",
+      "category": "consistency_lexical",
+      "verdict": "ACCEPTED",
+      "reason": "Đồng bộ cả 4 hợp từ cùng tiền tố 'vīta-' ('vītarāgattā, vītadosattā, vītamohattā, vītamadattā') thành 'ly tham, ly sân, ly si, ly say sưa' (bỏ biến thể 'lìa say sưa'); đồng thời hiệu chỉnh thứ tự và sắc thái sát từ điển của 4 động từ sợ hãi ('chambhati/kampati/vedhati/santāsaṁ āpajjati') thành 'không sững sờ, không dao động, không run rẩy, không rơi vào hoảng sợ,'.",
+      "applied_segs": [
+        "an4.117:2.1"
+      ],
+      "final_text": "Khi nào, này các Tỷ-kheo, tâm của vị Tỷ-kheo đối với các pháp gây tham đắm không tham đắm vì đã ly tham, đối với các pháp gây sân hận không sân hận vì đã ly sân, đối với các pháp gây si mê không si mê vì đã ly si, đối với các pháp gây say sưa không say sưa vì đã ly say sưa, thì vị ấy không sững sờ, không dao động, không run rẩy, không rơi vào hoảng sợ, và cũng không bị cuốn theo dù chỉ vì lời nói của các Sa-môn khác.”"
+    },
+    {
+      "id": "F04",
+      "seg_id": "an4.118:1.6",
+      "severity": "LOW",
+      "category": "style_clarity",
+      "verdict": "ACCEPTED",
+      "reason": "Chỉnh 'đã nhập Niết-bàn nơi Vô dư y Niết-bàn giới' thành 'đã viên tịch trong Vô dư y Niết-bàn giới' (khớp tiền lệ 'viên tịch' cho 'parinibbuto' trong canonical_tm.json), vừa khử lặp 'nơi ... nơi ...' và 'Niết-bàn ... Niết-bàn', vừa diễn đạt sát cách định sở 'anupādisesāya nibbānadhātuyā' và giữ nguyên thành tố 'giới' ('dhātu') cùng thuật ngữ khóa 'Niết-bàn'.",
+      "applied_segs": [
+        "an4.118:1.6"
+      ],
+      "final_text": "Này các Tỷ-kheo, ‘Nơi đây Như Lai đã viên tịch trong Vô dư y Niết-bàn giới,’ đó là nơi đáng chiêm bái, đáng sinh tâm xúc động đối với thiện nam tử có lòng tin."
+    },
+    {
+      "id": "F05",
+      "seg_id": "an4.121:2.4",
+      "severity": "LOW",
+      "category": "style_consistency",
+      "verdict": "ACCEPTED",
+      "reason": "Loại bỏ trùng chữ 'vì sợ hãi trước nỗi sợ ...' tại cả 4 đoạn song song dịch cấu trúc 'bhayassa bhīto': 'vì sợ hãi sự tự trách,' (2.4), 'vì sợ hãi việc bị người khác trách,' (3.4), 'vì sợ hãi hình phạt,' (5.4), và 'vì sợ hãi ác thú,' (6.5), giúp câu súc tích và tự nhiên hơn.",
+      "applied_segs": [
+        "an4.121:2.4",
+        "an4.121:3.4",
+        "an4.121:5.4",
+        "an4.121:6.5"
+      ],
+      "final_text": "Người ấy vì sợ hãi sự tự trách, nên từ bỏ thân ác hạnh, tu tập thân thiện hạnh; từ bỏ khẩu ác hạnh, tu tập khẩu thiện hạnh; từ bỏ ý ác hạnh, tu tập ý thiện hạnh; giữ gìn tự thân trong sạch."
+    },
+    {
+      "id": "F06",
+      "seg_id": "an4.121:4.3",
+      "severity": "LOW",
+      "category": "syntax_register",
+      "verdict": "MODIFIED",
+      "reason": "Chuẩn hóa cú pháp danh ngữ song song sau 'thi hành hình phạt' cho chuỗi 26 hình phạt (4.3: 26/26, 5.2: 11/11 + …pe…, 5.3: 15/15): đổi 'cạo đầu trắng như vỏ ốc' → 'đầu trọc trắng như vỏ ốc' (khớp nguyên văn mn130:7.7), 'rạch da xát nước kiềm' → 'vết rạch xát nước kiềm', và 'xoay then cửa' → 'then cửa xoay'. Không chèn thẻ HTML in nghiêng hay dấu Markdown quanh 'eraka' để tuân thủ quy chuẩn văn bản thuần JSON; việc in nghiêng tên thực vật Pāli sẽ xử lý ở tầng trình bày xuất bản.",
+      "applied_segs": [
+        "an4.121:4.3",
+        "an4.121:5.2",
+        "an4.121:5.3"
+      ],
+      "final_text": "đánh bằng roi, đánh bằng roi mây, đánh bằng gậy ngắn; chặt tay, chặt chân, chặt cả tay lẫn chân; cắt tai, cắt mũi, cắt cả tai lẫn mũi; thi hành hình phạt nồi cháo chua, đầu trọc trắng như vỏ ốc, miệng Rāhu, tràng hoa lửa, ngọn đuốc tay, dải cỏ eraka, áo vỏ cây, con linh dương, lưỡi câu rứt thịt, đồng tiền, vết rạch xát nước kiềm, then cửa xoay, ghế rơm; tưới bằng dầu sôi, cho chó ăn thịt, xiên sống trên cọc nhọn, và dùng gươm chặt đầu."
+    },
+    {
+      "id": "F07",
+      "seg_id": "an4.122:2.4",
+      "severity": "LOW",
+      "category": "modality",
+      "verdict": "ACCEPTED",
+      "reason": "Hạ sắc thái chắc chắn của 'rất có thể' xuống 'biết đâu' tại cả 4 đoạn song song (2.4, 3.4, 4.4, 5.4) để phản ánh đúng tiểu từ nguyện cách 'appeva nāma ... paññāyethā’ti' và khớp đa số tiền lệ trong canonical_tm.json (25 lượt 'biết đâu' so với 4 'rất có thể').",
+      "applied_segs": [
+        "an4.122:2.4",
+        "an4.122:3.4",
+        "an4.122:4.4",
+        "an4.122:5.4"
+      ],
+      "final_text": "biết đâu sự chấm dứt toàn bộ khối khổ đau này sẽ được hiển lộ.’"
+    },
+    {
+      "id": "F08",
+      "seg_id": "an4.122:2.9",
+      "severity": "LOW",
+      "category": "modality",
+      "verdict": "ACCEPTED",
+      "reason": "Đổi 'có thể khuyên răn và giáo giới chúng ta!' thành 'cần phải khuyên răn và giáo giới chúng ta!' để giữ đúng sắc thái nghĩa vụ/áp đặt của phân từ tương lai bị động (gerundive) 'ovaditabbaṁ anusāsitabbaṁ maññanti'.",
+      "applied_segs": [
+        "an4.122:2.9"
+      ],
+      "final_text": "Thế mà nay những người này, trông chỉ đáng tuổi con, tuổi cháu của chúng ta, lại tự cho là cần phải khuyên răn và giáo giới chúng ta!’"
+    },
+    {
+      "id": "F09",
+      "seg_id": "an4.122:3.8",
+      "severity": "LOW",
+      "category": "clarity",
+      "verdict": "ACCEPTED",
+      "reason": "Sửa cả 4 câu đối ứng tại an4.122:3.8–3.11 từ 'không muốn gì thì không nhai/ăn/nếm/uống thứ ấy' (dễ đọc nhầm là 'chẳng muốn thứ gì cả') thành 'muốn thứ gì thì nhai/ăn/nếm/uống thứ ấy, thứ gì không muốn thì không nhai/ăn/nếm/uống thứ ấy;', bám sát cặp đại từ quan hệ 'yaṁ ... taṁ ... yaṁ na ... na taṁ'.",
+      "applied_segs": [
+        "an4.122:3.8",
+        "an4.122:3.9",
+        "an4.122:3.10",
+        "an4.122:3.11"
+      ],
+      "final_text": "‘Trước kia, khi còn là người tại gia, chúng ta muốn thứ gì thì nhai thứ ấy, thứ gì không muốn thì không nhai thứ ấy;"
+    },
+    {
+      "id": "F10",
+      "seg_id": "an4.122:5.8",
+      "severity": "LOW",
+      "category": "consistency_formula",
+      "verdict": "ACCEPTED",
+      "reason": "Đồng bộ an4.122:5.8 từ 'từ bỏ học giới, hoàn tục về đời sống thấp kém.' sang 'từ bỏ học giới mà trở về đời sống thấp kém.' để khớp 100% với 7 câu công thức song song trong bài (2.10, 2.11, 3.14, 3.15, 4.12, 4.13, 5.9) và đa số tiền lệ trong canonical_tm.json (9 vs 4).",
+      "applied_segs": [
+        "an4.122:5.8"
+      ],
+      "final_text": "Với tâm bị dục tham khuấy đảo, vị ấy từ bỏ học giới mà trở về đời sống thấp kém."
+    },
+    {
+      "id": "F11",
+      "seg_id": "an4.117:1.3",
+      "severity": "INFO",
+      "category": "punctuation",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên vị trí dấu phẩy trong ngoặc đơn đóng tại an4.117:1.3–1.6 và an4.118:1.3–1.6 để đồng bộ với quy ước đã khóa trong kho kinh song ngữ (đối chiếu dn16:5.8.3–6 đều đặt ‘...,’ bên trong ngoặc đóng). Cân bằng ngoặc toàn lô tuyệt đối (6/6 ngoặc kép, 25/25 ngoặc đơn, 0 lỗi lồng).",
+      "applied_segs": [],
+      "final_text": "‘Mong rằng đối với các pháp gây tham đắm, tâm ta chớ có tham đắm,’ tự chính mình cần phải thực hành không phóng dật, niệm và phòng hộ tâm;"
+    },
+    {
+      "id": "F12",
+      "seg_id": "an4.118:1.1",
+      "severity": "INFO",
+      "category": "nuance",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên 'đáng chiêm bái' cho 'dassanīyāni' tại an4.118:1.1, 1.3–1.7 để thống nhất với dn16:5.8.1–7 ('nơi chiêm bái') và cách dùng chuẩn quen thuộc của Phật giáo Việt Nam cho Tứ động tâm; ghi nhận sắc thái nghĩa gốc 'đáng xem / đáng chiêm ngưỡng' trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "“Này các Tỷ-kheo, có bốn nơi đáng chiêm bái, đáng sinh tâm xúc động đối với thiện nam tử có lòng tin."
+    },
+    {
+      "id": "F13",
+      "seg_id": "an4.120:2.1",
+      "severity": "INFO",
+      "category": "cross_batch_title",
+      "verdict": "REJECTED",
+      "reason": "Không cần chỉnh sửa: đã đối chiếu trực tiếp toàn bộ 10 nhan đề kinh Phẩm 12 (Kesivagga) trong pali_translator_pipeline/config.py (dòng 8701–8710), xác nhận khớp 10/10 kể cả 'patodo' = 'Gậy Thúc Ngựa' (an4.113: 'Kinh Gậy Thúc Ngựa'). Ghi chú thêm là lô an4_b21 chưa xuất tệp _final.json tại thời điểm thẩm định T2.",
+      "applied_segs": [],
+      "final_text": "Kesi, Tốc Độ và Gậy Thúc Ngựa,"
+    },
+    {
+      "id": "F14",
+      "seg_id": "an4.121:5.2",
+      "severity": "INFO",
+      "category": "modality_nuance",
+      "verdict": "MODIFIED",
+      "reason": "Giữ nguyên 'cũng có thể bắt giữ ta mà thi hành' tại an4.121:5.2 vì bám sát sắc thái giả định khả năng của nguyện cách 'kāreyyuṁ'; riêng cụm 'sunakhehipi khādāpente/-eyyuṁ' tại 4.3 và 5.3 được siết sát động từ sai khiến căn √khād thành 'cho chó ăn thịt' (thay 'cho chó cắn xé', khớp đa số 2/1 tiền lệ TM tại mn14:13.3 và mn129:29.2).",
+      "applied_segs": [
+        "an4.121:4.3",
+        "an4.121:5.3"
+      ],
+      "final_text": "‘Vì nhân những nghiệp ác như vậy mà vua chúa bắt giữ tên trộm cướp phạm tội, thi hành đủ loại hình phạt tra tấn: đánh bằng roi … dùng gươm chặt đầu. Nếu ta cũng làm nghiệp ác như vậy, thì vua chúa cũng có thể bắt giữ ta mà thi hành đủ loại hình phạt tra tấn như vậy: đánh bằng roi, đánh bằng roi mây, đánh bằng gậy ngắn; chặt tay, chặt chân, chặt cả tay lẫn chân; cắt tai, cắt mũi, cắt cả tai lẫn mũi; thi hành hình phạt nồi cháo chua, đầu trọc trắng như vỏ ốc;"
+    },
+    {
+      "id": "F15",
+      "seg_id": "an4.122:3.13",
+      "severity": "INFO",
+      "category": "minor_addition",
+      "verdict": "MODIFIED",
+      "reason": "Bỏ từ thêm nhẹ 'muốn' ở an4.122:3.13 ('dường như họ cũng bịt miệng chúng ta lại!’') cho sát động từ 'karonti'; giữ nguyên 'khoác y phục không chỉnh tề' tại an4.122:5.6–5.7 vì khớp đúng hai câu canonical_tm.json ('y phục' theo nghĩa cổ/trang trọng vẫn dùng chung cho cả hàng tại gia).",
+      "applied_segs": [
+        "an4.122:3.13"
+      ],
+      "final_text": "ngay cả những món ăn cứng hay món ăn mềm thượng hạng mà các gia chủ có lòng tin cúng dường cho chúng ta vào ban ngày phi thời, dường như họ cũng bịt miệng chúng ta lại!’"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "an4.117:0.2–0.3; an4.118:0.2–0.3; an4.119:0.2–0.3; an4.120:0.2–0.3; an4.121:0.2–0.3; an4.122:0.2–0.3",
+      "term": "12. Kesivagga / 13. Bhayavagga / Ūmibhayasutta",
+      "note": "Bảo toàn chuẩn xác tiêu đề phẩm :0.2 theo config.py ('12. Phẩm Kesi' cho an4.117–4.120; '13. Phẩm Sợ Hãi' cho an4.121–4.122) và toàn bộ 6 nhan đề kinh khóa config.py. Riêng an4.122:0.3 ('Ūmibhayasutta') giữ khóa 'Kinh Sợ Hãi Sóng Biển' kèm khuyến nghị biên tập tùy chọn ở mốc PUBLISH_AN_4 vì nguyên bản 'ūmi' chỉ nghĩa là 'sóng/sóng dữ' (không có yếu tố 'biển') và thân kinh dịch 'bhaya' là 'mối nguy' (F02)."
+    },
+    {
+      "seg_id": "an4.117:1.3–1.6",
+      "term": "mā ... rajjī / dussī / muyhī / majjī",
+      "note": "Giữ nguyên hiệu đính ngữ pháp quan trọng của T1 trước lỗi tự điển tra nhầm thành danh từ ('rajja', 'dussa', 'majja'): sau tiểu từ cấm đoán 'mā', cả bốn hình thái là động từ ngăn cấm/quá khứ ứng với rajjati, dussati, muyhati, majjati, đồng thời khôi phục đầy đủ vế điệp bị lược dấu '…' ở 1.4–1.5 và tách rõ 'say sưa' (mada) khỏi 'tham đắm' (rāga)."
+    },
+    {
+      "seg_id": "an4.117:2.1",
+      "term": "vīta- (-ttā) / chambhati, kampati, vedhati, santāsaṁ āpajjati / na ca pana samaṇavacanahetupi gacchati",
+      "note": "Sửa triệt để lỗi bản cũ hiểu hậu tố trừu tượng -ttā thành 'tự ngã' (attā), đồng bộ cả 4 tiền tố 'vīta-' thành 'ly' ('ly tham, ly sân, ly si, ly say sưa') (F03), điều chỉnh thứ tự và sắc thái 4 động từ dao động sợ hãi sát từ điển ('không sững sờ, không dao động, không run rẩy, không rơi vào hoảng sợ'), và làm rõ thành ngữ 'na ca pana samaṇavacanahetupi gacchati' thành 'không bị cuốn theo dù chỉ vì lời nói của các Sa-môn khác.' (ghi chú: 'khác' mang tính làm rõ ngữ cảnh ngoài Tăng đoàn vì MS không có từ 'añña') (F01)."
+    },
+    {
+      "seg_id": "an4.118:1.1–1.7",
+      "term": "dassanīyāni saṁvejanīyāni ṭhānāni / anupādisesāya nibbānadhātuyā parinibbuto",
+      "note": "Đồng bộ khung Tứ động tâm với dn16:5.8.1–7: giữ 'đáng chiêm bái' cho 'dassanīyāni' theo tập quán Phật học Việt Nam (ghi nhận nghĩa gốc 'đáng xem / đáng chiêm ngưỡng', F12), giữ dấu phẩy trong ngoặc đóng theo chuẩn toàn bộ kinh (F11), và chỉnh an4.118:1.6 thành 'đã viên tịch trong Vô dư y Niết-bàn giới' để bỏ lặp từ 'nơi' và 'Niết-bàn' trong khi bảo toàn 'giới' (dhātu) (F04)."
+    },
+    {
+      "seg_id": "an4.119:1.3; an4.120:1.3, 1.6, 2.0–2.4",
+      "term": "Uddāna: Kesivaggo dutiyo / Tassuddānaṁ / patodo",
+      "note": "Bảo toàn 3 dấu gạch ngang dài (—) tương ứng nguyên bản MS tại an4.119:1.3, an4.120:1.3 và an4.122:1.3 (em-dash balance 3/3). Khôi phục trọn vẹn câu kết phẩm an4.120:1.6 và kệ Uddāna 2.0–2.4 ('Tassuddānaṁ' = 'Kệ tóm tắt phẩm này:', không lẫn với thuật ngữ khóa 'udāna'). Đối chiếu xác nhận khớp 10/10 nhan đề kinh Phẩm 12 trong config.py (dòng 8701–8710), gồm cả 'patodo' = 'Gậy Thúc Ngựa' (an4.113) (F13)."
+    },
+    {
+      "seg_id": "an4.121:2.4, 3.4, 5.4, 6.5",
+      "term": "bhayassa bhīto / pābhataṁ / kiñca taṁ ... na",
+      "note": "Khử cấu trúc trùng chữ 'vì sợ hãi trước nỗi sợ ...' tại 4 đoạn song song bằng cách viết gọn 'vì sợ hãi sự tự trách / việc bị người khác trách / hình phạt / ác thú' (F05). Bảo toàn câu hỏi tu từ phủ định kép 'kiñca taṁ ... na' (2.3, 3.3, 6.4), chuẩn hóa 'pābhataṁ' ở 5.4 là 'tài sản của người khác' và thống nhất 'duggati' là 'ác thú' xuyên suốt."
+    },
+    {
+      "seg_id": "an4.121:4.3, 5.2, 5.3",
+      "term": "26 kammakāraṇā: saṅkhamuṇḍika / khārāpatacchika / palighaparivattika / sunakhehipi khādāpente",
+      "note": "Kiểm chứng đủ 26/26 hình phạt tại 4.3, câu lược …pe… (mục 1–26) kèm 11/11 mục đầu tại 5.2, và 15/15 mục sau tại 5.3. Chuẩn hóa 3 động ngữ thành danh ngữ song song sau 'thi hành hình phạt': 'đầu trọc trắng như vỏ ốc' (khớp mn130:7.7), 'vết rạch xát nước kiềm', và 'then cửa xoay'; giữ nguyên 'eraka' dạng văn bản thuần JSON (in nghiêng để tầng xuất bản HTML xử lý) (F06). Siết 'cho chó cắn xé' → 'cho chó ăn thịt' theo nghĩa sai khiến √khād và đa số TM (mn14:13.3, mn129:29.2), đồng thời giữ 'cũng có thể' cho nguyện cách 'kāreyyuṁ' ở 5.2 (F14)."
+    },
+    {
+      "seg_id": "an4.122:2.4, 3.4, 4.4, 5.4; 2.9; 3.8–3.11; 3.13",
+      "term": "appeva nāma ... paññāyetha / ovaditabbaṁ anusāsitabbaṁ / yaṁ ... taṁ / mukhāvaraṇaṁ",
+      "note": "Tinh chỉnh hàng loạt sắc thái tình thái và minh bạch cú pháp trong an4.122: đổi 'rất có thể' → 'biết đâu' cho 'appeva nāma' + nguyện cách (khớp đa số 25/4 TM, F07); đổi 'có thể' → 'cần phải' cho phân từ tương lai bị động 'ovaditabbaṁ anusāsitabbaṁ' (F08); viết rõ cặp đối ứng 'muốn thứ gì ... thứ gì không muốn thì không ... thứ ấy' ở 3.8–3.11 (F09); bỏ chữ 'muốn' thêm nhẹ ở 3.13 ('dường như họ cũng bịt miệng chúng ta lại!’') (F15)."
+    },
+    {
+      "seg_id": "an4.122:4.6, 5.6–5.8",
+      "term": "sikkhaṁ paccakkhāya hīnāyāvattati / dunnivatthaṁ vā duppārutaṁ vā",
+      "note": "Bảo toàn việc khôi phục mệnh đề bị bản cũ lược sót tại an4.122:4.6 ('trông thấy một gia chủ hay con trai gia chủ') và 4 ẩn dụ nguy hiểm đường nước khóa nhất quán với TM (sóng dữ/phẫn nộ và bực tức, cá sấu/tính tham ăn, nước xoáy/năm dục trưởng dưỡng, cá dữ/người nữ). Đồng bộ an4.122:5.8 thành 'từ bỏ học giới mà trở về đời sống thấp kém.' khớp 7 câu song song và đa số 9/4 TM (F10). Giữ 'khoác y phục không chỉnh tề' ở 5.6–5.7 theo tiền lệ canonical_tm.json (F15)."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an4.117:2.1",
+      "update": "Sửa MEDIUM F01 ('ngả theo ... các Sa-môn' → 'bị cuốn theo dù chỉ vì lời nói của các Sa-môn khác.') và F03 (đồng bộ 4 vế 'ly tham, ly sân, ly si, ly say sưa'; chỉnh 'không sững sờ, không dao động, không run rẩy, không rơi vào hoảng sợ,') (F01 MODIFIED, F03 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.118:1.6",
+      "update": "Đổi 'đã nhập Niết-bàn nơi Vô dư y Niết-bàn giới' → 'đã viên tịch trong Vô dư y Niết-bàn giới' để khử lặp từ và sát cách định sở (F04 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.121:2.4, 3.4, 5.4, 6.5",
+      "update": "Tinh gọn 'vì sợ hãi trước nỗi sợ ...' → 'vì sợ hãi sự tự trách / việc bị người khác trách / hình phạt / ác thú' (F05 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.121:4.3, 5.2, 5.3",
+      "update": "Chuẩn hóa danh ngữ trong chuỗi 26 hình phạt ('đầu trọc trắng như vỏ ốc', 'vết rạch xát nước kiềm', 'then cửa xoay'; không chèn thẻ HTML quanh 'eraka') và siết 'cho chó cắn xé' → 'cho chó ăn thịt' ở 4.3/5.3, giữ 'cũng có thể' ở 5.2 (F06 MODIFIED, F14 MODIFIED)."
+    },
+    {
+      "seg_id": "an4.122:2.4, 3.4, 4.4, 5.4",
+      "update": "Đổi 'rất có thể' → 'biết đâu' cho 'appeva nāma ... paññāyetha' (khớp 25/4 TM) (F07 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.122:2.9",
+      "update": "Đổi 'tự cho là có thể khuyên răn' → 'tự cho là cần phải khuyên răn' theo phân từ tương lai bị động '-tabba' (F08 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.122:3.8–3.11",
+      "update": "Sửa 'không muốn gì thì không nhai/ăn/nếm/uống thứ ấy' → 'muốn thứ gì thì nhai/ăn/nếm/uống thứ ấy, thứ gì không muốn thì không nhai/ăn/nếm/uống thứ ấy;' (F09 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.122:3.13",
+      "update": "Bỏ từ thêm nhẹ 'muốn' ('dường như họ cũng bịt miệng chúng ta lại!’'); giữ 'y phục không chỉnh tề' ở 5.6–5.7 theo TM (F15 MODIFIED)."
+    },
+    {
+      "seg_id": "an4.122:5.8",
+      "update": "Đồng bộ 'từ bỏ học giới, hoàn tục về đời sống thấp kém.' → 'từ bỏ học giới mà trở về đời sống thấp kém.' khớp 7 câu song song (F10 ACCEPTED)."
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+{
+  "batch_id": "an4_b30",
+  "phase": "phase5_07",
+  "sutta_range": "an4.174–an4.179",
+  "sutta_titles": [
+    "an4.174: Kinh Ānanda (Ānandasutta)",
+    "an4.175: Kinh Upavāṇa (Upavāṇasutta)",
+    "an4.176: Kinh Mong Cầu (Āyācanasutta)",
+    "an4.177: Kinh Rāhula (Rāhulasutta)",
+    "an4.178: Kinh Hồ Nước Bẩn (Jambālīsutta)",
+    "an4.179: Kinh Niết-bàn (Nibbānasutta)"
+  ],
+  "segment_count": 154,
+  "final_sha256": "59449086c438f11a4e198cdc784e82fcf595efc36c30ff8c4736352cacf2b82c",
+  "r1_summary": {
+    "total_findings": 12,
+    "by_severity": {
+      "HIGH": 0,
+      "MEDIUM": 1,
+      "LOW": 6,
+      "INFO": 5
+    },
+    "critical_focus": "0 lỗi HIGH; 1 mục MEDIUM (F01: bất nhất Hatthaka Āḷavaka / Hatthaka ở Āḷavī ở an4.176:3.2–3.3); 6 tinh chỉnh LOW (F02–F07: cấu trúc tứ cú atthi/natthi, appapañcaṁ, abhavissa & saupādāna, antakaro hoti, thể bị động bajjheyya, dấu câu sau ?’); 5 ghi nhận INFO (F08–F12)."
+  },
+  "t2_summary": {
+    "verdict_counts": {
+      "ACCEPTED": 5,
+      "MODIFIED": 3,
+      "REJECTED": 4
+    },
+    "edited_segments_count": 26,
+    "edited_segments": [
+      "an4.174:2.1",
+      "an4.174:4.1",
+      "an4.174:6.1",
+      "an4.174:8.1",
+      "an4.174:10.1",
+      "an4.174:10.3",
+      "an4.174:10.5",
+      "an4.174:10.7",
+      "an4.174:11.1",
+      "an4.174:11.2",
+      "an4.174:11.3",
+      "an4.174:11.4",
+      "an4.175:10.1",
+      "an4.175:10.3",
+      "an4.175:10.5",
+      "an4.175:10.7",
+      "an4.175:11.1",
+      "an4.175:11.2",
+      "an4.175:11.3",
+      "an4.175:11.4",
+      "an4.175:11.8",
+      "an4.176:3.3",
+      "an4.178:1.7",
+      "an4.178:2.5",
+      "an4.179:2.1",
+      "an4.179:3.2"
+    ],
+    "quote_balance": {
+      "double": "27/27",
+      "single": "36/36",
+      "nesting_errors": 0,
+      "by_sutta": {
+        "an4.174": {
+          "double": "10/10",
+          "single": "12/12"
+        },
+        "an4.175": {
+          "double": "10/10",
+          "single": "8/8"
+        },
+        "an4.176": {
+          "double": "1/1",
+          "single": "4/4"
+        },
+        "an4.177": {
+          "double": "1/1",
+          "single": "4/4"
+        },
+        "an4.178": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.179": {
+          "double": "4/4",
+          "single": "8/8"
+        }
+      }
+    },
+    "hygiene_clean": true,
+    "em_dash_balance": "0/0",
+    "em_dash_note": "Không có dấu gạch ngang dài (—) trong cả nguyên bản MS lẫn bản dịch cuối.",
+    "ms_variants_locked": [
+      "Sañcetaniyavagga",
+      "Ānandasutta",
+      "Upavāṇasutta",
+      "Mahākoṭṭhika",
+      "phassāyatanānaṁ",
+      "appapañcaṁ",
+      "abhavissa",
+      "caraṇavipanno",
+      "caraṇasampanno",
+      "Hatthaka Āḷavaka",
+      "veḷukaṇḍakiyā ca nandamātā",
+      "virājeti",
+      "mānābhisamayā",
+      "bajjheyya",
+      "pakkhandati",
+      "adhimuccati",
+      "jambālī",
+      "āḷippabhedo",
+      "ṭhitibhāgiyā",
+      "nibbedhabhāgiyā"
+    ]
+  },
+  "known_gate_false_positives": [
+    {
+      "pattern": "āvuso -> Này Hiền giả / này Hiền giả",
+      "segs": "an4.174:2.1–11.7; an4.175:2.1–11.8; an4.179:1.3–3.3",
+      "reason": "Hiến pháp v1.1.0-LOCKED minh họa dạng số nhiều ‘này chư Hiền (āvuso)’; trong cả ba kinh đối thoại tay đôi này dùng số ít ‘Này Hiền giả’ / ‘này Hiền giả’ là chính xác về số ngữ pháp Pāli (F09)."
+    }
+  ],
+  "adjudications": [
+    {
+      "id": "F01",
+      "seg_id": "an4.176:3.2, an4.176:3.3",
+      "severity": "MEDIUM",
+      "category": "proper_noun_consistency",
+      "verdict": "ACCEPTED",
+      "reason": "Chấp thuận hoàn toàn: đồng bộ an4.176:3.3 từ ‘Hatthaka ở Āḷavī’ thành ‘Hatthaka Āḷavaka’ khớp 1–1 với an4.176:3.2 theo đúng cụm Pāli ‘hatthako ca āḷavako’, không tự quy đổi sang địa danh ‘Āḷavī’ không xuất hiện trực tiếp trong MS. Khắc phục luôn sự bất nhất vốn kế thừa từ tm_matches.json ở cặp 3.2–3.3.",
+      "applied_segs": [
+        "an4.176:3.3"
+      ],
+      "final_text": "Này các Tỷ-kheo, đó là cán cân, đó là chuẩn mực cho các nam cư sĩ đệ tử của Ta, tức là gia chủ Citta và Hatthaka Āḷavaka."
+    },
+    {
+      "id": "F02",
+      "seg_id": "an4.174:2.1, an4.174:4.1, an4.174:6.1, an4.174:8.1, an4.174:10.1, an4.174:10.3, an4.174:10.5, an4.174:10.7, an4.174:11.1–11.4",
+      "severity": "LOW",
+      "category": "wording_and_phrasing",
+      "verdict": "MODIFIED",
+      "reason": "Tiếp thu hướng gọn câu tứ cú và khử sắc thái hỏi đuôi ‘phải không?’ ở câu 4.1/10.3, nhưng điều chỉnh đồng bộ hơn đề xuất của R1 (vốn giữ ‘còn có’/‘không còn’ ở vế 1–2 và bỏ ‘còn’ ở vế 3–4): bỏ hẳn chữ ‘còn’ trên cả 4 vế để phản ánh sát động từ ‘atthi’/‘natthi’ không gán thêm sắc thái thời gian (‘still/no longer’), tách nhịp rõ bằng dấu phẩy ở vế 3–4 (‘vừa có, vừa không có’, ‘không phải có, cũng không phải không có’), và đổi ‘phải không?’ thành trợ từ trung tính ‘chăng?’ ở 4.1 và 10.3.",
+      "applied_segs": [
+        "an4.174:2.1",
+        "an4.174:4.1",
+        "an4.174:6.1",
+        "an4.174:8.1",
+        "an4.174:10.1",
+        "an4.174:10.3",
+        "an4.174:10.5",
+        "an4.174:10.7",
+        "an4.174:11.1",
+        "an4.174:11.2",
+        "an4.174:11.3",
+        "an4.174:11.4"
+      ],
+      "final_text": "“Này Hiền giả, do sự ly tham và đoạn diệt không còn dư tàn của sáu xúc xứ, không phải có, cũng không phải không có gì khác nữa không?”"
+    },
+    {
+      "id": "F03",
+      "seg_id": "an4.174:11.1–11.4",
+      "severity": "LOW",
+      "category": "lexical_precision",
+      "verdict": "ACCEPTED",
+      "reason": "Chấp thuận hoàn toàn: đổi ‘điều không phải hý luận’ thành ‘điều không có hý luận’ ở cả 4 câu 11.1–11.4 để diễn đạt đúng cấu trúc tính từ/sở hữu cách phủ định ‘appapañcaṁ’ (a-papañca, trạng thái vắng bặt hý luận) và giữ động từ ngoại động ‘hý luận’ sát với ‘papañceti’.",
+      "applied_segs": [
+        "an4.174:11.1",
+        "an4.174:11.2",
+        "an4.174:11.3",
+        "an4.174:11.4"
+      ],
+      "final_text": "“‘Này Hiền giả, do sự ly tham và đoạn diệt không còn dư tàn của sáu xúc xứ, có gì khác nữa’, nói như vậy là hý luận điều không có hý luận."
+    },
+    {
+      "id": "F04",
+      "seg_id": "an4.175:11.1–11.3",
+      "severity": "LOW",
+      "category": "tone_and_modality",
+      "verdict": "MODIFIED",
+      "reason": "Chấp thuận đổi ‘kẻ vẫn còn chấp thủ’ sang ‘người vẫn còn chấp thủ’ (trung tính, khớp ‘saupādānova samāno’ và đồng bộ với ‘người chấm dứt’, ‘người khiếm khuyết/thành tựu về hạnh’) và bổ sung ‘sẽ’ biểu thị thức điều kiện phản thực tế ‘abhavissa’ ở 11.1–11.3; mở rộng thêm ‘sẽ’ cho cả câu 11.4 (vốn cũng lặp hai lần ‘abhavissa’) để đồng bộ trọn bộ 4 mệnh đề phản chứng, đồng thời giữ nguyên thuật ngữ khóa chính ‘kẻ phàm phu’ cho ‘puthujjana’ ở 11.4–11.5.",
+      "applied_segs": [
+        "an4.175:11.1",
+        "an4.175:11.2",
+        "an4.175:11.3",
+        "an4.175:11.4"
+      ],
+      "final_text": "“Này Hiền giả, nếu nhờ minh mà trở thành người chấm dứt, thì người vẫn còn chấp thủ cũng sẽ trở thành người chấm dứt."
+    },
+    {
+      "id": "F05",
+      "seg_id": "an4.175:11.8",
+      "severity": "LOW",
+      "category": "formula_consistency",
+      "verdict": "ACCEPTED",
+      "reason": "Chấp thuận hoàn toàn: đổi ‘Khi biết và thấy như thật, vị ấy là người chấm dứt.”’ thành ‘Do biết và thấy như thật, vị ấy trở thành người chấm dứt.”’ để đồng bộ với 13 phân đoạn trước đó (17 lần xuất hiện ‘antakaro hoti/abhavissa’ trước câu 11.8, tổng cộng 18 lần trên 14 phân đoạn toàn kinh) và khử sắc thái thời gian thuần túy ở ‘Khi’ so với phân từ hiện tại ‘jānaṁ passaṁ’.",
+      "applied_segs": [
+        "an4.175:11.8"
+      ],
+      "final_text": "Do biết và thấy như thật, vị ấy trở thành người chấm dứt.”"
+    },
+    {
+      "id": "F06",
+      "seg_id": "an4.178:1.7, an4.178:2.5",
+      "severity": "LOW",
+      "category": "grammatical_voice",
+      "verdict": "ACCEPTED",
+      "reason": "Chấp thuận hoàn toàn: ‘bajjheyya’ là thể bị động khả năng cách của √bandh (‘bajjhati’ = bị trói buộc, bị cột chặt). Đổi ‘cột chặt vào cành cây’ (1.7) và ‘không cột chặt vào cành cây’ (2.5) thành ‘bị cột chặt vào cành cây’ và ‘không bị cột chặt vào cành cây’ cho chuẩn xác ngữ pháp Pāli và tự nhiên trong tiếng Việt.",
+      "applied_segs": [
+        "an4.178:1.7",
+        "an4.178:2.5"
+      ],
+      "final_text": "Ví như, này các Tỷ-kheo, có người dùng bàn tay dính nhựa nắm lấy một cành cây, bàn tay ấy của người đó sẽ dính vào, bám chặt lấy và bị cột chặt vào cành cây;"
+    },
+    {
+      "id": "F07",
+      "seg_id": "an4.174:10.1, an4.174:10.3, an4.174:10.5, an4.174:10.7, an4.175:10.1, an4.175:10.3, an4.175:10.5, an4.175:10.7",
+      "severity": "LOW",
+      "category": "punctuation",
+      "verdict": "ACCEPTED",
+      "reason": "Chấp thuận hoàn toàn: lược bỏ dấu phẩy thừa ngay sau cụm ‘?’’ tại cả 8 phân đoạn (an4.174:10.1, 10.3, 10.5, 10.7 và an4.175:10.1, 10.3, 10.5, 10.7) theo đúng quy chuẩn dấu câu tiếng Việt hiện đại; giữ nguyên dấu phẩy sau câu trần thuật ‘’,’ ở an4.174:11.1–11.4.",
+      "applied_segs": [
+        "an4.174:10.1",
+        "an4.174:10.3",
+        "an4.174:10.5",
+        "an4.174:10.7",
+        "an4.175:10.1",
+        "an4.175:10.3",
+        "an4.175:10.5",
+        "an4.175:10.7"
+      ],
+      "final_text": "“‘Này Hiền giả Xá-lợi-phất, có phải nhờ minh mà trở thành người chấm dứt không?’ khi được hỏi như vậy,"
+    },
+    {
+      "id": "F08",
+      "seg_id": "an4.174:0.2–an4.179:0.2",
+      "severity": "INFO",
+      "category": "commentarial_nuance",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên ‘18. Phẩm Tư Tâm Sở’ để đồng bộ 100% với cấu hình config.py và các kinh đầu phẩm 18 đã dịch ở lô trước; ghi nhận sắc thái từ nguyên ‘sañcetaniya’ (căn cứ cetanā, không có từ cetasika trong nguyên bản Pāli) tại philological_notes.",
+      "applied_segs": [],
+      "final_text": "18. Phẩm Tư Tâm Sở"
+    },
+    {
+      "id": "F09",
+      "seg_id": "an4.174:2.1–11.7, an4.175:2.1–11.8, an4.179:1.3–3.3",
+      "severity": "INFO",
+      "category": "pronoun_note",
+      "verdict": "REJECTED",
+      "reason": "Ghi nhận kiểm chứng đúng, không phát sinh lỗi cần sửa: dạng số ít ‘Này Hiền giả’ / ‘này Hiền giả’ hoàn toàn chuẩn xác cho ba bài kinh đối thoại tay đôi; đã đăng ký vào known_gate_false_positives để tránh báo sai tự động.",
+      "applied_segs": [],
+      "final_text": "“Chớ có nói vậy, này Hiền giả.”"
+    },
+    {
+      "id": "F10",
+      "seg_id": "an4.176:4.2, an4.176:4.3",
+      "severity": "INFO",
+      "category": "proper_noun_rendering",
+      "verdict": "REJECTED",
+      "reason": "Ghi nhận kiểm chứng đúng, không cần chỉnh sửa: cụm ‘mẹ của Nanda ở Veḷukaṇḍaka’ chuẩn xác và nhất quán giữa 4.2 và 4.3, khôi phục đúng dấu phụ Pāli (ḷ, ṇḍ, Nanda). Đối chiếu giải trình với quyết định F01 (‘Hatthaka Āḷavaka’) trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "‘Mong tôi được như nữ cư sĩ Khujjuttarā và mẹ của Nanda ở Veḷukaṇḍaka.’"
+    },
+    {
+      "id": "F11",
+      "seg_id": "an4.177:2.1–5.1, an4.177:2.2–5.2",
+      "severity": "INFO",
+      "category": "idiomatic_rendering",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên cách dịch súc tích và chuẩn mực kinh điển ‘tất cả đều chỉ là địa/thủy/hỏa/phong giới’ và ‘cần phải thấy như thật bằng chánh trí tuệ như vậy’, tránh lặp đại từ ‘điều ấy’ ngay sau ba vế ‘Cái này...’; ghi nhận đặc điểm cú pháp ‘pathavīdhāturevesā’ và ‘evametaṁ’ trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "‘Cái này không phải của tôi, tôi không phải là cái này, cái này không phải là tự ngã của tôi’, cần phải thấy như thật bằng chánh trí tuệ như vậy."
+    },
+    {
+      "id": "F12",
+      "seg_id": "an4.178:1.5–4.10, an4.179:2.1, an4.179:3.2",
+      "severity": "INFO",
+      "category": "terminology_clarity",
+      "verdict": "MODIFIED",
+      "reason": "Giữ ‘phóng tới’ cho ‘pakkhandati’ ở an4.178 (bám sát nghĩa động lực ‘springs forward’ của pa + √skand, không trùng thuật ngữ với ‘pamāda/phóng dật’). Tiếp thu hai đề xuất nâng cao độ chính xác ở an4.179:2.1 và 3.2: đổi ‘an trú’ → ‘ổn định’ cho ‘ṭhitibhāgiyā’ (tránh trùng với ‘an trú’ = viharati ở an4.178) và đổi ‘thể nhập’ → ‘xuyên thấu’ cho ‘nibbedhabhāgiyā’ (làm rõ căn nghĩa ni + √vyadh = đâm xuyên/thấu triệt).",
+      "applied_segs": [
+        "an4.179:2.1",
+        "an4.179:3.2"
+      ],
+      "final_text": "“Này Hiền giả Ānanda, ở đây, các chúng sinh không như thật tuệ tri ‘đây là các tưởng dự phần vào suy giảm’, không như thật tuệ tri ‘đây là các tưởng dự phần vào ổn định’, không như thật tuệ tri ‘đây là các tưởng dự phần vào thù thắng’, không như thật tuệ tri ‘đây là các tưởng dự phần vào xuyên thấu’."
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "an4.174:0.2–an4.179:0.2",
+      "term": "18. Sañcetaniyavagga",
+      "note": "Bảo toàn tên phẩm ‘18. Phẩm Tư Tâm Sở’ thống nhất với config.py và phần đầu phẩm 18. Về ngữ nguyên Pāli, ‘sañcetaniya’ dẫn xuất từ ‘cetanā’ (tư/cố ý), không hàm chứa chữ ‘tâm sở’ (cetasika — thuật ngữ Luận tạng về sau) (F08)."
+    },
+    {
+      "seg_id": "an4.174:1.1–11.7",
+      "term": "Ānandasutta; phassāyatanānaṁ; asesavirāganirodhā; gati; papañcavūpasamo",
+      "note": "Duy trì đúng dị bản Mahāsaṅgīti (chỉ gồm đối thoại giữa Tôn giả Ānanda và Tôn giả Mahākoṭṭhika, không có đoạn mở đầu với Xá-lợi-phất như bản HTMC); giữ khóa cứng ‘sáu xúc xứ’ (phassāyatana), trật tự MS ‘sự ly tham và đoạn diệt không còn dư tàn’, nghĩa ‘phạm vi’ cho ‘gati’ và ‘lắng dịu’ cho ‘vūpasamo’; khôi phục trọn vẹn an4.174:10.3–10.8 bị EN Sujato lược trống và dòng kết ‘Thứ tư.’."
+    },
+    {
+      "seg_id": "an4.174:2.1–11.4",
+      "term": "atthi / natthi / atthi ca natthi ca / nevatthi no natthi; appapañcaṁ papañceti",
+      "note": "Chuẩn hóa đối xứng cả 4 vế tứ cú bằng ‘có / không có / vừa có, vừa không có / không phải có, cũng không phải không có’ (bỏ ‘còn’ để không gán thêm sắc thái thời gian ‘still/no longer’ vào động từ tồn tại ‘atthi/natthi’), thay hỏi đuôi ‘phải không?’ bằng ‘chăng?’ trung tính ở 4.1/10.3, và bỏ dấu phẩy thừa sau ‘?’’ ở 10.1–10.7 (F02, F07). Sửa ‘appapañcaṁ’ từ ‘điều không phải hý luận’ thành ‘điều không có hý luận’ sát cấu trúc phủ định sở hữu a-papañca (F03)."
+    },
+    {
+      "seg_id": "an4.174:2.1–11.7; an4.175:2.1–11.8; an4.179:1.3–3.3",
+      "term": "āvuso",
+      "note": "Dù từ điển v1.1.0-LOCKED nêu mẫu số nhiều ‘này chư Hiền (āvuso)’, cả ba kinh trong lô đều là đối thoại tay đôi giữa hai vị trưởng lão nên nhất quán dùng số ít ‘Này Hiền giả’ / ‘này Hiền giả’ (kèm tên riêng ‘Xá-lợi-phất’, ‘Ānanda’ đúng theo nguyên bản) (F09)."
+    },
+    {
+      "seg_id": "an4.175:11.1–11.8",
+      "term": "abhavissa; saupādānova samāno; caraṇavipanno/caraṇasampanno; jānaṁ passaṁ antakaro hoti",
+      "note": "Hiệu đính sắc thái trung tính ‘người vẫn còn chấp thủ’ (saupādānova samāno) ở 11.1–11.3, thêm trợ từ giả định ‘sẽ’ cho thức điều kiện phản thực tế ‘abhavissa’ trên cả 4 mệnh đề phản chứng 11.1–11.4, giữ khóa chính ‘kẻ phàm phu’ cho ‘puthujjana’ ở 11.4–11.5 (F04); giữ nguyên hiệu đính phân biệt rõ 11.5 (vijjācaraṇa) với 11.6–11.7 (chỉ nói ‘hạnh’ — caraṇa); đồng bộ câu kết 11.8 thành ‘Do biết và thấy như thật, vị ấy trở thành người chấm dứt.”’ khớp với 13 phân đoạn (17 lần) trước đó (F05)."
+    },
+    {
+      "seg_id": "an4.176:3.2–3.3, 4.2–4.3",
+      "term": "hatthako ca āḷavako; veḷukaṇḍakiyā ca nandamātā",
+      "note": "Đồng bộ an4.176:3.3 sang ‘Hatthaka Āḷavaka’ khớp với 3.2, sửa sự bất nhất vốn kế thừa từ tm_matches.json và bám sát hình thái tính danh MS thay vì quy đổi sang địa danh ‘Āḷavī’ (F01). Ở 4.2–4.3 giữ nhất quán ‘mẹ của Nanda ở Veḷukaṇḍaka’ vì ‘veḷukaṇḍakiyā’ đi kèm danh ngữ thân tộc ‘nandamātā’, đồng thời khôi phục đúng chính tả dấu phụ Pāli (ḷ, ṇḍ, Nanda thay vì Velukantaki / Nandà của HTMC) (F10)."
+    },
+    {
+      "seg_id": "an4.177:2.1–6.1",
+      "term": "pathavīdhāturevesā; evametaṁ; virājeti; mānābhisamayā",
+      "note": "Bảo toàn cấu trúc chuẩn mực ‘tất cả đều chỉ là ... giới’ và ‘cần phải thấy như thật bằng chánh trí tuệ như vậy’ (F11), giữ khóa cứng ‘Thế Tôn’, ‘tự ngã’, ‘ái’, khôi phục đầy đủ nội/ngoại thủy giới và hỏa giới (3.1–4.3); duy trì hiệu đính lỗi nghiêm trọng của HTMC dịch ‘virājeti’ thành ‘tẩy sạch’ → ‘làm cho tâm ly tham’ và ‘chơn chánh minh quán kiêu mạn’ → ‘chân chánh thấu triệt ngã mạn’."
+    },
+    {
+      "seg_id": "an4.178:1.5–4.10",
+      "term": "bajjheyya; pakkhandati; adhimuccati; sakkāyanirodha; jambālī / āḷippabhedo",
+      "note": "Chuyển ‘bajjheyya’ (thể bị động của √bandh) sang ‘bị cột chặt vào cành cây’ / ‘không bị cột chặt vào cành cây’ ở 1.7 và 2.5 (F06). Giữ ‘phóng tới’ cho ‘pakkhandati’ (pa + √skand, động tác vọt tới/hướng mạnh, phân biệt rạch ròi với ‘phóng dật’ = pamāda) (F12); bảo toàn ‘thắng giải’ cho ‘adhimuccati’ (sửa lỗi HTMC nhầm với vimuccati), ‘sự đoạn diệt hữu thân’ (sakkāyanirodha), ‘tác ý’ (manasi karoti), ‘tâm giải thoát’ (cetovimutti), ‘hồ nước bẩn’ (jambālī) và nhịp đối xứng ‘sự phá vỡ vô minh’ ↔ ‘hồ sẽ vỡ bờ’ (āḷippabhedo)."
+    },
+    {
+      "seg_id": "an4.179:1.3–3.3",
+      "term": "diṭṭheva dhamme parinibbāyanti; hāna-/ṭhiti-/visesa-/nibbedhabhāgiyā saññā",
+      "note": "Duy trì ‘chứng nhập Niết-bàn ngay trong hiện tại’ (không gợi nghĩa viên tịch vật lý vì có ‘diṭṭheva dhamme’), khóa ‘Niết-bàn’ có gạch nối và chính tả ‘sinh’, khôi phục lời chào hỏi (1.1–1.2) cùng ‘một số’ (ekacce) ở 1.3, 2.2, 3.1, 3.3 (giữ đúng không có ‘ekacce’ ở 2.1, 3.2). Chuẩn hóa bộ bốn tưởng thành ‘suy giảm / ổn định / thù thắng / xuyên thấu’: tách ‘ṭhiti’ (‘ổn định’) khỏi ‘an trú’ (= viharati ở an4.178) và làm rõ nghĩa xuyên thủng/đâm xuyên của căn ni + √vyadh trong ‘nibbedha’ (F12)."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an4.174:2.1, 4.1, 6.1, 8.1, 10.1, 10.3, 10.5, 10.7, 11.1–11.4",
+      "update": "Tinh gọn đồng bộ tứ cú ‘atthi/natthi’ thành ‘có / không có / vừa có, vừa không có / không phải có, cũng không phải không có’, đổi ‘phải không?’ → ‘chăng?’ ở 4.1/10.3, đổi ‘điều không phải hý luận’ → ‘điều không có hý luận’ ở 11.1–11.4, và bỏ dấu phẩy thừa sau ‘?’’ ở 10.1–10.7 (F02 MODIFIED, F03 ACCEPTED, F07 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.175:10.1, 10.3, 10.5, 10.7, 11.1–11.4, 11.8",
+      "update": "Bỏ dấu phẩy thừa sau ‘?’’ ở 10.1–10.7; đổi ‘kẻ vẫn còn chấp thủ’ → ‘người vẫn còn chấp thủ’ (11.1–11.3) và thêm trợ từ giả định ‘sẽ’ cho ‘abhavissa’ trên cả 11.1–11.4 (giữ khóa ‘kẻ phàm phu’ ở 11.4–11.5); đồng bộ câu kết 11.8 ‘Khi ... vị ấy là người chấm dứt’ → ‘Do biết và thấy như thật, vị ấy trở thành người chấm dứt.’ (F04 MODIFIED, F05 ACCEPTED, F07 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.176:3.3",
+      "update": "Đồng bộ ‘Hatthaka ở Āḷavī’ → ‘Hatthaka Āḷavaka’ khớp 1–1 với an4.176:3.2 theo nguyên bản MS, khắc phục sự lệch kế thừa từ tm_matches.json (F01 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.178:1.7, 2.5",
+      "update": "Chuyển ‘(không) cột chặt vào cành cây’ → ‘(không) bị cột chặt vào cành cây’ cho đúng thể bị động khả năng cách của ‘bajjheyya’ (√bandh) (F06 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.179:2.1, 3.2",
+      "update": "Đổi ‘dự phần vào an trú’ → ‘dự phần vào ổn định’ (ṭhitibhāgiyā, tách khỏi viharati) và ‘dự phần vào thể nhập’ → ‘dự phần vào xuyên thấu’ (nibbedhabhāgiyā, sát căn ni + √vyadh); giữ nguyên ‘phóng tới’ cho pakkhandati ở an4.178 (F12 MODIFIED)."
+    }
+  ]
+}

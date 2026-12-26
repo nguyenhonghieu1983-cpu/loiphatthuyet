@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iti 86 — Kinh Hành Trì Pháp Tùy Pháp (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Iti 86 · Kinh Hành Trì Pháp Tùy Pháp</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti85_Song_Ngu_Pali_Viet.html">&larr; Iti 85</a> · <a class="nav-link" href="iti87_Song_Ngu_Pali_Viet.html">Iti 87 &rarr;</a></div>
+    <h1 class="doc-title">Iti 86 — Kinh Hành Trì Pháp Tùy Pháp</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Dhammānudhammapaṭipannasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Phật Thuyết Như Vậy (Itivuttaka) — Chương Ba Pháp (Tikanipāta) — Phẩm Thứ Tư (Catutthavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 19 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-iti86:0.1"><div class="vi-line"><span class="seg-id">iti86:0.1</span> Kinh Phật Thuyết Như Vậy 86</div><div class="pali-line">Itivuttaka 86</div></div><div class="seg seg-para" id="seg-iti86:0.2"><div class="vi-line"><span class="seg-id">iti86:0.2</span> Chương Ba Pháp</div><div class="pali-line">Tikanipāta</div></div><div class="seg seg-para" id="seg-iti86:0.3"><div class="vi-line"><span class="seg-id">iti86:0.3</span> Phẩm Thứ Tư</div><div class="pali-line">Catutthavagga</div></div><div class="seg seg-h1" id="seg-iti86:0.4"><div class="vi-line"><span class="seg-id">iti86:0.4</span> Kinh Hành Trì Pháp Tùy Pháp</div><div class="pali-line">Dhammānudhammapaṭipannasutta</div></div><div class="seg seg-para" id="seg-iti86:1.1"><div class="vi-line"><span class="seg-id">iti86:1.1</span> Điều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, tôi đã nghe như vậy:</div><div class="pali-line">Vuttañhetaṁ bhagavatā vuttamarahatāti me sutaṁ:</div></div><div class="seg seg-para" id="seg-iti86:2.1"><div class="vi-line"><span class="seg-id">iti86:2.1</span> “Đối với vị Tỷ-kheo hành trì pháp tùy pháp, đây là chuẩn mực đúng pháp để giải thích:</div><div class="pali-line">“Dhammānudhammapaṭipannassa bhikkhuno ayamanudhammo hoti veyyākaraṇāya—</div><div class="phil-note"><strong>Ngữ văn học (iti86:2.1):</strong> Hiệu đính lỗi sai nghiêm trọng (nhiều khả năng do lỗi in/số hóa) ở bản cũ dịch veyyākaraṇāya thành “để giải thoát” (nhầm với vimutti): veyyākaraṇa (Skt. vyākaraṇa) có nghĩa là sự giải thích/tuyên bố. Cấu trúc ayaṁ anudhammo hoti veyyākaraṇāya tách rạch ròi “đây là chuẩn mực đúng pháp” (anudhammo) và mục đích “để giải thích” (veyyākaraṇāya). Tại iti86:2.2, khôi phục cặp liên từ phân liệt vā ... vā pana (“hoặc ... hoặc”) vốn làm nên kết cấu Ba pháp của Chương Ba Pháp (Tikanipāta).</div><div class="diff-note"><strong>Đối chiếu (iti86:2.1):</strong> Đối chiếu HT. Thích Minh Châu: đây là cách thức đúng đắn để giải thoát những chữ: &quot;Thực hành tùy pháp đúng pháp&quot;. — Sửa lỗi nghiêm trọng “giải thoát” ở bản cũ (nguyên bản là veyyākaraṇāya = để giải thích) và tách gọn ayaṁ anudhammo hoti (“chuẩn mực đúng pháp”) khỏi veyyākaraṇāya, tránh lặp nghĩa.</div></div><div class="seg seg-para" id="seg-iti86:2.2"><div class="vi-line"><span class="seg-id">iti86:2.2</span> ‘Vị này hành trì pháp tùy pháp’ là khi nói, vị ấy chỉ nói pháp, không nói phi pháp; hoặc khi suy tư, vị ấy chỉ khởi tư duy đúng pháp, không khởi tư duy phi pháp; hoặc từ bỏ cả hai điều ấy, vị ấy sống trú xả, chánh niệm, tỉnh giác.”</div><div class="pali-line">dhammānudhammapaṭipannoyanti bhāsamāno dhammaññeva bhāsati no adhammaṁ, vitakkayamāno vā dhammavitakkaññeva vitakketi no adhammavitakkaṁ, tadubhayaṁ vā pana abhinivejjetvā upekkhako viharati sato sampajāno”ti.</div><div class="diff-note"><strong>Đối chiếu (iti86:2.2):</strong> Đối chiếu HT. Thích Minh Châu: Do từ bỏ hai điều ấy, vị ấy trú xả, chánh niệm tỉnh giác. — Khôi phục liên từ phân liệt &#x27;vā ... vā pana&#x27; (hoặc ... hoặc) vốn tạo nên cấu trúc Ba pháp của Chương Ba Pháp (Tikanipāta), thay vì dịch thành quan hệ nhân quả &#x27;Do từ bỏ&#x27;; đồng thời dùng ngoặc đơn cong ‘...’ bên trong ngoặc kép theo quy chuẩn.</div></div><div class="seg seg-para" id="seg-iti86:2.3"><div class="vi-line"><span class="seg-id">iti86:2.3</span> Thế Tôn đã nói lên ý nghĩa này.</div><div class="pali-line">Etamatthaṁ bhagavā avoca.</div></div><div class="seg seg-para" id="seg-iti86:2.4"><div class="vi-line"><span class="seg-id">iti86:2.4</span> Tại đây, điều này được nói đến như sau:</div><div class="pali-line">Tatthetaṁ iti vuccati:</div></div><div class="seg seg-verse" id="seg-iti86:3.1"><div class="vi-line"><span class="seg-id">iti86:3.1</span> “Ưa thích Pháp, hân hoan trong Pháp,</div><div class="pali-line">“Dhammārāmo dhammarato,</div></div><div class="seg seg-verse" id="seg-iti86:3.2"><div class="vi-line"><span class="seg-id">iti86:3.2</span> Hằng suy tư về Pháp;</div><div class="pali-line">dhammaṁ anuvicintayaṁ;</div></div><div class="seg seg-verse" id="seg-iti86:3.3"><div class="vi-line"><span class="seg-id">iti86:3.3</span> Tỷ-kheo tùy niệm Pháp,</div><div class="pali-line">Dhammaṁ anussaraṁ bhikkhu,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti86:3.4"><div class="vi-line"><span class="seg-id">iti86:3.4</span> Không thoái thất Chánh pháp.</div><div class="pali-line">saddhammā na parihāyati.</div></div><div class="seg seg-verse" id="seg-iti86:4.1"><div class="vi-line"><span class="seg-id">iti86:4.1</span> Khi đi hay khi đứng,</div><div class="pali-line">Caraṁ vā yadi vā tiṭṭhaṁ,</div></div><div class="seg seg-verse" id="seg-iti86:4.2"><div class="vi-line"><span class="seg-id">iti86:4.2</span> Khi ngồi hay khi nằm,</div><div class="pali-line">nisinno uda vā sayaṁ;</div></div><div class="seg seg-verse" id="seg-iti86:4.3"><div class="vi-line"><span class="seg-id">iti86:4.3</span> Làm lắng dịu nội tâm,</div><div class="pali-line">Ajjhattaṁ samayaṁ cittaṁ,</div><div class="phil-note"><strong>Ngữ văn học (iti86:4.3):</strong> Phát hiện cạm bẫy đồng âm hình thái tại Ajjhattaṁ samayaṁ cittaṁ: samayaṁ ở đây là hiện tại phân từ chủ động của ngoại động từ sai khiến sameti/samayati (căn √sam = làm lắng dịu, điều phục), trực tiếp tác động lên tân ngữ cittaṁ (“Làm lắng dịu nội tâm,”), tuyệt đối không phải danh từ đồng âm samaya (“thời gian, hội chúng”) như bảng tra tự động gán nhầm. Ở iti86:4.4, tiểu từ eva trong santimevādhigacchati mang sắc thái khẳng định mạnh (“Chắc chắn đạt an tịnh.”), tạo khổ kệ ngũ ngôn cân xứng 5-5-5-5.</div><div class="diff-note"><strong>Đối chiếu (iti86:4.3):</strong> Đối chiếu HT. Thích Minh Châu: Nội tâm khéo điều phục, / Chứng đắc được tịch tịnh. — Bỏ chữ “khéo” không có trong Pāli, thể hiện đúng hiện tại phân từ ngoại động từ samayaṁ (“Làm lắng dịu”) cùng sắc thái khẳng định mạnh của tiểu từ eva (santimevādhigacchati = “Chắc chắn đạt an tịnh.”) trong nhịp ngũ ngôn chuẩn.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti86:4.4"><div class="vi-line"><span class="seg-id">iti86:4.4</span> Chắc chắn đạt an tịnh.”</div><div class="pali-line">santimevādhigacchatī”ti.</div></div><div class="seg seg-para" id="seg-iti86:5.1"><div class="vi-line"><span class="seg-id">iti86:5.1</span> Ý nghĩa này cũng được Thế Tôn nói đến, tôi đã nghe như vậy.</div><div class="pali-line">Ayampi attho vutto bhagavatā, iti me sutanti.</div></div><div class="seg seg-para" id="seg-iti86:5.2"><div class="vi-line"><span class="seg-id">iti86:5.2</span> Bài thứ bảy.</div><div class="pali-line">Sattamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti85_Song_Ngu_Pali_Viet.html">&larr; Iti 85</a> · <a class="nav-link" href="iti87_Song_Ngu_Pali_Viet.html">Iti 87 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>Kinh 86. Phật Thuyết Như Vậy (86) — Dhammānudhammapaṭipannasutta</h2><p>- **Mã kinh:** `ITI 86` (*Dhammānudhammapaṭipannasutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Phật Thuyết Như Vậy (Itivuttaka)<br>- **Phẩm / Chương:** Chương Ba - Ba Pháp · Phẩm IV<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [ITI 86 — *Dhammānudhammapaṭipannasutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/04_Kinh_Phat_Thuyet_Nhu_Vay_iti/iti86_Dhammanudhammapatipannasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/iti86](https://suttacentral.net/iti86)</p><p>---</p><p>Với vị Tỷ-kheo hành trì tùy pháp đúng pháp, đây là cách thức đúng đắn để giải thoát những chữ: &quot;Thực hành tùy pháp đúng pháp&quot;. Khi vị ấy nói vị ấy nói đúng pháp không phải phi pháp; khi vị ấy suy tư, vị ấy suy tư với suy tư đúng pháp, không phải suy tư phi pháp. Do từ bỏ hai điều ấy, vị ấy trú xả, chánh niệm tỉnh giác.</p><p>&gt; Thích pháp, hân hoan pháp,<br>&gt; Suy tư trên Chánh pháp,<br>&gt; Tỷ-kheo tùy niệm pháp,<br>&gt; Chánh pháp không tổn giảm,<br>&gt; Khi đi hoặc khi đứng,<br>&gt; Khi ngồi hoặc khi nằm,<br>&gt; Nội tâm được chế ngự<br>&gt; Vị ấy đạt an tịnh.</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb14-ptnv2.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb14-ptnv2.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

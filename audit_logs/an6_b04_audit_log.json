@@ -1,0 +1,165 @@
+{
+  "batch_id": "an6_b04",
+  "phase": "phase5_12",
+  "role": "T2",
+  "sutta_range": "an6.19..an6.20",
+  "label": "AN 6.19–6.20 Kết trọn Phẩm 2 (Sāraṇīyavagga) (108 đoạn)",
+  "segment_count": 108,
+  "final_sha256": "b18eba68b2e3f9ed66f62c64dd76ee66450158b1d76274c7812c3a2be958fe1c",
+  "gate1_note": "gate1_report.json ghi nhận passed=true, hard_error_count=0, warning_count=0 trên 108 phân đoạn T1 (sha256=f4058db5c8c15c107e69417a2108794199f88973b170688cb671cbb66132f6d6).",
+  "gate1_warnings_reviewed": [],
+  "r1_total_findings": 13,
+  "decision_counts": {
+    "ACCEPTED": 7,
+    "MODIFIED": 1,
+    "REJECTED": 5
+  },
+  "edited_segments_count": 19,
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "seg_id": "an6.19:0.1",
+      "severity": "info",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ đề xuất thêm số hiệu kinh '.19' vào :0.1 để bảo toàn tính thống nhất toàn kho AN 5–6: tất cả các dòng :0.1 trong an5_b45_final.json ('Tăng Chi Bộ 5') và an6_b01..b03_t1.json ('Tăng Chi Bộ 6') đều chỉ ghi tên bộ kèm số chương, không lặp số hiệu kinh (vốn nằm ở khóa và dòng Pāli song ngữ 1–1).",
+      "applied_change": "Giữ nguyên 'Tăng Chi Bộ 6'."
+    },
+    {
+      "id": "R1-02",
+      "seg_id": "an6.20:0.1",
+      "severity": "info",
+      "decision": "REJECTED",
+      "rationale": "Áp dụng nhất quán cùng quy ước :0.1 với R1-01 (an6.19:0.1) trên toàn bộ AN 5–6.",
+      "applied_change": "Giữ nguyên 'Tăng Chi Bộ 6'."
+    },
+    {
+      "id": "R1-03",
+      "seg_id": "an6.19:1.1",
+      "severity": "minor",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ đề xuất đổi 'Ñātika' thành 'Nātika'. Dù dị bản Mahāsaṅgīti (pali_root.json) ghi 'nātike' (phụ âm n răng), bản dịch bắt buộc kế thừa chuẩn TM toàn kho đã khóa cứng trong canonical_tm.json ('Ekaṁ samayaṁ bhagavā nātike viharati giñjakāvasathe.' → 'Một thời, Thế Tôn trú tại Ñātika, trong ngôi nhà bằng gạch.') và quy tắc Gate 2 tại pali_translator_pipeline/audit_gate.py L2783 (chặn cứng dạng 'Nātika', bắt buộc 'Ñātika'). Đồng thời hiệu đính ghi chú sai lệch trong an6_b04_diff_notes.json (ghi nhầm new_vi là 'Nātika' trong khi bản T1 thực tế đã giữ đúng 'Ñātika').",
+      "applied_change": "Giữ nguyên 'Một thời, Thế Tôn trú tại Ñātika, trong ngôi nhà bằng gạch Giñjakāvasatha.'."
+    },
+    {
+      "id": "R1-04",
+      "seg_id": "an6.20:1.1",
+      "severity": "minor",
+      "decision": "REJECTED",
+      "rationale": "Tương tự R1-03: kế thừa chuẩn TM toàn kho đã khóa cứng ('Ñātika' trong canonical_tm.json và audit_gate.py L2783 chặn cứng 'Nātika'), dù dị bản MS ghi 'nātike'. Đã ghi nhận hiệu đính sai lệch trong diff_notes_updates.",
+      "applied_change": "Giữ nguyên 'Một thời, Thế Tôn trú tại Ñātika, trong ngôi nhà bằng gạch Giñjakāvasatha.'."
+    },
+    {
+      "id": "R1-05",
+      "seg_id": "an6.19:2.5, 3.5, 4.5, 5.5, 6.5, 7.5, 8.3, 9.2, 10.2, 11.2, 13.2, 14.2 (12 đoạn)",
+      "severity": "minor",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận nhận xét vênh thì/thức giữa 'ta sẽ tác ý' (tương lai) và 'ta đã có thể làm được' (sắc thái quá khứ/giả định trái thực tế) khi dịch chuỗi 3 động từ nguyện ước (optative) 'jīveyyaṁ ... manasi kareyyaṁ, bahu vata me kataṁ assā'. Đồng bộ cả 12 câu theo thức tiềm năng–tương lai tự nhiên tiếng Việt và tách mệnh đề bằng dấu chấm phẩy, bảo toàn nguyên thuật ngữ khóa cứng 'tác ý' và 'Thế Tôn'.",
+      "applied_change": "12 phân đoạn an6.19 (2.5–7.5, 8.3–11.2, 13.2–14.2): ', thật sự ta đã có thể làm được nhiều điều.’' → '; thật sự ta sẽ làm được nhiều điều.’'."
+    },
+    {
+      "id": "R1-06",
+      "seg_id": "an6.20:2.5",
+      "severity": "minor",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận nhận xét lặp nghĩa trong 'vấp ngã và rơi xuống' (dịch 'Upakkhalitvā vā papateyyaṁ'). Đổi gọn thành 'vấp rồi ngã xuống' để tách rõ hai động từ 'upakkhalati' (vấp) và 'papatati' (ngã xuống), không gợi nghĩa 'rơi từ vách đá' vốn không có trong chữ Pāli gốc.",
+      "applied_change": "'Ta có thể vấp ngã và rơi xuống,' → 'Ta có thể vấp rồi ngã xuống,'."
+    },
+    {
+      "id": "R1-07",
+      "seg_id": "an6.20:5.5",
+      "severity": "minor",
+      "decision": "ACCEPTED",
+      "rationale": "Đồng bộ tuyệt đối với phán quyết R1-06 tại an6.20:2.5 cho vế đối xứng ban ngày.",
+      "applied_change": "'Ta có thể vấp ngã và rơi xuống,' → 'Ta có thể vấp rồi ngã xuống,'."
+    },
+    {
+      "id": "R1-08",
+      "seg_id": "an6.20:4.2",
+      "severity": "info",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận trau chuốt cụm 'niềm hỷ và hoan hỷ ấy' (lặp tiếng 'hỷ' sát nhau) sang 'niềm hỷ và hân hoan ấy', vừa tự nhiên vừa khớp trực tiếp tiền lệ canonical_tm.json ('Labhatī pītipāmojjaṁ,' → 'Được niềm hỷ và hân hoan,').",
+      "applied_change": "'với chính niềm hỷ và hoan hỷ ấy,' → 'với chính niềm hỷ và hân hoan ấy,'."
+    },
+    {
+      "id": "R1-09",
+      "seg_id": "an6.20:7.2",
+      "severity": "info",
+      "decision": "ACCEPTED",
+      "rationale": "Đồng bộ tuyệt đối với phán quyết R1-08 tại an6.20:4.2 cho vế đối xứng ban ngày.",
+      "applied_change": "'với chính niềm hỷ và hoan hỷ ấy,' → 'với chính niềm hỷ và hân hoan ấy,'."
+    },
+    {
+      "id": "R1-10",
+      "seg_id": "an6.20:3.2, 3.3, 3.4, 6.2, 6.3, 6.4 (6 đoạn)",
+      "severity": "info",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ đề xuất đảo vị trí 'đặc biệt mãnh liệt' lên đầu chuỗi 7 pháp để bảo toàn nguyên văn khớp TM toàn kho: an6.20:3.3 và 6.3 là khớp chính xác (exact match) trong tm_matches.json từ canonical_tm.json ('... niệm và tỉnh giác đặc biệt mãnh liệt;'). Trong cú pháp tiếng Việt, tính từ đặt cuối chuỗi danh từ đẳng lập vẫn bổ nghĩa bao trùm toàn chuỗi tự nhiên và trang nghiêm.",
+      "applied_change": "Giữ nguyên cả 6 đoạn 3.2–3.4 và 6.2–6.4."
+    },
+    {
+      "id": "R1-11",
+      "seg_id": "an6.20:8.3",
+      "severity": "info",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận bỏ chú thích Pāli trong ngoặc '(Sāraṇīyavagga)' để thống nhất tuyệt đối với chuẩn AN 5 (an5_b45 L1 đã bỏ toàn bộ ngoặc Pāli ở dòng kết phẩm), với an6.10:8.3 ('Phẩm Đáng Được Cúng Dường là phẩm thứ nhất.'), với các tiêu đề :0.2 thuần Việt và nguyên bản MS (không có dấu ngoặc).",
+      "applied_change": "'Phẩm Đáng Ghi Nhớ (Sāraṇīyavagga) là phẩm thứ hai.' → 'Phẩm Đáng Ghi Nhớ là phẩm thứ hai.'."
+    },
+    {
+      "id": "R1-12",
+      "seg_id": "an6.20:9.3",
+      "severity": "minor",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận loại bỏ các từ thêm không có trong nguyên văn kệ uddāna 'Nakulaṁ soppamacchā ca,' ('Gia chủ' không có trong 'Nakulaṁ'; 'Người Bắt' không có trong 'macchā' và còn lệch với tiêu đề an6.18:0.3 'Kinh Người Đánh Cá'). Đưa về sát chữ thơ MS như cách dịch kệ uddāna an6.10:9.1–9.4 (giữ dạng rút gọn thi ca của nguyên bản).",
+      "applied_change": "'Gia chủ Nakula, Giấc Ngủ cùng Người Bắt Cá,' → 'Nakula, Giấc Ngủ cùng Cá,'."
+    },
+    {
+      "id": "R1-13",
+      "seg_id": "an6.20:9.4",
+      "severity": "info",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận bỏ chữ 'cuối cùng' (không có trong Pāli 'dve honti maraṇassatīti.'). Tinh chỉnh nhẹ so với gợi ý 'Và hai kinh là Niệm Chết.' của R1: dùng 'Có hai kinh là Niệm Chết.' để dịch trực tiếp động từ 'honti' ('có/là') và tránh lặp liên từ nối với chữ 'cùng' ('ca') ngay cuối câu 9.3.",
+      "applied_change": "'Hai kinh cuối cùng là Niệm Chết.' → 'Có hai kinh là Niệm Chết.'."
+    }
+  ],
+  "philological_notes": [
+    "an6.19:0.1–0.3 & an6.20:0.1–0.3 — Bảo toàn chuẩn tiêu đề toàn kho AN 5–6: :0.1 = 'Tăng Chi Bộ 6' (không lặp số kinh), :0.2 = '2. Phẩm Đáng Ghi Nhớ' thuần Việt sạch, :0.3 = 'Kinh Niệm Chết Thứ Nhất' / 'Kinh Niệm Chết Thứ Hai'.",
+    "an6.19:1.1 & an6.20:1.1 — Dị bản chính tả 'nātike' (Mahāsaṅgīti) so với 'Ñātika' (PTS/DPPN): giữ cứng 'Ñātika' kèm 'ngôi nhà bằng gạch Giñjakāvasatha' theo đúng canonical_tm.json và kiểm soát Gate 2 (audit_gate.py L2783), đồng thời hiệu đính ghi chú lệch trong an6_b04_diff_notes.json.",
+    "an6.19:1.7 & 16.2 — Hiệu đính chính xác hình thái ngữ pháp bị bản Minh Châu dịch sai: 1.7 là câu hỏi ('Bhāvetha no tumhe...?', không phải mệnh lệnh); 16.2 là ngôi thứ nhất số nhiều tương lai ('viharissāma... bhāvessāma', không phải mệnh lệnh số ít).",
+    "an6.19:2.5..14.2 (12 đoạn) — Ba động từ nguyện ước (optative) 'jīveyyaṁ ... manasi kareyyaṁ, bahu vata me kataṁ assā' được thống nhất thức tiềm năng–tương lai tiếng Việt ('ta sẽ tác ý ...; thật sự ta sẽ làm được nhiều điều.'), sửa lỗi quá khứ ở bản cũ và giữ nghiêm 'tác ý' (manasikāra, không lẫn anussati).",
+    "an6.19:5.5, 6.5, 11.2, 13.2 — Phân biệt rõ hai hành động liên tiếp 'saṅkhāditvā' (nhai) và 'ajjhoharāmi' (nuốt); bảo toàn đúng 6 mốc thời lượng niệm chết giảm dần và phân cực 4 vị sống phóng dật / tu tập chậm chạp (khôi phục an6.19:12.1 bị bản Minh Châu bỏ sót hoàn toàn) đối lập 2 vị sống không phóng dật / tu tập sắc bén (15.1).",
+    "an6.20:2.1–7.2 — Bảo toàn đối xứng ngày/đêm tuyệt đối ('divase nikkhante rattiyā patihitāya' ↔ 'đêm nay' ở 2.1–4.2; 'rattiyā nikkhantāya divase patihite' ↔ 'ngày hôm nay' ở 5.1–7.2), sửa câu hỏi tự quán 'atthi nu kho me...' (2.8, 5.8) và lỗi ngược nghĩa phủ định 'natthi me' (4.2, 7.2) của bản Minh Châu.",
+    "an6.20:2.3–2.5 & 5.3–5.5 — Giữ đủ 8 nhân duyên dẫn đến cái chết mỗi lượt; chuẩn hóa toàn dân 'bọ cạp', 'con rết' (satapadī), 'vấp rồi ngã xuống' (upakkhalitvā vā papateyyaṁ) và 'những luồng gió sắc như dao' (satthakā vātā); bảo toàn nguyên 2/2 dấu '—' theo Bilara Pāli (2.2, 5.2).",
+    "an6.20:3.2–3.4, 6.2–6.4 & 4.2, 7.2 — Giữ nguyên khớp TM canonical_tm.json cho chuỗi 7 pháp với 'đặc biệt mãnh liệt' (dịch đúng 'sati' = 'niệm', không tự thêm 'chánh') và ví dụ cháy y phục/đầu ('nibbāpanāya' = 'dập tắt lửa'); đồng bộ 'pītipāmojja' = 'niềm hỷ và hân hoan' theo TM.",
+    "an6.20:8.3 & 9.0–9.4 — Bỏ ngoặc Pāli thừa '(Sāraṇīyavagga)' ở dòng kết phẩm (8.3) khớp an6.10:8.3 và AN 5 L1; kệ uddāna 10 kinh giữ sát chữ thơ MS ('Nakula, Giấc Ngủ cùng Cá, / Có hai kinh là Niệm Chết.'). Lưu ý liên lô khi duyệt T2 cho an6_b02: trong kệ 9.2 'bhaddakaṁ anutappiyaṁ' khớp nghĩa gốc 'Tốt Đẹp / Đáng Hối Hận' (Sujato: 'A Good Death / Regret'), cần rà lại tiêu đề an6.15:0.3 trong an6_b02_t1.json ('Kinh Không Hối Hận')."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an6.19:1.1, an6.20:1.1",
+      "update": "Hiệu đính ghi chú sai lệch trong an6_b04_diff_notes.json: tệp diff_notes ghi nhầm new_vi là 'Nātika', nhưng thực tế cả an6_b04_t1.json lẫn an6_b04_final.json đều giữ 'Ñātika' theo khóa cứng canonical_tm.json và audit_gate.py L2783 (R1-03, R1-04)."
+    },
+    {
+      "seg_id": "an6.19:2.5, 3.5, 4.5, 5.5, 6.5, 7.5, 8.3, 9.2, 10.2, 11.2, 13.2, 14.2",
+      "update": "Đồng bộ thức nguyện ước trên cả 12 câu: ', thật sự ta đã có thể làm được nhiều điều.’' → '; thật sự ta sẽ làm được nhiều điều.’' (R1-05)."
+    },
+    {
+      "seg_id": "an6.20:2.5, 5.5",
+      "update": "Khử lặp nghĩa: 'Ta có thể vấp ngã và rơi xuống,' → 'Ta có thể vấp rồi ngã xuống,' (R1-06, R1-07)."
+    },
+    {
+      "seg_id": "an6.20:4.2, 7.2",
+      "update": "Trau chuốt tránh lặp tiếng 'hỷ' và đồng bộ TM: 'niềm hỷ và hoan hỷ ấy' → 'niềm hỷ và hân hoan ấy' (R1-08, R1-09)."
+    },
+    {
+      "seg_id": "an6.20:8.3",
+      "update": "Bỏ chú thích Pāli trong ngoặc đơn để thống nhất an6.10:8.3 và chuẩn AN 5: 'Phẩm Đáng Ghi Nhớ (Sāraṇīyavagga) là phẩm thứ hai.' → 'Phẩm Đáng Ghi Nhớ là phẩm thứ hai.' (R1-11)."
+    },
+    {
+      "seg_id": "an6.20:9.3",
+      "update": "Bỏ từ thêm ngoài chữ Pāli ('Gia chủ', 'Người Bắt'), đưa sát kệ MS 'Nakulaṁ soppamacchā ca,': 'Gia chủ Nakula, Giấc Ngủ cùng Người Bắt Cá,' → 'Nakula, Giấc Ngủ cùng Cá,' (R1-12)."
+    },
+    {
+      "seg_id": "an6.20:9.4",
+      "update": "Bỏ chữ thêm 'cuối cùng' và dịch sát động từ 'honti' ('dve honti maraṇassatīti.'): 'Hai kinh cuối cùng là Niệm Chết.' → 'Có hai kinh là Niệm Chết.' (R1-13)."
+    }
+  ]
+}

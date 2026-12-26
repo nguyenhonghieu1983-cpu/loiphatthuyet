@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iti 51 — Kinh Ba Giới (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Iti 51 · Kinh Ba Giới</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti50_Song_Ngu_Pali_Viet.html">&larr; Iti 50</a> · <a class="nav-link" href="iti52_Song_Ngu_Pali_Viet.html">Iti 52 &rarr;</a></div>
+    <h1 class="doc-title">Iti 51 — Kinh Ba Giới</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Dhātusutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Phật Thuyết Như Vậy (Itivuttaka) — Chương Ba Pháp (Tikanipāta) — Phẩm Thứ Nhất (Paṭhamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 23 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-iti51:0.1"><div class="vi-line"><span class="seg-id">iti51:0.1</span> Kinh Phật Thuyết Như Vậy 51</div><div class="pali-line">Itivuttaka 51</div></div><div class="seg seg-para" id="seg-iti51:0.2"><div class="vi-line"><span class="seg-id">iti51:0.2</span> Chương Ba Pháp</div><div class="pali-line">Tikanipāta</div></div><div class="seg seg-para" id="seg-iti51:0.3"><div class="vi-line"><span class="seg-id">iti51:0.3</span> Phẩm Thứ Nhất</div><div class="pali-line">Paṭhamavagga</div></div><div class="seg seg-h1" id="seg-iti51:0.4"><div class="vi-line"><span class="seg-id">iti51:0.4</span> Kinh Ba Giới</div><div class="pali-line">Dhātusutta</div></div><div class="seg seg-para" id="seg-iti51:1.1"><div class="vi-line"><span class="seg-id">iti51:1.1</span> Điều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, tôi đã nghe như vậy:</div><div class="pali-line">Vuttañhetaṁ bhagavatā vuttamarahatāti me sutaṁ:</div></div><div class="seg seg-para" id="seg-iti51:2.1"><div class="vi-line"><span class="seg-id">iti51:2.1</span> “Này các Tỷ-kheo, có ba giới này.</div><div class="pali-line">“Tisso imā, bhikkhave, dhātuyo.</div></div><div class="seg seg-para" id="seg-iti51:2.2"><div class="vi-line"><span class="seg-id">iti51:2.2</span> Thế nào là ba?</div><div class="pali-line">Katamā tisso?</div></div><div class="seg seg-para" id="seg-iti51:2.3"><div class="vi-line"><span class="seg-id">iti51:2.3</span> Sắc giới, vô sắc giới, diệt giới.</div><div class="pali-line">Rūpadhātu, arūpadhātu, nirodhadhātu—</div></div><div class="seg seg-para" id="seg-iti51:2.4"><div class="vi-line"><span class="seg-id">iti51:2.4</span> Này các Tỷ-kheo, đây là ba giới.”</div><div class="pali-line">imā kho, bhikkhave, tisso dhātuyo”ti.</div></div><div class="seg seg-para" id="seg-iti51:2.5"><div class="vi-line"><span class="seg-id">iti51:2.5</span> Thế Tôn đã nói lên ý nghĩa này.</div><div class="pali-line">Etamatthaṁ bhagavā avoca.</div></div><div class="seg seg-para" id="seg-iti51:2.6"><div class="vi-line"><span class="seg-id">iti51:2.6</span> Tại đây, điều này được nói đến như sau:</div><div class="pali-line">Tatthetaṁ iti vuccati:</div></div><div class="seg seg-verse" id="seg-iti51:3.1"><div class="vi-line"><span class="seg-id">iti51:3.1</span> “Ai liễu tri sắc giới,</div><div class="pali-line">“Rūpadhātuṁ pariññāya,</div></div><div class="seg seg-verse" id="seg-iti51:3.2"><div class="vi-line"><span class="seg-id">iti51:3.2</span> Không dừng trụ vô sắc;</div><div class="pali-line">āruppesu asaṇṭhitā;</div><div class="phil-note"><strong>Ngữ văn học (iti51:3.2):</strong> Asaṇṭhitā (a- + saṁ-ṭhita, quá khứ phân từ của saṁ-ṭhāti) chỉ trạng thái không dừng lại, không bám trụ hay cố định tâm trong các cõi/thiền vô sắc (āruppesu). Trong cấu trúc ba giới của Iti 51 (rūpadhātu, arūpadhātu, nirodhadhātu), hành giả liễu tri sắc giới, không dừng trụ ở vô sắc giới, và giải thoát trong diệt giới (nirodha = Niết-bàn); vì thế &#x27;Không dừng trụ vô sắc&#x27; chính xác hơn &#x27;an trú&#x27;.</div></div><div class="seg seg-verse" id="seg-iti51:3.3"><div class="vi-line"><span class="seg-id">iti51:3.3</span> Giải thoát trong diệt giới,</div><div class="pali-line">Nirodhe ye vimuccanti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti51:3.4"><div class="vi-line"><span class="seg-id">iti51:3.4</span> Người ấy vượt tử thần.</div><div class="pali-line">te janā maccuhāyino.</div></div><div class="seg seg-verse" id="seg-iti51:4.1"><div class="vi-line"><span class="seg-id">iti51:4.1</span> Tự thân chạm giới bất tử,</div><div class="pali-line">Kāyena amataṁ dhātuṁ,</div></div><div class="seg seg-verse" id="seg-iti51:4.2"><div class="vi-line"><span class="seg-id">iti51:4.2</span> Giới không có sinh y;</div><div class="pali-line">phusayitvā nirūpadhiṁ;</div><div class="diff-note"><strong>Đối chiếu (iti51:4.2):</strong> Đối chiếu HT. Thích Minh Châu: Bất tử, không sanh y, — Đồng bộ diff_notes sau phán quyết T2 (làm rõ nirūpadhiṁ đối cách bổ nghĩa cho amataṁ dhātuṁ, bỏ chữ &#x27;mọi&#x27;).</div></div><div class="seg seg-verse" id="seg-iti51:4.3"><div class="vi-line"><span class="seg-id">iti51:4.3</span> Sự xả bỏ sinh y,</div><div class="pali-line">Upadhippaṭinissaggaṁ,</div><div class="diff-note"><strong>Đối chiếu (iti51:4.3):</strong> Ghi chú đối chiếu: Bổ sung cập nhật trọng yếu HIGH: khôi phục danh từ đối cách upadhippaṭinissaggaṁ làm tân ngữ của sacchikatvā (&#x27;Bậc vô lậu tự chứng;&#x27; ở 4.4).</div></div><div class="seg seg-verse" id="seg-iti51:4.4"><div class="vi-line"><span class="seg-id">iti51:4.4</span> Bậc vô lậu tự chứng;</div><div class="pali-line">sacchikatvā anāsavo;</div></div><div class="seg seg-verse" id="seg-iti51:4.5"><div class="vi-line"><span class="seg-id">iti51:4.5</span> Chánh Đẳng Giác chỉ bày</div><div class="pali-line">Deseti sammāsambuddho,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti51:4.6"><div class="vi-line"><span class="seg-id">iti51:4.6</span> Cảnh giới không sầu, không trần cấu.”</div><div class="pali-line">asokaṁ virajaṁ padan”ti.</div><div class="diff-note"><strong>Đối chiếu (iti51:4.6):</strong> Đối chiếu HT. Thích Minh Châu: Thuyết pháp con đường chánh, Không có gì sầu muộn, Trong sạch không cấu uế. — Đồng bộ diff_notes sau phán quyết T2 (cùng với 4.5 &#x27;Chánh Đẳng Giác chỉ bày&#x27;).</div></div><div class="seg seg-para" id="seg-iti51:5.1"><div class="vi-line"><span class="seg-id">iti51:5.1</span> Ý nghĩa này cũng được Thế Tôn nói đến, tôi đã nghe như vậy.</div><div class="pali-line">Ayampi attho vutto bhagavatā, iti me sutanti.</div></div><div class="seg seg-para" id="seg-iti51:5.2"><div class="vi-line"><span class="seg-id">iti51:5.2</span> Bài thứ hai.</div><div class="pali-line">Dutiyaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti50_Song_Ngu_Pali_Viet.html">&larr; Iti 50</a> · <a class="nav-link" href="iti52_Song_Ngu_Pali_Viet.html">Iti 52 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>Kinh 51. Phật Thuyết Như Vậy (51) — Dhātusutta</h2><p>- **Mã kinh:** `ITI 51` (*Dhātusutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Phật Thuyết Như Vậy (Itivuttaka)<br>- **Phẩm / Chương:** Chương Ba - Ba Pháp · Phẩm I<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [ITI 51 — *Dhātusutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/04_Kinh_Phat_Thuyet_Nhu_Vay_iti/iti51_Dhatusutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/iti51](https://suttacentral.net/iti51)</p><p>---</p><p>Ðiều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, và tôi đã được nghe:</p><p>Này các Tỷ-kheo, có ba giới này. Thế nào là ba? Sắc giới, vô sắc giới, diệt giới. Này các Tỷ-kheo, có ba giới này.</p><p>Thế Tôn đã nói lên ý nghĩa này. Ở đây, điều này được nói đến.</p><p>&gt; Ai liễu tri sắc giới,<br>&gt; Không an trú vô sắc,<br>&gt; Những ai được giải thoát,<br>&gt; Ðối với đoạn diệt giới,<br>&gt; Các chúng sanh như vậy,<br>&gt; Xả ly được thần chết,<br>&gt; Với thân cảm giác được,<br>&gt; Bất tử, không sanh y,<br>&gt; Xả ly, từ bỏ hẳn,<br>&gt; Sanh y đưa đến hữu,<br>&gt; Sau khi tự chứng được,<br>&gt; Không còn có lậu hoặc,<br>&gt; Bậc Chánh Ðẳng Chánh Giác,<br>&gt; Thuyết pháp con đường chánh,<br>&gt; Không có gì sầu muộn,<br>&gt; Trong sạch không cấu uế.</p><p>Ý nghĩa này đã được Thế Tôn nói đến và tôi đã được nghe.</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb14-ptnv2.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb14-ptnv2.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+# MỤC LỤC: Trung Bộ Kinh (Majjhimanikāya) — Tập 1: Căn Bản 50 Kinh (Mūlapaṇṇāsa, MN 1–MN 50)
+
+- **Tổng số bài/phẩm:** `50`
+- **Tổng số phân đoạn Bilara khóa cứng 1–1:** `8,817`
+- **Bản Word trọn bộ:** [MN_Tap1_Can_Ban_50_Kinh_Tron_Bo_Ban_Nghien_Cuu_Doi_Chieu.docx](MN_Tap1_Can_Ban_50_Kinh_Tron_Bo_Ban_Nghien_Cuu_Doi_Chieu.docx) · [MN_Tap1_Can_Ban_50_Kinh_Tron_Bo_Ban_Doc_Tinh_Gon.docx](MN_Tap1_Can_Ban_50_Kinh_Tron_Bo_Ban_Doc_Tinh_Gon.docx)
+- **Báo cáo kiểm định:** [BAO_CAO_KIEM_DINH_MN_TAP1.md](BAO_CAO_KIEM_DINH_MN_TAP1.md)
+- **Mục lục Tổng hợp Trung Bộ Kinh:** [00_MUC_LUC_TONG_HOP_TRUNG_BO_KINH.md](../00_MUC_LUC_TONG_HOP_TRUNG_BO_KINH.md) · [HTML](../00_MUC_LUC_TONG_HOP_TRUNG_BO_KINH.html)
+
+| STT | Mã | Tên tiếng Việt | Tên Pāli gốc | Số đoạn | HTML Song ngữ | Word Song ngữ | Bilara JSON |
+|---:|---|---|---|---:|---|---|---|
+| 1 | `MN 1` | Kinh Pháp Môn Căn Bản | *Mūlapariyāyasutta* | 334 | [Đọc HTML](HTML_Song_Ngu/mn1_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn1_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn1_translation-vi-chuan.json) |
+| 2 | `MN 2` | Kinh Tất Cả Các Lậu Hoặc | *Sabbāsavasutta* | 125 | [Đọc HTML](HTML_Song_Ngu/mn2_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn2_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn2_translation-vi-chuan.json) |
+| 3 | `MN 3` | Kinh Thừa Tự Pháp | *Dhammadāyādasutta* | 128 | [Đọc HTML](HTML_Song_Ngu/mn3_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn3_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn3_translation-vi-chuan.json) |
+| 4 | `MN 4` | Kinh Sợ Hãi Khiếp Đảm | *Bhayabheravasutta* | 165 | [Đọc HTML](HTML_Song_Ngu/mn4_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn4_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn4_translation-vi-chuan.json) |
+| 5 | `MN 5` | Kinh Không Uế Nhiễm | *Anaṅgaṇasutta* | 203 | [Đọc HTML](HTML_Song_Ngu/mn5_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn5_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn5_translation-vi-chuan.json) |
+| 6 | `MN 6` | Kinh Ước Nguyện | *Ākaṅkheyyasutta* | 51 | [Đọc HTML](HTML_Song_Ngu/mn6_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn6_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn6_translation-vi-chuan.json) |
+| 7 | `MN 7` | Kinh Ví Dụ Tấm Vải | *Vatthasutta* | 147 | [Đọc HTML](HTML_Song_Ngu/mn7_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn7_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn7_translation-vi-chuan.json) |
+| 8 | `MN 8` | Kinh Đoạn Giảm | *Sallekhasutta* | 170 | [Đọc HTML](HTML_Song_Ngu/mn8_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn8_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn8_translation-vi-chuan.json) |
+| 9 | `MN 9` | Kinh Chánh Tri Kiến | *Sammādiṭṭhisutta* | 234 | [Đọc HTML](HTML_Song_Ngu/mn9_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn9_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn9_translation-vi-chuan.json) |
+| 10 | `MN 10` | Kinh Niệm Xứ | *Satipaṭṭhānasutta* | 235 | [Đọc HTML](HTML_Song_Ngu/mn10_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn10_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn10_translation-vi-chuan.json) |
+| 11 | `MN 11` | Tiểu Kinh Sư Tử Hống | *Cūḷasīhanādasutta* | 132 | [Đọc HTML](HTML_Song_Ngu/mn11_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn11_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn11_translation-vi-chuan.json) |
+| 12 | `MN 12` | Đại Kinh Sư Tử Hống | *Mahāsīhanādasutta* | 372 | [Đọc HTML](HTML_Song_Ngu/mn12_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn12_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn12_translation-vi-chuan.json) |
+| 13 | `MN 13` | Đại Kinh Khổ Uẩn | *Mahādukkhakkhandhasutta* | 152 | [Đọc HTML](HTML_Song_Ngu/mn13_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn13_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn13_translation-vi-chuan.json) |
+| 14 | `MN 14` | Tiểu Kinh Khổ Uẩn | *Cūḷadukkhakkhandhasutta* | 144 | [Đọc HTML](HTML_Song_Ngu/mn14_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn14_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn14_translation-vi-chuan.json) |
+| 15 | `MN 15` | Kinh Tư Lượng | *Anumānasutta* | 263 | [Đọc HTML](HTML_Song_Ngu/mn15_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn15_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn15_translation-vi-chuan.json) |
+| 16 | `MN 16` | Kinh Tâm Hoang Vu | *Cetokhilasutta* | 83 | [Đọc HTML](HTML_Song_Ngu/mn16_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn16_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn16_translation-vi-chuan.json) |
+| 17 | `MN 17` | Kinh Khu Rừng | *Vanapatthasutta* | 83 | [Đọc HTML](HTML_Song_Ngu/mn17_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn17_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn17_translation-vi-chuan.json) |
+| 18 | `MN 18` | Kinh Mật Hoàn | *Madhupiṇḍikasutta* | 150 | [Đọc HTML](HTML_Song_Ngu/mn18_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn18_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn18_translation-vi-chuan.json) |
+| 19 | `MN 19` | Kinh Song Tầm | *Dvedhāvitakkasutta* | 123 | [Đọc HTML](HTML_Song_Ngu/mn19_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn19_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn19_translation-vi-chuan.json) |
+| 20 | `MN 20` | Kinh An Trú Tầm | *Vitakkasaṇṭhānasutta* | 87 | [Đọc HTML](HTML_Song_Ngu/mn20_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn20_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn20_translation-vi-chuan.json) |
+| 21 | `MN 21` | Kinh Ví Dụ Cái Cưa | *Kakacūpamasutta* | 227 | [Đọc HTML](HTML_Song_Ngu/mn21_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn21_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn21_translation-vi-chuan.json) |
+| 22 | `MN 22` | Kinh Ví Dụ Con Rắn | *Alagaddūpamasutta* | 359 | [Đọc HTML](HTML_Song_Ngu/mn22_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn22_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn22_translation-vi-chuan.json) |
+| 23 | `MN 23` | Kinh Gò Mối | *Vammikasutta* | 104 | [Đọc HTML](HTML_Song_Ngu/mn23_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn23_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn23_translation-vi-chuan.json) |
+| 24 | `MN 24` | Kinh Trạm Xe | *Rathavinītasutta* | 139 | [Đọc HTML](HTML_Song_Ngu/mn24_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn24_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn24_translation-vi-chuan.json) |
+| 25 | `MN 25` | Kinh Bẫy Mồi | *Nivāpasutta* | 199 | [Đọc HTML](HTML_Song_Ngu/mn25_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn25_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn25_translation-vi-chuan.json) |
+| 26 | `MN 26` | Kinh Thánh Cầu | *Pāsarāsisutta* | 365 | [Đọc HTML](HTML_Song_Ngu/mn26_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn26_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn26_translation-vi-chuan.json) |
+| 27 | `MN 27` | Tiểu Kinh Dụ Dấu Chân Voi | *Cūḷahatthipadopamasutta* | 201 | [Đọc HTML](HTML_Song_Ngu/mn27_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn27_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn27_translation-vi-chuan.json) |
+| 28 | `MN 28` | Đại Kinh Dụ Dấu Chân Voi | *Mahāhatthipadopamasutta* | 166 | [Đọc HTML](HTML_Song_Ngu/mn28_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn28_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn28_translation-vi-chuan.json) |
+| 29 | `MN 29` | Đại Kinh Thí Dụ Lõi Cây | *Mahāsāropamasutta* | 181 | [Đọc HTML](HTML_Song_Ngu/mn29_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn29_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn29_translation-vi-chuan.json) |
+| 30 | `MN 30` | Tiểu Kinh Dụ Lõi Cây | *Cūḷasāropamasutta* | 163 | [Đọc HTML](HTML_Song_Ngu/mn30_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn30_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn30_translation-vi-chuan.json) |
+| 31 | `MN 31` | Tiểu Kinh Rừng Sừng Bò | *Cūḷagosiṅgasutta* | 147 | [Đọc HTML](HTML_Song_Ngu/mn31_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn31_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn31_translation-vi-chuan.json) |
+| 32 | `MN 32` | Đại Kinh Rừng Sừng Bò | *Mahāgosiṅgasutta* | 168 | [Đọc HTML](HTML_Song_Ngu/mn32_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn32_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn32_translation-vi-chuan.json) |
+| 33 | `MN 33` | Đại Kinh Người Chăn Bò | *Mahāgopālakasutta* | 118 | [Đọc HTML](HTML_Song_Ngu/mn33_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn33_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn33_translation-vi-chuan.json) |
+| 34 | `MN 34` | Tiểu Kinh Người Chăn Bò | *Cūḷagopālakasutta* | 52 | [Đọc HTML](HTML_Song_Ngu/mn34_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn34_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn34_translation-vi-chuan.json) |
+| 35 | `MN 35` | Tiểu Kinh Saccaka | *Cūḷasaccakasutta* | 235 | [Đọc HTML](HTML_Song_Ngu/mn35_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn35_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn35_translation-vi-chuan.json) |
+| 36 | `MN 36` | Đại Kinh Saccaka | *Mahāsaccakasutta* | 360 | [Đọc HTML](HTML_Song_Ngu/mn36_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn36_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn36_translation-vi-chuan.json) |
+| 37 | `MN 37` | Tiểu Kinh Đoạn Tận Ái | *Cūḷataṇhāsaṅkhayasutta* | 110 | [Đọc HTML](HTML_Song_Ngu/mn37_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn37_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn37_translation-vi-chuan.json) |
+| 38 | `MN 38` | Đại Kinh Đoạn Tận Ái | *Mahātaṇhāsaṅkhayasutta* | 445 | [Đọc HTML](HTML_Song_Ngu/mn38_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn38_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn38_translation-vi-chuan.json) |
+| 39 | `MN 39` | Đại Kinh Xóm Ngựa | *Mahāassapurasutta* | 191 | [Đọc HTML](HTML_Song_Ngu/mn39_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn39_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn39_translation-vi-chuan.json) |
+| 40 | `MN 40` | Tiểu Kinh Xóm Ngựa | *Cūḷaassapurasutta* | 71 | [Đọc HTML](HTML_Song_Ngu/mn40_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn40_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn40_translation-vi-chuan.json) |
+| 41 | `MN 41` | Kinh Sāleyyaka | *Sāleyyakasutta* | 122 | [Đọc HTML](HTML_Song_Ngu/mn41_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn41_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn41_translation-vi-chuan.json) |
+| 42 | `MN 42` | Kinh Verañjaka | *Verañjakasutta* | 122 | [Đọc HTML](HTML_Song_Ngu/mn42_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn42_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn42_translation-vi-chuan.json) |
+| 43 | `MN 43` | Đại Kinh Phương Quảng | *Mahāvedallasutta* | 183 | [Đọc HTML](HTML_Song_Ngu/mn43_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn43_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn43_translation-vi-chuan.json) |
+| 44 | `MN 44` | Tiểu Kinh Phương Quảng | *Cūḷavedallasutta* | 138 | [Đọc HTML](HTML_Song_Ngu/mn44_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn44_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn44_translation-vi-chuan.json) |
+| 45 | `MN 45` | Tiểu Kinh Pháp Hành | *Cūḷadhammasamādānasutta* | 97 | [Đọc HTML](HTML_Song_Ngu/mn45_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn45_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn45_translation-vi-chuan.json) |
+| 46 | `MN 46` | Đại Kinh Pháp Hành | *Mahādhammasamādānasutta* | 176 | [Đọc HTML](HTML_Song_Ngu/mn46_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn46_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn46_translation-vi-chuan.json) |
+| 47 | `MN 47` | Kinh Tư Sát | *Vīmaṁsakasutta* | 84 | [Đọc HTML](HTML_Song_Ngu/mn47_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn47_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn47_translation-vi-chuan.json) |
+| 48 | `MN 48` | Kinh Kosambiya | *Kosambiyasutta* | 110 | [Đọc HTML](HTML_Song_Ngu/mn48_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn48_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn48_translation-vi-chuan.json) |
+| 49 | `MN 49` | Kinh Phạm Thiên Cầu Thỉnh | *Brahmanimantanikasutta* | 164 | [Đọc HTML](HTML_Song_Ngu/mn49_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn49_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn49_translation-vi-chuan.json) |
+| 50 | `MN 50` | Kinh Hàng Ma | *Māratajjanīyasutta* | 239 | [Đọc HTML](HTML_Song_Ngu/mn50_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/mn50_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/mn50_translation-vi-chuan.json) |

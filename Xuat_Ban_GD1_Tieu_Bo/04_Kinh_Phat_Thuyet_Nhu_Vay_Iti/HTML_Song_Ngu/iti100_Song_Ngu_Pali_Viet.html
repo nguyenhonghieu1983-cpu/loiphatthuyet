@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iti 100 — Kinh Bà-la-môn Pháp Thí (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Iti 100 · Kinh Bà-la-môn Pháp Thí</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti99_Song_Ngu_Pali_Viet.html">&larr; Iti 99</a> · <a class="nav-link" href="iti101_Song_Ngu_Pali_Viet.html">Iti 101 &rarr;</a></div>
+    <h1 class="doc-title">Iti 100 — Kinh Bà-la-môn Pháp Thí</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Brāhmaṇadhammayāgasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Phật Thuyết Như Vậy (Itivuttaka) — Chương Bốn Pháp (Catukkanipāta) — Phẩm Bà-la-môn Pháp Thí (Brāhmaṇadhammayāgavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 27 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-iti100:0.1"><div class="vi-line"><span class="seg-id">iti100:0.1</span> Kinh Phật Thuyết Như Vậy 100</div><div class="pali-line">Itivuttaka 100</div></div><div class="seg seg-para" id="seg-iti100:0.2"><div class="vi-line"><span class="seg-id">iti100:0.2</span> Chương Bốn Pháp</div><div class="pali-line">Catukkanipāta</div></div><div class="seg seg-para" id="seg-iti100:0.3"><div class="vi-line"><span class="seg-id">iti100:0.3</span> Phẩm Bà-la-môn Pháp Thí</div><div class="pali-line">Brāhmaṇadhammayāgavagga</div></div><div class="seg seg-h1" id="seg-iti100:0.4"><div class="vi-line"><span class="seg-id">iti100:0.4</span> Kinh Bà-la-môn Pháp Thí</div><div class="pali-line">Brāhmaṇadhammayāgasutta</div><div class="phil-note"><strong>Ngữ văn học (iti100:0.4):</strong> Trong Iti 100 (bài mở đầu Chương Bốn Pháp), Đức Phật trình bày bốn cặp đối chiếu giữa tài vật (āmisa) và Pháp (dhamma): dāna (bố thí), saṁvibhāga (sẻ chia), anuggaha (nâng đỡ) và yāga (tế tự / hiến tế). Trong chính văn (iti100:6.1–6.3, 7.1), dhammayāga được dịch chuẩn xác là “tế tự bằng Pháp / tế tự Pháp” để phân biệt rạch ròi với dhammadāna (“bố thí Pháp” ở 3.2–3.3), đồng thời làm nổi bật nghệ thuật tái định nghĩa tế lễ Bà-la-môn (yāga) của Đức Phật. Riêng tiêu đề phẩm và kinh (iti100:0.3–0.4, iti101:0.3–iti106:0.3) giữ nguyên “Phẩm Bà-la-môn Pháp Thí” và “Kinh Bà-la-môn Pháp Thí” để khớp khóa cứng Mục lục config.py và hệ danh mục quen thuộc của truyền thống Phật học Việt Nam.</div></div><div class="seg seg-para" id="seg-iti100:1.1"><div class="vi-line"><span class="seg-id">iti100:1.1</span> Điều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, tôi đã nghe như vậy:</div><div class="pali-line">Vuttañhetaṁ bhagavatā vuttamarahatāti me sutaṁ:</div></div><div class="seg seg-para" id="seg-iti100:2.1"><div class="vi-line"><span class="seg-id">iti100:2.1</span> “Này các Tỷ-kheo, Ta là bậc Bà-la-môn, sẵn lòng đáp ứng lời cầu xin, bàn tay luôn thanh tịnh rộng mở, mang thân cuối cùng, bậc lương y và y sĩ ngoại khoa vô thượng.</div><div class="pali-line">“Ahamasmi, bhikkhave, brāhmaṇo yācayogo sadā payatapāṇi antimadehadharo anuttaro bhisakko sallakatto.</div><div class="phil-note"><strong>Ngữ văn học (iti100:2.1):</strong> Chuỗi danh hiệu tự xưng của Thế Tôn trong Iti 100:2.1 hàm chứa nhiều thuật ngữ cổ sâu sắc: (1) yācayogo = sẵn lòng đáp ứng lời cầu xin (không phải người đi xin, mà là người cho sẵn sàng tiếp nhận lời thỉnh cầu); (2) sadā payatapāṇi được Chú giải Paramatthadīpanī (Iti-a) giải thích hai tầng nghĩa: bàn tay luôn rửa sạch thanh tịnh (dhota-hattho) và luôn dang rộng sẵn sàng bố thí (dānāya pasārita-hattho), do đó dịch là “bàn tay luôn thanh tịnh rộng mở”; (3) anuttaro bhisakko sallakatto: tính từ anuttaro bao quát cả cặp bhisakko (bậc lương y) và sallakatto (nguyên nghĩa là người nhổ mũi tên / y sĩ ngoại khoa, NCPED: surgeon), dịch là “bậc lương y và y sĩ ngoại khoa vô thượng” để tránh nhầm sang “giải phẫu học”.</div></div><div class="seg seg-para" id="seg-iti100:2.2"><div class="vi-line"><span class="seg-id">iti100:2.2</span> Các ông là những người con ruột thịt của Ta, sinh ra từ miệng Ta, sinh ra từ Pháp, do Pháp tạo thành, là những người thừa tự Pháp, không phải những người thừa tự tài vật.</div><div class="pali-line">Tassa me tumhe puttā orasā mukhato jātā dhammajā dhammanimmitā dhammadāyādā, no āmisadāyādā.</div><div class="phil-note"><strong>Ngữ văn học (iti100:2.2):</strong> Cụm “puttā orasā mukhato jātā dhammajā dhammanimmitā dhammadāyādā” là một phép chuyển hóa sắc bén huyền thoại Vệ-đà (Puruṣasūkta, Ṛgveda X.90) cho rằng giai cấp Bà-la-môn sinh ra từ miệng Phạm thiên. Ở đây, Đức Phật tự nhận mình là bậc Bà-la-môn chân chính và gọi các Tỷ-kheo là “những người con ruột thịt (puttā orasā), sinh ra từ miệng Ta (mukhato jātā — sinh ra từ lời dạy Chánh pháp), sinh ra từ Pháp, do Pháp tạo thành, thừa tự Pháp”, đồng thời dùng đại từ “Các ông” cho tumhe chuẩn tôn ti Nikāya.</div><div class="diff-note"><strong>Đối chiếu (iti100:2.2):</strong> Đối chiếu HT. Thích Minh Châu: Các Thầy thật là con của Ta từ miệng sanh, từ Pháp sanh, từ Pháp tạo thành, thừa tự Pháp, không thừa tự tài vật. — Khôi phục nghĩa &#x27;puttā orasā&#x27; (những người con ruột thịt), chuẩn hóa tôn ti xưng hô Nikāya &#x27;Các ông&#x27; thay cho &#x27;Các Thầy&#x27; và chuẩn hóa chính tả toàn dân &#x27;sinh&#x27; thay cho &#x27;sanh&#x27;.</div></div><div class="seg seg-para" id="seg-iti100:3.1"><div class="vi-line"><span class="seg-id">iti100:3.1</span> Này các Tỷ-kheo, có hai loại bố thí này:</div><div class="pali-line">Dvemāni, bhikkhave, dānāni—</div></div><div class="seg seg-para" id="seg-iti100:3.2"><div class="vi-line"><span class="seg-id">iti100:3.2</span> bố thí tài vật và bố thí Pháp.</div><div class="pali-line">āmisadānañca dhammadānañca.</div></div><div class="seg seg-para" id="seg-iti100:3.3"><div class="vi-line"><span class="seg-id">iti100:3.3</span> Này các Tỷ-kheo, trong hai loại bố thí này, đây là tối thượng, tức là bố thí Pháp.</div><div class="pali-line">Etadaggaṁ, bhikkhave, imesaṁ dvinnaṁ dānānaṁ yadidaṁ dhammadānaṁ.</div></div><div class="seg seg-para" id="seg-iti100:4.1"><div class="vi-line"><span class="seg-id">iti100:4.1</span> Này các Tỷ-kheo, có hai loại sẻ chia này:</div><div class="pali-line">Dveme, bhikkhave, saṁvibhāgā—</div></div><div class="seg seg-para" id="seg-iti100:4.2"><div class="vi-line"><span class="seg-id">iti100:4.2</span> sẻ chia tài vật và sẻ chia Pháp.</div><div class="pali-line">āmisasaṁvibhāgo ca dhammasaṁvibhāgo ca.</div></div><div class="seg seg-para" id="seg-iti100:4.3"><div class="vi-line"><span class="seg-id">iti100:4.3</span> Này các Tỷ-kheo, trong hai loại sẻ chia này, đây là tối thượng, tức là sẻ chia Pháp.</div><div class="pali-line">Etadaggaṁ, bhikkhave, imesaṁ dvinnaṁ saṁvibhāgānaṁ yadidaṁ dhammasaṁvibhāgo.</div></div><div class="seg seg-para" id="seg-iti100:5.1"><div class="vi-line"><span class="seg-id">iti100:5.1</span> Này các Tỷ-kheo, có hai sự nâng đỡ này:</div><div class="pali-line">Dveme, bhikkhave, anuggahā—</div></div><div class="seg seg-para" id="seg-iti100:5.2"><div class="vi-line"><span class="seg-id">iti100:5.2</span> nâng đỡ bằng tài vật và nâng đỡ bằng Pháp.</div><div class="pali-line">āmisānuggaho ca dhammānuggaho ca.</div></div><div class="seg seg-para" id="seg-iti100:5.3"><div class="vi-line"><span class="seg-id">iti100:5.3</span> Này các Tỷ-kheo, trong hai sự nâng đỡ này, đây là tối thượng, tức là nâng đỡ bằng Pháp.</div><div class="pali-line">Etadaggaṁ, bhikkhave, imesaṁ dvinnaṁ anuggahānaṁ yadidaṁ dhammānuggaho.</div></div><div class="seg seg-para" id="seg-iti100:6.1"><div class="vi-line"><span class="seg-id">iti100:6.1</span> Này các Tỷ-kheo, có hai loại tế tự này:</div><div class="pali-line">Dveme, bhikkhave, yāgā—</div></div><div class="seg seg-para" id="seg-iti100:6.2"><div class="vi-line"><span class="seg-id">iti100:6.2</span> tế tự bằng tài vật và tế tự bằng Pháp.</div><div class="pali-line">āmisayāgo ca dhammayāgo ca.</div></div><div class="seg seg-para" id="seg-iti100:6.3"><div class="vi-line"><span class="seg-id">iti100:6.3</span> Này các Tỷ-kheo, trong hai loại tế tự này, đây là tối thượng, tức là tế tự bằng Pháp.”</div><div class="pali-line">Etadaggaṁ, bhikkhave, imesaṁ dvinnaṁ yāgānaṁ yadidaṁ dhammayāgo”ti.</div></div><div class="seg seg-para" id="seg-iti100:6.4"><div class="vi-line"><span class="seg-id">iti100:6.4</span> Thế Tôn đã nói lên ý nghĩa này.</div><div class="pali-line">Etamatthaṁ bhagavā avoca.</div></div><div class="seg seg-para" id="seg-iti100:6.5"><div class="vi-line"><span class="seg-id">iti100:6.5</span> Tại đây, điều này được nói đến như sau:</div><div class="pali-line">Tatthetaṁ iti vuccati:</div></div><div class="seg seg-verse" id="seg-iti100:7.1"><div class="vi-line"><span class="seg-id">iti100:7.1</span> “Bậc không xan tham, cử hành tế tự Pháp,</div><div class="pali-line">“Yo dhammayāgaṁ ayajī amaccharī,</div></div><div class="seg seg-verse" id="seg-iti100:7.2"><div class="vi-line"><span class="seg-id">iti100:7.2</span> Như Lai thương xót tất cả chúng sinh;</div><div class="pali-line">Tathāgato sabbabhūtānukampī;</div></div><div class="seg seg-verse" id="seg-iti100:7.3"><div class="vi-line"><span class="seg-id">iti100:7.3</span> Đấng như thế, tối thắng trời và người,</div><div class="pali-line">Taṁ tādisaṁ devamanussaseṭṭhaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti100:7.4"><div class="vi-line"><span class="seg-id">iti100:7.4</span> Chúng sinh kính lễ bậc vượt qua sinh hữu.”</div><div class="pali-line">Sattā namassanti bhavassa pāragun”ti.</div></div><div class="seg seg-para" id="seg-iti100:8.1"><div class="vi-line"><span class="seg-id">iti100:8.1</span> Ý nghĩa này cũng được Thế Tôn nói đến, tôi đã nghe như vậy.</div><div class="pali-line">Ayampi attho vutto bhagavatā, iti me sutanti.</div></div><div class="seg seg-para" id="seg-iti100:8.2"><div class="vi-line"><span class="seg-id">iti100:8.2</span> Bài thứ nhất.</div><div class="pali-line">Paṭhamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti99_Song_Ngu_Pali_Viet.html">&larr; Iti 99</a> · <a class="nav-link" href="iti101_Song_Ngu_Pali_Viet.html">Iti 101 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>Kinh 100. Phật Thuyết Như Vậy (100) — Brāhmaṇadhammayāgasutta</h2><p>- **Mã kinh:** `ITI 100` (*Brāhmaṇadhammayāgasutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Phật Thuyết Như Vậy (Itivuttaka)<br>- **Phẩm / Chương:** Chương Bốn - Bốn Pháp · Phẩm I<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [ITI 100 — *Brāhmaṇadhammayāgasutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/04_Kinh_Phat_Thuyet_Nhu_Vay_iti/iti100_Brahmanadhammayagasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/iti100](https://suttacentral.net/iti100)</p><p>---</p><p>Ðiều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, và tôi đã được nghe:</p><p>Này các Tỷ-kheo, Ta là Bà-la-môn, người được đến yêu cầu, tay luôn luôn thanh tịnh, mang thân cuối cùng, vô thượng y sĩ chữa trị, y sĩ giải phẫu. Các Thầy thật là con của Ta từ miệng sanh, từ Pháp sanh, từ Pháp tạo thành, thừa tự Pháp, không thừa tự tài vật.</p><p>Này các Tỷ-kheo, có hai loại bố thí. Bố thí tài vật và bố thí Pháp. Này các Tỷ-kheo, đây là tối thượng trong hai bố thí này, tức là bố thí Pháp. Này các Tỷ-kheo, có hai loại phân phát này, phân phát tài vật và phân phát Pháp. Này các Tỷ-kheo, đây là tối thượng trong hai phân phát này, tức là phân phát Pháp.</p><p>Này các Tỷ-kheo, có hai nhiêu ích này, nhiêu ích tài vật và nhiêu ích Pháp. Này các Tỷ-kheo, đây là tối thượng trong hai nhiêu ích này, tức là nhiêu ích Pháp. Này các Tỷ-kheo, có hai loại tế tự này. Tế tự tài vật và tế tự Pháp. Này các Tỷ-kheo, đây là tối thượng trong hai tế tự này, tức là tế tự Pháp.</p><p>Thế Tôn đã nói lên ý nghĩa này. Ở đây, điều này được nói đến.</p><p>&gt; Ai tế tự Chánh pháp,<br>&gt; Tế tự, không xan tham,<br>&gt; Như Lai có lòng từ,<br>&gt; Ðối tất cả sinh vật,<br>&gt; Bậc tối thắng như vậy,<br>&gt; Giữa chư Thiên loài Người,<br>&gt; Chúng sanh kính đảnh lễ,<br>&gt; Vị đã vượt qua được,<br>&gt; Vượt qua dòng sanh hữu,<br>&gt; Ðến được bờ bên kia.</p><p>Ý nghĩa này được Thế Tôn nói đến và tôi đã được nghe.</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb14-ptnv3.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb14-ptnv3.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

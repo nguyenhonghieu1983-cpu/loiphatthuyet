@@ -1,0 +1,398 @@
+{
+  "batch_id": "an4_b04",
+  "phase": "phase5_05",
+  "sutta_range": "an4.18–an4.22",
+  "sutta_titles": [
+    "an4.18: Kinh Thiên Vị Thứ Hai (Dutiyaagatisutta)",
+    "an4.19: Kinh Thiên Vị Thứ Ba (Tatiyaagatisutta)",
+    "an4.20: Kinh Người Phân Phát Thức Ăn (Bhattuddesakasutta)",
+    "an4.21: Kinh Tại Uruvelā Thứ Nhất (Paṭhamauruvelasutta)",
+    "an4.22: Kinh Tại Uruvelā Thứ Hai (Dutiyauruvelasutta)"
+  ],
+  "segment_count": 154,
+  "final_sha256": "f51a385243da237d8bce0dbf65aa98f6bd927043db7444235c210b91f6ae4572",
+  "r1_summary": {
+    "total_findings": 18,
+    "by_severity": {
+      "HIGH": 0,
+      "MEDIUM": 5,
+      "LOW": 7,
+      "INFO": 6
+    },
+    "critical_focus": "Kiểm tra cách ngữ pháp Pāli của sātthaṁ sabyañjanaṁ (an4.22:4.4), hợp từ và ẩn dụ trực tiếp asaddhammarato mago (an4.22:5.4), thể chủ động của gāmino (an4.20:3.3, 4.4), danh từ chêm thêm trong kệ Uddāna Sokhummaṁ (an4.20:5.3), sandhi sutaṁ netaṁ = no + etaṁ (an4.22:1.4 — cảnh báo dương tính giả Gate 1), nguyện cách vihareyyaṁ (an4.21:3.2/4.1/5.1/6.1), tiểu từ nhấn mạnh dhammaṁyeva (an4.21:8.4–8.6), và chuẩn hóa lời chào hỏi thân hữu theo canonical_tm.json (an4.22:1.2–1.3)."
+  },
+  "t2_summary": {
+    "verdict_counts": {
+      "ACCEPTED": 11,
+      "MODIFIED": 1,
+      "REJECTED": 6
+    },
+    "edited_segments_count": 17,
+    "edited_segments": [
+      "an4.20:3.3",
+      "an4.20:4.2",
+      "an4.20:4.4",
+      "an4.20:5.3",
+      "an4.21:3.2",
+      "an4.21:4.1",
+      "an4.21:5.1",
+      "an4.21:6.1",
+      "an4.21:8.4",
+      "an4.21:8.5",
+      "an4.21:8.6",
+      "an4.22:1.2",
+      "an4.22:1.3",
+      "an4.22:1.4",
+      "an4.22:3.1",
+      "an4.22:4.4",
+      "an4.22:5.4"
+    ],
+    "quote_balance": {
+      "double": "8/8",
+      "single": "12/12",
+      "nesting_errors": 0,
+      "by_sutta": {
+        "an4.18": {"double": "1/1", "single": "0/0"},
+        "an4.19": {"double": "1/1", "single": "0/0"},
+        "an4.20": {"double": "1/1", "single": "2/2"},
+        "an4.21": {"double": "3/3", "single": "5/5"},
+        "an4.22": {"double": "2/2", "single": "5/5"}
+      }
+    },
+    "hygiene_clean": true,
+    "em_dash_balance": "7/8",
+    "em_dash_note": "7/8 dấu gạch ngang dài (—) khớp 1-1 nguyên bản Pāli Mahāsaṅgīti (an4.18:1.3, an4.19:1.3, an4.19:2.3, an4.20:1.3, an4.20:2.3, và 2 dấu tại an4.21:8.1); giảm 1 dấu tại an4.21:1.1 ('Evaṁ me sutaṁ—' → 'Tôi đã nghe như vầy:') theo chuẩn khóa cứng evam_me_sutam trong 00_TU_DIEN_THUAT_NGU_CHUAN.json.",
+    "ms_variants_locked": [
+      "Caravagga",
+      "Uruvelavagga",
+      "Uruvelā",
+      "Nerañjarā",
+      "Ajapāla",
+      "Anāthapiṇḍika",
+      "Pātimokkha",
+      "Sahampati",
+      "Gotama",
+      "Dutiyaagatisutta",
+      "Tatiyaagatisutta",
+      "Bhattuddesakasutta",
+      "Paṭhamauruvelasutta",
+      "Dutiyauruvelasutta"
+    ]
+  },
+  "known_gate_false_positives": [
+    {
+      "check": "NEGATION_REVIEW",
+      "seg_id": "an4.22:1.4",
+      "reason": "Dương tính giả: trong câu ‘sutaṁ netaṁ, bho gotama:’, từ 'netaṁ' là sandhi của đại từ nhân xưng rút gọn 'no' (ngôi 1 số nhiều, 'chúng tôi / bởi chúng tôi') + đại từ chỉ định 'etaṁ' ('điều này'), hoàn toàn KHÔNG phải phủ định 'na + etaṁ'. Cực tính khẳng định được xác chứng trực tiếp bởi câu an4.22:1.6 ('Tayidaṁ, bho gotama, tatheva.' = quả thật đúng như vậy) và tiền lệ canonical_tm.json ('Sutaṁ netaṁ abhiṇhaso' = 'Điều này chúng con đã thường xuyên được nghe')."
+    },
+    {
+      "check": "EM_DASH_COUNT",
+      "seg_id": "an4.21:1.1",
+      "reason": "Nguyên bản Pāli có dấu '—' cuối 'Evaṁ me sutaṁ—', nhưng bản dịch Việt khóa cứng dùng dấu hai chấm 'Tôi đã nghe như vầy:' theo 00_TU_DIEN_THUAT_NGU_CHUAN.json (mục evam_me_sutam) và canonical_tm.json, nên tổng số dấu '—' là 7 so với 8 trong Pāli."
+    }
+  ],
+  "adjudications": [
+    {
+      "id": "F01",
+      "seg_id": "an4.22:4.4",
+      "severity": "MEDIUM",
+      "category": "case_agreement",
+      "verdict": "ACCEPTED",
+      "reason": "Chấp thuận hoàn toàn theo cú pháp Pāli: 'sātthaṁ sabyañjanaṁ' (đối cách số ít trung tính) hòa hợp cách với 'kevalaparipuṇṇaṁ parisuddhaṁ brahmacariyaṁ' (tân ngữ của 'abhivadanti'), không bổ nghĩa cho 'ye te dhammā' (chủ cách số nhiều giống đực, chỉ đi với ba tính từ ādikalyāṇā majjhekalyāṇā pariyosānakalyāṇā). Chuyển cụm 'có nghĩa có văn,' sang sau 'đời sống Phạm hạnh'.",
+      "applied_segs": [
+        "an4.22:4.4"
+      ],
+      "final_text": "Vị ấy là người nghe nhiều, ghi nhớ điều đã nghe, tích lũy điều đã nghe. Những pháp sơ thiện, trung thiện, hậu thiện, tuyên thuyết đời sống Phạm hạnh có nghĩa có văn, hoàn toàn viên mãn và thanh tịnh; những pháp như vậy vị ấy đã nghe nhiều, đã ghi nhớ nằm lòng, đã thuần thục qua lời đọc tụng, đã quán sát bằng tâm ý và đã thấu triệt bằng chánh kiến."
+    },
+    {
+      "id": "F02",
+      "seg_id": "an4.22:5.4",
+      "severity": "MEDIUM",
+      "category": "compound_meaning_and_metaphor",
+      "verdict": "ACCEPTED",
+      "reason": "Chấp thuận sửa cả hai điểm: (1) tách đúng hợp từ [asaddhamma]-rato là 'đắm say phi Chánh pháp' (ưa thích điều trái với Chánh pháp, không chỉ là thiếu ưa thích Chánh pháp); (2) phục hồi ẩn dụ trực tiếp của 'mago' ('con thú', không có iva/va và không mang nghĩa 'chim muông' như từ 'cầm thú').",
+      "applied_segs": [
+        "an4.22:5.4"
+      ],
+      "final_text": "con thú đắm say phi Chánh pháp;"
+    },
+    {
+      "id": "F03",
+      "seg_id": "an4.20:3.3",
+      "severity": "MEDIUM",
+      "category": "voice_shift",
+      "verdict": "ACCEPTED",
+      "reason": "Khôi phục thể chủ động cho 'gāmino' (chủ cách số nhiều của gāmin, căn √gam), giữ rõ trách nhiệm chủ thể tạo nghiệp và đối xứng trực tiếp với văn xuôi an4.20:1.3 ('Đi theo lối thiên vị vì dục...').",
+      "applied_segs": [
+        "an4.20:3.3"
+      ],
+      "final_text": "đi theo dục, sân, si và sợ hãi,"
+    },
+    {
+      "id": "F04",
+      "seg_id": "an4.20:4.4",
+      "severity": "MEDIUM",
+      "category": "voice_shift",
+      "verdict": "ACCEPTED",
+      "reason": "Tương tự F03, đổi 'không bị lôi kéo vì' sang thể chủ động 'không đi theo' để khớp với 'gāmino' và văn xuôi an4.20:2.3.",
+      "applied_segs": [
+        "an4.20:4.4"
+      ],
+      "final_text": "không đi theo dục, sân, si hay sợ hãi;"
+    },
+    {
+      "id": "F05",
+      "seg_id": "an4.20:5.3",
+      "severity": "MEDIUM",
+      "category": "added_noun_uddana",
+      "verdict": "ACCEPTED",
+      "reason": "Trong kệ tóm tắt Uddāna, 'Sokhummaṁ' là danh từ trừu tượng trung tính ('sự tế nhị / tính vi tế'), không chứa ñāṇa hay paññā. Bỏ danh từ thêm 'Trí' đổi thành 'Sự Tế Nhị' để bám sát nguyên bản Pāli (ghi chú rõ tên bài an4.16 khóa trong config.py vẫn giữ 'Kinh Trí Tế Nhị' theo kế thừa HTMC).",
+      "applied_segs": [
+        "an4.20:5.3"
+      ],
+      "final_text": "Sự Tế Nhị, ba kinh Thiên Vị,"
+    },
+    {
+      "id": "F06",
+      "seg_id": "an4.22:1.4",
+      "severity": "LOW",
+      "category": "sandhi_and_demonstrative",
+      "verdict": "ACCEPTED",
+      "reason": "Xác nhận 'netaṁ' = 'no + etaṁ' (khẳng định, không phải phủ định — đã ghi rõ vào known_gate_false_positives) và chỉnh 'nghe như vầy:' thành 'có nghe điều này:' cho chuẩn xác với đại từ chỉ định 'etaṁ' và phân từ 'sutaṁ'.",
+      "applied_segs": [
+        "an4.22:1.4"
+      ],
+      "final_text": "‘Thưa tôn giả Gotama, chúng tôi có nghe điều này:"
+    },
+    {
+      "id": "F07",
+      "seg_id": "an4.21:3.2",
+      "severity": "LOW",
+      "category": "mood_tense",
+      "verdict": "ACCEPTED",
+      "reason": "Đổi 'Ta sẽ' thành 'Ta hẳn sẽ' ở cả 4 đoạn song song (an4.21:3.2, 4.1, 5.1, 6.1) để phản ánh đúng nguyện cách giả định có điều kiện của 'vihareyyaṁ', khớp tự nhiên với mệnh đề phủ định ngay sau ('để Ta có thể...' ở 3.3, 4.2, 5.2, 6.2).",
+      "applied_segs": [
+        "an4.21:3.2",
+        "an4.21:4.1",
+        "an4.21:5.1",
+        "an4.21:6.1"
+      ],
+      "final_text": "‘Để làm cho giới uẩn chưa được đầy đủ trở nên đầy đủ, Ta hẳn sẽ cung kính, tôn trọng và sống y chỉ vào một vị Sa-môn hay Bà-la-môn khác."
+    },
+    {
+      "id": "F08",
+      "seg_id": "an4.21:8.4",
+      "severity": "LOW",
+      "category": "particle_precision",
+      "verdict": "ACCEPTED",
+      "reason": "Bỏ chữ 'ấy' ở cả 3 đoạn song song (an4.21:8.4, 8.5, 8.6) vì gốc Pāli dùng 'dhammaṁyeva' (dhammaṁ + tiểu từ nhấn mạnh eva, không có đại từ taṁ), giúp phân biệt rõ với 'tameva dhammaṁ' (chính Pháp mà Ta đã chứng ngộ viên mãn) tại an4.21:7.2 và 12.3.",
+      "applied_segs": [
+        "an4.21:8.4",
+        "an4.21:8.5",
+        "an4.21:8.6"
+      ],
+      "final_text": "Bạch Thế Tôn, những bậc A-la-hán, bậc Chánh Đẳng Giác trong thời quá khứ, các Đức Thế Tôn ấy cũng đã cung kính, tôn trọng và sống y chỉ vào chính Pháp;"
+    },
+    {
+      "id": "F09",
+      "seg_id": "an4.20:5.1",
+      "severity": "LOW",
+      "category": "uddana_term_precision",
+      "verdict": "REJECTED",
+      "reason": "Giữ 'Chánh Cần' trong kệ tóm tắt để neo đúng tên kinh chuẩn đã khóa trong config.py (an4.13 Padhānasutta = 'Kinh Chánh Cần', nội dung trực tiếp về bốn sammappadhānā), đồng thời ghi nhận rõ dạng số nhiều không tiền tố 'padhānāni' (các nỗ lực / tinh cần) trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "Hành, Giới và Chánh Cần,"
+    },
+    {
+      "id": "F10",
+      "seg_id": "an4.22:1.2",
+      "severity": "LOW",
+      "category": "register_nuance",
+      "verdict": "MODIFIED",
+      "reason": "Tiếp thu nhận xét 'thăm hỏi xã giao' mang sắc thái khách sáo lệch nghĩa gốc sam-modati, nhưng thay vì dùng 'thăm hỏi thân thiện' (đề xuất R1), chỉnh thành 'chào hỏi thân hữu' ở cả an4.22:1.2 và 1.3 để đồng bộ chuẩn xác với hàng trăm tiền lệ đã khóa trong canonical_tm.json ('nói lời chào hỏi thân hữu', 'những lời chào hỏi thân hữu đáng ghi nhớ').",
+      "applied_segs": [
+        "an4.22:1.2",
+        "an4.22:1.3"
+      ],
+      "final_text": "Bấy giờ, này các Tỷ-kheo, nhiều vị Bà-la-môn già cả, lão niên, trưởng thượng, đã trải qua quãng đường dài, đã đến tuổi xế chiều, tìm đến chỗ Ta; sau khi đến, họ nói lời chào hỏi thân hữu với Ta."
+    },
+    {
+      "id": "F11",
+      "seg_id": "an4.22:3.1",
+      "severity": "LOW",
+      "category": "added_connective",
+      "verdict": "ACCEPTED",
+      "reason": "Bỏ liên từ chêm thêm 'Ngược lại,' ở đầu câu vì nguyên bản Pāli chỉ đặt song song hai cấu trúc 'Vuddho cepi' / 'Daharo cepi' không có từ nối đối lập.",
+      "applied_segs": [
+        "an4.22:3.1"
+      ],
+      "final_text": "Này các Tỷ-kheo, dù một người còn trẻ tuổi, thanh niên tóc đen nhánh, đang tràn đầy tuổi thanh xuân đẹp đẽ, ở vào giai đoạn đầu đời,"
+    },
+    {
+      "id": "F12",
+      "seg_id": "an4.20:4.2",
+      "severity": "LOW",
+      "category": "correlative_omission",
+      "verdict": "ACCEPTED",
+      "reason": "Bổ sung đại từ chỉ định 'ấy' cho 'te' để khôi phục trọn vẹn cặp cú pháp tương ứng 'te ... ye' giữa dòng an4.20:4.2 và 4.3.",
+      "applied_segs": [
+        "an4.20:4.2"
+      ],
+      "final_text": "Bởi vậy, những bậc chân nhân ấy đáng tán thán,"
+    },
+    {
+      "id": "F13",
+      "seg_id": "an4.18:2.2",
+      "severity": "INFO",
+      "category": "dhamma_vs_saddhamma",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên 'Chánh pháp' tại an4.18:2.2, an4.19:3.2, 4.2 và an4.20:4.3 nhằm bảo toàn đồng bộ với canonical_tm.json (tm_matches.json) và ngữ vực kinh điển tiếng Việt; ghi nhận phân biệt gốc từ 'dhamma' với 'saddhamma' trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "Ai chẳng vượt ra ngoài Chánh pháp,"
+    },
+    {
+      "id": "F14",
+      "seg_id": "an4.19:3.2",
+      "severity": "INFO",
+      "category": "style_conciseness",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên 'Ai vi phạm vượt ngoài Chánh pháp,' vì câu kệ 'yo dhammaṁ ativattati;' đã được khóa nguyên văn trong canonical_tm.json (tm_matches.json), đảm bảo nhất quán liên bộ kinh.",
+      "applied_segs": [],
+      "final_text": "Ai vi phạm vượt ngoài Chánh pháp,"
+    },
+    {
+      "id": "F15",
+      "seg_id": "an4.21:1.6",
+      "severity": "INFO",
+      "category": "verb_register",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên 'Thế Tôn thuyết giảng như sau:' theo đúng công thức mở kinh khóa cứng trong canonical_tm.json (tm_matches.json).",
+      "applied_segs": [],
+      "final_text": "Thế Tôn thuyết giảng như sau:"
+    },
+    {
+      "id": "F16",
+      "seg_id": "an4.21:2.2",
+      "severity": "INFO",
+      "category": "minor_expansion",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên 'sống độc cư thiền tịnh,' theo đúng câu khóa nguyên văn trong canonical_tm.json (tm_matches.json).",
+      "applied_segs": [],
+      "final_text": "Khi Ta đang ở nơi thanh vắng, sống độc cư thiền tịnh, này các Tỷ-kheo, ý nghĩ sau đây khởi lên trong tâm Ta:"
+    },
+    {
+      "id": "F17",
+      "seg_id": "an4.21:9.3",
+      "severity": "INFO",
+      "category": "lemma_variation",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên câu kệ 'và bậc Chánh Giác thời hiện tại,' khớp nguyên văn canonical_tm.json (kế thừa SN 6.2 Gāravasutta) để bảo đảm đồng bộ liên bộ kinh.",
+      "applied_segs": [],
+      "final_text": "và bậc Chánh Giác thời hiện tại,"
+    },
+    {
+      "id": "F18",
+      "seg_id": "an4.22:4.3",
+      "severity": "INFO",
+      "category": "source_punctuation",
+      "verdict": "ACCEPTED",
+      "reason": "Xác nhận giữ dấu chấm kết câu hợp lý ở cuối an4.22:4.3 (nguyên bản Bilara Mahāsaṅgīti thiếu dấu chấm trước câu 4.4 'Bahussuto hoti...').",
+      "applied_segs": [],
+      "final_text": "Ở đây, này các Tỷ-kheo, vị Tỷ-kheo giữ giới, sống thu thúc với sự thu thúc của giới bổn Pātimokkha, đầy đủ uy nghi và hành xứ, thấy sợ hãi trong các lỗi lầm nhỏ nhặt, thọ trì và học tập các học giới."
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "an4.18:0.3–1.4; an4.19:0.1–4.5",
+      "term": "agati / nāgati / Tatiyaagatisutta",
+      "note": "Hiệu đính lỗi từ nguyên cũ của HTMC hiểu nhầm agati thành 'sanh thú' (đánh đồng với gati = cõi tái sinh); thống nhất 'lối thiên vị / lối không thiên vị' và chuẩn hóa chính tả bỏ 'sanh' cùng chữ Đ sai mã (U+00D0). Khôi phục trọn vẹn 20 phân đoạn của an4.19 bị HTMC lược bỏ."
+    },
+    {
+      "seg_id": "an4.18:2.1–2.4; an4.19:3.1–4.4",
+      "term": "dhammaṁ ativattati / nātivattati / sukkapakkha / kāḷapakkha",
+      "note": "Giữ nguyên các câu kệ khóa trong canonical_tm.json ('Chánh pháp' cho dhammaṁ và 'Ai vi phạm vượt ngoài Chánh pháp,' cho yo dhammaṁ ativattati;; bác F13, F14), đồng thời ghi nhận sự khác biệt từ vựng giữa dhamma (trong các kệ an4.18–4.20) và saddhamma (trong an4.21)."
+    },
+    {
+      "seg_id": "an4.20:0.3, 1.1–2.4, 3.3–4.5",
+      "term": "bhattuddesako / yathābhataṁ nikkhitto / gāmino / te ... ye",
+      "note": "Sửa 'người đầu bếp' thành 'người phân phát thức ăn' (bhattuddesaka = chức sự chỉ định phần ăn trong Tăng đoàn). Khôi phục yếu tố 'mohā / na mohā' (si) bị HTMC bỏ sót trong cả hai khổ kệ. Sửa lỗi chuyển thể bị động 'bị lôi kéo' thành chủ động 'đi theo' cho gāmino (F03, F04 ACCEPTED) và bổ sung 'ấy' cho te tương ứng với ye (F12 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.20:4.7–5.4",
+      "term": "Caravagga Uddāna (padhānāni / sokhummaṁ)",
+      "note": "Khôi phục trọn vẹn kết phẩm 2 và bài kệ tóm tắt Uddāna. Tại 5.3, đổi 'Trí Tế Nhị' thành 'Sự Tế Nhị' vì Sokhummaṁ là danh từ trừu tượng không chứa ñāṇa/paññā (F05 ACCEPTED; tên bài an4.16 trong config.py vẫn giữ 'Kinh Trí Tế Nhị' theo kế thừa HTMC). Tại 5.1, giữ 'Chánh Cần' neo theo tên kinh khóa an4.13 ('Kinh Chánh Cần'; bác F09), lưu ý dạng số nhiều không tiền tố padhānāni."
+    },
+    {
+      "seg_id": "an4.21:2.1, 3.2–6.2",
+      "term": "ajapālanigrodhe / vihareyyaṁ / 4 uẩn (sīla, samādhi, paññā, vimutti)",
+      "note": "Chuẩn hóa dấu phụ MS (Uruvelā, Nerañjarā) và sửa 'cây bàng' → 'cây đa của người chăn dê (Ajapāla)'. Khôi phục đủ 4 đoạn uẩn bị lược '…' và sửa lỗi sao chép nhầm 'với giới' ở đoạn vimuttikkhandha của HTMC. Đổi 'Ta sẽ' → 'Ta hẳn sẽ' cho nguyện cách giả định vihareyyaṁ trên cả 4 đoạn song song 3.2, 4.1, 5.1, 6.1 (F07 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.21:7.2, 8.4–8.6, 12.3",
+      "term": "tameva dhammaṁ vs dhammaṁyeva",
+      "note": "Bỏ chữ 'ấy' trong lời khuyên tổng quát của Phạm thiên Sahampati ở 8.4–8.6 (F08 ACCEPTED) để phản ánh đúng tiểu từ nhấn mạnh độc tôn dhammaṁyeva ('chính Pháp / duy chỉ Pháp', không có đại từ taṁ), tách bạch với tameva dhammaṁ ('chính Pháp mà Ta đã chứng ngộ viên mãn') ở 7.2 và 12.3."
+    },
+    {
+      "seg_id": "an4.21:1.6, 2.2, 8.3, 9.1–11.4, 12.2–12.4",
+      "term": "padakkhiṇaṁ / sokanāsano / mahatta / tiền lệ SN 6.2",
+      "note": "Sửa lỗi dịch 'thân hữu' → 'đi nhiễu quanh Ta về phía bên phải' (padakkhiṇaṁ) và lỗi OCR 'Ðoàn' → 'đấng diệt trừ sầu muộn cho số đông' (sokanāsano). Chuyển dấu mở ngoặc ở 8.3 thành ngoặc đơn cong để lồng đúng trong lời trích của Thế Tôn. Bảo lưu nguyên văn các câu TM kế thừa SN 6.2 tại 1.6, 2.2, 9.2–9.3 (bác F15, F16, F17)."
+    },
+    {
+      "seg_id": "an4.22:1.2–1.8",
+      "term": "sammodiṁsu / sutaṁ netaṁ (no + etaṁ) / tatheva",
+      "note": "Đổi 'thăm hỏi xã giao' → 'chào hỏi thân hữu' tại 1.2–1.3 khớp canonical_tm.json (F10 MODIFIED). Xác minh dứt điểm 'sutaṁ netaṁ' = 'no + etaṁ' (khẳng định, không phải phủ định na + etaṁ; giải trình Gate 1 trong known_gate_false_positives) và chỉnh 'nghe như vầy:' → 'có nghe điều này:' (F06 ACCEPTED). Sửa lỗi biến câu khẳng định 'tatheva' thành nghi vấn trong HTMC."
+    },
+    {
+      "seg_id": "an4.22:2.3–3.3, 4.3–4.4",
+      "term": "bālo/paṇḍito thero / Pātimokkha / sātthaṁ sabyañjanaṁ",
+      "note": "Bỏ liên từ chêm 'Ngược lại,' ở 3.1 (F11 ACCEPTED); giữ dấu chấm kết câu bổ sung ở 4.3 (F18 ACCEPTED). Sửa lỗi hòa hợp cách ở 4.4 (F01 ACCEPTED): đối cách số ít 'sātthaṁ sabyañjanaṁ' bổ nghĩa cho 'brahmacariyaṁ' (đời sống Phạm hạnh có nghĩa có văn), không bổ nghĩa cho chủ cách số nhiều 'dhammā'."
+    },
+    {
+      "seg_id": "an4.22:5.1–5.6, 6.3, 7.2–7.3",
+      "term": "uddhata / asaddhammarato mago / akhilo",
+      "note": "Sửa 'cống cao' (nhầm unnata) thành 'trạo cử' (uddhata). Phân tích đúng hợp từ [asaddhamma]-rato và phục hồi ẩn dụ trực tiếp của 'mago' thành 'con thú đắm say phi Chánh pháp;' (F02 ACCEPTED). Bám sát 'dhammesu' tại 6.3 không chêm 'tất cả', dịch tự nhiên 'akhilo' là 'không cằn cỗi' và chuẩn hóa 'sinh' tại 7.3."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an4.20:3.3, 4.4",
+      "update": "Đổi 'bị lôi kéo vì' / 'không bị lôi kéo vì' → thể chủ động 'đi theo' / 'không đi theo' cho 'gāmino' (F03, F04 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.20:4.2",
+      "update": "Bổ sung đại từ 'ấy' cho 'te' ('những bậc chân nhân ấy đáng tán thán,') khớp cặp tương ứng 'te ... ye' (F12 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.20:5.3",
+      "update": "Đổi 'Trí Tế Nhị, ba kinh Thiên Vị,' → 'Sự Tế Nhị, ba kinh Thiên Vị,' bỏ danh từ chêm thêm không có trong 'Sokhummaṁ' (F05 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.21:3.2, 4.1, 5.1, 6.1",
+      "update": "Đổi 'Ta sẽ cung kính' → 'Ta hẳn sẽ cung kính' phản ánh đúng nguyện cách giả định 'vihareyyaṁ' trên cả 4 đoạn uẩn (F07 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.21:8.4–8.6",
+      "update": "Bỏ chữ 'ấy' ('vào chính Pháp ấy' → 'vào chính Pháp') để sát tiểu từ nhấn mạnh 'dhammaṁyeva' (F08 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.22:1.2–1.3",
+      "update": "Đổi 'thăm hỏi xã giao' → 'chào hỏi thân hữu' đồng bộ canonical_tm.json (F10 MODIFIED)."
+    },
+    {
+      "seg_id": "an4.22:1.4",
+      "update": "Đổi 'chúng tôi nghe như vầy:' → 'chúng tôi có nghe điều này:' khớp 'sutaṁ netaṁ' = 'no + etaṁ' và ghi chú dương tính giả Gate 1 vào known_gate_false_positives (F06 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.22:3.1",
+      "update": "Bỏ liên từ chêm thêm 'Ngược lại,' ở đầu câu (F11 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.22:4.4",
+      "update": "Chuyển cụm 'có nghĩa có văn,' sang sau 'đời sống Phạm hạnh' theo đúng hòa hợp đối cách số ít Pāli (F01 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.22:5.4",
+      "update": "Đổi 'như cầm thú không ưa Chánh pháp;' → 'con thú đắm say phi Chánh pháp;' khớp [asaddhamma]-rato và ẩn dụ trực tiếp 'mago' (F02 ACCEPTED)."
+    }
+  ]
+}

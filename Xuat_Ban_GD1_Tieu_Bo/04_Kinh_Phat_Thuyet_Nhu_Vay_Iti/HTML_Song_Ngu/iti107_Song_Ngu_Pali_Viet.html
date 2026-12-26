@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iti 107 — Kinh Giúp Ích Nhiều (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Iti 107 · Kinh Giúp Ích Nhiều</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti106_Song_Ngu_Pali_Viet.html">&larr; Iti 106</a> · <a class="nav-link" href="iti108_Song_Ngu_Pali_Viet.html">Iti 108 &rarr;</a></div>
+    <h1 class="doc-title">Iti 107 — Kinh Giúp Ích Nhiều</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Bahukārasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Phật Thuyết Như Vậy (Itivuttaka) — Chương Bốn Pháp (Catukkanipāta) — Phẩm Bà-la-môn Pháp Thí (Brāhmaṇadhammayāgavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 28 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-iti107:0.1"><div class="vi-line"><span class="seg-id">iti107:0.1</span> Kinh Phật Thuyết Như Vậy 107</div><div class="pali-line">Itivuttaka 107</div></div><div class="seg seg-para" id="seg-iti107:0.2"><div class="vi-line"><span class="seg-id">iti107:0.2</span> Chương Bốn Pháp</div><div class="pali-line">Catukkanipāta</div></div><div class="seg seg-para" id="seg-iti107:0.3"><div class="vi-line"><span class="seg-id">iti107:0.3</span> Phẩm Bà-la-môn Pháp Thí</div><div class="pali-line">Brāhmaṇadhammayāgavagga</div></div><div class="seg seg-h1" id="seg-iti107:0.4"><div class="vi-line"><span class="seg-id">iti107:0.4</span> Kinh Giúp Ích Nhiều</div><div class="pali-line">Bahukārasutta</div></div><div class="seg seg-para" id="seg-iti107:1.1"><div class="vi-line"><span class="seg-id">iti107:1.1</span> Điều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, tôi đã nghe như vậy:</div><div class="pali-line">Vuttañhetaṁ bhagavatā vuttamarahatāti me sutaṁ:</div></div><div class="seg seg-para" id="seg-iti107:2.1"><div class="vi-line"><span class="seg-id">iti107:2.1</span> “Này các Tỷ-kheo, các Bà-la-môn và gia chủ giúp ích rất nhiều cho các ông, vì họ cung cấp cho các ông y áo, đồ ăn khất thực, sàng tọa, cùng dược phẩm và vật dụng trị bệnh.</div><div class="pali-line">“Bahukārā, bhikkhave, brāhmaṇagahapatikā tumhākaṁ ye vo paccupaṭṭhitā cīvarapiṇḍapātasenāsanagilānapaccayabhesajjaparikkhārehi.</div><div class="phil-note"><strong>Ngữ văn học (iti107:2.1):</strong> Hợp từ brāhmaṇagahapatikā là ghép đẳng lập (dvanda: “các Bà-la-môn và gia chủ”), còn chuỗi tứ sự cīvarapiṇḍapātasenāsanagilānapaccayabhesajjaparikkhārehi được dịch đủ thành tố cuối parikkhāra (“dược phẩm và vật dụng trị bệnh”). Trong lời Thế Tôn dạy các Tỷ-kheo, đại từ tumhākaṁ / vo / tumhe được thống nhất dịch là “các ông” theo chuẩn tôn ti xưng hô toàn bộ Itivuttaka; đồng thời phó từ sammā ở iti107:2.3 (sammā dukkhassa antakiriyāya) được phục hồi rõ thành “hoàn toàn chấm dứt khổ đau”.</div><div class="diff-note"><strong>Đối chiếu (iti107:2.1):</strong> Đối chiếu HT. Thích Minh Châu: các Bà-la-môn gia chủ... dược phẩm trị bệnh — Thể hiện đúng ghép đẳng lập brāhmaṇagahapatikā, dịch đủ thành tố parikkhāra (vật dụng) và chuẩn hóa xưng hô của Thế Tôn với Tỷ-kheo thành “các ông” (thay “các thầy”) đồng bộ toàn bộ Itivuttaka.</div></div><div class="seg seg-para" id="seg-iti107:2.2"><div class="vi-line"><span class="seg-id">iti107:2.2</span> Này các Tỷ-kheo, các ông cũng giúp ích rất nhiều cho các Bà-la-môn và gia chủ, vì các ông thuyết giảng cho họ Chánh pháp toàn thiện ở đoạn đầu, toàn thiện ở đoạn giữa, toàn thiện ở đoạn cuối, đầy đủ ý nghĩa và văn cú, và trình bày đời sống Phạm hạnh hoàn toàn viên mãn, thanh tịnh.</div><div class="pali-line">Tumhepi, bhikkhave, bahukārā brāhmaṇagahapatikānaṁ yaṁ nesaṁ dhammaṁ desetha ādikalyāṇaṁ majjhekalyāṇaṁ pariyosānakalyāṇaṁ sātthaṁ sabyañjanaṁ, kevalaparipuṇṇaṁ parisuddhaṁ brahmacariyaṁ pakāsetha.</div></div><div class="seg seg-para" id="seg-iti107:2.3"><div class="vi-line"><span class="seg-id">iti107:2.3</span> Như vậy, này các Tỷ-kheo, đời sống Phạm hạnh này được sống trong sự nương tựa lẫn nhau, nhằm vượt qua dòng bộc lưu và hoàn toàn chấm dứt khổ đau.”</div><div class="pali-line">Evamidaṁ, bhikkhave, aññamaññaṁ nissāya brahmacariyaṁ vussati oghassa nittharaṇatthāya sammā dukkhassa antakiriyāyā”ti.</div><div class="diff-note"><strong>Đối chiếu (iti107:2.3):</strong> Đối chiếu HT. Thích Minh Châu: đoạn tận khổ đau — Bổ sung sắc thái của phó từ sammā trong &#x27;sammā dukkhassa antakiriyāya&#x27; mà bản cũ lược bỏ.</div></div><div class="seg seg-para" id="seg-iti107:2.4"><div class="vi-line"><span class="seg-id">iti107:2.4</span> Thế Tôn đã nói lên ý nghĩa này.</div><div class="pali-line">Etamatthaṁ bhagavā avoca.</div></div><div class="seg seg-para" id="seg-iti107:2.5"><div class="vi-line"><span class="seg-id">iti107:2.5</span> Tại đây, điều này được nói đến như sau:</div><div class="pali-line">Tatthetaṁ iti vuccati:</div></div><div class="seg seg-verse" id="seg-iti107:3.1"><div class="vi-line"><span class="seg-id">iti107:3.1</span> “Người có nhà và người không nhà,</div><div class="pali-line">“Sāgārā anagārā ca,</div></div><div class="seg seg-verse" id="seg-iti107:3.2"><div class="vi-line"><span class="seg-id">iti107:3.2</span> Cả hai nương tựa lẫn nhau,</div><div class="pali-line">ubho aññoññanissitā;</div></div><div class="seg seg-verse" id="seg-iti107:3.3"><div class="vi-line"><span class="seg-id">iti107:3.3</span> Thành tựu được Chánh pháp,</div><div class="pali-line">Ārādhayanti saddhammaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti107:3.4"><div class="vi-line"><span class="seg-id">iti107:3.4</span> Cảnh an ổn khỏi ách vô thượng.</div><div class="pali-line">yogakkhemaṁ anuttaraṁ.</div><div class="phil-note"><strong>Ngữ văn học (iti107:3.4):</strong> Trong bài kệ Kinh Giúp Ích Nhiều (Iti 107), hợp từ yogakkhemaṁ (yoga = bốn ách phược; khema = sự an ổn) được chuẩn hóa thành “Cảnh an ổn khỏi ách vô thượng.” để khắc phục lỗi đảo nghĩa “Ách an ổn” ở bản cũ và thống nhất 100% với iti109:12.2. Cặp đối xứng sāgārā / anagārā được giữ trang nghiêm là “người có nhà / người không nhà”, và cụm công cụ cách ariyapaññāya jhāyino (iti107:5.4) được dịch sát theo Chú giải It-a II 152 thành “Bằng Thánh tuệ mà thiền quán.”.</div><div class="diff-note"><strong>Đối chiếu (iti107:3.4):</strong> Đối chiếu HT. Thích Minh Châu: Ách an ổn, vô thượng, — Khắc phục lỗi đảo nghĩa “Ách an ổn” của bản cũ và diễn dịch đầy đủ thành tố yoga (“khỏi ách”) của yogakkhema, đồng bộ với iti109:12.2.</div></div><div class="seg seg-verse" id="seg-iti107:4.1"><div class="vi-line"><span class="seg-id">iti107:4.1</span> Từ những người có nhà, y áo,</div><div class="pali-line">Sāgāresu ca cīvaraṁ,</div></div><div class="seg seg-verse" id="seg-iti107:4.2"><div class="vi-line"><span class="seg-id">iti107:4.2</span> Các vật dụng và sàng tọa,</div><div class="pali-line">paccayaṁ sayanāsanaṁ;</div></div><div class="seg seg-verse" id="seg-iti107:4.3"><div class="vi-line"><span class="seg-id">iti107:4.3</span> Người không nhà thọ nhận,</div><div class="pali-line">Anagārā paṭicchanti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti107:4.4"><div class="vi-line"><span class="seg-id">iti107:4.4</span> Để trừ khử các chướng ngại hiểm nguy.</div><div class="pali-line">parissayavinodanaṁ.</div></div><div class="seg seg-verse" id="seg-iti107:5.1"><div class="vi-line"><span class="seg-id">iti107:5.1</span> Còn nương tựa bậc Thiện Thệ,</div><div class="pali-line">Sugataṁ pana nissāya,</div></div><div class="seg seg-verse" id="seg-iti107:5.2"><div class="vi-line"><span class="seg-id">iti107:5.2</span> Các gia chủ sống đời tại gia,</div><div class="pali-line">gahaṭṭhā gharamesino;</div></div><div class="seg seg-verse" id="seg-iti107:5.3"><div class="vi-line"><span class="seg-id">iti107:5.3</span> Đặt lòng tin nơi các bậc A-la-hán,</div><div class="pali-line">Saddahānā arahataṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti107:5.4"><div class="vi-line"><span class="seg-id">iti107:5.4</span> Bằng Thánh tuệ mà thiền quán.</div><div class="pali-line">ariyapaññāya jhāyino.</div><div class="diff-note"><strong>Đối chiếu (iti107:5.4):</strong> Đối chiếu HT. Thích Minh Châu: Thánh tuệ, thiền định này. — Phản ánh chính xác công cụ cách ariyapaññāya bổ nghĩa cho jhāyino (theo It-a II 152), không chèn thêm chữ ngoài nguyên bản.</div></div><div class="seg seg-verse" id="seg-iti107:6.1"><div class="vi-line"><span class="seg-id">iti107:6.1</span> Hành trì Chánh pháp ngay đời này,</div><div class="pali-line">Idha dhammaṁ caritvāna,</div></div><div class="seg seg-verse" id="seg-iti107:6.2"><div class="vi-line"><span class="seg-id">iti107:6.2</span> Con đường dẫn đến thiện thú,</div><div class="pali-line">maggaṁ sugatigāminaṁ;</div></div><div class="seg seg-verse" id="seg-iti107:6.3"><div class="vi-line"><span class="seg-id">iti107:6.3</span> Họ hoan hỷ nơi cõi trời,</div><div class="pali-line">Nandino devalokasmiṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti107:6.4"><div class="vi-line"><span class="seg-id">iti107:6.4</span> Vui hưởng mọi dục lạc như ý nguyện.”</div><div class="pali-line">modanti kāmakāmino”ti.</div></div><div class="seg seg-para" id="seg-iti107:7.1"><div class="vi-line"><span class="seg-id">iti107:7.1</span> Ý nghĩa này cũng được Thế Tôn nói đến, tôi đã nghe như vậy.</div><div class="pali-line">Ayampi attho vutto bhagavatā, iti me sutanti.</div></div><div class="seg seg-para" id="seg-iti107:7.2"><div class="vi-line"><span class="seg-id">iti107:7.2</span> Bài thứ tám.</div><div class="pali-line">Aṭṭhamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti106_Song_Ngu_Pali_Viet.html">&larr; Iti 106</a> · <a class="nav-link" href="iti108_Song_Ngu_Pali_Viet.html">Iti 108 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>Kinh 107. Phật Thuyết Như Vậy (107) — Bahukārasutta</h2><p>- **Mã kinh:** `ITI 107` (*Bahukārasutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Phật Thuyết Như Vậy (Itivuttaka)<br>- **Phẩm / Chương:** Chương Bốn - Bốn Pháp · Phẩm I<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [ITI 107 — *Bahukārasutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/04_Kinh_Phat_Thuyet_Nhu_Vay_iti/iti107_Bahukarasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/iti107](https://suttacentral.net/iti107)</p><p>---</p><p>Này các Tỷ-kheo, các Bà-la-môn gia chủ rất có lợi ích cho các Thầy, chính họ đã sắp đặt y áo, đồ ăn khất thực, sàng tọa, dược phẩm trị bệnh cho các Thầy. Này các Tỷ-kheo, các Thầy cũng rất có lợi ích cho các người Bà-la-môn gia chủ, vì các Thầy thuyết pháp cho họ, pháp ấy sơ thiện, trung thiện, hậu thiện, có nghĩa có văn, nói lên Phạm hạnh hoàn toàn viên mãn thanh tịnh. Như vậy, này các Tỷ-kheo, Phạm hạnh này được sống, do tương duyên với nhau, với mục đích vượt qua dòng nước mạnh, đoạn tận khổ đau.</p><p>&gt; Có nhà và không nhà,<br>&gt; Cả hai nương tựa nhau,<br>&gt; Chứng đạt được diệu pháp,<br>&gt; Ách an ổn, vô thượng,<br>&gt; Từ các vị có nhà,<br>&gt; Vị không nhà nhận được<br>&gt; Y áo, các vật dụng,<br>&gt; Giường nằm và chỗ ngồi,<br>&gt; Nhờ vậy tránh khỏi được,<br>&gt; Các nguy hiểm nhọc nhằn.<br>&gt; Các vị trú gia đình,<br>&gt; Ước mong mến gia đình,<br>&gt; Nương tựa bậc Thiện Thệ,<br>&gt; Lòng tin bậc Ứng Cúng,<br>&gt; Lòng tin Thánh trí tuệ,<br>&gt; Họ tu tập thiền định,<br>&gt; Ở đây, hành trì pháp,<br>&gt; Con đường đến cõi lành,<br>&gt; Hân hoan trong thiên giới,<br>&gt; Họ sống được hoan hỷ,<br>&gt; Như điều họ mong muốn.</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb14-ptnv3.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb14-ptnv3.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

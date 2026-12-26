@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iti 46 — Kinh Lợi Ích Của Học Pháp (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Iti 46 · Kinh Lợi Ích Của Học Pháp</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti45_Song_Ngu_Pali_Viet.html">&larr; Iti 45</a> · <a class="nav-link" href="iti47_Song_Ngu_Pali_Viet.html">Iti 47 &rarr;</a></div>
+    <h1 class="doc-title">Iti 46 — Kinh Lợi Ích Của Học Pháp</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Sikkhānisaṁsasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Phật Thuyết Như Vậy (Itivuttaka) — Chương Hai Pháp (Dukanipāta) — Phẩm Thứ Hai (Dutiyavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 20 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-iti46:0.1"><div class="vi-line"><span class="seg-id">iti46:0.1</span> Kinh Phật Thuyết Như Vậy 46</div><div class="pali-line">Itivuttaka 46</div></div><div class="seg seg-para" id="seg-iti46:0.2"><div class="vi-line"><span class="seg-id">iti46:0.2</span> Chương Hai Pháp</div><div class="pali-line">Dukanipāta</div></div><div class="seg seg-para" id="seg-iti46:0.3"><div class="vi-line"><span class="seg-id">iti46:0.3</span> Phẩm Thứ Hai</div><div class="pali-line">Dutiyavagga</div></div><div class="seg seg-h1" id="seg-iti46:0.4"><div class="vi-line"><span class="seg-id">iti46:0.4</span> Kinh Lợi Ích Của Học Pháp</div><div class="pali-line">Sikkhānisaṁsasutta</div></div><div class="seg seg-para" id="seg-iti46:1.1"><div class="vi-line"><span class="seg-id">iti46:1.1</span> Điều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, tôi đã nghe như vậy:</div><div class="pali-line">Vuttañhetaṁ bhagavatā vuttamarahatāti me sutaṁ:</div></div><div class="seg seg-para" id="seg-iti46:2.1"><div class="vi-line"><span class="seg-id">iti46:2.1</span> “Này các Tỷ-kheo, hãy sống với học pháp là lợi ích, với trí tuệ là tối thượng, với giải thoát là lõi chắc, với chánh niệm là chủ đạo.</div><div class="pali-line">“Sikkhānisaṁsā, bhikkhave, viharatha paññuttarā vimuttisārā satādhipateyyā.</div></div><div class="seg seg-para" id="seg-iti46:2.2"><div class="vi-line"><span class="seg-id">iti46:2.2</span> Này các Tỷ-kheo, đối với những vị sống với học pháp là lợi ích, với trí tuệ là tối thượng, với giải thoát là lõi chắc, với chánh niệm là chủ đạo, thì có thể chờ đợi một trong hai quả vị này—</div><div class="pali-line">Sikkhānisaṁsānaṁ, bhikkhave, viharataṁ paññuttarānaṁ vimuttisārānaṁ satādhipateyyānaṁ dvinnaṁ phalānaṁ aññataraṁ phalaṁ pāṭikaṅkhaṁ—</div></div><div class="seg seg-para" id="seg-iti46:2.3"><div class="vi-line"><span class="seg-id">iti46:2.3</span> chánh trí ngay trong hiện tại, hoặc nếu còn dư y thì chứng quả Bất Lai.”</div><div class="pali-line">diṭṭheva dhamme aññā, sati vā upādisese anāgāmitā”ti.</div></div><div class="seg seg-para" id="seg-iti46:2.4"><div class="vi-line"><span class="seg-id">iti46:2.4</span> Thế Tôn đã nói lên ý nghĩa này.</div><div class="pali-line">Etamatthaṁ bhagavā avoca.</div></div><div class="seg seg-para" id="seg-iti46:2.5"><div class="vi-line"><span class="seg-id">iti46:2.5</span> Tại đây, điều này được nói đến như sau:</div><div class="pali-line">Tatthetaṁ iti vuccati:</div></div><div class="seg seg-verse" id="seg-iti46:3.1"><div class="vi-line"><span class="seg-id">iti46:3.1</span> “Vị đã viên mãn học pháp, không có bản chất thối đọa,</div><div class="pali-line">“Paripuṇṇasikkhaṁ apahānadhammaṁ,</div><div class="phil-note"><strong>Ngữ văn học (iti46:3.1):</strong> Paripuṇṇasikkhaṁ apahānadhammaṁ là hai tính từ đối cách bổ nghĩa cho bậc A-la-hán (muniṁ antimadehadhāriṁ ở 3.3). Paripuṇṇasikkha gồm paripuṇṇa (viên mãn) + sikkhā (học pháp), chỉ bậc đã hoàn tất ba học pháp giới-định-tuệ (tức bậc Vô học / A-la-hán), tuyệt đối không phải “bậc hữu học” (sekha). Hậu tố sở hữu cách -dhamma trong apahānadhammaṁ biểu thị bản chất/thuộc tính (“không có bản chất thối đọa”, đối ứng abhabbā parihānāya ở Iti 45:4.3).</div><div class="diff-note"><strong>Đối chiếu (iti46:3.1):</strong> Đối chiếu HT. Thích Minh Châu: Bậc hữu học viên mãn, Không còn bị thối đọa, — Hiệu đính Paripuṇṇasikkhaṁ = vị đã viên mãn học pháp (bậc A-la-hán, không phải bậc hữu học) và làm rõ hậu tố sở hữu cách -dhamma trong apahānadhammaṁ.</div></div><div class="seg seg-verse" id="seg-iti46:3.2"><div class="vi-line"><span class="seg-id">iti46:3.2</span> Lấy trí tuệ làm tối thượng, thấy tận cùng sự đoạn diệt của sinh;</div><div class="pali-line">Paññuttaraṁ jātikhayantadassiṁ;</div></div><div class="seg seg-verse" id="seg-iti46:3.3"><div class="vi-line"><span class="seg-id">iti46:3.3</span> Chính bậc Mâu-ni ấy, người mang thân cuối cùng,</div><div class="pali-line">Taṁ ve muniṁ antimadehadhāriṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti46:3.4"><div class="vi-line"><span class="seg-id">iti46:3.4</span> Ta gọi vị ấy là bậc đã bỏ lại Ma vương, vượt sang bờ bên kia của tuổi già.</div><div class="pali-line">Mārañjahaṁ brūmi jarāya pāraguṁ.</div><div class="phil-note"><strong>Ngữ văn học (iti46:3.4):</strong> Nguyên bản Mahāsaṅgīti đọc Mārañjahaṁ (từ Māra + jaha &lt; √hā: bậc đã bỏ lại Ma vương), khớp hoàn toàn với Māraṁ sasenaṁ abhibhuyya (“chiến thắng Ma vương cùng ma quân”) ở khổ kệ 4.3, hiệu đính dị bản/nhầm đọc sang māna (“kiêu mạn”) ở bản cũ. Tương tự, jātimaraṇassa pāragā (4.4) là “vượt sang bờ bên kia của sinh tử” (jāti + maraṇa), hiệu đính lỗi dịch “già chết” (jarāmaraṇa); và pāraga/pāragū (pāra + √gam) luôn mang nghĩa hướng đích “vượt sang / đạt đến bờ bên kia”.</div><div class="diff-note"><strong>Đối chiếu (iti46:3.4):</strong> Đối chiếu HT. Thích Minh Châu: Đã từ bỏ kiêu mạn, Đã vượt qua bờ kia, Thoát khỏi sự già yếu. — Theo nguyên bản Mahāsaṅgīti Mārañjahaṁ (bỏ lại Ma vương, khớp Māraṁ sasenaṁ ở 4.3), giữ đúng jarā = tuổi già và chỉnh hướng đích pāraguṁ = “vượt sang bờ bên kia” (đồng bộ ở iti46:4.4).</div></div><div class="seg seg-verse" id="seg-iti46:4.1"><div class="vi-line"><span class="seg-id">iti46:4.1</span> Do vậy, hãy luôn vui thích thiền định, tâm định tĩnh,</div><div class="pali-line">Tasmā sadā jhānaratā samāhitā,</div></div><div class="seg seg-verse" id="seg-iti46:4.2"><div class="vi-line"><span class="seg-id">iti46:4.2</span> Nhiệt tâm tinh cần, thấy tận cùng sự đoạn diệt của sinh;</div><div class="pali-line">Ātāpino jātikhayantadassino;</div></div><div class="seg seg-verse" id="seg-iti46:4.3"><div class="vi-line"><span class="seg-id">iti46:4.3</span> Này các Tỷ-kheo, sau khi chiến thắng Ma vương cùng ma quân,</div><div class="pali-line">Māraṁ sasenaṁ abhibhuyya bhikkhavo,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti46:4.4"><div class="vi-line"><span class="seg-id">iti46:4.4</span> Hãy trở thành những bậc vượt sang bờ bên kia của sinh tử.”</div><div class="pali-line">Bhavatha jātimaraṇassa pāragā”ti.</div><div class="diff-note"><strong>Đối chiếu (iti46:4.4):</strong> Đối chiếu HT. Thích Minh Châu: Tu tập vượt qua được, Thoát khỏi sự già chết. — Hiệu đính pháp số: nguyên bản là &#x27;jātimaraṇassa pāragā&#x27; (vượt qua bờ bên kia của sinh và tử), không phải &#x27;già chết&#x27; (jarāmaraṇa).</div></div><div class="seg seg-para" id="seg-iti46:5.1"><div class="vi-line"><span class="seg-id">iti46:5.1</span> Ý nghĩa này cũng được Thế Tôn nói đến, tôi đã nghe như vậy.</div><div class="pali-line">Ayampi attho vutto bhagavatā, iti me sutanti.</div></div><div class="seg seg-para" id="seg-iti46:5.2"><div class="vi-line"><span class="seg-id">iti46:5.2</span> Bài thứ chín.</div><div class="pali-line">Navamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti45_Song_Ngu_Pali_Viet.html">&larr; Iti 45</a> · <a class="nav-link" href="iti47_Song_Ngu_Pali_Viet.html">Iti 47 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>Kinh 46. Phật Thuyết Như Vậy (46) — Sikkhānisaṁsasutta</h2><p>- **Mã kinh:** `ITI 46` (*Sikkhānisaṁsasutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Phật Thuyết Như Vậy (Itivuttaka)<br>- **Phẩm / Chương:** Chương Hai - Hai Pháp · Phẩm II<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [ITI 46 — *Sikkhānisaṁsasutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/04_Kinh_Phat_Thuyet_Nhu_Vay_iti/iti46_Sikkhanisamsasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/iti46](https://suttacentral.net/iti46)</p><p>---</p><p>Ðiều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, và tôi đã được nghe:</p><p>Này các Tỷ-kheo, hãy an trú cho lợi ích của học tập, cho trí tuệ tối thượng, cho lõi cây giải thoát, cho niệm được tăng thượng. Này các Tỷ-kheo, an trú cho lợi ích của học tập, cho trí tuệ tối thượng, cho lõi cây giải thoát, cho niệm được tăng thượng, thời được chờ đợi là một trong hai quả này: được chánh tri ngay trong hiện tại, hay nếu có dư y, chứng được Bất-lai.</p><p>Thế Tôn đã nói lên ý nghĩa này. Ở đây, điều này được nói đến.</p><p>&gt; Bậc hữu học viên mãn,<br>&gt; Không còn bị thối đọa,<br>&gt; Ðạt tối thượng trí tuệ,<br>&gt; Thấy sanh được diệt tận.<br>&gt; Ta nói chắc chắn rằng,<br>&gt; Ẩn sĩ Mâu-ni ấy,<br>&gt; Mang sắc thân cuối cùng.<br>&gt; Ðã từ bỏ kiêu mạn,<br>&gt; Ðã vượt qua bờ kia,<br>&gt; Thoát khỏi sự già yếu.<br>&gt; Do vậy hãy luôn luôn,<br>&gt; Vui trong thiền, thiền định,<br>&gt; Nhiệt tâm và nỗ lực,<br>&gt; Thấy sanh được diệt tận,<br>&gt; Hỡi này các Tỷ-kheo,<br>&gt; Hãy nhiếp phục ma quân,<br>&gt; Tu tập vượt qua được,<br>&gt; Thoát khỏi sự già chết.</p><p>Ý nghĩa này được Thế Tôn nói đến và tôi đã được nghe.</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb14-ptnv1.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb14-ptnv1.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

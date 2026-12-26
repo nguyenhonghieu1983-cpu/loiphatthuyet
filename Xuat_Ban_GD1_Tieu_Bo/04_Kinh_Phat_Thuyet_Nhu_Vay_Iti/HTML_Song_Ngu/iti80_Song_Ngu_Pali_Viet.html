@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iti 80 — Kinh Ba Bất Thiện Tầm (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Iti 80 · Kinh Ba Bất Thiện Tầm</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti79_Song_Ngu_Pali_Viet.html">&larr; Iti 79</a> · <a class="nav-link" href="iti81_Song_Ngu_Pali_Viet.html">Iti 81 &rarr;</a></div>
+    <h1 class="doc-title">Iti 80 — Kinh Ba Bất Thiện Tầm</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Vitakkasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Phật Thuyết Như Vậy (Itivuttaka) — Chương Ba Pháp (Tikanipāta) — Phẩm Thứ Tư (Catutthavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 21 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-iti80:0.1"><div class="vi-line"><span class="seg-id">iti80:0.1</span> Kinh Phật Thuyết Như Vậy 80</div><div class="pali-line">Itivuttaka 80</div></div><div class="seg seg-para" id="seg-iti80:0.2"><div class="vi-line"><span class="seg-id">iti80:0.2</span> Chương Ba Pháp</div><div class="pali-line">Tikanipāta</div></div><div class="seg seg-para" id="seg-iti80:0.3"><div class="vi-line"><span class="seg-id">iti80:0.3</span> Phẩm Thứ Tư</div><div class="pali-line">Catutthavagga</div></div><div class="seg seg-h1" id="seg-iti80:0.4"><div class="vi-line"><span class="seg-id">iti80:0.4</span> Kinh Ba Bất Thiện Tầm</div><div class="pali-line">Vitakkasutta</div></div><div class="seg seg-para" id="seg-iti80:1.1"><div class="vi-line"><span class="seg-id">iti80:1.1</span> Điều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, tôi đã nghe như vậy:</div><div class="pali-line">Vuttañhetaṁ bhagavatā vuttamarahatāti me sutaṁ:</div></div><div class="seg seg-para" id="seg-iti80:2.1"><div class="vi-line"><span class="seg-id">iti80:2.1</span> “Này các Tỷ-kheo, có ba bất thiện tầm này.</div><div class="pali-line">“Tayome, bhikkhave, akusalavitakkā.</div><div class="diff-note"><strong>Đối chiếu (iti80:2.1):</strong> Đối chiếu HT. Thích Minh Châu: Này các Tỷ-kheo, có ba tầm tư bất thiện này. — Pāli dùng &#x27;akusalavitakkā&#x27; (chỉ có &#x27;vitakka&#x27; = tầm, không có &#x27;vicāra&#x27; = tứ/tư); chuẩn hóa thành &#x27;bất thiện tầm&#x27; đồng bộ với tiêu đề và chính xác từ nguyên.</div></div><div class="seg seg-para" id="seg-iti80:2.2"><div class="vi-line"><span class="seg-id">iti80:2.2</span> Thế nào là ba?</div><div class="pali-line">Katame tayo?</div></div><div class="seg seg-para" id="seg-iti80:2.3"><div class="vi-line"><span class="seg-id">iti80:2.3</span> Tầm liên hệ đến ý muốn không bị khinh thường; tầm liên hệ đến lợi dưỡng, cung kính và danh vọng; tầm liên hệ đến lòng ưu ái người khác.</div><div class="pali-line">Anavaññattipaṭisaṁyutto vitakko, lābhasakkārasilokapaṭisaṁyutto vitakko, parānuddayatāpaṭisaṁyutto vitakko.</div><div class="phil-note"><strong>Ngữ văn học (iti80:2.3):</strong> Pháp số ba bất thiện tầm (akusalavitakkā) chỉ dùng vitakka (tầm), không đi cùng vicāra (tứ), nên chuẩn hóa thành “bất thiện tầm” thay vì “tầm tư bất thiện”. Ba đối tượng gồm: anavaññatti (an-ava-√ñā: ý muốn không bị khinh thường), lābhasakkārasiloka (lợi dưỡng, cung kính và danh vọng) và parānuddayatā (lòng ưu ái, bận tâm quyến luyến người khác theo chiều hướng thế tục).</div><div class="diff-note"><strong>Đối chiếu (iti80:2.3):</strong> Đối chiếu HT. Thích Minh Châu: Tầm tư liên hệ đến tự đề cao mình; tầm tư liên hệ đến lợi dưỡng, cung kính, danh vọng; tầm tư liên hệ đến lo lắng cho người khác. — Chuẩn hóa danh từ hóa “ý muốn không bị khinh thường” sát anavaññatti và đồng bộ hoàn toàn với câu kệ iti80:3.1.</div></div><div class="seg seg-para" id="seg-iti80:2.4"><div class="vi-line"><span class="seg-id">iti80:2.4</span> Này các Tỷ-kheo, đây là ba bất thiện tầm.”</div><div class="pali-line">Ime kho, bhikkhave, tayo akusalavitakkā”ti.</div></div><div class="seg seg-para" id="seg-iti80:2.5"><div class="vi-line"><span class="seg-id">iti80:2.5</span> Thế Tôn đã nói lên ý nghĩa này.</div><div class="pali-line">Etamatthaṁ bhagavā avoca.</div></div><div class="seg seg-para" id="seg-iti80:2.6"><div class="vi-line"><span class="seg-id">iti80:2.6</span> Tại đây, điều này được nói đến như sau:</div><div class="pali-line">Tatthetaṁ iti vuccati:</div></div><div class="seg seg-verse" id="seg-iti80:3.1"><div class="vi-line"><span class="seg-id">iti80:3.1</span> “Người buộc mình vào ý muốn không bị khinh,</div><div class="pali-line">“Anavaññattisaṁyutto,</div></div><div class="seg seg-verse" id="seg-iti80:3.2"><div class="vi-line"><span class="seg-id">iti80:3.2</span> coi trọng lợi dưỡng và cung kính;</div><div class="pali-line">lābhasakkāragāravo;</div><div class="phil-note"><strong>Ngữ văn học (iti80:3.2):</strong> Trong bài kệ iti80:3.2, hợp từ lābhasakkāragāravo chỉ gồm hai thành tố đối tượng lābha (lợi dưỡng) và sakkāra (cung kính) gắn với -gārava (coi trọng, kính trọng — tương tự satthugārava, dhammagārava), không chứa siloka (danh vọng) như văn xuôi 2.3. T2 đã cắt bỏ yếu tố dịch chồng “và tôn vinh” của T1 để giữ nguyên xác tín Pāli; đồng thời dùng “buộc mình vào ý muốn không bị khinh” ở 3.1 nhằm phản ánh ngữ căn saṁ-√yuj của -saṁyutto đối ứng với saṁyojanakkhayā (đoạn tận kiết sử) ở 3.4.</div><div class="diff-note"><strong>Đối chiếu (iti80:3.2):</strong> Đối chiếu HT. Thích Minh Châu: Lợi dưỡng, cung kính, danh, — Sát nguyên bản Pāli lābhasakkāragāravo (chỉ gồm lợi dưỡng, cung kính và thành tố gārava = coi trọng; không có danh vọng/tôn vinh siloka như ở văn xuôi).</div></div><div class="seg seg-verse" id="seg-iti80:3.3"><div class="vi-line"><span class="seg-id">iti80:3.3</span> cùng vui thích với hàng thân hữu,</div><div class="pali-line">Sahanandī amaccehi,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti80:3.4"><div class="vi-line"><span class="seg-id">iti80:3.4</span> cách xa sự đoạn tận kiết sử.</div><div class="pali-line">ārā saṁyojanakkhayā.</div></div><div class="seg seg-verse" id="seg-iti80:4.1"><div class="vi-line"><span class="seg-id">iti80:4.1</span> Còn ai từ bỏ con cái và gia súc,</div><div class="pali-line">Yo ca puttapasuṁ hitvā,</div></div><div class="seg seg-verse" id="seg-iti80:4.2"><div class="vi-line"><span class="seg-id">iti80:4.2</span> từ bỏ hôn nhân và sự tích lũy;</div><div class="pali-line">Vivāhe saṁharāni ca;</div><div class="phil-note"><strong>Ngữ văn học (iti80:4.2):</strong> Ở khổ kệ xuất ly iti80:4.1–4.4, cặp đối tượng thế tục gồm puttapasuṁ (con cái và gia súc) và vivāhe saṁharāni ca (hôn nhân và các sự tích lũy/tài vật gom góp, từ căn saṁ-√hṛ; dị bản saṅgahāni). Động từ nguyên mẫu phuṭṭhuṁ (từ phusati: chạm tới, chứng đắc) diễn tả khả năng trực chứng sambodhimuttamaṁ (“Bồ-đề tối thượng”) của vị Tỷ-kheo đã xả ly.</div></div><div class="seg seg-verse" id="seg-iti80:4.3"><div class="vi-line"><span class="seg-id">iti80:4.3</span> vị Tỷ-kheo như thế có khả năng</div><div class="pali-line">Bhabbo so tādiso bhikkhu,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti80:4.4"><div class="vi-line"><span class="seg-id">iti80:4.4</span> chứng đắc Bồ-đề tối thượng.”</div><div class="pali-line">Phuṭṭhuṁ sambodhimuttaman”ti.</div></div><div class="seg seg-para" id="seg-iti80:5.1"><div class="vi-line"><span class="seg-id">iti80:5.1</span> Ý nghĩa này cũng được Thế Tôn nói đến, tôi đã nghe như vậy.</div><div class="pali-line">Ayampi attho vutto bhagavatā, iti me sutanti.</div></div><div class="seg seg-para" id="seg-iti80:5.2"><div class="vi-line"><span class="seg-id">iti80:5.2</span> Bài thứ nhất.</div><div class="pali-line">Paṭhamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti79_Song_Ngu_Pali_Viet.html">&larr; Iti 79</a> · <a class="nav-link" href="iti81_Song_Ngu_Pali_Viet.html">Iti 81 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>Kinh 80. Phật Thuyết Như Vậy (80) — Vitakkasutta</h2><p>- **Mã kinh:** `ITI 80` (*Vitakkasutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Phật Thuyết Như Vậy (Itivuttaka)<br>- **Phẩm / Chương:** Chương Ba - Ba Pháp · Phẩm IV<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [ITI 80 — *Vitakkasutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/04_Kinh_Phat_Thuyet_Nhu_Vay_iti/iti80_Vitakkasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/iti80](https://suttacentral.net/iti80)</p><p>---</p><p>Ðiều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, và tôi đã được nghe:</p><p>Này các Tỷ-kheo, có ba tầm tư bất thiện này. Thế nào là ba? Tầm tư liên hệ đến tự đề cao mình; tầm tư liên hệ đến lợi dưỡng, cung kính, danh vọng; tầm tư liên hệ đến lo lắng cho người khác. Này các Tỷ-kheo, có ba tầm tư bất thiện này.</p><p>Thế Tôn đã nói lên ý nghĩa này. Ở đây, điều này được nói đến.</p><p>&gt; Ai có sự liên hệ,<br>&gt; Tự đề cao chính mình,<br>&gt; Liên hệ đến lợi dưỡng<br>&gt; Cung kính và tôn trọng,<br>&gt; Ai ưa thích, vui thích,<br>&gt; Làm thân, làm bạn hữu,<br>&gt; Những vị ấy đứng xa<br>&gt; Diệt tận các kiết sử.<br>&gt; Ai từ bỏ con cái,<br>&gt; Từ bỏ các loài vật,<br>&gt; Từ bỏ các lễ cưới<br>&gt; Bỏ cất chứa tài sản<br>&gt; Tỷ-kheo ấy có thể,<br>&gt; Chứng Bồ-đề vô thượng.</p><p>Ý nghĩa này được Thế Tôn nói đến, và tôi đã được nghe.</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb14-ptnv2.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb14-ptnv2.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

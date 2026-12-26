@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iti 42 — Kinh Hai Bạch Pháp (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Iti 42 · Kinh Hai Bạch Pháp</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti41_Song_Ngu_Pali_Viet.html">&larr; Iti 41</a> · <a class="nav-link" href="iti43_Song_Ngu_Pali_Viet.html">Iti 43 &rarr;</a></div>
+    <h1 class="doc-title">Iti 42 — Kinh Hai Bạch Pháp</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Sukkadhammasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Phật Thuyết Như Vậy (Itivuttaka) — Chương Hai Pháp (Dukanipāta) — Phẩm Thứ Hai (Dutiyavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 23 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-iti42:0.1"><div class="vi-line"><span class="seg-id">iti42:0.1</span> Kinh Phật Thuyết Như Vậy 42</div><div class="pali-line">Itivuttaka 42</div></div><div class="seg seg-para" id="seg-iti42:0.2"><div class="vi-line"><span class="seg-id">iti42:0.2</span> Chương Hai Pháp</div><div class="pali-line">Dukanipāta</div></div><div class="seg seg-para" id="seg-iti42:0.3"><div class="vi-line"><span class="seg-id">iti42:0.3</span> Phẩm Thứ Hai</div><div class="pali-line">Dutiyavagga</div></div><div class="seg seg-h1" id="seg-iti42:0.4"><div class="vi-line"><span class="seg-id">iti42:0.4</span> Kinh Bạch Pháp</div><div class="pali-line">Sukkadhammasutta</div></div><div class="seg seg-para" id="seg-iti42:1.1"><div class="vi-line"><span class="seg-id">iti42:1.1</span> Điều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, tôi đã nghe như vậy:</div><div class="pali-line">Vuttañhetaṁ bhagavatā vuttamarahatāti me sutaṁ:</div></div><div class="seg seg-para" id="seg-iti42:2.1"><div class="vi-line"><span class="seg-id">iti42:2.1</span> “Này các Tỷ-kheo, có hai bạch pháp này bảo hộ thế gian.</div><div class="pali-line">“Dveme, bhikkhave, sukkā dhammā lokaṁ pālenti.</div></div><div class="seg seg-para" id="seg-iti42:2.2"><div class="vi-line"><span class="seg-id">iti42:2.2</span> Thế nào là hai?</div><div class="pali-line">Katame dve?</div></div><div class="seg seg-para" id="seg-iti42:2.3"><div class="vi-line"><span class="seg-id">iti42:2.3</span> Lòng hổ thẹn và lòng ghê sợ tội lỗi.</div><div class="pali-line">Hirī ca, ottappañca.</div></div><div class="seg seg-para" id="seg-iti42:2.4"><div class="vi-line"><span class="seg-id">iti42:2.4</span> Này các Tỷ-kheo, nếu hai bạch pháp này không bảo hộ thế gian, thì ở đây sẽ không còn phân biệt được đâu là mẹ, đâu là dì, đâu là mợ, đâu là vợ của bậc thầy, hay đâu là vợ của những bậc đáng kính.</div><div class="pali-line">Ime ce, bhikkhave, dve sukkā dhammā lokaṁ na pāleyyuṁ, nayidha paññāyetha mātāti vā mātucchāti vā mātulānīti vā ācariyabhariyāti vā garūnaṁ dārāti vā.</div><div class="phil-note"><strong>Ngữ văn học (iti42:2.4):</strong> Danh mục năm bậc nữ giới đáng kính phản ánh chính xác hệ thống thân tộc và đạo đức Ấn Độ cổ: &#x27;mātā&#x27; (mẹ), &#x27;mātucchā&#x27; (dì — chị em gái của mẹ), &#x27;mātulānī&#x27; (mợ — vợ của cậu), &#x27;ācariyabhariyā&#x27; (vợ bậc thầy) và &#x27;garūnaṁ dārā&#x27; (vợ các bậc tôn trưởng đáng kính). Không có hai bạch pháp &#x27;hirī&#x27; và &#x27;ottappa&#x27;, thế gian rơi vào &#x27;sambheda&#x27; (saṁ-√bhid: sự pha trộn, phá vỡ mọi ranh giới luân lý).</div></div><div class="seg seg-para" id="seg-iti42:2.5"><div class="vi-line"><span class="seg-id">iti42:2.5</span> Thế gian sẽ rơi vào cảnh hỗn loạn như loài dê và cừu, gà và heo, chó và chó rừng.</div><div class="pali-line">Sambhedaṁ loko agamissa yathā ajeḷakā kukkuṭasūkarā soṇasiṅgālā.</div></div><div class="seg seg-para" id="seg-iti42:2.6"><div class="vi-line"><span class="seg-id">iti42:2.6</span> Nhưng vì rằng, này các Tỷ-kheo, hai bạch pháp này bảo hộ thế gian, cho nên phân biệt được đâu là mẹ, đâu là dì, đâu là mợ, đâu là vợ của bậc thầy, và đâu là vợ của những bậc đáng kính.”</div><div class="pali-line">Yasmā ca kho, bhikkhave, ime dve sukkā dhammā lokaṁ pālenti tasmā paññāyati mātāti vā mātucchāti vā mātulānīti vā ācariyabhariyāti vā garūnaṁ dārāti vā”ti.</div></div><div class="seg seg-para" id="seg-iti42:2.7"><div class="vi-line"><span class="seg-id">iti42:2.7</span> Thế Tôn đã nói lên ý nghĩa này.</div><div class="pali-line">Etamatthaṁ bhagavā avoca.</div></div><div class="seg seg-para" id="seg-iti42:2.8"><div class="vi-line"><span class="seg-id">iti42:2.8</span> Tại đây, điều này được nói đến như sau:</div><div class="pali-line">Tatthetaṁ iti vuccati:</div></div><div class="seg seg-verse" id="seg-iti42:3.1"><div class="vi-line"><span class="seg-id">iti42:3.1</span> “Nếu nơi những ai, lòng hổ thẹn và ghê sợ tội lỗi,</div><div class="pali-line">“Yesañce hiriottappaṁ,</div></div><div class="seg seg-verse" id="seg-iti42:3.2"><div class="vi-line"><span class="seg-id">iti42:3.2</span> Luôn luôn chẳng hề hiện hữu;</div><div class="pali-line">sabbadā ca na vijjati;</div></div><div class="seg seg-verse" id="seg-iti42:3.3"><div class="vi-line"><span class="seg-id">iti42:3.3</span> Họ đã rời xa cội rễ trong sáng,</div><div class="pali-line">Vokkantā sukkamūlā te,</div><div class="phil-note"><strong>Ngữ văn học (iti42:3.3):</strong> Câu kệ &#x27;Vokkantā sukkamūlā te&#x27; là một điểm hiệu đính ngữ văn đặc biệt quan trọng. Trong Pāli, &#x27;sukka&#x27; là từ đồng âm của hai gốc Phạn hoàn toàn khác nhau: (1) Skt. śukla = trắng, trong sáng, thiện lành (bạch pháp); (2) Skt. śukra = tinh dịch. Bối cảnh toàn bài Sukkadhammasutta (&#x27;sukkā dhammā&#x27; = bạch pháp ở 2.1, 2.4, 2.6) và Chú giải Iti-a (&#x27;sukkamūlāti sukkadhammamūlā, hirottappasaṅkhātā sukkadhammā eva mūlaṁ&#x27;) khẳng định tuyệt đối &#x27;sukkamūlā&#x27; là &#x27;cội rễ trong sáng / gốc rễ bạch pháp&#x27; ở xuất xứ cách (ablative), đi cùng quá khứ phân từ &#x27;vokkantā&#x27; (vi + ava + √kram = đi lệch ra, rời xa — khác với &#x27;okkamati&#x27; = đi xuống/nhập thai). Nhầm sang nghĩa śukra (&#x27;tinh dịch / đi xuống bào thai&#x27;) là sai lầm ngữ văn nghiêm trọng cần đính chính triệt để.</div><div class="diff-note"><strong>Đối chiếu (iti42:3.3):</strong> Đối chiếu HT. Thích Minh Châu: Họ đi xuống bào thai, / Dựa trên gốc tinh dịch, / Bị đắm chìm chi phối, / Trong vòng sanh và tử. — Đính chính sai lầm từ đồng âm nghiêm trọng (&#x27;sukka&#x27; = śukla/trong sáng chứ không phải śukra/tinh dịch; &#x27;vokkantā&#x27; = rời xa chứ không phải đi xuống bào thai) và sửa 3.4 cô đọng sát &#x27;jātimaraṇagāmino&#x27; (&#x27;Và đi đến sinh và tử.&#x27;).</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti42:3.4"><div class="vi-line"><span class="seg-id">iti42:3.4</span> Và đi đến sinh và tử.</div><div class="pali-line">jātimaraṇagāmino.</div></div><div class="seg seg-verse" id="seg-iti42:4.1"><div class="vi-line"><span class="seg-id">iti42:4.1</span> Còn nơi những ai, lòng hổ thẹn và ghê sợ tội lỗi,</div><div class="pali-line">Yesañca hiriottappaṁ,</div></div><div class="seg seg-verse" id="seg-iti42:4.2"><div class="vi-line"><span class="seg-id">iti42:4.2</span> Luôn luôn được an lập chân chánh;</div><div class="pali-line">sadā sammā upaṭṭhitā;</div></div><div class="seg seg-verse" id="seg-iti42:4.3"><div class="vi-line"><span class="seg-id">iti42:4.3</span> Họ tăng trưởng vững mạnh trong Phạm hạnh,</div><div class="pali-line">Virūḷhabrahmacariyā te,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti42:4.4"><div class="vi-line"><span class="seg-id">iti42:4.4</span> Sống an tịnh và đã đoạn tận tái sinh.”</div><div class="pali-line">santo khīṇapunabbhavā”ti.</div></div><div class="seg seg-para" id="seg-iti42:5.1"><div class="vi-line"><span class="seg-id">iti42:5.1</span> Ý nghĩa này cũng được Thế Tôn nói đến, tôi đã nghe như vậy.</div><div class="pali-line">Ayampi attho vutto bhagavatā, iti me sutanti.</div></div><div class="seg seg-para" id="seg-iti42:5.2"><div class="vi-line"><span class="seg-id">iti42:5.2</span> Bài thứ năm.</div><div class="pali-line">Pañcamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti41_Song_Ngu_Pali_Viet.html">&larr; Iti 41</a> · <a class="nav-link" href="iti43_Song_Ngu_Pali_Viet.html">Iti 43 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>Kinh 42. Phật Thuyết Như Vậy (42) — Sukkadhammasutta</h2><p>- **Mã kinh:** `ITI 42` (*Sukkadhammasutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Phật Thuyết Như Vậy (Itivuttaka)<br>- **Phẩm / Chương:** Chương Hai - Hai Pháp · Phẩm II<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [ITI 42 — *Sukkadhammasutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/04_Kinh_Phat_Thuyet_Nhu_Vay_iti/iti42_Sukkadhammasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/iti42](https://suttacentral.net/iti42)</p><p>---</p><p>Ðiều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, và tôi đã được nghe:</p><p>Này các Tỷ-kheo, có hai pháp trắng này che chở cho đời. Thế nào là hai? Xấu hổ và sợ hãi. Này các Tỷ-kheo, nếu hai pháp này không che chở cho đời, thời ở đây không có sự phân biệt giữa mẹ, chị em của mẹ, vợ của anh em của mẹ hay giữa vợ của bậc giáo thọ sư, giữa những người vợ của những bậc đáng được kính trọng; thế giới sẽ rơi vào loạn luân như các loài dê cừu, gia cầm, heo, chó và các con chó rừng. Vì rằng, này các Tỷ-kheo, có hai pháp trắng này che chở cho đời, cho nên ở đây có sự phân biệt giữa mẹ, chị em của mẹ, vợ của anh em của mẹ, hay vợ của bậc giáo thọ sư, giữa những người vợ của những bậc đáng được kính trọng.</p><p>Thế Tôn đã nói lên ý nghĩa này. Ở đây, điều này được nói đến.</p><p>&gt; Với những ai không có,<br>&gt; Xấu hổ và sợ hãi,<br>&gt; Liên tục và thường xuyên,<br>&gt; Họ đi xuống bào thai,<br>&gt; Dựa trên gốc tinh dịch<br>&gt; Họ đi đến sanh tử,<br>&gt; Với những ai chánh trí,<br>&gt; Xấu hổ và sợ hãi,<br>&gt; Liên tục và thường xuyên,<br>&gt; Vững trú trên Phạm hạnh,<br>&gt; Họ được sự an tịnh,<br>&gt; Tái sanh được diệt tận.</p><p>ý nghĩa này được Thế Tôn nói đến và tôi đã được nghe.</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb14-ptnv1.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb14-ptnv1.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

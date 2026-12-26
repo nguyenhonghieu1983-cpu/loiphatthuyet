@@ -1,0 +1,628 @@
+{
+  "batch_id": "sn24_b05",
+  "phase": "phase4_11",
+  "uids": [
+    "sn24.45",
+    "sn24.46-69",
+    "sn24.70",
+    "sn24.71",
+    "sn24.72-95",
+    "sn24.96"
+  ],
+  "glossary_version": "1.1.0-LOCKED",
+  "summary_counts": {
+    "segments_total": 168,
+    "segments_modified_from_t1": 35,
+    "r1_total": 14,
+    "r1_accepted": 4,
+    "r1_modified": 6,
+    "r1_rejected": 4,
+    "r1_high": 4,
+    "r1_medium": 3,
+    "r1_low": 7,
+    "gate1_warnings_total": 4,
+    "gate1_false_positive_confirmed": 4,
+    "total_adjudications": 18,
+    "philological_notes_count": 10,
+    "diff_notes_updates_count": 11,
+    "arogo_synced_to_b04_count": 10,
+    "pe_normalized_to_ellipsis_total": 19,
+    "pe_remaining_in_final": 0,
+    "quote_diff_all_6_articles": "0/0"
+  },
+  "cross_batch_sync_needed": [
+    {
+      "target": "sn24_b02_final.json (sn24.7:3.4) / sn24_b03 (sn24.9:3.4, 24.18:3.4) / sn24_b04 (sn24.19/36/37/44:3.3, 3.13)",
+      "issue": "Mẫu dịch vipariṇāmadhammaṁ nối tiếp mệnh đề bị lược (tránh viết ‘Là pháp chịu sự biến hoại;’ độc lập)",
+      "recommendation": "Khi rà soát khóa toàn SN 24, cân nhắc đồng bộ sang ‘“… chịu sự biến hoại,’ khớp T2 sn24_b05 (sn24.45:3.4, 3.14; sn24.70:3.3, 3.14)."
+    },
+    {
+      "target": "sn24_b02_final.json (42 đoạn …pe…) / sn24_b03 (5 đoạn …pe…)",
+      "issue": "Quy ước dấu lược …pe… vs … chưa đồng nhất toàn SN 24",
+      "recommendation": "sn24_b01_final (0/19), sn24_b04 (0/25), sn24_b05_final (0/19), sn22_b34 (0/18) và sn22_b35 (0/17) đều dùng … thuần Việt; cân nhắc đồng bộ sn24_b02 và sn24_b03 trước khi xuất HTML."
+    },
+    {
+      "target": "sn24_b01_final.json (11 đoạn api nu taṁ anupādāya ... không có ‘chăng’ trước ‘:’)",
+      "issue": "Tiểu từ nghi vấn ‘chăng’ trước ‘:’ trong câu hỏi api nu taṁ anupādāya evaṁ diṭṭhi uppajjeyya:",
+      "recommendation": "sn24_b02_final (11/11), sn24_b04 (sn24.44:3.3, 3.13) và sn24_b05_final (4/4) đều dùng ‘như sau chăng:’; ghi nhận để cân nhắc đồng bộ ngược sn24_b01 nếu rà soát toàn bộ."
+    },
+    {
+      "target": "dn1_b03_final.json (arogo paraṁ maraṇā = ‘không bệnh hoạn’)",
+      "issue": "Khác biệt nhẹ từ vựng arogo giữa DN 1 (‘không bệnh hoạn’) và SN 24 (sn24_b04 & sn24_b05: ‘không bệnh tật’)",
+      "recommendation": "Giữ khóa ‘không bệnh tật sau khi chết’ xuyên suốt SN 24 (19 đoạn sn24_b04 + 10 đoạn sn24_b05 = 29 đoạn)."
+    }
+  ],
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "source": "R1",
+      "seg_id": "sn24.45:3.4",
+      "severity": "HIGH",
+      "category": "syntax_mistranslation",
+      "decision": "MODIFIED",
+      "before": "“Là pháp chịu sự biến hoại; nếu không chấp thủ cái ấy, liệu có khởi lên kiến chấp như sau chăng:",
+      "after": "“… chịu sự biến hoại, nếu không chấp thủ cái ấy, liệu có khởi lên kiến chấp như sau chăng:",
+      "rationale": "Chấp thuận chẩn đoán ngữ pháp của R1: vipariṇāmadhammaṁ là tính ngữ thứ ba nối tiếp mệnh đề điều kiện bị lược [Yaṁ panāniccaṁ dukkhaṁ] (sau sn24.45:3.3 …), không phải câu trần thuật độc lập “Là pháp chịu sự biến hoại;”. Hiệu đính thành “… chịu sự biến hoại, nếu không chấp thủ cái ấy, liệu có khởi lên kiến chấp như sau chăng:” — KHÔNG chèn ngoặc vuông giải trình vào chánh văn (theo quy chuẩn dự án) và giữ đúng mệnh đề gốc api nu taṁ anupādāya evaṁ diṭṭhi uppajjeyya: (không lẫn sang mẫu kallaṁ nu taṁ samanupassituṁ của Phẩm 4)."
+    },
+    {
+      "id": "R1-02",
+      "source": "R1",
+      "seg_id": "sn24.45:3.14",
+      "severity": "HIGH",
+      "category": "syntax_mistranslation",
+      "decision": "MODIFIED",
+      "before": "“Là vô thường, bạch Thế Tôn.” … “Là pháp chịu sự biến hoại,",
+      "after": "“Là vô thường, bạch Thế Tôn.” … “… chịu sự biến hoại,",
+      "rationale": "Cùng lỗi ngữ pháp với R1-01 ở chu kỳ thứ hai (vedanā … viññāṇaṁ): bỏ “Là pháp” bị chèn dư, dùng dấu lược “… để biểu thị mệnh đề điều kiện bị lược phía trước mà không dùng ngoặc vuông chen lời giải trình; giữ dấu mở ngoặc kép “ trước “… để cân bằng với 3.16 (diff=0/0) và đồng bộ ký hiệu … thuần Việt (không dùng …pe…) theo R1-06."
+    },
+    {
+      "id": "R1-03",
+      "source": "R1",
+      "seg_id": "sn24.70:3.3",
+      "severity": "HIGH",
+      "category": "syntax_mistranslation",
+      "decision": "MODIFIED",
+      "before": "“Là vô thường, bạch Thế Tôn.” … “Là pháp chịu sự biến hoại,",
+      "after": "“Là vô thường, bạch Thế Tôn.” … “… chịu sự biến hoại,",
+      "rationale": "Cùng lỗi ngữ pháp với R1-01/R1-02 đối với vipariṇāmadhammaṁ nối tiếp mệnh đề điều kiện bị lược; sửa thành “Là vô thường, bạch Thế Tôn.” … “… chịu sự biến hoại, (không dùng ngoặc vuông), cân bằng ngoặc kép với 3.5 (diff=0/0) và đồng bộ dấu lược … theo R1-06."
+    },
+    {
+      "id": "R1-04",
+      "source": "R1",
+      "seg_id": "sn24.70:3.14",
+      "severity": "HIGH",
+      "category": "syntax_mistranslation",
+      "decision": "MODIFIED",
+      "before": "“Là vô thường, bạch Thế Tôn.” … “Là pháp chịu sự biến hoại,",
+      "after": "“Là vô thường, bạch Thế Tôn.” … “… chịu sự biến hoại,",
+      "rationale": "Cùng lỗi ngữ pháp với R1-01/R1-02/R1-03 ở chu kỳ thứ hai của sn24.70; sửa thành “Là vô thường, bạch Thế Tôn.” … “… chịu sự biến hoại, (không dùng ngoặc vuông), cân bằng ngoặc kép với 3.16 (diff=0/0) và đồng bộ dấu lược … theo R1-06."
+    },
+    {
+      "id": "R1-05",
+      "source": "R1",
+      "seg_id": "sn24.45:1.3",
+      "also_applied_to": [
+        "sn24.45:2.7",
+        "sn24.45:3.5",
+        "sn24.45:3.9",
+        "sn24.45:3.16",
+        "sn24.45:3.20",
+        "sn24.71:1.3",
+        "sn24.71:2.2",
+        "sn24.71:2.7"
+      ],
+      "severity": "MEDIUM",
+      "category": "translation_clarity",
+      "decision": "REJECTED",
+      "before": "‘Gió không thổi, sông không chảy, phụ nữ mang thai không sinh, mặt trăng và mặt trời không mọc cũng không lặn; đứng vững như trụ đá’?”",
+      "after": "‘Gió không thổi, sông không chảy, phụ nữ mang thai không sinh, mặt trăng và mặt trời không mọc cũng không lặn; đứng vững như trụ đá’?”",
+      "rationale": "Bác bỏ việc đổi thành “; tất cả đều đứng vững như cột trụ” (hoặc thêm đại từ “chúng” không có trong Pāli) để khóa đồng bộ 100% toàn bộ SN 24: sn24_b01_final.json (R1-02 MODIFIED, 6/6 đoạn sn24.1), sn24_b04_t1.json (7/7 đoạn sn24.19), sn24_b02_final.json (sn24.8:1.3/1.7) cũng như DN 2 (dn2:26.2, 26.6) và MN 76 (mn76:16.2, 17.3) đều đã chốt “; đứng vững như trụ đá”. Dấu chấm phẩy “;” tách vị ngữ tính từ ghép số nhiều giống đực esikaṭṭhāyiṭṭhitā khỏi mệnh đề riêng của mặt trăng và mặt trời để bao trùm cả bốn hiện tượng mà không tự chèn từ “tất cả đều” hay “chúng” ngoài nguyên bản."
+    },
+    {
+      "id": "R1-06",
+      "source": "R1",
+      "seg_id": "sn24.45:1.4",
+      "also_applied_to": [
+        "sn24.45:2.2",
+        "sn24.45:2.7",
+        "sn24.45:3.5",
+        "sn24.45:3.16",
+        "sn24.45:3.20",
+        "sn24.70:2.3",
+        "sn24.70:3.10",
+        "sn24.71:2.2",
+        "sn24.71:2.3",
+        "sn24.71:2.7",
+        "sn24.71:4.1"
+      ],
+      "severity": "MEDIUM",
+      "category": "consistency_ellipsis",
+      "decision": "ACCEPTED",
+      "before": "11 đoạn giữ …pe… (sn24.45:2.2, 2.7, 3.5, 3.16, 3.20; sn24.70:2.3, 3.10; sn24.71:2.2, 2.3, 2.7, 4.1) và 8 đoạn dùng …",
+      "after": "19/19 đoạn lược Pāli …pe… được chuẩn hóa 100% thành dấu lược thuần Việt … (0 chữ …pe… còn sót trong sn24_b05)",
+      "rationale": "Chấp thuận hoàn toàn: chuyển toàn bộ 11 đoạn còn giữ chữ viết tắt Pāli …pe… sang dấu lược thuần Việt … để đạt nhất quán 100% nội tại lô sn24_b05 và đồng bộ với đa số các lô đã duyệt gần nhất (sn22_b34: 0/18, sn22_b35: 0/17, sn24_b01_final: 0/19, sn24_b04: 0/25). Ghi chú cho phiên điều phối nếu muốn đồng bộ lại sn24_b02_final (42/42 giữ …pe…) và sn24_b03 (5/15)."
+    },
+    {
+      "id": "R1-07",
+      "source": "R1",
+      "seg_id": "sn24.45:3.15",
+      "also_applied_to": [
+        "sn24.70:3.4",
+        "sn24.70:3.15"
+      ],
+      "severity": "MEDIUM",
+      "category": "consistency_grammar",
+      "decision": "ACCEPTED",
+      "before": "nếu không chấp thủ cái ấy, liệu có khởi lên kiến chấp như sau:",
+      "after": "nếu không chấp thủ cái ấy, liệu có khởi lên kiến chấp như sau chăng:",
+      "rationale": "Chấp thuận hoàn toàn: bổ sung tiểu từ nghi vấn “chăng” trước dấu hai chấm ở cả 3 đoạn (sn24.45:3.15, sn24.70:3.4, sn24.70:3.15) để phản ánh đúng trợ từ hỏi api nu và nhất quán 100% với sn24.45:3.4, sn24_b02_final.json (11/11) và sn24_b04_t1.json (sn24.44:3.3, 3.13)."
+    },
+    {
+      "id": "R1-08",
+      "source": "R1",
+      "seg_id": "sn24.70:1.3",
+      "also_applied_to": [
+        "sn24.70:2.2",
+        "sn24.70:2.7",
+        "sn24.70:3.5",
+        "sn24.70:3.9",
+        "sn24.70:3.16",
+        "sn24.70:3.20",
+        "sn24.96:1.3",
+        "sn24.96:2.2",
+        "sn24.96:2.7"
+      ],
+      "severity": "LOW",
+      "category": "terminology_nuance",
+      "decision": "MODIFIED",
+      "before": "‘Tự ngã không khổ không lạc, không bệnh hoạn sau khi chết’?”",
+      "after": "‘Tự ngã không khổ không lạc, không bệnh tật sau khi chết’?”",
+      "rationale": "Chấp thuận việc chỉnh “không bệnh hoạn”, nhưng chọn “không bệnh tật sau khi chết” (thay vì “vô bệnh” / “khỏe mạnh” như gợi ý của R1) để đồng bộ 100% với sn24_b04 (SN 24.37–24.44, 19/19 đoạn đều dùng “không bệnh tật sau khi chết”). Lan tỏa đủ 10/10 đoạn arogo paraṁ maraṇā trong lô (sn24.70:1.3, 2.2, 2.7, 3.5, 3.9, 3.16, 3.20; sn24.96:1.3, 2.2, 2.7); ghi nhận tiền lệ DN 1 (“không bệnh hoạn”) và sắc thái từ nguyên a-roga trong philological_notes."
+    },
+    {
+      "id": "R1-09",
+      "source": "R1",
+      "seg_id": "sn24.45:1.2",
+      "also_applied_to": [
+        "sn24.45:2.1",
+        "sn24.45:2.6",
+        "sn24.70:1.2",
+        "sn24.70:2.1",
+        "sn24.70:2.6",
+        "sn24.71:1.2",
+        "sn24.71:2.1",
+        "sn24.71:2.6",
+        "sn24.96:1.2",
+        "sn24.96:2.1",
+        "sn24.96:2.6"
+      ],
+      "severity": "LOW",
+      "category": "terminology_precision",
+      "decision": "REJECTED",
+      "before": "“Này các Tỷ-kheo, khi có cái gì, do chấp thủ cái gì, do thiên chấp cái gì mà khởi lên kiến chấp như sau:",
+      "after": "“Này các Tỷ-kheo, khi có cái gì, do chấp thủ cái gì, do thiên chấp cái gì mà khởi lên kiến chấp như sau:",
+      "rationale": "Bác bỏ đổi sang “chấp chặt” / “cố chấp” để bảo toàn nhất quán 100% với sn24_b01_final.json (R1-03 REJECTED), sn24_b02_final.json và 12 đoạn song song trong Diṭṭhivagga (sn22.151–154, lô sn22_b34), cũng như thuật ngữ Phật học Việt ngữ truyền thống cho abhinivesa. Đã ghi rõ từ nguyên abhi-ni-√vis (“đi sâu vào, bám chặt, cố thủ”) trong philological_notes."
+    },
+    {
+      "id": "R1-10",
+      "source": "R1",
+      "seg_id": "sn24.71:4.2",
+      "also_applied_to": [
+        "sn24.71:4.1"
+      ],
+      "severity": "LOW",
+      "category": "punctuation_seam",
+      "decision": "MODIFIED",
+      "before": "“Thấy vậy …pe… / ‘… không còn trở lui trạng thái này nữa’, vị ấy tuệ tri như vậy.”",
+      "after": "“Thấy vậy … / ‘…không còn trở lui trạng thái này nữa’, vị ấy tuệ tri như vậy.”",
+      "rationale": "Chấp thuận tinh chỉnh mối nối thị giác giữa sn24.71:4.1 và 4.2: chuyển “Thấy vậy …pe… thành “Thấy vậy … (theo R1-06) và bỏ khoảng trắng thừa sau dấu lược trong ngoặc đơn ở 4.2 (‘…không còn trở lui trạng thái này nữa’, vị ấy tuệ tri như vậy.”), nhưng vẫn giữ dấu lược mở ‘… để biểu thị ba vế đầu của công thức A-la-hán bị lược trong Bilara MS (Khīṇā jāti … nāparaṁ itthattāya)."
+    },
+    {
+      "id": "R1-11",
+      "source": "R1",
+      "seg_id": "sn24.71:4.2",
+      "also_applied_to": [
+        "sn24.96:5.3"
+      ],
+      "severity": "LOW",
+      "category": "literal_precision",
+      "decision": "REJECTED",
+      "before": "‘… không còn trở lui trạng thái này nữa’, vị ấy tuệ tri như vậy.”",
+      "after": "‘…không còn trở lui trạng thái này nữa’, vị ấy tuệ tri như vậy.”",
+      "rationale": "Bác bỏ để giữ nguyên câu kết A-la-hán kinh điển kế thừa từ canonical_tm.json và khóa xuyên suốt toàn bộ SN 22–24 (sn22_b34: 5/5, sn22_b35: 5/5 đều dùng “không còn trở lui trạng thái này nữa”). Ghi nhận nghĩa sát chữ Pāli na aparaṁ itthattāya (“không còn gì nữa cho trạng thái hiện hữu này”) trong philological_notes."
+    },
+    {
+      "id": "R1-12",
+      "source": "R1",
+      "seg_id": "sn24.71:2.8",
+      "also_applied_to": [
+        "sn24.71:2.9"
+      ],
+      "severity": "LOW",
+      "category": "consistency_punctuation",
+      "decision": "ACCEPTED",
+      "before": "“Này các Tỷ-kheo, các ông nghĩ thế nào, / sắc là thường hay vô thường?”",
+      "after": "“Này các Tỷ-kheo, các ông nghĩ thế nào? / Sắc là thường hay vô thường?”",
+      "rationale": "Chấp thuận hoàn toàn: đổi dấu phẩy cuối 2.8 thành dấu hỏi “?” và viết hoa “Sắc” đầu 2.9 để nhất quán 100% với sn24.45:3.1–3.2, sn24.70:3.1–3.2, sn24.96:3.1–3.2, sn24_b01_final (4/4), sn24_b02_final (4/4) và sn24_b04 (4/4)."
+    },
+    {
+      "id": "R1-13",
+      "source": "R1",
+      "seg_id": "sn24.71:2.14",
+      "also_applied_to": [
+        "sn24.71:2.24",
+        "sn24.96:3.7",
+        "sn24.96:3.17"
+      ],
+      "severity": "LOW",
+      "category": "consistency_capitalization",
+      "decision": "ACCEPTED",
+      "before": "‘cái này là của tôi, cái này là tôi, cái này là tự ngã của tôi’?”",
+      "after": "‘Cái này là của tôi, cái này là tôi, cái này là tự ngã của tôi’?”",
+      "rationale": "Chấp thuận hoàn toàn: viết hoa chữ cái đầu “Cái này” bên trong ngoặc đơn sau dấu hai chấm ở cả 4 đoạn (sn24.71:2.14, 2.24; sn24.96:3.7, 3.17), khớp sn24_b01_final.json (5/5) và đồng bộ với mệnh đề phủ định ‘Cái này không phải của tôi...’ (sn24.71:3.1, 3.5; sn24.96:4.1, 4.5) cũng như ‘Gió...’ và ‘Tự ngã...’."
+    },
+    {
+      "id": "R1-14",
+      "source": "R1",
+      "seg_id": "sn24.96:6.1",
+      "also_applied_to": [
+        "sn24.96:6.2",
+        "sn24.96:6.3",
+        "sn24.96:6.4"
+      ],
+      "severity": "LOW",
+      "category": "consistency_terminology",
+      "decision": "REJECTED",
+      "before": "Lần đi thứ nhất có mười tám bài giải thích,",
+      "after": "Lần đi thứ nhất có mười tám bài giải thích,",
+      "rationale": "Giữ nguyên “Lần đi thứ nhất/hai/ba/tư” trong kệ tóm tắt uddāna vì tự nhiên, chuẩn nghĩa định vị cách gamane (chỉ từng vòng/lượt trùng thuyết), số học chính xác (18 + 26 + 26 + 26 = 96, khớp Diṭṭhisaṁyuttaṁ samattaṁ ở 6.5) và phân biệt rạch ròi veyyākaraṇā (“bài giải thích”) với sutta; ghi chú mối liên hệ với tên phẩm gamanavagga (Phẩm Đi) trong philological_notes."
+    }
+  ],
+  "gate_warning_adjudications": [
+    {
+      "id": "G1-01",
+      "source": "Gate1",
+      "check": "NEGATION_REVIEW",
+      "seg_id": "sn24.45:1.4",
+      "severity": "WARNING",
+      "decision": "REJECTED",
+      "status": "FALSE_POSITIVE_CONFIRMED",
+      "before": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”",
+      "after": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”",
+      "rationale": "Cảnh báo dương tính giả của regex NEGATION_REVIEW: từ ‘no’ trong ‘Bhagavaṁmūlakā no, bhante, dhammā’ là đại từ nhân xưng enclitic ngôi thứ nhất số nhiều sở hữu/tặng cách (= amhākaṁ, “của chúng con”), tuyệt đối không phải tiểu từ phủ định. Giữ nguyên chánh văn (đã chuyển …pe… thành … theo chuẩn TM/R1-06)."
+    },
+    {
+      "id": "G1-02",
+      "source": "Gate1",
+      "check": "NEGATION_REVIEW",
+      "seg_id": "sn24.70:1.4",
+      "severity": "WARNING",
+      "decision": "REJECTED",
+      "status": "FALSE_POSITIVE_CONFIRMED",
+      "before": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”",
+      "after": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”",
+      "rationale": "Cảnh báo dương tính giả của regex NEGATION_REVIEW: từ ‘no’ trong ‘Bhagavaṁmūlakā no, bhante, dhammā’ là đại từ nhân xưng enclitic ngôi thứ nhất số nhiều sở hữu/tặng cách (= amhākaṁ, “của chúng con”), tuyệt đối không phải tiểu từ phủ định. Giữ nguyên chánh văn (đã chuyển …pe… thành … theo chuẩn TM/R1-06)."
+    },
+    {
+      "id": "G1-03",
+      "source": "Gate1",
+      "check": "NEGATION_REVIEW",
+      "seg_id": "sn24.71:1.4",
+      "severity": "WARNING",
+      "decision": "REJECTED",
+      "status": "FALSE_POSITIVE_CONFIRMED",
+      "before": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”",
+      "after": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”",
+      "rationale": "Cảnh báo dương tính giả của regex NEGATION_REVIEW: từ ‘no’ trong ‘Bhagavaṁmūlakā no, bhante, dhammā’ là đại từ nhân xưng enclitic ngôi thứ nhất số nhiều sở hữu/tặng cách (= amhākaṁ, “của chúng con”), tuyệt đối không phải tiểu từ phủ định. Giữ nguyên chánh văn (đã chuyển …pe… thành … theo chuẩn TM/R1-06)."
+    },
+    {
+      "id": "G1-04",
+      "source": "Gate1",
+      "check": "NEGATION_REVIEW",
+      "seg_id": "sn24.96:1.4",
+      "severity": "WARNING",
+      "decision": "REJECTED",
+      "status": "FALSE_POSITIVE_CONFIRMED",
+      "before": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”",
+      "after": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”",
+      "rationale": "Cảnh báo dương tính giả của regex NEGATION_REVIEW: từ ‘no’ trong ‘Bhagavaṁmūlakā no, bhante, dhammā’ là đại từ nhân xưng enclitic ngôi thứ nhất số nhiều sở hữu/tặng cách (= amhākaṁ, “của chúng con”), tuyệt đối không phải tiểu từ phủ định. Giữ nguyên chánh văn (đã chuyển …pe… thành … theo chuẩn TM/R1-06)."
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "sn24.45:3.4 / 3.14; sn24.70:3.3 / 3.14",
+      "pali": "“Aniccaṁ, bhante” …pe… vipariṇāmadhammaṁ, api nu taṁ anupādāya evaṁ diṭṭhi uppajjeyya:",
+      "note": "Trong Bilara MS, chuỗi vấn đáp Tam tướng bị rút gọn bằng …pe… ngay trước tính từ ghép thứ ba vipariṇāmadhammaṁ (-dhamma = ‘có tính chất / chịu sự’). Vì thế vipariṇāmadhammaṁ không phải câu trần thuật độc lập (‘Là pháp chịu sự biến hoại;’) mà nối tiếp mệnh đề điều kiện bị lược [Yaṁ panāniccaṁ dukkhaṁ] vipariṇāmadhammaṁ làm tiền đề hồi chỉ cho đại từ taṁ (‘cái ấy’). T2 loại bỏ ‘Là pháp’, không chèn ngoặc vuông giải trình vào chánh văn, dùng “… chịu sự biến hoại, và giữ nguyên mệnh đề gốc api nu taṁ anupādāya evaṁ diṭṭhi uppajjeyya: (‘nếu không chấp thủ cái ấy, liệu có khởi lên kiến chấp như sau chăng:’)."
+    },
+    {
+      "seg_id": "sn24.45:1.3 / 3.9; sn24.71:1.3",
+      "pali": "‘na vātā vāyanti, na najjo sandanti, na gabbhiniyo vijāyanti, na candimasūriyā udenti vā apenti vā esikaṭṭhāyiṭṭhitā’”ti?",
+      "note": "esikaṭṭhāyiṭṭhitā (esikā + ṭhāyī + ṭhitā) là tính từ ghép chủ cách số nhiều giống đực bao trùm cả bốn hiện tượng (vātā m., najjo f., gabbhiniyo f., candimasūriyā m.). Theo khóa chuẩn của SN 24 (sn24_b01 R1-02, sn24_b04 sn24.19) và kho hoàn thiện (DN 2, MN 76), T2 giữ ‘; đứng vững như trụ đá’ — dấu chấm phẩy tách phạm vi vị ngữ mà không thêm chữ ‘tất cả đều’ hay ‘chúng’ ngoài Pāli. Cũng giữ chuẩn candimasūriyā = ‘mặt trăng và mặt trời’ (không theo lỗi ‘moon and stars’ của EN Sujato)."
+    },
+    {
+      "seg_id": "sn24.70:1.3; sn24.96:1.3",
+      "pali": "‘adukkhamasukhī attā hoti arogo paraṁ maraṇā’”ti?",
+      "note": "adukkhamasukhī = ‘không khổ không lạc’ (khớp nhan đề Kinh Không Khổ Không Lạc trong config.py). Với arogo (a-roga: không bệnh / vô bệnh / không bị tổn hại), T2 hiệu đính ‘không bệnh hoạn’ của T1 (vốn theo tiền lệ DN 1) thành ‘không bệnh tật sau khi chết’ trên cả 10/10 đoạn để khóa đồng bộ 100% với 19 đoạn trong sn24_b04 (SN 24.37–24.44). Động từ hoti được hiểu ngầm tự nhiên theo lối diễn đạt công thức tiếng Việt."
+    },
+    {
+      "seg_id": "sn24.45:1.4; sn24.70:1.4; sn24.71:1.4; sn24.96:1.4",
+      "pali": "“Bhagavaṁmūlakā no, bhante, dhammā …pe….",
+      "note": "Từ ‘no’ ở đây là đại từ nhân xưng enclitic ngôi thứ nhất số nhiều ở sở hữu/tặng cách (= amhākaṁ, ‘của chúng con’), không phải tiểu từ phủ định. Bốn cảnh báo NEGATION_REVIEW của Gate 1/2 đều được xác nhận là dương tính giả."
+    },
+    {
+      "seg_id": "sn24.45:1.2 / 2.1 / 2.6",
+      "pali": "kiṁ upādāya, kiṁ abhinivissa evaṁ diṭṭhi uppajjati:",
+      "note": "abhinivissa (bất biến quá khứ phân từ của abhinivisati = abhi + ni + √vis) có nghĩa gốc ‘đi sâu vào, bám chặt, cố chấp bám giữ’ (khác với pakkhapāta ‘thiên lệch’). T2 giữ ‘do thiên chấp’ theo đúng thuật ngữ truyền thống đã khóa xuyên suốt sn22.151–154 (sn22_b34) và sn24_b01–b02."
+    },
+    {
+      "seg_id": "sn24.45:2.2 / 2.7 / 3.5 / 3.16 / 3.20; sn24.70:2.3 / 3.10; sn24.71:2.2 / 2.3 / 2.7 / 4.1",
+      "pali": "…pe… (peyyāla)",
+      "note": "Chuyển đổi 100% 19/19 vị trí …pe… trong sn24_b05 sang dấu lược thuần Việt … (bỏ chữ viết tắt Pāli ‘pe’ để thuận tiện cho độc giả Việt và khớp sn22_b34/b35, sn24_b01_final, sn24_b04), đồng thời khép kín khoảng trắng sau dấu lược ở sn24.71:4.2 (‘…không còn trở lui trạng thái này nữa’)."
+    },
+    {
+      "seg_id": "sn24.46-69:1.1; sn24.72-95:1.1",
+      "pali": "(Dutiyavagge viya catuvīsati suttāni pūretabbāni.)",
+      "note": "Hai tệp gộp chứa chỉ dẫn trùng thuyết nguyên bản MS: catuvīsati suttāni = hai mươi bốn bài kinh (46–69 = 24 bài; 72–95 = 24 bài), dẫn chiếu Phẩm thứ hai (dutiyavagge), tuyệt đối không chèn dãy số 20–43 của bản EN Sujato vào chánh văn. Phẩm 3 = 1 + 24 + 1 = 26 bài; Phẩm 4 = 1 + 24 + 1 = 26 bài."
+    },
+    {
+      "seg_id": "sn24.71:2.8-2.9 / 2.14 / 2.24; sn24.96:3.7 / 3.17",
+      "pali": "“Taṁ kiṁ maññatha, bhikkhave, rūpaṁ niccaṁ vā aniccaṁ vā”ti? / ‘etaṁ mama, esohamasmi, eso me attā’”ti?",
+      "note": "Chuẩn hóa dấu hỏi ‘?’ cuối câu Taṁ kiṁ maññatha, bhikkhave? và viết hoa ‘Sắc’ tại sn24.71:2.8–2.9 khớp 100% các kinh khác trong SN 24; chuẩn hóa viết hoa chữ cái đầu ‘Cái này’ sau dấu hai chấm trong ngoặc đơn tại 4 đoạn khẳng định chấp ngã (khớp sn24_b01_final và 4 đoạn phủ định ‘Cái này không phải của tôi...’)."
+    },
+    {
+      "seg_id": "sn24.71:4.2; sn24.96:5.3",
+      "pali": "‘Khīṇā jāti, vusitaṁ brahmacariyaṁ, kataṁ karaṇīyaṁ, nāparaṁ itthattāyā’ti pajānātī”ti.",
+      "note": "Nghĩa sát chữ Pāli của na aparaṁ itthattāya là ‘không còn gì thêm nữa cho trạng thái (hiện hữu) này’ (không có động từ gốc mang nghĩa ‘trở lui’). Giữ câu kinh điển ‘không còn trở lui trạng thái này nữa’ để đồng bộ 100% với canonical_tm.json và sn22_b34–b35 (10/10 đoạn). Đã sửa lỗi dấu phẩy trước nháy đơn ở sn24.96:5.3 (‘nữa’, vị ấy tuệ tri như vậy.”)."
+    },
+    {
+      "seg_id": "sn24.96:6.0-6.5",
+      "pali": "Tassuddānaṁ / Purimagamane aṭṭhārasa veyyākaraṇā ... Diṭṭhisaṁyuttaṁ samattaṁ.",
+      "note": "Kệ uddāna tổng kết toàn bộ Tương Ưng Kiến (SN 24): 18 (lần đi thứ nhất) + 26 (thứ hai) + 26 (thứ ba) + 26 (thứ tư) = 96 bài, nên hiệu đính nhãn ‘Kệ tóm tắt phẩm này:’ thành ‘Kệ tóm tắt:’. Giữ cách dịch tự nhiên ‘Lần đi’ cho định vị cách gamane (liên hệ tên 4 phẩm gamanavagga / Phẩm Đi) và ‘bài giải thích’ cho veyyākaraṇā. Khóa dòng kết Diṭṭhisaṁyuttaṁ samattaṁ: ‘Tương Ưng Kiến (Diṭṭhisaṁyutta) đã kết thúc.’"
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "sn24.45:3.4",
+      "t1": "“Là pháp chịu sự biến hoại; nếu không chấp thủ cái ấy, liệu có khởi lên kiến chấp như sau chăng:",
+      "final": "“… chịu sự biến hoại, nếu không chấp thủ cái ấy, liệu có khởi lên kiến chấp như sau chăng:",
+      "reason": "T2 sửa lỗi HIGH R1-01: bỏ ‘Là pháp’ độc lập, dùng “… chịu sự biến hoại, nối tiếp câu điều kiện bị lược (không dùng ngoặc vuông)."
+    },
+    {
+      "seg_id": "sn24.45:3.14",
+      "t1": "“Là vô thường, bạch Thế Tôn.” … “Là pháp chịu sự biến hoại,",
+      "final": "“Là vô thường, bạch Thế Tôn.” … “… chịu sự biến hoại,",
+      "reason": "T2 sửa lỗi HIGH R1-02: sửa thành “Là vô thường, bạch Thế Tôn.” … “… chịu sự biến hoại, (không ngoặc vuông, giữ cân bằng ngoặc kép 3.14–3.16)."
+    },
+    {
+      "seg_id": "sn24.70:3.3",
+      "t1": "“Là vô thường, bạch Thế Tôn.” … “Là pháp chịu sự biến hoại,",
+      "final": "“Là vô thường, bạch Thế Tôn.” … “… chịu sự biến hoại,",
+      "reason": "T2 sửa lỗi HIGH R1-03: sửa thành “Là vô thường, bạch Thế Tôn.” … “… chịu sự biến hoại, (không ngoặc vuông, đồng bộ R1-06)."
+    },
+    {
+      "seg_id": "sn24.70:3.14",
+      "t1": "“Là vô thường, bạch Thế Tôn.” … “Là pháp chịu sự biến hoại,",
+      "final": "“Là vô thường, bạch Thế Tôn.” … “… chịu sự biến hoại,",
+      "reason": "T2 sửa lỗi HIGH R1-04: sửa thành “Là vô thường, bạch Thế Tôn.” … “… chịu sự biến hoại, (không ngoặc vuông, đồng bộ R1-06)."
+    },
+    {
+      "seg_id": "sn24.45:1.3 / 3.9; sn24.71:1.3",
+      "t1": "‘Gió không thổi, sông không chảy, phụ nữ mang thai không sinh, mặt trăng và mặt trời không mọc cũng không lặn; đứng vững như trụ đá’?”",
+      "final": "‘Gió không thổi, sông không chảy, phụ nữ mang thai không sinh, mặt trăng và mặt trời không mọc cũng không lặn; đứng vững như trụ đá’?”",
+      "reason": "T2 bác bỏ R1-05: giữ khóa ‘; đứng vững như trụ đá’ đồng bộ 100% với sn24_b01_final (6/6), sn24_b04 (7/7), DN 2 và MN 76."
+    },
+    {
+      "seg_id": "11 đoạn …pe… trong sn24.45, 24.70, 24.71",
+      "t1": "…pe… (11 đoạn) / … (8 đoạn)",
+      "final": "… (19/19 đoạn, 0 …pe…)",
+      "reason": "T2 chấp thuận R1-06: chuẩn hóa 100% sang dấu lược thuần Việt … khớp sn22_b34/b35, sn24_b01_final và sn24_b04."
+    },
+    {
+      "seg_id": "sn24.45:3.15; sn24.70:3.4 / 3.15",
+      "t1": "nếu không chấp thủ cái ấy, liệu có khởi lên kiến chấp như sau:",
+      "final": "nếu không chấp thủ cái ấy, liệu có khởi lên kiến chấp như sau chăng:",
+      "reason": "T2 chấp thuận R1-07: thêm ‘chăng’ trước ‘:’ đồng bộ sn24.45:3.4, sn24_b02_final và sn24_b04."
+    },
+    {
+      "seg_id": "sn24.70:1.3 / 2.2 / 2.7 / 3.5 / 3.9 / 3.16 / 3.20; sn24.96:1.3 / 2.2 / 2.7",
+      "t1": "không bệnh hoạn sau khi chết",
+      "final": "không bệnh tật sau khi chết",
+      "reason": "T2 chỉnh R1-08 (MODIFIED): đồng bộ 10/10 đoạn arogo paraṁ maraṇā theo sn24_b04 (19/19 đoạn ‘không bệnh tật sau khi chết’)."
+    },
+    {
+      "seg_id": "sn24.71:4.1–4.2",
+      "t1": "“Thấy vậy …pe… / ‘… không còn trở lui trạng thái này nữa’, vị ấy tuệ tri như vậy.”",
+      "final": "“Thấy vậy … / ‘…không còn trở lui trạng thái này nữa’, vị ấy tuệ tri như vậy.”",
+      "reason": "T2 chỉnh R1-10 (MODIFIED): chuyển …pe… -> … ở 4.1 và bỏ khoảng trắng sau ‘… ở 4.2; bác bỏ R1-11 giữ ‘không còn trở lui trạng thái này nữa’."
+    },
+    {
+      "seg_id": "sn24.71:2.8–2.9",
+      "t1": "“Này các Tỷ-kheo, các ông nghĩ thế nào, / sắc là thường hay vô thường?”",
+      "final": "“Này các Tỷ-kheo, các ông nghĩ thế nào? / Sắc là thường hay vô thường?”",
+      "reason": "T2 chấp thuận R1-12: đổi dấu phẩy sang ‘?’ và viết hoa ‘Sắc’ đồng bộ toàn SN 24."
+    },
+    {
+      "seg_id": "sn24.71:2.14 / 2.24; sn24.96:3.7 / 3.17",
+      "t1": "‘cái này là của tôi, cái này là tôi, cái này là tự ngã của tôi’?”",
+      "final": "‘Cái này là của tôi, cái này là tôi, cái này là tự ngã của tôi’?”",
+      "reason": "T2 chấp thuận R1-13: viết hoa ‘Cái này’ đầu mệnh đề trích dẫn lồng sau dấu hai chấm khớp sn24_b01_final."
+    }
+  ],
+  "modified_segments": [
+    {
+      "seg_id": "sn24.45:2.2",
+      "before": "gió không thổi …pe…",
+      "after": "gió không thổi …"
+    },
+    {
+      "seg_id": "sn24.45:2.7",
+      "before": "‘Gió không thổi …pe… đứng vững như trụ đá’.”",
+      "after": "‘Gió không thổi … đứng vững như trụ đá’.”"
+    },
+    {
+      "seg_id": "sn24.45:3.4",
+      "before": "“Là pháp chịu sự biến hoại; nếu không chấp thủ cái ấy, liệu có khởi lên kiến chấp như sau chăng:",
+      "after": "“… chịu sự biến hoại, nếu không chấp thủ cái ấy, liệu có khởi lên kiến chấp như sau chăng:"
+    },
+    {
+      "seg_id": "sn24.45:3.5",
+      "before": "‘Gió không thổi …pe… đứng vững như trụ đá’?”",
+      "after": "‘Gió không thổi … đứng vững như trụ đá’?”"
+    },
+    {
+      "seg_id": "sn24.45:3.14",
+      "before": "“Là vô thường, bạch Thế Tôn.” … “Là pháp chịu sự biến hoại,",
+      "after": "“Là vô thường, bạch Thế Tôn.” … “… chịu sự biến hoại,"
+    },
+    {
+      "seg_id": "sn24.45:3.15",
+      "before": "nếu không chấp thủ cái ấy, liệu có khởi lên kiến chấp như sau:",
+      "after": "nếu không chấp thủ cái ấy, liệu có khởi lên kiến chấp như sau chăng:"
+    },
+    {
+      "seg_id": "sn24.45:3.16",
+      "before": "‘Gió không thổi …pe… đứng vững như trụ đá’?”",
+      "after": "‘Gió không thổi … đứng vững như trụ đá’?”"
+    },
+    {
+      "seg_id": "sn24.45:3.20",
+      "before": "‘Gió không thổi …pe… đứng vững như trụ đá’.”",
+      "after": "‘Gió không thổi … đứng vững như trụ đá’.”"
+    },
+    {
+      "seg_id": "sn24.70:1.3",
+      "before": "‘Tự ngã không khổ không lạc, không bệnh hoạn sau khi chết’?”",
+      "after": "‘Tự ngã không khổ không lạc, không bệnh tật sau khi chết’?”"
+    },
+    {
+      "seg_id": "sn24.70:2.2",
+      "before": "‘Tự ngã không khổ không lạc, không bệnh hoạn sau khi chết’.",
+      "after": "‘Tự ngã không khổ không lạc, không bệnh tật sau khi chết’."
+    },
+    {
+      "seg_id": "sn24.70:2.3",
+      "before": "Khi có thọ …pe…",
+      "after": "Khi có thọ …"
+    },
+    {
+      "seg_id": "sn24.70:2.7",
+      "before": "‘Tự ngã không khổ không lạc, không bệnh hoạn sau khi chết’.”",
+      "after": "‘Tự ngã không khổ không lạc, không bệnh tật sau khi chết’.”"
+    },
+    {
+      "seg_id": "sn24.70:3.3",
+      "before": "“Là vô thường, bạch Thế Tôn.” … “Là pháp chịu sự biến hoại,",
+      "after": "“Là vô thường, bạch Thế Tôn.” … “… chịu sự biến hoại,"
+    },
+    {
+      "seg_id": "sn24.70:3.4",
+      "before": "nếu không chấp thủ cái ấy, liệu có khởi lên kiến chấp như sau:",
+      "after": "nếu không chấp thủ cái ấy, liệu có khởi lên kiến chấp như sau chăng:"
+    },
+    {
+      "seg_id": "sn24.70:3.5",
+      "before": "‘Tự ngã không khổ không lạc, không bệnh hoạn sau khi chết’?”",
+      "after": "‘Tự ngã không khổ không lạc, không bệnh tật sau khi chết’?”"
+    },
+    {
+      "seg_id": "sn24.70:3.9",
+      "before": "‘Tự ngã không khổ không lạc, không bệnh hoạn sau khi chết’.”",
+      "after": "‘Tự ngã không khổ không lạc, không bệnh tật sau khi chết’.”"
+    },
+    {
+      "seg_id": "sn24.70:3.10",
+      "before": "“Thọ …pe…",
+      "after": "“Thọ …"
+    },
+    {
+      "seg_id": "sn24.70:3.14",
+      "before": "“Là vô thường, bạch Thế Tôn.” … “Là pháp chịu sự biến hoại,",
+      "after": "“Là vô thường, bạch Thế Tôn.” … “… chịu sự biến hoại,"
+    },
+    {
+      "seg_id": "sn24.70:3.15",
+      "before": "nếu không chấp thủ cái ấy, liệu có khởi lên kiến chấp như sau:",
+      "after": "nếu không chấp thủ cái ấy, liệu có khởi lên kiến chấp như sau chăng:"
+    },
+    {
+      "seg_id": "sn24.70:3.16",
+      "before": "‘Tự ngã không khổ không lạc, không bệnh hoạn sau khi chết’?”",
+      "after": "‘Tự ngã không khổ không lạc, không bệnh tật sau khi chết’?”"
+    },
+    {
+      "seg_id": "sn24.70:3.20",
+      "before": "‘Tự ngã không khổ không lạc, không bệnh hoạn sau khi chết’.”",
+      "after": "‘Tự ngã không khổ không lạc, không bệnh tật sau khi chết’.”"
+    },
+    {
+      "seg_id": "sn24.71:2.2",
+      "before": "‘Gió không thổi …pe… đứng vững như trụ đá’.",
+      "after": "‘Gió không thổi … đứng vững như trụ đá’."
+    },
+    {
+      "seg_id": "sn24.71:2.3",
+      "before": "Khi có thọ …pe…",
+      "after": "Khi có thọ …"
+    },
+    {
+      "seg_id": "sn24.71:2.7",
+      "before": "‘Gió không thổi …pe… đứng vững như trụ đá’.”",
+      "after": "‘Gió không thổi … đứng vững như trụ đá’.”"
+    },
+    {
+      "seg_id": "sn24.71:2.8",
+      "before": "“Này các Tỷ-kheo, các ông nghĩ thế nào,",
+      "after": "“Này các Tỷ-kheo, các ông nghĩ thế nào?"
+    },
+    {
+      "seg_id": "sn24.71:2.9",
+      "before": "sắc là thường hay vô thường?”",
+      "after": "Sắc là thường hay vô thường?”"
+    },
+    {
+      "seg_id": "sn24.71:2.14",
+      "before": "‘cái này là của tôi, cái này là tôi, cái này là tự ngã của tôi’?”",
+      "after": "‘Cái này là của tôi, cái này là tôi, cái này là tự ngã của tôi’?”"
+    },
+    {
+      "seg_id": "sn24.71:2.24",
+      "before": "‘cái này là của tôi, cái này là tôi, cái này là tự ngã của tôi’?”",
+      "after": "‘Cái này là của tôi, cái này là tôi, cái này là tự ngã của tôi’?”"
+    },
+    {
+      "seg_id": "sn24.71:4.1",
+      "before": "“Thấy vậy …pe…",
+      "after": "“Thấy vậy …"
+    },
+    {
+      "seg_id": "sn24.71:4.2",
+      "before": "‘… không còn trở lui trạng thái này nữa’, vị ấy tuệ tri như vậy.”",
+      "after": "‘…không còn trở lui trạng thái này nữa’, vị ấy tuệ tri như vậy.”"
+    },
+    {
+      "seg_id": "sn24.96:1.3",
+      "before": "‘Tự ngã không khổ không lạc, không bệnh hoạn sau khi chết’?”",
+      "after": "‘Tự ngã không khổ không lạc, không bệnh tật sau khi chết’?”"
+    },
+    {
+      "seg_id": "sn24.96:2.2",
+      "before": "‘Tự ngã không khổ không lạc, không bệnh hoạn sau khi chết’.",
+      "after": "‘Tự ngã không khổ không lạc, không bệnh tật sau khi chết’."
+    },
+    {
+      "seg_id": "sn24.96:2.7",
+      "before": "‘Tự ngã không khổ không lạc, không bệnh hoạn sau khi chết’.”",
+      "after": "‘Tự ngã không khổ không lạc, không bệnh tật sau khi chết’.”"
+    },
+    {
+      "seg_id": "sn24.96:3.7",
+      "before": "‘cái này là của tôi, cái này là tôi, cái này là tự ngã của tôi’?”",
+      "after": "‘Cái này là của tôi, cái này là tôi, cái này là tự ngã của tôi’?”"
+    },
+    {
+      "seg_id": "sn24.96:3.17",
+      "before": "‘cái này là của tôi, cái này là tôi, cái này là tự ngã của tôi’?”",
+      "after": "‘Cái này là của tôi, cái này là tôi, cái này là tự ngã của tôi’?”"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ud 2.6 — Kinh Người Đàn Bà Có Thai (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Ud 2.6 · Kinh Người Đàn Bà Có Thai</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_UD.html">Mục lục</a> · <a class="nav-link" href="ud2.5_Song_Ngu_Pali_Viet.html">&larr; Ud 2.5</a> · <a class="nav-link" href="ud2.7_Song_Ngu_Pali_Viet.html">Ud 2.7 &rarr;</a></div>
+    <h1 class="doc-title">Ud 2.6 — Kinh Người Đàn Bà Có Thai</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Gabbhinīsutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Phật Tự Thuyết (Udāna) — Phẩm 2: Phẩm Mucalinda (Mucalindavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 29 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-ud2.6:0.1"><div class="vi-line"><span class="seg-id">ud2.6:0.1</span> Cảm Hứng Ngữ 2.6</div><div class="pali-line">Udāna 2.6</div></div><div class="seg seg-h1" id="seg-ud2.6:0.2"><div class="vi-line"><span class="seg-id">ud2.6:0.2</span> Kinh Người Phụ Nữ Có Thai</div><div class="pali-line">Gabbhinīsutta</div></div><div class="seg seg-para" id="seg-ud2.6:1.1"><div class="vi-line"><span class="seg-id">ud2.6:1.1</span> Tôi đã nghe như vầy:</div><div class="pali-line">Evaṁ me sutaṁ—</div></div><div class="seg seg-para" id="seg-ud2.6:1.2"><div class="vi-line"><span class="seg-id">ud2.6:1.2</span> Một thời, Thế Tôn trú tại Xá-vệ, ở Kỳ Viên, khu vườn của ông Anāthapiṇḍika.</div><div class="pali-line">ekaṁ samayaṁ bhagavā sāvatthiyaṁ viharati jetavane anāthapiṇḍikassa ārāme.</div></div><div class="seg seg-para" id="seg-ud2.6:1.3"><div class="vi-line"><span class="seg-id">ud2.6:1.3</span> Lúc bấy giờ, một vị du sĩ có người vợ trẻ dòng Bà-la-môn đang mang thai, sắp đến ngày sinh nở.</div><div class="pali-line">Tena kho pana samayena aññatarassa paribbājakassa daharamāṇavikā pajāpati hoti gabbhinī upavijaññā.</div></div><div class="seg seg-para" id="seg-ud2.6:1.4"><div class="vi-line"><span class="seg-id">ud2.6:1.4</span> Bấy giờ, nữ du sĩ ấy nói với vị du sĩ ấy:</div><div class="pali-line">Atha kho sā paribbājikā taṁ paribbājakaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-ud2.6:1.5"><div class="vi-line"><span class="seg-id">ud2.6:1.5</span> “Này Bà-la-môn, ông hãy đi kiếm dầu về để dùng cho tôi khi sinh nở.”</div><div class="pali-line">“gaccha tvaṁ, brāhmaṇa, telaṁ āhara, yaṁ me vijātāya bhavissatī”ti.</div></div><div class="seg seg-para" id="seg-ud2.6:2.1"><div class="vi-line"><span class="seg-id">ud2.6:2.1</span> Khi được nói vậy, vị du sĩ ấy nói với nữ du sĩ ấy:</div><div class="pali-line">Evaṁ vutte, so paribbājako taṁ paribbājikaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-ud2.6:2.2"><div class="vi-line"><span class="seg-id">ud2.6:2.2</span> “Nhưng này bà, tôi biết kiếm dầu ở đâu mà đem về?”</div><div class="pali-line">“kuto panāhaṁ, bhoti, telaṁ āharāmī”ti?</div></div><div class="seg seg-para" id="seg-ud2.6:2.3"><div class="vi-line"><span class="seg-id">ud2.6:2.3</span> Lần thứ hai, nữ du sĩ ấy lại nói với vị du sĩ ấy:</div><div class="pali-line">Dutiyampi kho sā paribbājikā taṁ paribbājakaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-ud2.6:2.4"><div class="vi-line"><span class="seg-id">ud2.6:2.4</span> “Này Bà-la-môn, ông hãy đi kiếm dầu về để dùng cho tôi khi sinh nở.”</div><div class="pali-line">“gaccha tvaṁ, brāhmaṇa, telaṁ āhara, yaṁ me vijātāya bhavissatī”ti.</div></div><div class="seg seg-para" id="seg-ud2.6:2.5"><div class="vi-line"><span class="seg-id">ud2.6:2.5</span> Lần thứ hai, vị du sĩ ấy lại nói với nữ du sĩ ấy:</div><div class="pali-line">Dutiyampi kho so paribbājako taṁ paribbājikaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-ud2.6:2.6"><div class="vi-line"><span class="seg-id">ud2.6:2.6</span> “Nhưng này bà, tôi biết kiếm dầu ở đâu mà đem về?”</div><div class="pali-line">“kuto panāhaṁ, bhoti, telaṁ āharāmī”ti?</div></div><div class="seg seg-para" id="seg-ud2.6:2.7"><div class="vi-line"><span class="seg-id">ud2.6:2.7</span> Lần thứ ba, nữ du sĩ ấy lại nói với vị du sĩ ấy:</div><div class="pali-line">Tatiyampi kho sā paribbājikā taṁ paribbājakaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-ud2.6:2.8"><div class="vi-line"><span class="seg-id">ud2.6:2.8</span> “Này Bà-la-môn, ông hãy đi kiếm dầu về để dùng cho tôi khi sinh nở.”</div><div class="pali-line">“gaccha tvaṁ, brāhmaṇa, telaṁ āhara, yaṁ me vijātāya bhavissatī”ti.</div></div><div class="seg seg-para" id="seg-ud2.6:3.1"><div class="vi-line"><span class="seg-id">ud2.6:3.1</span> Lúc bấy giờ, tại nhà kho của vua Pasenadi nước Kiều-tát-la, bơ lỏng hay dầu được phát cho các Sa-môn hay Bà-la-môn uống bao nhiêu tùy thích, nhưng không được mang đi.</div><div class="pali-line">Tena kho pana samayena rañño pasenadissa kosalassa koṭṭhāgāre samaṇassa vā brāhmaṇassa vā sappissa vā telassa vā yāvadatthaṁ pātuṁ dīyati, no nīharituṁ.</div></div><div class="seg seg-para" id="seg-ud2.6:4.1"><div class="vi-line"><span class="seg-id">ud2.6:4.1</span> Bấy giờ, vị du sĩ ấy khởi lên ý nghĩ:</div><div class="pali-line">Atha kho tassa paribbājakassa etadahosi:</div></div><div class="seg seg-para" id="seg-ud2.6:4.2"><div class="vi-line"><span class="seg-id">ud2.6:4.2</span> “Tại nhà kho của vua Pasenadi nước Kiều-tát-la, bơ lỏng hay dầu được phát cho các Sa-môn hay Bà-la-môn uống bao nhiêu tùy thích, nhưng không được mang đi.</div><div class="pali-line">“rañño kho pana pasenadissa kosalassa koṭṭhāgāre samaṇassa vā brāhmaṇassa vā sappissa vā telassa vā yāvadatthaṁ pātuṁ dīyati, no nīharituṁ.</div></div><div class="seg seg-para" id="seg-ud2.6:4.3"><div class="vi-line"><span class="seg-id">ud2.6:4.3</span> Vậy ta hãy đi đến nhà kho của vua Pasenadi nước Kiều-tát-la, uống dầu bao nhiêu tùy thích, rồi về nhà nôn ra mà đưa cho bà ấy dùng khi sinh nở.”</div><div class="pali-line">Yannūnāhaṁ rañño pasenadissa kosalassa koṭṭhāgāraṁ gantvā telassa yāvadatthaṁ pivitvā gharaṁ āgantvā ucchadditvāna dadeyyaṁ, yaṁ imissā vijātāya bhavissatī”ti.</div></div><div class="seg seg-para" id="seg-ud2.6:5.1"><div class="vi-line"><span class="seg-id">ud2.6:5.1</span> Rồi vị du sĩ ấy đi đến nhà kho của vua Pasenadi nước Kiều-tát-la, uống dầu bao nhiêu tùy thích; khi trở về nhà, ông không thể nôn ra đường trên, mà cũng không thể tống ra đường dưới.</div><div class="pali-line">Atha kho so paribbājako rañño pasenadissa kosalassa koṭṭhāgāraṁ gantvā telassa yāvadatthaṁ pivitvā gharaṁ āgantvā neva sakkoti uddhaṁ kātuṁ, na pana adho.</div><div class="diff-note"><strong>Đối chiếu (ud2.6:5.1):</strong> Đối chiếu HT. Thích Minh Châu: Rồi du sĩ ấy đi đến nhà kho của vua Pasenadi nước Kosala, uống dầu cho đến thỏa thích, sau khi về nhà không có thể mửa lên hay mửa xuống; — Sửa cách diễn đạt thiếu tự nhiên &#x27;mửa xuống&#x27; thành &#x27;tống ra đường dưới&#x27; sát nguyên nghĩa &#x27;neva sakkoti uddhaṁ kātuṁ, na pana adho&#x27;, chuẩn hóa &#x27;Kiều-tát-la&#x27; và khôi phục trọn vẹn đoạn suy nghĩ 4.2 vốn bị lược tắt ở bản cũ.</div></div><div class="seg seg-para" id="seg-ud2.6:5.2"><div class="vi-line"><span class="seg-id">ud2.6:5.2</span> Ông bị những cảm thọ khổ đau, dữ dội, khốc liệt, nhức nhối dày vò, lăn lộn qua lại.</div><div class="pali-line">So dukkhāhi tibbāhi kharāhi kaṭukāhi vedanāhi phuṭṭho āvaṭṭati parivaṭṭati.</div></div><div class="seg seg-para" id="seg-ud2.6:6.1"><div class="vi-line"><span class="seg-id">ud2.6:6.1</span> Rồi vào buổi sáng, Thế Tôn đắp y, mang theo y bát, đi vào Xá-vệ để khất thực.</div><div class="pali-line">Atha kho bhagavā pubbaṇhasamayaṁ nivāsetvā pattacīvaramādāya sāvatthiṁ piṇḍāya pāvisi.</div></div><div class="seg seg-para" id="seg-ud2.6:6.2"><div class="vi-line"><span class="seg-id">ud2.6:6.2</span> Thế Tôn thấy vị du sĩ ấy đang bị những cảm thọ khổ đau, dữ dội, khốc liệt, nhức nhối dày vò, lăn lộn qua lại.</div><div class="pali-line">Addasā kho bhagavā taṁ paribbājakaṁ dukkhāhi tibbāhi kharāhi kaṭukāhi vedanāhi phuṭṭhaṁ āvaṭṭamānaṁ parivaṭṭamānaṁ.</div></div><div class="seg seg-para" id="seg-ud2.6:7.1"><div class="vi-line"><span class="seg-id">ud2.6:7.1</span> Rồi sau khi hiểu rõ ý nghĩa ấy, vào lúc bấy giờ Thế Tôn thốt lên lời cảm hứng này:</div><div class="pali-line">Atha kho bhagavā etamatthaṁ viditvā tāyaṁ velāyaṁ imaṁ udānaṁ udānesi:</div></div><div class="seg seg-verse" id="seg-ud2.6:8.1"><div class="vi-line"><span class="seg-id">ud2.6:8.1</span> “An lạc thay những người không sở hữu,</div><div class="pali-line">“Sukhino vata ye akiñcanā,</div></div><div class="seg seg-verse" id="seg-ud2.6:8.2"><div class="vi-line"><span class="seg-id">ud2.6:8.2</span> Vì người đạt trí vốn không sở hữu;</div><div class="pali-line">Vedaguno hi janā akiñcanā;</div><div class="phil-note"><strong>Ngữ văn học (ud2.6:8.2):</strong> Hợp từ &#x27;vedaguno&#x27; (chủ cách số nhiều của &#x27;vedagū&#x27; = đạt đến cứu cánh tri kiến/Vệ-đà) được Phật giáo chuyển nghĩa chỉ bậc Thánh chứng đắc tứ đạo trí (Ud-a 122); đồng thời dòng cuối biến thể tinh tế từ &#x27;paṭibandharūpo&#x27; (Ud 2.5:4.4) sang &#x27;paṭibandhacitto&#x27; (có tâm bị trói buộc, Ud 2.6:8.4).</div></div><div class="seg seg-verse" id="seg-ud2.6:8.3"><div class="vi-line"><span class="seg-id">ud2.6:8.3</span> Hãy xem kẻ có sở hữu khổ đau,</div><div class="pali-line">Sakiñcanaṁ passa vihaññamānaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-ud2.6:8.4"><div class="vi-line"><span class="seg-id">ud2.6:8.4</span> Người mang tâm trói buộc vào nơi người.”</div><div class="pali-line">Jano janasmiṁ paṭibandhacitto”ti.</div><div class="diff-note"><strong>Đối chiếu (ud2.6:8.4):</strong> Đối chiếu HT. Thích Minh Châu: Khiến cho con người này, / Bị trói buộc người khác. — Dịch phân biệt tinh tế biến thể &#x27;paṭibandhacitto&#x27; (mang tâm trói buộc) của Ud 2.6 so với &#x27;paṭibandharūpo&#x27; (vốn bị trói buộc) của Ud 2.5, vốn bị bản cũ dịch gộp giống hệt nhau.</div></div><div class="seg seg-para" id="seg-ud2.6:8.5"><div class="vi-line"><span class="seg-id">ud2.6:8.5</span> Kinh thứ sáu.</div><div class="pali-line">Chaṭṭhaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_UD.html">Mục lục</a> · <a class="nav-link" href="ud2.5_Song_Ngu_Pali_Viet.html">&larr; Ud 2.5</a> · <a class="nav-link" href="ud2.7_Song_Ngu_Pali_Viet.html">Ud 2.7 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>2.6. Kinh Phật Tự Thuyết 2.6 (Ud 13)</h2><p>- **Mã kinh:** `UD 2.6` (*Gabbhinīsutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Phật Tự Thuyết (Udāna)<br>- **Phẩm / Chương:** Chương 2: Phẩm Muccalinda (Mucalindavagga)<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [UD 2.6 — *Gabbhinīsutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/03_Kinh_Phat_Tu_Thuyet_ud/ud2.6_Gabbhinisutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/ud2.6](https://suttacentral.net/ud2.6)</p><p>---</p><p>Như vậy tôi nghe:</p><p>Một thời Thế Tôn ở *Sàvatthi, tại Jetavana*, khu vườn ông *Anàthapindika.* Lúc bấy giờ, thanh nữ trẻ Bà-la-môn, vợ của một du sĩ có thai sắp sinh. Vợ của du sĩ ấy nói với du sĩ:</p><p>- Này Bà-la-môn, hãy đi và đem dầu về. Tôi cần dùng khi sanh con!</p><p>Khi được nói vậy, du sĩ ngoại đạo nói với nữ du sĩ:</p><p>- Ở đâu, ta có thể đem dầu về cho nàng?</p><p>Lần thứ hai, nữ du sĩ nói với du sĩ:</p><p>- Này Bà-la-môn, hãy đi và đem dầu về. Tôi cần dùng khi sanh con!</p><p>Lần thứ hai du sĩ nói với nữ du sĩ:</p><p>- Ở đâu, ta có thể đem dầu về cho nàng?</p><p>Lần thứ ba, nữ du sĩ nói với du sĩ:</p><p>- Này Bà-la-môn, hãy đi và đem dầu về. Tôi cần dùng khi sanh con!</p><p>Lúc bấy giờ, tại một kho của vua *Pasenadi* nước *Kosala,* một Sa-môn hay Bà-la-môn có thể uống bơ hay dầu cho đến thỏa thích, nhưng không được mang đi. Người du sĩ ấy suy nghĩ: &quot;Tại một kho của vua *Pasenadi*nước *Kosala*... không được mang đi. Vậy ta hãy đi đến nhà kho của vua *Pasnadi*nước *Kosala*, uống dầu cho đến thỏa thích, sau khi về đến nhà, mửa dầu ấy ra và ta cho nữ du sĩ dùng khi sanh con &quot;. Rồi du sĩ ấy đi đến nhà kho của vua *Pasenad*i nước Kosala, uống dầu cho đến thỏa thích, sau khi về nhà không có thể mửa lên hay mửa xuống; có cảm thọ khổ đau, nhói đau, đau khốc liệt thống khổ, lăn lộn qua lại.</p><p>Thế Tôn vào buổi sáng đắp y, cầm y bát, đi vào *Sàvatthi* để khất thực. Thế Tôn thấy người du sĩ ấy cảm thọ khổ đau, nhói đau khốc liệt, thống khổ, lăn lộn qua lại. Thế Tôn sau khi hiểu biết ý nghĩa này, ngay trong lúc ấy nói lên lời cảm hứng này:</p><p>&gt; *6. An lạc thay là người*<br>&gt; *Không có gì sở hữu,*<br>&gt; *Người chánh tri hiểu biết,*<br>&gt; *Không có gì sở hữu.*<br>&gt; *Hãy xem não hại thay,*<br>&gt; *Những ai có sở hữu,*<br>&gt; *Khiến cho con người này,*<br>&gt; *Bị trói buộc người khác.*</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb13-ptt1.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb13-ptt1.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

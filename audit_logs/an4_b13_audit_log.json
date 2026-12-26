@@ -1,0 +1,279 @@
+{
+  "batch_id": "an4_b13",
+  "phase": "phase5_05",
+  "sutta_range": "an4.66–an4.69",
+  "sutta_titles": [
+    "an4.66: Kinh Có Tham Ái (Sarāgasutta)",
+    "an4.67: Kinh Vua Rắn (Ahirājasutta)",
+    "an4.68: Kinh Devadatta (Devadattasutta)",
+    "an4.69: Kinh Tinh Cần (Padhānasutta)"
+  ],
+  "segment_count": 107,
+  "final_sha256": "04c1f32411684aee434fd6085da08d285871d467ce1569fb4198843f29f6975e",
+  "r1_summary": {
+    "total_findings": 10,
+    "by_severity": {
+      "HIGH": 0,
+      "MEDIUM": 1,
+      "LOW": 6,
+      "INFO": 3
+    },
+    "critical_focus": "0 lỗi HIGH; 1 lỗi MEDIUM về ngữ nghĩa và từ dư trong ‘na tassevanti maññare’ tại an4.66:4.3–4.4 (M-01); 6 tinh chỉnh LOW (2 tiêu đề khóa config.py L-01/L-02, cấu trúc cú pháp kệ an4.66:3.1–3.3 L-03, lặp nghĩa an4.68:1.1 L-04, viết hoa đầu dòng kệ an4.68:6.2/6.4 L-05, văn phong an4.69:1.5–4.2 L-06) cùng 3 ghi nhận INFO."
+  },
+  "t2_summary": {
+    "verdict_counts": {
+      "ACCEPTED": 5,
+      "MODIFIED": 2,
+      "REJECTED": 3
+    },
+    "edited_segments_count": 12,
+    "edited_segments": [
+      "an4.66:3.1",
+      "an4.66:3.2",
+      "an4.66:3.3",
+      "an4.66:4.4",
+      "an4.67:9.4",
+      "an4.68:1.1",
+      "an4.68:6.2",
+      "an4.68:6.4",
+      "an4.69:1.5",
+      "an4.69:2.2",
+      "an4.69:3.2",
+      "an4.69:4.2"
+    ],
+    "quote_balance": {
+      "double": "5/5",
+      "single": "0/0",
+      "nesting_errors": 0,
+      "by_sutta": {
+        "an4.66": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.67": {
+          "double": "2/2",
+          "single": "0/0"
+        },
+        "an4.68": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.69": {
+          "double": "1/1",
+          "single": "0/0"
+        }
+      }
+    },
+    "hygiene_clean": true,
+    "em_dash_balance": "1/1",
+    "em_dash_note": "1/1 dấu gạch ngang dài (—) tại an4.66:1.3 khớp nguyên bản Pāli Mahāsaṅgīti ('samāno—').",
+    "ms_variants_locked": [
+      "Pattakammavagga",
+      "Sarāgasutta",
+      "Ahirājasutta",
+      "Devadattasutta",
+      "Padhānasutta",
+      "Anāthapiṇḍika",
+      "Virūpakkha",
+      "Erāpatha",
+      "Chabyāputta",
+      "Kaṇhāgotamaka",
+      "Gijjhakūṭa",
+      "Devadatta"
+    ]
+  },
+  "known_gate_false_positives": [],
+  "adjudications": [
+    {
+      "id": "M-01",
+      "seg_id": "an4.66:4.3",
+      "severity": "MEDIUM",
+      "category": "semantics_accuracy_and_naturalness",
+      "verdict": "MODIFIED",
+      "reason": "Chấp nhận sửa lỗi chính tại an4.66:4.4 (‘na tassevanti maññare’, sandhi na + tassa + evaṁ + iti + maññare): bỏ từ dư ‘lại’ (không có gốc Pāli, dễ hiểu nhầm là ‘trái lại/lặp lại’) và khôi phục sắc thái chỉ định ‘tassa’ thành ‘Họ chẳng nghĩ điều ấy là như thế.”’ (8 chữ cân nhịp với 4.1). Giữ nguyên an4.66:4.3 ‘Các pháp thế nào, hiện hữu vậy,’ và không chêm từ ‘vốn’ (không có trong MS) cũng như không dùng ngoặc vuông.",
+      "applied_segs": [
+        "an4.66:4.4"
+      ],
+      "final_text": "Họ chẳng nghĩ điều ấy là như thế.”"
+    },
+    {
+      "id": "L-01",
+      "seg_id": "an4.66:0.2",
+      "severity": "LOW",
+      "category": "title_precision",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên tiêu đề phẩm đã khóa cứng trong config.py (‘7. Pattakammavagga’ → ‘7. Phẩm Nghiệp Đáng Có’), nhất quán với an4.61 (‘Kinh Nghiệp Đáng Có’) trong cùng phẩm. Sắc thái từ nguyên ‘patta’ (đạt được/xứng đáng/thích hợp) được ghi nhận trong philological_notes để ban biên tập tham khảo về sau.",
+      "applied_segs": [],
+      "final_text": "7. Phẩm Nghiệp Đáng Có"
+    },
+    {
+      "id": "L-02",
+      "seg_id": "an4.66:0.3",
+      "severity": "LOW",
+      "category": "terminology_consistency",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên tiêu đề kinh đã khóa cứng trong config.py (‘an4.66’ → ‘Kinh Có Tham Ái’). Ghi nhận phân biệt ngữ căn giữa ‘rāga’ (‘sarāgo’ = ‘người có tham’ ở an4.66:1.3) và ‘taṇhā’ (‘ái / khát ái’) trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "Kinh Có Tham Ái"
+    },
+    {
+      "id": "L-03",
+      "seg_id": "an4.66:3.1",
+      "severity": "LOW",
+      "category": "syntax_readability",
+      "verdict": "ACCEPTED",
+      "reason": "Điều chỉnh cú pháp giữ trọn căn chỉnh 1–1 từng dòng Bilara và nhịp 7–7–7–7 của khổ kệ: nêu rõ ‘Nghiệp’ ở đầu 3.1, số nhiều ‘những kẻ thiếu trí’ ở 3.2 khớp ‘apaviddasū/karontā’, và ‘Làm ra nghiệp bất thiện ấy,’ ở 3.3 khớp giống trung số ít ‘akusalaṁ kammaṁ’, giải tỏa hoàn toàn sự nhập nhằng khiến ‘rāgajaṁ/dosajaṁ/mohajaṁ’ trông như bổ nghĩa cho ‘kẻ thiếu trí’.",
+      "applied_segs": [
+        "an4.66:3.1",
+        "an4.66:3.2",
+        "an4.66:3.3"
+      ],
+      "final_text": "Nghiệp sinh từ tham, cả từ sân, / Và từ si; những kẻ thiếu trí / Làm ra nghiệp bất thiện ấy,"
+    },
+    {
+      "id": "L-04",
+      "seg_id": "an4.68:1.1",
+      "severity": "LOW",
+      "category": "naturalness_redundancy",
+      "verdict": "ACCEPTED",
+      "reason": "Rút gọn ‘vừa mới rời đi không bao lâu’ thành ‘rời đi không bao lâu’ để loại bỏ lặp nghĩa nhẹ và khớp đa số tiền lệ trong canonical_tm.json (7 tiền lệ ‘rời đi không bao lâu’ so với 1 ‘vừa mới rời đi không bao lâu’); bảo toàn nguyên vẹn ‘thành Vương Xá’ và dấu phụ Pāli MS ‘Gijjhakūṭa’.",
+      "applied_segs": [
+        "an4.68:1.1"
+      ],
+      "final_text": "Một thời, Thế Tôn trú tại thành Vương Xá, trên núi Gijjhakūṭa, sau khi Devadatta rời đi không bao lâu."
+    },
+    {
+      "id": "L-05",
+      "seg_id": "an4.68:6.2",
+      "severity": "LOW",
+      "category": "formatting_consistency",
+      "verdict": "ACCEPTED",
+      "reason": "Viết hoa chữ cái đầu dòng kệ tại an4.68:6.2 (‘Trái...’) và an4.68:6.4 (‘Cũng...’) để đồng bộ hoàn toàn với an4.68:6.1, 6.3 và toàn bộ các bài kệ khác trong lô an4_b13 (an4.66, an4.67, an4.69).",
+      "applied_segs": [
+        "an4.68:6.2",
+        "an4.68:6.4"
+      ],
+      "final_text": "Trái giết cây tre, trái giết cây lau; / Cũng như bào thai giết chết con la cái.”"
+    },
+    {
+      "id": "L-06",
+      "seg_id": "an4.69:1.5",
+      "severity": "LOW",
+      "category": "register_tone",
+      "verdict": "MODIFIED",
+      "reason": "Chấp nhận nâng văn phong cổ điển Nikāya ở cả 4 đoạn an4.69:1.5, 2.2, 3.2, 4.2: đổi ‘phát động tinh tấn’ → ‘khởi phát tinh tấn’ (khớp đa số 51 tiền lệ canonical_tm.json so với 12) và ‘phấn đấu’ → ‘tinh cần’ (sát gốc động từ ‘padahati’ cùng căn ‘padhāna’). Bác bỏ việc thay ‘quảng đại’ ở an4.69:4.2 vì ‘quảng đại’ có 70 tiền lệ chuẩn trong canonical_tm.json cho ‘vepullāya’ (kế thừa hệ thuật ngữ HT. Thích Minh Châu).",
+      "applied_segs": [
+        "an4.69:1.5",
+        "an4.69:2.2",
+        "an4.69:3.2",
+        "an4.69:4.2"
+      ],
+      "final_text": "Ở đây, này các Tỷ-kheo, vị Tỷ-kheo phát khởi ý muốn, nỗ lực, khởi phát tinh tấn, sách tấn tâm và tinh cần để các pháp thiện đã sinh được duy trì, không bị lu mờ, tăng trưởng thêm, quảng đại, tu tập và viên mãn."
+    },
+    {
+      "id": "I-01",
+      "seg_id": "an4.67:1.1",
+      "severity": "INFO",
+      "category": "proper_noun_policy_note",
+      "verdict": "ACCEPTED",
+      "reason": "Ghi nhận xác nhận tuân thủ Hiến pháp v1.1.0-LOCKED: ‘Anāthapiṇḍika’, ‘Devadatta’ và ‘Gijjhakūṭa’ không thuộc bảng familiar_vietnamese_canonical nên giữ đúng chính tả Pāli đủ dấu phụ Mahāsaṅgīti (đồng thời khớp audit_gate.py và tiêu đề khóa config.py).",
+      "applied_segs": [],
+      "final_text": "Một thời, Thế Tôn trú tại Xá-vệ, ở Kỳ Viên, khu vườn của ông Anāthapiṇḍika."
+    },
+    {
+      "id": "I-02",
+      "seg_id": "an4.67:9.4",
+      "severity": "INFO",
+      "category": "lexical_echo",
+      "verdict": "ACCEPTED",
+      "reason": "Tinh chỉnh ‘có giới hạn’ → ‘có hạn lượng’ cho ‘pamāṇavantāni’ để đối xứng trực tiếp với ‘vô lượng’ (‘appamāṇo’) ở 9.1–9.3 và khớp 17 tiền lệ ‘có hạn lượng’ trong canonical_tm.json.",
+      "applied_segs": [
+        "an4.67:9.4"
+      ],
+      "final_text": "Các loài bò sát đều có hạn lượng."
+    },
+    {
+      "id": "I-03",
+      "seg_id": "an4.68:6.3",
+      "severity": "INFO",
+      "category": "lexical_consistency_and_cadence",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên ‘Sự tôn kính giết kẻ tiểu nhân,’ theo đúng tiền lệ nguyên văn SN 17.35 trong canonical_tm.json (1 tiền lệ ‘tôn kính’, 0 tiền lệ ‘cung kính’) và giữ nhịp văn xuôi song song với các ví dụ 2.1–5.1 (‘đã khởi lên cho Devadatta đưa đến...’ không chêm ‘để’). Ghi nhận phân biệt này trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "Sự tôn kính giết kẻ tiểu nhân,"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "an4.66:0.2–0.3; an4.67:0.2–0.3; an4.68:0.2–0.3; an4.69:0.2–0.3",
+      "term": "7. Pattakammavagga / Sarāgasutta / Ahirājasutta / Devadattasutta / Padhānasutta",
+      "note": "Bảo toàn trọn vẹn tiêu đề khóa trong config.py (‘7. Phẩm Nghiệp Đáng Có’, ‘Kinh Có Tham Ái’, ‘Kinh Vua Rắn’, ‘Kinh Devadatta’, ‘Kinh Tinh Cần’), đồng thời sửa lỗi mã Unicode ‘Ð’ (U+00D0) → ‘Đ’ (U+0110) từ bản đối chiếu HTMC. Ghi nhận sắc thái ‘patta’ (đạt được/xứng đáng/thích hợp) trong ‘pattakamma’ và phân biệt ‘rāga’ (‘sarāgo’ = ‘người có tham’ ở an4.66:1.3) với ‘taṇhā’ (‘ái / khát ái’) (L-01, L-02)."
+    },
+    {
+      "seg_id": "an4.66:1.3, 2.1–2.4",
+      "term": "samāno— / rajanīyesu / piyarūpābhinandino / mohena āvutā / baddhā vaḍḍhenti bandhanaṁ",
+      "note": "Làm rõ danh xưng chỉ hạng người ‘Người có tham, người có sân, người có si, người có mạn—’ để tránh hiểu nhầm ‘samāno’ thành ‘bằng nhau’ và bảo toàn 1–1 dấu gạch ngang dài MS (‘samāno—’). Hiệu đính ‘rajanīyesu’ (những thứ gây tham nhiễm), ‘piyarūpābhinandino’ (tướng khả ái), tách ‘mohena’ (si mê) với ‘avijjā’ (vô minh ở 4.1), sửa ‘āvutā’ (bị che lấp, không phải bị cột), lược từ ‘hạ liệt’ không có trong MS, và khôi phục phân từ ‘baddhā’ cùng phép điệp căn ‘bandh-’."
+    },
+    {
+      "seg_id": "an4.66:3.1–3.4",
+      "term": "Rāgajaṁ dosajañcāpi mohajaṁ cāpaviddasū / Karontākusalaṁ kammaṁ / dukhudrayaṁ",
+      "note": "Sửa lỗi đảo nghĩa nghiêm trọng ở HTMC: ‘apaviddasū’ có tiền tố phủ định chỉ ‘những kẻ thiếu trí’ (số nhiều, khớp ‘karontā’), không phải ‘kẻ có trí’. Giải quyết cấu trúc đảo thơ khiến ba tính từ giống trung số ít ‘rāgajaṁ/dosajaṁ/mohajaṁ’ dễ bị đọc nhầm bổ nghĩa cho ‘kẻ thiếu trí’ bằng cách đặt rõ ‘Nghiệp’ ở 3.1 và nối ‘Làm ra nghiệp bất thiện ấy,’ ở 3.3, giữ căn chỉnh 1–1 Bilara cùng nhịp 7–7–7–7 (L-03). Chuẩn hóa ‘dukhudrayaṁ’ (quả báo khổ đau) và đổi ‘sanh → sinh’."
+    },
+    {
+      "seg_id": "an4.66:4.1–4.4",
+      "term": "Avijjānivutā posā / Yathā dhammā tathā santā / na tassevanti maññare",
+      "note": "Dịch sát ‘avijjānivutā posā’ và ‘yathā dhammā tathā santā’ (‘Các pháp thế nào, hiện hữu vậy,’) không tự chêm ‘tự tánh’ hậu kỳ hay ‘vốn’. Khắc phục cả lỗi ngôi thứ nhất của HTMC (‘Ta có thể như vậy’) lẫn từ dư ‘lại’ và việc lược ‘tassa’ trong T1 ở ‘na tassevanti maññare’ (sandhi na + tassa + evaṁ + iti + maññare, động từ trung động ngôi 3 số nhiều): sửa thành ‘Họ chẳng nghĩ điều ấy là như thế.”’ (M-01)."
+    },
+    {
+      "seg_id": "an4.67:1.1–1.2, 3.2, 5.1–5.4",
+      "term": "Sāvatthī / Jetavana / Anāthapiṇḍika / Virūpakkha / Erāpatha / Chabyāputta / Kaṇhāgotamaka / kālaṅkato",
+      "note": "Đồng bộ địa danh quen thuộc ‘Xá-vệ’ và ‘Kỳ Viên’ theo Hiến pháp v1.1.0-LOCKED, đồng thời giữ chuẩn dấu phụ Pāli MS cho ‘Anāthapiṇḍika’ và bốn dòng họ vua rắn ‘Virūpakkha’, ‘Erāpatha’ (sửa lỗi dư ‘t’ ở HTMC ‘Eràpattha’), ‘Chabyāputta’, ‘Kaṇhāgotamaka’ (I-01). Thống nhất sắc thái trang nghiêm ‘kālaṅkato’ là ‘mệnh chung’ trong cả 1.2, 1.4, 2.2 và 3.4."
+    },
+    {
+      "seg_id": "an4.67:2.1–2.2, 4.1, 9.1–10.6",
+      "term": "phari / attaguttiyā attarakkhāya attaparittāyā / appamāṇo–pamāṇavantāni / buddho–bhagavato / sohaṁ",
+      "note": "Khôi phục nghĩa ‘phari/phareyya/pharituṁ’ (trải tâm từ) và bộ ba ‘attagutti/attarakkhā/attaparittā’ (phòng hộ/bảo vệ/hộ trì) đối ứng ‘rakkhā/parittā’ tại 10.3. Chỉnh ‘pamāṇavantāni’ → ‘có hạn lượng’ đối xứng ‘vô lượng’ (‘appamāṇo’) ở 9.1–9.3, khớp 17 tiền lệ canonical_tm.json (I-02). Giữ chuẩn ‘buddho’ → ‘Đức Phật’ (9.1) và ‘bhagavato’ → ‘Thế Tôn’ (10.5), khôi phục ‘sohaṁ’ (‘Vậy tôi’), ‘paṭikkamantu’ (‘hãy lui ra’), sửa ‘Ð → Đ’ và giữ cấu trúc kệ 1–1 theo MS."
+    },
+    {
+      "seg_id": "an4.68:1.1–1.4, 2.1–5.2",
+      "term": "Rājagaha / Gijjhakūṭa / acirapakkante devadatte / parābhavāya",
+      "note": "Dùng ‘thành Vương Xá’ theo bảng danh từ riêng đã khóa và bảo toàn dấu phụ Pāli MS ‘Gijjhakūṭa’, ‘Devadatta’ (I-01). Rút gọn lặp nghĩa nhẹ thành ‘rời đi không bao lâu’ khớp 7 tiền lệ canonical_tm.json (L-04). Hiệu đính lỗi từ nguyên nghiêm trọng của HTMC ở ‘parābhavāya’ (tiền tố parā- = suy vong, không phải para = người khác) và khôi phục trọn vẹn vế ‘parābhavāya’ bị HTMC lược ở ví dụ cây tre (3.2)."
+    },
+    {
+      "seg_id": "an4.68:6.1–6.4",
+      "term": "sakkāro kāpurisaṁ hanti / viết hoa đầu dòng kệ",
+      "note": "Viết hoa đồng bộ chữ đầu dòng kệ tại 6.2 (‘Trái...’) và 6.4 (‘Cũng...’) cho nhất quán toàn bộ các bài kệ trong an4_b13 (L-05). Bảo toàn ‘Sự tôn kính giết kẻ tiểu nhân,’ (chỉnh từ ‘người ngu’ của HTMC cho ‘kāpurisaṁ’) khớp nguyên văn SN 17.35 trong canonical_tm.json, đồng thời ghi nhận ‘sakkāra’ được dịch ‘cung kính’ trong hợp từ văn xuôi và ‘tôn kính’ trong câu kệ (I-03)."
+    },
+    {
+      "seg_id": "an4.69:1.3–4.2, 5.1–5.6",
+      "term": "cattāri padhānāni / uppannānaṁ / vīriyaṁ ārabhati ... padahati / vepullāya / desitādiccabandhunā",
+      "note": "Chuẩn hóa bốn tinh cần (thu thúc, đoạn trừ, tu tập, hộ trì), khôi phục ‘uppannānaṁ’ (đã sinh) bị sót ở HTMC 2.2, đủ 5 động từ và 6 danh từ chỉ định cách ở 4.2. Nâng văn phong ở cả 4 đoạn: ‘phát động tinh tấn’ → ‘khởi phát tinh tấn’ (51 tiền lệ TM) và ‘phấn đấu’ → ‘tinh cần’ (echo ‘padhāna’), đồng thời giữ ‘quảng đại’ cho ‘vepullāya’ (70 tiền lệ TM) (L-06). Lược bỏ các phần HTMC tự thêm ngoài MS ở kệ 5.4–5.5 (‘đức Phật’, ‘Với bốn tinh cần này’, ‘nỗ lực’)."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an4.66:3.1, 3.2, 3.3",
+      "update": "Điều chỉnh cú pháp giữ căn chỉnh 1–1 MS và nhịp 7–7–7–7: ‘Nghiệp sinh từ tham, cả từ sân, / Và từ si; những kẻ thiếu trí / Làm ra nghiệp bất thiện ấy,’ (L-03 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.66:4.4",
+      "update": "Sửa ‘Họ chẳng nghĩ rằng lại như thế.”’ → ‘Họ chẳng nghĩ điều ấy là như thế.”’ (bỏ từ dư ‘lại’, khôi phục ‘tassa’) (M-01 MODIFIED)."
+    },
+    {
+      "seg_id": "an4.67:9.4",
+      "update": "Đổi ‘đều có giới hạn.’ → ‘đều có hạn lượng.’ đối xứng ‘vô lượng’ ở 9.1–9.3 (I-02 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.68:1.1",
+      "update": "Rút gọn ‘vừa mới rời đi không bao lâu.’ → ‘rời đi không bao lâu.’ khớp đa số TM (L-04 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.68:6.2, 6.4",
+      "update": "Viết hoa đầu dòng kệ: ‘Trái giết cây tre, trái giết cây lau;’ và ‘Cũng như bào thai giết chết con la cái.”’ (L-05 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.69:1.5, 2.2, 3.2, 4.2",
+      "update": "Đổi ‘phát động tinh tấn’ → ‘khởi phát tinh tấn’ và ‘phấn đấu’ → ‘tinh cần’ ở cả 4 đoạn; giữ nguyên ‘quảng đại’ (70 tiền lệ TM) ở 4.2 (L-06 MODIFIED)."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iti 37 — Kinh Hỷ Lạc (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Iti 37 · Kinh Hỷ Lạc</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti36_Song_Ngu_Pali_Viet.html">&larr; Iti 36</a> · <a class="nav-link" href="iti38_Song_Ngu_Pali_Viet.html">Iti 38 &rarr;</a></div>
+    <h1 class="doc-title">Iti 37 — Kinh Hỷ Lạc</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Somanassasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Phật Thuyết Như Vậy (Itivuttaka) — Chương Hai Pháp (Dukanipāta) — Phẩm Thứ Nhất (Paṭhamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 27 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-iti37:0.1"><div class="vi-line"><span class="seg-id">iti37:0.1</span> Kinh Phật Thuyết Như Vậy 37</div><div class="pali-line">Itivuttaka 37</div></div><div class="seg seg-para" id="seg-iti37:0.2"><div class="vi-line"><span class="seg-id">iti37:0.2</span> Chương Hai Pháp</div><div class="pali-line">Dukanipāta</div></div><div class="seg seg-para" id="seg-iti37:0.3"><div class="vi-line"><span class="seg-id">iti37:0.3</span> Phẩm Thứ Nhất</div><div class="pali-line">Paṭhamavagga</div></div><div class="seg seg-h1" id="seg-iti37:0.4"><div class="vi-line"><span class="seg-id">iti37:0.4</span> Kinh Hoan Hỷ</div><div class="pali-line">Somanassasutta</div><div class="phil-note"><strong>Ngữ văn học (iti37:0.4):</strong> Somanassa (su- + manas: trạng thái tâm an vui, tâm hỷ/hoan hỷ) là cảm thọ vui thuộc về tâm, đối lập với domanassa (ưu) và phân biệt với sukha (lạc — cảm thọ dễ chịu thuộc thân hoặc tổng quát). Trong chính văn iti37:2.1 xuất hiện hợp từ đầy đủ sukhasomanassabahulo (nhiều lạc và hỷ), còn nhan đề Somanassasutta chỉ nêu riêng somanassa nên dịch chuẩn là “Kinh Hoan Hỷ”.</div><div class="diff-note"><strong>Đối chiếu (iti37:0.4):</strong> Đối chiếu HT. Thích Minh Châu: Hỷ Lạc (Somanassa) — Nhan đề gốc chỉ có somanassa (tâm hỷ/hoan hỷ), tách bạch với hợp từ sukhasomanassa (lạc và hỷ) ở chính văn iti37:2.1.</div></div><div class="seg seg-para" id="seg-iti37:1.1"><div class="vi-line"><span class="seg-id">iti37:1.1</span> Điều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, tôi đã nghe như vậy:</div><div class="pali-line">Vuttañhetaṁ bhagavatā vuttamarahatāti me sutaṁ:</div></div><div class="seg seg-para" id="seg-iti37:2.1"><div class="vi-line"><span class="seg-id">iti37:2.1</span> “Này các Tỷ-kheo, vị Tỷ-kheo đầy đủ hai pháp thì ngay trong hiện tại sống với nhiều lạc và hỷ, và vị ấy đã thiết lập nền tảng để diệt tận các lậu hoặc.</div><div class="pali-line">“Dvīhi, bhikkhave, dhammehi samannāgato bhikkhu diṭṭheva dhamme sukhasomanassabahulo viharati, yoni cassa āraddhā hoti āsavānaṁ khayāya.</div><div class="phil-note"><strong>Ngữ văn học (iti37:2.1):</strong> Yoni cassa āraddhā hoti āsavānaṁ khayāya: danh từ yoni (gốc: nguồn cội, căn nguyên, phương pháp hợp lý) đi cùng quá khứ phân từ āraddhā (đã được khởi lập, thiết lập vững chắc) tạo thành thành ngữ chỉ việc đặt nền móng vững vàng để diệt tận các lậu hoặc (āsava), hô ứng trực tiếp về từ nguyên với trạng từ yoniso (như lý, đúng căn nguyên) trong yoniso padhānena ở iti37:2.3.</div><div class="diff-note"><strong>Đối chiếu (iti37:2.1):</strong> Đối chiếu HT. Thích Minh Châu: như lý nỗ lực để diệt tận các lậu hoặc. — Sát nghĩa nguyên bản &#x27;yoni cassa āraddhā hoti āsavānaṁ khayāya&#x27; (nền tảng/căn nguyên đã được khởi lập để diệt tận các lậu hoặc).</div></div><div class="seg seg-para" id="seg-iti37:2.2"><div class="vi-line"><span class="seg-id">iti37:2.2</span> Thế nào là hai?</div><div class="pali-line">Katamehi dvīhi?</div></div><div class="seg seg-para" id="seg-iti37:2.3"><div class="vi-line"><span class="seg-id">iti37:2.3</span> Khởi tâm kinh cảm trước những trường hợp đáng kinh cảm, và khi đã kinh cảm thì tinh cần một cách như lý.</div><div class="pali-line">Saṁvejanīyesu ṭhānesu saṁvejanena, saṁviggassa ca yoniso padhānena.</div><div class="phil-note"><strong>Ngữ văn học (iti37:2.3):</strong> Nhóm từ đồng nguyên saṁvejanīya (đáng khởi tâm kinh cảm), saṁvejana (sự khởi tâm kinh cảm), saṁvigga (đã kinh cảm) và động từ khả năng thức saṁvijjetheva (saṁvijjetha + eva: thật nên khởi tâm kinh cảm) đều xuất phát từ saṁ-√vij (chấn động sâu xa, tỉnh thức khẩn thiết trước sinh-già-bệnh-chết và vô thường). Dịch “kinh cảm” giữ được chiều sâu cảm ngộ nội tâm (tránh sắc thái vui thích thế tục của “hứng khởi” lẫn nghĩa quấy nhiễu bên ngoài của “kinh động”); đồng thời câu kệ 3.4 bảo toàn cấu trúc bất biến phân từ paññāya samavekkhiya (“sau khi dùng trí tuệ quán sát thấu suốt”) phụ thuộc vào saṁvijjetheva.</div><div class="diff-note"><strong>Đối chiếu (iti37:2.3):</strong> Đối chiếu HT. Thích Minh Châu: Với sự hứng khởi đối với những trường hợp đáng phấn khởi, và như lý tinh cần đối với phấn khởi. — Hiệu đính thuật ngữ &#x27;saṁvega / saṁvejanīya / saṁvigga&#x27;: nghĩa là sự kinh cảm / cảm xúc chấn động tâm linh thúc đẩy tinh tấn, khác với &#x27;hứng khởi / phấn khởi&#x27; dễ hiểu theo nghĩa vui thích thế tục.</div></div><div class="seg seg-para" id="seg-iti37:2.4"><div class="vi-line"><span class="seg-id">iti37:2.4</span> Này các Tỷ-kheo, vị Tỷ-kheo đầy đủ hai pháp này thì ngay trong hiện tại sống với nhiều lạc và hỷ, và vị ấy đã thiết lập nền tảng để diệt tận các lậu hoặc.”</div><div class="pali-line">Imehi kho, bhikkhave, dvīhi dhammehi samannāgato bhikkhu diṭṭheva dhamme sukhasomanassabahulo viharati, yoni cassa āraddhā hoti āsavānaṁ khayāyā”ti.</div></div><div class="seg seg-para" id="seg-iti37:2.5"><div class="vi-line"><span class="seg-id">iti37:2.5</span> Thế Tôn đã nói lên ý nghĩa này.</div><div class="pali-line">Etamatthaṁ bhagavā avoca.</div></div><div class="seg seg-para" id="seg-iti37:2.6"><div class="vi-line"><span class="seg-id">iti37:2.6</span> Tại đây, điều này được nói đến như sau:</div><div class="pali-line">Tatthetaṁ iti vuccati:</div></div><div class="seg seg-verse" id="seg-iti37:3.1"><div class="vi-line"><span class="seg-id">iti37:3.1</span> “Trước những trường hợp đáng kinh cảm,</div><div class="pali-line">“Saṁvejanīyaṭṭhānesu,</div></div><div class="seg seg-verse" id="seg-iti37:3.2"><div class="vi-line"><span class="seg-id">iti37:3.2</span> bậc trí thật nên khởi tâm kinh cảm,</div><div class="pali-line">saṁvijjetheva paṇḍito;</div></div><div class="seg seg-verse" id="seg-iti37:3.3"><div class="vi-line"><span class="seg-id">iti37:3.3</span> là vị Tỷ-kheo nhiệt tâm, sáng suốt,</div><div class="pali-line">Ātāpī nipako bhikkhu,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti37:3.4"><div class="vi-line"><span class="seg-id">iti37:3.4</span> sau khi dùng trí tuệ quán sát thấu suốt.</div><div class="pali-line">paññāya samavekkhiya.</div><div class="diff-note"><strong>Đối chiếu (iti37:3.4):</strong> Đối chiếu HT. Thích Minh Châu: Với trí tuệ Bát-nhã, — Không thêm từ phiên âm “Bát-nhã” ngoài Pāli và khôi phục đúng quan hệ bất biến phân từ của samavekkhiya phụ thuộc động từ khả năng thức saṁvijjetheva (“bậc trí thật nên khởi tâm kinh cảm,”) ở iti37:3.2.</div></div><div class="seg seg-verse" id="seg-iti37:4.1"><div class="vi-line"><span class="seg-id">iti37:4.1</span> Sống như vậy, đầy nhiệt tâm,</div><div class="pali-line">Evaṁ vihārī ātāpī,</div></div><div class="seg seg-verse" id="seg-iti37:4.2"><div class="vi-line"><span class="seg-id">iti37:4.2</span> hành xử an tịnh, không trạo cử;</div><div class="pali-line">santavutti anuddhato;</div></div><div class="seg seg-verse" id="seg-iti37:4.3"><div class="vi-line"><span class="seg-id">iti37:4.3</span> chuyên cần tu tập tâm tịnh chỉ,</div><div class="pali-line">Cetosamathamanuyutto,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti37:4.4"><div class="vi-line"><span class="seg-id">iti37:4.4</span> có thể đạt đến sự diệt tận khổ đau.”</div><div class="pali-line">khayaṁ dukkhassa pāpuṇe”ti.</div></div><div class="seg seg-para" id="seg-iti37:5.1"><div class="vi-line"><span class="seg-id">iti37:5.1</span> Ý nghĩa này cũng được Thế Tôn nói đến, tôi đã nghe như vậy.</div><div class="pali-line">Ayampi attho vutto bhagavatā, iti me sutanti.</div></div><div class="seg seg-para" id="seg-iti37:5.2"><div class="vi-line"><span class="seg-id">iti37:5.2</span> Bài thứ mười.</div><div class="pali-line">Dasamaṁ.</div></div><div class="seg seg-para" id="seg-iti37:5.3"><div class="vi-line"><span class="seg-id">iti37:5.3</span> Phẩm thứ nhất.</div><div class="pali-line">Paṭhamo vaggo.</div></div><div class="seg seg-para" id="seg-iti37:6.0"><div class="vi-line"><span class="seg-id">iti37:6.0</span> Kệ tóm tắt phẩm này:</div><div class="pali-line">Tassuddānaṁ</div></div><div class="seg seg-verse" id="seg-iti37:6.1"><div class="vi-line"><span class="seg-id">iti37:6.1</span> Hai bài về Tỷ-kheo, bài Pháp Khiến Hối Hận,</div><div class="pali-line">Dve ca bhikkhū tapanīyā,</div><div class="diff-note"><strong>Đối chiếu (iti37:6.1):</strong> Đối chiếu HT. Thích Minh Châu: (Bản cũ không dịch kệ tóm tắt Uddāna và dòng kết phẩm) — Bổ sung đầy đủ kết phẩm và kệ Uddāna theo Mahāsaṅgīti Bilara, thống nhất viết hoa tên bài kinh, hiệu đính paratthehi = “đời sau” và đồng bộ nhan đề bài 31 và bài 37.</div></div><div class="seg seg-verse" id="seg-iti37:6.2"><div class="vi-line"><span class="seg-id">iti37:6.2</span> bài Pháp Không Khiến Hối Hận, cùng hai bài về đời sau;</div><div class="pali-line">tapanīyā paratthehi;</div></div><div class="seg seg-verse" id="seg-iti37:6.3"><div class="vi-line"><span class="seg-id">iti37:6.3</span> bài Nhiệt Tâm, hai bài Không Lừa Dối,</div><div class="pali-line">Ātāpī nakuhanā dve,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti37:6.4"><div class="vi-line"><span class="seg-id">iti37:6.4</span> cùng với bài Hoan Hỷ là đủ mười bài vậy.</div><div class="pali-line">somanassena te dasāti.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti36_Song_Ngu_Pali_Viet.html">&larr; Iti 36</a> · <a class="nav-link" href="iti38_Song_Ngu_Pali_Viet.html">Iti 38 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>Kinh 37. Phật Thuyết Như Vậy (37) — Somanassasutta</h2><p>- **Mã kinh:** `ITI 37` (*Somanassasutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Phật Thuyết Như Vậy (Itivuttaka)<br>- **Phẩm / Chương:** Chương Hai - Hai Pháp · Phẩm I<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [ITI 37 — *Somanassasutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/04_Kinh_Phat_Thuyet_Nhu_Vay_iti/iti37_Somanassasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/iti37](https://suttacentral.net/iti37)</p><p>---</p><p>Ðiều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, và tôi đã được nghe:</p><p>Ðầy đủ hai pháp, này các Tỷ-kheo, Tỷ-kheo ngay trong hiện tại an trú với nhiều lạc hỷ, như lý nỗ lực để diệt tận các lậu hoặc. Thế nào là hai? Với sự hứng khởi đối với những trường hợp đáng phấn khởi, và như lý tinh cần đối với phấn khởi. Thành tựu hai pháp này, này các Tỷ-kheo, Tỷ-kheo ngay trong hiện tại sống với nhiều lạc hỷ, như lý nỗ lực để diệt tận các lậu hoặc.</p><p>Thế Tôn đã nói lên ý nghĩa này. Ở đây, điều này đã được nói đến.</p><p>&gt; Bậc có trí phấn khởi,<br>&gt; Trường hợp đáng phấn khởi,<br>&gt; Vị Tỷ-kheo nhiệt tình,<br>&gt; Thông minh và cẩn trọng,<br>&gt; Quán xuyến nhìn sự vật,<br>&gt; Với trí tuệ Bát-nhã,<br>&gt; Nhiệt tình trú như vậy,<br>&gt; Sống đời sống an tịnh,<br>&gt; Không bồng bột hăng say,<br>&gt; Chú lực tâm tịnh chỉ,<br>&gt; Có thể đạt chứng được,<br>&gt; Ðoạn diệt các khổ đau.</p><p>Ý nghĩa này được Thế Tôn nói đến và tôi đã được nghe.</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb14-ptnv1.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb14-ptnv1.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,538 @@
+{
+  "batch_id": "mn137_b01",
+  "phase": "phase3_13",
+  "sha256_final": "bfd4a4fcc39dac50a83f5c25e7b2f4d55560a8d6f3e792e2eded831d708903fc",
+  "final_sha256": "bfd4a4fcc39dac50a83f5c25e7b2f4d55560a8d6f3e792e2eded831d708903fc",
+  "gate1_warnings_reviewed": [],
+  "gate1_warning_resolutions": [],
+  "gate1_warnings_resolved": [],
+  "gate1_status_note": "gate1_report.json ghi nhận passed=True, hard_error_count=0, warning_count=0 (0 cảnh báo Gate 1 cần phân xử).",
+  "summary": {
+    "total_findings": 21,
+    "high_findings": 0,
+    "medium_findings": 3,
+    "low_findings": 18,
+    "accepted": 15,
+    "modified": 4,
+    "rejected": 2,
+    "t2_extra_refinements": 0,
+    "gate1_warnings_reviewed": 0,
+    "gate1_warnings_resolved": 0,
+    "philological_notes_count": 10,
+    "segments_total": 115,
+    "segments_modified": 17,
+    "final_sha256": "bfd4a4fcc39dac50a83f5c25e7b2f4d55560a8d6f3e792e2eded831d708903fc",
+    "final_sha256_short12": "bfd4a4fcc39d",
+    "modified_segment_ids": [
+      "mn137:1.6",
+      "mn137:2.3",
+      "mn137:2.4",
+      "mn137:3.1",
+      "mn137:5.3",
+      "mn137:8.1",
+      "mn137:8.3",
+      "mn137:8.8",
+      "mn137:8.9",
+      "mn137:11.2",
+      "mn137:11.8",
+      "mn137:13.3",
+      "mn137:13.10",
+      "mn137:14.2",
+      "mn137:14.9",
+      "mn137:15.2",
+      "mn137:15.9"
+    ],
+    "mandatory_tm_sync_segments": [
+      "mn137:1.6",
+      "mn137:2.3",
+      "mn137:2.4"
+    ],
+    "quote_balance": {
+      "double_curly": "5/4",
+      "single_curly": "25/25",
+      "parens": "1/1",
+      "dq_diff": 1,
+      "dq_min_depth": 0,
+      "dq_max_depth": 1,
+      "dq_end_depth": 1,
+      "sq_diff": 0,
+      "sq_min_depth": 0,
+      "sq_max_depth": 1,
+      "sq_end_depth": 0,
+      "paren_diff": 0,
+      "paren_min_depth": 0,
+      "paren_max_depth": 1,
+      "paren_end_depth": 0,
+      "straight_quotes": 0,
+      "guillemets": 0,
+      "nesting_errors": 0,
+      "em_dash_vi": 17,
+      "em_dash_pali": 18,
+      "pe_pali": 3,
+      "pe_vi": 0
+    }
+  },
+  "adjudications": [
+    {
+      "id": "ADJ-01",
+      "finding_id": "R1-01",
+      "seg_id": "mn137:1.2",
+      "affected_segs": [
+        "mn137:1.2"
+      ],
+      "source": "R1",
+      "severity": "L",
+      "category": "proper_noun",
+      "pali_evidence": "ekaṁ samayaṁ bhagavā sāvatthiyaṁ viharati jetavane anāthapiṇḍikassa ārāme.",
+      "issue": "Nhân danh 'Anāthapiṇḍika' chưa có mặt trong cả hai nhánh (familiar_vietnamese_canonical và pali_diacritic_preserved) của bảng proper_noun_canonical_map (00_TU_DIEN_THUAT_NGU_CHUAN.json v1.1.0-LOCKED). Giữ Pāli đủ dấu phụ là đúng quy tắc dự phòng (2), nhưng đứng liền sau hai tên Việt hóa quen thuộc 'Xá-vệ' (Sāvatthī) và 'Kỳ Viên' (Jetavana) tạo độ lệch phong cách nhẹ.",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên ‘Anāthapiṇḍika’ để đồng bộ 100% với bộ nhớ dịch thuật (tm_matches.json) và toàn bộ tiền lệ liền kề trong Trung Bộ (mn130:1.2, mn131:1.2, mn132:1.2, mn134:1.2 đều dùng nguyên văn “khu vườn của ông Anāthapiṇḍika.”). Tên này chưa khóa trong nhánh Việt hóa của Hiến pháp v1.1.0-LOCKED nên áp dụng quy tắc dự phòng (2) giữ chính tả Pāli đủ dấu phụ; kiến nghị bổ sung vào pali_diacritic_preserved ở lần nâng cấp Hiến pháp tới.",
+      "before": "Một thời, Thế Tôn trú tại Xá-vệ, ở Kỳ Viên, khu vườn của ông Anāthapiṇḍika.",
+      "after": "Một thời, Thế Tôn trú tại Xá-vệ, ở Kỳ Viên, khu vườn của ông Anāthapiṇḍika."
+    },
+    {
+      "id": "ADJ-02",
+      "finding_id": "R1-02",
+      "seg_id": "mn137:1.6",
+      "affected_segs": [
+        "mn137:1.6"
+      ],
+      "source": "R1",
+      "severity": "L",
+      "category": "lexical_fidelity",
+      "pali_evidence": "Bhagavā etadavoca:",
+      "issue": "'Bhagavā etadavoca:' được dịch là 'Thế Tôn thuyết giảng như sau:', hơi nặng so với động từ dẫn thoại bình thường 'avoca' (nói/dạy) và làm mất phân biệt sắc thái với 'desessāmi' ('sẽ thuyết giảng') ở mn137:2.1.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận sửa ‘Bhagavā etadavoca:’ thành ‘Thế Tôn nói như sau:’ nhằm bám sát động từ dẫn thoại bình thường avoca (không nâng sắc thái thành ‘thuyết giảng’), giữ tách biệt rõ với động từ tương lai desessāmi (‘sẽ thuyết giảng’) tại mn137:2.1, đồng thời đồng bộ với tiền lệ công thức mở đầu ở mn130:1.6 và mn131:1.6.",
+      "before": "Thế Tôn thuyết giảng như sau:",
+      "after": "Thế Tôn nói như sau:"
+    },
+    {
+      "id": "ADJ-03",
+      "finding_id": "R1-03",
+      "seg_id": "mn137:2.1",
+      "affected_segs": [
+        "mn137:2.1"
+      ],
+      "source": "R1",
+      "severity": "L",
+      "category": "register",
+      "pali_evidence": "“saḷāyatanavibhaṅgaṁ vo, bhikkhave, desessāmi.",
+      "issue": "Đại từ 'vo' được dịch là 'cho các ông' ('Ta sẽ thuyết giảng cho các ông sự phân biệt sáu xứ.'). Tuy đúng nghĩa và quen dùng trong một số bản dịch cũ, giọng 'các ông' nghe hơi cứng so với xưng hô trang nghiêm 'Ta' / 'này các Tỷ-kheo'.",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên ‘cho các ông’ cho đại từ tặng cách vo (nhiều vị Tỷ-kheo) nhằm bảo toàn nhất quán xuyên Trung Bộ theo tiền lệ đã khóa ở mn131:2.1 và mn131:11.1 (“Này các Tỷ-kheo, Ta sẽ thuyết giảng cho các ông...”), kế thừa đúng sắc thái trang nghiêm của văn phong Nikāya tiếng Việt.",
+      "before": "“Này các Tỷ-kheo, Ta sẽ thuyết giảng cho các ông sự phân biệt sáu xứ.",
+      "after": "“Này các Tỷ-kheo, Ta sẽ thuyết giảng cho các ông sự phân biệt sáu xứ."
+    },
+    {
+      "id": "ADJ-04",
+      "finding_id": "R1-04",
+      "seg_id": "mn137:2.3",
+      "affected_segs": [
+        "mn137:2.3"
+      ],
+      "source": "R1",
+      "severity": "L",
+      "category": "consistency",
+      "pali_evidence": "“Evaṁ, bhante”ti kho te bhikkhū bhagavato paccassosuṁ.",
+      "issue": "Cụm 'te bhikkhū' được dịch là 'các Tỷ-kheo ấy' ở mn137:1.5, nhưng ở mn137:2.3 lại thêm chữ 'vị' thành 'các vị Tỷ-kheo ấy'.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận lược chữ ‘vị’ thừa để thống nhất nguyên cụm ‘các Tỷ-kheo ấy’ cho cùng cấu trúc ‘te bhikkhū bhagavato paccassosuṁ’ giữa mn137:1.5 (khớp tm_matches.json) và mn137:2.3.",
+      "before": "“Thưa vâng, bạch Thế Tôn,” các vị Tỷ-kheo ấy vâng đáp Thế Tôn.",
+      "after": "“Thưa vâng, bạch Thế Tôn,” các Tỷ-kheo ấy vâng đáp Thế Tôn."
+    },
+    {
+      "id": "ADJ-05",
+      "finding_id": "R1-05",
+      "seg_id": "mn137:2.4",
+      "affected_segs": [
+        "mn137:2.4"
+      ],
+      "source": "R1",
+      "severity": "L",
+      "category": "lexical_fidelity",
+      "pali_evidence": "Bhagavā etadavoca:",
+      "issue": "Cùng nhận xét như mn137:1.6: 'etadavoca' được dịch 'thuyết giảng như sau', hơi nâng cấp động từ dẫn thoại bình thường.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận đồng bộ với phán quyết tại mn137:1.6 và tiền lệ mn131:2.4: sửa ‘Bhagavā etadavoca:’ thành ‘Thế Tôn nói như sau:’.",
+      "before": "Thế Tôn thuyết giảng như sau:",
+      "after": "Thế Tôn nói như sau:"
+    },
+    {
+      "id": "ADJ-06",
+      "finding_id": "R1-06",
+      "seg_id": "mn137:3.1",
+      "affected_segs": [
+        "mn137:3.1"
+      ],
+      "source": "R1",
+      "severity": "M",
+      "category": "terminology",
+      "pali_evidence": "“‘Cha ajjhattikāni āyatanāni veditabbāni, cha bāhirāni āyatanāni veditabbāni, cha viññāṇakāyā veditabbā, cha phassakāyā veditabbā, aṭṭhārasa manopavicārā veditabbā, chattiṁsa sattapadā veditabbā, tatra idaṁ nissāya idaṁ pajahatha, tayo satipaṭṭhānā yadariyo sevati yadariyo sevamāno satthā gaṇamanusāsitumarahati, so vuccati yoggācariyānaṁ anuttaro purisadammasārathī’ti—",
+      "issue": "'aṭṭhārasa manopavicārā' được dịch là 'mười tám ý hành'. Trong thuật ngữ Phật học tiếng Việt, 'ý hành' gắn với 'manosaṅkhāra' (bộ ba thân hành, khẩu hành, ý hành), còn 'manopavicāra' (mano + upavicāra, căn upa-vi-√car) chỉ sự rong ruổi/du hành/suy xét của ý trên sáu trần. Ngoài ra, cách dịch 'ý hành' không khớp nội bộ với 'ý du hành theo' cho 'upavicarati' ở mn137:8.3 và mn137:8.8, làm mất tiền tố 'upa-'.",
+      "decision": "MODIFIED",
+      "rationale": "Xử lý triệt để lỗi thuật ngữ mức M: thay vì phương án rút gọn ‘ý cận hành’ / ‘ý du hành’ mà R1 đề xuất, T2 chốt dạng danh ngữ đầy đủ ‘mười tám sự du hành của ý’ cho ‘aṭṭhārasa manopavicārā’ (mano + upavicāra, căn upa-vi-√car). Cách dịch này tách biệt dứt điểm khỏi ‘ý hành’ (manosaṅkhāra), nối liền trực tiếp với động từ ‘ý du hành theo’ (upavicarati) tại mn137:8.3/8.8, và khớp chuẩn quy tắc kiểm tra số học của audit_gate.py.",
+      "before": "“‘Sáu nội xứ cần phải biết; sáu ngoại xứ cần phải biết; sáu thức thân cần phải biết; sáu xúc thân cần phải biết; mười tám ý hành cần phải biết; ba mươi sáu chỗ đứng của chúng sinh cần phải biết; trong đó, nương tựa cái này, hãy từ bỏ cái kia; ba niệm xứ mà bậc Thánh thực hành, nhờ thực hành ba niệm xứ ấy mà bậc Thánh là vị Đạo sư xứng đáng giáo huấn hội chúng; vị ấy được gọi là bậc Vô thượng Điều ngự những người đáng được điều phục trong các bậc huấn luyện sư’—",
+      "after": "“‘Sáu nội xứ cần phải biết; sáu ngoại xứ cần phải biết; sáu thức thân cần phải biết; sáu xúc thân cần phải biết; mười tám sự du hành của ý cần phải biết; ba mươi sáu chỗ đứng của chúng sinh cần phải biết; trong đó, nương tựa cái này, hãy từ bỏ cái kia; ba niệm xứ mà bậc Thánh thực hành, khi thực hành ba niệm xứ ấy, bậc Thánh, vị Đạo sư, xứng đáng giáo huấn hội chúng; trong các bậc huấn luyện sư, vị ấy được gọi là bậc Vô thượng điều ngự những người cần được điều phục’—"
+    },
+    {
+      "id": "ADJ-07",
+      "finding_id": "R1-07",
+      "seg_id": "mn137:3.1",
+      "affected_segs": [
+        "mn137:3.1"
+      ],
+      "source": "R1",
+      "severity": "L",
+      "category": "syntax",
+      "pali_evidence": "“‘Cha ajjhattikāni āyatanāni veditabbāni, cha bāhirāni āyatanāni veditabbāni, cha viññāṇakāyā veditabbā, cha phassakāyā veditabbā, aṭṭhārasa manopavicārā veditabbā, chattiṁsa sattapadā veditabbā, tatra idaṁ nissāya idaṁ pajahatha, tayo satipaṭṭhānā yadariyo sevati yadariyo sevamāno satthā gaṇamanusāsitumarahati, so vuccati yoggācariyānaṁ anuttaro purisadammasārathī’ti—",
+      "issue": "Mệnh đề 'yadariyo sevamāno satthā gaṇamanusāsitumarahati' dịch là 'nhờ thực hành ba niệm xứ ấy mà bậc Thánh là vị Đạo sư xứng đáng giáo huấn hội chúng'. Cách nối 'nhờ… mà bậc Thánh là vị Đạo sư…' hơi thiên về quan hệ nhân quả (dễ hiểu nhầm thành nhờ thực hành nên trở thành Đạo sư) hơn nghĩa phân từ hiện tại 'sevamāno' và đồng vị 'ariyo… satthā'.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hiệu đính cú pháp theo phân từ hiện tại ‘sevamāno’ và quan hệ đồng vị ‘ariyo… satthā’: đổi ‘nhờ thực hành ba niệm xứ ấy mà bậc Thánh là vị Đạo sư…’ thành ‘khi thực hành ba niệm xứ ấy, bậc Thánh, vị Đạo sư, xứng đáng giáo huấn hội chúng;’, loại bỏ sắc thái nhân quả dễ gây hiểu nhầm và không thêm dấu gạch ngang dài.",
+      "before": "“‘Sáu nội xứ cần phải biết; sáu ngoại xứ cần phải biết; sáu thức thân cần phải biết; sáu xúc thân cần phải biết; mười tám ý hành cần phải biết; ba mươi sáu chỗ đứng của chúng sinh cần phải biết; trong đó, nương tựa cái này, hãy từ bỏ cái kia; ba niệm xứ mà bậc Thánh thực hành, nhờ thực hành ba niệm xứ ấy mà bậc Thánh là vị Đạo sư xứng đáng giáo huấn hội chúng; vị ấy được gọi là bậc Vô thượng Điều ngự những người đáng được điều phục trong các bậc huấn luyện sư’—",
+      "after": "“‘Sáu nội xứ cần phải biết; sáu ngoại xứ cần phải biết; sáu thức thân cần phải biết; sáu xúc thân cần phải biết; mười tám sự du hành của ý cần phải biết; ba mươi sáu chỗ đứng của chúng sinh cần phải biết; trong đó, nương tựa cái này, hãy từ bỏ cái kia; ba niệm xứ mà bậc Thánh thực hành, khi thực hành ba niệm xứ ấy, bậc Thánh, vị Đạo sư, xứng đáng giáo huấn hội chúng; trong các bậc huấn luyện sư, vị ấy được gọi là bậc Vô thượng điều ngự những người cần được điều phục’—"
+    },
+    {
+      "id": "ADJ-08",
+      "finding_id": "R1-08",
+      "seg_id": "mn137:3.1",
+      "affected_segs": [
+        "mn137:3.1"
+      ],
+      "source": "R1",
+      "severity": "L",
+      "category": "syntax",
+      "pali_evidence": "“‘Cha ajjhattikāni āyatanāni veditabbāni, cha bāhirāni āyatanāni veditabbāni, cha viññāṇakāyā veditabbā, cha phassakāyā veditabbā, aṭṭhārasa manopavicārā veditabbā, chattiṁsa sattapadā veditabbā, tatra idaṁ nissāya idaṁ pajahatha, tayo satipaṭṭhānā yadariyo sevati yadariyo sevamāno satthā gaṇamanusāsitumarahati, so vuccati yoggācariyānaṁ anuttaro purisadammasārathī’ti—",
+      "issue": "Trong 'so vuccati yoggācariyānaṁ anuttaro purisadammasārathī', cụm 'trong các bậc huấn luyện sư' đặt ở cuối câu dễ gắn nhầm vào 'những người đáng được điều phục' thay vì bổ nghĩa cho 'anuttaro' (vô thượng). Thêm nữa, phân từ khả năng bị động 'purisadamma' sát nghĩa hơn là 'cần được điều phục' thay vì 'đáng được điều phục'.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận đảo cụm sở hữu cách bộ phận ‘yoggācariyānaṁ’ (‘trong các bậc huấn luyện sư,’) lên trước để bổ nghĩa trực tiếp cho cấp so sánh nhất ‘anuttaro’ (‘bậc Vô thượng’), đồng thời chuẩn hóa phân từ khả năng bị động ‘purisadamma’ thành ‘những người cần được điều phục’ (sát nghĩa khả năng huấn luyện hơn ‘đáng được điều phục’).",
+      "before": "“‘Sáu nội xứ cần phải biết; sáu ngoại xứ cần phải biết; sáu thức thân cần phải biết; sáu xúc thân cần phải biết; mười tám ý hành cần phải biết; ba mươi sáu chỗ đứng của chúng sinh cần phải biết; trong đó, nương tựa cái này, hãy từ bỏ cái kia; ba niệm xứ mà bậc Thánh thực hành, nhờ thực hành ba niệm xứ ấy mà bậc Thánh là vị Đạo sư xứng đáng giáo huấn hội chúng; vị ấy được gọi là bậc Vô thượng Điều ngự những người đáng được điều phục trong các bậc huấn luyện sư’—",
+      "after": "“‘Sáu nội xứ cần phải biết; sáu ngoại xứ cần phải biết; sáu thức thân cần phải biết; sáu xúc thân cần phải biết; mười tám sự du hành của ý cần phải biết; ba mươi sáu chỗ đứng của chúng sinh cần phải biết; trong đó, nương tựa cái này, hãy từ bỏ cái kia; ba niệm xứ mà bậc Thánh thực hành, khi thực hành ba niệm xứ ấy, bậc Thánh, vị Đạo sư, xứng đáng giáo huấn hội chúng; trong các bậc huấn luyện sư, vị ấy được gọi là bậc Vô thượng điều ngự những người cần được điều phục’—"
+    },
+    {
+      "id": "ADJ-09",
+      "finding_id": "R1-09",
+      "seg_id": "mn137:5.3",
+      "affected_segs": [
+        "mn137:5.3"
+      ],
+      "source": "R1",
+      "severity": "L",
+      "category": "terminology",
+      "pali_evidence": "‘Rūpāyatanaṁ saddāyatanaṁ gandhāyatanaṁ rasāyatanaṁ phoṭṭhabbāyatanaṁ dhammāyatanaṁ—",
+      "issue": "'phoṭṭhabbāyatanaṁ' được dịch là 'xúc xứ'. Cách dịch này đúng truyền thống lục ngoại trần nhưng trùng âm tuyệt đối với mục khóa cứng 'phassāyatana' = 'xúc xứ' trong từ điển v1.1.0-LOCKED (cửa ngõ của sự tiếp xúc), đồng thời lệch nhẹ với 'xúc trần' dùng cho 'phoṭṭhabba' tại mn137:8.7, 10.7, 11.7, 12.7, 13.8, 14.8, 15.8.",
+      "decision": "MODIFIED",
+      "rationale": "Khác với ưu tiên giữ ‘xúc xứ’ kèm chú giải của R1, T2 chủ động chọn phương án tách biệt tuyệt đối ‘xúc trần xứ’ cho ‘phoṭṭhabbāyatanaṁ’ nhằm tránh trùng âm với thuật ngữ khóa cứng ‘phassāyatana’ = ‘xúc xứ’ (Hiến pháp v1.1.0-LOCKED, strict_audit=true), đồng thời thống nhất 100% với ‘xúc trần’ (phoṭṭhabba) tại 7 đoạn còn lại (8.7, 10.7, 11.7, 12.7, 13.8, 14.8, 15.8).",
+      "before": "‘Sắc xứ, thanh xứ, hương xứ, vị xứ, xúc xứ, pháp xứ—",
+      "after": "‘Sắc xứ, thanh xứ, hương xứ, vị xứ, xúc trần xứ, pháp xứ—"
+    },
+    {
+      "id": "ADJ-10",
+      "finding_id": "R1-10",
+      "seg_id": "mn137:8.1",
+      "affected_segs": [
+        "mn137:8.1"
+      ],
+      "source": "R1",
+      "severity": "M",
+      "category": "terminology",
+      "pali_evidence": "‘Aṭṭhārasa manopavicārā veditabbā’ti—",
+      "issue": "Cùng lỗi thuật ngữ và bất nhất nội bộ như mn137:3.1: 'Aṭṭhārasa manopavicārā' dịch là 'Mười tám ý hành', dễ lẫn với 'manosaṅkhāra' (ý hành) và đứt liên kết với 'du hành theo' ở mn137:8.3, 8.8.",
+      "decision": "MODIFIED",
+      "rationale": "Xử lý triệt để lỗi thuật ngữ mức M, đồng bộ với mn137:3.1: đổi ‘Mười tám ý hành cần phải biết’ thành ‘Mười tám sự du hành của ý cần phải biết’ cho ‘Aṭṭhārasa manopavicārā veditabbā’, tránh lẫn với ‘manosaṅkhāra’ và khớp quy tắc số học audit_gate.py.",
+      "before": "‘Mười tám ý hành cần phải biết’—",
+      "after": "‘Mười tám sự du hành của ý cần phải biết’—"
+    },
+    {
+      "id": "ADJ-11",
+      "finding_id": "R1-11",
+      "seg_id": "mn137:8.3",
+      "affected_segs": [
+        "mn137:8.3"
+      ],
+      "source": "R1",
+      "severity": "L",
+      "category": "terminology",
+      "pali_evidence": "‘Cakkhunā rūpaṁ disvā somanassaṭṭhānīyaṁ rūpaṁ upavicarati, domanassaṭṭhānīyaṁ rūpaṁ upavicarati, upekkhāṭṭhānīyaṁ rūpaṁ upavicarati.",
+      "issue": "Các tính từ 'somanassaṭṭhānīyaṁ / domanassaṭṭhānīyaṁ / upekkhāṭṭhānīyaṁ' dịch là 'trú xứ của hỷ / ưu / xả'. Trong tiếng Việt hiện đại, 'trú xứ' thường gợi nơi cư trú vật lý, còn hậu tố '-ṭṭhānīya' ở đây chỉ đối tượng làm cơ sở, nền tảng phát sinh hỷ/ưu/xả.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận đổi hậu tố ‘-ṭṭhānīya’ trong ‘somanassaṭṭhānīyaṁ / domanassaṭṭhānīyaṁ / upekkhāṭṭhānīyaṁ’ từ ‘trú xứ của’ (dễ gợi nơi cư trú vật lý) sang ‘cơ sở của’, bám sát nghĩa nền tảng phát sinh cảm thọ và rõ ràng hơn trong tiếng Việt hiện đại.",
+      "before": "‘Khi mắt thấy sắc, ý du hành theo sắc là trú xứ của hỷ, du hành theo sắc là trú xứ của ưu, du hành theo sắc là trú xứ của xả.",
+      "after": "‘Khi mắt thấy sắc, ý du hành theo sắc là cơ sở của hỷ, du hành theo sắc là cơ sở của ưu, du hành theo sắc là cơ sở của xả."
+    },
+    {
+      "id": "ADJ-12",
+      "finding_id": "R1-12",
+      "seg_id": "mn137:8.8",
+      "affected_segs": [
+        "mn137:8.8"
+      ],
+      "source": "R1",
+      "severity": "L",
+      "category": "terminology",
+      "pali_evidence": "manasā dhammaṁ viññāya somanassaṭṭhānīyaṁ dhammaṁ upavicarati, domanassaṭṭhānīyaṁ dhammaṁ upavicarati, upekkhāṭṭhānīyaṁ dhammaṁ upavicarati.",
+      "issue": "Cùng nhận xét như mn137:8.3 đối với cụm 'trú xứ của hỷ / ưu / xả' khi ý nhận thức pháp.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận đồng bộ với phán quyết tại mn137:8.3: đổi ‘trú xứ của hỷ/ưu/xả’ thành ‘cơ sở của hỷ/ưu/xả’ cho phân đoạn ý nhận thức pháp.",
+      "before": "khi ý nhận thức pháp, ý du hành theo pháp là trú xứ của hỷ, du hành theo pháp là trú xứ của ưu, du hành theo pháp là trú xứ của xả.",
+      "after": "khi ý nhận thức pháp, ý du hành theo pháp là cơ sở của hỷ, du hành theo pháp là cơ sở của ưu, du hành theo pháp là cơ sở của xả."
+    },
+    {
+      "id": "ADJ-13",
+      "finding_id": "R1-13",
+      "seg_id": "mn137:8.9",
+      "affected_segs": [
+        "mn137:8.9"
+      ],
+      "source": "R1",
+      "severity": "M",
+      "category": "terminology",
+      "pali_evidence": "Iti cha somanassūpavicārā, cha domanassūpavicārā, cha upekkhūpavicārā, aṭṭhārasa manopavicārā veditabbā’ti—",
+      "issue": "Cùng lỗi thuật ngữ như mn137:3.1 và mn137:8.1: 'cha somanassūpavicārā, cha domanassūpavicārā, cha upekkhūpavicārā, aṭṭhārasa manopavicārā' đều dịch thành 'ý hành (về hỷ/ưu/xả)', làm mất thành tố 'upavicāra' vốn đã được dịch là 'du hành theo' ngay tại mn137:8.3 và 8.8, đồng thời trùng với 'ý hành' (manosaṅkhāra).",
+      "decision": "MODIFIED",
+      "rationale": "Xử lý triệt để lỗi thuật ngữ mức M, đồng bộ với mn137:3.1 và mn137:8.1: đổi ‘sáu ý hành về hỷ/ưu/xả; mười tám ý hành’ thành ‘sáu sự du hành của ý về hỷ, sáu sự du hành của ý về ưu, sáu sự du hành của ý về xả; mười tám sự du hành của ý cần phải biết’, bảo toàn thành tố ‘upavicāra’ (sự du hành của ý), tránh nhầm với bộ ba ‘saṅkhāra’ (thân hành, khẩu hành, ý hành), rõ phép cộng 6+6+6=18 và khớp audit_gate.py.",
+      "before": "Như vậy, có sáu ý hành về hỷ, sáu ý hành về ưu, sáu ý hành về xả; mười tám ý hành cần phải biết’—",
+      "after": "Như vậy, có sáu sự du hành của ý về hỷ, sáu sự du hành của ý về ưu, sáu sự du hành của ý về xả; mười tám sự du hành của ý cần phải biết’—"
+    },
+    {
+      "id": "ADJ-14",
+      "finding_id": "R1-14",
+      "seg_id": "mn137:11.2",
+      "affected_segs": [
+        "mn137:11.2"
+      ],
+      "source": "R1",
+      "severity": "L",
+      "category": "consistency",
+      "pali_evidence": "Rūpānaṁ tveva aniccataṁ viditvā vipariṇāmavirāganirodhaṁ, ‘pubbe ceva rūpā etarahi ca sabbe te rūpā aniccā dukkhā vipariṇāmadhammā’ti evametaṁ yathābhūtaṁ sammappaññāya passato uppajjati somanassaṁ.",
+      "issue": "Phân từ hiện tại sở hữu cách 'passato' ('nơi người thấy') bị lược chủ thể trong câu '…như thật thấy điều ấy với chánh trí tuệ rằng: ‘…’, có hỷ sinh khởi.', kém đối xứng với cách dịch đầy đủ 'nơi người nhìn nhận…, hoặc nơi người nhớ lại…' cho 'samanupassato… samanussarato' ở mn137:10.2 và 12.8.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận khôi phục chủ thể ‘nơi người’ cho phân từ sở hữu cách ‘passato’ (gắn với động từ ‘uppajjati somanassaṁ’), đặt ngay sau ‘Đối với các sắc,’ để đối xứng chặt chẽ với cấu trúc 10.2 và 12.8 (‘có hỷ/ưu sinh khởi nơi người…’), tránh mệnh đề ‘, có hỷ sinh khởi’ rơi lửng sau trích dẫn dài.",
+      "before": "Đối với các sắc, khi hiểu biết tính vô thường, sự biến hoại, ly tham và đoạn diệt của chúng, và như thật thấy điều ấy với chánh trí tuệ rằng: ‘Cả các sắc thuở trước lẫn các sắc hiện tại, tất cả các sắc ấy đều vô thường, khổ, chịu sự biến hoại’, có hỷ sinh khởi.",
+      "after": "Đối với các sắc, có hỷ sinh khởi nơi người hiểu biết tính vô thường, sự biến hoại, ly tham và đoạn diệt của chúng, và như thật thấy điều ấy với chánh trí tuệ rằng: ‘Cả các sắc thuở trước lẫn các sắc hiện tại, tất cả các sắc ấy đều vô thường, khổ, chịu sự biến hoại’."
+    },
+    {
+      "id": "ADJ-15",
+      "finding_id": "R1-15",
+      "seg_id": "mn137:11.8",
+      "affected_segs": [
+        "mn137:11.8"
+      ],
+      "source": "R1",
+      "severity": "L",
+      "category": "consistency",
+      "pali_evidence": "dhammānaṁ tveva aniccataṁ viditvā vipariṇāmavirāganirodhaṁ, ‘pubbe ceva dhammā etarahi ca sabbe te dhammā aniccā dukkhā vipariṇāmadhammā’ti evametaṁ yathābhūtaṁ sammappaññāya passato uppajjati somanassaṁ.",
+      "issue": "Cùng nhận xét như mn137:11.2: lược chủ thể 'nơi người' của phân từ 'passato' đối với các pháp.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận đồng bộ với phán quyết tại mn137:11.2 cho phân đoạn ‘dhammānaṁ’, giữ chữ thường ‘đối với các pháp,’ theo mạch câu lược tỉnh nối tiếp từ mn137:11.4–11.8 trong nguyên bản Pāli.",
+      "before": "đối với các pháp, khi hiểu biết tính vô thường, sự biến hoại, ly tham và đoạn diệt của chúng, và như thật thấy điều ấy với chánh trí tuệ rằng: ‘Cả các pháp thuở trước lẫn các pháp hiện tại, tất cả các pháp ấy đều vô thường, khổ, chịu sự biến hoại’, có hỷ sinh khởi.",
+      "after": "đối với các pháp, có hỷ sinh khởi nơi người hiểu biết tính vô thường, sự biến hoại, ly tham và đoạn diệt của chúng, và như thật thấy điều ấy với chánh trí tuệ rằng: ‘Cả các pháp thuở trước lẫn các pháp hiện tại, tất cả các pháp ấy đều vô thường, khổ, chịu sự biến hoại’."
+    },
+    {
+      "id": "ADJ-16",
+      "finding_id": "R1-16",
+      "seg_id": "mn137:13.3",
+      "affected_segs": [
+        "mn137:13.3"
+      ],
+      "source": "R1",
+      "severity": "L",
+      "category": "style_syntax",
+      "pali_evidence": "‘kudāssu nāmāhaṁ tadāyatanaṁ upasampajja viharissāmi yadariyā etarahi āyatanaṁ upasampajja viharantī’ti iti anuttaresu vimokkhesu pihaṁ upaṭṭhāpayato uppajjati pihapaccayā domanassaṁ.",
+      "issue": "Câu 'Như vậy, do khởi lên niềm ao ước đối với các giải thoát vô thượng, có ưu sinh khởi do duyên niềm ao ước ấy.' lặp chữ 'do' sát nhau và chuyển phân từ sở hữu cách 'upaṭṭhāpayato' ('nơi vị đang khởi lên…') thành mệnh đề nguyên nhân.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận khử lỗi lặp từ ‘do’ sát nhau và trả phân từ sở hữu cách ‘upaṭṭhāpayato’ về đúng ngữ pháp: ‘Như vậy, nơi vị khởi lên niềm ao ước đối với các giải thoát vô thượng, có ưu sinh khởi do duyên niềm ao ước ấy.’",
+      "before": "‘Ôi, đến khi nào ta mới chứng đạt và an trú trong xứ ấy, xứ mà các bậc Thánh hiện nay đang chứng đạt và an trú?’ Như vậy, do khởi lên niềm ao ước đối với các giải thoát vô thượng, có ưu sinh khởi do duyên niềm ao ước ấy.",
+      "after": "‘Ôi, đến khi nào ta mới chứng đạt và an trú trong xứ ấy, xứ mà các bậc Thánh hiện nay đang chứng đạt và an trú?’ Như vậy, nơi vị khởi lên niềm ao ước đối với các giải thoát vô thượng, có ưu sinh khởi do duyên niềm ao ước ấy."
+    },
+    {
+      "id": "ADJ-17",
+      "finding_id": "R1-17",
+      "seg_id": "mn137:13.10",
+      "affected_segs": [
+        "mn137:13.10"
+      ],
+      "source": "R1",
+      "severity": "L",
+      "category": "style_syntax",
+      "pali_evidence": "‘kudāssu nāmāhaṁ tadāyatanaṁ upasampajja viharissāmi yadariyā etarahi āyatanaṁ upasampajja viharantī’ti iti anuttaresu vimokkhesu pihaṁ upaṭṭhāpayato uppajjati pihapaccayā domanassaṁ.",
+      "issue": "Cùng nhận xét lặp 'do' và chuyển đổi phân từ 'upaṭṭhāpayato' như mn137:13.3.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận đồng bộ với phán quyết tại mn137:13.3 cho phân đoạn ‘dhammānaṁ’ tại mn137:13.10.",
+      "before": "‘Ôi, đến khi nào ta mới chứng đạt và an trú trong xứ ấy, xứ mà các bậc Thánh hiện nay đang chứng đạt và an trú?’ Như vậy, do khởi lên niềm ao ước đối với các giải thoát vô thượng, có ưu sinh khởi do duyên niềm ao ước ấy.",
+      "after": "‘Ôi, đến khi nào ta mới chứng đạt và an trú trong xứ ấy, xứ mà các bậc Thánh hiện nay đang chứng đạt và an trú?’ Như vậy, nơi vị khởi lên niềm ao ước đối với các giải thoát vô thượng, có ưu sinh khởi do duyên niềm ao ước ấy."
+    },
+    {
+      "id": "ADJ-18",
+      "finding_id": "R1-18",
+      "seg_id": "mn137:14.2",
+      "affected_segs": [
+        "mn137:14.2"
+      ],
+      "source": "R1",
+      "severity": "L",
+      "category": "syntax",
+      "pali_evidence": "Cakkhunā rūpaṁ disvā uppajjati upekkhā bālassa mūḷhassa puthujjanassa anodhijinassa avipākajinassa anādīnavadassāvino assutavato puthujjanassa.",
+      "issue": "Bản dịch bảo toàn đúng cả hai lần 'puthujjanassa', nhưng lặp giới từ 'nơi' lần thứ hai trước 'kẻ phàm phu vô văn' ('nơi kẻ phàm phu ngu si, mê mờ, …, nơi kẻ phàm phu vô văn') khiến đọc thoáng dễ tưởng chỉ hai đối tượng khác nhau thay vì hai ngữ đồng vị.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận bỏ giới từ ‘nơi’ lặp thứ hai trước ‘kẻ phàm phu vô văn’ để thể hiện đúng quan hệ đồng vị cho chuỗi 7 tính/danh từ sở hữu cách cùng chỉ một đối tượng, đồng thời vẫn bảo toàn trọn vẹn hai lần ‘puthujjanassa’ (‘kẻ phàm phu’) của ấn bản Mahāsaṅgīti.",
+      "before": "Khi mắt thấy sắc, có xả sinh khởi nơi kẻ phàm phu ngu si, mê mờ, chưa vượt thắng các giới hạn, chưa vượt thắng quả dị thục, không thấy sự nguy hại, nơi kẻ phàm phu vô văn.",
+      "after": "Khi mắt thấy sắc, có xả sinh khởi nơi kẻ phàm phu ngu si, mê mờ, chưa vượt thắng các giới hạn, chưa vượt thắng quả dị thục, không thấy sự nguy hại, kẻ phàm phu vô văn."
+    },
+    {
+      "id": "ADJ-19",
+      "finding_id": "R1-19",
+      "seg_id": "mn137:14.9",
+      "affected_segs": [
+        "mn137:14.9"
+      ],
+      "source": "R1",
+      "severity": "L",
+      "category": "syntax",
+      "pali_evidence": "manasā dhammaṁ viññāya uppajjati upekkhā bālassa mūḷhassa puthujjanassa anodhijinassa avipākajinassa anādīnavadassāvino assutavato puthujjanassa.",
+      "issue": "Cùng nhận xét lặp giới từ 'nơi' trước 'kẻ phàm phu vô văn' như mn137:14.2.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận đồng bộ với phán quyết tại mn137:14.2 cho phân đoạn ý nhận thức pháp, giữ chữ thường ‘khi ý nhận thức pháp,’ theo mạch nối tiếp 14.5–14.9.",
+      "before": "khi ý nhận thức pháp, có xả sinh khởi nơi kẻ phàm phu ngu si, mê mờ, chưa vượt thắng các giới hạn, chưa vượt thắng quả dị thục, không thấy sự nguy hại, nơi kẻ phàm phu vô văn.",
+      "after": "khi ý nhận thức pháp, có xả sinh khởi nơi kẻ phàm phu ngu si, mê mờ, chưa vượt thắng các giới hạn, chưa vượt thắng quả dị thục, không thấy sự nguy hại, kẻ phàm phu vô văn."
+    },
+    {
+      "id": "ADJ-20",
+      "finding_id": "R1-20",
+      "seg_id": "mn137:15.2",
+      "affected_segs": [
+        "mn137:15.2"
+      ],
+      "source": "R1",
+      "severity": "L",
+      "category": "consistency",
+      "pali_evidence": "Rūpānaṁ tveva aniccataṁ viditvā vipariṇāmavirāganirodhaṁ, ‘pubbe ceva rūpā etarahi ca sabbe te rūpā aniccā dukkhā vipariṇāmadhammā’ti evametaṁ yathābhūtaṁ sammappaññāya passato uppajjati upekkhā.",
+      "issue": "Cùng nhận xét như mn137:11.2: lược chủ thể 'nơi người' của phân từ sở hữu cách 'passato' ('có xả sinh khởi').",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận khôi phục chủ thể ‘nơi người’ cho phân từ sở hữu cách ‘passato’ tại phần xả liên hệ xuất ly (mn137:15.2), đồng bộ với mn137:11.2.",
+      "before": "Đối với các sắc, khi hiểu biết tính vô thường, sự biến hoại, ly tham và đoạn diệt của chúng, và như thật thấy điều ấy với chánh trí tuệ rằng: ‘Cả các sắc thuở trước lẫn các sắc hiện tại, tất cả các sắc ấy đều vô thường, khổ, chịu sự biến hoại’, có xả sinh khởi.",
+      "after": "Đối với các sắc, có xả sinh khởi nơi người hiểu biết tính vô thường, sự biến hoại, ly tham và đoạn diệt của chúng, và như thật thấy điều ấy với chánh trí tuệ rằng: ‘Cả các sắc thuở trước lẫn các sắc hiện tại, tất cả các sắc ấy đều vô thường, khổ, chịu sự biến hoại’."
+    },
+    {
+      "id": "ADJ-21",
+      "finding_id": "R1-21",
+      "seg_id": "mn137:15.9",
+      "affected_segs": [
+        "mn137:15.9"
+      ],
+      "source": "R1",
+      "severity": "L",
+      "category": "consistency",
+      "pali_evidence": "dhammānaṁ tveva aniccataṁ viditvā vipariṇāmavirāganirodhaṁ, ‘pubbe ceva dhammā etarahi ca sabbe te dhammā aniccā dukkhā vipariṇāmadhammā’ti evametaṁ yathābhūtaṁ sammappaññāya passato uppajjati upekkhā.",
+      "issue": "Cùng nhận xét như mn137:11.2 và mn137:15.2: lược chủ thể 'nơi người' của phân từ 'passato' đối với các pháp.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận đồng bộ với phán quyết tại mn137:11.2, 11.8 và 15.2 cho phân đoạn ‘dhammānaṁ’ tại mn137:15.9, giữ chữ thường ‘đối với các pháp,’.",
+      "before": "đối với các pháp, khi hiểu biết tính vô thường, sự biến hoại, ly tham và đoạn diệt của chúng, và như thật thấy điều ấy với chánh trí tuệ rằng: ‘Cả các pháp thuở trước lẫn các pháp hiện tại, tất cả các pháp ấy đều vô thường, khổ, chịu sự biến hoại’, có xả sinh khởi.",
+      "after": "đối với các pháp, có xả sinh khởi nơi người hiểu biết tính vô thường, sự biến hoại, ly tham và đoạn diệt của chúng, và như thật thấy điều ấy với chánh trí tuệ rằng: ‘Cả các pháp thuở trước lẫn các pháp hiện tại, tất cả các pháp ấy đều vô thường, khổ, chịu sự biến hoại’."
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "mn137:0.2",
+      "note": "Saḷāyatanavibhaṅgasutta ('Kinh Phân Biệt Sáu Xứ'): giữ nguyên đầy đủ dấu phụ Pāli (ḷ, ā, ṅ) cạnh nhan đề Việt chuẩn, nhất quán với quy ước đặt tên bài kinh của dự án."
+    },
+    {
+      "seg_id": "mn137:1.2",
+      "note": "Anāthapiṇḍikassa ārāme ('khu vườn của ông Anāthapiṇḍika'): giữ chính tả Pāli đủ dấu phụ để đồng bộ với TM và MN 130–134; đề xuất ghi nhận chính thức 'Anāthapiṇḍika' vào nhánh pali_diacritic_preserved của Hiến pháp khi cập nhật phiên bản tiếp theo (tránh lơ lửng giữa hai danh mục)."
+    },
+    {
+      "seg_id": "mn137:1.6",
+      "note": "Bhagavā etadavoca: ('Thế Tôn nói như sau:'): tách biệt sắc thái với động từ desessāmi ('sẽ thuyết giảng') ở mn137:2.1, đồng thời đồng bộ với tiền lệ mn130:1.6, mn131:1.6 và mn131:2.4."
+    },
+    {
+      "seg_id": "mn137:3.1",
+      "note": "Bốn hiệu đính ngữ văn then chốt trong câu tổng thuyết (uddesa): (1) aṭṭhārasa manopavicārā = 'mười tám sự du hành của ý' (mano + upavicāra, căn upa-vi-√car), phân biệt rạch ròi với manosaṅkhāra ('ý hành'); (2) chattiṁsa sattapadā = 'ba mươi sáu chỗ đứng của chúng sinh' (tránh hiểu nhầm thành 36 loài hữu tình); (3) yadariyo sevamāno satthā gaṇamanusāsitumarahati: trả về nghĩa phân từ hiện tại 'khi thực hành' và đồng vị 'bậc Thánh, vị Đạo sư'; (4) yoggācariyānaṁ anuttaro purisadammasārathī: đặt sở hữu cách bộ phận 'trong các bậc huấn luyện sư' lên trước 'bậc Vô thượng' và dịch đúng gerundive purisadamma ('những người cần được điều phục'). Bảo toàn dấu mở ngoặc kép '“' liên lô (DQ=+1) nối sang mn137_b02."
+    },
+    {
+      "seg_id": "mn137:5.3",
+      "note": "phoṭṭhabbāyatanaṁ ('xúc trần xứ'): chủ động tách biệt khỏi thuật ngữ khóa cứng phassāyatana ('xúc xứ' — cửa ngõ của sự tiếp xúc trong Hiến pháp v1.1.0-LOCKED) và đồng bộ trực tiếp với cách dịch phoṭṭhabba = 'xúc trần' trong toàn bộ mn137_b01 (8.7, 10.7, 11.7, 12.7, 13.8, 14.8, 15.8)."
+    },
+    {
+      "seg_id": "mn137:8.3",
+      "note": "somanassaṭṭhānīyaṁ / domanassaṭṭhānīyaṁ / upekkhāṭṭhānīyaṁ ... upavicarati: dịch hậu tố -ṭṭhānīya là 'cơ sở của' (nền tảng làm phát sinh cảm thọ, tránh liên tưởng nơi cư trú vật lý của 'trú xứ') và giữ động từ upavicarati = 'ý du hành theo' nhất quán giữa 8.3 và 8.8 (bản cũ đổi thành 'khởi lên' ở 8.8)."
+    },
+    {
+      "seg_id": "mn137:8.9",
+      "note": "Iti cha somanassūpavicārā, cha domanassūpavicārā, cha upekkhūpavicārā, aṭṭhārasa manopavicārā: dịch thống nhất là 'sáu sự du hành của ý về hỷ/ưu/xả; mười tám sự du hành của ý', xóa bỏ triệt để sự nhầm lẫn giữa 'upavicāra' (sự du hành/tìm hiểu của ý) và 'saṅkhāra' (các hành), đồng thời minh bạch phép cộng 6 + 6 + 6 = 18."
+    },
+    {
+      "seg_id": "mn137:10.2",
+      "note": "iṭṭhānaṁ kantānaṁ manāpānaṁ manoramānaṁ lokāmisapaṭisaṁyuttānaṁ paṭilābhaṁ vā paṭilābhato samanupassato ... samanussarato: giữ đối chiếu 1–1 bốn tính từ ('đáng mong muốn, đáng yêu, khả ý, làm đẹp lòng'), dịch đúng lokāmisa ('vật dục thế gian') và phân biệt samanussarati ('nhớ lại' — gốc √sar) khỏi manasikāra ('tác ý'). Đối chiếu 12.8 giữ chính xác appaṭiladdhapubbaṁ = 'từng không đạt được thuở trước' (không phóng tác thành 'formerly lost')."
+    },
+    {
+      "seg_id": "mn137:11.2",
+      "note": "vipariṇāmavirāganirodhaṁ ... sammappaññāya passato uppajjati somanassaṁ: thống nhất 'sự biến hoại, ly tham và đoạn diệt' cho cả sắc lẫn pháp (11.2/11.8, 13.2/13.9, 15.2/15.9) và khôi phục chủ thể 'nơi người' cho phân từ hiện tại sở hữu cách passato (tương tự ở 15.2/15.9)."
+    },
+    {
+      "seg_id": "mn137:14.2",
+      "note": "bālassa mūḷhassa puthujjanassa anodhijinassa avipākajinassa anādīnavadassāvino assutavato puthujjanassa: bảo toàn cả hai lần puthujjanassa của nguyên bản Mahāsaṅgīti nhưng bỏ giới từ 'nơi' lặp thứ hai để rõ quan hệ đồng vị chỉ cùng một kẻ phàm phu; dịch anodhijina ('chưa vượt thắng các giới hạn', không tự chèn '(phiền não)') và avipākajina ('chưa vượt thắng quả dị thục')."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "mn137:1.2",
+      "minh_chau": "Một thời, Thế Tôn ở Sāvatthi (Xá-vệ), Jetavana (Kỳ-đà Lâm), tại tinh xá ông Anāthapiṇḍika (Cấp Cô Ðộc).",
+      "new_vi": "Một thời, Thế Tôn trú tại Xá-vệ, ở Kỳ Viên, khu vườn của ông Anāthapiṇḍika.",
+      "reason": "Khử ký tự lỗi mã hóa U+00D0 (Ð), bỏ ngoặc chú giải thừa và thống nhất 'Xá-vệ, ở Kỳ Viên, khu vườn của ông Anāthapiṇḍika' theo Hiến pháp, TM và MN 130–134."
+    },
+    {
+      "seg_id": "mn137:2.2",
+      "minh_chau": "Hãy lắng nghe và suy nghiệm kỹ, Ta sẽ nói.",
+      "new_vi": "Hãy lắng nghe điều ấy, khéo tác ý, Ta sẽ giảng.”",
+      "reason": "Chuẩn hóa 'sādhukaṁ manasi karotha' thành 'khéo tác ý' theo thuật ngữ khóa cứng Hiến pháp v1.1.0-LOCKED."
+    },
+    {
+      "seg_id": "mn137:3.1",
+      "minh_chau": "Có mười tám ý hành cần phải biết. Có ba mươi sáu loại hữu tình cần phải biết. Tại đây, do y cứ cái này, đoạn tận cái này, có ba niệm xứ mà một bậc Thánh phải thực hành, và có thực hành (niệm xứ) ấy, bậc Thánh mới xứng là bậc Ðạo sư diễn giảng đồ chúng. Trong các bậc Huấn luyện sư, vị ấy được gọi là bậc Vô thượng Ðiều ngự sư, điều phục các hạng người đáng được điều phục.",
+      "new_vi": "“‘Sáu nội xứ cần phải biết; sáu ngoại xứ cần phải biết; sáu thức thân cần phải biết; sáu xúc thân cần phải biết; mười tám sự du hành của ý cần phải biết; ba mươi sáu chỗ đứng của chúng sinh cần phải biết; trong đó, nương tựa cái này, hãy từ bỏ cái kia; ba niệm xứ mà bậc Thánh thực hành, khi thực hành ba niệm xứ ấy, bậc Thánh, vị Đạo sư, xứng đáng giáo huấn hội chúng; trong các bậc huấn luyện sư, vị ấy được gọi là bậc Vô thượng điều ngự những người cần được điều phục’—",
+      "reason": "Sửa thuật ngữ cốt lõi 'mười tám ý hành' -> 'mười tám sự du hành của ý' (manopavicāra), 'ba mươi sáu loại hữu tình' -> 'ba mươi sáu chỗ đứng của chúng sinh' (sattapadā), khôi phục mệnh lệnh 'hãy từ bỏ cái kia', sửa quan hệ đồng vị/phân từ và trật tự 'trong các bậc huấn luyện sư, ... Vô thượng điều ngự những người cần được điều phục', bỏ ký tự Ð và bảo toàn DQ=+1."
+    },
+    {
+      "seg_id": "mn137:5.3",
+      "minh_chau": "Sắc xứ, thanh xứ, hương xứ, vị xứ, xúc xứ, pháp xứ.",
+      "new_vi": "‘Sắc xứ, thanh xứ, hương xứ, vị xứ, xúc trần xứ, pháp xứ—",
+      "reason": "Tách biệt 'phoṭṭhabbāyatanaṁ' thành 'xúc trần xứ' nhằm tránh trùng thuật ngữ khóa cứng 'phassāyatana' = 'xúc xứ' và đồng bộ với 'xúc trần' (phoṭṭhabba) trong toàn bài."
+    },
+    {
+      "seg_id": "mn137:8.1-mn137:8.9",
+      "minh_chau": "“Mười tám ý hành cần phải biết” ... ý chạy theo sắc trú xứ của hỷ ... ý chạy theo pháp khởi lên hỷ ... Như vậy, có sáu hỷ hành, có sáu ưu hành, có sáu xả hành.",
+      "new_vi": "‘Mười tám sự du hành của ý cần phải biết’— | ‘Khi mắt thấy sắc, ý du hành theo sắc là cơ sở của hỷ, du hành theo sắc là cơ sở của ưu, du hành theo sắc là cơ sở của xả. | khi ý nhận thức pháp, ý du hành theo pháp là cơ sở của hỷ, du hành theo pháp là cơ sở của ưu, du hành theo pháp là cơ sở của xả. | Như vậy, có sáu sự du hành của ý về hỷ, sáu sự du hành của ý về ưu, sáu sự du hành của ý về xả; mười tám sự du hành của ý cần phải biết’—",
+      "reason": "Thống nhất 'sự du hành của ý' (manopavicāra/upavicāra), tránh lẫn 'saṅkhāra' ('ý hành/hỷ hành/ưu hành/xả hành'); đổi 'trú xứ của' -> 'cơ sở của' (-ṭṭhānīya) và đồng bộ động từ 'ý du hành theo' ở cả 8.3 và 8.8."
+    },
+    {
+      "seg_id": "mn137:10.2",
+      "minh_chau": "các sắc do con mắt nhận thức, khả ái, khả hỷ, khả lạc, khả ý, liên hệ đến thế vật",
+      "new_vi": "Đối với các sắc do mắt nhận thức, đáng mong muốn, đáng yêu, khả ý, làm đẹp lòng, liên hệ đến vật dục thế gian, có hỷ sinh khởi nơi người nhìn nhận sự đạt được là sự đạt được, hoặc nơi người nhớ lại những gì từng đạt được thuở trước, đã qua, đã diệt, đã biến hoại.",
+      "reason": "Đối chiếu 1–1 bốn tính từ iṭṭha, kanta, manāpa, manorama ('đáng mong muốn, đáng yêu, khả ý, làm đẹp lòng'), sửa 'thế vật' thành 'vật dục thế gian' (lokāmisa) và giữ chính xác 'nhìn nhận sự đạt được là sự đạt được'."
+    },
+    {
+      "seg_id": "mn137:11.2-mn137:11.8",
+      "minh_chau": "ly tham (sắc) ... ly dục (pháp) ... Sau khi như thật thấy như vậy với chánh trí tuệ, có hỷ khởi lên.",
+      "new_vi": "Đối với các sắc, có hỷ sinh khởi nơi người hiểu biết tính vô thường, sự biến hoại, ly tham và đoạn diệt của chúng, và như thật thấy điều ấy với chánh trí tuệ rằng: ‘Cả các sắc thuở trước lẫn các sắc hiện tại, tất cả các sắc ấy đều vô thường, khổ, chịu sự biến hoại’. | đối với các pháp, có hỷ sinh khởi nơi người hiểu biết tính vô thường, sự biến hoại, ly tham và đoạn diệt của chúng, và như thật thấy điều ấy với chánh trí tuệ rằng: ‘Cả các pháp thuở trước lẫn các pháp hiện tại, tất cả các pháp ấy đều vô thường, khổ, chịu sự biến hoại’.",
+      "reason": "Thống nhất 'ly tham' (virāga) cho cả sắc lẫn pháp và khôi phục chủ thể 'nơi người' cho phân từ sở hữu cách passato (tương tự ở 15.2 và 15.9)."
+    },
+    {
+      "seg_id": "mn137:12.8",
+      "minh_chau": "nhớ được những gì không nhận được về trước, đã qua, đã diệt, đã biến hoại",
+      "new_vi": "các pháp do ý nhận thức, đáng mong muốn, đáng yêu, khả ý, làm đẹp lòng, liên hệ đến vật dục thế gian, có ưu sinh khởi nơi người nhìn nhận sự không đạt được là sự không đạt được, hoặc nơi người nhớ lại những gì từng không đạt được thuở trước, đã qua, đã diệt, đã biến hoại.",
+      "reason": "Chuẩn hóa cấu trúc đối xứng với 10.2 ('nhìn nhận sự không đạt được là sự không đạt được') và dịch đúng appaṭiladdhapubbaṁ ('từng không đạt được thuở trước')."
+    },
+    {
+      "seg_id": "mn137:13.2-mn137:13.3",
+      "minh_chau": "vô thượng giải thoát ... Như vậy, do ước muốn đối với các vô thượng giải thoát, ưu khởi lên do duyên ước muốn.",
+      "new_vi": "Đối với các sắc, khi hiểu biết tính vô thường, sự biến hoại, ly tham và đoạn diệt của chúng, và như thật thấy điều ấy với chánh trí tuệ rằng: ‘Cả các sắc thuở trước lẫn các sắc hiện tại, tất cả các sắc ấy đều vô thường, khổ, chịu sự biến hoại’, vị ấy khởi lên niềm ao ước đối với các giải thoát vô thượng: ‘Ôi, đến khi nào ta mới chứng đạt và an trú trong xứ ấy, xứ mà các bậc Thánh hiện nay đang chứng đạt và an trú?’ Như vậy, nơi vị khởi lên niềm ao ước đối với các giải thoát vô thượng, có ưu sinh khởi do duyên niềm ao ước ấy.",
+      "reason": "Dịch đúng số nhiều 'các giải thoát vô thượng', khử lặp chữ 'do' sát nhau và trả phân từ sở hữu cách upaṭṭhāpayato về 'nơi vị khởi lên niềm ao ước' (tương tự 13.10)."
+    },
+    {
+      "seg_id": "mn137:14.2-mn137:14.9",
+      "minh_chau": "một người ngu si, ám độn, phàm phu ... của một vô văn phàm phu, không chinh phục được (phiền não), không chinh phục được quả dị thục, không thấy sự nguy hiểm",
+      "new_vi": "Khi mắt thấy sắc, có xả sinh khởi nơi kẻ phàm phu ngu si, mê mờ, chưa vượt thắng các giới hạn, chưa vượt thắng quả dị thục, không thấy sự nguy hại, kẻ phàm phu vô văn.",
+      "reason": "Bảo toàn đủ hai lần puthujjanassa đồng vị (bỏ chữ 'nơi' thứ hai gây nhầm thành hai đối tượng), dịch anodhijina ('chưa vượt thắng các giới hạn', bỏ chú giải chèn '(phiền não)') và avipākajina ('chưa vượt thắng quả dị thục')."
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "batch_id": "an8_b16",
+  "phase": "phase5_16",
+  "role": "T2_ADJUDICATOR_CLEAN_CONTEXT",
+  "uids": [
+    "an8.43",
+    "an8.44"
+  ],
+  "sutta_range": "AN 8.43–8.44",
+  "label": "AN 8.43–8.44 Phẩm 5 (Uposathavagga, phần 2/2) (86 đoạn)",
+  "segment_count": 86,
+  "final_sha256": "bea4334bf5aa40966e928c5aeb14d81424499a523047a95e9e2f20e3894872d2",
+  "gate1_note": "Gate 1 PASS (0 hard errors, 0 warnings; t1_sha256=6c8698ff2ecd3750602396aaf6df3c34597d2ae27056422c9c1fe88659da0966).",
+  "gate1_warnings_adjudicated": [],
+  "r1_total_findings": 13,
+  "decision_counts": {
+    "ACCEPTED": 3,
+    "MODIFIED": 1,
+    "REJECTED": 9
+  },
+  "edited_segments_count": 11,
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "seg_id": "an8.43:0.2",
+      "severity": "LOW",
+      "category": "terminology_consistency",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên tiêu đề ‘5. Phẩm Trai Giới’ tại an8.43:0.2 và an8.44:0.2 theo khóa config.py:8417 và đồng bộ tuyệt đối với an8_b15_final.json; giữ ‘lễ Bố-tát’ ở toàn bộ 20 vị trí trong chánh kinh và kệ (đồng bộ an8_b15_final.json 26/26 lượt và bản song song AN 3.70, đồng thời tránh nhầm lẫn chính tả với ‘Bồ-tát’ / bodhisatta). Mối liên hệ giữa ‘trai giới’ và ‘Bố-tát’ (uposatha) được ghi rõ trong philological_notes.",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "R1-02",
+      "seg_id": "an8.43:3.3",
+      "severity": "LOW",
+      "category": "proper_noun_diacritics",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên nhóm 4 tên ‘Kāsī, Vajjī, Cetī, Avantī’ để đồng bộ tuyệt đối với an8_b15_final.json (an8.42:3.3, R1-09) và quy tắc audit_gate.py:4047 (khóa cứng ‘Avantī’, cấm ‘Avanti’), audit_gate.py:2373 (‘Cetī’), audit_gate.py:4050 (‘Kāsī’), cùng ưu thế toàn kho của ‘Vajjī’ (198/209 lượt). Ghi rõ quy ước chuyển tự nhóm biến cách ‘-īnaṁ’ trong philological_notes.",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "R1-03",
+      "seg_id": "an8.43:1.8",
+      "severity": "LOW",
+      "category": "punctuation",
+      "decision": "ACCEPTED",
+      "rationale": "Thống nhất một quy chuẩn duy nhất cho toàn bộ 5 câu trích dẫn hoàn chỉnh trong ngoặc đơn cong tại lô an8_b16: đặt dấu chấm bên trong ngoặc đơn cong đóng (.’) theo đa số kho AN 8 (99 lượt .’ so với 26 lượt ’. vốn chủ yếu là cụm danh từ ngắn xen giữa câu sau ‘gọi là’). Giữ nguyên an8.43:1.8, 2.3 và sửa an8.43:4.7, 5.7, 6.10; ghi chú điểm khác biệt nhỏ dấu câu so với an8_b15:4.7–9.7 đã khóa.",
+      "applied_change": "an8.43:4.7, 5.7, 6.10: đổi ‘chư Thiên’. → ‘chư Thiên.’ (đặt dấu chấm bên trong ngoặc đơn cong đóng)."
+    },
+    {
+      "id": "R1-04",
+      "seg_id": "an8.43:1.9",
+      "severity": "LOW",
+      "category": "peyyala_editorial",
+      "decision": "ACCEPTED",
+      "rationale": "‘…pe…’ (peyyāla) là ký hiệu lược đoạn lặp của truyền bản tụng đọc, không phải Đức Phật thuyết rút gọn, nên đổi ‘lược giảng’ → ‘lược’ tại cả 5 chú dẫn (an8.43:1.9, 6.1–6.3, an8.44:1.3). Đồng thời bỏ dấu lửng trùng lặp sau ngoặc đóng tại an8.43:6.1–6.3, an8.44:1.3 và viết thường chữ đầu đoạn nối tiếp ở an8.43:6.2–6.4, an8.44:1.4 khớp chính tả chữ thường của nguyên bản MS (cattāri, aṭṭha, soḷasa, aninditā). Giữ nguyên dấu ‘…’ gọn trong liệt kê bốn giai cấp ở an8.44:2.3, 3.2.",
+      "applied_change": "an8.43:1.9, 6.1–6.4, an8.44:1.3–1.4: đổi ‘lược giảng’ → ‘lược’, bỏ ‘…’ dư sau ngoặc đóng, hạ chữ thường đầu đoạn nối tiếp (‘bốn’, ‘tám’, ‘mười’, ‘không’)."
+    },
+    {
+      "id": "R1-05",
+      "seg_id": "an8.44:1.3",
+      "severity": "LOW",
+      "category": "peyyala_editorial",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận sửa cụm ‘cho đến câu kệ cuối’ gây hiểu nhầm thành ‘cho đến trước dòng kệ cuối’ vì phân đoạn kế tiếp an8.44:1.4 dẫn nguyên dòng kệ cuối ‘aninditā saggamupenti ṭhānan”ti.’. Kết hợp với R1-04: bỏ từ ‘giảng’ và dấu lửng trùng lặp sau ngoặc đóng, không thêm dấu hai chấm để liền mạch với đầu dòng viết thường của an8.44:1.4.",
+      "applied_change": "an8.44:1.3: ‘… (lược giảng như kinh trước cho đến câu kệ cuối)…’ → ‘… (lược như kinh trước cho đến trước dòng kệ cuối)’; an8.44:1.4: ‘Không’ → ‘không’."
+    },
+    {
+      "id": "R1-06",
+      "seg_id": "an8.43:11.3",
+      "severity": "LOW",
+      "category": "word_choice",
+      "decision": "ACCEPTED",
+      "rationale": "Trong Pāli, ‘tāragaṇā’ (tāra + gaṇa) chỉ toàn thể đám sao / quần tinh / các vì sao, không thu hẹp vào nghĩa thiên văn ‘các chòm sao’ (constellations, vốn tương ứng ‘nakkhatta’ trong AN 4.70). Đổi ‘các chòm sao’ → ‘các vì sao’ giúp sát nghĩa gốc và giữ trọn nhịp kệ; ghi nhận điểm tinh chỉnh so với tiền lệ TM ở an3.70:39.3 và an8_b15:an8.42:14.3.",
+      "applied_change": "an8.43:11.3: ‘các chòm sao’ → ‘các vì sao’."
+    },
+    {
+      "id": "R1-07",
+      "seg_id": "an8.43:9.2",
+      "severity": "LOW",
+      "category": "syntax_nuance",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ đề xuất ‘đến tận đâu;’ vì giữa câu 9.2 và câu tương quan 10.1 còn xen hai dòng kệ 9.3–9.4, khiến ‘đến tận đâu;’ dễ đọc như nghi vấn từ lơ lửng và làm gãy nhịp thơ. Giữ nguyên ‘Chiếu rọi hào quang xoay vần khắp mọi nơi chúng đi qua;’ đồng bộ tuyệt đối với an8_b15:an8.42:12.2; ghi nhận cấu trúc tương quan ‘yāvatā … etasmiṁ antare’ trong philological_notes.",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "R1-08",
+      "seg_id": "an8.43:3.2",
+      "severity": "INFO",
+      "category": "philology_note",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên ‘dồi dào châu báu sắc đỏ’ trung thành tuyệt đối với nguyên bản Mahāsaṅgīti ‘pahūtarattaratanānaṁ’ và đồng bộ với an2.33:1.6, an8_b15:an8.42:3.2 (R1-03); không chèn chú thích vào chuỗi chánh kinh. Dị bản ‘pahūtasattaratanānaṁ’ (bảy báu) được ghi rõ ở philological_notes.",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "R1-09",
+      "seg_id": "an8.43:7.4",
+      "severity": "INFO",
+      "category": "literalness",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên ‘Chớ dùng bữa vào ban đêm, tránh bữa ăn phi thời.’ vì giúp tránh hiểu nhầm chỉ kiêng ban đêm mà không kiêng buổi chiều (phù hợp định nghĩa NCPED ‘vikālabhojana’: afternoon and night), thuận nhịp kệ và đồng bộ an8_b15:an8.42:10.4.",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "R1-10",
+      "seg_id": "an8.43:10.3",
+      "severity": "INFO",
+      "category": "terminology_clarity",
+      "decision": "REJECTED",
+      "rationale": "Tệp JSON Bilara giữ văn bản thuần (cấm thẻ HTML/in nghiêng và cấm chèn chú giải nội tuyến). Giữ nguyên ‘siṅgī’ (:10.3) và ‘haṭaka’ (:10.4) đủ dấu phụ Pāli, đồng bộ an8_b15:an8.42:13.3–13.4; ghi chú phân biệt bốn từ chỉ vàng trong philological_notes.",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "R1-11",
+      "seg_id": "an8.43:6.4",
+      "severity": "INFO",
+      "category": "style_consistency",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ đề xuất ‘Một ngàn sáu trăm năm’ vì nguyên bản Pāli ghi ‘soḷasa vassasatāni’ (mười sáu trăm năm), audit_gate.py:72–76 (NUMBER_RULES) bắt buộc khớp ‘mười sáu’ hoặc ‘16’ cho ‘soḷas[aāe]’, và đồng bộ với an3.70:34.1, an8_b15:an8.42:9.1 (R1-17). Chỉ hạ chữ thường đầu dòng ‘Mười’ → ‘mười’ theo chỉnh sửa peyyāla R1-04.",
+      "applied_change": "Không sửa số từ (chỉ hạ chữ thường đầu dòng theo R1-04)."
+    },
+    {
+      "id": "R1-12",
+      "seg_id": "an8.44:3.4",
+      "severity": "INFO",
+      "category": "verification_note",
+      "decision": "REJECTED",
+      "rationale": "Xác nhận kiểm chứng đạt, không sửa văn bản: ‘mahāsālā / mahāsālānaṁ’ được dịch đúng là ‘những cây sa-la lớn’ (tránh bẫy nghĩa ‘having immense wealth’ trong dict_lookup.json, khớp bối cảnh Đại Lâm Mahāvana, tiền lệ an3.48, an5.180, sn55.24:9.9, đại từ chỉ định ‘ime’ và câu tăng tiến an8.44:3.5); bảo toàn đúng dấu khuyết ‘(…)’ của MS thay vì tự thêm diễn giải ngoài nguyên bản.",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "R1-13",
+      "seg_id": "an8.43:4.1",
+      "severity": "INFO",
+      "category": "verification_note",
+      "decision": "REJECTED",
+      "rationale": "Xác nhận kiểm toán tổng thể 86/86 phân đoạn đạt chuẩn về tiêu đề, số học 6 cõi trời, thuật ngữ khóa cứng Hiến pháp v1.1.0-LOCKED, chính tả và chống văn máy sinh; không yêu cầu chỉnh sửa.",
+      "applied_change": "Không sửa văn bản."
+    }
+  ],
+  "philological_notes": [
+    "Khóa cấu trúc Bilara 1–1 & đồng bộ tiêu đề Phẩm 5 (an8.43:0.1–0.3, an8.44:0.1–0.3): Giữ :0.1 = ‘Tăng Chi Bộ 8’, :0.2 = ‘5. Phẩm Trai Giới’ (config.py:8417), :0.3 = ‘Kinh Visākhā’ / ‘Kinh Vāseṭṭha’ (config.py:9585–9586), đồng bộ tuyệt đối với an8_b15_final.json. Đủ 86/86 khóa, ngoặc cong cân bằng tuyệt đối (diff=0/0).",
+    "Quy ước song hành ‘Trai Giới’ / ‘lễ Bố-tát’ cho uposatha (R1-01): Giữ ‘Trai Giới’ tại tiêu đề phẩm (:0.2) theo config.py và thống nhất ‘lễ Bố-tát’ tại toàn bộ 20 vị trí trong chánh kinh và kệ (đồng bộ 26/26 lượt của an8_b15 và AN 3.70, tránh nhầm lẫn chính tả với ‘Bồ-tát’ / bodhisatta). Trong tầng chú giải nên nêu rõ ‘lễ Bố-tát’ tám chi phần là pháp thọ trì ngày trai giới của người tại gia.",
+    "Chuẩn hóa dấu câu ngoặc đơn cong đóng (R1-03): Thống nhất đặt dấu chấm bên trong ngoặc đơn cong đóng (.’) cho toàn bộ 5 câu trích dẫn hoàn chỉnh trong lô (an8.43:1.8, 2.3, 4.7, 5.7, 6.10), khớp đa số kho AN 8 (99 lượt .’ so với 26 lượt ’. chủ yếu là cụm từ ngắn). Ghi nhận khác biệt vi chỉnh dấu câu so với an8_b15:4.7–9.7 (đã khóa) để đồng bộ khi hậu kỳ toàn tập.",
+    "Chuẩn hóa ký hiệu peyyāla ‘…pe…’ (R1-04, R1-05): Đổi ‘lược giảng’ → ‘lược’ tại 5 điểm (an8.43:1.9, 6.1–6.3, an8.44:1.3) để phản ánh đúng thao tác biên tập lược đoạn lặp chứ không phải Đức Phật thuyết tắt; lược bỏ dấu ‘…’ thừa sau ngoặc đóng; làm rõ an8.44:1.3 thành ‘(lược như kinh trước cho đến trước dòng kệ cuối)’ để không mâu thuẫn với dòng kệ cuối được trích nguyên ở an8.44:1.4; hạ chữ thường đầu đoạn nối tiếp tại an8.43:6.2–6.4 và an8.44:1.4 bám sát chữ thường của MS.",
+    "16 đại quốc & nhóm biến cách ‘-īnaṁ’ (an8.43:3.2–3.3; R1-02, R1-08): Giữ nguyên ‘pahūtarattaratanānaṁ’ → ‘dồi dào châu báu sắc đỏ’ trung thành MS (đồng bộ an2.33:1.6, an8_b15:an8.42:3.2; dị bản truyền thống ‘pahūtasattaratanānaṁ’ = bảy báu). Khôi phục trọn vẹn 16 đại quốc đúng dấu phụ MS, giữ nhóm 4 tên ‘Kāsī, Vajjī, Cetī, Avantī’ khớp an8_b15 và audit_gate.py:4047, 4050, 2373 cùng ưu thế kho ‘Vajjī’ (198/209 lượt).",
+    "Kiểm toán số học 6 cõi trời & dị điểm MS (an8.43:4.1–6.10; R1-11, R1-13): Khớp 100% quy ước tên cõi trời Hiến pháp v1.1.0-LOCKED và phép tính 30×12=360 ngày đêm/năm trời (Tứ Thiên Vương 50→500; Đao Lợi 100→1.000 [MS an8.43:5.4 không có ‘dibbāni’ nên dịch đúng ‘một ngàn năm’]; Dạ-ma 200; Đâu-suất 400; Hóa Lạc 800; Tha Hóa Tự Tại 1.600 [MS an8.43:6.4 không có ‘mānusakāni’]→16.000 năm chư Thiên). Giữ nguyên ‘mười sáu trăm năm’ để khớp ‘soḷasa’ và audit_gate.py:72–76; lưu ý MS an8.43:4.7, 5.7 lược ‘ti’ sau dấu đóng ngoặc (khác 6.10 có ‘ti’).",
+    "Tinh chỉnh ‘tāragaṇā’ & ghi nhận mạch tương quan ‘yāvatā’ (an8.43:9.2, 11.3; R1-06, R1-07): Sửa ‘các chòm sao’ → ‘các vì sao’ tại an8.43:11.3 sát nghĩa ‘tāragaṇā’ (quần tinh/toàn thể các vì sao, không hẹp nghĩa thành chòm sao ‘nakkhatta’; ghi nhận để cân nhắc đồng bộ lại với an3.70:39.3 và an8_b15:an8.42:14.3 khi rà soát toàn bộ). Tại an8.43:9.2 giữ đồng bộ an8_b15 nhưng lưu ý ‘yāvatā’ tạo cặp tương quan ngữ nghĩa với ‘etasmiṁ antare’ ở 10.1.",
+    "Bốn từ chỉ vàng trong kệ & giới ăn phi thời (an8.43:7.4, 10.3–10.4; R1-09, R1-10): Giữ song hành ‘chớ dùng bữa vào ban đêm, tránh bữa ăn phi thời’ (khớp NCPED ‘vikālabhojana’: chiều và đêm). Bảo toàn văn bản thuần hai danh từ vàng cổ ‘siṅgī’ (vàng màu đỏ/ánh vàng cổ) và ‘haṭaka’ (có chỉ dấu ‘ti vuccati’ — được gọi là), phân biệt rõ với ‘kañcanaṁ’ (vàng ròng) và ‘jātarūpaṁ’ (vàng nguyên chất).",
+    "Ngữ cảnh xác định ‘mahāsālā’ & dấu khuyết MS (an8.44:3.4–3.5; R1-12): Xác nhận độc lập ‘mahāsālā / mahāsālānaṁ’ = ‘những cây sa-la lớn’ (loại bỏ hoàn toàn nghĩa bẫy ‘đại phú gia / having immense wealth’ của từ điển tự động; trùng khớp tiền lệ an3.48:1.1, an5.180:1.2, sn55.24:9.9 và bối cảnh Đại Lâm Mahāvana). Bảo toàn dấu khuyết ‘(…)’ của Mahāsaṅgīti thay vì tự thêm mệnh đề chú giải ‘nếu chúng có tư duy’ (sace cetayeyyuṁ)."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an8.43:1.9, 6.1–6.4, an8.44:1.3–1.4",
+      "update": "Đổi ‘lược giảng’ → ‘lược’ tại 5 chú dẫn peyyāla (R1-04); bỏ ‘…’ dư sau ngoặc đóng tại 6.1–6.3 và an8.44:1.3; sửa ‘cho đến câu kệ cuối’ → ‘cho đến trước dòng kệ cuối’ tại an8.44:1.3 (R1-05); hạ chữ thường đầu đoạn nối tiếp ở an8.43:6.2–6.4 và an8.44:1.4 khớp MS."
+    },
+    {
+      "seg_id": "an8.43:4.7, 5.7, 6.10",
+      "update": "Chuẩn hóa dấu chấm trong ngoặc đơn cong đóng (.’) thống nhất với an8.43:1.8 và 2.3 (R1-03)."
+    },
+    {
+      "seg_id": "an8.43:11.3",
+      "update": "Đổi ‘các chòm sao’ → ‘các vì sao’ sát nguyên nghĩa ‘tāragaṇā’ (R1-06)."
+    },
+    {
+      "seg_id": "an8.43:0.2, 3.2, 3.3, 6.4, 7.4, 9.2, 10.3–10.4, an8.44:3.4",
+      "update": "Bác bỏ chỉnh sửa văn bản R1-01, R1-02, R1-07, R1-08, R1-09, R1-10, R1-11, R1-12, R1-13: giữ ‘5. Phẩm Trai Giới’ / ‘lễ Bố-tát’, giữ ‘Kāsī, Vajjī, Cetī, Avantī’, giữ ‘châu báu sắc đỏ’, giữ ‘mười sáu trăm năm’, giữ ‘siṅgī’/‘haṭaka’, giữ ‘những cây sa-la lớn’ và dấu khuyết ‘(…)’ của MS."
+    }
+  ]
+}

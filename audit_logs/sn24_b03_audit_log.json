@@ -1,0 +1,462 @@
+{
+  "batch_id": "sn24_b03",
+  "phase": "phase4_11",
+  "uids": [
+    "sn24.9",
+    "sn24.10",
+    "sn24.11",
+    "sn24.12",
+    "sn24.13",
+    "sn24.14",
+    "sn24.15",
+    "sn24.16",
+    "sn24.17",
+    "sn24.18"
+  ],
+  "glossary_version": "1.1.0-LOCKED",
+  "summary_counts": {
+    "r1_total": 12,
+    "r1_accepted": 4,
+    "r1_modified": 4,
+    "r1_rejected": 4,
+    "gate1_false_positives": 10,
+    "gate1_rejected": 10,
+    "total_adjudications": 22,
+    "total_accepted": 4,
+    "total_modified": 4,
+    "total_rejected": 14,
+    "segments_total": 160,
+    "segments_modified_from_t1": 16,
+    "modified_segment_ids": [
+      "sn24.9:2.3",
+      "sn24.9:3.4",
+      "sn24.9:3.11",
+      "sn24.10:0.3",
+      "sn24.10:1.3",
+      "sn24.10:2.1",
+      "sn24.10:2.5",
+      "sn24.10:2.8",
+      "sn24.10:2.10",
+      "sn24.14:1.3",
+      "sn24.18:2.2",
+      "sn24.18:3.1",
+      "sn24.18:3.2",
+      "sn24.18:3.4",
+      "sn24.18:6.2",
+      "sn24.18:6.4"
+    ],
+    "philological_notes_count": 10,
+    "diff_notes_updates_count": 9
+  },
+  "cross_batch_sync_needed": [
+    {
+      "file": "pali_translator_pipeline/config.py",
+      "line": 4555,
+      "uid": "sn24.10",
+      "old_title": "Kinh Vô Thường Kiến (Asassatadiṭṭhisutta)",
+      "new_title": "Kinh Không Thường Còn Kiến (Asassatadiṭṭhisutta)",
+      "reason": "T2 sn24_b03 (R1-01 MODIFIED) tách bạch 'asassata' (không thường còn) với 'anicca' (vô thường), khớp canonical_tm DN 1 và đối xứng với sn24.9:0.3 ('Kinh Thường Kiến')."
+    }
+  ],
+  "tm_reuse_notes": [
+    "sn24.10:0.3/1.3/2.5/2.10 và sn24.18:6.2 khóa 'asassata' = 'không thường còn' (Kinh Không Thường Còn Kiến) cho các phẩm lặp sau trong SN 24.",
+    "sn24.9:3.4 và sn24.18:3.4 khóa mẫu ghép sau lược đoạn '“… chịu sự biến hoại, nếu không chấp thủ cái ấy, liệu có khởi lên kiến chấp như sau:'.",
+    "Toàn bộ 20 đoạn lược thống nhất dùng '…' (0 '…pe…') khớp sn24_b01; sn24.18:3.1–3.2 chuẩn hóa '?' + 'Sắc' khớp sn24.9 và sn24_b01–b02.",
+    "sn24.18:5.2 đồng bộ nguyên văn cách diễn đạt của sn22.159:3.2 ('tự ngã ấy, có thể không có gì thuộc về ta;')."
+  ],
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "source": "R1",
+      "seg_id": "sn24.10:0.3",
+      "severity": "HIGH",
+      "category": "terminology_doctrine",
+      "decision": "MODIFIED",
+      "before": "Kinh Vô Thường Kiến (Asassatadiṭṭhisutta)",
+      "after": "Kinh Không Thường Còn Kiến (Asassatadiṭṭhisutta)",
+      "rationale": "Chấp thuận sửa lỗi HIGH trùng lặp thuật ngữ nghiêm trọng giữa 'asassata' và 'anicca' ('vô thường'). Tinh chỉnh nhan đề thành 'Kinh Không Thường Còn Kiến (Asassatadiṭṭhisutta)' để (1) tách bạch tuyệt đối 'asassata' với 'anicca' ('vô thường' ngay trong thân kinh), (2) tránh nghĩa hiểu nhầm thông tục của 'phi thường' (extraordinary) hay 'bất thường' (abnormal), (3) đồng bộ trực tiếp với 'canonical_tm.json' (DN 1: 'một phần là không thường còn', 'Thế giới là không thường còn') và giữ chữ 'Kiến' đối xứng với sn24.9:0.3 ('Kinh Thường Kiến'). Đã ghi yêu cầu đồng bộ config.py:4555 trong cross_batch_sync_needed."
+    },
+    {
+      "id": "R1-02",
+      "source": "R1",
+      "seg_id": "sn24.10:1.3",
+      "also_applied_to": [
+        "sn24.10:2.5",
+        "sn24.10:2.10",
+        "sn24.18:6.2"
+      ],
+      "severity": "HIGH",
+      "category": "terminology_doctrine",
+      "decision": "ACCEPTED",
+      "before": "‘Thế giới vô thường’?” / thế giới vô thường và hữu biên;",
+      "after": "‘Thế giới không thường còn’?” / thế giới không thường còn và hữu biên;",
+      "rationale": "Chấp thuận hoàn toàn đề xuất của R1: dịch thống nhất 'asassato loko' là 'Thế giới không thường còn' tại sn24.10:1.3, 2.5, 2.10 và 'thế giới không thường còn và hữu biên;' tại sn24.18:6.2, xóa nghịch lý bề mặt trong sn24.10:2.2–2.5 và 2.7–2.10, bảo toàn tính đối xứng với 'sassato loko' ('Thế giới thường còn') và khớp 100% canonical_tm.json (DN 1)."
+    },
+    {
+      "id": "R1-03",
+      "source": "R1",
+      "seg_id": "sn24.9:3.4",
+      "severity": "MEDIUM",
+      "category": "accuracy_syntax",
+      "decision": "ACCEPTED",
+      "before": "“Là pháp chịu sự biến hoại; nếu không chấp thủ cái ấy, liệu có khởi lên kiến chấp như sau chăng:",
+      "after": "“… chịu sự biến hoại, nếu không chấp thủ cái ấy, liệu có khởi lên kiến chấp như sau:",
+      "rationale": "Chấp thuận hoàn toàn: bổ sung dấu '…' mở đầu nối tiếp sau đoạn lược 3.3, bỏ 'Là pháp ' và dấu ';' tự thêm làm sai cú pháp tính ngữ phụ thuộc, bỏ 'chăng:' trước dấu hai chấm vì 3.5 đã kết thúc bằng '?”'. Đồng bộ 100% với sn24.9:3.12 và 3.19."
+    },
+    {
+      "id": "R1-04",
+      "source": "R1",
+      "seg_id": "sn24.18:3.4",
+      "severity": "MEDIUM",
+      "category": "accuracy_syntax",
+      "decision": "ACCEPTED",
+      "before": "“Là pháp chịu sự biến hoại; nếu không chấp thủ cái ấy, liệu có khởi lên kiến chấp như sau chăng:",
+      "after": "“… chịu sự biến hoại, nếu không chấp thủ cái ấy, liệu có khởi lên kiến chấp như sau:",
+      "rationale": "Chấp thuận hoàn toàn (trùng lỗi với R1-03): chỉnh thành '“… chịu sự biến hoại, nếu không chấp thủ cái ấy, liệu có khởi lên kiến chấp như sau:' đồng bộ 100% với sn24.18:3.11 và sn24.9:3.4."
+    },
+    {
+      "id": "R1-05",
+      "source": "R1",
+      "seg_id": "sn24.18:5.2",
+      "severity": "MEDIUM",
+      "category": "uddana_accuracy_consistency",
+      "decision": "REJECTED",
+      "before": "tự ngã ấy, có thể không có gì thuộc về ta;",
+      "after": "tự ngã ấy, có thể không có gì thuộc về ta;",
+      "rationale": "Bác bỏ đề xuất đổi sang 'tôi' và lược chữ 'gì': đồng bộ nguyên văn cách diễn đạt của sn22.159:3.2 ('Tự Ngã Ấy, Có Thể Không Có Gì Thuộc Về Ta;' — đã bị T2 sn22_b35 R1-01 giữ cứng) và nhan đề sn24.3:0.3 ('Kinh Tự Ngã Ấy'), sn24.4:0.3 ('Kinh Có Thể Không Có Gì Thuộc Về Ta') cùng phán quyết đại từ tại sn24_b01 R1-06 ('tôi' cho etaṁ mama ở 5.1; 'ta' cho so attā / no ca me siyā ở 5.2). Giữ chữ thường đầu dòng nối tiếp dấu phẩy từ 5.1 cho đồng bộ ngữ pháp toàn bài kệ 5.1–5.4."
+    },
+    {
+      "id": "R1-06",
+      "source": "R1",
+      "seg_id": "sn24.9:2.3",
+      "also_applied_to": [
+        "sn24.9:3.11",
+        "sn24.10:2.1",
+        "sn24.10:2.8",
+        "sn24.18:2.2"
+      ],
+      "severity": "MEDIUM",
+      "category": "consistency_abbreviation",
+      "decision": "MODIFIED",
+      "before": "…pe… (5 đoạn còn sót)",
+      "after": "… (thống nhất 20/20 đoạn lược trong lô)",
+      "rationale": "Chấp thuận phần chính: chuyển toàn bộ 5 đoạn còn giữ '…pe…' (sn24.9:2.3, 3.11; sn24.10:2.1, 2.8; sn24.18:2.2) sang '…' để thống nhất 100% trong toàn bộ lô sn24_b03 và đồng bộ với sn24_b01 (47/47 dấu '…', 0 '…pe…'). Bác bỏ đề xuất bỏ khoảng trắng trước '…' để bảo toàn nguyên văn định dạng TM xuyên suốt sn24_b01 (40 mục), sn24_b02 (59 mục) và các lô SN 22."
+    },
+    {
+      "id": "R1-07",
+      "source": "R1",
+      "seg_id": "sn24.9:1.2",
+      "also_applied_to": [
+        "sn24.9:2.1",
+        "sn24.9:2.5",
+        "sn24.10:1.2",
+        "sn24.11:1.2",
+        "sn24.12:1.2",
+        "sn24.13:1.2",
+        "sn24.14:1.2",
+        "sn24.15:1.2",
+        "sn24.16:1.2",
+        "sn24.17:1.2",
+        "sn24.18:1.2",
+        "sn24.18:2.1"
+      ],
+      "severity": "LOW",
+      "category": "terminology_nuance",
+      "decision": "REJECTED",
+      "before": "“Này các Tỷ-kheo, khi có cái gì, do chấp thủ cái gì, do thiên chấp cái gì mà khởi lên kiến chấp như sau:",
+      "after": "“Này các Tỷ-kheo, khi có cái gì, do chấp thủ cái gì, do thiên chấp cái gì mà khởi lên kiến chấp như sau:",
+      "rationale": "Bác bỏ để giữ thống nhất 100% thuật ngữ khóa 'do thiên chấp' (abhinivissa) với toàn bộ sn24_b01 (R1-03 REJECTED), sn24_b02, sn22_b34 và sn22_b35 (sn22.151–158, kể cả nhan đề 'Kinh Thiên Chấp'). Đã ghi chú nghĩa gốc từ nguyên abhi-ni-√vis ('bám sâu, chấp giữ', không phải pakkhapāta) trong philological_notes."
+    },
+    {
+      "id": "R1-08",
+      "source": "R1",
+      "seg_id": "sn24.9:3.1",
+      "also_applied_to": [
+        "sn24.9:3.2",
+        "sn24.18:3.1",
+        "sn24.18:3.2"
+      ],
+      "severity": "LOW",
+      "category": "consistency_punctuation",
+      "decision": "MODIFIED",
+      "before": "sn24.18:3.1–3.2: “Này các Tỷ-kheo, các ông nghĩ thế nào, / sắc là thường hay vô thường?”",
+      "after": "sn24.18:3.1–3.2: “Này các Tỷ-kheo, các ông nghĩ thế nào? / Sắc là thường hay vô thường?”",
+      "rationale": "Chấp thuận yêu cầu thống nhất nhưng đảo hướng theo phương án dự phòng của R1: giữ nguyên sn24.9:3.1–3.2 ('?' + 'Sắc') và đồng bộ sn24.18:3.1–3.2 theo đúng chuẩn đó (khớp 100% sn24.1, 24.3, 24.4, 24.5, 24.6, 24.7, 24.8 trong sn24_b01–b02 và khớp tm_matches sn24.18:3.2)."
+    },
+    {
+      "id": "R1-09",
+      "source": "R1",
+      "seg_id": "sn24.14:0.3",
+      "also_applied_to": [
+        "sn24.14:1.3",
+        "sn24.18:6.4"
+      ],
+      "severity": "LOW",
+      "category": "naturalness_phrasing",
+      "decision": "MODIFIED",
+      "before": "sn24.14:1.3: ‘Mạng sống và thân xác là khác’?” | sn24.18:6.4: và mạng sống và thân xác là khác.",
+      "after": "sn24.14:1.3: ‘Mạng sống và thân xác là khác nhau’?” | sn24.18:6.4: và mạng sống khác, thân xác khác.",
+      "rationale": "Chấp thuận chỉnh văn phong tự nhiên trong thân kinh: sn24.14:1.3 -> '‘Mạng sống và thân xác là khác nhau’?”' và sn24.18:6.4 -> 'và mạng sống khác, thân xác khác.' (xóa lặp hai chữ 'và' liền nhau và phản ánh sát cặp lặp aññaṁ … aññaṁ). Giữ nguyên nhan đề sn24.14:0.3 ('Kinh Mạng Và Thân Là Khác') theo config.py:4559 để đối xứng với sn24.13:0.3 và không gây xáo trộn ngoài phạm vi."
+    },
+    {
+      "id": "R1-10",
+      "source": "R1",
+      "seg_id": "sn24.17:0.3",
+      "also_applied_to": [
+        "sn24.18:0.3"
+      ],
+      "severity": "LOW",
+      "category": "title_consistency_readability",
+      "decision": "REJECTED",
+      "before": "Kinh Như Lai Có Và Không Tồn Tại / Kinh Như Lai Không Có Và Không Không Tồn Tại",
+      "after": "Kinh Như Lai Có Và Không Tồn Tại / Kinh Như Lai Không Có Và Không Không Tồn Tại",
+      "rationale": "Bác bỏ để giữ ổn định các nhan đề đã khóa trong config.py:4562–4563 và đồng bộ mô-típ đặt tên của sn24.36 ('Không Có Và Không Không Tồn Tại') / sn24.40 ('Không Có Sắc Không Vô Sắc'). Khác với R1-01 (lỗi HIGH đụng giáo lý asassata vs anicca), hai nhan đề này không sai nghĩa, còn toàn bộ thân kinh (1.3, 2.2, 3.5, 3.12, 7.3) đã dùng đầy đủ cụm mượt mà 'vừa có tồn tại vừa không tồn tại' và 'chẳng phải có tồn tại, cũng chẳng phải không tồn tại'."
+    },
+    {
+      "id": "R1-11",
+      "source": "R1",
+      "seg_id": "sn24.9:3.17",
+      "also_applied_to": [
+        "sn24.18:3.9",
+        "sn24.9:3.15",
+        "sn24.10:2.7",
+        "sn24.18:3.7"
+      ],
+      "severity": "LOW",
+      "category": "syntax_nuance",
+      "decision": "REJECTED",
+      "before": "“Cái gì vô thường là khổ hay lạc?”",
+      "after": "“Cái gì vô thường là khổ hay lạc?”",
+      "rationale": "Bác bỏ để bảo toàn nguyên văn công thức TM đã khóa xuyên suốt SN 22–24: '“Cái gì vô thường là khổ hay lạc?”' (sn24.1:3.11/4.6/4.13, sn22.159:2.4/2.14) và 'được cảm nhận' cho 'mutaṁ' (khớp sn24_b01 philological_notes, dn29:29.1)."
+    },
+    {
+      "id": "R1-12",
+      "source": "R1",
+      "seg_id": "sn24.18:7.3",
+      "severity": "LOW",
+      "category": "source_anomaly_uddana",
+      "decision": "ACCEPTED",
+      "before": "Như Lai chẳng phải có tồn tại, cũng chẳng phải không tồn tại sau khi chết.",
+      "after": "Như Lai chẳng phải có tồn tại, cũng chẳng phải không tồn tại sau khi chết.",
+      "rationale": "Chấp thuận (không chỉnh chánh văn): giữ nguyên dịch 1–1 theo nguyên bản Pāli Mahāsaṅgīti (bài kệ uddāna 11 dòng khuyết mục SN 24.17 'Hoti ca na ca hoti tathāgato paraṁ maraṇāti' giữa 7.2 và 7.3 dù 4.3/4.5 ghi 18 bài) và ghi nhận cước chú dị bản đầy đủ trong philological_notes và diff_notes_updates."
+    },
+    {
+      "id": "G1-01",
+      "source": "Gate1",
+      "seg_id": "sn24.9:1.4",
+      "severity": "WARNING",
+      "category": "NEGATION_REVIEW",
+      "decision": "REJECTED",
+      "before": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”",
+      "after": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”",
+      "rationale": "Cảnh báo dương tính giả của regex NEGATION_REVIEW: 'no' trong 'Bhagavaṁmūlakā no, bhante, dhammā' là hình thái enclitic của đại từ nhân xưng ngôi thứ nhất số nhiều sở hữu/tặng cách (= amhākaṁ, 'của chúng con'), không phải tiểu từ phủ định. Khớp xử lý G1-01..G1-04 ở sn24_b01 và G1-W01..G1-W04 ở sn24_b02."
+    },
+    {
+      "id": "G1-02",
+      "source": "Gate1",
+      "seg_id": "sn24.10:1.4",
+      "severity": "WARNING",
+      "category": "NEGATION_REVIEW",
+      "decision": "REJECTED",
+      "before": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”",
+      "after": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”",
+      "rationale": "Cảnh báo dương tính giả của regex NEGATION_REVIEW: 'no' trong 'Bhagavaṁmūlakā no, bhante, dhammā' là hình thái enclitic của đại từ nhân xưng ngôi thứ nhất số nhiều sở hữu/tặng cách (= amhākaṁ, 'của chúng con'), không phải tiểu từ phủ định. Khớp xử lý G1-01..G1-04 ở sn24_b01 và G1-W01..G1-W04 ở sn24_b02."
+    },
+    {
+      "id": "G1-03",
+      "source": "Gate1",
+      "seg_id": "sn24.11:1.4",
+      "severity": "WARNING",
+      "category": "NEGATION_REVIEW",
+      "decision": "REJECTED",
+      "before": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”",
+      "after": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”",
+      "rationale": "Cảnh báo dương tính giả của regex NEGATION_REVIEW: 'no' trong 'Bhagavaṁmūlakā no, bhante, dhammā' là hình thái enclitic của đại từ nhân xưng ngôi thứ nhất số nhiều sở hữu/tặng cách (= amhākaṁ, 'của chúng con'), không phải tiểu từ phủ định. Khớp xử lý G1-01..G1-04 ở sn24_b01 và G1-W01..G1-W04 ở sn24_b02."
+    },
+    {
+      "id": "G1-04",
+      "source": "Gate1",
+      "seg_id": "sn24.12:1.4",
+      "severity": "WARNING",
+      "category": "NEGATION_REVIEW",
+      "decision": "REJECTED",
+      "before": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”",
+      "after": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”",
+      "rationale": "Cảnh báo dương tính giả của regex NEGATION_REVIEW: 'no' trong 'Bhagavaṁmūlakā no, bhante, dhammā' là hình thái enclitic của đại từ nhân xưng ngôi thứ nhất số nhiều sở hữu/tặng cách (= amhākaṁ, 'của chúng con'), không phải tiểu từ phủ định. Khớp xử lý G1-01..G1-04 ở sn24_b01 và G1-W01..G1-W04 ở sn24_b02."
+    },
+    {
+      "id": "G1-05",
+      "source": "Gate1",
+      "seg_id": "sn24.13:1.4",
+      "severity": "WARNING",
+      "category": "NEGATION_REVIEW",
+      "decision": "REJECTED",
+      "before": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”",
+      "after": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”",
+      "rationale": "Cảnh báo dương tính giả của regex NEGATION_REVIEW: 'no' trong 'Bhagavaṁmūlakā no, bhante, dhammā' là hình thái enclitic của đại từ nhân xưng ngôi thứ nhất số nhiều sở hữu/tặng cách (= amhākaṁ, 'của chúng con'), không phải tiểu từ phủ định. Khớp xử lý G1-01..G1-04 ở sn24_b01 và G1-W01..G1-W04 ở sn24_b02."
+    },
+    {
+      "id": "G1-06",
+      "source": "Gate1",
+      "seg_id": "sn24.14:1.4",
+      "severity": "WARNING",
+      "category": "NEGATION_REVIEW",
+      "decision": "REJECTED",
+      "before": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”",
+      "after": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”",
+      "rationale": "Cảnh báo dương tính giả của regex NEGATION_REVIEW: 'no' trong 'Bhagavaṁmūlakā no, bhante, dhammā' là hình thái enclitic của đại từ nhân xưng ngôi thứ nhất số nhiều sở hữu/tặng cách (= amhākaṁ, 'của chúng con'), không phải tiểu từ phủ định. Khớp xử lý G1-01..G1-04 ở sn24_b01 và G1-W01..G1-W04 ở sn24_b02."
+    },
+    {
+      "id": "G1-07",
+      "source": "Gate1",
+      "seg_id": "sn24.15:1.4",
+      "severity": "WARNING",
+      "category": "NEGATION_REVIEW",
+      "decision": "REJECTED",
+      "before": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”",
+      "after": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”",
+      "rationale": "Cảnh báo dương tính giả của regex NEGATION_REVIEW: 'no' trong 'Bhagavaṁmūlakā no, bhante, dhammā' là hình thái enclitic của đại từ nhân xưng ngôi thứ nhất số nhiều sở hữu/tặng cách (= amhākaṁ, 'của chúng con'), không phải tiểu từ phủ định. Khớp xử lý G1-01..G1-04 ở sn24_b01 và G1-W01..G1-W04 ở sn24_b02."
+    },
+    {
+      "id": "G1-08",
+      "source": "Gate1",
+      "seg_id": "sn24.16:1.4",
+      "severity": "WARNING",
+      "category": "NEGATION_REVIEW",
+      "decision": "REJECTED",
+      "before": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”",
+      "after": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”",
+      "rationale": "Cảnh báo dương tính giả của regex NEGATION_REVIEW: 'no' trong 'Bhagavaṁmūlakā no, bhante, dhammā' là hình thái enclitic của đại từ nhân xưng ngôi thứ nhất số nhiều sở hữu/tặng cách (= amhākaṁ, 'của chúng con'), không phải tiểu từ phủ định. Khớp xử lý G1-01..G1-04 ở sn24_b01 và G1-W01..G1-W04 ở sn24_b02."
+    },
+    {
+      "id": "G1-09",
+      "source": "Gate1",
+      "seg_id": "sn24.17:1.4",
+      "severity": "WARNING",
+      "category": "NEGATION_REVIEW",
+      "decision": "REJECTED",
+      "before": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”",
+      "after": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”",
+      "rationale": "Cảnh báo dương tính giả của regex NEGATION_REVIEW: 'no' trong 'Bhagavaṁmūlakā no, bhante, dhammā' là hình thái enclitic của đại từ nhân xưng ngôi thứ nhất số nhiều sở hữu/tặng cách (= amhākaṁ, 'của chúng con'), không phải tiểu từ phủ định. Khớp xử lý G1-01..G1-04 ở sn24_b01 và G1-W01..G1-W04 ở sn24_b02."
+    },
+    {
+      "id": "G1-10",
+      "source": "Gate1",
+      "seg_id": "sn24.18:1.4",
+      "severity": "WARNING",
+      "category": "NEGATION_REVIEW",
+      "decision": "REJECTED",
+      "before": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”",
+      "after": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”",
+      "rationale": "Cảnh báo dương tính giả của regex NEGATION_REVIEW: 'no' trong 'Bhagavaṁmūlakā no, bhante, dhammā' là hình thái enclitic của đại từ nhân xưng ngôi thứ nhất số nhiều sở hữu/tặng cách (= amhākaṁ, 'của chúng con'), không phải tiểu từ phủ định. Khớp xử lý G1-01..G1-04 ở sn24_b01 và G1-W01..G1-W04 ở sn24_b02."
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "sn24.10:0.3, 1.3, 2.5, 2.10; sn24.18:6.2",
+      "pali": "Asassatadiṭṭhisutta / ‘asassato loko’”ti? / Asassato ca antavā ca;",
+      "note": "Phân biệt giáo lý bắt buộc giữa 'asassata' (không thường còn — một trong mười kiến chấp vô ký) với 'anicca' (vô thường — tướng trạng thực tại cần chánh quán). Bản cũ ghi 'Vô Thường' gây nghịch lý ngay trong SN 24.10:2.2–2.10. Chốt 'không thường còn' (khớp canonical_tm DN 1) và nhan đề 'Kinh Không Thường Còn Kiến (Asassatadiṭṭhisutta)' đối xứng với sn24.9:0.3 ('Kinh Thường Kiến'), tránh hàm nghĩa thông tục của 'phi thường' hoặc 'bất thường'; cần đồng bộ config.py:4555."
+    },
+    {
+      "seg_id": "sn24.9:3.4; sn24.18:3.4",
+      "pali": "vipariṇāmadhammaṁ, api nu taṁ anupādāya evaṁ diṭṭhi uppajjeyya:",
+      "note": "Mảnh câu nối tiếp sau đoạn lược '…' ở 3.3 (ngầm lặp '[Yaṁ panāniccaṁ dukkhaṁ]'). Lược 'Là pháp ' và dấu ';' tự thêm, bổ sung '…' mở đầu và bỏ 'chăng:' trước dấu hai chấm vì câu sau kết bằng '?”', khớp 100% với sn24.9:3.12, 3.19 và sn24.18:3.11."
+    },
+    {
+      "seg_id": "sn24.18:5.2",
+      "pali": "so attā no ca me siyā;",
+      "note": "Giữ đồng bộ nguyên văn cách diễn đạt với sn22.159:3.2 ('Tự Ngã Ấy, Có Thể Không Có Gì Thuộc Về Ta;' — phán quyết T2 sn22_b35 R1-01), nhan đề sn24.3:0.3 ('Kinh Tự Ngã Ấy'), sn24.4:0.3 ('Kinh Có Thể Không Có Gì Thuộc Về Ta') và quy tắc đại từ sn24_b01 R1-06 ('tôi' cho etaṁ mama ở 5.1; 'ta' cho so attā / no ca me siyā ở 5.2). Dùng chữ thường sau dấu phẩy từ 5.1 để đồng bộ ngữ pháp toàn kệ 5.1–5.4."
+    },
+    {
+      "seg_id": "sn24.9:1.4–sn24.18:1.4",
+      "pali": "“Bhagavaṁmūlakā no, bhante, dhammā …pe…",
+      "note": "Giải trình toàn bộ 10 cảnh báo dương tính giả NEGATION_REVIEW (Gate 1/2): 'no' là đại từ enclitic ngôi 1 số nhiều sở hữu/tặng cách (= amhākaṁ, 'của chúng con'), tuyệt đối không phải từ phủ định. Trong các bài lược ngắn sn24.11–17, tách đóng ngoặc ở 1.4 và mở-đóng ở 1.5 ('“… chắc chắn có đích đến là giác ngộ.”') để phân biệt lời thưa của Tỷ-kheo với câu kết của Thế Tôn mà vẫn giữ cân bằng ngoặc diff=0/0."
+    },
+    {
+      "seg_id": "sn24.9:2.3, 3.11; sn24.10:2.1, 2.8; sn24.18:2.2",
+      "pali": "…pe…",
+      "note": "Thống nhất 100% ký hiệu lược đoạn '…pe…' thành '…' trên cả 20 đoạn lược của sn24_b03 (khớp sn24_b01: 47 '…', 0 '…pe…'). Giữ nguyên khoảng trắng trước dấu '…' theo định dạng TM xuyên suốt sn24_b01–b02 và SN 22. Riêng sn24.9:2.3 giữ trung thực nguyên bản MS lược trực tiếp từ thọ (vedanā) sang hành (saṅkhāra), không chèn tưởng (saññā) như bản dịch EN Sujato."
+    },
+    {
+      "seg_id": "sn24.9:1.2–sn24.18:2.1",
+      "pali": "kiṁ abhinivissa / rūpaṁ abhinivissa / viññāṇaṁ abhinivissa",
+      "note": "'abhinivissa' (bất biến quá khứ phân từ của abhi + ni + √vis) có nghĩa gốc 'bám sâu vào, cố bám, chấp giữ' (không phải thiên lệch pakkhapāta). Giữ 'do thiên chấp' để bảo toàn tính nhất quán 100% với sn24_b01–b02 và sn22.151–158."
+    },
+    {
+      "seg_id": "sn24.9:3.1–3.2; sn24.18:3.1–3.2",
+      "pali": "Taṁ kiṁ maññatha, bhikkhave, / rūpaṁ niccaṁ vā aniccaṁ vā”ti?",
+      "note": "Chuẩn hóa sn24.18:3.1–3.2 từ dấu phẩy và chữ thường ('thế nào, / sắc') sang dấu hỏi và chữ hoa ('thế nào? / Sắc') để thống nhất 100% với sn24.9:3.1–3.2, toàn bộ sn24_b01–b02 và tm_matches sn24.18:3.2."
+    },
+    {
+      "seg_id": "sn24.14:0.3, 1.3; sn24.17:0.3; sn24.18:0.3, 6.4",
+      "pali": "Aññaṁ jīvaṁ aññaṁ sarīraṁ / Hoticanacahoti / Nevahotinanahoti",
+      "note": "Trau chuốt tự nhiên câu thân kinh sn24.14:1.3 ('là khác nhau') và vế kệ sn24.18:6.4 ('và mạng sống khác, thân xác khác.', bỏ lặp 'và … và' và giữ sắc thái lặp aññaṁ … aññaṁ). Bảo toàn các nhan đề 0.3 đã khóa trong config.py:4559, 4562–4563 (đồng bộ sn24.13, 24.36, 24.40) trong khi thân kinh sn24.18 dùng đầy đủ 'chẳng phải có tồn tại, cũng chẳng phải không tồn tại'."
+    },
+    {
+      "seg_id": "sn24.9:3.11, 3.15–3.19; sn24.10:2.7–2.8; sn24.18:3.7–3.11",
+      "pali": "“Aniccaṁ, bhante …pe… / “Yampidaṁ … mutaṁ … / “Yaṁ panāniccaṁ dukkhaṁ vā taṁ sukhaṁ vā”ti?",
+      "note": "Hiệu đính 2 mục TM cũ ghi 'bạch Tôn giả' sang 'bạch Thế Tôn' (sn24.9:3.11, sn24.10:2.8) theo Hiến pháp v1.1.0-LOCKED. Giữ nguyên văn công thức TM khóa cứng 'được cảm nhận' (mutaṁ: mũi, lưỡi, xúc chạm — khớp dn29:29.1, sn24_b01) và '“Cái gì vô thường là khổ hay lạc?”' (khớp sn24_b01, sn22.159:2.4/2.14)."
+    },
+    {
+      "seg_id": "sn24.18:4.3–4.5, 5.0–7.3",
+      "pali": "Aṭṭhārasaveyyākaraṇaṁ niṭṭhitaṁ. / Tassuddānaṁ",
+      "note": "Khôi phục kết phẩm 'Mười tám bài giải thuyết đã kết thúc.' (veyyākaraṇa = giải thuyết), số thứ tự đầy đủ 10 bài (Navamaṁ–Aṭṭhārasamaṁ) và trọn vẹn kệ tóm tắt (Tassuddānaṁ) bị bản HT. Thích Minh Châu lược bỏ. Ghi nhận dị bản nguyên bản Pāli Mahāsaṅgīti: dù 4.3 ('Aṭṭhārasamaṁ') và 4.5 ('Aṭṭhārasaveyyākaraṇaṁ') ghi 18 bài, kệ uddāna (5.1–7.3) chỉ có 11 dòng / 17 mục — khuyết mất bài SN 24.17 ('Hoti ca na ca hoti tathāgato paraṁ maraṇāti') giữa 7.2 và 7.3; bản Việt bảo toàn 1–1 nguyên bản MS, tuyệt đối không tự chèn dòng thiếu."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "sn24.10:0.3",
+      "minh_chau": "Thế Gian Là Vô Thường",
+      "new_vi": "Kinh Không Thường Còn Kiến (Asassatadiṭṭhisutta)",
+      "reason": "T2 chỉnh T1 (R1-01 MODIFIED): tách bạch tuyệt đối 'asassata' (không thường còn) với 'anicca' (vô thường), khớp canonical_tm DN 1 và đối xứng sn24.9:0.3; cần đồng bộ config.py:4555."
+    },
+    {
+      "seg_id": "sn24.10:1.3, 2.5, 2.10; sn24.18:6.2",
+      "minh_chau": "“Thế giới là vô thường”?",
+      "new_vi": "‘Thế giới không thường còn’?” / thế giới không thường còn và hữu biên;",
+      "reason": "T2 chỉnh T1 (R1-02 ACCEPTED): khử nghịch lý thuật ngữ giữa tuệ quán vô thường (anicca) và tà kiến phi thường hằng (asassatadiṭṭhi) trong cùng SN 24.10."
+    },
+    {
+      "seg_id": "sn24.9:3.4; sn24.18:3.4",
+      "minh_chau": "(lược đoạn ghép mảnh)",
+      "new_vi": "“… chịu sự biến hoại, nếu không chấp thủ cái ấy, liệu có khởi lên kiến chấp như sau:",
+      "reason": "T2 chỉnh T1 (R1-03 & R1-04 ACCEPTED): thêm '…' mở đầu, bỏ 'Là pháp ', ';' và 'chăng:' thừa để khớp cú pháp với sn24.9:3.12, 3.19 và sn24.18:3.11."
+    },
+    {
+      "seg_id": "sn24.18:5.2",
+      "minh_chau": "(bản HT. Minh Châu lược bỏ toàn bộ kệ Tassuddānaṁ)",
+      "new_vi": "tự ngã ấy, có thể không có gì thuộc về ta;",
+      "reason": "T2 bác bỏ R1-05: giữ đồng bộ nguyên văn cách diễn đạt của sn22.159:3.2 ('Tự Ngã Ấy, Có Thể Không Có Gì Thuộc Về Ta;'), sn24.3:0.3 và sn24.4:0.3."
+    },
+    {
+      "seg_id": "sn24.9:2.3, 3.11; sn24.10:2.1, 2.8; sn24.18:2.2",
+      "minh_chau": "…pe…",
+      "new_vi": "…",
+      "reason": "T2 chỉnh T1 (R1-06 MODIFIED): thống nhất cả 20/20 đoạn lược trong lô sang '…' khớp sn24_b01, đồng thời giữ khoảng trắng trước '…' theo định dạng TM xuyên suốt SN 22–24."
+    },
+    {
+      "seg_id": "sn24.18:3.1–3.2",
+      "minh_chau": "—Các ông nghĩ thế nào, này các Tỷ-kheo? Sắc là thường hay vô thường?",
+      "new_vi": "“Này các Tỷ-kheo, các ông nghĩ thế nào? / Sắc là thường hay vô thường?”",
+      "reason": "T2 chỉnh T1 (R1-08 MODIFIED): đồng bộ dấu hỏi '?' và chữ hoa 'Sắc' với sn24.9:3.1–3.2 và toàn bộ sn24_b01–b02."
+    },
+    {
+      "seg_id": "sn24.14:1.3; sn24.18:6.4",
+      "minh_chau": "“Mạng với thân là khác”?",
+      "new_vi": "‘Mạng sống và thân xác là khác nhau’?” / và mạng sống khác, thân xác khác.",
+      "reason": "T2 chỉnh T1 (R1-09 MODIFIED): làm mượt tiếng Việt tự nhiên, bỏ lặp 'và … và' ở sn24.18:6.4, giữ nhan đề 0.3 theo config.py:4559."
+    },
+    {
+      "seg_id": "sn24.18:4.3–4.5, 5.0–7.3",
+      "minh_chau": "(lược bỏ số thứ tự, kết phẩm và kệ Tassuddānaṁ)",
+      "new_vi": "Mười tám bài giải thuyết đã kết thúc. / Kệ tóm tắt phẩm này: (11 dòng 1–1 theo MS)",
+      "reason": "T2 chấp thuận R1-12: bảo toàn 1–1 nguyên bản MS (ghi chú kệ uddāna MS khuyết mục SN 24.17 giữa 7.2 và 7.3)."
+    },
+    {
+      "seg_id": "sn24.9:1.4–sn24.18:1.4",
+      "minh_chau": "—Ðối với chúng con, bạch Thế Tôn, các pháp lấy Thế Tôn làm căn bản …",
+      "new_vi": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”",
+      "reason": "T2 bác bỏ cả 10 cảnh báo giả NEGATION_REVIEW của Gate 1 (G1-01..G1-10): 'no' = đại từ sở hữu enclitic 'của chúng con' (= amhākaṁ), giữ nguyên TM."
+    }
+  ]
+}

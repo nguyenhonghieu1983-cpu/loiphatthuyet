@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ud 7.4 — Kinh Đắm Nhiễm Thứ Hai (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Ud 7.4 · Kinh Đắm Nhiễm Thứ Hai</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_UD.html">Mục lục</a> · <a class="nav-link" href="ud7.3_Song_Ngu_Pali_Viet.html">&larr; Ud 7.3</a> · <a class="nav-link" href="ud7.5_Song_Ngu_Pali_Viet.html">Ud 7.5 &rarr;</a></div>
+    <h1 class="doc-title">Ud 7.4 — Kinh Đắm Nhiễm Thứ Hai</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Dutiyasattasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Phật Tự Thuyết (Udāna) — Phẩm 7: Phẩm Nhỏ (Cūḷavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 15 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-ud7.4:0.1"><div class="vi-line"><span class="seg-id">ud7.4:0.1</span> Cảm Hứng Ngữ 7.4</div><div class="pali-line">Udāna 7.4</div></div><div class="seg seg-h1" id="seg-ud7.4:0.2"><div class="vi-line"><span class="seg-id">ud7.4:0.2</span> Kinh Đắm Nhiễm Thứ Hai</div><div class="pali-line">Dutiyasattasutta</div></div><div class="seg seg-para" id="seg-ud7.4:1.1"><div class="vi-line"><span class="seg-id">ud7.4:1.1</span> Tôi đã nghe như vầy:</div><div class="pali-line">Evaṁ me sutaṁ—</div></div><div class="seg seg-para" id="seg-ud7.4:1.2"><div class="vi-line"><span class="seg-id">ud7.4:1.2</span> Một thời, Thế Tôn trú tại Xá-vệ, ở Kỳ Viên, khu vườn của ông Anāthapiṇḍika.</div><div class="pali-line">ekaṁ samayaṁ bhagavā sāvatthiyaṁ viharati jetavane anāthapiṇḍikassa ārāme.</div></div><div class="seg seg-para" id="seg-ud7.4:1.3"><div class="vi-line"><span class="seg-id">ud7.4:1.3</span> Vào lúc bấy giờ, phần lớn người dân ở Xá-vệ sống dính mắc vào các dục, say đắm, tham lam, bị trói buộc, mê muội, đắm đuối, mù quáng và như kẻ cuồng say trong các dục.</div><div class="pali-line">Tena kho pana samayena sāvatthiyā manussā yebhuyyena kāmesu sattā (…) rattā giddhā gathitā mucchitā ajjhosannā andhīkatā sammattakajātā kāmesu viharanti.</div><div class="diff-note"><strong>Đối chiếu (ud7.4:1.3):</strong> Đối chiếu HT. Thích Minh Châu: Lúc bấy giờ, nhiều người ở Sàvatthiphần lớn đắm say quá độ về các dục (như trên III)... trong các dục. — Khôi phục đầy đủ đoạn văn bị lược bỏ ở bản cũ, đặc biệt là tính từ &#x27;andhīkatā&#x27; (mù quáng) — yếu tố duyên khởi trực tiếp dẫn tới câu kệ &#x27;Kāmandhā&#x27; — và bỏ chữ &#x27;quá độ&#x27; (ativelaṁ không có trong Ud 7.4).</div></div><div class="seg seg-para" id="seg-ud7.4:2.1"><div class="vi-line"><span class="seg-id">ud7.4:2.1</span> Rồi vào buổi sáng, Thế Tôn đắp y, mang theo y bát, đi vào Xá-vệ để khất thực.</div><div class="pali-line">Atha kho bhagavā pubbaṇhasamayaṁ nivāsetvā pattacīvaramādāya sāvatthiṁ piṇḍāya pāvisi.</div></div><div class="seg seg-para" id="seg-ud7.4:2.2"><div class="vi-line"><span class="seg-id">ud7.4:2.2</span> Thế Tôn thấy phần lớn những người dân ấy ở Xá-vệ đang sống dính mắc vào các dục, say đắm, tham lam, bị trói buộc, mê muội, đắm đuối, mù quáng và như kẻ cuồng say trong các dục.</div><div class="pali-line">Addasā kho bhagavā sāvatthiyā te manusse yebhuyyena kāmesu satte ratte giddhe gathite mucchite ajjhopanne andhīkate sammattakajāte kāmesu viharante.</div></div><div class="seg seg-para" id="seg-ud7.4:3.1"><div class="vi-line"><span class="seg-id">ud7.4:3.1</span> Rồi sau khi hiểu rõ ý nghĩa ấy, vào lúc bấy giờ Thế Tôn thốt lên lời cảm hứng này:</div><div class="pali-line">Atha kho bhagavā etamatthaṁ viditvā tāyaṁ velāyaṁ imaṁ udānaṁ udānesi:</div></div><div class="seg seg-verse" id="seg-ud7.4:4.1"><div class="vi-line"><span class="seg-id">ud7.4:4.1</span> “Mù lòa vì dục, lưới phủ vây,</div><div class="pali-line">“Kāmandhā jālasañchannā,</div></div><div class="seg seg-verse" id="seg-ud7.4:4.2"><div class="vi-line"><span class="seg-id">ud7.4:4.2</span> Bị tấm màn khát ái phủ kín;</div><div class="pali-line">Taṇhāchadanachāditā;</div></div><div class="seg seg-verse" id="seg-ud7.4:4.3"><div class="vi-line"><span class="seg-id">ud7.4:4.3</span> Bị quyến thuộc kẻ phóng dật trói,</div><div class="pali-line">Pamattabandhunā baddhā,</div><div class="phil-note"><strong>Ngữ văn học (ud7.4:4.3):</strong> &#x27;Pamattabandhunā&#x27; (công cụ cách số ít) có cấu tạo &#x27;pamatta&#x27; (kẻ phóng dật) + &#x27;bandhu&#x27; (quyến thuộc/thân quyến, không phải &#x27;bandha&#x27; = trói buộc), là danh hiệu ẩn dụ quen thuộc trong Kinh tạng chỉ Ác ma (Māra). Ở dòng kế tiếp (4.4), &#x27;kumināmukhe&#x27; chỉ miệng hom của cái lờ đan bắt cá.</div><div class="diff-note"><strong>Đối chiếu (ud7.4:4.3):</strong> Đối chiếu HT. Thích Minh Châu: Lại còn bị trói buộc, / Bởi trói buộc phóng dật, — Sửa lỗi từ nguyên: &#x27;pamattabandhunā&#x27; nghĩa là &#x27;bởi quyến thuộc của kẻ phóng dật&#x27; (danh hiệu ẩn dụ chỉ Ma vương); bản cũ nhầm &#x27;bandhu&#x27; (quyến thuộc) với &#x27;bandha&#x27; (trói buộc), đồng thời giữ rõ thể bị động của &#x27;baddhā&#x27;.</div></div><div class="seg seg-verse" id="seg-ud7.4:4.4"><div class="vi-line"><span class="seg-id">ud7.4:4.4</span> Như cá mắc vào trong miệng lờ;</div><div class="pali-line">Macchāva kumināmukhe;</div></div><div class="seg seg-verse" id="seg-ud7.4:4.5"><div class="vi-line"><span class="seg-id">ud7.4:4.5</span> Họ cứ đi theo già và chết,</div><div class="pali-line">Jarāmaraṇamanventi,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-ud7.4:4.6"><div class="vi-line"><span class="seg-id">ud7.4:4.6</span> Như con bê bú sữa theo mẹ.”</div><div class="pali-line">Vaccho khīrapakova mātaran”ti.</div><div class="diff-note"><strong>Đối chiếu (ud7.4:4.6):</strong> Đối chiếu HT. Thích Minh Châu: Như con bê bú sữa. — Khôi phục danh từ &#x27;mātaraṁ&#x27; (theo mẹ) bị bỏ sót hoàn toàn trong câu kệ kết của bản cũ.</div></div><div class="seg seg-para" id="seg-ud7.4:4.7"><div class="vi-line"><span class="seg-id">ud7.4:4.7</span> Thứ tư.</div><div class="pali-line">Catutthaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_UD.html">Mục lục</a> · <a class="nav-link" href="ud7.3_Song_Ngu_Pali_Viet.html">&larr; Ud 7.3</a> · <a class="nav-link" href="ud7.5_Song_Ngu_Pali_Viet.html">Ud 7.5 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>7.4. Kinh Phật Tự Thuyết 7.4 (Ud 75)</h2><p>- **Mã kinh:** `UD 7.4` (*Dutiyasattasutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Phật Tự Thuyết (Udāna)<br>- **Phẩm / Chương:** Chương 7: Phẩm Nhỏ (Cūḷavagga)<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [UD 7.4 — *Dutiyasattasutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/03_Kinh_Phat_Tu_Thuyet_ud/ud7.4_Dutiyasattasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/ud7.4](https://suttacentral.net/ud7.4)</p><p>---</p><p>Như vầy tôi nghe:</p><p>Một thời Thế Tôn trú ở *Sàvatthi,* tại *Jetavana,* khu vườn ông *Anàthapindika.* Lúc bấy giờ, nhiều người ở *Sàvatthi*phần lớn đắm say quá độ về các dục (như trên III)... trong các dục. Rồi Thế Tôn vào buổi sáng đắp y, cầm bát đi vào *Sàvatthi* để khất thực. Rồi Thế Tôn thấy các người ấy ở *Sàvatthi*... trong các dục.</p><p>Rồi Thế Tôn, sau khi hiểu biết ý nghĩa này, ngay trong lúc ấy, nói lên lời cảm hứng này:</p><p>&gt; *4. Bị mù bởi các dục,*<br>&gt; *Bị bao phủ bởi lưới,*<br>&gt; *Bị ái dục bao trùm,*<br>&gt; *Lại còn bị trói buộc,*<br>&gt; *Bởi trói buộc phóng dật,*<br>&gt; *Như cá mắc miệng lưới,*<br>&gt; *Họ đi đến già chết,*<br>&gt; *Như con bê bú sữa*.</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb13-ptt3.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb13-ptt3.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

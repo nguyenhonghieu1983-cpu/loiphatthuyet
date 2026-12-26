@@ -1,0 +1,380 @@
+{
+  "batch_id": "mn26_b02",
+  "final_sha256": "4b94ae4c71fc871f581f42ce9f21330282efabe0e760544799cad2ec04c4f23c",
+  "summary": {
+    "total_findings": 16,
+    "accepted": 10,
+    "modified": 1,
+    "rejected": 5,
+    "gate1_warnings_total": 0,
+    "gate1_warnings_false_positive": 0,
+    "philological_notes_count": 10,
+    "segments_modified": 22,
+    "modified_segment_ids": [
+      "mn26:20.6",
+      "mn26:20.18",
+      "mn26:20.19",
+      "mn26:21.3",
+      "mn26:22.3",
+      "mn26:23.3",
+      "mn26:24.3",
+      "mn26:25.17",
+      "mn26:26.4",
+      "mn26:26.9",
+      "mn26:31.4",
+      "mn26:31.7",
+      "mn26:33.1",
+      "mn26:33.7",
+      "mn26:35.2",
+      "mn26:36.1",
+      "mn26:36.2",
+      "mn26:37.2",
+      "mn26:38.2",
+      "mn26:39.2",
+      "mn26:40.2",
+      "mn26:41.2"
+    ],
+    "mandatory_tm_sync_segments": [
+      "mn26:20.18",
+      "mn26:20.19",
+      "mn26:31.7"
+    ],
+    "quote_balance": {
+      "double_curly": "0/1 (diff=-1; đóng ngoặc kép ngoài tại mn26:42.5 khớp điểm mở mn26:4.10 trong mn26_b01)",
+      "single_curly": "44/44 (diff=0; khớp 1-1 pali_root.json sau khi bỏ cặp ngoặc dư tại mn26:26.9)",
+      "parens": "1/1 (duy nhất '(Pāsarāsisutta)' tại mn26:42.8; đã bỏ '(như trên)' tại mn26:31.4)",
+      "straight_quotes": 0,
+      "em_dashes": 2,
+      "en_dashes": 0,
+      "ellipses": 14,
+      "eth_char_u00d0": 0,
+      "nesting_errors": 0
+    }
+  },
+  "gate1_warning_resolutions": [],
+  "adjudications": [
+    {
+      "finding_id": "R1-01",
+      "seg_id": "mn26:20.18, mn26:20.19",
+      "source": "R1-BLIND",
+      "severity": "MAJOR",
+      "category": "omission",
+      "issue": "Bỏ sót hoàn toàn động từ mệnh lệnh chính 'Avekkhassu' khiến khổ kệ 20.16–20.19 thiếu vị ngữ chính.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn lỗi MAJOR này (lỗi kế thừa từ tm_matches.json). Khôi phục động từ mệnh lệnh 'Hãy nhìn xuống' ngay tại mn26:20.19 khớp từng dòng với Pāli 'Avekkhassu', đồng thời nâng 'Vị' → 'Bậc' tại mn26:20.18 để song hành trang nghiêm với 'bậc Thiện Tuệ', 'bậc Phổ Nhãn'. Ghi nhận ghi đè có chủ đích tm_matches.json trong mandatory_tm_sync_segments.",
+      "before": "20.18: Vị không còn sầu muộn, trước quần chúng đắm chìm trong sầu khổ, | 20.19: Đang bị sinh và già khuất phục.",
+      "after": "20.18: Bậc không còn sầu muộn, trước quần chúng đắm chìm trong sầu khổ, | 20.19: Hãy nhìn xuống những người đang bị sinh và già khuất phục."
+    },
+    {
+      "finding_id": "R1-02",
+      "seg_id": "mn26:31.7",
+      "source": "R1-BLIND",
+      "severity": "MAJOR",
+      "category": "terminology_inconsistency",
+      "issue": "Chuỗi 6 tính từ Pāli giống hệt mn26:31.3 ('iṭṭhā kantā manāpā piyarūpā kāmūpasaṁhitā rajanīyā') nhưng bản T1 ở 31.7 bị tráo thứ tự và trôi nghĩa sang 'tham ái' (phạm trù taṇhā).",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn lỗi MAJOR này (lỗi bất nhất kế thừa từ tm_matches.json). Đồng bộ 100% chuỗi 6 tính từ tại mn26:31.7 khớp nguyên văn mn26:31.3, tránh lẫn rajanīyā với taṇhā. Ghi nhận ghi đè có chủ đích tm_matches.json trong mandatory_tm_sync_segments.",
+      "before": "Các xúc do thân nhận biết, khả ái, khả lạc, khả ý, khả hỷ, liên hệ đến dục, làm khởi tham ái.",
+      "after": "Các xúc do thân nhận biết, khả ý, khả ái, vừa lòng, đáng mến, liên hệ đến dục, gây tham đắm."
+    },
+    {
+      "finding_id": "R1-03",
+      "seg_id": "mn26:36.1",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "syntax_accuracy",
+      "issue": "Mệnh đề quan hệ 'mà các bậc Thánh tuyên thuyết là ‘người trú xả, chánh niệm, an trú trong lạc’' bị gắn nhầm vào 'lạc thọ' thay vì 'Thiền thứ ba' (tatiyaṁ jhānaṁ).",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Đảo mệnh đề quan hệ về sau 'Thiền thứ ba' để đúng quan hệ ngữ pháp Pāli ('yaṁ taṁ ... tatiyaṁ jhānaṁ') và sáng nghĩa tiếng Việt.",
+      "before": "thân cảm nhận lạc thọ mà các bậc Thánh tuyên thuyết là ‘người trú xả, chánh niệm, an trú trong lạc’, chứng đạt và an trú Thiền thứ ba.",
+      "after": "thân cảm nhận lạc thọ, chứng đạt và an trú Thiền thứ ba, mà các bậc Thánh tuyên thuyết là ‘người trú xả, chánh niệm, an trú trong lạc’."
+    },
+    {
+      "finding_id": "R1-04",
+      "seg_id": "mn26:21.3",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "style_precision",
+      "issue": "Lặp từ 'vươn' trong 'không vươn khỏi mặt nước mà vươn ngang mặt nước'; Pāli 'ṭhitāni' mang nghĩa đứng/ở.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Sửa 'vươn ngang mặt nước' → 'đứng ngang mặt nước' để tránh lặp từ và bám sát động từ ṭhitāni, tương xứng với 'đứng thẳng' ở vế liền sau.",
+      "before": "không vươn khỏi mặt nước mà vươn ngang mặt nước;",
+      "after": "không vươn khỏi mặt nước mà đứng ngang mặt nước;"
+    },
+    {
+      "finding_id": "R1-05",
+      "seg_id": "mn26:23.5, mn26:23.6, mn26:23.9, mn26:23.11, mn26:23.13",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "proper_noun_spelling",
+      "issue": "Mahāsaṅgīti viết 'udako / udakassa' (1 chữ 'd'), còn T1 viết 'Uddaka Rāmaputta' (2 chữ 'dd').",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ việc đổi sang 'Udaka' để bảo toàn 100% tính nhất quán nội kinh với lô mn26_b01 đã khóa (mn26:16.1, 16.3, 16.11, 16.13, 16.22, 16.33 đều dùng 'Uddaka Rāmaputta'), đồng thời khớp quy ước quốc tế PTS / en_sujato.json và HT. Thích Minh Châu. Ghi nhận đầy đủ dị bản chính tả Mahāsaṅgīti 'udako / udakassa' (1 chữ 'd') trong philological_notes và diff_notes_updates; đề xuất bổ sung mục 'Uddaka Rāmaputta' khi rà soát từ điển khóa đợt tới.",
+      "before": "Uddaka Rāmaputta",
+      "after": "Uddaka Rāmaputta"
+    },
+    {
+      "finding_id": "R1-06",
+      "seg_id": "mn26:26.4",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "register_tone",
+      "issue": "Lệch sắc thái đại từ trong cùng mệnh đề: 'vị Sa-môn Gotama' (kính ngữ) nối ngay với 'một kẻ' (khinh ngữ), không đồng nhất với 'ông ấy' ở 26.5–26.6.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Điều chỉnh thành 'Sa-môn Gotama này ... một người sống trong sự dư dật', trung tính và đồng bộ với sắc thái 'ông ấy' ở mn26:26.5–26.6.",
+      "before": "‘Này các Hiền giả, vị Sa-môn Gotama này đang đi tới, một kẻ sống trong sự dư dật,",
+      "after": "‘Này các Hiền giả, Sa-môn Gotama này đang đi tới, một người sống trong sự dư dật,"
+    },
+    {
+      "finding_id": "R1-07",
+      "seg_id": "mn26:33.1, mn26:33.7",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "clarity",
+      "issue": "'agathitā' là phân từ quá khứ phủ định nghĩa bị động/trạng thái; dịch 'không trói buộc' dễ gây hiểu nhầm theo nghĩa chủ động.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Đổi thành 'không bị trói buộc' tại cả mn26:33.1 và mn26:33.7, đồng bộ tuyệt đối với 'bị trói buộc' (gathitā) tại mn26_b01 (mn26:6.4–11.4).",
+      "before": "mà không trói buộc, không mê muội, không đắm nhiễm,",
+      "after": "mà không bị trói buộc, không mê muội, không đắm nhiễm,"
+    },
+    {
+      "finding_id": "R1-08",
+      "seg_id": "mn26:22.3, mn26:23.3, mn26:24.3",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "punctuation_formatting",
+      "issue": "Phân đoạn trước (22.2, 23.2, 24.2) kết thúc bằng dấu chấm phẩy ';' nhưng đầu 22.3, 23.3, 24.3 viết hoa 'Ai'.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Hạ chữ thường 'ai' sau dấu chấm phẩy trên cả ba phân đoạn song song để khớp quy ước chính tả và đồng bộ với 22.7, 23.7, 32.6, 33.6 (ghi nhận điều chỉnh hình thức so với chữ hoa đầu đoạn trong tm_matches.json).",
+      "before": "Ai sẽ mau chóng thấu hiểu Chánh pháp này?’",
+      "after": "ai sẽ mau chóng thấu hiểu Chánh pháp này?’"
+    },
+    {
+      "finding_id": "R1-09",
+      "seg_id": "mn26:26.9",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "quote_consistency",
+      "issue": "Thêm cặp ngoặc đơn ‘Hiền giả’ không có trong Pāli và thiếu nhất quán với mn26:27.2 ('danh xưng Hiền giả').",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Bỏ cặp ngoặc đơn quanh 'Hiền giả' ở mn26:26.9 để thống nhất 100% với mn26:27.2 và đưa số lượng ngoặc đơn toàn lô về đúng 44/44 khớp 1-1 pali_root.json.",
+      "before": "bằng danh xưng ‘Hiền giả’.",
+      "after": "bằng danh xưng Hiền giả."
+    },
+    {
+      "finding_id": "R1-10",
+      "seg_id": "mn26:31.4, mn26:35.2, mn26:36.2, mn26:37.2, mn26:38.2, mn26:39.2, mn26:40.2, mn26:41.2",
+      "source": "R1-BLIND",
+      "severity": "MINOR",
+      "category": "punctuation_formatting",
+      "issue": "Quy cách lược đoạn '…pe…' thiếu nhất quán trong lô: 31.4 thêm '(như trên)' ngoài Pāli; 35.2–41.2 viết dính trước '…' ('gọi là… đi') khác với 27.16, 30.1, 31.5–31.6.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Bỏ chú thích ngoài Pāli '(như trên)' tại mn26:31.4 để song hành với 31.5–31.6 và chuẩn hóa khoảng trắng hai bên dấu '…' ('gọi là … đi') tại mn26:35.2–41.2, đồng bộ nội kinh 100% với mn26:27.16, 30.1, 31.4–31.6 và mn26_b01:13.3 (ghi nhận điều chỉnh hình thức nhỏ so với chuỗi kế thừa từ mn25_b02/tm_matches.json).",
+      "before": "31.4: Các âm thanh do tai nhận biết … (như trên) … | 35.2–41.2: được gọi là… đi khỏi tầm nhìn của Ác ma.",
+      "after": "31.4: Các âm thanh do tai nhận biết … | 35.2–41.2: được gọi là … đi khỏi tầm nhìn của Ác ma."
+    },
+    {
+      "finding_id": "R1-11",
+      "seg_id": "mn26:20.6",
+      "source": "R1-BLIND",
+      "severity": "INFO",
+      "category": "nuance",
+      "issue": "Pāli dùng cách nhân quả + hiện tại ('assavanatā dhammassa parihāyanti'), T1 chuyển nhẹ sang giả định tương lai ('nếu ... thì sẽ ...'); lưu ý xen kẽ 'Pháp' / 'Chánh pháp' trong mục 20.",
+      "decision": "MODIFIED",
+      "rationale": "Tiếp nhận phần sửa sắc thái nhân quả hiện tại ('nếu không được nghe ... thì sẽ bị thoái đọa' → 'do không được nghe ... nên bị thoái đọa'), song giữ chữ 'Chánh pháp' tại 20.6 để đồng bộ liền mạch với 20.7, 20.13, 20.17, 20.22 ('Pháp' tại 20.2, 20.5 tự nhiên trong cụm 'thuyết Pháp').",
+      "before": "nếu không được nghe Chánh pháp thì sẽ bị thoái đọa;",
+      "after": "do không được nghe Chánh pháp nên bị thoái đọa;"
+    },
+    {
+      "finding_id": "R1-12",
+      "seg_id": "mn26:20.12, mn26:20.13",
+      "source": "R1-BLIND",
+      "severity": "INFO",
+      "category": "explication",
+      "issue": "'apāpuretaṁ' tăng cường thành 'mở tung' và 'suṇantu' bổ sung chủ ngữ ẩn 'chúng sinh'.",
+      "decision": "REJECTED",
+      "rationale": "Không sửa chính văn vì bản thân R1 xác nhận chấp nhận được trong văn kệ; 'mở tung' và chủ ngữ ẩn 'chúng sinh' tự nhiên, trang trọng và giữ trọn khí thế thỉnh Pháp của Phạm thiên Sahampati. Ghi nhận nghĩa sát chữ ('mở ra', 'họ') trong philological_notes.",
+      "before": "Xin Ngài hãy mở tung cánh cửa Bất tử này, / Để chúng sinh được nghe Chánh pháp do bậc không uế nhiễm chứng ngộ.",
+      "after": "Xin Ngài hãy mở tung cánh cửa Bất tử này, / Để chúng sinh được nghe Chánh pháp do bậc không uế nhiễm chứng ngộ."
+    },
+    {
+      "finding_id": "R1-13",
+      "seg_id": "mn26:21.6, mn26:21.7",
+      "source": "R1-BLIND",
+      "severity": "INFO",
+      "category": "punctuation_poetry",
+      "issue": "Dấu phẩy cuối dòng 21.6 ('cho những ai,') hơi gượng về nhịp so với chỗ ngắt Pāli sau 'ye sotavanto'.",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên văn và dấu ngắt dòng kế thừa từ tm_matches.json vì dấu phẩy cuối dòng kệ 21.6 đánh dấu nhịp nghỉ tự nhiên trước vế nối 'Có tai để nghe' viết hoa đầu dòng 21.7. Ghi nhận điểm ngắt mệnh đề Pāli trong philological_notes.",
+      "before": "‘Cửa Bất tử đã mở rộng cho những ai, / Có tai để nghe, hãy khởi phát lòng tin;",
+      "after": "‘Cửa Bất tử đã mở rộng cho những ai, / Có tai để nghe, hãy khởi phát lòng tin;"
+    },
+    {
+      "finding_id": "R1-14",
+      "seg_id": "mn26:25.17",
+      "source": "R1-BLIND",
+      "severity": "INFO",
+      "category": "nuance",
+      "issue": "'nibbuto' chỉ Đức Phật đang tại thế sau khi dập lửa phiền não; 'đã tịch diệt' dễ khiến độc giả hiện đại liên tưởng nhầm tới nhập diệt (parinibbāna).",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận gọt sắc thái chính xác. Đổi 'đã tịch diệt' → 'đã tịch tịnh' để phản ánh đúng trạng thái thanh lương, an tịnh khi còn tại thế của Đức Thế Tôn.",
+      "before": "Ta đã mát dịu, đã tịch diệt.",
+      "after": "Ta đã mát dịu, đã tịch tịnh."
+    },
+    {
+      "finding_id": "R1-15",
+      "seg_id": "mn26:32.3, mn26:33.3, mn26:42.8",
+      "source": "R1-BLIND",
+      "severity": "INFO",
+      "category": "explication",
+      "issue": "'pāsarāsi' nghĩa đen là 'đống bẫy', không có từ riêng chỉ 'mồi' (āmisa).",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên 'đống bẫy mồi' và nhan đề 'Kinh Đống Bẫy Mồi (Pāsarāsisutta)' để nhất quán tuyệt đối với mn26_b01:0.2 (đã bác bỏ F03), meta.json phase3_03 và liên kết ẩn dụ với MN 25 (Nivāpasutta). Ghi nhận rõ nghĩa đen từ nguyên 'pāsa + rāsi' và tên truyền thống Ariyapariyesanasutta / Kinh Thánh Cầu trong philological_notes và diff_notes_updates.",
+      "before": "đống bẫy mồi / Kinh Đống Bẫy Mồi (Pāsarāsisutta)",
+      "after": "đống bẫy mồi / Kinh Đống Bẫy Mồi (Pāsarāsisutta)"
+    },
+    {
+      "finding_id": "R1-16",
+      "seg_id": "mn26:34.5, mn26:42.2",
+      "source": "R1-BLIND",
+      "severity": "INFO",
+      "category": "syntax_ambiguity",
+      "issue": "Dấu phẩy Mahāsaṅgīti đặt sau 'apadaṁ', còn bản dịch gắn 'không dấu vết' vào vế 'vadhitvā māracakkhuṁ'.",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên đồng bộ 100% giữa mn26:34.5, mn26:42.2 và bản đã khóa liên kinh mn25_b02 (mn25:12.2, 20.2); cả hai cách ngắt đều có cơ sở truyền thống chú giải. Ghi nhận vị trí dấu phẩy Mahāsaṅgīti trong philological_notes.",
+      "before": "làm mù mắt Ma vương, đoạn diệt không dấu vết con mắt của Ma vương, đi khỏi tầm nhìn của Ác ma.",
+      "after": "làm mù mắt Ma vương, đoạn diệt không dấu vết con mắt của Ma vương, đi khỏi tầm nhìn của Ác ma."
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "mn26:20.1–20.23",
+      "note": "Đoạn Phạm thiên Sahampati thỉnh Pháp: bảo toàn duy nhất 1 cặp gạch ngang dài '—' tại mn26:20.3 khớp trực tiếp dấu câu Pāli. Khắc phục lỗi MAJOR R1-01 tại mn26:20.18–20.19 (ghi đè có chủ đích tm_matches.json): khôi phục động từ mệnh lệnh chính 'Avekkhassu' ('Hãy nhìn xuống những người đang bị sinh và già khuất phục.') và nâng 'Vị' → 'Bậc' tại 20.18. Chỉnh R1-11 tại 20.6 sát nhân quả hiện tại ('assavanatā dhammassa parihāyanti' → 'do không được nghe Chánh pháp nên bị thoái đọa;'); ghi nhận 'sumedha' = bậc Thiện Tuệ (sửa nhầm 'Thiện Thệ' ở SC 45) và nghĩa sát chữ 'mở ra'/'họ' cho 'apāpuretaṁ'/'suṇantu' (R1-12)."
+    },
+    {
+      "seg_id": "mn26:21.1–21.10",
+      "note": "Đức Thế Tôn dùng Phật nhãn quán xét thế gian và ẩn dụ hồ sen ba hạng: sửa R1-04 tại mn26:21.3 ('samodakaṁ ṭhitāni' → 'đứng ngang mặt nước', bỏ lặp từ 'vươn' và khớp tương phản với 'đứng thẳng'). Bảo toàn hiệu đính 'pamuñcantu saddhaṁ' = 'hãy khởi phát lòng tin' (ngược với lỗi 'từ bỏ tín tâm không chính xác' ở SC 48). Giữ dấu phẩy cuối dòng kệ 21.6 kế thừa TM, lưu ý chỗ ngắt Pāli sau mệnh đề quan hệ 'ye sotavanto' (R1-13)."
+    },
+    {
+      "seg_id": "mn26:22.1–24.10",
+      "note": "Tầm đối tượng thuyết Pháp đầu tiên: bác bỏ R1-05 để giữ thống nhất 'Uddaka Rāmaputta' trên cả 5 đoạn 23.5, 23.6, 23.9, 23.11, 23.13, khớp tuyệt đối lô mn26_b01 đã khóa (16.1–16.33), quy ước PTS / en_sujato.json và HT. Thích Minh Châu; đồng thời ghi nhận dị bản chính tả Mahāsaṅgīti 'udako / udakassa' (1 chữ 'd') và đề xuất rà soát khóa mục này ở kỳ cập nhật từ điển tới. Chuẩn hóa 'abhidosa' = 'đêm hôm qua', hạ chữ thường 'ai' sau dấu ';' tại 22.3, 23.3, 24.3 (R1-08), và áp dụng proper_noun_canonical_map tại 24.9 (Ba-la-nại, Isipatana, Vườn Nai)."
+    },
+    {
+      "seg_id": "mn26:25.1–25.27",
+      "note": "Cuộc gặp Upaka giữa Gayā và cội Bồ-đề: trung tính hóa 'ājīvaka' thành 'vị khổ hạnh phái Ājīvaka' (bỏ sắc thái miệt thị 'tà mạng ngoại đạo' của SC 53), giữ dấu phụ Gayā, Ājīvaka, Kāsi và gạch nối Bồ-đề. Theo R1-14, gọt 'nibbuto' tại 25.17 từ 'đã tịch diệt' → 'đã tịch tịnh' để tránh nhầm với nhập diệt (parinibbāna) khi Đức Phật đang tại thế. Bảo toàn 'arahasi' = xứng đáng (25.22) và phương ngữ Māgadhī 'hupeyyapāvuso' = 'Có thể là vậy, này Hiền giả' (25.27)."
+    },
+    {
+      "seg_id": "mn26:26.1–28.6",
+      "note": "Tái ngộ nhóm năm Tỷ-kheo tại Isipatana: chỉnh R1-06 tại 26.4 ('Sa-môn Gotama này ... một người sống trong sự dư dật') để bỏ lệch sắc thái giữa kính ngữ 'vị' và khinh ngữ 'một kẻ', khớp đại từ 'ông ấy' ở 26.5–26.6. Chỉnh R1-09 tại 26.9: bỏ cặp ngoặc đơn thừa quanh 'Hiền giả' cho đồng nhất với 27.2 và khớp 1-1 pali_root.json. Ghi nhận chữ 'no' tại 28.2 ('abhijānātha me no tumhe') là tiểu từ enclitic nghi vấn, đã chuyển mượt bằng kết câu 'chưa?'."
+    },
+    {
+      "seg_id": "mn26:29.1–30.3",
+      "note": "Giáo giới luân phiên và chứng quả của nhóm năm Tỷ-kheo: tại 29.3 và 29.5, 'chabbaggiyā yāpema' được dịch chuẩn 'cả nhóm sáu người chúng tôi' (Đức Phật + 5 vị, phân biệt với 'Lục quần Tỷ-kheo' trong Luật tạng). Giữ 3 dấu '…' tại 30.1 tương ứng các vế lược '…pe…'. Tại 30.3, bảo toàn hiệu đính lỗi lẫn dòng/OCR nặng của SC 81 thành '‘Sự giải thoát của chúng tôi là bất động, đây là đời sống cuối cùng, nay không còn tái sinh nữa.’' (đúng đại từ 'no' = của chúng tôi)."
+    },
+    {
+      "seg_id": "mn26:31.1–31.8",
+      "note": "Năm dục trưởng dưỡng: khắc phục lỗi MAJOR R1-02 tại mn26:31.7 (ghi đè có chủ đích tm_matches.json) — đồng bộ nguyên văn chuỗi 6 tính từ Pāli 'iṭṭhā kantā manāpā piyarūpā kāmūpasaṁhitā rajanīyā' với mn26:31.3 ('khả ý, khả ái, vừa lòng, đáng mến, liên hệ đến dục, gây tham đắm'), chấm dứt tráo thứ tự và trôi nghĩa sang 'tham ái' (taṇhā). Theo R1-10, bỏ chú thích ngoài Pāli '(như trên)' tại mn26:31.4 để song hành với 31.5–31.6."
+    },
+    {
+      "seg_id": "mn26:32.1–33.8",
+      "note": "Ẩn dụ con nai rừng trên đống bẫy mồi: bảo toàn đối xứng cực tính giữa 32.1/32.7 và 33.1/33.7; theo R1-07, đổi 'không trói buộc' → 'không bị trói buộc' cho phân từ bị động/trạng thái phủ định 'agathitā' tại 33.1 và 33.7, khớp 'bị trói buộc' ở mn26_b01 (6.4–11.4). Về R1-15, ghi nhận 'pāsarāsi' nghĩa mặt chữ là 'đống bẫy' (không có từ riêng chỉ 'mồi'/āmisa), giữ 'đống bẫy mồi' nhất quán với nhan đề khóa mn26_b01:0.2 và liên kết MN 25 Nivāpasutta."
+    },
+    {
+      "seg_id": "mn26:34.1–42.8",
+      "note": "Bốn Thiền sắc giới, bốn Vô sắc xứ và Diệt thọ tưởng định: sửa R1-03 tại mn26:36.1, đặt mệnh đề quan hệ 'mà các bậc Thánh tuyên thuyết là ‘người trú xả, chánh niệm, an trú trong lạc’' về sau 'Thiền thứ ba' (tatiyaṁ jhānaṁ). Theo R1-10, chuẩn hóa khoảng trắng hai bên dấu '…' ('gọi là … đi') tại 35.2–41.2 (ghi nhận điều chỉnh hình thức nhỏ so với chuỗi kế thừa từ mn25_b02). Giữ nguyên khóa liên kinh mn25_b02 tại 34.5 và 42.2 (R1-16, ghi nhận dấu phẩy Mahāsaṅgīti sau 'apadaṁ'). Dòng kết 42.8 giữ 'Kinh Đống Bẫy Mồi (Pāsarāsisutta), bài kinh thứ sáu, chấm dứt.' đồng thời ghi nhận tên truyền thống Ariyapariyesanasutta / Kinh Thánh Cầu."
+    },
+    {
+      "seg_id": "Hậu kiểm hình thức 191 đoạn & Code Gate 2",
+      "note": "Đối chiếu toàn vẹn 191/191 khóa và liên mạch ngoặc kép với mn26_b01_final.json: dấu kép cong ‘0/1’ (dq_diff=-1) đóng đúng dấu mở “ tại mn26:4.10 trong mn26_b01 tại mn26:42.5; ngoặc đơn cong ‘44/44’ (sq_diff=0) khớp 1-1 pali_root.json sau khi sửa R1-09; ngoặc tròn ‘1/1’ duy nhất '(Pāsarāsisutta)' tại 42.8; đúng 1 cặp '—' khớp Pāli tại 20.3; 0 ngoặc thẳng, 0 en-dash, 0 ETH 'Ð', 0 sanh/nhứt/Tỳ-kheo/Tì-kheo, 0 từ nối kiểu AI, 0 khoảng trắng thừa; mọi dấu '…' đều có khoảng trắng đúng quy cách (14 dấu). Gate 1: 0 cảnh báo. 22 phân đoạn chỉnh sửa (10 A, 1 M, 5 R). Code Gate 2: PASS (hard_errors=0, warnings=0)."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "mn26:20.6",
+      "minh_chau": "nếu không được nghe Chánh pháp thì sẽ bị thoái đọa",
+      "new_vi": "do không được nghe Chánh pháp nên bị thoái đọa;",
+      "reason": "T2 điều chỉnh R1-11 (INFO): sát cách nhân quả + hiện tại 'assavanatā ... parihāyanti', giữ 'Chánh pháp' nhất quán mục 20."
+    },
+    {
+      "seg_id": "mn26:20.18, mn26:20.19",
+      "minh_chau": "Vị không còn sầu muộn ... Đang bị sinh và già khuất phục. (TM bỏ sót Avekkhassu)",
+      "new_vi": "Bậc không còn sầu muộn, trước quần chúng đắm chìm trong sầu khổ, / Hãy nhìn xuống những người đang bị sinh và già khuất phục.",
+      "reason": "T2 chấp nhận R1-01 (MAJOR): khôi phục động từ mệnh lệnh chính 'Avekkhassu' bị sót trong TM; nâng 'Vị' → 'Bậc'."
+    },
+    {
+      "seg_id": "mn26:21.3",
+      "minh_chau": "không vươn khỏi mặt nước mà vươn ngang mặt nước",
+      "new_vi": "không vươn khỏi mặt nước mà đứng ngang mặt nước;",
+      "reason": "T2 chấp nhận R1-04 (MINOR): bỏ lặp từ 'vươn', bám sát 'ṭhitāni'."
+    },
+    {
+      "seg_id": "mn26:22.3, mn26:23.3, mn26:24.3",
+      "minh_chau": "Ai sẽ mau chóng thấu hiểu Chánh pháp này?’",
+      "new_vi": "ai sẽ mau chóng thấu hiểu Chánh pháp này?’",
+      "reason": "T2 chấp nhận R1-08 (MINOR): viết thường sau dấu chấm phẩy cuối 22.2/23.2/24.2."
+    },
+    {
+      "seg_id": "mn26:23.5, mn26:23.6, mn26:23.9, mn26:23.11, mn26:23.13",
+      "minh_chau": "Uddaka Rāmaputta (dị bản Mahāsaṅgīti: udako/udakassa)",
+      "new_vi": "Uddaka Rāmaputta",
+      "reason": "T2 bác bỏ R1-05 (MINOR): giữ nhất quán với mn26_b01 đã khóa, PTS / en_sujato.json và HT. Thích Minh Châu; ghi chú dị bản 1 chữ 'd' của Mahāsaṅgīti."
+    },
+    {
+      "seg_id": "mn26:25.17",
+      "minh_chau": "Ta đã mát dịu, đã tịch diệt.",
+      "new_vi": "Ta đã mát dịu, đã tịch tịnh.",
+      "reason": "T2 chấp nhận R1-14 (INFO): làm rõ nghĩa 'nibbuto' khi Đức Phật đang tại thế, tránh nhầm với nhập diệt (parinibbāna)."
+    },
+    {
+      "seg_id": "mn26:26.4",
+      "minh_chau": "vị Sa-môn Gotama này đang đi tới, một kẻ sống trong sự dư dật",
+      "new_vi": "Sa-môn Gotama này đang đi tới, một người sống trong sự dư dật",
+      "reason": "T2 chấp nhận R1-06 (MINOR): thống nhất sắc thái đại từ trung tính với 'ông ấy' ở 26.5–26.6."
+    },
+    {
+      "seg_id": "mn26:26.9",
+      "minh_chau": "bằng danh xưng ‘Hiền giả’.",
+      "new_vi": "bằng danh xưng Hiền giả.",
+      "reason": "T2 chấp nhận R1-09 (MINOR): đồng bộ với mn26:27.2 và khớp 1-1 ngoặc đơn pali_root.json (44/44)."
+    },
+    {
+      "seg_id": "mn26:31.4, mn26:35.2–41.2",
+      "minh_chau": "31.4: … (như trên) … | 35.2–41.2: gọi là… đi",
+      "new_vi": "31.4: Các âm thanh do tai nhận biết … | 35.2–41.2: gọi là … đi",
+      "reason": "T2 chấp nhận R1-10 (MINOR): bỏ chú thích ngoài Pāli '(như trên)' và đồng bộ khoảng trắng hai bên '…' trong toàn kinh MN 26."
+    },
+    {
+      "seg_id": "mn26:31.7",
+      "minh_chau": "khả ái, khả lạc, khả ý, khả hỷ, liên hệ đến dục, làm khởi tham ái (TM)",
+      "new_vi": "Các xúc do thân nhận biết, khả ý, khả ái, vừa lòng, đáng mến, liên hệ đến dục, gây tham đắm.",
+      "reason": "T2 chấp nhận R1-02 (MAJOR): đồng bộ chính xác chuỗi 6 tính từ Pāli với mn26:31.3, tránh lẫn rajanīyā với taṇhā."
+    },
+    {
+      "seg_id": "mn26:33.1, mn26:33.7",
+      "minh_chau": "không trói buộc, không mê muội, không đắm nhiễm",
+      "new_vi": "không bị trói buộc, không mê muội, không đắm nhiễm",
+      "reason": "T2 chấp nhận R1-07 (MINOR): làm rõ sắc thái bị động/trạng thái của 'agathitā', đồng bộ mn26_b01 ('bị trói buộc')."
+    },
+    {
+      "seg_id": "mn26:36.1",
+      "minh_chau": "lạc thọ mà các bậc Thánh tuyên thuyết là ‘người trú xả...’, chứng đạt và an trú Thiền thứ ba",
+      "new_vi": "lạc thọ, chứng đạt và an trú Thiền thứ ba, mà các bậc Thánh tuyên thuyết là ‘người trú xả, chánh niệm, an trú trong lạc’.",
+      "reason": "T2 chấp nhận R1-03 (MINOR): gắn đúng mệnh đề quan hệ vào 'Thiền thứ ba' (tatiyaṁ jhānaṁ)."
+    },
+    {
+      "seg_id": "mn26:32.3, mn26:33.3, mn26:42.8",
+      "minh_chau": "Kinh Thánh cầu (Ariyapariyesanasutta)",
+      "new_vi": "đống bẫy mồi / Kinh Đống Bẫy Mồi (Pāsarāsisutta)",
+      "reason": "T2 bác bỏ R1-15 (INFO): nhất quán mn26_b01:0.2 và meta.json; ghi chú nghĩa đen pāsa+rāsi ('đống bẫy')."
+    },
+    {
+      "seg_id": "mn26:34.5, mn26:42.2",
+      "minh_chau": "làm mù mắt Ma vương, đoạn diệt không dấu vết con mắt của Ma vương, đi khỏi tầm nhìn của Ác ma",
+      "new_vi": "giữ nguyên (khóa liên kinh mn25_b02)",
+      "reason": "T2 bác bỏ R1-16 (INFO): giữ đồng bộ với mn25:12.2, 20.2; ghi nhận dấu phẩy Mahāsaṅgīti sau 'apadaṁ'."
+    }
+  ],
+  "coordinator_cross_batch_sync": [
+    "Đồng bộ theo mn30_b01 R1-01/T2: Pāsarāsi (\"đống bẫy\", pāsa + rāsi) → thay \"Đống Bẫy Mồi\"/\"đống bẫy mồi\" tại ['mn26:32.3', 'mn26:33.3', 'mn26:42.8']."
+  ]
+}

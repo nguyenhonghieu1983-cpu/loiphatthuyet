@@ -1,0 +1,417 @@
+{
+  "batch_id": "an4_b33",
+  "phase": "phase5_07",
+  "sutta_range": "an4.187–an4.190",
+  "sutta_titles": [
+    "an4.187: Kinh Vassakāra (Vassakārasutta)",
+    "an4.188: Kinh Upaka (Upakasutta)",
+    "an4.189: Kinh Pháp Cần Chứng Ngộ (Sacchikaraṇīyasutta)",
+    "an4.190: Kinh Ngày Bố-tát (Uposathasutta) [ĐÃ ĐỔI TỪ 'Kinh Ngày Trai Giới' — CẦN ĐỒNG BỘ config.py]"
+  ],
+  "config_sync_required": [
+    {
+      "uid": "an4.190",
+      "field": "title_vi",
+      "old_value": "Kinh Ngày Trai Giới",
+      "new_value": "Kinh Ngày Bố-tát",
+      "reason": "F02 (MEDIUM): đồng bộ với an4.190:1.2, 8.4 và tiền lệ toàn kho (Bố-tát 119 vs Trai giới 2; tadahuposathe 33/33; ud5.5:0.2 Kinh Ngày Bố-tát)."
+    }
+  ],
+  "segment_count": 153,
+  "final_sha256": "78dfa07414a5e4f61c7904585bcef68569ef83fb8c057a202324ad87bd8ec1c5",
+  "r1_summary": {
+    "total_findings": 15,
+    "by_severity": {
+      "HIGH": 0,
+      "MEDIUM": 2,
+      "LOW": 7,
+      "INFO": 6
+    },
+    "critical_focus": "2M (F01 an4.188:2.6 ummujjamānakaṁyeva; F02 an4.190 đồng bộ uposatha giữa :0.3, :1.2, :8.4); 7L (F03–F09); 6I (F10–F15, gồm liên kết chéo lô an4.190:8.3 với an4.186:0.3)."
+  },
+  "t2_summary": {
+    "verdict_counts": {
+      "ACCEPTED": 10,
+      "MODIFIED": 3,
+      "REJECTED": 2
+    },
+    "edited_segments_count": 37,
+    "edited_segments": [
+      "an4.187:4.7",
+      "an4.187:4.8",
+      "an4.187:5.1",
+      "an4.187:6.2",
+      "an4.187:6.3",
+      "an4.187:6.4",
+      "an4.187:6.5",
+      "an4.187:7.1",
+      "an4.188:2.2",
+      "an4.188:2.3",
+      "an4.188:2.4",
+      "an4.188:2.5",
+      "an4.188:2.6",
+      "an4.188:2.7",
+      "an4.188:5.3",
+      "an4.190:0.3",
+      "an4.190:1.1",
+      "an4.190:1.2",
+      "an4.190:2.1",
+      "an4.190:2.4",
+      "an4.190:3.1",
+      "an4.190:3.2",
+      "an4.190:3.3",
+      "an4.190:3.4",
+      "an4.190:4.1",
+      "an4.190:4.4",
+      "an4.190:5.1",
+      "an4.190:5.2",
+      "an4.190:5.5",
+      "an4.190:5.6",
+      "an4.190:6.1",
+      "an4.190:6.6",
+      "an4.190:7.1",
+      "an4.190:7.2",
+      "an4.190:7.3",
+      "an4.190:8.3",
+      "an4.190:8.4"
+    ],
+    "philological_notes_count": 9,
+    "quote_balance": {
+      "double": "17/17",
+      "single": "31/31",
+      "double_diff": 0,
+      "single_diff": 0,
+      "nesting_errors": 0,
+      "nesting_error_details": [],
+      "by_sutta": {
+        "an4.187": {
+          "double": "10/10",
+          "single": "17/17",
+          "double_diff": 0,
+          "single_diff": 0
+        },
+        "an4.188": {
+          "double": "5/5",
+          "single": "9/9",
+          "double_diff": 0,
+          "single_diff": 0
+        },
+        "an4.189": {
+          "double": "1/1",
+          "single": "0/0",
+          "double_diff": 0,
+          "single_diff": 0
+        },
+        "an4.190": {
+          "double": "1/1",
+          "single": "5/5",
+          "double_diff": 0,
+          "single_diff": 0
+        }
+      }
+    },
+    "hygiene_clean": true,
+    "hygiene_issues": [],
+    "locked_term_check_hits": [],
+    "em_dash_balance": "4",
+    "em_dash_note": "4 dấu gạch ngang dài (—) tạo thành 2 cặp đồng vị ngữ cân đối tại an4.187:6.2–6.3 và 6.4–6.5, bám sát dấu '—' trong Bilara Pāli ở 6.2 và 6.4 và chuẩn Hiến pháp v1.1.0-LOCKED."
+  },
+  "known_gate_false_positives": [],
+  "adjudications": [
+    {
+      "id": "F01",
+      "seg_id": "an4.188:2.6",
+      "severity": "MEDIUM",
+      "category": "OMISSION_COLLOCATION",
+      "decision": "ACCEPTED",
+      "reason": "Bổ sung tân ngữ 'một kẻ' cho phân từ đối cách 'ummujjamānakaṁyeva' (không tự gán 'cá'/'con vật săn' ngoài nguyên bản), đổi 'chiếc bẫy lớn' sang 'dây thòng lọng lớn' sát nghĩa 'mahatā pāsena bandheyya', và đồng bộ 'dây thòng lọng biện luận lớn' cùng nhịp 'ngay khi vừa mới trồi lên' tại an4.188:2.7 ('vādapāsena').",
+      "applied_segs": [
+        "an4.188:2.6",
+        "an4.188:2.7"
+      ],
+      "final_text": "“Bạch Thế Tôn, ví như có người dùng dây thòng lọng lớn trói chặt một kẻ ngay khi vừa trồi lên; / cũng vậy, bạch Thế Tôn, ngay khi vừa mới trồi lên, con đã bị Thế Tôn trói chặt bằng dây thòng lọng biện luận lớn.”"
+    },
+    {
+      "id": "F02",
+      "seg_id": "an4.190:1.2",
+      "severity": "MEDIUM",
+      "category": "TERMINOLOGY_CONSISTENCY",
+      "decision": "MODIFIED",
+      "reason": "Đồng bộ 'uposatha' cả 3 vị trí (:0.3, :1.2, :8.4) nhưng CHỐT theo 'Bố-tát' thay vì gợi ý đầu 'Trai giới' của R1, dựa trên tiền lệ toàn kho đã duyệt (Bố-tát: 119 lượt vs Trai giới: 2 lượt; tadahuposathe: 33/33 dùng 'ngày Bố-tát'; ud5.5:0.2 Uposathasutta = 'Kinh Ngày Bố-tát'). Đổi an4.190:0.3 → 'Kinh Ngày Bố-tát' (CẦN ĐỒNG BỘ config.py) và an4.190:8.4 → 'Ngày Bố-tát.', giữ 'ngày Bố-tát ấy' tại an4.190:1.2.",
+      "applied_segs": [
+        "an4.190:0.3",
+        "an4.190:8.4"
+      ],
+      "final_text": "0.3: Kinh Ngày Bố-tát | 1.2: Lúc bấy giờ, đúng ngày Bố-tát ấy, Thế Tôn đang ngồi, có chúng Tỷ-kheo vây quanh. | 8.4: Upaka, Pháp Cần Chứng Ngộ và Ngày Bố-tát."
+    },
+    {
+      "id": "F03",
+      "seg_id": "an4.187:4.7",
+      "severity": "LOW",
+      "category": "PHILOLOGY_NUANCE",
+      "decision": "ACCEPTED",
+      "reason": "Làm rõ tiền tố nhấn mạnh 'adhi-' trong cả hai cặp song song 'karaṇīyādhikaraṇīyesu vacanīyādhivacanīyesu' (tránh dịch 'adhivacanīya' nghiêng sang 'thuyết giải') và khôi phục cấu trúc so sánh kép 'alamatthadasatarehi alamatthadasataro' ('vốn đã rất thấu đạt lợi ích') đồng bộ trên cả 6 đoạn 4.7, 4.8, 5.1, 6.3, 6.5, 7.1.",
+      "applied_segs": [
+        "an4.187:4.7",
+        "an4.187:4.8",
+        "an4.187:5.1",
+        "an4.187:6.3",
+        "an4.187:6.5",
+        "an4.187:7.1"
+      ],
+      "final_text": "có phải vua Eḷeyya là người hiền trí, về những việc cần làm và những việc trọng yếu hơn cần giải quyết, về những lời nên nói và những lời trọng yếu hơn cần nói, nhà vua còn thấu đạt lợi ích hơn cả những bậc vốn đã rất thấu đạt lợi ích?’"
+    },
+    {
+      "id": "F04",
+      "seg_id": "an4.187:6.2",
+      "severity": "LOW",
+      "category": "PUNCTUATION_SYNTAX",
+      "decision": "MODIFIED",
+      "reason": "Sửa dấu hai chấm gãy nhịp và lược đại từ 'họ' lặp thừa ở 6.2–6.5, nhưng dùng cặp dấu gạch ngang dài '—' khớp đúng Bilara Pāli tại 6.2/6.4 và chuẩn Hiến pháp v1.1.0-LOCKED (cũng khớp kiểu trình bày an4.186:4.7) thay vì tách ngoặc đơn '(' ở 6.2 và ')' ở 6.3.",
+      "applied_segs": [
+        "an4.187:6.2",
+        "an4.187:6.3",
+        "an4.187:6.4",
+        "an4.187:6.5"
+      ],
+      "final_text": "có phải các cận thần của vua Eḷeyya— Yamaka, Moggalla, Ugga, Nāvindakī, Gandhabba và Aggivessa—là những người hiền trí, về những việc cần làm và những việc trọng yếu hơn cần giải quyết, về những lời nên nói và những lời trọng yếu hơn cần nói, còn thấu đạt lợi ích hơn cả những bậc vốn đã rất thấu đạt lợi ích?’"
+    },
+    {
+      "id": "F05",
+      "seg_id": "an4.188:1.1",
+      "severity": "LOW",
+      "category": "STYLE_CONSISTENCY",
+      "decision": "MODIFIED",
+      "reason": "Giữ '(Gijjhakūṭa)' tại an4.188:1.1 theo đúng tiền lệ AN 4 đã chốt (an4.30:1.1, an4.185:1.1 và an4_b32 F11: 'Linh Thứu' là tên dịch Hán-Việt), đồng thời bỏ chú thích ngoặc thừa '(Pubbārāma)' và '(Migāramātupāsāda)' tại an4.190:1.1 cho đồng bộ với 'Trúc Lâm' (an4.187:1.1) và tiền lệ an3.70:1.2.",
+      "applied_segs": [
+        "an4.190:1.1"
+      ],
+      "final_text": "188:1.1: Một thời, Thế Tôn trú tại thành Vương Xá, trên núi Linh Thứu (Gijjhakūṭa). | 190:1.1: Một thời, Thế Tôn trú tại Xá-vệ, ở Đông Viên, tại lâu đài của mẹ Migāra."
+    },
+    {
+      "id": "F06",
+      "seg_id": "an4.188:2.2",
+      "severity": "LOW",
+      "category": "PRECISION_STYLE",
+      "decision": "ACCEPTED",
+      "reason": "Sửa 'kẻ ấy thảy đều không chứng minh được lý lẽ' → 'người ấy đều không đưa ra lý lẽ xác đáng' để bỏ sắc thái khả năng ('được') của thể hiện tại 'na upapādeti', bỏ va chạm số ít 'kẻ ấy' + 'thảy đều', giữ trung tính 'người ấy' khớp 2.4 và đồng bộ cả 4 đoạn an4.188:2.2–2.5.",
+      "applied_segs": [
+        "an4.188:2.2",
+        "an4.188:2.3",
+        "an4.188:2.4",
+        "an4.188:2.5"
+      ],
+      "final_text": "‘Bất cứ ai buông lời chỉ trích người khác, khi buông lời chỉ trích người khác, người ấy đều không đưa ra lý lẽ xác đáng."
+    },
+    {
+      "id": "F07",
+      "seg_id": "an4.188:5.3",
+      "severity": "LOW",
+      "category": "LOCKED_TERM_CASE",
+      "decision": "ACCEPTED",
+      "reason": "Viết hoa 'đức Thế Tôn ấy' → 'Đức Thế Tôn ấy' để khớp đúng danh sách biến thể được duyệt ['Thế Tôn', 'Đức Thế Tôn'] trong 00_TU_DIEN_THUAT_NGU_CHUAN.json v1.1.0-LOCKED.",
+      "applied_segs": [
+        "an4.188:5.3"
+      ],
+      "final_text": "“Thật vô lễ thay đứa con nhà làm muối này! Thật lắm mồm thay, thật xấc xược thay, khi dám nghĩ rằng có thể xúc phạm Đức Thế Tôn ấy, bậc A-la-hán, bậc Chánh Đẳng Giác!"
+    },
+    {
+      "id": "F08",
+      "seg_id": "an4.190:1.2",
+      "severity": "LOW",
+      "category": "NATURALNESS",
+      "decision": "ACCEPTED",
+      "reason": "Đổi cấu trúc bị động gượng 'đang ngồi được chúng Tỷ-kheo vây quanh' sang 'đang ngồi, có chúng Tỷ-kheo vây quanh' thuận tự nhiên tiếng Việt và sát cụm 'bhikkhusaṅghaparivuto nisinno hoti'.",
+      "applied_segs": [
+        "an4.190:1.2"
+      ],
+      "final_text": "Lúc bấy giờ, đúng ngày Bố-tát ấy, Thế Tôn đang ngồi, có chúng Tỷ-kheo vây quanh."
+    },
+    {
+      "id": "F09",
+      "seg_id": "an4.190:7.2",
+      "severity": "LOW",
+      "category": "TYPOGRAPHY",
+      "decision": "ACCEPTED",
+      "reason": "Thêm khoảng trắng trước dấu lược '…' ('‘Đây là khổ’ … như thật rõ biết:') đồng bộ với an4.190:4.2, 4.3, 5.3, 5.4.",
+      "applied_segs": [
+        "an4.190:7.2"
+      ],
+      "final_text": "Ở đây, này các Tỷ-kheo, vị Tỷ-kheo như thật rõ biết: ‘Đây là khổ’ … như thật rõ biết: ‘Đây là con đường đưa đến khổ diệt’."
+    },
+    {
+      "id": "F10",
+      "seg_id": "an4.187:2.1",
+      "severity": "INFO",
+      "category": "LEXICAL_NOTE",
+      "decision": "REJECTED",
+      "reason": "Giữ nguyên 'người bất chân nhân' theo quy ước cặp đối xứng đã chốt trong diff_notes (người bất chân nhân / bậc chân nhân), tránh dùng 'bậc' cho người xấu và tránh sắc thái miệt thị nặng của 'kẻ' trong câu hỏi trung tính của Vassakāra.",
+      "applied_segs": [],
+      "final_text": "“Thưa Tôn giả Gotama, người bất chân nhân có thể biết người bất chân nhân rằng:"
+    },
+    {
+      "id": "F11",
+      "seg_id": "an4.187:4.8",
+      "severity": "INFO",
+      "category": "QUOTE_CHECK",
+      "decision": "REJECTED",
+      "reason": "Xác nhận nhận xét đúng (Bilara Pāli sót dấu đóng '’' ở 4.8/6.5 và dấu mở '‘' ở 5.1/7.1, T1 đã bổ sung cân bằng 100%), không cần sửa văn bản.",
+      "applied_segs": [],
+      "final_text": "‘Thưa vâng, thưa ngài, vua Eḷeyya là người hiền trí, về những việc cần làm và những việc trọng yếu hơn cần giải quyết, về những lời nên nói và những lời trọng yếu hơn cần nói, nhà vua còn thấu đạt lợi ích hơn cả những bậc vốn đã rất thấu đạt lợi ích.’"
+    },
+    {
+      "id": "F12",
+      "seg_id": "an4.190:2.1",
+      "severity": "INFO",
+      "category": "METAPHOR_COHERENCE",
+      "decision": "ACCEPTED",
+      "reason": "Đổi 'không có trấu rác; ... sạch hết cặn bã' → 'không có vỏ trấu; ... sạch hẳn vỏ trấu' để nhất quán ẩn dụ trấu/lõi gỗ ('sāre patiṭṭhitā') và đồng bộ trực tiếp tiền lệ mn118:8.1.",
+      "applied_segs": [
+        "an4.190:2.1"
+      ],
+      "final_text": "“Này các Tỷ-kheo, hội chúng này không có vỏ trấu; này các Tỷ-kheo, hội chúng này sạch hẳn vỏ trấu, thanh tịnh, an trú trên lõi chắc."
+    },
+    {
+      "id": "F13",
+      "seg_id": "an4.190:2.4",
+      "severity": "INFO",
+      "category": "LEXICAL_NUANCE",
+      "decision": "ACCEPTED",
+      "reason": "Đổi 'đáng được bố thí' → 'đáng thọ nhận cúng phẩm' cho 'dakkhiṇeyyā' để đồng bộ thực tế với tiền lệ an4.181:1.5 ('xứng đáng thọ nhận cúng phẩm'), đồng thời đính chính ghi chú chưa chuẩn của diff_notes T1 (vốn ghi đã đồng bộ an4.181:1.5).",
+      "applied_segs": [
+        "an4.190:2.4"
+      ],
+      "final_text": "Một hội chúng như thế đáng được cúng dường, đáng được tôn kính đón tiếp, đáng thọ nhận cúng phẩm, đáng được chắp tay lễ bái, là ruộng phước vô thượng của đời; này các Tỷ-kheo, chúng Tỷ-kheo này là như vậy, này các Tỷ-kheo, hội chúng này là như vậy."
+    },
+    {
+      "id": "F14",
+      "seg_id": "an4.190:3.1",
+      "severity": "INFO",
+      "category": "LEXICAL_NUANCE",
+      "decision": "ACCEPTED",
+      "reason": "Đổi 'địa vị' → 'cảnh giới' cho hậu tố '-ppatta' trên 12 đoạn (3.1–3.4, 4.1, 4.4, 5.1, 5.6, 6.1, 6.6, 7.1, 7.3) phù hợp nghĩa chứng đạt thiền định/tuệ giác, và đổi 'quảng đại, rộng lớn, vô lượng' → 'quảng đại, cao thượng, vô lượng' cho 'vipulena mahaggatena appamāṇena' tại 5.2, 5.5 khớp tiền lệ an3.65:42.1 và NCPED ('mahaggata' = lofty).",
+      "applied_segs": [
+        "an4.190:3.1",
+        "an4.190:3.2",
+        "an4.190:3.3",
+        "an4.190:3.4",
+        "an4.190:4.1",
+        "an4.190:4.4",
+        "an4.190:5.1",
+        "an4.190:5.6",
+        "an4.190:6.1",
+        "an4.190:6.6",
+        "an4.190:7.1",
+        "an4.190:7.3",
+        "an4.190:5.2",
+        "an4.190:5.5"
+      ],
+      "final_text": "Này các Tỷ-kheo, trong chúng Tỷ-kheo này có những Tỷ-kheo sống đạt được cảnh giới chư Thiên; / Ở đây, này các Tỷ-kheo, vị Tỷ-kheo với tâm câu hữu với từ, biến mãn một phương rồi an trú; cũng vậy phương thứ hai, cũng vậy phương thứ ba, cũng vậy phương thứ tư. Như vậy, trên, dưới, bề ngang, ở khắp mọi nơi, đối với tất cả như nhau, vị ấy biến mãn khắp toàn thể thế giới với tâm câu hữu với từ, quảng đại, cao thượng, vô lượng, không oán hận, không ác ý, rồi an trú."
+    },
+    {
+      "id": "F15",
+      "seg_id": "an4.190:8.3",
+      "severity": "INFO",
+      "category": "UDDANA_CROSS_CHECK",
+      "decision": "ACCEPTED",
+      "reason": "Đối chiếu trực tiếp an4_b32_final.json xác nhận an4.186:0.3 đã đổi từ 'Kinh Đường Hầm' sang 'Kinh Hướng Đặt Vấn Đề' (F01 HIGH ở an4_b32). Cập nhật an4.190:8.3 từ 'Đường Hầm, Vassakāra,' → 'Hướng Đặt Vấn Đề, Vassakāra,', đồng bộ tuyệt đối 10/10 tựa kinh trong kệ Uddāna an4.190:8.1–8.4 với an4.181–an4.190.",
+      "applied_segs": [
+        "an4.190:8.3"
+      ],
+      "final_text": "Hướng Đặt Vấn Đề, Vassakāra,"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "an4.187:0.2",
+      "term": "19. Brāhmaṇavagga",
+      "note": "Bảo toàn tên phẩm '19. Phẩm Bà-la-môn' khớp Mahāsaṅgīti Bilara trong cả 4 kinh, đính chính đầu đề web bản HT. Minh Châu vốn ghi nhầm 'XIX. Phẩm Chiến Sĩ'."
+    },
+    {
+      "seg_id": "an4.187:2.1–8.10",
+      "term": "asappurisa / sappurisa",
+      "note": "Giữ cặp 'người bất chân nhân / bậc chân nhân' xuyên suốt an4.187 (F10 REJECTED) nhằm bảo đảm đối xứng nghĩa lý và tránh sắc thái miệt thị nặng trong đối đáp trung tính của Vassakāra; giữ nguyên hiệu đính 'paramanipaccakāraṁ' (sự tôn kính khiêm hạ tối thượng), 'parihārakā' (cận thần) và phân vai lời dẫn của Todeyya (4.5)."
+    },
+    {
+      "seg_id": "an4.187:4.7–7.1",
+      "term": "karaṇīyādhikaraṇīyesu vacanīyādhivacanīyesu / alamatthadasatarehi alamatthadasataro",
+      "note": "Làm rõ tiền tố nhấn mạnh 'adhi-' ở cả hai vế song song ('những việc trọng yếu hơn cần giải quyết', 'những lời trọng yếu hơn cần nói') và khôi phục bậc so sánh kép 'vốn đã rất thấu đạt lợi ích' trên cả 6 đoạn (F03). Dùng cặp dấu '—' tại 6.2–6.3 và 6.4–6.5 tương ứng Bilara Pāli, bỏ chữ 'họ' thừa (F04)."
+    },
+    {
+      "seg_id": "an4.187:4.8, 5.1, 6.5, 7.1",
+      "term": "Dấu trích dẫn Bilara sót",
+      "note": "Xác nhận Bilara Pāli sót dấu đóng '’' cuối 4.8 và 6.5 (dù có '-ti') cũng như dấu mở '‘' đầu 5.1 và 7.1; bản final tách lượt lời bằng ‘…’ đầy đủ và đạt diff 0/0 trên toàn lô (F11)."
+    },
+    {
+      "seg_id": "an4.188:1.1; an4.190:1.1",
+      "term": "Gijjhakūṭa vs Pubbārāma / Migāramātupāsāda",
+      "note": "Phân hóa nhất quán theo tiền lệ AN 4: giữ '(Gijjhakūṭa)' sau tên dịch Hán-Việt 'núi Linh Thứu' (khớp an4.30:1.1, an4.185:1.1, an4_b32 F11), lược '(Pubbārāma)' và '(Migāramātupāsāda)' (khớp an3.70:1.2 và an4.187:1.1 'trong Trúc Lâm') (F05)."
+    },
+    {
+      "seg_id": "an4.188:2.2–2.7, 5.3",
+      "term": "na upapādeti / ummujjamānakaṁyeva / pāsa / Đức Thế Tôn",
+      "note": "Khử sắc thái khả năng ('được') ở 'na upapādeti' và đổi 'kẻ ấy thảy đều' → 'người ấy đều không đưa ra lý lẽ xác đáng' (F06); bổ sung tân ngữ phi chủng loại 'một kẻ' cho 'ummujjamānakaṁyeva' và thống nhất ẩn dụ 'dây thòng lọng' giữa 'pāsena' (2.6) và 'vādapāsena' (2.7) (F01); viết hoa 'Đức Thế Tôn ấy' đúng Hiến pháp v1.1.0-LOCKED (F07)."
+    },
+    {
+      "seg_id": "an4.190:0.3, 1.2, 8.4",
+      "term": "Uposatha / tadahuposathe",
+      "note": "Đồng bộ cả 3 vị trí theo 'Bố-tát' thay vì 'Trai giới' dựa trên tiền lệ thực tế toàn kho (Bố-tát: 119 vs Trai giới: 2; tadahuposathe: 33/33; ud5.5:0.2 = 'Kinh Ngày Bố-tát') (F02), đồng thời đổi cấu trúc bị động gượng ở 1.2 sang 'đang ngồi, có chúng Tỷ-kheo vây quanh' (F08). Cần đồng bộ config.py cho an4.190:0.3."
+    },
+    {
+      "seg_id": "an4.190:2.1, 2.4, 3.1–7.3",
+      "term": "apalāpā/nippalāpā / dakkhiṇeyyā / -ppatta / vipulena mahaggatena",
+      "note": "Thống nhất ẩn dụ lúa gạo/vỏ trấu với mn118:8.1 ('không có vỏ trấu ... sạch hẳn vỏ trấu, ... lõi chắc') (F12); sửa 'đáng được bố thí' → 'đáng thọ nhận cúng phẩm' khớp thực tế an4.181:1.5 (F13); nâng '-ppatta' sang 'cảnh giới' (12 đoạn) và 'mahaggata' sang 'cao thượng' khớp an3.65:42.1 (F14); bổ sung khoảng trắng trước '…' tại 7.2 (F09)."
+    },
+    {
+      "seg_id": "an4.190:8.3",
+      "term": "Liên kết chéo kệ Uddāna: Ummagga",
+      "note": "Kệ Uddāna 8.1–8.4 đối chiếu khớp đủ 10/10 tựa kinh từ an4.181 đến an4.190 sau khi đồng bộ 'Đường Hầm' → 'Hướng Đặt Vấn Đề' (khớp an4.186:0.3 trong an4_b32_final.json) và 'Ngày Trai Giới' → 'Ngày Bố-tát' (khớp an4.190:0.3) (F15, F02)."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an4.187:4.7, 4.8, 5.1, 6.3, 6.5, 7.1",
+      "update": "Đổi 'những công việc cần làm và những việc trọng yếu phải giải quyết, về những lời nên nói và những lời cần thuyết giải' → 'những việc cần làm và những việc trọng yếu hơn cần giải quyết, về những lời nên nói và những lời trọng yếu hơn cần nói'; khôi phục so sánh kép 'vốn đã rất thấu đạt lợi ích' (F03 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.187:6.2–6.5",
+      "update": "Thay ':' bằng cặp dấu '—' khớp Bilara Pāli tại 6.2/6.4 và lược đại từ 'họ' thừa ở 6.3/6.5 (F04 MODIFIED)."
+    },
+    {
+      "seg_id": "an4.187:2.1; 4.8",
+      "update": "Giữ nguyên 'người bất chân nhân' và xác nhận cân bằng ngoặc đơn 100% dù Bilara sót dấu ở 4.8, 5.1, 6.5, 7.1 (F10, F11 REJECTED)."
+    },
+    {
+      "seg_id": "an4.188:1.1; an4.190:1.1",
+      "update": "Giữ '(Gijjhakūṭa)' theo tiền lệ an4.30:1.1/an4.185:1.1; lược '(Pubbārāma)' và '(Migāramātupāsāda)' đồng bộ an3.70:1.2/an4.187:1.1 (F05 MODIFIED)."
+    },
+    {
+      "seg_id": "an4.188:2.2–2.5",
+      "update": "Đổi 'kẻ ấy thảy đều không chứng minh được lý lẽ' → 'người ấy đều không đưa ra lý lẽ xác đáng' (đồng bộ 2.2–2.5) (F06 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.188:2.6–2.7",
+      "update": "Bổ sung 'một kẻ' cho 'ummujjamānakaṁyeva', đổi 'bẫy' → 'dây thòng lọng' đồng bộ giữa 2.6 ('pāsena') và 2.7 ('vādapāsena') (F01 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.188:5.3",
+      "update": "Viết hoa 'đức Thế Tôn ấy' → 'Đức Thế Tôn ấy' theo v1.1.0-LOCKED (F07 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.190:0.3, 1.2, 8.4",
+      "update": "MEDIUM: Đồng bộ uposatha theo 'Bố-tát' (0.3: 'Kinh Ngày Bố-tát' [CẦN ĐỒNG BỘ config.py]; 1.2: giữ 'ngày Bố-tát ấy' và sửa thành 'đang ngồi, có chúng Tỷ-kheo vây quanh'; 8.4: 'Ngày Bố-tát.') (F02 MODIFIED, F08 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.190:2.1, 2.4",
+      "update": "Sửa 2.1 thành 'không có vỏ trấu ... sạch hẳn vỏ trấu' khớp mn118:8.1 (F12 ACCEPTED); sửa 2.4 'đáng được bố thí' → 'đáng thọ nhận cúng phẩm' khớp thực tế an4.181:1.5 và đính chính diff_notes cũ (F13 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.190:3.1–7.3",
+      "update": "Đổi 'địa vị' → 'cảnh giới' cho '-ppatta' (12 đoạn), đổi 'rộng lớn' → 'cao thượng' cho 'mahaggatena' ở 5.2/5.5 khớp an3.65:42.1 (F14 ACCEPTED); thêm khoảng trắng trước '…' tại 7.2 (F09 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.190:8.3",
+      "update": "Đồng bộ liên lô theo an4_b32_final.json (an4.186:0.3): 'Đường Hầm, Vassakāra,' → 'Hướng Đặt Vấn Đề, Vassakāra,' (F15 ACCEPTED)."
+    }
+  ]
+}

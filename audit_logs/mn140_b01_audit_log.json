@@ -1,0 +1,410 @@
+{
+  "batch_id": "mn140_b01",
+  "phase": "phase3_14",
+  "sha256_final": "ea9be4c08dc2335d9738cd80624cdc128de1cb951cbfff4752a6b0bbf33c0f2c",
+  "final_sha256": "ea9be4c08dc2335d9738cd80624cdc128de1cb951cbfff4752a6b0bbf33c0f2c",
+  "gate1_warnings_reviewed": [],
+  "gate1_warning_resolutions": [],
+  "gate1_warnings_resolved": [],
+  "gate1_status_note": "gate1_report.json ghi nhận passed=True, hard_error_count=0, warning_count=0 (0 cảnh báo Gate 1 cần phân xử).",
+  "summary_counts": {
+    "total_findings": 13,
+    "high_findings": 0,
+    "medium_findings": 1,
+    "low_findings": 12,
+    "accepted": 7,
+    "modified": 3,
+    "rejected": 3,
+    "t2_extra_refinements": 0,
+    "gate1_warnings_reviewed": 0,
+    "gate1_warnings_resolved": 0,
+    "philological_notes_count": 10,
+    "diff_notes_updates_count": 9,
+    "segments_total": 125,
+    "segments_modified": 12,
+    "final_sha256": "ea9be4c08dc2335d9738cd80624cdc128de1cb951cbfff4752a6b0bbf33c0f2c",
+    "final_sha256_short12": "ea9be4c08dc2",
+    "modified_segment_ids": [
+      "mn140:4.1",
+      "mn140:4.6",
+      "mn140:5.4",
+      "mn140:5.10",
+      "mn140:7.2",
+      "mn140:7.3",
+      "mn140:10.3",
+      "mn140:10.8",
+      "mn140:12.1",
+      "mn140:16.4",
+      "mn140:16.5",
+      "mn140:18.5"
+    ],
+    "quote_balance": {
+      "double_curly": "16/15",
+      "single_curly": "16/16",
+      "parens": "1/1",
+      "dq_diff": 1,
+      "dq_min_depth": 0,
+      "dq_max_depth": 2,
+      "dq_end_depth": 1,
+      "sq_diff": 0,
+      "sq_min_depth": 0,
+      "sq_max_depth": 1,
+      "sq_end_depth": 0,
+      "paren_diff": 0,
+      "paren_min_depth": 0,
+      "paren_max_depth": 1,
+      "paren_end_depth": 0,
+      "straight_quotes": 0,
+      "guillemets": 0,
+      "nesting_errors": 0,
+      "em_dash_vi": 28,
+      "em_dash_pali": 29
+    }
+  },
+  "cross_batch_sync_notes": {
+    "paired_batch": "mn140_b02",
+    "locked_terms": {
+      "adhiṭṭhāna / caturādhiṭṭhāno": "nền tảng / bốn nền tảng",
+      "aṭṭhārasa manopavicāro": "mười tám sự du hành của ý",
+      "muni santoti vuccati": "bậc Mâu-ni được gọi là “tịch tịnh”",
+      "upasama (mn140:11.3, 28.7-28.9)": "tịch tịnh (nền tảng tịch tịnh)"
+    },
+    "pending_b02_alignment": [
+      "mn140:25.1, 26.3, 27.3, 28.7: đồng bộ “y cứ” -> “nền tảng” cho adhiṭṭhāna.",
+      "mn140:29.1: đồng bộ “Một người chớ buông lung trí tuệ, hãy hộ trì sự thật, hãy tăng trưởng sự buông xả, và chỉ nên tu học sự tịch tịnh”.",
+      "mn140:30.1, 31.3, 31.4, 32.1: đồng bộ “bậc Mâu-ni” và “được gọi là “tịch tịnh””; cân nhắc thống nhất mañña (“vọng tưởng” vs “tưởng tượng chấp ngã”)."
+    ]
+  },
+  "adjudications": [
+    {
+      "id": "ADJ-01",
+      "finding_id": "R1-01",
+      "seg_id": "mn140:7.2",
+      "affected_segs": [
+        "mn140:7.2"
+      ],
+      "source": "R1",
+      "severity": "M",
+      "category": "syntax_and_term_precision",
+      "pali_evidence": "yattha ṭhitaṁ maññassavā nappavattanti, maññassave kho pana nappavattamāne muni santoti vuccati.",
+      "issue": "Dịch lệch ranh giới chủ–vị và dấu trích dẫn `ti`: nguyên bản đặt `muni` làm chủ ngữ và chỉ `santo` nằm trong `ti` (nghĩa sát: ‘bậc Mâu-ni/bậc ẩn sĩ được gọi là “tịch tịnh”’), không có đại từ `so` tương ứng với ‘người ấy’. Ngoài ra, `muni` thiên về nghĩa bậc hiền trí/thánh hiền trầm mặc hơn là ‘ẩn sĩ’ (người ở ẩn).",
+      "decision": "MODIFIED",
+      "rationale": "Xử lý triệt để lỗi cú pháp và thuật ngữ mức M: bỏ đại từ thêm ‘người ấy’, khôi phục đúng chủ ngữ muni và dấu trích dẫn ti trên santo. Chọn ‘bậc Mâu-ni’ (đồng bộ 100% tiền lệ mn91:32.16/33.5, mn92:28.7, mn131:3.16, mn132:3.17, mn134:7.16; tách khỏi isi = ‘ẩn sĩ’) và đặt ngoặc kép cong xen kẽ hợp lệ “tịch tịnh” bên trong trích dẫn đơn ‘...’ (nesting_errors=0, bảo toàn DQ=+1, SQ=0 cuối lô). Phối hợp đồng bộ với R1-02 trong cùng đoạn; lưu ý T2 lô mn140_b02 đồng bộ mn140:30.1, 31.3, 31.4, 32.1.",
+      "before": "nơi mà khi vị ấy an trú, những dòng chảy của vọng tưởng không vận hành; và khi các dòng chảy của vọng tưởng không vận hành, người ấy được gọi là bậc ẩn sĩ tịch tịnh.",
+      "after": "nơi mà khi vị ấy an trú, các dòng chảy của vọng tưởng không vận hành; và khi các dòng chảy của vọng tưởng không vận hành, bậc Mâu-ni được gọi là “tịch tịnh”."
+    },
+    {
+      "id": "ADJ-02",
+      "finding_id": "R1-02",
+      "seg_id": "mn140:7.2",
+      "affected_segs": [
+        "mn140:7.2"
+      ],
+      "source": "R1",
+      "severity": "L",
+      "category": "terminology_consistency",
+      "pali_evidence": "yattha ṭhitaṁ maññassavā nappavattanti, maññassave kho pana nappavattamāne muni santoti vuccati.",
+      "issue": "Trong cùng một câu đổi lượng từ ‘những’ sang ‘các’ cho cùng thuật ngữ `maññassava`. Về từ nguyên, `mañña` thiên về sự tưởng nghĩ/chấp tưởng (conceiving) hơn là ‘vọng tưởng’ nói chung.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận thống nhất lượng từ ‘các dòng chảy của vọng tưởng’ ở cả hai vế của mn140:7.2 (xóa lệch ‘những’/‘các’ trong cùng một câu). Giữ tạm ‘vọng tưởng’ trong lô mn140_b01 và ghi rõ sắc thái từ nguyên mañña (sự chấp tưởng / tưởng tượng chấp ngã) ở philological_notes để T2 lô mn140_b02 rà soát thống nhất toàn kinh.",
+      "before": "nơi mà khi vị ấy an trú, những dòng chảy của vọng tưởng không vận hành; và khi các dòng chảy của vọng tưởng không vận hành, người ấy được gọi là bậc ẩn sĩ tịch tịnh.",
+      "after": "nơi mà khi vị ấy an trú, các dòng chảy của vọng tưởng không vận hành; và khi các dòng chảy của vọng tưởng không vận hành, bậc Mâu-ni được gọi là “tịch tịnh”."
+    },
+    {
+      "id": "ADJ-03",
+      "finding_id": "R1-03",
+      "seg_id": "mn140:3.5",
+      "affected_segs": [
+        "mn140:3.5",
+        "mn140:5.2",
+        "mn140:5.9",
+        "mn140:5.13",
+        "mn140:6.7"
+      ],
+      "source": "R1",
+      "severity": "L",
+      "category": "pronoun_constitution_note",
+      "pali_evidence": "Urundaṁ, āvuso, kumbhakārāvesanaṁ. (cùng pattern tại 5.2, 5.9, 5.13, 6.7)",
+      "issue": "Hiến pháp `v1.1.0-LOCKED` ghi mẫu mặc định `này chư Hiền (āvuso)` (số nhiều). Ở cả 5 đoạn (3.5, 5.2, 5.9, 5.13, 6.7), `āvuso` là số ít và đi cùng `āyasmā` (‘Tôn giả’, 3.6) nên dịch số ít ‘Thưa Hiền giả’ là hoàn toàn hợp lý, không sai nghĩa; chỉ ghi nhận để xác nhận ngoại lệ số ít có chủ đích.",
+      "decision": "REJECTED",
+      "rationale": "Không chỉnh sửa văn bản (bảo lưu đúng ghi nhận ngoại lệ số ít của R1): ở cả 5 đoạn (3.5, 5.2, 5.9, 5.13, 6.7), Pukkusāti xưng hô số ít với một mình Thế Tôn (lúc chưa nhận ra Ngài) và đi cùng āyasmā (‘Tôn giả’, 3.6), nên giữ ‘Thưa Hiền giả’ là chính xác, không áp mẫu số nhiều ‘này chư Hiền’ của Hiến pháp v1.1.0-LOCKED.",
+      "before": "“Thưa Hiền giả, xưởng thợ gốm rộng rãi.",
+      "after": "“Thưa Hiền giả, xưởng thợ gốm rộng rãi."
+    },
+    {
+      "id": "ADJ-04",
+      "finding_id": "R1-04",
+      "seg_id": "mn140:4.1",
+      "affected_segs": [
+        "mn140:4.1"
+      ],
+      "source": "R1",
+      "severity": "L",
+      "category": "lexical_precision",
+      "pali_evidence": "Atha kho bhagavā kumbhakārāvesanaṁ pavisitvā ekamantaṁ tiṇasanthārakaṁ paññāpetvā nisīdi pallaṅkaṁ ābhujitvā ujuṁ kāyaṁ paṇidhāya parimukhaṁ satiṁ upaṭṭhapetvā.",
+      "issue": "Cụm ‘tấm thảm cỏ’ dễ gợi hình ảnh thảm cỏ sân vườn/thảm dệt hiện đại, kém sát ngữ cảnh Tỷ-kheo trải cỏ khô làm chỗ ngồi trong xưởng thợ gốm.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận đổi ‘trải một tấm thảm cỏ’ thành ‘trải một lớp cỏ’, bám sát từ nguyên Pāli tiṇasanthārakaṁ (‘a layer of grass’) và tránh gợi hình ảnh thảm cỏ sân vườn hay thảm dệt hiện đại trong xưởng thợ gốm.",
+      "before": "Rồi Thế Tôn bước vào xưởng thợ gốm, trải một tấm thảm cỏ qua một bên, ngồi kiết-già, giữ thân thẳng và an trú niệm ngay trước mặt.",
+      "after": "Rồi Thế Tôn bước vào xưởng thợ gốm, trải một lớp cỏ qua một bên, ngồi kiết-già, giữ thân thẳng và an trú niệm ngay trước mặt."
+    },
+    {
+      "id": "ADJ-05",
+      "finding_id": "R1-05",
+      "seg_id": "mn140:4.6",
+      "affected_segs": [
+        "mn140:4.6"
+      ],
+      "source": "R1",
+      "severity": "L",
+      "category": "added_nuance",
+      "pali_evidence": "Yannūnāhaṁ puccheyyan”ti.",
+      "issue": "Thêm nhẹ sắc thái khẩu ngữ ‘thử ... xem’ không có trong nguyên bản `puccheyyaṁ` (chỉ là optative ‘nên hỏi/hãy hỏi’).",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận lược yếu tố khẩu ngữ ‘thử ... xem’ không có trong thể nguyện vọng puccheyyaṁ, rút gọn trang nghiêm thành ‘Hay là Ta hỏi vị ấy.”’.",
+      "before": "Hay là Ta thử hỏi vị ấy xem.”",
+      "after": "Hay là Ta hỏi vị ấy.”"
+    },
+    {
+      "id": "ADJ-06",
+      "finding_id": "R1-06",
+      "seg_id": "mn140:5.4",
+      "affected_segs": [
+        "mn140:5.4"
+      ],
+      "source": "R1",
+      "severity": "L",
+      "category": "omission_minor",
+      "pali_evidence": "‘itipi so bhagavā arahaṁ sammāsambuddho vijjācaraṇasampanno sugato lokavidū anuttaro purisadammasārathi satthā devamanussānaṁ buddho bhagavā’ti.",
+      "issue": "Lược tiểu từ nhấn mạnh `itipi` (‘như vậy thật / quả thật vì lý do này’) ở đầu bài tán thán ân đức Phật.",
+      "decision": "MODIFIED",
+      "rationale": "Khôi phục tiểu từ nhấn mạnh itipi ở đầu bài tán thán 10 danh hiệu Phật nhưng chọn trật tự ‘Thế Tôn ấy quả thật là bậc A-la-hán,…’ thay vì ‘Quả thật, Thế Tôn ấy là…’, nhằm đồng bộ trực tiếp với tiền lệ chuẩn trong Trung Bộ (mn12:5.2, mn91:24.6).",
+      "before": "‘Thế Tôn ấy là bậc A-la-hán, Chánh Đẳng Giác, Minh Hạnh Túc, Thiện Thệ, Thế Gian Giải, Vô Thượng Điều Ngự Trượng Phu, Thiên Nhân Sư, Phật, Thế Tôn.’",
+      "after": "‘Thế Tôn ấy quả thật là bậc A-la-hán, Chánh Đẳng Giác, Minh Hạnh Túc, Thiện Thệ, Thế Gian Giải, Vô Thượng Điều Ngự Trượng Phu, Thiên Nhân Sư, Phật, Thế Tôn.’"
+    },
+    {
+      "id": "ADJ-07",
+      "finding_id": "R1-07",
+      "seg_id": "mn140:5.10",
+      "affected_segs": [
+        "mn140:5.10"
+      ],
+      "source": "R1",
+      "severity": "L",
+      "category": "consistency_and_casing",
+      "pali_evidence": "Tattha so bhagavā etarahi viharati arahaṁ sammāsambuddho”ti.",
+      "issue": "Câu hỏi liền trước (`mn140:5.8`) dùng ‘Thế Tôn ấy’ cho cùng cụm `so bhagavā`, nhưng câu trả lời (`mn140:5.10`) đổi sang ‘đức Thế Tôn ấy’ với chữ ‘đức’ viết thường (bảng biến thể được phép trong Hiến pháp ghi ‘Thế Tôn’ / ‘Đức Thế Tôn’).",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận sửa ‘đức Thế Tôn ấy’ (chữ ‘đức’ viết thường không thuộc biến thể cho phép của Hiến pháp v1.1.0-LOCKED) thành ‘Thế Tôn ấy’ khớp liền mạch với câu hỏi mn140:5.8 và các đoạn mn140:5.5–5.7.",
+      "before": "Hiện nay đức Thế Tôn ấy, bậc A-la-hán, bậc Chánh Đẳng Giác, đang trú ở đó.”",
+      "after": "Hiện nay Thế Tôn ấy, bậc A-la-hán, bậc Chánh Đẳng Giác, đang trú ở đó.”"
+    },
+    {
+      "id": "ADJ-08",
+      "finding_id": "R1-08",
+      "seg_id": "mn140:7.3",
+      "affected_segs": [
+        "mn140:7.3",
+        "mn140:12.1"
+      ],
+      "source": "R1",
+      "severity": "L",
+      "category": "syntax_voice_shift",
+      "pali_evidence": "Paññaṁ nappamajjeyya, saccamanurakkheyya, cāgamanubrūheyya, santimeva so sikkheyyā’ti—",
+      "issue": "Ba vế đầu dịch theo lối mệnh lệnh khuyết chủ ngữ (‘Chớ có… hãy… hãy…’), vế thứ tư đột ngột chuyển sang ngôi thứ ba (‘và vị ấy chỉ nên…’) theo chữ `so` trong nguyên bản Pāli, gây hơi gãy mạch câu tiếng Việt.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận thống nhất chủ ngữ cho cả bốn vế thể nguyện vọng bằng ‘Một người chớ buông lung trí tuệ, hãy hộ trì sự thật, hãy tăng trưởng sự buông xả, và chỉ nên tu học sự tịch tịnh’—, phản ánh đúng đại từ quy chiếu so và tránh gãy mạch ngôi thứ ba ở vế cuối; áp dụng đồng bộ tại mn140:7.3 và mn140:12.1.",
+      "before": "Chớ có buông lung trí tuệ, hãy hộ trì sự thật, hãy tăng trưởng sự buông xả, và vị ấy chỉ nên tu học sự tịch tịnh’—",
+      "after": "Một người chớ buông lung trí tuệ, hãy hộ trì sự thật, hãy tăng trưởng sự buông xả, và chỉ nên tu học sự tịch tịnh’—"
+    },
+    {
+      "id": "ADJ-09",
+      "finding_id": "R1-09",
+      "seg_id": "mn140:10.3",
+      "affected_segs": [
+        "mn140:10.3",
+        "mn140:10.8"
+      ],
+      "source": "R1",
+      "severity": "L",
+      "category": "syntax_clarity",
+      "pali_evidence": "Cakkhunā rūpaṁ disvā somanassaṭṭhāniyaṁ rūpaṁ upavicarati, domanassaṭṭhāniyaṁ rūpaṁ upavicarati, upekkhāṭṭhāniyaṁ rūpaṁ upavicarati;",
+      "issue": "Cấu trúc ‘du hành theo sắc là cơ sở của hỷ’ có thể đọc hơi mơ hồ như thể ‘sự du hành’ là cơ sở của hỷ, thay vì chính đối tượng ‘sắc’ (`somanassaṭṭhāniyaṁ rūpaṁ`) là cơ sở của hỷ.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận thêm ‘vốn’ thành ‘ý du hành theo sắc/pháp vốn là cơ sở của hỷ/ưu/xả’ tại cả mn140:10.3 và mn140:10.8 nhằm làm rõ hậu tố -ṭṭhāniya bổ nghĩa cho đối tượng sắc/pháp chứ không phải cho động từ du hành, đồng thời giữ nguyên hệ thuật ngữ chuẩn MN 137 (‘ý du hành theo’, ‘cơ sở của’).",
+      "before": "Khi mắt thấy sắc, ý du hành theo sắc là cơ sở của hỷ, du hành theo sắc là cơ sở của ưu, du hành theo sắc là cơ sở của xả;",
+      "after": "Khi mắt thấy sắc, ý du hành theo sắc vốn là cơ sở của hỷ, du hành theo sắc vốn là cơ sở của ưu, du hành theo sắc vốn là cơ sở của xả;"
+    },
+    {
+      "id": "ADJ-10",
+      "finding_id": "R1-10",
+      "seg_id": "mn140:11.3",
+      "affected_segs": [
+        "mn140:11.3"
+      ],
+      "source": "R1",
+      "severity": "L",
+      "category": "terminology_nuance",
+      "pali_evidence": "Paññādhiṭṭhāno, saccādhiṭṭhāno, cāgādhiṭṭhāno, upasamādhiṭṭhāno.",
+      "issue": "Hai gốc Pāli khác nhau là `santi` (`mn140:7.3`, `12.1`) và `upasama` (`mn140:11.3`) đều được dịch là ‘tịch tịnh’. Cách dịch này chấp nhận được vì bản kinh liên kết trực tiếp hai thuật ngữ, nhưng vẫn có thể làm rõ sắc thái `upasama` (an tịnh / vắng lặng).",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên ‘nền tảng tịch tịnh.’ (không sửa văn bản): bảo toàn thuật ngữ liên lô ‘nền tảng’ cho adhiṭṭhāna (thống nhất với mn140_b02) và giữ liên kết trực tiếp giữa upasamādhiṭṭhāno (11.3, 28.7–28.9) với santi (7.3, 12.1, 29.1). Ghi rõ đối chiếu từ nguyên upasama (an tịnh, lắng dịu) với santi (tịch tịnh) trong philological_notes.",
+      "before": "Nền tảng trí tuệ, nền tảng sự thật, nền tảng buông xả, nền tảng tịch tịnh.",
+      "after": "Nền tảng trí tuệ, nền tảng sự thật, nền tảng buông xả, nền tảng tịch tịnh."
+    },
+    {
+      "id": "ADJ-11",
+      "finding_id": "R1-11",
+      "seg_id": "mn140:14.8",
+      "affected_segs": [
+        "mn140:14.8",
+        "mn140:15.8",
+        "mn140:16.8",
+        "mn140:17.8",
+        "mn140:18.8"
+      ],
+      "source": "R1",
+      "severity": "L",
+      "category": "omission_minor",
+      "pali_evidence": "‘Taṁ netaṁ mama nesohamasmi na meso attā’ti—evametaṁ yathābhūtaṁ sammappaññāya daṭṭhabbaṁ.",
+      "issue": "Lược nhẹ từ nối/đại từ chỉ định `Taṁ` ở đầu điệp khúc (`Taṁ` = ‘Vì vậy / Đối với giới ấy’; dấu ngoặc đơn MS đặt trước `Taṁ`). Nghĩa cốt lõi không bị mất vì `netaṁ` (`na etaṁ`) đã bao hàm ‘cái này không phải’.",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên điệp khúc chuẩn kinh điển ‘Cái này không phải của tôi, tôi không phải là cái này, cái này không phải tự ngã của tôi’— trên cả 5 đoạn 14.8–18.8: khớp 100% tiền lệ mn28:6.8 và mn62:8.5, yếu tố chỉ định Taṁ đã được hàm chứa trong netaṁ (na etaṁ), tránh chèn ‘Vì vậy,’ không cần thiết làm nặng nhịp quán tưởng.",
+      "before": "‘Cái này không phải của tôi, tôi không phải là cái này, cái này không phải tự ngã của tôi’—cần phải quán thấy như thật bằng chánh trí tuệ như vậy.",
+      "after": "‘Cái này không phải của tôi, tôi không phải là cái này, cái này không phải tự ngã của tôi’—cần phải quán thấy như thật bằng chánh trí tuệ như vậy."
+    },
+    {
+      "id": "ADJ-12",
+      "finding_id": "R1-12",
+      "seg_id": "mn140:16.4",
+      "affected_segs": [
+        "mn140:16.4",
+        "mn140:16.5"
+      ],
+      "source": "R1",
+      "severity": "L",
+      "category": "terminology_parallelism",
+      "pali_evidence": "Yaṁ ajjhattaṁ paccattaṁ tejo tejogataṁ upādinnaṁ, seyyathidaṁ—",
+      "issue": "Dịch `tejogataṁ` là ‘thuộc chất nóng’ (theo cặp với ‘chất lỏng’ ở `15.4`), hơi kém song song với `vāyogataṁ` (‘thuộc tính động’, `17.4`) và `ākāsagataṁ` (‘thuộc tính hư không’, `18.4`).",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận hướng sửa của R1 nhưng mở rộng đồng bộ sang cả mn140:16.5 (R1 chỉ nêu 16.4): đổi ‘thuộc chất nóng’ thành ‘thuộc tính nóng’ cho tejogataṁ để song song chặt với ‘thuộc tính động’ (vāyogataṁ, 17.4–17.5), ‘thuộc tính hư không’ (ākāsagataṁ, 18.4–18.5) và khớp đúng tiền lệ mn62:10.4 (trong khi giữ ‘thuộc chất lỏng’ cho āpogataṁ ở 15.4–15.5 như mn62:9.4).",
+      "before": "Cái gì thuộc nội thân, thuộc cá nhân, là lửa, thuộc chất nóng và bị chấp thủ, tức là—",
+      "after": "Cái gì thuộc nội thân, thuộc cá nhân, là lửa, thuộc tính nóng và bị chấp thủ, tức là—"
+    },
+    {
+      "id": "ADJ-13",
+      "finding_id": "R1-13",
+      "seg_id": "mn140:18.5",
+      "affected_segs": [
+        "mn140:18.5"
+      ],
+      "source": "R1",
+      "severity": "L",
+      "category": "readability_style",
+      "pali_evidence": "kaṇṇacchiddaṁ nāsacchiddaṁ mukhadvāraṁ yena ca asitapītakhāyitasāyitaṁ ajjhoharati, yattha ca asitapītakhāyitasāyitaṁ santiṭṭhati, yena ca asitapītakhāyitasāyitaṁ adhobhāgaṁ nikkhamati, yaṁ vā panaññampi kiñci ajjhattaṁ paccattaṁ ākāsaṁ ākāsagataṁ aghaṁ aghagataṁ vivaraṁ vivaragataṁ asamphuṭṭhaṁ maṁsalohitehi upādinnaṁ—",
+      "issue": "Lặp liên từ ‘và’ ở hai cụm kề nhau (‘thịt và máu chạm vào và bị chấp thủ’), hơi nặng nhịp câu.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận phương án ‘không bị thịt máu chạm đến, và bị chấp thủ—’ nhằm khử lỗi lặp hai chữ ‘và’ kề nhau mà không thêm sắc thái tương phản ‘lại’ vốn không có trong nguyên bản upādinnaṁ.",
+      "before": "lỗ tai, lỗ mũi, cửa miệng, khoảng không qua đó nuốt những gì đã ăn, đã uống, đã nhai, đã nếm, khoảng không nơi những gì đã ăn, đã uống, đã nhai, đã nếm đọng lại, khoảng không qua đó những gì đã ăn, đã uống, đã nhai, đã nếm thoát ra ở phần dưới, hay bất cứ vật gì khác thuộc nội thân, thuộc cá nhân, là hư không, thuộc tính hư không, là chỗ trống, thuộc tính trống rỗng, là khe hở, thuộc tính khe hở, không bị thịt và máu chạm vào và bị chấp thủ—",
+      "after": "lỗ tai, lỗ mũi, cửa miệng, khoảng không qua đó nuốt những gì đã ăn, đã uống, đã nhai, đã nếm, khoảng không nơi những gì đã ăn, đã uống, đã nhai, đã nếm đọng lại, khoảng không qua đó những gì đã ăn, đã uống, đã nhai, đã nếm thoát ra ở phần dưới, hay bất cứ vật gì khác thuộc nội thân, thuộc cá nhân, là hư không, thuộc tính hư không, là chỗ trống, thuộc tính trống rỗng, là khe hở, thuộc tính khe hở, không bị thịt máu chạm đến, và bị chấp thủ—"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "mn140:0.2",
+      "note": "Dhātuvibhaṅgasutta ('Kinh Giới Phân Biệt'): bảo toàn chính tả dấu phụ Mahāsaṅgīti (ā, ṅ) cho tên kinh và các nhân danh Bhaggava (1.3, 2.1), Pukkusāti (3.1, 3.3, 4.3, 4.7, 6.4, 6.7), đồng thời dùng tên Việt hóa khóa cứng Ma-kiệt-đà, Vương Xá (1.2), Xá-vệ (5.9) theo Hiến pháp v1.1.0-LOCKED."
+    },
+    {
+      "seg_id": "mn140:3.5",
+      "note": "Ngoại lệ xưng hô số ít cho āvuso (3.5, 5.2, 5.9, 5.13, 6.7): khi Tôn giả Pukkusāti chưa nhận ra Đức Phật, vị ấy gọi Ngài bằng đại từ thân mật số ít āvuso kết hợp āyasmā (3.6); dịch ‘Thưa Hiền giả’ là chính xác về số và ngữ cảnh (khác mẫu số nhiều mặc định ‘này chư Hiền’ trong Hiến pháp v1.1.0-LOCKED)."
+    },
+    {
+      "seg_id": "mn140:4.1",
+      "note": "tiṇasanthārakaṁ paññāpetvā ('trải một lớp cỏ qua một bên'): hiệu đính từ ‘tấm thảm cỏ’ sang ‘lớp cỏ’ để bám sát từ nguyên Pāli (lớp cỏ khô trải làm chỗ ngồi trong xưởng thợ gốm)."
+    },
+    {
+      "seg_id": "mn140:5.4",
+      "note": "Công thức mười danh hiệu Phật có tiểu từ itipi ('Thế Tôn ấy quả thật là...'): khôi phục itipi theo tiền lệ mn12:5.2 và mn91:24.6, đồng thời giữ đủ 10 danh hiệu và sửa nhất quán ‘Thế Tôn ấy’ tại mn140:5.10 (bỏ chữ ‘đức’ viết thường)."
+    },
+    {
+      "seg_id": "mn140:7.1",
+      "note": "Chuẩn hóa thuật ngữ liên lô với mn137 và mn140_b02: aṭṭhārasa manopavicāro = ‘mười tám sự du hành của ý’ (mano + upavicāra, tách khỏi manosaṅkhāra = ‘ý hành’); caturādhiṭṭhāno = ‘bốn nền tảng’ (adhiṭṭhāna = ‘nền tảng’, tránh nhầm abhibhāyatana = ‘thắng xứ’ trong bản cũ). Bảo toàn dấu mở ngoặc kép cong ‘“’ liên lô (DQ=+1, SQ=0) nối sang mn140_b02."
+    },
+    {
+      "seg_id": "mn140:7.2",
+      "note": "muni santoti vuccati ('bậc Mâu-ni được gọi là “tịch tịnh”.'): trả đúng chủ ngữ muni (theo tiền lệ mn91, 92, 131, 132, 134, phân biệt với isi = ‘ẩn sĩ’) và đánh dấu trích dẫn ti trên santo bằng ngoặc kép cong xen kẽ hợp lệ (DQ1→SQ1→DQ2→SQ0→DQ1). Thống nhất ‘các dòng chảy của vọng tưởng’ cho maññassavā; ghi chú từ nguyên mañña (sự chấp tưởng / tưởng tượng chấp ngã) để T2 lô mn140_b02 đồng bộ toàn kinh."
+    },
+    {
+      "seg_id": "mn140:7.3",
+      "note": "Paññaṁ nappamajjeyya, saccamanurakkheyya, cāgamanubrūheyya, santimeva so sikkheyya: quy chiếu đại từ so chung cho cả bốn động từ nguyện vọng bằng chủ ngữ ‘Một người’ ở cả 7.3 và 12.1, tránh đổi ngôi giữa câu; kiến nghị T2 lô mn140_b02 đồng bộ câu nhắc lại tại mn140:29.1."
+    },
+    {
+      "seg_id": "mn140:10.3",
+      "note": "somanassaṭṭhāniyaṁ/domanassaṭṭhāniyaṁ/upekkhāṭṭhāniyaṁ rūpaṁ/dhammaṁ upavicarati: thêm ‘vốn’ (‘ý du hành theo sắc/pháp vốn là cơ sở của hỷ/ưu/xả’) tại 10.3 và 10.8 để minh định hậu tố -ṭṭhāniya bổ nghĩa cho đối tượng sắc/pháp, trong khi vẫn giữ đồng bộ 100% hệ thuật ngữ MN 137."
+    },
+    {
+      "seg_id": "mn140:11.3",
+      "note": "upasamādhiṭṭhāno ('nền tảng tịch tịnh'): giữ liên mạch thuật ngữ với santi (7.3, 12.1) và phần giải rộng mn140:28.7–28.9; lưu ý đối chiếu hai gốc Pāli gần nghĩa là santi (sự tịch tịnh, yên nghỉ) và upasama (sự an tịnh, lắng dịu)."
+    },
+    {
+      "seg_id": "mn140:16.4",
+      "note": "Song song hóa mô tả ngũ đại vật lý nội thân (14–18): đối chiếu khớp 19/19 thành phần địa giới (14.5), 12/12 thủy giới (15.5), 4/4 mệnh đề hỏa giới (16.5), 6/6 phong giới (17.5) và phục hồi mệnh đề aghaṁ aghagataṁ vivaraṁ vivaragataṁ asamphuṭṭhaṁ maṁsalohitehi ở hư không giới (18.5); chuẩn hóa tejogataṁ = ‘thuộc tính nóng’ (16.4–16.5) theo mn62:10.4."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "mn140:4.1",
+      "minh_chau": "trải thảm cỏ vào một bên",
+      "new_vi": "Rồi Thế Tôn bước vào xưởng thợ gốm, trải một lớp cỏ qua một bên, ngồi kiết-già, giữ thân thẳng và an trú niệm ngay trước mặt.",
+      "reason": "Đổi ‘tấm thảm cỏ’ sang ‘một lớp cỏ’ sát nghĩa Pāli tiṇasanthārakaṁ."
+    },
+    {
+      "seg_id": "mn140:4.6",
+      "minh_chau": "Ta hãy hỏi vị ấy.",
+      "new_vi": "Hay là Ta hỏi vị ấy.”",
+      "reason": "Bỏ sắc thái khẩu ngữ ‘thử ... xem’, giữ giọng trang nghiêm khớp optative puccheyyaṁ."
+    },
+    {
+      "seg_id": "mn140:5.4",
+      "minh_chau": "Ngài là bậc Thế Tôn, bậc A-la-hán, Chánh Ðẳng Giác, Minh Hạnh Túc, Thiện Thệ, Thế Gian Giải, Ðiều Ngự Trượng Phu, Thiên Nhơn Sư, Phật, Thế Tôn.",
+      "new_vi": "‘Thế Tôn ấy quả thật là bậc A-la-hán, Chánh Đẳng Giác, Minh Hạnh Túc, Thiện Thệ, Thế Gian Giải, Vô Thượng Điều Ngự Trượng Phu, Thiên Nhân Sư, Phật, Thế Tôn.’",
+      "reason": "Khôi phục itipi (‘quả thật là’) khớp mn12:5.2 và mn91:24.6, đủ 10 danh hiệu Pāli, loại lỗi lặp Thế Tôn, thiếu Vô thượng và ký tự Ð (U+00D0)."
+    },
+    {
+      "seg_id": "mn140:5.10",
+      "minh_chau": "Tại đấy, Thế Tôn, bậc A-la-hán, Chánh Ðẳng Giác hiện nay đang ở.",
+      "new_vi": "Hiện nay Thế Tôn ấy, bậc A-la-hán, bậc Chánh Đẳng Giác, đang trú ở đó.”",
+      "reason": "Bỏ chữ ‘đức’ viết thường để thống nhất ‘Thế Tôn ấy’ với mn140:5.8 và bảng biến thể Hiến pháp v1.1.0-LOCKED."
+    },
+    {
+      "seg_id": "mn140:7.2",
+      "minh_chau": "khi được an trú, vọng tưởng không có chuyển động. Khi vọng tưởng không chuyển động, vị ấy được gọi là một ẩn sĩ tịch tịnh.",
+      "new_vi": "nơi mà khi vị ấy an trú, các dòng chảy của vọng tưởng không vận hành; và khi các dòng chảy của vọng tưởng không vận hành, bậc Mâu-ni được gọi là “tịch tịnh”.",
+      "reason": "Khôi phục chủ ngữ muni (‘bậc Mâu-ni’) và dấu trích dẫn ti (‘“tịch tịnh”’), thống nhất lượng từ ‘các dòng chảy của vọng tưởng’ cho maññassavā, bảo toàn nesting_errors=0 và DQ=+1."
+    },
+    {
+      "seg_id": "mn140:7.3",
+      "minh_chau": "Chớ có buông lung trí tuệ, hãy hộ trì chân đế, hãy tăng trưởng huệ thí (caga), hãy tu học tịch tịnh.",
+      "new_vi": "Một người chớ buông lung trí tuệ, hãy hộ trì sự thật, hãy tăng trưởng sự buông xả, và chỉ nên tu học sự tịch tịnh’—",
+      "reason": "Thống nhất chủ ngữ ‘Một người’ cho cả 4 động từ (áp dụng đồng bộ mn140:12.1), giữ ‘hộ trì sự thật, tăng trưởng sự buông xả’ và bỏ chú giải chèn ‘(caga)’."
+    },
+    {
+      "seg_id": "mn140:10.3-mn140:10.8",
+      "minh_chau": "người ấy chạy theo sắc, chỗ trú xứ của hỷ ... ý nhận thức pháp, người ấy chạy theo pháp, chỗ trú xứ của hỷ ...",
+      "new_vi": "Khi mắt thấy sắc, ý du hành theo sắc vốn là cơ sở của hỷ, du hành theo sắc vốn là cơ sở của ưu, du hành theo sắc vốn là cơ sở của xả; | khi ý nhận thức pháp, ý du hành theo pháp vốn là cơ sở của hỷ, du hành theo pháp vốn là cơ sở của ưu, du hành theo pháp vốn là cơ sở của xả—",
+      "reason": "Thêm ‘vốn’ để minh định -ṭṭhāniya bổ nghĩa cho sắc/pháp, đồng thời giữ chuẩn MN 137 (‘ý du hành theo’, ‘cơ sở của’)."
+    },
+    {
+      "seg_id": "mn140:16.4-mn140:16.5",
+      "minh_chau": "thuộc lửa, thuộc chất nóng, bị chấp thủ",
+      "new_vi": "Cái gì thuộc nội thân, thuộc cá nhân, là lửa, thuộc tính nóng và bị chấp thủ, tức là— | cái làm cho thân được hâm nóng, cái làm cho thân suy già, cái làm cho thân nóng bừng thiêu đốt, cái làm cho những gì đã ăn, đã uống, đã nhai, đã nếm được tiêu hóa hoàn toàn, hay bất cứ vật gì khác thuộc nội thân, thuộc cá nhân, là lửa, thuộc tính nóng và bị chấp thủ—",
+      "reason": "Chuẩn hóa tejogataṁ thành ‘thuộc tính nóng’ ở cả 16.4 và 16.5 cho song song với ‘thuộc tính động’ (17.4–17.5), ‘thuộc tính hư không’ (18.4–18.5) và khớp mn62:10.4."
+    },
+    {
+      "seg_id": "mn140:18.5",
+      "minh_chau": "thuộc hư không, thuộc hư không tánh, bị chấp thủ (lược mệnh đề aghaṁ ... maṁsalohitehi)",
+      "new_vi": "lỗ tai, lỗ mũi, cửa miệng, khoảng không qua đó nuốt những gì đã ăn, đã uống, đã nhai, đã nếm, khoảng không nơi những gì đã ăn, đã uống, đã nhai, đã nếm đọng lại, khoảng không qua đó những gì đã ăn, đã uống, đã nhai, đã nếm thoát ra ở phần dưới, hay bất cứ vật gì khác thuộc nội thân, thuộc cá nhân, là hư không, thuộc tính hư không, là chỗ trống, thuộc tính trống rỗng, là khe hở, thuộc tính khe hở, không bị thịt máu chạm đến, và bị chấp thủ—",
+      "reason": "Phục hồi đầy đủ mệnh đề Mahāsaṅgīti bị lược và khử lặp chữ ‘và’ (‘không bị thịt máu chạm đến, và bị chấp thủ—’)."
+    }
+  ]
+}

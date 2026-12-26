@@ -1,0 +1,348 @@
+{
+  "batch_id": "mn60_b02",
+  "summary": {
+    "total_findings": 14,
+    "accepted": 8,
+    "modified": 5,
+    "rejected": 1,
+    "t2_extra_refinements": 0,
+    "gate1_warnings_total": 1,
+    "gate1_warnings_false_positive": 1,
+    "gate2_hard_errors": 0,
+    "gate2_warnings": 1,
+    "philological_notes_count": 9,
+    "segments_total": 149,
+    "segments_modified": 16,
+    "final_sha256": "6befaa810744aa7f2bd971c152eb248fb95f08b0d04f208c31fa972e6979f506",
+    "final_sha256_short12": "6befaa810744",
+    "modified_segment_ids": [
+      "mn60:23.6",
+      "mn60:25.8",
+      "mn60:26.6",
+      "mn60:28.6",
+      "mn60:31.10",
+      "mn60:31.13",
+      "mn60:31.6",
+      "mn60:34.10",
+      "mn60:34.15",
+      "mn60:34.17",
+      "mn60:34.6",
+      "mn60:35.7",
+      "mn60:39.2",
+      "mn60:40-54.5",
+      "mn60:56.2",
+      "mn60:58.1"
+    ],
+    "cross_sutta_sync_recommendations": [
+      "ĐỒNG BỘ NỘI BỘ MN 60 (mn60_b01 ↔ mn60_b02): (1) 'apaṇṇako dhammo' trong chính văn đã đồng bộ 100% thành 'pháp không thể sai lạc' (b01: 7 lần; b02: 25.8, 28.6); riêng nhan đề 'Apaṇṇakasutta' (b01: 0.2; b02: 57.6, 58.4) đang giữ tên truyền thống 'Kinh Không Gì Chuyển Hướng (Apaṇṇakasutta)' — cần chốt lúc hợp nhất xem giữ nhan đề truyền thống (kèm chú thích nghĩa gốc) hay đổi thành 'Kinh Pháp Không Thể Sai Lạc (Apaṇṇakasutta)'. (2) Rà soát thống nhất các cặp diễn đạt nhỏ giữa b01 và b02: 'diệu pháp / phi diệu pháp' (b01) vs 'chánh pháp / phi chánh pháp' (b02: 24.5–24.8, 27.5–27.8); 'bỏ mất lập trường thiện lành / từ bỏ lập trường bất thiện' (b01) vs 'bỏ qua chỗ thiện / bỏ qua chỗ bất thiện' (b02: 25.8, 28.6); 'người này' (b01) vs 'con người này' (b02); 'cảm thọ lạc và khổ trong chính sáu loại xuất sinh' (b01: 21.7, 22.8) vs 'cảm thọ lạc khổ chỉ trong sáu loại sinh chủng' (b02: 23.6, 26.6); và xưng hô 'bhavaṁ gotama' (b01: R1-08 tại 2.3 vs b02: 57.2–57.5 'Tôn giả Gotama')."
+    ],
+    "quote_balance": {
+      "double_curly": "6/6",
+      "single_curly": "35/35",
+      "parens": "12/12",
+      "dq_diff": 0,
+      "dq_min_depth": 0,
+      "dq_end_depth": 0,
+      "sq_diff": 0,
+      "sq_min_depth": 0,
+      "sq_end_depth": 0,
+      "paren_diff": 0,
+      "paren_min_depth": 0,
+      "paren_end_depth": 0,
+      "straight_quotes": 0,
+      "nesting_errors": 0,
+      "em_dash_vi": 20,
+      "em_dash_pali": 21,
+      "ascii_ellipsis": 0,
+      "u00d0": 0,
+      "non_nfc": 0,
+      "hidden_chars": 0,
+      "double_spaces": 0,
+      "bad_dialect": 0,
+      "html": 0,
+      "url": 0
+    }
+  },
+  "gate1_warning_resolutions": [
+    {
+      "check": "NEGATION_REVIEW",
+      "seg_id": "mn60:57.5",
+      "resolution": "FALSE_POSITIVE",
+      "pali_evidence": "Upāsake no bhavaṁ gotamo dhāretu ajjatagge pāṇupetaṁ saraṇaṁ gate”ti.",
+      "vi_text": "Mong Tôn giả Gotama ghi nhận chúng tôi là những cư sĩ đã quy y trọn đời kể từ ngày hôm nay.”",
+      "rationale": "Dương tính giả do bộ lọc regex nhận nhầm từ 'no'. Trong ngữ pháp Pāli, 'no' tại đây KHÔNG phải tiểu từ phủ định, mà là đại từ nhân xưng ngôi thứ nhất số nhiều thể phụ thuộc/đối cách (biến thể của 'amhe/amhākaṁ', 'chúng tôi'), bổ nghĩa cho 'upāsake ... gate' ('ghi nhận chúng tôi là những cư sĩ đã quy y trọn đời'). Câu hoàn toàn mang nghĩa khẳng định nên không được thêm từ phủ định tiếng Việt."
+    }
+  ],
+  "adjudications": [
+    {
+      "finding_id": "F01",
+      "seg_id": "mn60:23.6",
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "syntax_scope",
+      "issue": "Tiểu từ nhấn mạnh 'eva' trong 'chasvevābhijātīsu' (chasu eva abhijātīsu) bổ nghĩa cho 'chasu' (chỉ trong sáu loại sinh chủng), nhưng bản dịch đặt 'chỉ' trước động từ 'cảm thọ', làm lệch phạm vi giới hạn sang 'chỉ cảm thọ khổ lạc (mà không làm gì khác)'. Ngoài ra 'sukhadukkhaṁ' bị đảo thứ tự thành 'khổ lạc'.",
+      "pali_evidence": "chasvevābhijātīsu sukhadukkhaṁ paṭisaṁvedentī’ti",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Trong hợp từ 'chasvevābhijātīsu' (chasu eva abhijātīsu), tiểu từ nhấn mạnh 'eva' giới hạn trực tiếp vào 'chasu' ('chỉ trong sáu loại sinh chủng'), không bổ nghĩa cho động từ 'cảm thọ'. Đồng thời khôi phục đúng trật tự 'sukhadukkhaṁ' = 'lạc khổ' thay vì 'khổ lạc'. Phối hợp cùng F03 ('hoàn cảnh') và F14 (bỏ '—' thừa cuối đoạn).",
+      "before": "Không có sức mạnh, không có tinh tấn, không có nghị lực con người, không có sự phấn đấu của con người; tất cả chúng sinh, tất cả sinh vật, tất cả sinh loại, tất cả sinh mạng đều bất lực, không sức mạnh, không tinh tấn, bị chuyển biến bởi định mệnh, sự hội ngộ và bản tính, chỉ cảm thọ khổ lạc trong sáu loại sinh chủng’ —",
+      "after": "Không có sức mạnh, không có tinh tấn, không có nghị lực con người, không có sự phấn đấu của con người; tất cả chúng sinh, tất cả sinh vật, tất cả sinh loại, tất cả sinh mạng đều bất lực, không sức mạnh, không tinh tấn, bị chuyển biến bởi định mệnh, hoàn cảnh và bản tính, cảm thọ lạc khổ chỉ trong sáu loại sinh chủng’,"
+    },
+    {
+      "finding_id": "F02",
+      "seg_id": "mn60:26.6",
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "syntax_scope",
+      "issue": "Cùng lỗi lệch phạm vi tiểu từ 'eva' như mn60:23.6 trong câu phủ định bộ phận 'na sabbe ... chasvevābhijātīsu sukhadukkhaṁ paṭisaṁvedenti', khiến đối tượng bị phủ định hơi lệch khỏi 'chỉ trong sáu loại sinh chủng'. Ngoài ra 'sukhadukkhaṁ' bị đảo thứ tự thành 'khổ lạc'.",
+      "pali_evidence": "na sabbe sattā ... chasvevābhijātīsu sukhadukkhaṁ paṭisaṁvedentī’ti",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn, đồng bộ với F01 tại câu phủ định bộ phận 'na sabbe ... chasvevābhijātīsu sukhadukkhaṁ paṭisaṁvedentī’ti': đưa 'chỉ' vào đúng phạm vi 'chỉ trong sáu loại sinh chủng' và giữ đúng trật tự 'lạc khổ'. Không có dấu chấm phẩy chen giữa nên phạm vi phủ định bao trùm trọn chuỗi vị ngữ. Phối hợp cùng F04 ('hoàn cảnh') và F14 (bỏ '—' thừa cuối đoạn).",
+      "before": "Có sức mạnh, có tinh tấn, có nghị lực con người, có sự phấn đấu của con người; không phải tất cả chúng sinh, tất cả sinh vật, tất cả sinh loại, tất cả sinh mạng đều bất lực, không sức mạnh, không tinh tấn, bị chuyển biến bởi định mệnh, sự hội ngộ và bản tính, chỉ cảm thọ khổ lạc trong sáu loại sinh chủng’ —",
+      "after": "Có sức mạnh, có tinh tấn, có nghị lực con người, có sự phấn đấu của con người; không phải tất cả chúng sinh, tất cả sinh vật, tất cả sinh loại, tất cả sinh mạng đều bất lực, không sức mạnh, không tinh tấn, bị chuyển biến bởi định mệnh, hoàn cảnh và bản tính, cảm thọ lạc khổ chỉ trong sáu loại sinh chủng’,"
+    },
+    {
+      "finding_id": "F03",
+      "seg_id": "mn60:23.6",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "lexical_precision",
+      "issue": "Từ 'saṅgati' trong mệnh đề định mệnh luận 'niyatisaṅgatibhāvapariṇatā' chỉ hoàn cảnh, sự ngẫu hợp/gặp gỡ tình cờ. Dịch trơn 'sự hội ngộ' trong tiếng Việt hiện đại dễ hiểu thành cuộc gặp lại giữa người với người, làm mờ nghĩa triết học.",
+      "pali_evidence": "niyatisaṅgatibhāvapariṇatā",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận bỏ 'sự hội ngộ' (dễ gây hiểu thành cuộc gặp gỡ giữa người với người), nhưng thay vì chèn ngoặc đơn '(sự ngẫu hợp)' trong chính văn, đổi gọn thành 'hoàn cảnh' để đồng bộ 100% với mn60_b01 (mn60:21.7) và giữ câu kinh liền mạch; ghi chú giải thích 'hoàn cảnh / sự ngẫu hợp' trong philological_notes.",
+      "before": "Không có sức mạnh, không có tinh tấn, không có nghị lực con người, không có sự phấn đấu của con người; tất cả chúng sinh, tất cả sinh vật, tất cả sinh loại, tất cả sinh mạng đều bất lực, không sức mạnh, không tinh tấn, bị chuyển biến bởi định mệnh, sự hội ngộ và bản tính, chỉ cảm thọ khổ lạc trong sáu loại sinh chủng’ —",
+      "after": "Không có sức mạnh, không có tinh tấn, không có nghị lực con người, không có sự phấn đấu của con người; tất cả chúng sinh, tất cả sinh vật, tất cả sinh loại, tất cả sinh mạng đều bất lực, không sức mạnh, không tinh tấn, bị chuyển biến bởi định mệnh, hoàn cảnh và bản tính, cảm thọ lạc khổ chỉ trong sáu loại sinh chủng’,"
+    },
+    {
+      "finding_id": "F04",
+      "seg_id": "mn60:26.6",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "lexical_precision",
+      "issue": "Cùng nhận xét từ vựng như mn60:23.6 đối với 'saṅgati' dịch là 'sự hội ngộ'.",
+      "pali_evidence": "niyatisaṅgatibhāvapariṇatā",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận bỏ 'sự hội ngộ' và điều chỉnh đồng bộ với F03: dùng 'hoàn cảnh' (bỏ ngoặc đơn giải thích khỏi chính văn), khớp mn60_b01 (mn60:22.8) và giải thích 'sự ngẫu hợp' trong philological_notes.",
+      "before": "Có sức mạnh, có tinh tấn, có nghị lực con người, có sự phấn đấu của con người; không phải tất cả chúng sinh, tất cả sinh vật, tất cả sinh loại, tất cả sinh mạng đều bất lực, không sức mạnh, không tinh tấn, bị chuyển biến bởi định mệnh, sự hội ngộ và bản tính, chỉ cảm thọ khổ lạc trong sáu loại sinh chủng’ —",
+      "after": "Có sức mạnh, có tinh tấn, có nghị lực con người, có sự phấn đấu của con người; không phải tất cả chúng sinh, tất cả sinh vật, tất cả sinh loại, tất cả sinh mạng đều bất lực, không sức mạnh, không tinh tấn, bị chuyển biến bởi định mệnh, hoàn cảnh và bản tính, cảm thọ lạc khổ chỉ trong sáu loại sinh chủng’,"
+    },
+    {
+      "finding_id": "F05",
+      "seg_id": "mn60:25.8",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "terminology_consistency",
+      "issue": "Từ 'apaṇṇaka' nghĩa gốc là 'chắc chắn, không sai lệch, không thể bác bỏ' (đã được dịch chuẩn là 'chắc chắn' ở 31.10, 31.13, 34.10), nhưng ở đây (và 28.6, 57.6, 58.4) dịch 'không gì chuyển hướng' hơi xa nghĩa từ nguyên dù quen thuộc làm tên kinh truyền thống. Đồng thời 'dussamatto' (thọ trì kém/sai lầm) dịch 'một cách vụng về' hơi nhẹ khi đối chiếu 'susamatto' (28.6), và 'tiṭṭhati' chuyển từ 'đứng yên' (25.8) sang 'đứng vững' (28.6).",
+      "pali_evidence": "Evamassāyaṁ apaṇṇako dhammo dussamatto samādinno, ekaṁsaṁ pharitvā tiṭṭhati, riñcati kusalaṁ ṭhānaṁ.",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận đồng bộ thuật ngữ cốt lõi 'apaṇṇako dhammo' tại mn60:25.8 và mn60:28.6 thành 'pháp không thể sai lạc' (khớp 7/7 lần trong chính văn mn60_b01: 4.3, 4.4, 4.5, 9.8, 12.7, 17.8, 20.7); sửa 'dussamatto samādinno' (25.8) thành 'thọ trì sai lầm' và 'susamatto samādinno' (28.6) thành 'khéo thọ trì trọn vẹn'; bỏ cụm lệch nhau 'mà đứng yên' / 'mà đứng vững' (chỉ còn 'chỉ bao trùm một phía' / 'bao trùm cả hai phía'). Giữ phó từ 'chắc chắn' cho 'apaṇṇakaṁ' ở 31.10, 31.13, 34.10. Riêng nhan đề truyền thống 'Kinh Không Gì Chuyển Hướng (Apaṇṇakasutta)' ở 57.6 và 58.4 giữ tạm theo mn60:0.2 và translation_state.json, kèm khuyến nghị chốt thống nhất khi hợp nhất MN 60.",
+      "before": "Như vậy, pháp không gì chuyển hướng này bị người ấy thọ trì một cách vụng về, chỉ bao trùm một phía mà đứng yên, bỏ qua chỗ thiện.",
+      "after": "Như vậy, pháp không thể sai lạc này bị người ấy thọ trì sai lầm, chỉ bao trùm một phía, bỏ qua chỗ thiện."
+    },
+    {
+      "finding_id": "F06",
+      "seg_id": "mn60:25.2",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "register_nuance",
+      "issue": "Từ xưng hô lịch sự/có chút châm biếm 'bhavaṁ' (nam, danh cách số ít của bhavant) trong 'bhavaṁ purisapuggalo' và 'bhoto purisapuggalassa' (cũng gặp ở 25.3, 25.5, 25.6, 28.1, 28.3, 28.4) bị lược mất khi dịch 'con người này'.",
+      "pali_evidence": "evamayaṁ bhavaṁ purisapuggalo",
+      "decision": "REJECTED",
+      "rationale": "Từ chối sửa sang 'vị nhân sĩ này'. Từ xưng hô 'bhavaṁ'/'bhoto' trong văn cảnh phân tích của Đức Thế Tôn mang sắc thái trung tính pha chút châm biếm nhẹ (tương tự bản Sujato chỉ dịch 'this individual'); 'vị nhân sĩ này' nghe hơi cứng và thiếu tự nhiên khi đặt cạnh 'kẻ ác giới, tà kiến'. Giữ 'con người này' cho tự nhiên và tương đồng với 'người này' trong mn60_b01 (14/14 lần); ghi chú sắc thái lịch sự/mỉa mai của 'bhavaṁ'/'bhoto' trong philological_notes.",
+      "before": "‘Nếu quả thật không có nhân, thì sau khi thân hoại mạng chung, con người này sẽ tự giữ mình được an toàn;",
+      "after": "‘Nếu quả thật không có nhân, thì sau khi thân hoại mạng chung, con người này sẽ tự giữ mình được an toàn;"
+    },
+    {
+      "finding_id": "F07",
+      "seg_id": "mn60:31.6",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "minor_addition",
+      "issue": "Cụm 'một bên' được bổ sung theo ngữ cảnh câu sau (idameva saccaṁ, moghamaññaṁ), không có trực tiếp trong 'ekaṁsena ādāya' (ekaṁsena = dứt khoát/chắc chắn; ādāya = nắm giữ/chấp lấy). Lặp lại ở mn60:34.6.",
+      "pali_evidence": "ekaṁsena ādāya vohareyyaṁ—",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Bỏ cụm suy diễn 'một bên' ở cả mn60:31.6 và mn60:34.6 vì nguyên bản 'ekaṁsena ādāya vohareyyaṁ—' nghĩa trực diện là 'dứt khoát chấp giữ rồi tuyên bố rằng —' (nội dung 'một bên' đã hiển lộ ngay ở câu sau 'idameva saccaṁ, moghamaññaṁ').",
+      "before": "Nếu ta không biết, không thấy mà lại dứt khoát chấp lấy một bên rồi tuyên bố rằng —",
+      "after": "Nếu ta không biết, không thấy mà lại dứt khoát chấp giữ rồi tuyên bố rằng —"
+    },
+    {
+      "finding_id": "F08",
+      "seg_id": "mn60:31.10",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "grammar_clarity",
+      "issue": "Ba điểm diễn đạt nhỏ: (1) 'những chư Thiên' thừa lượng từ ('chư' đã chỉ số nhiều); (2) lặp định vị 'nơi ... vào đó'; (3) thiếu dấu phẩy giữa hai tính từ song song 'rūpino manomayā' nên dễ hiểu nhầm 'do ý tạo thành' bổ nghĩa cho 'sắc' thay vì 'chư Thiên'.",
+      "pali_evidence": "ye te devā rūpino manomayā, apaṇṇakaṁ me tatrūpapatti bhavissati.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận trọn cả 3 điểm tinh chỉnh: bỏ lượng từ thừa 'những' trước 'chư Thiên', khử lặp định vị 'nơi ... vào đó', và thêm dấu phẩy phân cách hai tính từ song song 'rūpino manomayā' -> 'chắc chắn ta sẽ tái sinh vào hàng chư Thiên có sắc, do ý tạo thành.'",
+      "before": "nơi những chư Thiên có sắc do ý tạo thành, chắc chắn ta sẽ tái sinh vào đó.",
+      "after": "chắc chắn ta sẽ tái sinh vào hàng chư Thiên có sắc, do ý tạo thành."
+    },
+    {
+      "finding_id": "F09",
+      "seg_id": "mn60:31.13",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "grammar_clarity",
+      "issue": "Cùng ba điểm diễn đạt nhỏ như mn60:31.10 đối với 'devā arūpino saññāmayā' (và lặp nguyên văn ở mn60:34.10).",
+      "pali_evidence": "ye te devā arūpino saññāmayā, apaṇṇakaṁ me tatrūpapatti bhavissati.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn, áp dụng đồng bộ cả 3 điểm tinh chỉnh như F08 tại cả mn60:31.13 và mn60:34.10 cho 'devā arūpino saññāmayā' -> 'chắc chắn ta sẽ tái sinh vào hàng chư Thiên vô sắc, do tưởng tạo thành.'",
+      "before": "nơi những chư Thiên vô sắc do tưởng tạo thành, chắc chắn ta sẽ tái sinh vào đó.",
+      "after": "chắc chắn ta sẽ tái sinh vào hàng chư Thiên vô sắc, do tưởng tạo thành."
+    },
+    {
+      "finding_id": "F10",
+      "seg_id": "mn60:34.15",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "terminology_precision",
+      "issue": "'sārāga' dịch 'sự tham ái' và 'ajjhosāna' dịch 'sự đắm chìm chấp trước' hơi chồng lấn với phạm trù từ vựng 'taṇhā' (ái/tham ái) và 'upādāna' (chấp thủ/chấp trước) trong từ điển chuẩn, tuy không thuộc từ cấm. Lặp lại dạng phủ định ở mn60:34.17.",
+      "pali_evidence": "sārāgāya santike, ... ajjhosānāya santike, upādānāya santike.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Tách bạch trường nghĩa theo Hiến pháp v1.1.0-LOCKED ở cả mn60:34.15 và mn60:34.17: 'sārāga' -> 'sự tham luyến' / 'sự không tham luyến' (tránh lẫn với 'taṇhā' = tham ái), 'ajjhosāna' -> 'sự đắm chìm' / 'sự không đắm chìm' (bỏ 'chấp trước'), giữ riêng 'sự chấp thủ' / 'sự không chấp thủ' cho 'upādāna'.",
+      "before": "‘Hoàn toàn không có sự đoạn diệt hữu’, quan điểm này của họ gần với sự tham ái, gần với sự trói buộc, gần với sự hân hoan ưa thích, gần với sự đắm chìm chấp trước, gần với sự chấp thủ.",
+      "after": "‘Hoàn toàn không có sự đoạn diệt hữu’, quan điểm này của họ gần với sự tham luyến, gần với sự trói buộc, gần với sự hân hoan ưa thích, gần với sự đắm chìm, gần với sự chấp thủ."
+    },
+    {
+      "finding_id": "F11",
+      "seg_id": "mn60:35.7",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "register_nuance",
+      "issue": "'sītībhūto' dịch 'mát lạnh' nghe hơi gắt và lạnh lẽo trong văn cảnh thiền vị an lạc; cũng lặp lại ở mn60:39.2 và mn60:56.2.",
+      "pali_evidence": "nicchāto nibbuto sītībhūto sukhappaṭisaṁvedī",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Thay 'mát lạnh' (sắc thái hơi gắt và lạnh lẽo) bằng 'thanh lương' cho 'sītībhūto' đồng bộ ở cả 3 đoạn mn60:35.7, mn60:39.2 và mn60:56.2, hài hòa với 'tịch tịnh' và 'cảm thọ an lạc'.",
+      "before": "vị ấy không tự hành hạ mình, không hành hạ người khác, ngay trong hiện tại không còn đói khát, tịch tịnh, mát lạnh, cảm thọ an lạc, sống với tự ngã trở thành Phạm thể.",
+      "after": "vị ấy không tự hành hạ mình, không hành hạ người khác, ngay trong hiện tại không còn đói khát, tịch tịnh, thanh lương, cảm thọ an lạc, sống với tự ngã trở thành Phạm thể."
+    },
+    {
+      "finding_id": "F12",
+      "seg_id": "mn60:40-54.5",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "syntax_nuance",
+      "issue": "'ajjhattaṁ sampasādanaṁ' dịch 'sự tĩnh lặng nội tâm' hơi làm mờ nét nghĩa 'an tịnh/tịnh tín' của 'sampasādana'. Việc thêm 'đạt được' cũng tách các định ngữ đối cách khỏi danh từ chính 'thiền thứ hai …pe…' ở cuối câu.",
+      "pali_evidence": "Vitakkavicārānaṁ vūpasamā ajjhattaṁ sampasādanaṁ cetaso ekodibhāvaṁ avitakkaṁ avicāraṁ samādhijaṁ pītisukhaṁ dutiyaṁ jhānaṁ …pe…",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận đổi 'sự tĩnh lặng nội tâm' thành 'nội tịnh' cho 'ajjhattaṁ sampasādanaṁ', bỏ động từ chêm 'đạt được', và đưa 'thiền thứ hai' lên đầu để gắn chặt các định ngữ đối cách. Tuy nhiên bỏ ngoặc đơn '(vị ấy chứng và trú)' vì trong nguyên bản Pāli động từ 'upasampajja viharati' chỉ xuất hiện ở mn60:40-54.7 và chuỗi '…pe…' 40-54.5–40-54.7 vốn nối mạch tự nhiên.",
+      "before": "Do tầm và tứ lắng dịu, đạt được sự tĩnh lặng nội tâm, tâm nhất hướng, không tầm, không tứ, với hỷ lạc do định sinh, thiền thứ hai …pe…",
+      "after": "Do tầm và tứ lắng dịu, thiền thứ hai, nội tịnh, tâm nhất hướng, không tầm, không tứ, với hỷ lạc do định sinh …pe…"
+    },
+    {
+      "finding_id": "F13",
+      "seg_id": "mn60:58.1",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "lexical_precision",
+      "issue": "Trong 'sekhavato', yếu tố 'vato' (từ vata = hạnh, pháp thực hành/kỷ luật) được dịch thành 'về hạnh nguyện'; chữ 'nguyện' (phát nguyện/chí nguyện) hơi thêm nghĩa so với gốc Pāli. (Cả 10 tên kinh trong 58.1–58.4 đều đầy đủ và chính xác dấu phụ.)",
+      "pali_evidence": "Kandaranāgarasekhavato ca,",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Trong 'Kandaranāgarasekhavato ca,', yếu tố 'vato' (từ 'vata' = giới hạnh/pháp thực hành kỷ luật) không hàm nghĩa phát nguyện; sửa 'về hạnh nguyện,' thành 'về giới hạnh,' gọn sát nguyên bản và giữ trọn nhịp kệ.",
+      "before": "Kinh Kandaraka (Kandarakasutta), Kinh Bát Thành (Aṭṭhakanāgarasutta), và Kinh Hữu Học (Sekhasutta) về hạnh nguyện,",
+      "after": "Kinh Kandaraka (Kandarakasutta), Kinh Bát Thành (Aṭṭhakanāgarasutta), và Kinh Hữu Học (Sekhasutta) về giới hạnh,"
+    },
+    {
+      "finding_id": "F14",
+      "seg_id": "mn60:23.6",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "punctuation",
+      "issue": "Bản dịch thêm dấu gạch ngang dài '—' sau dấu đóng nháy đơn '’' dù nguyên bản Bilara Pāli không có (tương tự ở mn60:26.6). Ngoài ra mn60:31.7 và 34.7 bổ sung cặp '‘/’' cân bằng cho câu trích gián tiếp, và mn60:55.2 đổi '—' thành ':' — đều dễ đọc nhưng lệch nhẹ dấu câu Bilara.",
+      "pali_evidence": "sukhadukkhaṁ paṭisaṁvedentī’ti",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận xóa 2 dấu gạch ngang dài '—' thừa ngoài nguyên bản Bilara Pāli tại mn60:23.6 và mn60:26.6 (đổi '’ —' thành '’,', nối liền cú pháp vào 'đối với họ…'). Giữ cặp ngoặc đơn lồng ‘/’ cân bằng tại mn60:31.7 và mn60:34.7 cho lời tuyên ngôn trích dẫn trực tiếp ('idameva saccaṁ, moghamaññaṁ') và giữ dấu ':' tự nhiên tiếng Việt tại mn60:55.2. Tổng dấu gạch dài VI/Pāli giảm từ 22/21 xuống 20/21.",
+      "before": "Không có sức mạnh, không có tinh tấn, không có nghị lực con người, không có sự phấn đấu của con người; tất cả chúng sinh, tất cả sinh vật, tất cả sinh loại, tất cả sinh mạng đều bất lực, không sức mạnh, không tinh tấn, bị chuyển biến bởi định mệnh, sự hội ngộ và bản tính, chỉ cảm thọ khổ lạc trong sáu loại sinh chủng’ —",
+      "after": "Không có sức mạnh, không có tinh tấn, không có nghị lực con người, không có sự phấn đấu của con người; tất cả chúng sinh, tất cả sinh vật, tất cả sinh loại, tất cả sinh mạng đều bất lực, không sức mạnh, không tinh tấn, bị chuyển biến bởi định mệnh, hoàn cảnh và bản tính, cảm thọ lạc khổ chỉ trong sáu loại sinh chủng’,"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "mn60:23.6 & mn60:26.6 (chasvevābhijātīsu, sukhadukkhaṁ, saṅgati & dấu gạch dài)",
+      "note": "Chấp nhận F01 và F02 (2 lỗi M): trong 'chasvevābhijātīsu' (= chasu eva abhijātīsu), tiểu từ 'eva' giới hạn trực tiếp cụm 'sáu loại sinh chủng', do đó sửa từ 'chỉ cảm thọ khổ lạc trong sáu loại sinh chủng' thành 'cảm thọ lạc khổ chỉ trong sáu loại sinh chủng' (đồng thời trả đúng trật tự 'sukhadukkhaṁ' = 'lạc khổ'). Điều chỉnh F03 và F04: đổi 'sự hội ngộ' (dễ gợi nghĩa gặp gỡ xã giao) thành 'hoàn cảnh' (= 'saṅgati', sự ngẫu hợp/cơ duyên tình cờ, khớp mn60_b01 tại 21.7, 22.8) mà không chèn ngoặc đơn vào chính văn. Điều chỉnh F14: xóa 2 dấu gạch dài '—' thừa không có trong Bilara Pāli tại 23.6 và 26.6 (thay bằng dấu phẩy '’,')."
+    },
+    {
+      "seg_id": "mn60:24.2–24.8 & mn60:27.1–27.8 (micchāsaṅkappo, santaṁyeva hetuṁ & pubbeva)",
+      "note": "Bảo lưu hiệu đính quan trọng của T1 đối với bản số hóa HT. Thích Minh Châu [SC 30]: khôi phục chữ 'tà' bị rớt trong 'micchāsaṅkappo' ('tà tư duy', 24.2), giữ đúng cấu trúc đối cách 'santaṁyeva hetuṁ' ('trong khi thực sự có nhân'), và sửa nghĩa 'pubbeva' (24.7, 27.7) thành 'ngay từ trước' (đã từ bỏ thiện giới/ác giới ngay từ khi thọ trì ba hạnh ở đoạn trước) thay vì 'trước khi ... bị từ bỏ'."
+    },
+    {
+      "seg_id": "mn60:25.2–25.8 & mn60:28.1–28.6 (apaṇṇako dhammo, bhavaṁ, dussamatto/susamatto & saggaṁ lokaṁ)",
+      "note": "Điều chỉnh F05: đồng bộ 'apaṇṇako dhammo' tại 25.8 và 28.6 từ 'pháp không gì chuyển hướng' sang 'pháp không thể sai lạc', khớp 7/7 lần trong chính văn mn60_b01 (4.3–20.7); sửa 'dussamatto' thành 'sai lầm' (25.8), 'susamatto' thành 'khéo thọ trì trọn vẹn' (28.6), và thống nhất cấu trúc 'pharitvā tiṭṭhati' bằng cách lược cụm lệch nhau 'mà đứng yên' / 'mà đứng vững'. Giữ phó từ 'chắc chắn' cho 'apaṇṇakaṁ' ở 31.10, 31.13, 34.10. Bác bỏ F06: giữ 'con người này' (khớp văn phong giản dị và mn60_b01), đồng thời ghi nhận kính từ lịch sự/hơi mỉa mai 'bhavaṁ'/'bhoto' trong Pāli. Bảo lưu sửa lỗi dịch thừa 'cõi đời này' ở HTMC cho 'sugatiṁ saggaṁ lokaṁ' ('thiện thú, cõi trời', 28.1, 28.5) và cặp ẩn dụ gieo xúc xắc 'kaliggaha' (nước thua) / 'kaṭaggaha' (nước thắng)."
+    },
+    {
+      "seg_id": "mn60:26.3 & mn60:26.5 (sửa lỗi phủ định đảo ngược nghiêm trọng ở HTMC [SC 27])",
+      "note": "Bảo lưu trọn vẹn hiệu đính trọng yếu của T1: trong [SC 27], bản số hóa HT. Thích Minh Châu chép nhầm 'không có nhân, không có duyên' cho cả hai mệnh đề khẳng định 'sahetū sappaccayā sattā saṅkilissanti' (26.3) và 'sahetū sappaccayā sattā visujjhanti' (26.5), đảo ngược hoàn toàn lập trường đối lập với thuyết vô nhân ở mn60:23.3 và 23.5."
+    },
+    {
+      "seg_id": "mn60:31.6–31.16 (ekaṁsena ādāya, devā rūpino/arūpino, tuvaṁtuvaṁ & paṭipanno hoti)",
+      "note": "Chấp nhận F07 (31.6, 34.6): bỏ 'một bên' suy diễn theo ngữ cảnh ('ekaṁsena ādāya' = 'dứt khoát chấp giữ'). Chấp nhận F08 và F09 (31.10, 31.13, 34.10): bỏ lượng từ thừa 'những chư Thiên', bỏ lặp 'nơi ... vào đó', thêm dấu phẩy tách hai tính từ song song ('có sắc, do ý tạo thành' / 'vô sắc, do tưởng tạo thành'). Bảo lưu hiệu đính T1 đối với 'tuvaṁtuvaṁ' ('lời công kích lẫn nhau', lối nói mày-tao, sửa cả lỗi gõ 'tránh tranh' ở 31.14) và sắc thái 'paṭipanno hoti' ('thực hành hướng đến', tránh dịch quá mức thành 'thành tựu' ở 31.16 và 34.18)."
+    },
+    {
+      "seg_id": "mn60:34.15 & mn60:34.17 (sārāga, ajjhosāna, upādāna & santiketi)",
+      "note": "Chấp nhận F10: phân biệt rạch ròi trường từ vựng theo Hiến pháp v1.1.0-LOCKED, tránh chồng lấn giữa 'sārāga' và 'taṇhā' (ái/tham ái) cũng như giữa 'ajjhosāna' và 'upādāna' (chấp thủ/chấp trước). Chuyển 'sārāga' -> 'sự tham luyến', 'ajjhosāna' -> 'sự đắm chìm', giữ riêng 'sự chấp thủ' cho 'upādāna' (cùng dạng phủ định tương ứng ở 34.17). Ghi nhận 'santiketi' (34.17) trong Bilara Mahāsaṅgīti là dạng hợp âm 'santike + iti' không mở ngoặc đơn ở 34.1 nên không thêm dấu đóng ngoặc lệch."
+    },
+    {
+      "seg_id": "mn60:35.7, mn60:37.2, mn60:39.2 & mn60:56.2 (sītībhūto, brahmabhūta & orabbhiko)",
+      "note": "Chấp nhận F11: đổi 'mát lạnh' sang 'thanh lương' cho 'sītībhūto' tại cả 3 đoạn 35.7, 39.2 và 56.2, phù hợp thiền vị tịch tịnh an lạc. Bảo lưu hiệu đính từ vựng trọng yếu của T1 tại 37.2: 'orabbhiko' (từ 'urabbha' = cừu) là 'đồ tể giết cừu', sửa lỗi 'giết trâu bò' trong bản HTMC, đồng thời giữ đúng dấu lược '…pe…' của nguyên bản Mahāsaṅgīti (không bung từ nguồn khác)."
+    },
+    {
+      "seg_id": "mn60:40-54.4–40-54.5 & mn60:55.1–55.10 (vivekajaṁ, sampasādanaṁ & tam minh)",
+      "note": "Bảo lưu hiệu đính giáo lý nghiêm trọng tại 40-54.4: 'vivekajaṁ' = 'do viễn ly sinh' (sửa lỗi in sai 'do dục sanh' trong bản số hóa HTMC [SC 58]). Điều chỉnh F12 tại 40-54.5: đổi 'sự tĩnh lặng nội tâm' sang 'nội tịnh' cho 'ajjhattaṁ sampasādanaṁ', bỏ 'đạt được', đặt 'thiền thứ hai' lên trước các định ngữ đối cách, không chêm ngoặc đơn '(vị ấy chứng và trú)' vì động từ 'upasampajja viharati' nằm ở 40-54.7. Bảo lưu dịch chuẩn khóa 'pubbenivāsānussati' = 'túc mạng tùy niệm' (55.1) và dấu ':' tự nhiên thay '—' ở 55.2."
+    },
+    {
+      "seg_id": "mn60:57.5–58.4 (giải trình 'no', kết Phẩm Gia Chủ, kệ Tassuddānaṁ & hậu kiểm cơ học)",
+      "note": "Giải trình cảnh báo mềm duy nhất của Gate 1 & 2 tại 57.5 là dương tính giả: 'no' là đại từ nhân xưng ngôi thứ nhất số nhiều ('chúng tôi'), không phải từ phủ định. Bảo lưu việc khôi phục đầy đủ kết kinh (57.6), kết Phẩm Gia Chủ Gahapativagga (57.7) và kệ tóm tắt Tassuddānaṁ (58.0–58.4) đủ 10 tên kinh (Kandarakasutta, Aṭṭhakanāgarasutta, Sekhasutta, Potaliyasutta, Jīvakasutta/Komārabhacca, Upālisutta, Kukkuravatikasutta, Abhayarājakumārasutta, Bahuvedanīyasutta, Apaṇṇakasutta) vốn bị lược trong bản HTMC. Chấp nhận F13: 'sekhavato' ('vata') -> 'về giới hạnh' (58.1). Hậu kiểm cơ học 149/149 đoạn: DQ=6/6 (min=0, end=0), SQ=35/35 (min=0, end=0), PR=12/12 (min=0, end=0), nest_err=0, straight=0, em-dash VI/Pāli=20/21, ASCII ellipsis=0, U+00D0=0, non-NFC=0, ký tự ẩn=0, khoảng trắng kép=0, phương ngữ=0, HTML=0, URL=0."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "mn60:23.6, mn60:26.6",
+      "minh_chau": "bởi định mệnh, bởi sự tình cờ, bởi bản tánh của họ. Các chúng sanh ấy hưởng thọ khổ lạc, y theo sáu loại thác sanh của họ (SC 26); lỗi phủ định ngược cả câu (SC 27)",
+      "new_vi": "bị chuyển biến bởi định mệnh, hoàn cảnh và bản tính, cảm thọ lạc khổ chỉ trong sáu loại sinh chủng’,",
+      "reason": "Chấp nhận F01, F02 (đưa 'chỉ' về đúng phạm vi 'chasu', trả trật tự 'lạc khổ' cho 'sukhadukkhaṁ'); điều chỉnh F03, F04 ('saṅgati' = 'hoàn cảnh', khớp mn60_b01); điều chỉnh F14 (bỏ 2 dấu '—' thừa ngoài Bilara Pāli)."
+    },
+    {
+      "seg_id": "mn60:25.8, mn60:28.6",
+      "minh_chau": "pháp “không gì chuyển hướng” này bị chấp trì, bị thực hành sai lạc, bởi vị này chỉ có chấp nhận một phía (SC 31); được chấp trì, được thực hành đúng đắn (SC 34)",
+      "new_vi": "pháp không thể sai lạc này bị người ấy thọ trì sai lầm, chỉ bao trùm một phía, bỏ qua chỗ thiện (25.8); được người ấy khéo thọ trì trọn vẹn, bao trùm cả hai phía, bỏ qua chỗ bất thiện (28.6)",
+      "reason": "Điều chỉnh F05: đồng bộ 'apaṇṇako dhammo' = 'pháp không thể sai lạc' với 7/7 đoạn chính văn mn60_b01, chuẩn hóa 'dussamatto/susamatto' và bỏ cụm lệch nhau 'đứng yên/đứng vững'."
+    },
+    {
+      "seg_id": "mn60:31.6, mn60:34.6",
+      "minh_chau": "chỉ chấp nhận một bên và tuyên bố (SC 38, SC 42)",
+      "new_vi": "dứt khoát chấp giữ rồi tuyên bố rằng —",
+      "reason": "Chấp nhận F07: lược cụm suy diễn 'một bên' không có trực tiếp trong 'ekaṁsena ādāya'."
+    },
+    {
+      "seg_id": "mn60:31.10, mn60:31.13, mn60:34.10",
+      "minh_chau": "chỗ các chư Thiên có sắc do ý sở thành / vô sắc, do tưởng sở thành (SC 38, SC 42)",
+      "new_vi": "chắc chắn ta sẽ tái sinh vào hàng chư Thiên có sắc, do ý tạo thành (31.10) / hàng chư Thiên vô sắc, do tưởng tạo thành (31.13, 34.10)",
+      "reason": "Chấp nhận F08, F09: bỏ lượng từ thừa 'những', khử lặp 'nơi ... vào đó', thêm dấu phẩy tách hai tính từ song song."
+    },
+    {
+      "seg_id": "mn60:34.15, mn60:34.17",
+      "minh_chau": "gần với tham ái ... gần với chấp trước, gần với chấp thủ / không tham ái ... không chấp trước, không chấp thủ (SC 42)",
+      "new_vi": "gần với sự tham luyến ... gần với sự đắm chìm, gần với sự chấp thủ (34.15); dạng phủ định tương ứng (34.17)",
+      "reason": "Chấp nhận F10: phân biệt rõ 'sārāga' (tham luyến) khỏi 'taṇhā' (tham ái) và 'ajjhosāna' (đắm chìm) khỏi 'upādāna' (chấp thủ) theo Hiến pháp v1.1.0-LOCKED."
+    },
+    {
+      "seg_id": "mn60:35.7, mn60:39.2, mn60:56.2",
+      "minh_chau": "cảm thấy mát lạnh, cảm giác lạc thọ (SC 43, SC 47, SC 66)",
+      "new_vi": "tịch tịnh, thanh lương, cảm thọ an lạc,",
+      "reason": "Chấp nhận F11: đổi 'mát lạnh' sang 'thanh lương' cho 'sītībhūto', hài hòa văn cảnh thiền vị giải thoát."
+    },
+    {
+      "seg_id": "mn60:40-54.5",
+      "minh_chau": "một trạng thái hỷ lạc do định sanh, không tầm không tứ, nội tĩnh nhất tâm (SC 59)",
+      "new_vi": "Do tầm và tứ lắng dịu, thiền thứ hai, nội tịnh, tâm nhất hướng, không tầm, không tứ, với hỷ lạc do định sinh …pe…",
+      "reason": "Điều chỉnh F12: đổi 'sự tĩnh lặng nội tâm' -> 'nội tịnh' ('sampasādana'), bỏ 'đạt được', gắn các định ngữ đối cách trực tiếp vào 'thiền thứ hai', giữ mạch tỉnh lược tự nhiên của '…pe…'."
+    },
+    {
+      "seg_id": "mn60:58.1",
+      "minh_chau": "(lược toàn bộ kệ tóm tắt Tassuddānaṁ)",
+      "new_vi": "Kinh Kandaraka (Kandarakasutta), Kinh Bát Thành (Aṭṭhakanāgarasutta), và Kinh Hữu Học (Sekhasutta) về giới hạnh,",
+      "reason": "Chấp nhận F13: hiệu đính yếu tố 'vato' ('vata') từ 'về hạnh nguyện' sang 'về giới hạnh'."
+    }
+  ]
+}

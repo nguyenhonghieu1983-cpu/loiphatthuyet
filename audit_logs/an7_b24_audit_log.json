@@ -1,0 +1,210 @@
+{
+  "batch_id": "an7_b24",
+  "phase": "phase5_15",
+  "role": "T2",
+  "uids": [
+    "an7.95",
+    "an7.96-614"
+  ],
+  "sutta_range": "an7.95..an7.96-614",
+  "label": "AN 7.95–7.96–614 Trọn Phẩm 10 (Āhuneyyavagga) (123 đoạn)",
+  "segment_count": 123,
+  "final_sha256": "c7aa7d712b71711531d0eb446002330fcd524d76a5fe6b9e5742a9d34170e914",
+  "gate1_note": "gate1_report.json ghi nhận passed=true, hard_error_count=0, warning_count=0 trên 123 phân đoạn T1 (sha256=be7deb4e8a69689bead455c05a6eb5979aa22f3efb5b66014b70440608bf6223).",
+  "gate1_warnings_adjudicated": [],
+  "r1_total_findings": 17,
+  "decision_counts": {
+    "ACCEPTED": 11,
+    "MODIFIED": 1,
+    "REJECTED": 5
+  },
+  "edited_segments_count": 11,
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "seg_id": "an7.96-614:1.8",
+      "severity": "MEDIUM",
+      "category": "TERMINOLOGY_CONFLATION",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận tách bạch nirodha khỏi uccheda (“đoạn diệt” đã được liệt kê làm biến thể cho ucchedavada trong Hiến pháp v1.1.0-LOCKED). Đổi đồng bộ “đoạn diệt” thành “sự diệt” tại cả ba vị trí trong lô (1.8, 12.12, 15.4) để chuẩn nghĩa “sự chấm dứt / diệt”, rõ ý trong cả văn xuôi lẫn kệ (giữ nguyên số tiếng ở 15.4) và phù hợp định hướng đồng bộ quán diệt / quán sự diệt.",
+      "applied_change": "an7.96-614:1.8: “sống tùy quán đoạn diệt nơi mắt …” → “sống tùy quán sự diệt nơi mắt …”; an7.96-614:12.12: “sống tùy quán đoạn diệt …” → “sống tùy quán sự diệt …”; an7.96-614:15.4: “đoạn diệt cùng với xả ly.” → “sự diệt cùng với xả ly.”"
+    },
+    {
+      "id": "R1-02",
+      "seg_id": "an7.95:0.2",
+      "severity": "MEDIUM",
+      "category": "TERMINOLOGY_INCONSISTENCY",
+      "decision": "MODIFIED",
+      "rationale": "Không đổi tiêu đề :0.2, :0.3 và không đổi công thức chánh văn; áp dụng phương án thứ hai của R1-02 (giữ tên phẩm truyền thống và ghi chú phân biệt āhuneyya / dakkhiṇeyya). Tên phẩm “10. Phẩm Đáng Được Cúng Dường” và nhan đề “Kinh Người Đáng Được Cúng Dường” đã khóa cứng trong config.py:8408, 9519–9520 và đồng bộ với an6_b01 (“1. Phẩm Đáng Được Cúng Dường”); trong khi bộ ba chánh văn AN 7 (āhuneyya = “đáng được cung kính dâng lễ”, pāhuneyya = “đáng được tiếp đón khoản đãi”, dakkhiṇeyya = “đáng được cúng dường”) đã khóa cứng xuyên suốt an7_b03 (an7.14, 7.16–19). Tương tự, an6_b01 cũng giữ tên phẩm “Phẩm Đáng Được Cúng Dường” dù chánh văn an6.1:2.1 dịch āhuneyyo là “đáng được hiến cúng” và dakkhiṇeyyo là “đáng được cúng dường”. Ghi chú rõ sự phân tầng này trong philological_notes.",
+      "applied_change": "Không sửa :0.2, :0.3 hoặc công thức āhuneyya/dakkhiṇeyya trong chánh văn (giữ đồng bộ config.py, an6_b01 và an7_b03); bổ sung giải trình trong philological_notes."
+    },
+    {
+      "id": "R1-03",
+      "seg_id": "an7.95:3.3",
+      "severity": "LOW",
+      "category": "REGISTER_AND_GLOSS",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên “là bậc Bát-niết-bàn sau nửa thọ mạng …” vì đã khóa nguyên văn trong an7_b12 (an7.55:5.3, 5.7), an7_b03 (an7.16:3.3, an7.19:3.3) và toàn bộ 16/16 mục khớp trong canonical_tm.json (“bậc nhập Niết-bàn sau nửa thọ mạng”), đúng với giải nghĩa từ điển NCPED (“in the latter half of his existence in one of the suddhāvāsas”). Không dùng lối dịch chữ “Tổn hại Bát-niết-bàn” vì tối nghĩa với người đọc hiện đại và phá vỡ tính thống nhất nội bộ AN 7.",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "R1-04",
+      "seg_id": "an7.96-614:16.5",
+      "severity": "LOW",
+      "category": "UNSUPPORTED_ADDITION",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận lược bỏ từ đệm “rành rẽ” không có trong nguyên bản Pāli “Aṭṭhavīsati suttāni,” (tránh ép thể 7 chữ làm dư nghĩa). Cũng không ép thể 7 chữ ở các câu 16.2–16.6 (vốn 13.1–14.4 đã dùng nhịp tự do 5–9 tiếng).",
+      "applied_change": "an7.96-614:16.5: “hai mươi tám bài kinh rành rẽ,” → “hai mươi tám bài kinh,”"
+    },
+    {
+      "id": "R1-05",
+      "seg_id": "an7.96-614:16.2",
+      "severity": "LOW",
+      "category": "PRECISION_AND_ADDITION",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận sửa cụm “ghép riêng từng mục với nhau xong;” vì chữ “với nhau” dễ gây hiểu nhầm là ghép 16 căn bản với nhau, còn “xong” là từ đệm cuối câu. Ý Pāli “yojetvāna visuṁ visuṁ” là kết hợp 8 phép tùy quán vào riêng từng mục.",
+      "applied_change": "an7.96-614:16.2: “ghép riêng từng mục với nhau xong;” → “kết hợp riêng cho từng mục;”"
+    },
+    {
+      "id": "R1-06",
+      "seg_id": "an7.96-614:16.4",
+      "severity": "LOW",
+      "category": "REDUNDANCY_PADDING",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận lược bỏ chữ “tất cả” lặp lại (vốn dịch sabbesu ở 16.3, không có mặt trong “honti pañca satāni ca;” ở 16.4) và bỏ dấu phẩy cuối dòng sau “và” để mạch nối câu 16.4–16.5 tự nhiên trong tiếng Việt.",
+      "applied_change": "an7.96-614:16.4: “liền thành tất cả năm trăm và,” → “gồm có năm trăm và”"
+    },
+    {
+      "id": "R1-07",
+      "seg_id": "an7.96-614:1.5",
+      "severity": "LOW",
+      "category": "TERMINOLOGY_INCONSISTENCY",
+      "decision": "REJECTED",
+      "rationale": "Giữ “diệt tận” cho khayānupassī (1.5, 12.9, 15.3) và giữ “đoạn tận” cho āsavānaṁ khayā / saṁyojanānaṁ parikkhayā (an7.95:1.4, 3.2). Hai ngữ cảnh khác biệt rõ: trong tùy quán pháp hữu vi, khayānupassī chỉ quán sát sự tận kiệt/hao mòn của hiện tượng (tương phản rõ với vaya = hoại diệt và nirodha = sự diệt); còn ở an7.95:1.4, 3.2 là thành ngữ cố định chỉ hành động/kết quả đoạn trừ lậu hoặc và kiết sử (đã khóa trong an7_b03, an7_b12 và canonical_tm.json).",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "R1-08",
+      "seg_id": "an7.96-614:3.2",
+      "severity": "LOW",
+      "category": "TERMINOLOGY_INCONSISTENCY",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận đồng bộ sadda ở 3.2 từ “tiếng” sang “thanh” để khớp tuyệt đối với 5 nhóm còn lại trong cùng bài kinh (7.2, 8.2, 9.2, 10.2, 11.2 đều dùng “thanh”) và chỉnh tề bộ lục trần “sắc, thanh, hương, vị, xúc trần, pháp” (khớp cách dịch kệ TM “Đối với sắc, thanh và vị”).",
+      "applied_change": "an7.96-614:3.2: “nơi các tiếng …” → “nơi các thanh …”"
+    },
+    {
+      "id": "R1-09",
+      "seg_id": "an7.96-614:8.1",
+      "severity": "LOW",
+      "category": "DOCTRINAL_ADDITION",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên “tư tâm sở” cho sañcetanā tại 8.1–8.6 và 14.1. Đối chiếu canonical_tm.json xác nhận đây là thuật ngữ đã khóa rộng rãi trong dự án (gồm đúng câu “Saññā sañcetanā taṇhā,” → “Tưởng, tư tâm sở, ái,”, “rūpasañcetanā niccā vā aniccā vā”ti?” → “tư tâm sở về sắc là thường hay vô thường?””, và “18. Sañcetaniyavagga” → “18. Phẩm Tư Tâm Sở”). Trong chính an7.96-614, “tư tâm sở” còn ngăn nhầm lẫn giữa “tư” (sañcetanā, nhóm 8) với “tứ” (vicāra, nhóm 11).",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "R1-10",
+      "seg_id": "an7.96-614:0.3",
+      "severity": "LOW",
+      "category": "REGISTER_STYLE",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên nhan đề “Các Kinh Người Đáng Được Cúng Dường v.v.” vì đã khóa trong config.py:9520 và tuân theo quy ước toàn dự án cho hơn 50 dải kinh gộp peyyāla xuyên suốt SN, AN 1, AN 4, AN 5, AN 6 và AN 7 (ví dụ an4.277-303, an5.273-285, an6.143-169, an7.618-644, an7.645-1124 đều dùng hậu tố “v.v.”).",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "R1-11",
+      "seg_id": "an7.96-614:14.3",
+      "severity": "LOW",
+      "category": "PRECISION_NUANCE",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận bỏ “cảnh giới” (dễ gợi nghĩa cõi/tầng tâm linh) và đổi thành “cảnh trần” cho Gocarassa. Trong ngữ cảnh kệ 14.1–14.3 (song song dvārassa ở 13.3), gocara chỉ sáu đối tượng trần cảnh (sắc–pháp) của tưởng, tư tâm sở, ái, tầm, tứ; “cảnh trần” vừa sát nghĩa vừa tách bạch với “đối tượng” (ārammaṇa ở 13.1).",
+      "applied_change": "an7.96-614:14.3: “về cảnh giới đều có riêng tám kinh,” → “về cảnh trần đều có riêng tám kinh,”"
+    },
+    {
+      "id": "R1-12",
+      "seg_id": "an7.95:1.3",
+      "severity": "LOW",
+      "category": "CLARITY_AND_NUANCE",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên văn công thức “có hạng người … tưởng vô thường, cảm nghiệm vô thường, thường xuyên, liên tục, không gián đoạn, với tâm thắng giải, với tuệ thấu triệt.” tại 1.3, 2.1, 3.1 nhằm bảo toàn sự khớp nhau 100% với bản đã khóa an7_b03 (an7.16:1.3, 2.1, 3.1; an7.19:1.1, 2.1, 3.1) và canonical_tm.json. Ghi nhận sắc thái ngữ pháp của tính từ sở hữu -saññī và phân từ hiện tại pariyogāhamāno trong philological_notes.",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "R1-13",
+      "seg_id": "an7.96-614:1.9",
+      "severity": "INFO",
+      "category": "PUNCTUATION_ELLIPSIS",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận giữ dấu lược tiếng Việt “…” không kèm dấu chấm dính sau (“….”) tại 11 phân đoạn kết nhóm (1.9, 2.5, 3.6, 4.6, 5.6, 6.6, 7.6, 8.6, 9.6, 10.6, 11.6). Đối chiếu tự động xác nhận khớp 1-1 cả 88/88 dấu lược giữa Pāli và Việt (0 sai lệch từng phân đoạn).",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "R1-14",
+      "seg_id": "an7.95:2.2",
+      "severity": "INFO",
+      "category": "EXPLANATORY_CLARITY",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận giữ nguyên “Vị ấy có sự chấm dứt các lậu hoặc và sự chấm dứt mạng sống xảy ra cùng lúc, không trước không sau.” khớp nguyên văn an7_b03 (an7.16:2.2, an7.19:2.2) và tm_matches.json; vế “xảy ra cùng lúc” giúp làm sáng nghĩa apubbaṁ acarimaṁ mà không lệch giáo lý.",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "R1-15",
+      "seg_id": "an7.96-614:13.3",
+      "severity": "INFO",
+      "category": "EXPLANATORY_CLARITY",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận giữ “của sáu cửa” cho dvārassa vì quy chiếu chính xác và tự nhiên về chadvāra ở câu 13.1.",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "R1-16",
+      "seg_id": "an7.96-614:15.1",
+      "severity": "INFO",
+      "category": "PROSE_STYLE",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận tinh chỉnh ba chỗ rườm/lặp chỉ từ trong bài kệ tổng kết: đổi “gốc này ở đây” → “gốc ở nơi đây” (15.1), lược bỏ trùng nghĩa “cộng chung” (16.3), và lược bỏ chỉ từ đệm “này” cuối bài kệ (16.6).",
+      "applied_change": "an7.96-614:15.1: “Trong mười sáu gốc này ở đây,” → “Trong mười sáu gốc ở nơi đây,”; an7.96-614:16.3: “khi gom tất cả lại cộng chung,” → “khi gom tất cả lại,”; an7.96-614:16.6: “trong Phẩm Đáng Được Cúng Dường này.”” → “trong Phẩm Đáng Được Cúng Dường.””"
+    },
+    {
+      "id": "R1-17",
+      "seg_id": "an7.96-614:16.5",
+      "severity": "INFO",
+      "category": "ARITHMETIC_VERIFICATION",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận giữ nguyên con số “năm trăm và hai mươi tám bài kinh” (528) khớp tuyệt đối nguyên bản Mahāsaṅgīti (pañca satāni ca aṭṭhavīsati suttāni). Phép tính đầy đủ: 16 gốc (10 nhóm lục pháp = 60 mục + 1 mục năm uẩn chung + 5 mục từng uẩn riêng = 66 mục) × 8 phép tùy quán = 528 bài kinh; giải trình rõ chênh lệch 8 bài so với dải mã SC/Bilara an7.95–614 (520 số hiệu) trong philological_notes.",
+      "applied_change": "Không sửa con số (việc lược “rành rẽ” thực hiện theo R1-04)."
+    }
+  ],
+  "philological_notes": [
+    "Tiêu đề :0.1–0.3 & phân biệt āhuneyya / pāhuneyya / dakkhiṇeyya (R1-02, R1-10) — Giữ nguyên các tiêu đề đã khóa trong config.py:8408, 9519–9520: :0.1 = “Tăng Chi Bộ 7” (2/2), :0.2 = “10. Phẩm Đáng Được Cúng Dường” (2/2, đồng bộ AN 6 “1. Phẩm Đáng Được Cúng Dường”), an7.95:0.3 = “Kinh Người Đáng Được Cúng Dường”, an7.96-614:0.3 = “Các Kinh Người Đáng Được Cúng Dường v.v.” (theo quy chuẩn “v.v.” của hơn 50 dải kinh gộp peyyāla trong SN/AN). Trong chánh văn, bảo toàn tam giác thuật ngữ đã khóa của an7_b03 (an7.14, 7.16–19): āhuneyya = “đáng được cung kính dâng lễ”, pāhuneyya = “đáng được tiếp đón khoản đãi”, dakkhiṇeyya = “đáng được cúng dường”. Tương tự, an6_b01 cũng giữ tên phẩm truyền thống “Phẩm Đáng Được Cúng Dường” nhưng dịch āhuneyyo trong chánh văn an6.1:2.1 là “đáng được hiến cúng” và dakkhiṇeyyo là “đáng được cúng dường”.",
+    "an7.96-614:1.8, 12.12, 15.4 (nirodha → “sự diệt”, R1-01) — Đổi đồng bộ “đoạn diệt” thành “sự diệt” cho nirodhānupassī và nirodhā để tách bạch dứt khoát với uccheda (“đoạn diệt” thuộc mục ucchedavada trong Hiến pháp v1.1.0-LOCKED). Ghi nhận liên bộ để chuẩn hóa ở đợt sau: an7_b14 (an7.61:13.6–13.7), an7_b12 (an7.54:2.6, 3.1, 4.10, 5.1) và 7/8 nhóm mục nirodhānupassī cũ trong canonical_tm.json vẫn đang dùng “đoạn diệt” (trong khi một mục Niệm hơi thở của TM đã dùng “Quán diệt”).",
+    "an7.96-614:1.5, 12.9, 15.3 vs an7.95:1.4, 3.2 (khaya, R1-07) — Giữ “diệt tận” cho phép quán khayānupassī (quán sự tận kiệt/hao mòn của pháp hữu vi, tách biệt với vaya = “hoại diệt” và nirodha = “sự diệt”), đồng thời giữ “đoạn tận” trong thành ngữ cố định āsavānaṁ khayā / saṁyojanānaṁ parikkhayā (khớp an7_b03, an7_b12 và canonical_tm.json).",
+    "an7.95:3.3 (upahaccaparinibbāyī — phục hồi hạng Bất lai thứ hai, R1-03) — Bản tham chiếu HT. Thích Minh Châu bỏ sót hạng này (nhảy thẳng từ Trung gian Bát-niết-bàn sang Vô hành Bát-niết-bàn). Bản dịch khôi phục đầy đủ và giữ nguyên “là bậc Bát-niết-bàn sau nửa thọ mạng …” đồng bộ tuyệt đối với an7_b12 (an7.55:5.3, 5.7), an7_b03 (an7.16:3.3, an7.19:3.3) và 16/16 mục canonical_tm.json (“bậc nhập Niết-bàn sau nửa thọ mạng”), bác bỏ lối dịch chữ “Tổn hại Bát-niết-bàn”.",
+    "an7.95:1.1–3.8 (Công thức quán vô thường & vị trí lược …pe…, R1-12, R1-14) — Bảo toàn nguyên vị trí lược của Mahāsaṅgīti (tại 1.1 chỉ lược pāhuneyyā; tại 1.5 giữ āhuneyyo pāhuneyyo rồi mới lược), giữ công thức “có hạng người … tưởng vô thường, cảm nghiệm vô thường, thường xuyên, liên tục, không gián đoạn, với tâm thắng giải, với tuệ thấu triệt.” và câu 2.2 khớp nguyên văn an7_b03 (an7.16, 7.19) và tm_matches.json. Ghi chú ngữ pháp: -saññī là tính từ sở hữu (“có tưởng vô thường”) và pariyogāhamāno là phân từ hiện tại (“đang thấu suốt bằng tuệ”); chuẩn hóa chính tả toàn dân “mạng sống” thay “sanh mạng”.",
+    "an7.96-614:0.3–12.14 (Hệ thống 10 nhóm lục pháp & loại trừ văn bản ngoại lai, R1-08, R1-09) — Loại bỏ đoạn “### [III] Thắng Tri Tham (2)” bị ghép nhầm cuối vi_minh_chau_ref.md. Đồng bộ sadda ở 3.2 (“nơi các tiếng …” → “nơi các thanh …”) cho khớp 7.2–11.2 và trọn bộ lục trần “sắc, thanh, hương, vị, xúc trần, pháp”. Giữ “tư tâm sở” cho sañcetanā (8.1–8.6, 14.1) theo đúng canonical_tm.json (“Tưởng, tư tâm sở, ái,”; “18. Phẩm Tư Tâm Sở”) để phân biệt với “tứ” (vicāra, 11.1–11.6); phân biệt “xúc trần” (phoṭṭhabba) với “xúc” (samphassa); dùng “sinh” trong chuỗi “thọ do … xúc sinh” (6.1–6.6); giữ “tùy quán xả ly” cho paṭinissaggānupassī (1.9, 12.13, 15.4).",
+    "an7.96-614:13.1–16.7 (Phục hồi & hiệu đính bài kệ tổng kết, R1-04, R1-05, R1-06, R1-11, R1-15, R1-16) — Bản tham chiếu HT. Thích Minh Châu lược bỏ toàn bộ bài kệ tổng kết 13.1–16.6 và dòng kết phẩm 16.7 (“Āhuneyyavaggo dasamo.”). Bản T2 hiệu đính sát nghĩa Pāli, loại bỏ padding ép vần 7 chữ: đổi “cảnh giới” → “cảnh trần” (Gocarassa, 14.3); chỉnh 15.1 “gốc này ở đây” → “gốc ở nơi đây”; đổi 16.2 “ghép riêng từng mục với nhau xong;” → “kết hợp riêng cho từng mục;”; lược “cộng chung” (16.3), “tất cả” lặp (16.4, bỏ dấu phẩy sau “và”), “rành rẽ” (16.5) và “này” (16.6); giữ “của sáu cửa” (dvārassa, 13.3) để rõ nghĩa quy chiếu về chadvāra (13.1).",
+    "Giải trình số học kệ tổng kết 13.1–16.6 (66 × 8 = 528 bài kinh vs dải mã SC 95–614 = 520 số hiệu, R1-17) — Mười sáu gốc (soḷasasvettha mūlesu, 15.1) gồm: (1–10) mười nhóm lục pháp × 6 mục = 60 mục (cakkhu..mana [an7.95 + 1–2], rūpa..dhamma [3], viññāṇa [4], samphassa [5], vedanā [6], saññā [7], sañcetanā [8], taṇhā [9], vitakka [10], vicāra [11]); (11) năm uẩn gộp chung (pañcakkhandhe, 12.1) = 1 mục; (12–16) từng uẩn tách riêng (rūpa..viññāṇakkhandhe, 12.2–12.6) = 5 mục. Tổng cộng 60 + 1 + 5 = 66 mục; nhân với 8 phép tùy quán (anicca, dukkha, anattā, khaya, vaya, virāga, nirodha, paṭinissagga) cho đúng 66 × 8 = 528 bài kinh (“pañca satāni ca aṭṭhavīsati suttāni” = 500 + 28 = 528). Dải mã SuttaCentral/Bilara an7.95 + an7.96-614 chỉ có 614 − 95 + 1 = 520 số hiệu (chênh đúng 1 × 8 = 8 bài) vì không tách riêng mục năm uẩn gộp chung pañcakkhandhā (bản HT. Thích Minh Châu cũng nhảy thẳng từ “trên pháp tứ” sang “trên sắc uẩn”).",
+    "Kiểm chứng kỹ thuật toàn lô an7_b24_final.json (123 đoạn, 2 kinh) — Unicode NFC sạch 100%, 12 chữ “Đ” (U+0110) và 0 “Ð” (U+00D0), 0 “sanh”/“nhứt”/“Tỳ-kheo”/“Tì-kheo”/“đoạn diệt”, 10 “Tỷ-kheo”, 0 thiếu gạch nối (“A la hán”/“Sa môn”/“Bà la môn”/“Niết bàn”), 0 ngoặc thẳng ASCII (\" và '), cân bằng ngoặc kép cong tuyệt đối ở từng kinh (an7.95: “=1/”=1, diff=0; an7.96-614: “=2/”=2, diff=0; ngoặc đơn cong ‘/’: 0/0), 0 gạch ngang dài “—”, 0 gạch ngang ngắn “–”, 0 thẻ HTML, 0 từ nối máy sinh, khớp 1-1 toàn bộ 88/88 dấu lược “…” (0 sai lệch từng phân đoạn)."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an7.96-614:1.8, 12.12, 15.4",
+      "update": "Đổi đồng bộ “đoạn diệt” → “sự diệt” cho nirodhānupassī / nirodhā để tách khỏi uccheda trong Hiến pháp v1.1.0-LOCKED (R1-01)."
+    },
+    {
+      "seg_id": "an7.96-614:3.2",
+      "update": "Đổi “nơi các tiếng …” → “nơi các thanh …” để đồng bộ toàn bộ 6 lần xuất hiện của sadda trong an7.96-614 và bộ lục trần sắc–thanh–hương–vị–xúc trần–pháp (R1-08)."
+    },
+    {
+      "seg_id": "an7.96-614:14.3",
+      "update": "Đổi “về cảnh giới đều có riêng tám kinh,” → “về cảnh trần đều có riêng tám kinh,” sát nghĩa Gocarassa hơn và tách khỏi “đối tượng” (ārammaṇa ở 13.1) (R1-11)."
+    },
+    {
+      "seg_id": "an7.96-614:15.1, 16.2–16.6",
+      "update": "Tinh chỉnh bài kệ tổng kết bỏ từ đệm/lặp: 15.1 “gốc này ở đây” → “gốc ở nơi đây”; 16.2 “ghép riêng từng mục với nhau xong;” → “kết hợp riêng cho từng mục;”; 16.3 lược “cộng chung”; 16.4 lược “tất cả” lặp (bỏ phẩy sau “và”); 16.5 lược “rành rẽ”; 16.6 lược “này” (R1-04, R1-05, R1-06, R1-16)."
+    },
+    {
+      "seg_id": "an7.95:0.2, 0.3, 3.3 & an7.96-614:0.3, 8.1",
+      "update": "Xác nhận bảo toàn sau rà soát liên bộ: giữ tên phẩm/nhan đề đã khóa config.py và AN 6 kèm chú thích phân biệt āhuneyya/dakkhiṇeyya (R1-02); giữ “v.v.” theo chuẩn >50 dải peyyāla SN/AN (R1-10); giữ “bậc Bát-niết-bàn sau nửa thọ mạng” theo an7_b12/an7_b03/TM (R1-03); giữ “tư tâm sở” theo canonical_tm.json (R1-09); giữ công thức an7.95:1.3, 2.1, 3.1 theo an7_b03 (R1-12)."
+    }
+  ]
+}

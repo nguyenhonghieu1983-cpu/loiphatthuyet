@@ -1,0 +1,246 @@
+{
+  "batch_id": "an7_b16",
+  "phase": "phase5_14",
+  "role": "T2",
+  "uids": [
+    "an7.64"
+  ],
+  "sutta_range": "an7.64..an7.64",
+  "label": "AN 7.64 Kết trọn Phẩm 6 (Abyākatavagga) (128 đoạn)",
+  "segment_count": 128,
+  "final_sha256": "102f4ec5d39d99dd0ec5c925f0a798cccbb097a1c7a742fb6355baf10c0f1e4b",
+  "gate1_note": "gate1_report.json ghi nhận passed=true, hard_error_count=0, warning_count=0 trên 128 phân đoạn T1 (sha256=90a62e301be678f167681373d8ad63550f02db52370d948519ae1af1eb2897f3).",
+  "gate1_warnings_adjudicated": [],
+  "r1_total_findings": 21,
+  "decision_counts": {
+    "ACCEPTED": 13,
+    "MODIFIED": 4,
+    "REJECTED": 4
+  },
+  "edited_segments_count": 26,
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "seg_id": "an7.64:1.1",
+      "severity": "MEDIUM",
+      "category": "terminology_clarity",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Trong tiếng Việt hiện đại, “tác thành” thường gợi nghĩa tích cực (giúp thành tựu tốt đẹp), dễ gây mơ hồ so với nguyên nghĩa Pāli sapattakaraṇa (sapatta + karaṇa = tạo ra kẻ thù, gây nên thù địch). Đổi đồng bộ cả 9 đoạn song hành (1.1, 1.9, 2.7, 3.7, 4.6, 5.6, 6.6, 7.8, 8.1) sang “tạo ra kẻ thù”.",
+      "applied_change": "an7.64:1.1, 1.9, 2.7, 3.7, 4.6, 5.6, 6.6, 7.8, 8.1: “tác thành kẻ thù” → “tạo ra kẻ thù”."
+    },
+    {
+      "id": "R1-02",
+      "seg_id": "an7.64:11.3",
+      "severity": "MEDIUM",
+      "category": "omission_and_meter",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Nguyên văn “Ñātimittā suhajjā ca” nêu đủ 3 thành phần: ñāti (thân quyến), mittā (bạn bè), suhajjā (bạn thân/tri kỷ). Bản T1 chép tm_matches.json nên gộp mất mittā và hụt nhịp còn 5 tiếng giữa khổ kệ 7 tiếng. Khôi phục đủ 3 thành phần và trả về đúng nhịp 7 tiếng.",
+      "applied_change": "an7.64:11.3: “Thân quyến, bạn tri kỷ,” → “Thân quyến, bạn bè, người tri kỷ,” (ghi đè TM match cũ)."
+    },
+    {
+      "id": "R1-03",
+      "seg_id": "an7.64:19.3",
+      "severity": "MEDIUM",
+      "category": "reference_accuracy",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Đại từ tampi (taṁ pi, giống cái) quy chiếu trực tiếp về yāya mātu ở 19.1, còn pāṇadadiṁ (giống cái) là người ban sự sống. Dịch “người hiền” làm đứt quy chiếu về người mẹ; đổi thành “mẹ hiền” giữ trọn cả quy chiếu lẫn sắc thái đạo đức của cách đọc santiṁ (tính từ giống cái santī = hiền/tốt lành), đồng thời bảo toàn nhịp 7 tiếng. Hai cách phân tích ngữ pháp của santiṁ (tính từ santī và phân từ hiện tại giống cái của atthi) được ghi nhận trong philological_notes.",
+      "applied_change": "an7.64:19.3: “Ngay cả người hiền ban sự sống,” → “Ngay cả mẹ hiền ban sự sống,”."
+    },
+    {
+      "id": "R1-04",
+      "seg_id": "an7.64:0.1",
+      "severity": "LOW",
+      "category": "header_parity",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ đề xuất thêm số “.64”. Quy chuẩn tiêu đề toàn dự án (nhất quán với an7_b11 R1-21 và các lô AN 7 khác) luôn khóa cứng :0.1 gọn là “Tăng Chi Bộ 7”.",
+      "applied_change": "Không sửa; giữ nguyên “Tăng Chi Bộ 7”."
+    },
+    {
+      "id": "R1-05",
+      "seg_id": "an7.64:2.5",
+      "severity": "LOW",
+      "category": "lexical_precision",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Theo từ điển Pāli (dict_lookup.json), sauttaracchade chỉ giường có mái/trướng che phía trên (with an awning/canopy), khác với chatta (lọng/dù có cán). Chọn “trướng che” chính xác và trang nghiêm hơn “lọng che” (cũng tránh liên tưởng màn chống muỗi hiện đại).",
+      "applied_change": "an7.64:2.5: “có lọng che phía trên,” → “có trướng che phía trên,”."
+    },
+    {
+      "id": "R1-06",
+      "seg_id": "an7.64:3.6",
+      "severity": "LOW",
+      "category": "syntax_and_nuance",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Cụm aññamaññaṁ vipaccanīkā gahitā diễn đạt việc nắm giữ (điều lợi và bất lợi) trái ngược lẫn nhau, và cấu trúc tassime ... kodhābhibhūtassa chỉ có một chủ thể sở hữu. Đảo lại cụm ngữ giúp sát cú pháp gốc và khử lặp “kẻ ấy ... kẻ bị sân hận khuất phục”.",
+      "applied_change": "an7.64:3.6: “Những điều trái ngược lẫn nhau ấy khi bị kẻ ấy nắm giữ, sẽ đưa đến tổn hại, khổ đau lâu dài cho kẻ bị sân hận khuất phục.” → “Những điều ấy khi bị nắm giữ trái ngược lẫn nhau sẽ đưa đến tổn hại, khổ đau lâu dài cho kẻ bị sân hận khuất phục.”"
+    },
+    {
+      "id": "R1-07",
+      "seg_id": "an7.64:4.5",
+      "severity": "LOW",
+      "category": "pronoun_and_consistency",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận thống nhất đại từ trong cùng một câu (đổi “kẻ ấy” → “người ấy” để khớp với vế trước). Giữ nguyên liên từ “vì” nhằm diễn đạt tự nhiên sắc thái nhân quả của sở hữu cách kodhābhibhūtassa, đồng bộ với các đoạn song hành 1.8, 2.6, 5.5, 7.7.",
+      "applied_change": "an7.64:4.5: “thì vì kẻ ấy bị sân hận khuất phục,” → “thì vì người ấy bị sân hận khuất phục,”."
+    },
+    {
+      "id": "R1-08",
+      "seg_id": "an7.64:6.5",
+      "severity": "LOW",
+      "category": "style_and_consistency",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận bổ sung “hạng” (khớp 1.7, 2.5, 3.5, 4.5, 5.5, 7.5), thống nhất đại từ “người ấy ... người bị sân hận khuất phục” và khử lặp chữ “xa” (“lánh xa từ đằng xa” → “từ xa tránh né”). Tuy nhiên không dùng đề xuất lược bỏ vế cuối của R1 vì phải bảo toàn kodhābhibhūtaṁ nhấn mạnh ở cuối mọi đoạn 1.8, 2.6, 3.6, 4.5, 5.5, 6.5, 7.7.",
+      "applied_change": "an7.64:6.5: “đối với người sân hận ... của người ấy cũng lánh xa từ đằng xa kẻ bị sân hận khuất phục.” → “đối với hạng người sân hận ... của người ấy cũng từ xa tránh né người bị sân hận khuất phục.”"
+    },
+    {
+      "id": "R1-09",
+      "seg_id": "an7.64:9.3",
+      "severity": "LOW",
+      "category": "conjunction_and_meter",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận sửa liên từ atho (không phải kiñcāpi “dẫu”) và chỉnh nhịp 6–6 lên 7–7. Bác bỏ phương án giữ “dẫu” hoặc thêm trợ từ “kia” của R1; dùng “Và khi ... / Lại tự chuốc lấy ...” giữ sát atho (nối tiếp từ 9.2), gahetvāna và sắc thái tự chuốc lấy của adhipajjati.",
+      "applied_change": "an7.64:9.3: “Dẫu nắm lấy điều lợi ích,” → “Và khi nắm lấy điều lợi ích,”; an7.64:9.4: “Lại chuốc lấy điều bất lợi.” → “Lại tự chuốc lấy điều bất lợi.”"
+    },
+    {
+      "id": "R1-10",
+      "seg_id": "an7.64:13.1",
+      "severity": "LOW",
+      "category": "verse_meter_and_repetition",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận đưa toàn bộ khổ 13 (từ 8–6–8–7) về nhịp chuẩn 7–7–7–7, thống nhất “Kẻ sân” (đồng bộ 9.1, 10.2, 11.4, 14.1, 18.1–18.4, 20.3) và khử lặp “Khi ... Khi” tại 13.3–13.4. Tuy nhiên không thêm chữ “lành” ngoài nguyên bản dhammaṁ ở 13.2 như đề xuất của R1; đổi thành “không nhìn thấy được pháp;” sát nghĩa na passati, đồng thời ghi đè TM match 8 tiếng tại 13.3.",
+      "applied_change": "an7.64:13.1: “Người sân hận không biết điều lợi ích,” → “Kẻ sân không biết điều lợi ích,”; an7.64:13.2: “Người sân hận không thấy pháp;” → “Kẻ sân không nhìn thấy được pháp;”; an7.64:13.3: “Khi ấy hiện khởi bóng tối mù mịt,” → “Bấy giờ bóng tối thật mù mịt,” (ghi đè TM match cũ)."
+    },
+    {
+      "id": "R1-11",
+      "seg_id": "an7.64:14.4",
+      "severity": "LOW",
+      "category": "omission_and_meter",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Dòng kệ 5 tiếng hụt nhịp so với khổ 14 (7–7–7–5), lược mất đại từ so từ 14.3 và động từ “bị nung” hơi hẹp so với tappati (đau khổ/thiêu đốt day dứt). Ghi đè TM match cũ bằng câu 7 tiếng đầy đủ chủ thể và rộng nghĩa hơn.",
+      "applied_change": "an7.64:14.4: “Bị nung như lửa đốt.” → “Kẻ ấy khổ như bị lửa thiêu.” (ghi đè TM match cũ)."
+    },
+    {
+      "id": "R1-12",
+      "seg_id": "an7.64:18.3",
+      "severity": "LOW",
+      "category": "verse_meter",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. “Bà-la-môn” gồm 3 tiếng khiến dòng 18.3 dài 8 tiếng; rút gọn “Kẻ sân hận” → “Kẻ sân” đưa về đúng nhịp 7 tiếng của cả khổ 18 mà vẫn giữ nguyên gạch nối chuẩn Hiến pháp v1.1.0-LOCKED.",
+      "applied_change": "an7.64:18.3: “Kẻ sân hận giết cả Bà-la-môn,” → “Kẻ sân giết cả Bà-la-môn,”."
+    },
+    {
+      "id": "R1-13",
+      "seg_id": "an7.64:20.2",
+      "severity": "LOW",
+      "category": "register_nuance",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Cụm “đáng yêu nhất” trong tiếng Việt hiện đại mang sắc thái “dễ thương”, lệch giọng trang nghiêm của paramo piyo (quý yêu/thân yêu nhất); sửa thành “thân yêu nhất” giữ trọn 7 tiếng và thuật ngữ khóa “tự ngã”.",
+      "applied_change": "an7.64:20.2: “Bởi tự ngã là đáng yêu nhất;” → “Bởi tự ngã là thân yêu nhất;”."
+    },
+    {
+      "id": "R1-14",
+      "seg_id": "an7.64:21.4",
+      "severity": "LOW",
+      "category": "phrasing_completeness",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Động từ “gieo” đứng thiếu tân ngữ “mình” nghe cụt; đổi sang “nhảy” giúp trọn nghĩa tự nhiên trong 7 tiếng mà không cần chèn thêm đại từ.",
+      "applied_change": "an7.64:21.4: “Hay gieo từ núi xuống vực sâu.” → “Hay nhảy từ núi xuống vực sâu.”"
+    },
+    {
+      "id": "R1-15",
+      "seg_id": "an7.64:24.1",
+      "severity": "LOW",
+      "category": "syntax_clarity",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Đổi “Đúng như” → “Như chính” giúp cặp tương ứng yathā (m)etaṁ ... tatheva (24.1–24.3) trôi chảy tự nhiên hơn trong tiếng Việt, giữ nguyên 7 tiếng.",
+      "applied_change": "an7.64:24.1: “Đúng như điều bất thiện này đây,” → “Như chính điều bất thiện này đây,”."
+    },
+    {
+      "id": "R1-16",
+      "seg_id": "an7.64:0.3",
+      "severity": "INFO",
+      "category": "title_nuance",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ gợi ý đổi nhan đề sang “Kinh Người Sân Hận”. Giữ nguyên “Kinh Sân Hận” (TITLE_PARENS=[]) theo đúng chuẩn dự án và đồng bộ với mục “Sân hận” trong kệ tóm tắt uddāna 26.4; ghi nhận sắc thái từ loại của kodhana trong philological_notes.",
+      "applied_change": "Không sửa; giữ nguyên “Kinh Sân Hận”."
+    },
+    {
+      "id": "R1-17",
+      "seg_id": "an7.64:7.6",
+      "severity": "INFO",
+      "category": "peyyala_formatting",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ gợi ý thêm chú thích “(lược)”. Kiểm chứng trực tiếp các lô liền trước (an7_b12 an7.54–7.55, an7_b13 an7.56–7.57) cho thấy quy chuẩn dự án trình bày mệnh đề tỉnh lược …pe… cuối vế bằng khoảng trắng và dấu ba chấm “ …” không kèm nhãn “(lược)”.",
+      "applied_change": "Không sửa; giữ nguyên “Kẻ ấy sau khi hành ác hạnh về thân, về lời nói …”."
+    },
+    {
+      "id": "R1-18",
+      "seg_id": "an7.64:10.1",
+      "severity": "INFO",
+      "category": "verse_meter",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận siết nhịp từ 6 lên 7 tiếng cho đồng bộ tuyệt đối toàn bài kệ (68/68 dòng tại các khổ 9–25 đều đạt chuẩn 7–7–7–7).",
+      "applied_change": "an7.64:10.1: “Rồi bằng thân, bằng lời nói,” → “Rồi bằng thân, cùng bằng lời nói,”."
+    },
+    {
+      "id": "R1-19",
+      "seg_id": "an7.64:15.3",
+      "severity": "INFO",
+      "category": "conjunction_nuance",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ đề xuất sửa sang “Từ đấy” (hơi thiên sắc thái khẩu ngữ phương Bắc so với “Từ đó” trung tính) hoặc “Khi cơn sân ấy” (làm mờ mối liên hệ từ nguyên yato). Giữ nguyên “Từ đó” mạch lạc, đồng thời ghi nhận sắc thái liên từ quan hệ yato trong philological_notes.",
+      "applied_change": "Không sửa; giữ nguyên “Từ đó cơn sân lan tỏa rộng,”."
+    },
+    {
+      "id": "R1-20",
+      "seg_id": "an7.64:17.2",
+      "severity": "INFO",
+      "category": "minor_addition",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận ghi nhận minh bạch phần bổ nghĩa ngữ cảnh: dhammehi tại 17.2 (đối lập với tapanīyāni kammāni) được diễn đạt là “các pháp lành”, tương tự dhamme tại 24.3 là “Chánh pháp”. Diễn đạt chuẩn xác, không cần sửa.",
+      "applied_change": "Không sửa văn bản; lưu ghi nhận vào philological_notes."
+    },
+    {
+      "id": "R1-21",
+      "seg_id": "an7.64:21.3",
+      "severity": "INFO",
+      "category": "idiomatic_addition",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận ghi nhận minh bạch phần cụ thể hóa thành ngữ tiếng Việt: rajjuyā bajjha mīyanti (nghĩa đen “bị dây buộc mà chết”) được dịch tự nhiên là “Lấy dây tự buộc cổ mà chết,”. Không cần sửa.",
+      "applied_change": "Không sửa văn bản; lưu ghi nhận vào philological_notes."
+    }
+  ],
+  "philological_notes": [
+    "an7.64:0.1–0.3 — Bảo toàn chuẩn tiêu đề dự án: :0.1 = “Tăng Chi Bộ 7” (bác bỏ thêm “.64” tại R1-04), :0.2 = “6. Phẩm Không Tuyên Bố”, :0.3 = “Kinh Sân Hận” (TITLE_PARENS=[], đồng bộ kệ 26.4; ghi nhận kodhana theo ngữ loại vốn là tính từ/danh từ chỉ người hay sân hận, R1-16).",
+    "an7.64:1.1, 1.9, 2.7, 3.7, 4.6, 5.6, 6.6, 7.8, 8.1 — Hiệu đính thuật ngữ sapattakaraṇā / sapattakaraṇo đồng bộ cả 9 đoạn từ “tác thành kẻ thù” (dễ gợi nghĩa tích cực trong tiếng Việt hiện đại) sang “tạo ra kẻ thù”, đối xứng sắc nét với sapattakantā (“được kẻ thù ưa thích”, R1-01).",
+    "an7.64:2.5 — Bảo toàn hai hiệu đính lớn so với bản cũ HTMC và EN Sujato: (1) nguyên bản Mahāsaṅgīti chỉ có hai loại thảm len gonakatthate paṭalikatthate (không nội suy paṭikā); (2) ubhatolohitakūpadhāne là “có gối đỏ ở hai đầu”. Đồng thời chuẩn hóa sauttaracchade từ “lọng che” sang “trướng che” (tách biệt với chatta = lọng có cán, R1-05).",
+    "an7.64:3.5–3.6, 4.5, 6.5, 7.6 — Giữ hiệu đính lỗi nghiêm trọng của HTMC ở 3.5 (atthampi gahetvā anattho me gahito’ti maññati); đảo cú pháp aññamaññaṁ vipaccanīkā gahitā ở 3.6 để khử lặp chủ thể (R1-06); thống nhất đại từ “người ấy” trong 4.5 (R1-07); bổ sung “hạng”, dùng “từ xa tránh né” và bảo toàn kodhābhibhūtaṁ ở 6.5 (R1-08); xác nhận định dạng tỉnh lược …pe… thành “ …” ở 7.6 đồng bộ an7_b12–an7_b14 (R1-17).",
+    "an7.64:9.1–25.4 (Kiểm toán niêm luật kệ) — Sau khi phán quyết R1-02, R1-03, R1-09, R1-10, R1-11, R1-12 và R1-18 (ghi đè 3 TM match lỗi/lệch nhịp ở 11.3, 13.3, 14.4), toàn bộ 68/68 dòng kệ của 17 khổ (9.1–25.4) đạt tuyệt đối nhịp 7–7–7–7 tiếng Việt, sạch lỗi lặp “Khi ... Khi” (13.3–13.4) và thống nhất danh xưng “Kẻ sân / Kẻ sân hận”.",
+    "an7.64:11.3, 9.3–9.4, 15.3 — Tách bạch đủ 3 thành phần Ñātimittā suhajjā ca → “Thân quyến, bạn bè, người tri kỷ,” (R1-02); chỉnh liên từ atho ở 9.3 (tránh dịch nhầm thành “dẫu”) thành “Và khi nắm lấy điều lợi ích, / Lại tự chuốc lấy điều bất lợi.” (R1-09); ghi nhận sắc thái liên từ quan hệ yato (“từ nơi mà / từ khi”) tại 15.3 dù giữ “Từ đó” (R1-19).",
+    "an7.64:14.1–15.4, 22.1–22.4, 25.2 — Bảo toàn các hiệu đính trọng yếu của T1 so với HTMC: 14.1–14.2 (uparodheti / sukaraṁ viya dukkaraṁ), 15.2 (dhūmaṁ dhūmīva pāvako), 15.4 (mānavā chữ “n” răng = người đời, không nhầm māṇava), 22.1 (bhūnahaccāni = giết hại cả thai nhi), 22.4 (kodhajāto parābhavo = sự suy vong sinh từ sân hận), 23.2 (maccupāso = cạm bẫy Tử thần, không lẫn Māra) và 25.2 (anussukā = không vọng cầu, không nhầm anissukī).",
+    "an7.64:19.1–19.4 — Sửa lỗi quy chiếu đại từ tampi (giống cái) từ “người hiền” → “mẹ hiền” (R1-03), gắn kết chặt với yāya mātu (19.1) và pāṇadadiṁ (“ban sự sống”). Ghi nhận lưỡng khả ngữ pháp của santiṁ: có thể đọc là tính từ giống cái santī (“hiền/tốt lành”, khớp chú giải và EN Sujato) hoặc phân từ hiện tại giống cái của động từ atthi (“là/đang”).",
+    "an7.64:17.2, 20.2, 21.3–21.4, 24.1–24.3 — Ghi nhận minh bạch bổ nghĩa ngữ cảnh “các pháp lành” (dhammehi, 17.2), “Chánh pháp” (dhamme, 24.3, R1-20) và thành ngữ “buộc cổ” (rajjuyā bajjha mīyanti, 21.3, R1-21); nâng sắc thái paramo piyo thành “thân yêu nhất” (20.2, R1-13); hoàn thiện động từ “nhảy từ núi xuống vực sâu” (21.4, R1-14) và nhịp tương ứng “Như chính ... / Cũng vậy,” (yathā (m)etaṁ ... tatheva, 24.1–24.3, R1-15).",
+    "an7.64:25.5–26.4 & Kiểm chứng Hiến pháp v1.1.0-LOCKED — Bảo toàn đầy đủ dòng kết kinh (25.5), kết phẩm (25.6) và 4 câu kệ uddāna đủ 11 kinh của Phẩm 6 với dấu phụ Mahāsaṅgīti chuẩn (“Sīha”, “Kimila” không có “b”). Toàn lô 128/128 đoạn tuân thủ 100% chính tả “sinh”/“nhất”, “Tỷ-kheo”, “Bà-la-môn”, “Đ” (U+0110), 0 ngoặc thẳng, cân bằng ngoặc cong “/” (1/1) và ‘/’ (9/9), 0 HTML và 0 từ nối máy sinh."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an7.64:1.1, 1.9, 2.7, 3.7, 4.6, 5.6, 6.6, 7.8, 8.1",
+      "update": "Đổi đồng bộ sapattakaraṇā / sapattakaraṇo từ “tác thành kẻ thù” → “tạo ra kẻ thù” trên cả 9 đoạn để tránh nghĩa tích cực mơ hồ của “tác thành” (R1-01)."
+    },
+    {
+      "seg_id": "an7.64:2.5, 3.6, 4.5, 6.5",
+      "update": "Đổi sauttaracchade “lọng che” → “trướng che” (2.5, R1-05); đảo cú pháp aññamaññaṁ vipaccanīkā gahitā khử lặp chủ thể (3.6, R1-06); thống nhất đại từ “người ấy” trong cùng câu (4.5, R1-07); bổ sung “hạng”, đổi “lánh xa từ đằng xa” → “từ xa tránh né” và giữ kodhābhibhūtaṁ (6.5, R1-08)."
+    },
+    {
+      "seg_id": "an7.64:9.3–9.4, 10.1, 11.3",
+      "update": "Hiệu đính atho ở 9.3–9.4 thành “Và khi nắm lấy điều lợi ích, / Lại tự chuốc lấy điều bất lợi.” (R1-09); siết 10.1 lên 7 tiếng “Rồi bằng thân, cùng bằng lời nói,” (R1-18); GHI ĐÈ TM MATCH cũ tại 11.3 khôi phục đủ 3 thành phần Ñātimittā suhajjā ca → “Thân quyến, bạn bè, người tri kỷ,” (R1-02)."
+    },
+    {
+      "seg_id": "an7.64:13.1–13.3, 14.4",
+      "update": "Chỉnh khổ 13 về 7–7–7–7 và thống nhất “Kẻ sân” (13.1 “Kẻ sân không biết điều lợi ích,”; 13.2 “Kẻ sân không nhìn thấy được pháp;”; GHI ĐÈ TM MATCH cũ 13.3 → “Bấy giờ bóng tối thật mù mịt,”, R1-10); GHI ĐÈ TM MATCH cũ 14.4 từ 5 tiếng → 7 tiếng “Kẻ ấy khổ như bị lửa thiêu.” (R1-11)."
+    },
+    {
+      "seg_id": "an7.64:18.3, 19.3, 20.2, 21.4, 24.1",
+      "update": "Rút 18.3 về 7 tiếng “Kẻ sân giết cả Bà-la-môn,” (R1-12); sửa quy chiếu tampi tại 19.3 từ “người hiền” → “mẹ hiền” (R1-03, thay ghi chú T1 cũ ở 17.4 nhắc “người hiền”); chỉnh 20.2 “thân yêu nhất” (R1-13), 21.4 “nhảy từ núi xuống vực sâu” (R1-14) và 24.1 “Như chính điều bất thiện này đây,” (R1-15)."
+    }
+  ]
+}

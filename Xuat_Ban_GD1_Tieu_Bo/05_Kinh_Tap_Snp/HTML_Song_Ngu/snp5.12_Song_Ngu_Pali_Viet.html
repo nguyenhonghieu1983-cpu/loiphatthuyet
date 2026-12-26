@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snp 5.12 — Câu Hỏi Của Thanh Niên Jatukaṇṇi (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Snp 5.12 · Câu Hỏi Của Thanh Niên Jatukaṇṇi</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SNP.html">Mục lục</a> · <a class="nav-link" href="snp5.11_Song_Ngu_Pali_Viet.html">&larr; Snp 5.11</a> · <a class="nav-link" href="snp5.13_Song_Ngu_Pali_Viet.html">Snp 5.13 &rarr;</a></div>
+    <h1 class="doc-title">Snp 5.12 — Câu Hỏi Của Thanh Niên Jatukaṇṇi</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Jatukaṇṇimāṇavapucchā</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Tập (Sutta Nipāta) — Phẩm 5: Phẩm Đường Đến Bờ Kia (Pārāyanavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 26 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-snp5.12:0.1"><div class="vi-line"><span class="seg-id">snp5.12:0.1</span> Kinh Tập 5.12</div><div class="pali-line">Sutta Nipāta 5.12</div></div><div class="seg seg-h1" id="seg-snp5.12:0.2"><div class="vi-line"><span class="seg-id">snp5.12:0.2</span> Câu Hỏi Của Thanh Niên Jatukaṇṇi</div><div class="pali-line">Jatukaṇṇimāṇavapucchā</div></div><div class="seg seg-verse" id="seg-snp5.12:1.1"><div class="vi-line"><span class="seg-id">snp5.12:1.1</span> “Nghe danh bậc anh hùng chẳng ham muốn các dục,</div><div class="pali-line">“Sutvānahaṁ vīramakāmakāmiṁ,</div></div><div class="seg seg-para" id="seg-snp5.12:1.2"><div class="vi-line"><span class="seg-id">snp5.12:1.2</span> (Tôn giả Jatukaṇṇi thưa:)</div><div class="pali-line">(iccāyasmā jatukaṇṇi)</div></div><div class="seg seg-verse" id="seg-snp5.12:1.3"><div class="vi-line"><span class="seg-id">snp5.12:1.3</span> Bậc đã vượt bộc lưu, con tìm đến thưa hỏi Đấng vô dục;</div><div class="pali-line">Oghātigaṁ puṭṭhumakāmamāgamaṁ;</div></div><div class="seg seg-verse" id="seg-snp5.12:1.4"><div class="vi-line"><span class="seg-id">snp5.12:1.4</span> Xin bậc Trí nhãn bẩm sinh chỉ bày cảnh giới an tịnh,</div><div class="pali-line">Santipadaṁ brūhi sahajanetta,</div><div class="phil-note"><strong>Ngữ văn học (snp5.12:1.4):</strong> ‘Sahajanetta’ và ‘iriyati’ (2.1): ‘Sahajanetta’ (‘saha-ja-netta’, theo Cūḷaniddesa là trí nhãn tự sinh/bẩm sinh gắn liền với bậc Tự Giác) tôn xưng trí tuệ tự chứng của Đức Phật. Ở 2.1, động từ ‘iriyati’ (từ căn √īr, cùng họ với ‘iriyāpatha’ oai nghi) có nghĩa ‘hành xử, sống bước đi’, diễn tả phong thái tự tại của Thế Tôn sau khi chế ngự các dục (‘kāme abhibhuyya’).</div><div class="diff-note"><strong>Đối chiếu (snp5.12:1.4):</strong> Đối chiếu HT. Thích Minh Châu: Bậc sanh với con mắt, — Tuân thủ quy chuẩn chính tả v1.1.0-LOCKED (dùng &#x27;sinh&#x27;, cấm &#x27;sanh&#x27;) và làm sáng nghĩa từ ghép &#x27;sahajanetta&#x27; (bậc có trí nhãn bẩm sinh/tự sinh).</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp5.12:1.5"><div class="vi-line"><span class="seg-id">snp5.12:1.5</span> Bạch Thế Tôn, xin Ngài nói rõ điều ấy cho con đúng như sự thật.</div><div class="pali-line">Yathātacchaṁ bhagavā brūhi metaṁ.</div></div><div class="seg seg-verse" id="seg-snp5.12:2.1"><div class="vi-line"><span class="seg-id">snp5.12:2.1</span> Bởi lẽ Thế Tôn đã chế ngự các dục mà hành xử,</div><div class="pali-line">Bhagavā hi kāme abhibhuyya iriyati,</div></div><div class="seg seg-verse" id="seg-snp5.12:2.2"><div class="vi-line"><span class="seg-id">snp5.12:2.2</span> Như mặt trời rực sáng chiếu rọi mặt đất bằng ánh uy quang;</div><div class="pali-line">Ādiccova pathaviṁ tejī tejasā;</div></div><div class="seg seg-verse" id="seg-snp5.12:2.3"><div class="vi-line"><span class="seg-id">snp5.12:2.3</span> Hỡi bậc Trí tuệ rộng lớn, đối với con kẻ trí tuệ nhỏ hẹp,</div><div class="pali-line">Parittapaññassa me bhūripañña,</div></div><div class="seg seg-verse" id="seg-snp5.12:2.4"><div class="vi-line"><span class="seg-id">snp5.12:2.4</span> Xin giảng dạy giáo pháp để con có thể rõ biết,</div><div class="pali-line">Ācikkha dhammaṁ yamahaṁ vijaññaṁ;</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp5.12:2.5"><div class="vi-line"><span class="seg-id">snp5.12:2.5</span> Sự đoạn tận hoàn toàn sinh và già ngay trong đời này.”</div><div class="pali-line">Jātijarāya idha vippahānaṁ”.</div></div><div class="seg seg-verse" id="seg-snp5.12:3.1"><div class="vi-line"><span class="seg-id">snp5.12:3.1</span> “Hãy trừ khử lòng tham đắm trong các dục,</div><div class="pali-line">“Kāmesu vinaya gedhaṁ,</div></div><div class="seg seg-para" id="seg-snp5.12:3.2"><div class="vi-line"><span class="seg-id">snp5.12:3.2</span> (Thế Tôn đáp: này Jatukaṇṇi)</div><div class="pali-line">(jatukaṇṇīti bhagavā)</div></div><div class="seg seg-verse" id="seg-snp5.12:3.3"><div class="vi-line"><span class="seg-id">snp5.12:3.3</span> thấy hạnh xuất ly là chốn an ổn,</div><div class="pali-line">Nekkhammaṁ daṭṭhu khemato;</div></div><div class="seg seg-verse" id="seg-snp5.12:3.4"><div class="vi-line"><span class="seg-id">snp5.12:3.4</span> Điều được nắm lấy hay điều bị chối bỏ,</div><div class="pali-line">Uggahītaṁ nirattaṁ vā,</div><div class="phil-note"><strong>Ngữ văn học (snp5.12:3.4):</strong> ‘Uggahītaṁ nirattaṁ vā’ và kệ tam thế (4.1–4.4): ‘Uggahītaṁ’ (được nắm lấy) và ‘nirattaṁ’ (từ cổ tương ứng Skt. ‘nir-asta’ = bị chối bỏ, đặt xuống) là hai quá khứ phân từ bị động trung tính bổ nghĩa trực tiếp cho ‘kiñcanaṁ’ ở 3.5 — chỉ mọi thái độ chấp thủ lẫn bài bác cực đoan. Khổ 4 lặp lại nguyên văn bài kệ tam thế nổi tiếng ở snp4.15:15.1–15.4 (quá khứ ‘pubbe’, vị lai ‘pacchā’, hiện tại ‘majjhe’), được đồng bộ tuyệt đối qua bộ nhớ dịch [TM] và snp_b27.</div><div class="diff-note"><strong>Đối chiếu (snp5.12:3.4):</strong> Đối chiếu HT. Thích Minh Châu: Chớ chấp chờ, từ bỏ, — Hiệu đính lỗi số hóa ‘chấp chờ’ và phục hồi đúng hình thái quá khứ phân từ bị động trung tính của ‘uggahītaṁ nirattaṁ vā’ bổ nghĩa cho ‘kiñcanaṁ’ ở 3.5.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp5.12:3.5"><div class="vi-line"><span class="seg-id">snp5.12:3.5</span> Chớ để bất cứ thứ gì còn sót lại nơi ngươi.</div><div class="pali-line">Mā te vijjittha kiñcanaṁ.</div></div><div class="seg seg-verse" id="seg-snp5.12:4.1"><div class="vi-line"><span class="seg-id">snp5.12:4.1</span> Điều gì thuộc quá khứ, hãy làm cho khô cạn,</div><div class="pali-line">Yaṁ pubbe taṁ visosehi,</div></div><div class="seg seg-verse" id="seg-snp5.12:4.2"><div class="vi-line"><span class="seg-id">snp5.12:4.2</span> Về sau, chớ để nơi ngươi còn chút vướng bận nào;</div><div class="pali-line">pacchā te māhu kiñcanaṁ;</div><div class="diff-note"><strong>Đối chiếu (snp5.12:4.2):</strong> Đối chiếu HT. Thích Minh Châu: Ðừng có sự vật gì, Ở phía đàng sau Ông, — Khôi phục đại từ ngôi hai ‘te’ (‘nơi ngươi’) và thức cấm chỉ ‘māhu’ trong ‘pacchā te māhu kiñcanaṁ;’, đồng bộ tuyệt đối với dòng kệ song song snp4.15:15.2.</div></div><div class="seg seg-verse" id="seg-snp5.12:4.3"><div class="vi-line"><span class="seg-id">snp5.12:4.3</span> Nếu ở hiện tại, ngươi không còn nắm giữ,</div><div class="pali-line">Majjhe ce no gahessasi,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp5.12:4.4"><div class="vi-line"><span class="seg-id">snp5.12:4.4</span> Ngươi sẽ sống an tịnh.</div><div class="pali-line">upasanto carissasi.</div></div><div class="seg seg-verse" id="seg-snp5.12:5.1"><div class="vi-line"><span class="seg-id">snp5.12:5.1</span> Về mọi phương diện danh sắc,</div><div class="pali-line">Sabbaso nāmarūpasmiṁ,</div></div><div class="seg seg-verse" id="seg-snp5.12:5.2"><div class="vi-line"><span class="seg-id">snp5.12:5.2</span> Với người đã dứt tham đắm, này Bà-la-môn,</div><div class="pali-line">Vītagedhassa brāhmaṇa;</div></div><div class="seg seg-verse" id="seg-snp5.12:5.3"><div class="vi-line"><span class="seg-id">snp5.12:5.3</span> Các lậu hoặc nơi vị ấy không còn hiện hữu,</div><div class="pali-line">Āsavāssa na vijjanti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp5.12:5.4"><div class="vi-line"><span class="seg-id">snp5.12:5.4</span> Những lậu hoặc khiến phải rơi vào quyền lực của Thần Chết.”</div><div class="pali-line">Yehi maccuvasaṁ vaje”ti.</div></div><div class="seg seg-para" id="seg-snp5.12:5.5"><div class="vi-line"><span class="seg-id">snp5.12:5.5</span> Câu hỏi của thanh niên Jatukaṇṇi là bài thứ mười một.</div><div class="pali-line">Jatukaṇṇimāṇavapucchā ekādasamā.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SNP.html">Mục lục</a> · <a class="nav-link" href="snp5.11_Song_Ngu_Pali_Viet.html">&larr; Snp 5.11</a> · <a class="nav-link" href="snp5.13_Song_Ngu_Pali_Viet.html">Snp 5.13 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>5.12. Câu hỏi của thanh niên Jatukanni</h2><p>- **Mã kinh:** `SNP 5.12` (*Jatukaṇṇimāṇavapucchā*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Tập (Suttanipāta)<br>- **Phẩm / Chương:** Chương 5: Phẩm Con Đường Đến Bờ Bên Kia (Pārāyanavagga)<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SNP 5.12 — *Jatukaṇṇimāṇavapucchā*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/05_Kinh_Tap_snp/snp5.12_Jatukannimanavapuccha.md)<br>- **Nguồn gốc:** [https://suttacentral.net/snp5.12](https://suttacentral.net/snp5.12)</p><p>---</p><p>Jatukanni:</p><p>&gt; 1096. Ja-tu-kan-ni nói:<br>&gt; Ðược nghe bậc anh hùng,<br>&gt; Không tham đắm dục vọng,<br>&gt; Nên con đã đến đây,<br>&gt; Ðể hỏi bậc vô dục,<br>&gt; Ðã thoát khỏi bộc lưu,<br>&gt; Bậc sanh với con mắt,<br>&gt; Hãy nói đường an tịnh,<br>&gt; Thế Tôn hãy như thật,<br>&gt; Nói cho con được biết.<br>&gt;<br>&gt; 1097. Chinh phục dục vọng xong,<br>&gt; Thế Tôn sống ở đời,<br>&gt; Như mặt trời chiếu sáng,<br>&gt; Cõi đất với hào quang,<br>&gt; Bậc trí tuệ rộng lớn,<br>&gt; Hãy nói pháp cho con,<br>&gt; Kẻ trí tuệ bé nhỏ,<br>&gt; Do rõ biết pháp này,<br>&gt; Ở đây, con đoạn được,<br>&gt; Kể cả sanh và già.</p><p>Thế Tôn:</p><p>&gt; 1098. Thế Tôn nói như sau:<br>&gt; Hỡi Ja-tu-kan-ni!<br>&gt; Hãy nhiếp phục lòng tham,<br>&gt; Ðối với các dục vọng;<br>&gt; Hãy nhìn hạnh xuất ly,<br>&gt; Ðưa đến sự an ổn;<br>&gt; Chớ chấp chờ, từ bỏ,<br>&gt; Sự vật gì ở đời.<br>&gt;<br>&gt; 1099. Những gì có trước Ông,<br>&gt; Hãy làm nó khô cạn,<br>&gt; Ðừng có sự vật gì,<br>&gt; Ở phía đàng sau Ông,<br>&gt; Ở giữa, Ông không chấp,<br>&gt; Ông sẽ sống an tịnh.<br>&gt;<br>&gt; 1100. Hỡi này Bà-la-môn!<br>&gt; Ðối với danh và sắc,<br>&gt; Hoàn toàn không tham đắm,<br>&gt; Không có các lậu hoặc,<br>&gt; Chính do lậu hoặc này,<br>&gt; Bị thần chết chi phối.</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb15-kt5.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb15-kt5.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

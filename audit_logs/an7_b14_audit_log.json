@@ -1,0 +1,188 @@
+{
+  "batch_id": "an7_b14",
+  "phase": "phase5_14",
+  "role": "T2",
+  "uids": [
+    "an7.58",
+    "an7.59",
+    "an7.60",
+    "an7.61"
+  ],
+  "sutta_range": "an7.58..an7.61",
+  "label": "AN 7.58–7.61 Phẩm 6 phần 3 (Abyākatavagga) (120 đoạn)",
+  "segment_count": 120,
+  "final_sha256": "c3dfc3a435934947cd08b10dd21226a931828b3637a64b59db5b0635643742de",
+  "gate1_note": "gate1_report.json ghi nhận passed=true, hard_error_count=0, warning_count=1 trên 120 phân đoạn T1 (sha256=ab43283d4b913cca9999475a71d0e118f1b17988581605473159b37eed22632f). Gate 2 sau phán quyết đạt PASS, hard_error_count=0, warning_count=0.",
+  "gate1_warnings_adjudicated": [
+    {
+      "check": "NEGATION_REVIEW",
+      "seg_id": "an7.61:2.1",
+      "decision": "ACCEPTED_RESOLVED",
+      "rationale": "Từ 'no' trong 'Pacalāyasi no tvaṁ, moggallāna' là tiểu từ nghi vấn (không phải phủ định mệnh đề). Bổ sung 'không?' cuối hai câu hỏi giúp tiếng Việt tự nhiên hơn đồng thời giải tỏa sạch cảnh báo mềm NEGATION_REVIEW của Gate 1 (Gate 2 đạt 0 cảnh báo).",
+      "applied_change": "an7.61:2.1: '“Này Mục-kiền-liên, có phải ông đang ngủ gục? Này Mục-kiền-liên, có phải ông đang ngủ gục?”' → '“Này Mục-kiền-liên, có phải ông đang ngủ gục không? Này Mục-kiền-liên, có phải ông đang ngủ gục không?”'."
+    }
+  ],
+  "r1_total_findings": 13,
+  "decision_counts": {
+    "ACCEPTED": 7,
+    "MODIFIED": 3,
+    "REJECTED": 3
+  },
+  "edited_segments_count": 14,
+  "adjudications": [
+    {
+      "id": "F01",
+      "seg_id": "an7.58:4.1",
+      "severity": "MEDIUM",
+      "category": "terminology_semantic",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận lỗi MEDIUM. 'ājīva' mang nghĩa sinh kế / cách nuôi mạng (nối trực tiếp với 'micchāājīvo' = 'tà mạng' tại an7.58:4.2 và đồng gốc 'sammā-ājīva' = 'chánh mạng'), không phải 'mạng sống' (Pāli 'jīvita'/'āyu'). Đổi sang 'sự nuôi mạng thanh tịnh' đồng bộ tiền lệ dự án (dn8:18.4).",
+      "applied_change": "an7.58:4.1: 'Này các Tỷ-kheo, Như Lai có mạng sống thanh tịnh;' → 'Này các Tỷ-kheo, Như Lai có sự nuôi mạng thanh tịnh;'."
+    },
+    {
+      "id": "F02",
+      "seg_id": "an7.58:6.3; an7.58:6.4; an7.58:7.3; an7.58:7.4; an7.58:8.2; an7.58:8.3",
+      "severity": "LOW",
+      "category": "grammar_punctuation",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận hiệu đính cấu trúc 'vata' + tương lai 'paṭicodessati' (mệnh đề giả định nhấn mạnh, không phải câu hỏi) để khớp dấu chấm cuối tại 6.4, 7.4, 8.3. Điều chỉnh gọn so với gợi ý R1: bỏ 'có thể' dư thừa và dùng 'giả sử có ... sẽ đúng pháp khiển trách Ta rằng:' (không chọn phương án thêm dấu '?').",
+      "applied_change": "an7.58:6.3, 7.3, 8.2: 'Trong điều ấy, liệu có ... có thể đúng pháp khiển trách Ta rằng:' → 'Trong điều ấy, giả sử có ... sẽ đúng pháp khiển trách Ta rằng:'."
+    },
+    {
+      "id": "F03",
+      "seg_id": "an7.58:7.4; an7.58:8.1; an7.60:1.1; an7.60:1.4",
+      "severity": "LOW",
+      "category": "consistency_elision",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Trong nguyên bản Pāli MS 'āsavānaṁ khayā …pe… sacchikatvā upasampajja viharanti/vihareyya', từ 'sayaṁ' ('tự mình') nằm bên trong phạm vi tỉnh lược '…pe…'. Lược bỏ 'tự mình' ở 7.4, 1.1 và 1.4 để đồng bộ 100% với an7.58:8.1 và ranh giới tỉnh lược của MS.",
+      "applied_change": "an7.58:7.4, an7.60:1.1, an7.60:1.4: '… tự mình chứng ngộ, chứng đạt và an trú' → '… chứng ngộ, chứng đạt và an trú'."
+    },
+    {
+      "id": "F04",
+      "seg_id": "an7.60:1.1; an7.60:1.4",
+      "severity": "LOW",
+      "category": "consistency_terminology",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận đồng bộ cụm 'āsavānaṁ khayā' trong toàn lô thành 'nhờ đoạn tận các lậu hoặc' khớp với an7.58:7.2, 7.4, 8.1, 8.3 và 'taṇhāsaṅkhaya' tại an7.61:12.2, 13.10.",
+      "applied_change": "an7.60:1.1, an7.60:1.4: 'do đoạn tận các lậu hoặc…' → 'nhờ đoạn tận các lậu hoặc…'."
+    },
+    {
+      "id": "F05",
+      "seg_id": "an7.61:13.3; an7.61:13.4",
+      "severity": "LOW",
+      "category": "syntax_punctuation",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. 'evañcetaṁ' (= evaṁ ca etaṁ) là 'và như vậy điều này', không chứa liên từ thời gian 'khi'. Sửa an7.61:13.3 để xóa lỗi mệnh đề phụ bị treo trước dấu chấm cuối an7.61:13.4.",
+      "applied_change": "an7.61:13.3: 'và khi Tỷ-kheo được nghe như vậy, này Mục-kiền-liên:' → 'và như vậy, này Mục-kiền-liên, Tỷ-kheo được nghe điều này:'."
+    },
+    {
+      "id": "F06",
+      "seg_id": "an7.61:13.4; an7.61:13.9",
+      "severity": "LOW",
+      "category": "punctuation_consistency",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận thống nhất đặt dấu chấm ngoài dấu nháy đơn đóng ('…’.) cho toàn bộ 13/13 đoạn trích dẫn đơn kết câu trong lô (an7.61:13.2 dùng '’;').",
+      "applied_change": "an7.61:13.4: 'bám chấp.’' → 'bám chấp’.'; an7.61:13.9: 'nữa.’' → 'nữa’.'."
+    },
+    {
+      "id": "F07",
+      "seg_id": "an7.58:0.1; an7.59:0.1; an7.60:0.1; an7.61:0.1",
+      "severity": "INFO",
+      "category": "header_convention",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận xác nhận giữ nguyên tiêu đề bộ ':0.1' = 'Tăng Chi Bộ 7' đúng quy chuẩn đã khóa của toàn dự án (không chèn số kinh phụ).",
+      "applied_change": "Không sửa; giữ nguyên 'Tăng Chi Bộ 7' trên cả 4 kinh an7.58..an7.61."
+    },
+    {
+      "id": "F08",
+      "seg_id": "an7.58:1.3; an7.58:2.1; an7.58:3.1",
+      "severity": "INFO",
+      "category": "terminology_nuance",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên 'thân hành / khẩu hành / ý hành thanh tịnh' để đối xứng chặt với 'thân / khẩu / ý ác hành' ('duccaritaṁ') ngay ở :1.4, :2.2, :3.2 và thông lệ Nikāya Việt ngữ. Ngữ cảnh thanh tịnh/ác hành tách bạch rõ với 'kāya/vacī/manosaṅkhāra' trong Duyên khởi; đã ghi chú rõ trong philological_notes.",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "F09",
+      "seg_id": "an7.59:1.2; an7.61:1.2; an7.61:1.6",
+      "severity": "INFO",
+      "category": "consistency_style",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận thống nhất dấu phẩy sau 'Một thời,' tại an7.61:1.2 cho đồng bộ với an7.59:1.2 và tm_matches.json. Bác bỏ gợi ý cắt hậu tố '-vana' để bảo toàn nguyên vẹn địa danh kép chuẩn Mahāsaṅgīti 'Bhesakaḷāvana' (cùng 'Niculavana' song hành ở an7.59:1.2) theo khóa dấu phụ của dự án.",
+      "applied_change": "an7.61:1.2: 'Một thời Thế Tôn trú' → 'Một thời, Thế Tôn trú'. Giữ nguyên 'rừng Niculavana' và 'rừng Bhesakaḷāvana'."
+    },
+    {
+      "id": "F10",
+      "seg_id": "an7.60:1.3",
+      "severity": "INFO",
+      "category": "terminology_nuance",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên 'có chánh niệm' cho 'satimā hoti' vì khớp hoàn toàn với tiền lệ nhất quán toàn dự án (dn16:2.12.4, dn28:12.2, dn33:3.3.29, iti27:6.2, iti45:3.2, snp3.5:21.1) và ngữ cảnh bảy pháp đưa đến giải thoát; ghi chú nghĩa sát gốc ('có niệm') trong philological_notes.",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "F11",
+      "seg_id": "an7.61:2.3",
+      "severity": "INFO",
+      "category": "terminology_nuance",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. 'bahulamakāsi' (bahulaṁ + karoti) nhấn mạnh việc làm nhiều/lặp đi lặp lại nhiều, sát hơn 'thường xuyên duy trì' (vốn nghiêng về nghĩa gìn giữ liên tục). Chọn phương án tự nhiên trong đề xuất của R1.",
+      "applied_change": "an7.61:2.3: 'chớ có thường xuyên duy trì tưởng ấy.' → 'chớ có lặp lại nhiều tưởng ấy.'."
+    },
+    {
+      "id": "F12",
+      "seg_id": "an7.61:9.3; an7.61:10.2; an7.61:11.2",
+      "severity": "INFO",
+      "category": "pronoun_style",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên chữ hoa đầu câu trích dẫn trực tiếp '‘Ta sẽ không…’' theo quy tắc chính tả tiếng Việt (viết hoa chữ cái đầu sau dấu mở ngoặc của câu nói độc lập, tương tự '‘Kẻ nào…’' tại :10.6 nơi đại từ giữa câu viết thường 'ta'). Đã ghi chú rõ chủ thể phát nguyện là hành giả/Mục-kiền-liên, không phải Thế Tôn tự xưng.",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "F13",
+      "seg_id": "an7.61:10.7",
+      "severity": "INFO",
+      "category": "terminology_nuance",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận điều chỉnh 'maṅkubhāvo / maṅkubhūtassa' từ 'nản chí' sang 'ủ rũ buồn bực' để sát nghĩa từ nguyên 'downcastness / discomfiture' và làm rõ bước chuyển sang 'uddhaccaṁ' (trạo cử). Giữ 'lợi dưỡng' cho 'alābhena' theo đúng ngữ cảnh khất thực các gia đình (ghi chú ngữ cảnh trong philological_notes).",
+      "applied_change": "an7.61:10.7: 'vị ấy sinh nản chí; người nản chí sinh trạo cử;' → 'vị ấy sinh ủ rũ buồn bực; người ủ rũ buồn bực sinh trạo cử;'."
+    }
+  ],
+  "philological_notes": [
+    "an7.58:0.1–an7.61:0.3 — Bảo toàn chuẩn tiêu đề dự án: ':0.1' = 'Tăng Chi Bộ 7' (F07); ':0.2' = '6. Phẩm Không Tuyên Bố'; ':0.3' thuần Việt sạch không ngoặc đơn khớp config.py dòng 9471–9474 ('Kinh Không Có Gì Phải Che Đậy', 'Kinh Kimila', 'Kinh Bảy Pháp', 'Kinh Ngủ Gục').",
+    "an7.58:1.3–3.2, 4.1–4.2 — Hiệu đính lỗi ngữ nghĩa trọng tâm F01 tại :4.1: 'parisuddhājīvo' là 'sự nuôi mạng thanh tịnh' (đồng gốc với 'micchāājīvo' = 'tà mạng' ở :4.2 và tiền lệ dn8:18.4), không phải 'mạng sống'. Giữ 'thân/khẩu/ý hành thanh tịnh' cho 'samācāra' đối xứng chặt với 'ác hành' ('duccaritaṁ'), lưu ý phân biệt ngữ cảnh với 'saṅkhāra' trong Duyên khởi (F08).",
+    "an7.58:6.3–6.4, 7.3–7.4, 8.2–8.3 — Trong Pāli, 'tatra vata maṁ ... sahadhammena paṭicodessati' là mệnh đề giả định nhấn mạnh (thì tương lai), không phải câu hỏi. Chỉnh 'liệu có ... có thể' → 'giả sử có ... sẽ' ở cả ba đoạn để khớp dấu chấm cuối câu trích dẫn (F02). Giữ nguyên kết luận chuẩn TM 'đạt được an ổn, đạt được không sợ hãi, đạt được vô sở úy' cho 'khemappatto abhayappatto vesārajjappatto'.",
+    "an7.58:7.4, 8.1; an7.60:1.1, 1.4 — Chuẩn hóa đồng bộ công thức tỉnh lược MS 'āsavānaṁ khayā …pe… sacchikatvā upasampajja viharanti/vihareyya': bỏ 'tự mình' ('sayaṁ') vốn nằm bên trong phạm vi '…pe…' (F03) và thống nhất giới từ 'nhờ đoạn tận các lậu hoặc' xuyên suốt lô (F04).",
+    "an7.59:0.3, 1.2–3.3 — Bảo toàn tuyệt đối chính tả Mahāsaṅgīti 'Kimila' (không theo dị bản 'Kimbila' của HTMC/Sujato) và địa danh 'rừng Niculavana' (sửa lỗi 'rừng Trúc' của HTMC). Giữ trọn 4 chúng và 7 đối tượng ở cả chiều suy giảm (:2.1) lẫn hưng thịnh (:3.2), khôi phục đủ pháp thứ 3 ('Tăng') bị bản HTMC bỏ sót.",
+    "an7.60:1.3 — Ghi nhận 'satimā hoti' nguyên văn chỉ 'có niệm' (không có tiền tố 'sammā-'); giữ 'có chánh niệm' theo tiền lệ nhất quán toàn dự án (dn16, dn28, dn33, iti27, iti45, snp3.5) và ngữ cảnh bảy pháp đưa đến giải thoát (F10). Đồng thời bảo toàn chuỗi tỉnh lược theo MS ở :1.1 và :1.4.",
+    "an7.61:1.2–1.6 — Thống nhất dấu phẩy 'Một thời,' khớp an7.59:1.2 (F09); bảo toàn nguyên vẹn toàn bộ dấu phụ địa danh kép Mahāsaṅgīti 'Bhagga', 'Susumāragira', 'Bhesakaḷāvana' (ghi chú '-vana' = rừng, giữ nguyên danh từ riêng ghép theo khóa dự án), 'Kallavāḷaputtagāma' (giữ '-putta-', không theo '-mutta') và chuẩn hóa 'Magadha' → 'Ma-kiệt-đà'. Giữ đúng 3 dấu gạch ngang dài tương ứng cấu trúc gốc MS (:1.5, :1.6, :7.1).",
+    "an7.61:2.1, 2.3, 9.3, 10.2, 10.6–10.7, 11.2 — Xử lý tiểu từ nghi vấn 'no' trong 'Pacalāyasi no tvaṁ' bằng 'có phải ông đang ngủ gục không?' để tự nhiên tiếng Việt và giải tỏa cảnh báo mềm NEGATION_REVIEW (Gate 2: 0 warning). Chỉnh 'bahulamakāsi' → 'lặp lại nhiều' (F11); tinh chỉnh 'maṅkubhāvo/maṅkubhūtassa' → 'ủ rũ buồn bực' (giữ 'lợi dưỡng' theo ngữ cảnh khất thực cho 'alābhena', bảo toàn đủ 4 mắt xích nhân quả, F13). Ghi nhận '‘Ta sẽ không…’' (:9.3, :10.2, :11.2) viết hoa đầu câu trích dẫn là lời hành giả tự nhắc mình, không phải Thế Tôn tự xưng (F12).",
+    "an7.61:13.2–13.4, 13.8–13.11 — Khắc phục lỗi mệnh đề phụ treo tại :13.3 bằng 'và như vậy, này Mục-kiền-liên, Tỷ-kheo được nghe điều này:' đúng ngữ pháp 'evañcetaṁ' (F05). Đồng bộ dấu chấm ngoài nháy đơn đóng ('…’.) trên 13/13 đoạn trích dẫn kết câu toàn lô (sửa :13.4 và :13.9, F06). Bảo toàn hiệu đính 'aparitassaṁ' ('không lo âu xao xuyến') và kết thúc chuẩn MS tại :13.10–13.11 (loại bỏ hoàn toàn đoạn kinh ghép nhầm ở bản số hóa HTMC)."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an7.58:4.1",
+      "update": "Sửa lỗi ngữ nghĩa F01: 'mạng sống thanh tịnh' → 'sự nuôi mạng thanh tịnh' cho 'parisuddhājīvo' (nối trực tiếp với 'micchāājīvo' = 'tà mạng' tại :4.2 và tiền lệ dn8:18.4)."
+    },
+    {
+      "seg_id": "an7.58:6.3, 7.3, 8.2",
+      "update": "Sửa cú pháp F02: 'liệu có ... có thể đúng pháp khiển trách Ta rằng:' → 'giả sử có ... sẽ đúng pháp khiển trách Ta rằng:' để khớp mệnh đề giả định tương lai 'vata ... paṭicodessati' và dấu chấm cuối câu trích dẫn."
+    },
+    {
+      "seg_id": "an7.58:7.4; an7.60:1.1, 1.4",
+      "update": "Đồng bộ ranh giới tỉnh lược '…pe…' (F03): bỏ 'tự mình' sau dấu '…' khớp an7.58:8.1; đồng thời thống nhất 'do đoạn tận' → 'nhờ đoạn tận' tại an7.60:1.1, 1.4 (F04)."
+    },
+    {
+      "seg_id": "an7.61:1.2, 2.1, 2.3",
+      "update": "Thêm dấu phẩy sau 'Một thời,' khớp an7.59:1.2 (giữ nguyên 'Bhesakaḷāvana', F09); bổ sung 'không?' ở cuối hai câu hỏi tại :2.1 giải tỏa cảnh báo mềm 'no' nghi vấn của Gate 1; sửa 'thường xuyên duy trì' → 'lặp lại nhiều' tại :2.3 (F11)."
+    },
+    {
+      "seg_id": "an7.61:10.7",
+      "update": "Cập nhật ghi chú an7.61:10.7 trong diff_notes: vẫn bảo toàn trọn đủ 4 mắt xích nhân quả MS, đồng thời tinh chỉnh 'maṅkubhāvo/maṅkubhūtassa' từ 'nản chí' → 'ủ rũ buồn bực' cho sát nghĩa 'downcastness' (F13)."
+    },
+    {
+      "seg_id": "an7.61:13.3, 13.4, 13.9",
+      "update": "Sửa lỗi cú pháp 'evañcetaṁ' tại :13.3 (bỏ 'khi', F05) và thống nhất đặt dấu chấm ngoài nháy đơn đóng ('…’.) tại :13.4 và :13.9 cho đồng bộ 13/13 đoạn toàn lô (F06)."
+    }
+  ]
+}

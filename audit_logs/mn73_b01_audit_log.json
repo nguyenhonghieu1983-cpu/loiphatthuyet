@@ -1,0 +1,382 @@
+{
+  "batch_id": "mn73_b01",
+  "summary": {
+    "total_findings": 16,
+    "accepted": 15,
+    "modified": 1,
+    "rejected": 0,
+    "t2_extra_refinements": 0,
+    "gate1_warnings_total": 0,
+    "gate1_warnings_false_positive": 0,
+    "gate2_hard_errors": 0,
+    "gate2_warnings": 0,
+    "philological_notes_count": 9,
+    "segments_total": 140,
+    "segments_modified": 22,
+    "final_sha256": "5403fd4c468479b981c513a85936ee55425e728863784bf527aa59b7de6bb1ba",
+    "final_sha256_short12": "5403fd4c4684",
+    "modified_segment_ids": [
+      "mn73:2.2",
+      "mn73:3.5",
+      "mn73:3.7",
+      "mn73:6.1",
+      "mn73:7.2",
+      "mn73:7.3",
+      "mn73:8.2",
+      "mn73:8.3",
+      "mn73:9.2",
+      "mn73:9.3",
+      "mn73:10.2",
+      "mn73:10.3",
+      "mn73:11.2",
+      "mn73:11.3",
+      "mn73:12.2",
+      "mn73:12.3",
+      "mn73:19.2",
+      "mn73:20.2",
+      "mn73:22.2",
+      "mn73:23.2",
+      "mn73:28.10",
+      "mn73:28.11"
+    ],
+    "cross_sutta_sync_recommendations": [
+      "Ghi nhận đồng bộ ‘attamanā ... abhinanduṁ’ → ‘hài lòng, hoan hỷ đón nhận’ tại mn73:28.10 theo chuẩn giai đoạn 3_07 (mn66:34.6, mn70:27.10); đề xuất cân nhắc áp dụng dần cho các bài cũ dùng ‘tín thọ’ nếu có đợt tổng duyệt liên kinh.",
+      "Ghi nhận ‘udakepi abhijjamāne’ → ‘đi trên nước mà nước không bị rẽ ra’ tại mn73:19.2 khớp mn12:6.2, mn6:14.1, dn2:88.5; đề xuất dùng làm mẫu chuẩn khi dịch các đoạn lục thông/thần túc thông tiếp theo."
+    ],
+    "quote_balance": {
+      "double_curly": "28/28",
+      "single_curly": "10/10",
+      "parens": "3/3",
+      "dq_diff": 0,
+      "dq_min_depth": 0,
+      "dq_end_depth": 0,
+      "sq_diff": 0,
+      "sq_min_depth": 0,
+      "sq_end_depth": 0,
+      "paren_diff": 0,
+      "paren_min_depth": 0,
+      "paren_end_depth": 0,
+      "straight_quotes": 0,
+      "nesting_errors": 0,
+      "em_dash_vi": 11,
+      "em_dash_pali": 13,
+      "ascii_ellipsis": 0,
+      "u00d0": 0,
+      "non_nfc": 0,
+      "hidden_chars": 0,
+      "double_spaces": 0,
+      "bad_dialect": 0,
+      "html": 0,
+      "square_brackets": 0
+    }
+  },
+  "gate1_warning_resolutions": [],
+  "adjudications": [
+    {
+      "finding_id": "R1-001",
+      "seg_id": "mn73:0.2",
+      "related_seg_ids": [
+        "mn73:28.11"
+      ],
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "consistency",
+      "issue": "Tiêu đề mở đầu dịch ‘Mahāvacchasutta’ là ‘Đại Kinh Vacchagotta (Mahāvacchasutta)’, nhưng dòng kết thúc ở mn73:28.11 lại dịch ‘Mahāvacchasuttaṁ niṭṭhitaṁ tatiyaṁ.’ là ‘Kinh Đại Vaccha (Mahāvacchasutta), bài thứ ba, kết thúc.’ — không thống nhất cả trật tự từ (‘Đại Kinh’/‘Kinh Đại’) lẫn tên gọi (‘Vacchagotta’/‘Vaccha’, trong khi nguyên bản Pāli ghi ‘Mahāvaccha’).",
+      "pali_evidence": "Mahāvacchasutta",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận theo phương án thứ hai của R1: đồng bộ cả mn73:0.2 và mn73:28.11 thành ‘Đại Kinh Vacchagotta (Mahāvacchasutta)’ (dòng kết: ‘Đại Kinh Vacchagotta (Mahāvacchasutta), bài thứ ba, kết thúc.’). Cách này giữ nhất quán trật tự ‘Đại Kinh …’ theo thông lệ toàn Trung Bộ (mn35–mn44), sửa lỗi Unicode ‘Ð’ và chính tả ‘Vaccaghotta’ của bản cũ, đồng thời giữ nguyên danh xưng Pāli Mahāsaṅgīti ‘Mahāvacchasutta’ trong ngoặc và ghi chú nghĩa gốc ‘Đại Vaccha’ trong philological_notes.",
+      "before": "[0.2] Đại Kinh Vacchagotta (Mahāvacchasutta) || [28.11] Kinh Đại Vaccha (Mahāvacchasutta), bài thứ ba, kết thúc.",
+      "after": "[0.2] Đại Kinh Vacchagotta (Mahāvacchasutta) || [28.11] Đại Kinh Vacchagotta (Mahāvacchasutta), bài thứ ba, kết thúc."
+    },
+    {
+      "finding_id": "R1-002",
+      "seg_id": "mn73:19.2",
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "accuracy_semantic",
+      "issue": "Cụm ‘udakepi abhijjamāne gaccheyyaṁ’ bị dịch là ‘đi trên mặt nước không bị chìm như đi trên đất liền’. Phân từ bị động ở cách vị trí ‘abhijjamāne’ (a- + √bhid, bổ nghĩa cho ‘udake’) mang nghĩa nguyên văn là ‘không bị vỡ ra / không bị rẽ ra’, chứ không phải ‘không bị chìm’ (animujjamāna).",
+      "pali_evidence": "‘anekavihitaṁ iddhividhaṁ paccanubhaveyyaṁ—ekopi hutvā bahudhā assaṁ, bahudhāpi hutvā eko assaṁ; āvibhāvaṁ, tirobhāvaṁ; tirokuṭṭaṁ tiropākāraṁ tiropabbataṁ asajjamāno gaccheyyaṁ, seyyathāpi ākāse; pathaviyāpi ummujjanimujjaṁ kareyyaṁ, seyyathāpi udake; udakepi abhijjamāne gaccheyyaṁ, seyyathāpi pathaviyaṁ; ākāsepi pallaṅkena kameyyaṁ, seyyathāpi pakkhī sakuṇo; imepi candimasūriye evaṁmahiddhike evaṁmahānubhāve pāṇinā parimaseyyaṁ, parimajjeyyaṁ; yāva brahmalokāpi kāyena vasaṁ vatteyyan’ti,",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Trong ‘udakepi abhijjamāne gaccheyyaṁ, seyyathāpi pathaviyaṁ’, phân từ bị động cách vị trí ‘abhijjamāne’ (a- + √bhid, bổ nghĩa ‘udake’) mang nghĩa nguyên văn ‘không bị vỡ ra / không bị rẽ ra’, KHÔNG phải ‘không bị chìm’ (animujjamāna). Đổi sang ‘đi trên nước mà nước không bị rẽ ra như đi trên đất liền;’, đồng bộ tiền lệ mn12:6.2 (‘đi trên nước mà mặt nước không rẽ ra’), mn6:14.1 và dn2:88.5.",
+      "before": "‘Ta có thể trải nghiệm nhiều loại thần thông—một hóa ra nhiều, nhiều hóa lại một; hiện ra, ẩn mất; đi xuyên qua vách, qua tường, qua núi không bị chướng ngại như đi giữa hư không; độn thổ rồi trồi lên trong đất như ở trong nước; đi trên mặt nước không bị chìm như đi trên đất liền; ngồi kiết-già đi trên hư không như loài chim có cánh; đưa bàn tay chạm và vuốt ve mặt trăng và mặt trời vốn có đại thần lực, đại oai lực như vậy; dùng thân làm chủ cho đến tận cõi Phạm thiên,’",
+      "after": "‘Ta có thể chứng nghiệm nhiều loại thần thông—một hóa ra nhiều, nhiều hóa lại một; hiện ra, ẩn mất; đi xuyên qua vách, qua tường, qua núi không bị chướng ngại như đi giữa hư không; trồi lên rồi lặn xuống trong đất như ở trong nước; đi trên nước mà nước không bị rẽ ra như đi trên đất liền; ngồi kiết-già đi trên hư không như loài chim có cánh; đưa bàn tay chạm và vuốt ve mặt trăng và mặt trời này vốn có đại thần lực, đại oai lực như vậy; dùng thân làm chủ cho đến tận cõi Phạm thiên,’"
+    },
+    {
+      "finding_id": "R1-003",
+      "seg_id": "mn73:2.2",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "accuracy_nuance",
+      "issue": "Động từ ‘vītisāretvā’ mang nghĩa trao đổi qua lại giữa hai bên, nhưng bản dịch ghi ‘Sau khi nói lên những lời chào hỏi thân hữu đáng ghi nhớ’ (làm nhạt sắc thái tương hỗ so với ‘trao đổi’ ở mn73:2.1).",
+      "pali_evidence": "Sammodanīyaṁ kathaṁ sāraṇīyaṁ vītisāretvā ekamantaṁ nisīdi. Ekamantaṁ nisinno kho vacchagotto paribbājako bhagavantaṁ etadavoca:",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Động từ ‘vītisāretvā’ mang sắc thái trao đổi qua lại giữa hai bên, khớp ‘sammodi’ (‘trao đổi’) ở mn73:2.1. Đổi ‘Sau khi nói lên những lời chào hỏi’ thành ‘Sau khi trao đổi những lời chào hỏi’, đồng bộ với hơn 12 bài Trung Bộ đã khóa (mn18, mn24, mn27, mn30, mn35, mn36, mn41–43, mn54, mn56, mn65).",
+      "before": "Sau khi nói lên những lời chào hỏi thân hữu đáng ghi nhớ, vị ấy ngồi xuống một bên. Ngồi xuống một bên, du sĩ Vacchagotta nói với Thế Tôn rằng:",
+      "after": "Sau khi trao đổi những lời chào hỏi thân hữu đáng ghi nhớ, vị ấy ngồi xuống một bên. Ngồi xuống một bên, du sĩ Vacchagotta nói với Thế Tôn rằng:"
+    },
+    {
+      "finding_id": "R1-004",
+      "seg_id": "mn73:3.5",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "omission_minor",
+      "issue": "Đại từ tân ngữ ‘taṁ’ (‘điều ấy’) trong ‘Taṁ suṇāhi, sādhukaṁ manasi karohi’ bị ẩn nhẹ trong bản Việt ‘Ông hãy lắng nghe và khéo tác ý, Ta sẽ nói.’",
+      "pali_evidence": "Taṁ suṇāhi, sādhukaṁ manasi karohi, bhāsissāmī”ti.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Bổ sung đại từ tân ngữ ‘điều ấy’ ứng với ‘taṁ’ trong ‘Taṁ suṇāhi, sādhukaṁ manasi karohi’ (‘Ông hãy lắng nghe và khéo tác ý điều ấy, Ta sẽ nói.”’), vẫn giữ nguyên cụm khóa ‘khéo tác ý’ (sammamanasikara) và chữ ‘Ông’ viết hoa đầu câu.",
+      "before": "Ông hãy lắng nghe và khéo tác ý, Ta sẽ nói.”",
+      "after": "Ông hãy lắng nghe và khéo tác ý điều ấy, Ta sẽ nói.”"
+    },
+    {
+      "finding_id": "R1-005",
+      "seg_id": "mn73:3.7",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "accuracy_nuance",
+      "issue": "‘Bhagavā etadavoca:’ được dịch thành ‘Thế Tôn thuyết giảng như sau:’, hơi nâng sắc thái so với động từ ‘avoca’ (nói/dạy), trong khi các đoạn khác (2.2, 27.3, 28.2) giữ nghĩa sát ‘nói/bạch’.",
+      "pali_evidence": "Bhagavā etadavoca:",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Động từ ‘etadavoca’ (aorist √vac) nghĩa sát là ‘nói như sau’, khác với ‘deseti’ (‘thuyết giảng’ ở mn73:3.2–3.4). Đổi từ TM ‘Thế Tôn thuyết giảng như sau:’ sang ‘Thế Tôn nói như sau:’ để sát từ nguyên Pāli và nhất quán với mn73:2.2, 27.3.",
+      "before": "Thế Tôn thuyết giảng như sau:",
+      "after": "Thế Tôn nói như sau:"
+    },
+    {
+      "finding_id": "R1-006",
+      "seg_id": "mn73:6.1",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "style_naturalness",
+      "issue": "Cụm ‘āyatiṁ anuppādadhammā’ dịch là ‘không còn pháp tính sinh khởi trong tương lai’ nghe hơi cứng kiểu dịch bám chữ (‘pháp tính sinh khởi’). Đồng thời ‘tālāvatthukatā’ nguyên nghĩa là làm thành như gốc/đất trống nơi cây ta-la bị chặt (chứ không hẳn ‘bị bứng gốc’, dù cách dịch này khá phổ biến).",
+      "pali_evidence": "Yato kho, vaccha, bhikkhuno taṇhā pahīnā hoti ucchinnamūlā tālāvatthukatā anabhāvaṅkatā āyatiṁ anuppādadhammā, so hoti bhikkhu arahaṁ khīṇāsavo vusitavā katakaraṇīyo ohitabhāro anuppattasadattho parikkhīṇabhavasaṁyojano sammadaññāvimutto”ti.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Chỉnh ‘tālāvatthukatā’ → ‘làm cho như cây ta-la bị chặt cụt gốc’ (sát nghĩa ‘tāla-avatthu’, giữ tên ‘cây ta-la’ của T1), lược chữ ‘bị’ lặp trước ‘hủy diệt hoàn toàn’, và đổi ‘không còn pháp tính sinh khởi trong tương lai’ → ‘không còn khả năng sinh khởi trong tương lai’ cho tự nhiên, khớp mn22_b02, mn36_b02 và mn55_b01.",
+      "before": "Này Vaccha, khi nào ái nơi vị Tỷ-kheo đã được đoạn trừ, cắt đứt tận gốc rễ, làm cho như cây ta-la bị bứng gốc, bị hủy diệt hoàn toàn, không còn pháp tính sinh khởi trong tương lai, thì vị Tỷ-kheo ấy là bậc A-la-hán, các lậu hoặc đã tận, đã sống xong đời Phạm hạnh, việc nên làm đã làm, đã đặt gánh nặng xuống, đã đạt được mục đích chân chánh, đã đoạn tận hữu kiết sử, giải thoát nhờ chánh trí.”",
+      "after": "Này Vaccha, khi nào ái nơi vị Tỷ-kheo đã được đoạn trừ, cắt đứt tận gốc rễ, làm cho như cây ta-la bị chặt cụt gốc, hủy diệt hoàn toàn, không còn khả năng sinh khởi trong tương lai, thì vị Tỷ-kheo ấy là bậc A-la-hán, các lậu hoặc đã tận, đã sống xong đời Phạm hạnh, việc nên làm đã làm, đã đặt gánh nặng xuống, đã đạt được mục đích chân chánh, đã đoạn tận hữu kiết sử, giải thoát nhờ chánh trí.”"
+    },
+    {
+      "finding_id": "R1-007",
+      "seg_id": "mn73:7.2",
+      "related_seg_ids": [
+        "mn73:8.2",
+        "mn73:9.2",
+        "mn73:10.2",
+        "mn73:11.2",
+        "mn73:12.2"
+      ],
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "omission_minor",
+      "issue": "Tiểu từ nhấn mạnh ‘-pi’ trong ‘ekabhikkhupi’ (và lặp lại ở 8.2 ‘ekā bhikkhunīpi’, 9.2/10.2 ‘ekupāsakopi’, 11.2/12.2 ‘ekupāsikāpi’) bị làm nhẹ thành ‘có một vị ... đệ tử nào ... không?’, mất lực đối chiếu với câu trả lời ‘không phải chỉ một trăm ... năm trăm’.",
+      "pali_evidence": "Atthi pana te bhoto gotamassa ekabhikkhupi sāvako yo āsavānaṁ khayā anāsavaṁ cetovimuttiṁ paññāvimuttiṁ diṭṭheva dhamme sayaṁ abhiññā sacchikatvā upasampajja viharatī”ti?",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Khôi phục sắc thái nhấn mạnh của tiểu từ ‘-pi’ trong ‘ekabhikkhupi’, ‘ekā bhikkhunīpi’, ‘ekupāsakopi’ (2 lần) và ‘ekupāsikāpi’ (2 lần) thành ‘có dù chỉ một vị ...’ xuyên suốt cả 6 câu hỏi mn73:7.2–12.2, làm nổi bật tương phản với chuỗi phủ định 100..500 trong câu trả lời.",
+      "before": "Nhưng thưa Tôn giả Gotama, có một vị Tỷ-kheo đệ tử nào của Tôn giả Gotama, do đoạn tận các lậu hoặc, ngay trong hiện tại tự mình với thắng trí chứng ngộ, chứng đạt và an trú vô lậu tâm giải thoát, tuệ giải thoát không?”",
+      "after": "Nhưng thưa Tôn giả Gotama, có dù chỉ một vị Tỷ-kheo đệ tử nào của Tôn giả Gotama, do đoạn tận các lậu hoặc, ngay trong hiện tại tự mình với thắng trí chứng ngộ, chứng đạt và an trú vô lậu tâm giải thoát, tuệ giải thoát không?”"
+    },
+    {
+      "finding_id": "R1-008",
+      "seg_id": "mn73:7.3",
+      "related_seg_ids": [
+        "mn73:8.3",
+        "mn73:9.3",
+        "mn73:10.3",
+        "mn73:11.3",
+        "mn73:12.3"
+      ],
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "style_grammar",
+      "issue": "Cấu trúc bám sát mệnh đề tương quan Pāli ‘atha kho bhiyyova ye bhikkhū mama sāvakā ... viharanti’ khiến câu Việt hơi treo cụm danh từ (áp dụng chung cho 7.3, 8.3, 9.3, 10.3, 11.3, 12.3): ‘mà còn nhiều hơn thế nữa, những vị ... đệ tử của Ta, ... và an trú...’.",
+      "pali_evidence": "“Na kho, vaccha, ekaṁyeva sataṁ na dve satāni na tīṇi satāni na cattāri satāni na pañca satāni, atha kho bhiyyova ye bhikkhū mama sāvakā āsavānaṁ khayā anāsavaṁ cetovimuttiṁ paññāvimuttiṁ diṭṭheva dhamme sayaṁ abhiññā sacchikatvā upasampajja viharantī”ti.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn theo phương án thứ hai của R1. Tái cấu trúc mệnh đề tương quan bị treo ‘atha kho bhiyyova ye ...’ thành câu chủ–vị mạch lạc ‘mà số những vị ... còn nhiều hơn thế nữa.’ ở cả 6 đoạn mn73:7.3–12.3 (đồng thời bỏ dấu phẩy trước ‘sống tại gia’ ở 9.3–12.3 cho chặt cú pháp), bảo toàn nguyên vẹn nhịp phủ định 100..500.",
+      "before": "“Này Vaccha, không phải chỉ một trăm, không phải hai trăm, không phải ba trăm, không phải bốn trăm, không phải năm trăm, mà còn nhiều hơn thế nữa, những vị Tỷ-kheo đệ tử của Ta, do đoạn tận các lậu hoặc, ngay trong hiện tại tự mình với thắng trí chứng ngộ, chứng đạt và an trú vô lậu tâm giải thoát, tuệ giải thoát.”",
+      "after": "“Này Vaccha, không phải chỉ một trăm, không phải hai trăm, không phải ba trăm, không phải bốn trăm, không phải năm trăm, mà số những vị Tỷ-kheo đệ tử của Ta, do đoạn tận các lậu hoặc, ngay trong hiện tại tự mình với thắng trí chứng ngộ, chứng đạt và an trú vô lậu tâm giải thoát, tuệ giải thoát, còn nhiều hơn thế nữa.”"
+    },
+    {
+      "finding_id": "R1-009",
+      "seg_id": "mn73:10.2",
+      "related_seg_ids": [
+        "mn73:10.3",
+        "mn73:12.2",
+        "mn73:12.3"
+      ],
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "accuracy_nuance",
+      "issue": "Tính từ ‘vigatakathaṅkatho’ (và các biến thể ở 10.3, 12.2, 12.3) dịch là ‘đã trừ khử do dự’; ‘vigata’ mang sắc thái trạng thái (‘đã lìa / đã hết / không còn’), còn ‘trừ khử’ hơi mang nghĩa hành động cưỡng chế mạnh.",
+      "pali_evidence": "Atthi pana bhoto gotamassa ekupāsakopi sāvako gihī odātavasano kāmabhogī sāsanakaro ovādappaṭikaro yo tiṇṇavicikiccho vigatakathaṅkatho vesārajjappatto aparappaccayo satthusāsane viharatī”ti?",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. ‘Vigata’ chỉ trạng thái lìa khỏi/không còn chứ không mang lực cưỡng chế ‘trừ khử’. Chọn ‘đã lìa bỏ do dự’ ở cả 4 đoạn mn73:10.2, 10.3, 12.2, 12.3 để đồng bộ với tiền lệ mn35:24.5, 24.11 và tránh lặp cụm ‘không còn’ ngay trước ‘sống không còn nương vào ai khác’.",
+      "before": "Nhưng thưa Tôn giả Gotama, có một vị nam cư sĩ đệ tử nào của Tôn giả Gotama, sống tại gia, mặc áo trắng, thọ hưởng các dục, thực hành giáo pháp, làm theo lời giáo giới, đã vượt qua nghi hoặc, đã trừ khử do dự, đạt được vô sở úy, sống không còn nương vào ai khác trong giáo pháp của bậc Đạo Sư không?”",
+      "after": "Nhưng thưa Tôn giả Gotama, có dù chỉ một vị nam cư sĩ đệ tử nào của Tôn giả Gotama, sống tại gia, mặc áo trắng, thọ hưởng các dục, thực hành giáo pháp, làm theo lời giáo giới, đã vượt qua nghi hoặc, đã lìa bỏ do dự, đạt được vô sở úy, sống không còn nương vào ai khác trong giáo pháp của bậc Đạo Sư không?”"
+    },
+    {
+      "finding_id": "R1-010",
+      "seg_id": "mn73:19.2",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "accuracy_order_register",
+      "issue": "Cụm ‘pathaviyāpi ummujjanimujjaṁ kareyyaṁ’ dịch là ‘độn thổ rồi trồi lên trong đất như ở trong nước’ — bị đảo thứ tự so với nguyên bản (‘ummujja’ = trồi lên trước, ‘nimujja’ = lặn xuống sau) và từ ‘độn thổ’ hơi mang sắc thái truyện kiếm hiệp/Đạo giáo.",
+      "pali_evidence": "‘anekavihitaṁ iddhividhaṁ paccanubhaveyyaṁ—ekopi hutvā bahudhā assaṁ, bahudhāpi hutvā eko assaṁ; āvibhāvaṁ, tirobhāvaṁ; tirokuṭṭaṁ tiropākāraṁ tiropabbataṁ asajjamāno gaccheyyaṁ, seyyathāpi ākāse; pathaviyāpi ummujjanimujjaṁ kareyyaṁ, seyyathāpi udake; udakepi abhijjamāne gaccheyyaṁ, seyyathāpi pathaviyaṁ; ākāsepi pallaṅkena kameyyaṁ, seyyathāpi pakkhī sakuṇo; imepi candimasūriye evaṁmahiddhike evaṁmahānubhāve pāṇinā parimaseyyaṁ, parimajjeyyaṁ; yāva brahmalokāpi kāyena vasaṁ vatteyyan’ti,",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Đảo lại đúng thứ tự nguyên bản Pāli ‘ummujja’ (trồi lên) trước ‘nimujja’ (lặn xuống) và bỏ từ ‘độn thổ’ mang màu sắc kiếm hiệp/Đạo giáo: ‘trồi lên rồi lặn xuống trong đất như ở trong nước;’, đồng bộ với mn12:6.2 và mn6:14.1.",
+      "before": "‘Ta có thể trải nghiệm nhiều loại thần thông—một hóa ra nhiều, nhiều hóa lại một; hiện ra, ẩn mất; đi xuyên qua vách, qua tường, qua núi không bị chướng ngại như đi giữa hư không; độn thổ rồi trồi lên trong đất như ở trong nước; đi trên mặt nước không bị chìm như đi trên đất liền; ngồi kiết-già đi trên hư không như loài chim có cánh; đưa bàn tay chạm và vuốt ve mặt trăng và mặt trời vốn có đại thần lực, đại oai lực như vậy; dùng thân làm chủ cho đến tận cõi Phạm thiên,’",
+      "after": "‘Ta có thể chứng nghiệm nhiều loại thần thông—một hóa ra nhiều, nhiều hóa lại một; hiện ra, ẩn mất; đi xuyên qua vách, qua tường, qua núi không bị chướng ngại như đi giữa hư không; trồi lên rồi lặn xuống trong đất như ở trong nước; đi trên nước mà nước không bị rẽ ra như đi trên đất liền; ngồi kiết-già đi trên hư không như loài chim có cánh; đưa bàn tay chạm và vuốt ve mặt trăng và mặt trời này vốn có đại thần lực, đại oai lực như vậy; dùng thân làm chủ cho đến tận cõi Phạm thiên,’"
+    },
+    {
+      "finding_id": "R1-011",
+      "seg_id": "mn73:19.2",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "style_register",
+      "issue": "Động từ ‘paccanubhaveyyaṁ’ dịch là ‘trải nghiệm’ hơi mang khẩu khí hiện đại so với giọng kinh trang nghiêm. Ngoài ra đại từ ‘imepi’ (‘mặt trăng và mặt trời này’) bị lược nhẹ chữ ‘này’.",
+      "pali_evidence": "‘anekavihitaṁ iddhividhaṁ paccanubhaveyyaṁ—ekopi hutvā bahudhā assaṁ, bahudhāpi hutvā eko assaṁ; āvibhāvaṁ, tirobhāvaṁ; tirokuṭṭaṁ tiropākāraṁ tiropabbataṁ asajjamāno gaccheyyaṁ, seyyathāpi ākāse; pathaviyāpi ummujjanimujjaṁ kareyyaṁ, seyyathāpi udake; udakepi abhijjamāne gaccheyyaṁ, seyyathāpi pathaviyaṁ; ākāsepi pallaṅkena kameyyaṁ, seyyathāpi pakkhī sakuṇo; imepi candimasūriye evaṁmahiddhike evaṁmahānubhāve pāṇinā parimaseyyaṁ, parimajjeyyaṁ; yāva brahmalokāpi kāyena vasaṁ vatteyyan’ti,",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Đổi ‘trải nghiệm’ (khẩu khí hiện đại) → ‘chứng nghiệm’ cho ‘paccanubhaveyyaṁ’ (khớp dn2:87.2, dn10:2.25.2, dn34:1.7.85, mn6:14.1) và khôi phục đại từ chỉ định ‘ime’ trong ‘imepi candimasūriye’ → ‘mặt trăng và mặt trời này’ (khớp mn6:14.1).",
+      "before": "‘Ta có thể trải nghiệm nhiều loại thần thông—một hóa ra nhiều, nhiều hóa lại một; hiện ra, ẩn mất; đi xuyên qua vách, qua tường, qua núi không bị chướng ngại như đi giữa hư không; độn thổ rồi trồi lên trong đất như ở trong nước; đi trên mặt nước không bị chìm như đi trên đất liền; ngồi kiết-già đi trên hư không như loài chim có cánh; đưa bàn tay chạm và vuốt ve mặt trăng và mặt trời vốn có đại thần lực, đại oai lực như vậy; dùng thân làm chủ cho đến tận cõi Phạm thiên,’",
+      "after": "‘Ta có thể chứng nghiệm nhiều loại thần thông—một hóa ra nhiều, nhiều hóa lại một; hiện ra, ẩn mất; đi xuyên qua vách, qua tường, qua núi không bị chướng ngại như đi giữa hư không; trồi lên rồi lặn xuống trong đất như ở trong nước; đi trên nước mà nước không bị rẽ ra như đi trên đất liền; ngồi kiết-già đi trên hư không như loài chim có cánh; đưa bàn tay chạm và vuốt ve mặt trăng và mặt trời này vốn có đại thần lực, đại oai lực như vậy; dùng thân làm chủ cho đến tận cõi Phạm thiên,’"
+    },
+    {
+      "finding_id": "R1-012",
+      "seg_id": "mn73:20.2",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "grammar_clarity",
+      "issue": "Cụm ‘ubho sadde suṇeyyaṁ—dibbe ca mānuse ca’ dịch là ‘nghe cả hai loại âm thanh—chư Thiên lẫn loài người’ bị thiếu quan hệ từ ‘của’, khiến câu dễ hiểu nhầm chư Thiên và loài người là chính âm thanh.",
+      "pali_evidence": "‘dibbāya sotadhātuyā visuddhāya atikkantamānusikāya ubho sadde suṇeyyaṁ—dibbe ca mānuse ca, ye dūre santike cā’ti, tatra tatreva sakkhibhabbataṁ pāpuṇissasi, sati satiāyatane.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Bổ sung quan hệ từ sở hữu ‘của’ để rõ nghĩa: ‘nghe cả hai loại âm thanh—của chư Thiên lẫn của loài người, dù xa hay gần,’, khớp dn2:89.2 và dn10:2.27.2.",
+      "before": "‘Với thiên nhĩ thanh tịnh siêu nhân, ta có thể nghe cả hai loại âm thanh—chư Thiên lẫn loài người, dù xa hay gần,’ thì ông sẽ đạt khả năng chứng ngộ ngay trong từng trường hợp ấy, khi có đủ điều kiện tương ứng.",
+      "after": "‘Với thiên nhĩ thanh tịnh siêu nhân, ta có thể nghe cả hai loại âm thanh—của chư Thiên lẫn của loài người, dù xa hay gần,’ thì ông sẽ đạt khả năng chứng ngộ ngay trong từng trường hợp ấy, khi có đủ điều kiện tương ứng."
+    },
+    {
+      "finding_id": "R1-013",
+      "seg_id": "mn73:22.2",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "accuracy_order",
+      "issue": "Từ ghép ‘evaṁsukhadukkhappaṭisaṁvedī’ (cả 2 lần trong mn73:22.2) dịch là ‘cảm thọ khổ lạc như thế này’, đảo trật tự ‘sukha-dukkha’ (lạc khổ).",
+      "pali_evidence": "‘anekavihitaṁ pubbenivāsaṁ anussareyyaṁ, seyyathidaṁ—ekampi jātiṁ dvepi jātiyo tissopi jātiyo catassopi jātiyo pañcapi jātiyo dasapi jātiyo vīsampi jātiyo tiṁsampi jātiyo cattālīsampi jātiyo paññāsampi jātiyo jātisatampi jātisahassampi jātisatasahassampi; anekepi saṁvaṭṭakappe anekepi vivaṭṭakappe anekepi saṁvaṭṭavivaṭṭakappe—amutrāsiṁ evaṁnāmo evaṅgotto evaṁvaṇṇo evamāhāro evaṁsukhadukkhappaṭisaṁvedī evamāyupariyanto, so tato cuto amutra udapādiṁ; tatrāpāsiṁ evaṁnāmo evaṅgotto evaṁvaṇṇo evamāhāro evaṁsukhadukkhappaṭisaṁvedī evamāyupariyanto, so tato cuto idhūpapannoti; iti sākāraṁ sauddesaṁ anekavihitaṁ pubbenivāsaṁ anussareyyan’ti,",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Sửa cả 2 lần ‘evaṁsukhadukkhappaṭisaṁvedī’ từ ‘cảm thọ khổ lạc như thế này’ (đảo trật tự) thành ‘cảm thọ lạc khổ như thế này’ cho sát thứ tự gốc ‘sukha-dukkha’, khớp mn4:27.2, mn6:17.1 và mn60.",
+      "before": "‘Ta có thể nhớ lại nhiều đời sống quá khứ, tức là—một đời, hai đời, ba đời, bốn đời, năm đời, mười đời, hai mươi đời, ba mươi đời, bốn mươi đời, năm mươi đời, một trăm đời, một ngàn đời, một trăm ngàn đời; nhiều hoại kiếp, nhiều thành kiếp, nhiều hoại thành kiếp—ở nơi kia ta tên như thế này, dòng họ như thế này, dung sắc như thế này, thức ăn như thế này, cảm thọ khổ lạc như thế này, tuổi thọ kết thúc như thế này; chết từ nơi ấy, ta tái sinh sang nơi nọ; ở nơi ấy ta cũng tên như thế này, dòng họ như thế này, dung sắc như thế này, thức ăn như thế này, cảm thọ khổ lạc như thế này, tuổi thọ kết thúc như thế này; chết từ nơi ấy, ta tái sinh vào đây; như vậy ta có thể nhớ lại nhiều đời sống quá khứ với đầy đủ nét đại cương và chi tiết,’",
+      "after": "‘Ta có thể nhớ lại nhiều đời sống quá khứ, tức là—một đời, hai đời, ba đời, bốn đời, năm đời, mười đời, hai mươi đời, ba mươi đời, bốn mươi đời, năm mươi đời, một trăm đời, một ngàn đời, một trăm ngàn đời; nhiều hoại kiếp, nhiều thành kiếp, nhiều hoại thành kiếp—ở nơi kia ta tên như thế này, dòng họ như thế này, dung sắc như thế này, thức ăn như thế này, cảm thọ lạc khổ như thế này, tuổi thọ đến mức như thế này; chết từ nơi ấy, ta tái sinh sang nơi nọ; ở nơi ấy ta cũng tên như thế này, dòng họ như thế này, dung sắc như thế này, thức ăn như thế này, cảm thọ lạc khổ như thế này, tuổi thọ đến mức như thế này; chết từ nơi ấy, ta tái sinh vào đây; như vậy ta có thể nhớ lại nhiều đời sống quá khứ với đầy đủ nét đại cương và chi tiết,’"
+    },
+    {
+      "finding_id": "R1-014",
+      "seg_id": "mn73:22.2",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "style_naturalness",
+      "issue": "Từ ghép ‘evamāyupariyanto’ (cả 2 lần trong mn73:22.2) dịch là ‘tuổi thọ kết thúc như thế này’ nghe hơi tối nghĩa về mặt ngữ pháp tiếng Việt (từ ‘pariyanta’ chỉ giới hạn/mức độ cuối của tuổi thọ).",
+      "pali_evidence": "‘anekavihitaṁ pubbenivāsaṁ anussareyyaṁ, seyyathidaṁ—ekampi jātiṁ dvepi jātiyo tissopi jātiyo catassopi jātiyo pañcapi jātiyo dasapi jātiyo vīsampi jātiyo tiṁsampi jātiyo cattālīsampi jātiyo paññāsampi jātiyo jātisatampi jātisahassampi jātisatasahassampi; anekepi saṁvaṭṭakappe anekepi vivaṭṭakappe anekepi saṁvaṭṭavivaṭṭakappe—amutrāsiṁ evaṁnāmo evaṅgotto evaṁvaṇṇo evamāhāro evaṁsukhadukkhappaṭisaṁvedī evamāyupariyanto, so tato cuto amutra udapādiṁ; tatrāpāsiṁ evaṁnāmo evaṅgotto evaṁvaṇṇo evamāhāro evaṁsukhadukkhappaṭisaṁvedī evamāyupariyanto, so tato cuto idhūpapannoti; iti sākāraṁ sauddesaṁ anekavihitaṁ pubbenivāsaṁ anussareyyan’ti,",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Sửa cả 2 lần ‘evamāyupariyanto’ từ ‘tuổi thọ kết thúc như thế này’ sang ‘tuổi thọ đến mức như thế này’ (‘pariyanta’ = giới hạn/mức cuối của tuổi thọ), đồng bộ với mn12:17.1, dn2:93.2 và dn10:2.30.2.",
+      "before": "‘Ta có thể nhớ lại nhiều đời sống quá khứ, tức là—một đời, hai đời, ba đời, bốn đời, năm đời, mười đời, hai mươi đời, ba mươi đời, bốn mươi đời, năm mươi đời, một trăm đời, một ngàn đời, một trăm ngàn đời; nhiều hoại kiếp, nhiều thành kiếp, nhiều hoại thành kiếp—ở nơi kia ta tên như thế này, dòng họ như thế này, dung sắc như thế này, thức ăn như thế này, cảm thọ khổ lạc như thế này, tuổi thọ kết thúc như thế này; chết từ nơi ấy, ta tái sinh sang nơi nọ; ở nơi ấy ta cũng tên như thế này, dòng họ như thế này, dung sắc như thế này, thức ăn như thế này, cảm thọ khổ lạc như thế này, tuổi thọ kết thúc như thế này; chết từ nơi ấy, ta tái sinh vào đây; như vậy ta có thể nhớ lại nhiều đời sống quá khứ với đầy đủ nét đại cương và chi tiết,’",
+      "after": "‘Ta có thể nhớ lại nhiều đời sống quá khứ, tức là—một đời, hai đời, ba đời, bốn đời, năm đời, mười đời, hai mươi đời, ba mươi đời, bốn mươi đời, năm mươi đời, một trăm đời, một ngàn đời, một trăm ngàn đời; nhiều hoại kiếp, nhiều thành kiếp, nhiều hoại thành kiếp—ở nơi kia ta tên như thế này, dòng họ như thế này, dung sắc như thế này, thức ăn như thế này, cảm thọ lạc khổ như thế này, tuổi thọ đến mức như thế này; chết từ nơi ấy, ta tái sinh sang nơi nọ; ở nơi ấy ta cũng tên như thế này, dòng họ như thế này, dung sắc như thế này, thức ăn như thế này, cảm thọ lạc khổ như thế này, tuổi thọ đến mức như thế này; chết từ nơi ấy, ta tái sinh vào đây; như vậy ta có thể nhớ lại nhiều đời sống quá khứ với đầy đủ nét đại cương và chi tiết,’"
+    },
+    {
+      "finding_id": "R1-015",
+      "seg_id": "mn73:23.2",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "omission_minor",
+      "issue": "Tiểu từ cảm thán ‘vata bhonto’ trong ‘ime vata bhonto sattā’ (và ‘bhonto’ trong ‘ime vā pana bhonto sattā’) bị lược bỏ, làm mất sắc thái cảm thán khi chứng kiến nghiệp báo bằng thiên nhãn.",
+      "pali_evidence": "‘dibbena cakkhunā visuddhena atikkantamānusakena satte passeyyaṁ cavamāne upapajjamāne hīne paṇīte suvaṇṇe dubbaṇṇe sugate duggate yathākammūpage satte pajāneyyaṁ—ime vata bhonto sattā kāyaduccaritena samannāgatā vacīduccaritena samannāgatā manoduccaritena samannāgatā ariyānaṁ upavādakā micchādiṭṭhikā micchādiṭṭhikammasamādānā, te kāyassa bhedā paraṁ maraṇā apāyaṁ duggatiṁ vinipātaṁ nirayaṁ upapannā; ime vā pana bhonto sattā kāyasucaritena samannāgatā vacīsucaritena samannāgatā manosucaritena samannāgatā ariyānaṁ anupavādakā sammādiṭṭhikā sammādiṭṭhikammasamādānā, te kāyassa bhedā paraṁ maraṇā sugatiṁ saggaṁ lokaṁ upapannāti; iti dibbena cakkhunā visuddhena atikkantamānusakena satte passeyyaṁ cavamāne upapajjamāne hīne paṇīte suvaṇṇe dubbaṇṇe sugate duggate yathākammūpage satte pajāneyyan’ti,",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Khôi phục sắc thái cảm thán ‘vata bhonto’ ở đầu mệnh đề thiên nhãn thành ‘—Ôi, những chúng sinh này ...; còn những chúng sinh kia ...’, tương ứng tiền lệ dn2:95.2 và dn2:96.3, không lặp ‘ôi’ ở vế thứ hai để giữ mạch văn trang nghiêm tự nhiên.",
+      "before": "‘Với thiên nhãn thanh tịnh siêu nhân, ta có thể thấy chúng sinh đang chết và đang tái sinh, kẻ thấp kém kẻ cao sang, người đẹp đẽ kẻ xấu xí, người đi vào thiện thú kẻ đọa vào ác thú, biết rõ chúng sinh đi theo nghiệp của họ—những chúng sinh này thành tựu thân ác hạnh, khẩu ác hạnh, ý ác hạnh, phỉ báng các bậc Thánh, ôm giữ tà kiến, thọ trì các nghiệp theo tà kiến; sau khi thân hoại mạng chung, họ tái sinh vào cõi dữ, ác thú, đọa xứ, địa ngục; còn những chúng sinh kia thành tựu thân thiện hạnh, khẩu thiện hạnh, ý thiện hạnh, không phỉ báng các bậc Thánh, ôm giữ chánh kiến, thọ trì các nghiệp theo chánh kiến; sau khi thân hoại mạng chung, họ tái sinh vào thiện thú, cõi trời; như vậy với thiên nhãn thanh tịnh siêu nhân, ta có thể thấy chúng sinh đang chết và đang tái sinh, kẻ thấp kém kẻ cao sang, người đẹp đẽ kẻ xấu xí, người đi vào thiện thú kẻ đọa vào ác thú, biết rõ chúng sinh đi theo nghiệp của họ,’",
+      "after": "‘Với thiên nhãn thanh tịnh siêu nhân, ta có thể thấy chúng sinh đang chết và đang tái sinh, kẻ thấp kém kẻ cao sang, người đẹp đẽ kẻ xấu xí, người đi vào thiện thú kẻ đọa vào ác thú, biết rõ chúng sinh đi theo nghiệp của họ—Ôi, những chúng sinh này thành tựu thân ác hạnh, khẩu ác hạnh, ý ác hạnh, phỉ báng các bậc Thánh, ôm giữ tà kiến, thọ trì các nghiệp theo tà kiến; sau khi thân hoại mạng chung, họ tái sinh vào cõi dữ, ác thú, đọa xứ, địa ngục; còn những chúng sinh kia thành tựu thân thiện hạnh, khẩu thiện hạnh, ý thiện hạnh, không phỉ báng các bậc Thánh, ôm giữ chánh kiến, thọ trì các nghiệp theo chánh kiến; sau khi thân hoại mạng chung, họ tái sinh vào thiện thú, cõi trời; như vậy với thiên nhãn thanh tịnh siêu nhân, ta có thể thấy chúng sinh đang chết và đang tái sinh, kẻ thấp kém kẻ cao sang, người đẹp đẽ kẻ xấu xí, người đi vào thiện thú kẻ đọa vào ác thú, biết rõ chúng sinh đi theo nghiệp của họ,’"
+    },
+    {
+      "finding_id": "R1-016",
+      "seg_id": "mn73:28.10",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "accuracy_consistency",
+      "issue": "Động từ ‘abhinanduṁ’ (quá khứ của abhinandati = vui mừng đón nhận/tán thán) được dịch là ‘tín thọ’, thêm sắc thái đức tin (saddhā) vốn không có trong từ gốc, và khác với ‘tùy hỷ/hoan hỷ’ ở mn73:25.1 (‘abhinanditvā anumoditvā’).",
+      "pali_evidence": "Attamanā te bhikkhū bhagavato bhāsitaṁ abhinandunti.",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận phê bình ngữ văn về ‘tín thọ’ (thêm sắc thái ‘saddhā’ không có trong ‘abhinanduṁ’ và lệch với ‘hoan hỷ’ ở mn73:25.1). Điều chỉnh nhẹ so với gợi ý của R1 để đồng bộ chính xác với chuẩn giai đoạn 3_07 (mn66:34.6 và mn70:27.10): đổi ‘hoan hỷ, tín thọ lời Thế Tôn thuyết.’ → ‘hài lòng, hoan hỷ đón nhận lời Thế Tôn thuyết.’ (‘attamanā’ = hài lòng; ‘abhinanduṁ’ = hoan hỷ đón nhận).",
+      "before": "Các Tỷ-kheo ấy hoan hỷ, tín thọ lời Thế Tôn thuyết.",
+      "after": "Các Tỷ-kheo ấy hài lòng, hoan hỷ đón nhận lời Thế Tôn thuyết."
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "mn73:0.2, 28.11 (R1-001 — đồng bộ nhan đề & dòng kết ‘Mahāvacchasutta’)",
+      "note": "Nguyên bản Mahāsaṅgīti ghi ‘Mahāvacchasutta’ (nghĩa đen: Đại Kinh Vaccha) ở 0.2 và ‘Mahāvacchasuttaṁ niṭṭhitaṁ tatiyaṁ.’ ở 28.11. Đã thống nhất cả hai đầu thành ‘Đại Kinh Vacchagotta (Mahāvacchasutta)’ theo thông lệ đặt tên ‘Đại Kinh …’ toàn Trung Bộ (mn35–mn44) và nhan đề quen thuộc của bản Việt (đã sửa lỗi Unicode ‘Ð’ U+00D0 và lỗi đánh vần ‘Vaccaghotta’ thành ‘Vacchagotta’), đồng thời bảo toàn chính xác tên Pāli ‘Mahāvacchasutta’ trong ngoặc đơn."
+    },
+    {
+      "seg_id": "mn73:1.2, 5.1, 22.2 (Hiến pháp v1.1.0-LOCKED & chuẩn hóa số học)",
+      "note": "Bảo toàn chuẩn Hiến pháp v1.1.0-LOCKED: ‘thành Vương Xá’ + ‘Trúc Lâm (Veḷuvana)’ (sửa dấu phụ ‘Veluvàna’ → ‘Veḷuvana’ với ‘ḷ’), thống nhất chính tả toàn dân ‘sinh’ (0 ‘sanh’, 0 ‘nhứt’), ‘Tỷ-kheo’/‘Tỷ-kheo-ni’. Tại mn73:22.2 đã kiểm chứng đúng 13 bậc số đời (1, 2, 3, 4, 5, 10, 20, 30, 40, 50, 100, 1.000, 100.000 đời = jātisatasahassampi), loại bỏ hoàn toàn con số thừa ‘hai trăm đời’ của bản cũ, bổ sung ‘thức ăn như thế này’ (evamāhāro) và hiệu đính ‘dung sắc’ (evaṁvaṇṇo)."
+    },
+    {
+      "seg_id": "mn73:2.2, 3.5, 3.7 (R1-003, R1-004, R1-005 — sắc thái động từ & đại từ)",
+      "note": "Sửa ‘vītisāretvā’ từ ‘nói lên’ → ‘trao đổi’ để phản ánh tính tương hỗ của lời chào hỏi (khớp ‘sammodi’ ở 2.1 và hơn 12 bài Trung Bộ đã khóa). Khôi phục tân ngữ ‘điều ấy’ cho ‘taṁ’ trong ‘Taṁ suṇāhi, sādhukaṁ manasi karohi’ (giữ cụm khóa ‘khéo tác ý’). Đổi ‘Bhagavā etadavoca:’ từ TM ‘thuyết giảng như sau:’ → ‘nói như sau:’ để phân biệt gốc √vac với ‘deseti’ (thuyết giảng) ở 3.2–3.4."
+    },
+    {
+      "seg_id": "mn73:6.1 (R1-006 — ẩn dụ gốc cây ta-la & ‘anuppādadhammā’)",
+      "note": "Cụm ẩn dụ giải thoát ‘ucchinnamūlā tālāvatthukatā anabhāvaṅkatā āyatiṁ anuppādadhammā’ được trau chuốt sát từ nguyên và tự nhiên tiếng Việt: ‘tālāvatthukatā’ (tāla + avatthu = chỗ đất còn lại sau khi chặt cây ta-la) đổi từ ‘bị bứng gốc’ → ‘bị chặt cụt gốc’ (đồng bộ ý với mn22:31.2); lược lặp từ ‘bị’ trước ‘hủy diệt hoàn toàn’; đổi ‘không còn pháp tính sinh khởi’ → ‘không còn khả năng sinh khởi’ (đồng bộ mn22_b02, mn36_b02, mn55_b01)."
+    },
+    {
+      "seg_id": "mn73:7.2–12.3 (R1-007, R1-008, R1-009 — tiểu từ ‘-pi’, cú pháp & ‘vigatakathaṅkatho’)",
+      "note": "Khôi phục lực nhấn ‘-pi’ (‘có dù chỉ một vị’) ở cả 6 câu hỏi 7.2–12.2 đối xứng với chuỗi phủ định 100..500 ở 7.3–12.3. Tái cấu trúc câu tương quan Pāli ‘atha kho bhiyyova ye ...’ sang chủ–vị Việt ngữ ‘mà số những vị ... còn nhiều hơn thế nữa.’ ở 6 câu trả lời. Đổi ‘vigatakathaṅkatho/-ā’ từ ‘đã trừ khử do dự’ → ‘đã lìa bỏ do dự’ (4 đoạn 10.2–10.3, 12.2–12.3), đồng bộ mn35:24.5, 24.11. Ghi nhận đặc điểm văn bản Mahāsaṅgīti ở 7.2: ‘Atthi pana te bhoto gotamassa’ có thêm ‘te’ so với 8.2–12.2, được dịch tự nhiên là ‘của Tôn giả Gotama’."
+    },
+    {
+      "seg_id": "mn73:13.1–15.3 (phục hồi 24 đoạn đối xứng & bảo toàn peyyāla)",
+      "note": "Kiểm toán cơ học xác nhận đầy đủ 24 phân đoạn mn73:13.1–13.24 theo đúng cấp số cộng 2→7 thành phần (Tôn giả Gotama, Tỷ-kheo, Tỷ-kheo-ni, nam cư sĩ Phạm hạnh, nam cư sĩ thọ dục, nữ cư sĩ Phạm hạnh, nữ cư sĩ thọ dục), khắc phục hoàn toàn lỗi lược mất vế nam cư sĩ Phạm hạnh ở 13.17 của bản cũ và thống nhất ‘Tỷ-kheo-ni’, ‘Phạm hạnh’. Tại mn73:15.1 giữ đúng phép tỉnh lược ‘…trùng…’ của Mahāsaṅgīti (‘…pe…’), không tự ý bung rộng ngoài nguồn."
+    },
+    {
+      "seg_id": "mn73:19.2–20.2 (R1-002, R1-010, R1-011, R1-012 — thần thông & thiên nhĩ)",
+      "note": "Hiệu đính lỗi nghĩa trọng yếu (M) tại mn73:19.2: ‘udakepi abhijjamāne gaccheyyaṁ’ (a- + √bhid, phân từ bị động cách vị trí bổ nghĩa ‘udake’) nghĩa sát là ‘đi trên nước mà nước không bị rẽ ra’, KHÔNG phải ‘không bị chìm’ (animujjamāna). Chỉnh đúng trật tự và văn phong ‘ummujjanimujjaṁ’ (‘trồi lên rồi lặn xuống’, bỏ ‘độn thổ’), đổi ‘paccanubhaveyyaṁ’ → ‘chứng nghiệm’, khôi phục ‘imepi’ (‘mặt trăng và mặt trời này’), giữ ‘vasaṁ vatteyyaṁ’ → ‘dùng thân làm chủ’, và bổ sung ‘của’ tại mn73:20.2 (‘của chư Thiên lẫn của loài người’) — đồng bộ mn12:6.2, mn6:14.1, dn2:88.5–89.2."
+    },
+    {
+      "seg_id": "mn73:22.2–23.2 (R1-013, R1-014, R1-015 — túc mạng & thiên nhãn)",
+      "note": "Khôi phục đúng trật tự gốc ‘sukha-dukkha’ cho cả 2 lần ‘evaṁsukhadukkhappaṭisaṁvedī’ (‘cảm thọ lạc khổ như thế này’, khớp mn4:27.2, mn6:17.1) và trau chuốt cả 2 lần ‘evamāyupariyanto’ (‘tuổi thọ đến mức như thế này’, khớp mn12:17.1, dn2:93.2). Khôi phục sắc thái cảm thán ‘vata bhonto’ ở đầu mệnh đề nghiệp báo thiên nhãn mn73:23.2 (‘—Ôi, những chúng sinh này ...; còn những chúng sinh kia ...’, khớp dn2:95.2)."
+    },
+    {
+      "seg_id": "mn73:26.2, 28.5–28.10 & kiểm toán cơ học 140/140 đoạn (R1-016)",
+      "note": "Bảo toàn phần phục hồi ‘abbhaññāsi’ (26.2), ‘Pubbeva’ (‘từ trước’, 28.5) và đại từ ‘Ta’ (28.7 khớp 28.5). Tại mn73:28.10 đổi ‘hoan hỷ, tín thọ’ → ‘hài lòng, hoan hỷ đón nhận’ cho ‘attamanā ... abhinanduṁ’, loại bỏ sắc thái ‘saddhā’ không có trong gốc và đồng bộ chuẩn giai đoạn 3_07 (mn66:34.6, mn70:27.10). Hậu kiểm 140/140 đoạn: Gate 2 PASS (0 lỗi cứng, 0 cảnh báo mềm), DQ=28/28 (diff=0, min=0), SQ=10/10 (diff=0, min=0), PR=3/3 (diff=0), nest_err=0, straight=0, square_brackets=0, em_dash VI/Pāli=11/13 (bỏ 1 gạch ngang đầu kinh 1.1 thành ‘:’ và 1 gạch ngang mệnh đề lồng ở 26.1), U+00D0=0, non-NFC=0, ký tự ẩn=0, khoảng trắng kép=0, phương ngữ=0, HTML=0."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "mn73:0.2, 28.11",
+      "minh_chau": "Ðại kinh Vaccaghotta (0.2); (bản cũ lược dòng kết 28.11)",
+      "new_vi": "Đại Kinh Vacchagotta (Mahāvacchasutta) (0.2); Đại Kinh Vacchagotta (Mahāvacchasutta), bài thứ ba, kết thúc. (28.11)",
+      "reason": "Chấp nhận R1-001: đồng bộ hoàn toàn tên kinh và trật tự từ giữa 0.2 và 28.11, giữ chính tả Pāli Mahāvacchasutta."
+    },
+    {
+      "seg_id": "mn73:2.2, 3.5, 3.7, 6.1",
+      "minh_chau": "nói lên lời chào (T1 2.2); ông hãy lắng nghe và khéo tác ý (TM 3.5); thuyết giảng như sau (TM 3.7); bị bứng gốc … pháp tính sinh khởi (T1 6.1)",
+      "new_vi": "trao đổi những lời chào hỏi (2.2); Ông hãy lắng nghe và khéo tác ý điều ấy (3.5); Thế Tôn nói như sau: (3.7); bị chặt cụt gốc, hủy diệt hoàn toàn, không còn khả năng sinh khởi trong tương lai (6.1)",
+      "reason": "Chấp nhận R1-003..006: sát nghĩa ‘vītisāretvā’, ‘taṁ’, ‘etadavoca’, ‘tālāvatthukatā’ và mượt hóa ‘anuppādadhammā’."
+    },
+    {
+      "seg_id": "mn73:7.2–12.3",
+      "minh_chau": "có một vị (T1); mà còn nhiều hơn thế nữa, những vị … (T1); đã trừ khử do dự (T1 10.2–10.3, 12.2–12.3)",
+      "new_vi": "có dù chỉ một vị … (7.2–12.2); mà số những vị … còn nhiều hơn thế nữa. (7.3–12.3); đã lìa bỏ do dự (10.2–10.3, 12.2–12.3)",
+      "reason": "Chấp nhận R1-007..009: nhấn mạnh ‘-pi’, chuẩn cú pháp Việt ngữ giữ nhịp 100..500, đồng bộ ‘vigatakathaṅkatho’ với mn35:24.5, 24.11."
+    },
+    {
+      "seg_id": "mn73:19.2, 20.2",
+      "minh_chau": "độn thổ rồi trồi lên … đi trên mặt nước không bị chìm … trải nghiệm … mặt trăng và mặt trời (T1 19.2); âm thanh—chư Thiên lẫn loài người (T1 20.2)",
+      "new_vi": "chứng nghiệm … trồi lên rồi lặn xuống trong đất như ở trong nước; đi trên nước mà nước không bị rẽ ra như đi trên đất liền; … mặt trăng và mặt trời này (19.2); âm thanh—của chư Thiên lẫn của loài người (20.2)",
+      "reason": "Chấp nhận R1-002 (M) và R1-010..012: sửa đúng nghĩa ‘abhijjamāne’ (a- + √bhid), đúng trật tự ‘ummujja-nimujja’, phục hồi ‘ime’ và quan hệ từ ‘của’."
+    },
+    {
+      "seg_id": "mn73:22.2, 23.2",
+      "minh_chau": "cảm thọ khổ lạc như thế này, tuổi thọ kết thúc như thế này (T1 22.2); những chúng sinh này (T1 23.2)",
+      "new_vi": "cảm thọ lạc khổ như thế này, tuổi thọ đến mức như thế này (22.2); —Ôi, những chúng sinh này (23.2)",
+      "reason": "Chấp nhận R1-013..015: đúng thứ tự ‘sukha-dukkha’, sát nghĩa ‘pariyanta’, khôi phục cảm thán ‘vata bhonto’ (giữ đủ 13 bậc số 1→100.000 đời)."
+    },
+    {
+      "seg_id": "mn73:28.10",
+      "minh_chau": "hoan hỷ, tín thọ lời Thế Tôn thuyết (TM/T1)",
+      "new_vi": "Các Tỷ-kheo ấy hài lòng, hoan hỷ đón nhận lời Thế Tôn thuyết.",
+      "reason": "Điều chỉnh R1-016: loại sắc thái ‘saddhā’ trong ‘tín thọ’, sát ‘attamanā ... abhinanduṁ’ và đồng bộ chuẩn giai đoạn 3_07 (mn66:34.6, mn70:27.10)."
+    }
+  ]
+}

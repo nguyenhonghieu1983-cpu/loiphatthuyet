@@ -1,0 +1,298 @@
+{
+  "batch_id": "an4_b25",
+  "phase": "phase5_06",
+  "sutta_range": "an4.141–an4.155",
+  "sutta_titles": [
+    "an4.141: Kinh Hào Quang (Ābhāsutta)",
+    "an4.142: Kinh Ánh Sáng (Pabhāsutta)",
+    "an4.143: Kinh Ánh Chiếu (Ālokasutta)",
+    "an4.144: Kinh Ánh Rạng (Obhāsasutta)",
+    "an4.145: Kinh Ánh Đèn (Pajjotasutta)",
+    "an4.146: Kinh Thời Gian Thứ Nhất (Paṭhamakālasutta)",
+    "an4.147: Kinh Thời Gian Thứ Hai (Dutiyakālasutta)",
+    "an4.148: Kinh Ác Hạnh (Duccaritasutta)",
+    "an4.149: Kinh Thiện Hạnh (Sucaritasutta)",
+    "an4.150: Kinh Lõi Tinh Túy (Sārasutta)",
+    "an4.151: Kinh Các Căn (Indriyasutta)",
+    "an4.152: Kinh Tín Lực (Saddhābalasutta)",
+    "an4.153: Kinh Tuệ Lực (Paññābalasutta)",
+    "an4.154: Kinh Niệm Lực (Satibalasutta)",
+    "an4.155: Kinh Tư Trạch Lực (Paṭisaṅkhānabalasutta)"
+  ],
+  "segment_count": 134,
+  "final_sha256": "ebb36a128c2c928feb3c3a10a84f121fa904b5b57ac6cdcf84356cb683f926ed",
+  "r1_summary": {
+    "total_findings": 9,
+    "by_severity": {
+      "HIGH": 0,
+      "MEDIUM": 2,
+      "LOW": 3,
+      "INFO": 4
+    },
+    "critical_focus": "0 lỗi HIGH; 2 mục MEDIUM về cách dịch 'kālā' ('bốn thời gian' → 'bốn thời', lược 'có' dư ở an4.147:1.1, R1-01 & R1-02); 3 mục LOW gồm nhan đề 'Kinh Ánh Rạng'/'Kinh Ánh Đèn' (giữ khóa config.py, R1-03 & R1-04) và 'lạch khe' → 'nhánh khe' tại an4.147:2.1 (R1-05); 4 mục INFO xác nhận và rà phong cách (R1-06–R1-09)."
+  },
+  "t2_summary": {
+    "verdict_counts": {
+      "ACCEPTED": 1,
+      "MODIFIED": 2,
+      "REJECTED": 6
+    },
+    "edited_segments_count": 7,
+    "edited_segments": [
+      "an4.146:1.1",
+      "an4.146:1.4",
+      "an4.147:1.1",
+      "an4.147:1.4",
+      "an4.147:2.1",
+      "an4.147:2.2",
+      "an4.150:2.3"
+    ],
+    "philological_notes_count": 9,
+    "quote_balance": {
+      "double": "15/15",
+      "single": "0/0",
+      "nesting_errors": 0,
+      "parens": "1/1",
+      "by_sutta": {
+        "an4.141": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.142": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.143": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.144": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.145": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.146": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.147": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.148": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.149": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.150": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.151": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.152": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.153": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.154": {
+          "double": "1/1",
+          "single": "0/0"
+        },
+        "an4.155": {
+          "double": "1/1",
+          "single": "0/0"
+        }
+      }
+    },
+    "hygiene_clean": true,
+    "em_dash_balance": "15/15",
+    "em_dash_note": "15 dấu gạch ngang dài (—) tương ứng 1–1 với nguyên bản MS tại các đoạn :1.3 (an4.141–an4.155).",
+    "ms_variants_locked": [
+      "Ābhāvagga",
+      "Indriyavagga",
+      "sammasanā",
+      "Tatiyo paṇṇāsako",
+      "Paṭisaṅkhānabalasutta"
+    ]
+  },
+  "known_gate_false_positives": [],
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "seg_id": "an4.146:1.1",
+      "severity": "MEDIUM",
+      "category": "terminology",
+      "verdict": "MODIFIED",
+      "reason": "Tiếp thu trọng tâm sửa 'kālā' từ 'thời gian' sang 'thời' trong thân kinh an4.146:1.1 ('có bốn thời này.'), an4.146:1.4 ('đây là bốn thời.”') và câu kệ Uddāna an4.150:2.3 ('Hai kinh Thời cùng hai kinh Hạnh,', đủ 7 chữ), đồng bộ với 'kālena' = 'đúng thời' tại an4.146:1.3. Giữ nguyên nhan đề khóa cứng an4.146:0.3 = 'Kinh Thời Gian Thứ Nhất' theo pali_translator_pipeline/config.py (dòng 8739) để bảo toàn đồng bộ xuất bản; khuyến nghị tùy chọn cho mốc PUBLISH_AN_4 cân nhắc 'Kinh Thời Thứ Nhất' nếu rà soát config.py toàn cục.",
+      "applied_segs": [
+        "an4.146:1.1",
+        "an4.146:1.4",
+        "an4.150:2.3"
+      ],
+      "final_text": "“Này các Tỷ-kheo, có bốn thời này."
+    },
+    {
+      "id": "R1-02",
+      "seg_id": "an4.147:1.1",
+      "severity": "MEDIUM",
+      "category": "terminology",
+      "verdict": "MODIFIED",
+      "reason": "Tiếp thu toàn bộ hiệu đính thân kinh: đổi 'bốn thời gian' sang 'bốn thời' trên cả 3 đoạn (an4.147:1.1, 1.4, 2.2), lược chữ 'có' dư và chữ 'sẽ' ở an4.147:1.1 (đồng bộ lược 'sẽ' ở 1.4, 2.2 sát thì hiện tại 'pāpenti'), đồng thời chỉnh an4.147:1.4 thành 'bốn thời này,' đúng cú pháp chủ ngữ 'Ime kho, bhikkhave, cattāro kālā ... pāpenti'. Giữ nguyên nhan đề khóa cứng an4.147:0.3 = 'Kinh Thời Gian Thứ Hai' theo config.py (dòng 8740); khuyến nghị tùy chọn cho mốc PUBLISH_AN_4 cân nhắc 'Kinh Thời Thứ Hai' nếu rà soát config.py toàn cục.",
+      "applied_segs": [
+        "an4.147:1.1",
+        "an4.147:1.4",
+        "an4.147:2.2"
+      ],
+      "final_text": "“Này các Tỷ-kheo, bốn thời này, khi được tu tập đúng đắn, được thực hành tiếp nối đúng đắn, tuần tự đưa đến sự đoạn tận các lậu hoặc."
+    },
+    {
+      "id": "R1-03",
+      "seg_id": "an4.144:0.3",
+      "severity": "LOW",
+      "category": "style",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên 'Kinh Ánh Rạng' tại an4.144:0.3 (và 'ánh rạng' ở 1.1–1.5, kệ an4.150:2.2) để khớp khóa cứng pali_translator_pipeline/config.py (dòng 8737), duy trì hệ thống phân biệt 5 từ đồng nghĩa ánh sáng (hào quang / ánh sáng / ánh chiếu / ánh rạng / ánh đèn) và nhịp 2 chữ cân đối của kệ Uddāna.",
+      "applied_segs": [],
+      "final_text": "Kinh Ánh Rạng"
+    },
+    {
+      "id": "R1-04",
+      "seg_id": "an4.145:0.3",
+      "severity": "LOW",
+      "category": "style",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên 'Kinh Ánh Đèn' tại an4.145:0.3 (và 'ánh đèn' ở 1.1–1.5, kệ an4.150:2.2) để khớp khóa cứng pali_translator_pipeline/config.py (dòng 8738), giữ đồng nhất cú pháp với chuỗi kinh ánh sáng liền trước và nhịp 2 chữ của kệ Uddāna (đã sửa lỗi ký tự 'Ð' U+00D0 ở bản cũ thành 'Đ' U+0110).",
+      "applied_segs": [],
+      "final_text": "Kinh Ánh Đèn"
+    },
+    {
+      "id": "R1-05",
+      "seg_id": "an4.147:2.1",
+      "severity": "LOW",
+      "category": "accuracy",
+      "verdict": "ACCEPTED",
+      "reason": "Sửa cả hai lượt 'lạch khe' thành 'nhánh khe' trong cụm 'các hang núi, khe núi và nhánh khe' dịch 'pabbatakandarapadarasākhā', làm sáng nghĩa yếu tố 'sākhā' (nhánh) và bỏ lặp tiếng 'khe' ngay cạnh 'khe núi'. Ghi nhận khác biệt nhẹ có chủ đích so với tiền lệ cũ an3.95:6.1 trong canonical_tm.json ('lạch khe').",
+      "applied_segs": [
+        "an4.147:2.1"
+      ],
+      "final_text": "Ví như, này các Tỷ-kheo, trên đỉnh núi khi trời mưa nặng hạt, nước ấy chảy xuôi theo chỗ trũng, làm đầy các hang núi, khe núi và nhánh khe; các hang núi, khe núi và nhánh khe đầy thì làm đầy các ao nhỏ; các ao nhỏ đầy thì làm đầy các hồ lớn; các hồ lớn đầy thì làm đầy các sông nhỏ; các sông nhỏ đầy thì làm đầy các sông lớn; các sông lớn đầy thì làm đầy biển cả."
+    },
+    {
+      "id": "R1-06",
+      "seg_id": "an4.143:0.3",
+      "severity": "INFO",
+      "category": "terminology",
+      "verdict": "REJECTED",
+      "reason": "Không cần chỉnh sửa: giữ nguyên 'ánh chiếu' cho 'āloka' (an4.143:0.3, 1.1–1.5 và an4.150:2.1) để khớp khóa config.py (dòng 8736) và phân biệt rõ trọn chuỗi 5 kinh ánh sáng (ābhā, pabhā, āloka, obhāsa, pajjota).",
+      "applied_segs": [],
+      "final_text": "Kinh Ánh Chiếu"
+    },
+    {
+      "id": "R1-07",
+      "seg_id": "an4.146:1.3",
+      "severity": "INFO",
+      "category": "verification",
+      "verdict": "REJECTED",
+      "reason": "Không cần chỉnh sửa: xác nhận nguyên bản Mahāsaṅgīti tại an4.146:1.3 và an4.147:1.3 đều đọc 'sammasanā' (không phải dị bản 'samatha'); giữ 'Đúng thời quán chiếu, đúng thời minh sát —' đồng bộ tiền lệ sn12.66:1.7.",
+      "applied_segs": [],
+      "final_text": "Đúng thời nghe Pháp, đúng thời đàm luận Pháp, đúng thời quán chiếu, đúng thời minh sát —"
+    },
+    {
+      "id": "R1-08",
+      "seg_id": "an4.150:2.5",
+      "severity": "INFO",
+      "category": "style",
+      "verdict": "REJECTED",
+      "reason": "Không cần chỉnh sửa an4.150:2.5: giữ nguyên 'Nhóm năm mươi kinh thứ ba (Tatiyo paṇṇāsako) hoàn tất.' khớp nguyên văn canonical_tm.json ('Tatiyo paṇṇāsako samatto.') để đánh dấu rõ ranh giới nhóm 50 kinh thứ ba. Xác nhận 'Tassuddānaṁ' = 'Kệ tóm tắt phẩm này:' không nhầm với thuật ngữ khóa 'udāna'; câu kệ 2.3 đã cập nhật theo R1-01.",
+      "applied_segs": [],
+      "final_text": "Nhóm năm mươi kinh thứ ba (Tatiyo paṇṇāsako) hoàn tất."
+    },
+    {
+      "id": "R1-09",
+      "seg_id": "an4.153:1.3",
+      "severity": "INFO",
+      "category": "verification",
+      "verdict": "REJECTED",
+      "reason": "Không cần chỉnh sửa: bảo lưu trọn vẹn hệ thống thuật ngữ chuẩn xác của 5 kinh Căn/Lực (an4.151–155): đúng 4 căn/4 lực (không thêm 'tuệ căn'/'tuệ lực'), 'vô tội lực' ('anavajjabalaṁ'), 'nhiếp pháp lực' ('saṅgahabalaṁ'), 'tư trạch lực' ('paṭisaṅkhānabalaṁ') và '16. Phẩm Căn'.",
+      "applied_segs": [],
+      "final_text": "Tuệ lực, tấn lực, vô tội lực, nhiếp pháp lực —"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "an4.141:0.2–0.3..an4.155:0.2–0.3",
+      "term": "15. Ābhāvagga / 16. Indriyavagga / khóa tiêu đề config.py",
+      "note": "Bảo toàn 100% tiêu đề phẩm :0.2 ('15. Phẩm Hào Quang' cho an4.141–150; '16. Phẩm Căn' cho an4.151–155) và toàn bộ 15 nhan đề kinh :0.3 khớp config.py (dòng 8734–8749). Hai nhan đề an4.146:0.3 ('Kinh Thời Gian Thứ Nhất') và an4.147:0.3 ('Kinh Thời Gian Thứ Hai') được giữ khóa để đồng bộ xuất bản, kèm khuyến nghị tùy chọn cho mốc PUBLISH_AN_4 cân nhắc 'Kinh Thời Thứ Nhất/Hai' nếu hiệu đính config.py toàn cục (R1-01, R1-02)."
+    },
+    {
+      "seg_id": "an4.141–an4.145",
+      "term": "ābhā / pabhā / āloka / obhāsa / pajjota",
+      "note": "Giữ trọn hệ thống phân biệt 5 từ đồng nghĩa ánh sáng khớp khóa config.py và nhịp 2 chữ của kệ Uddāna: ābhā (hào quang), pabhā (ánh sáng), āloka (ánh chiếu, sửa lỗi 'ánh lửa ngọn lửa' ở HTMC), obhāsa (ánh rạng), pajjota (ánh đèn, sửa ký tự 'Ð' U+00D0 thành 'Đ' U+0110) (R1-03, R1-04, R1-06)."
+    },
+    {
+      "seg_id": "an4.146:1.1, 1.4; an4.147:1.1, 1.4, 2.2",
+      "term": "cattārome kālā / ime cattāro kālā / pāpenti",
+      "note": "Chuẩn hóa số nhiều 'kālā' từ 'thời gian' sang 'thời' đồng bộ với cách sở 'kālena' ('đúng thời') tại 1.3; giữ hô ngữ 'bhikkhave' được khôi phục ở 146:1.1; bỏ chữ 'có' dư ở 147:1.1 và lược 'sẽ' ở 147:1.1, 1.4, 2.2 sát động từ hiện tại 'pāpenti'. Đồng thời chỉnh 147:1.4 từ 'đây là bốn thời' sang 'bốn thời này,' đúng cú pháp chủ ngữ 'Ime kho, bhikkhave, cattāro kālā ... pāpenti' (R1-01, R1-02)."
+    },
+    {
+      "seg_id": "an4.146:1.3; an4.147:1.3",
+      "term": "sammasanā vs. dị bản samatha / vipassanā",
+      "note": "Xác nhận nguyên bản Mahāsaṅgīti đọc rõ 'sammasanā' (từ sammasati = quán chiếu, thẩm sát), khác dị bản PTS/Thái/Tích Lan 'samatha' (HTMC: 'chỉ'; EN Sujato: 'serenity'). Bảo lưu cặp 'quán chiếu' (đồng bộ sn12.66:1.7) và 'minh sát' ('vipassanā') (R1-07)."
+    },
+    {
+      "seg_id": "an4.147:1.4, 2.1",
+      "term": "khôi phục 1.4 / pabbatakandarapadarasākhā",
+      "note": "Bảo toàn việc khôi phục câu kết lặp an4.147:1.4 bị bản EN bỏ trống. Tại an4.147:2.1, sửa cả hai lượt 'lạch khe' thành 'nhánh khe' ('các hang núi, khe núi và nhánh khe') để sáng nghĩa thành tố 'sākhā' và bỏ lặp tiếng 'khe'; ghi nhận khác biệt nhẹ có chủ đích với tiền lệ cũ an3.95:6.1 trong canonical_tm.json (R1-05)."
+    },
+    {
+      "seg_id": "an4.148:1.3; an4.149:1.3",
+      "term": "vacīduccaritāni / apisuṇā vācā / mantabhāsā",
+      "note": "Áp dụng cách dịch trang nghiêm, nhất quán TM cho 4 khẩu ác hạnh ('Nói dối, nói lời chia rẽ, nói lời thô ác, nói lời phù phiếm —'), giữ đối xứng phủ định cho 'apisuṇā vācā' ('nói lời không chia rẽ') và hiệu đính 'mantabhāsā' thành 'nói lời chín chắn' theo chú giải AA ('mantaṁ nāma paññā')."
+    },
+    {
+      "seg_id": "an4.150:1.3, 1.6, 2.0–2.5",
+      "term": "sārā / Tassuddānaṁ / Uddāna 10 kinh / Tatiyo paṇṇāsako",
+      "note": "Giữ 'sārā' = 'lõi tinh túy', 'Tassuddānaṁ' = 'Kệ tóm tắt phẩm này:' (phân biệt với thuật ngữ khóa 'udāna'), và 'an4.150:2.5' ('Nhóm năm mươi kinh thứ ba (Tatiyo paṇṇāsako) hoàn tất.') khớp nguyên văn canonical_tm.json (R1-08). Cập nhật câu kệ an4.150:2.3 thành 'Hai kinh Thời cùng hai kinh Hạnh,' bảo toàn thể thất ngôn (7/7/7/7) và phép đếm đủ 10 kinh Phẩm 15."
+    },
+    {
+      "seg_id": "an4.151–an4.155",
+      "term": "indriyāni / balāni / anavajjabalaṁ / saṅgahabalaṁ / paṭisaṅkhānabalaṁ",
+      "note": "Xác nhận độ chuẩn xác cao của chuỗi 5 kinh Căn/Lực: giữ đúng 4 căn ở an4.151 và 4 lực ở an4.152 (không tự thêm 'tuệ căn'/'tuệ lực'), bảo toàn phủ định 'anavajjabalaṁ' = 'vô tội lực', 'saṅgahabalaṁ' = 'nhiếp pháp lực' (đồng bộ an4.32:0.3) và 'paṭisaṅkhānabalaṁ' = 'tư trạch lực' (khớp config.py) (R1-09)."
+    },
+    {
+      "seg_id": "an4.141–an4.155 (toàn lô)",
+      "term": "Kiểm toán cơ học, dấu câu & chính tả",
+      "note": "Đạt 134/134 khóa khớp tuyệt đối Bilara MS; cân bằng ngoặc kép 15/15, ngoặc đơn cong 0/0, ngoặc tròn 1/1, 0 lỗi lồng ngoặc, 0 ngoặc thẳng; 15/15 dấu gạch ngang dài (—) khớp 1–1 MS; hô ngữ 'bhikkhave' khớp 1–1 'Tỷ-kheo'; sạch 100% 'sanh', 'nhứt', 'Ð', HTML, URL và từ nối AI."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an4.146:1.1, 1.4",
+      "update": "Đổi 'bốn thời gian' → 'bốn thời' trong thân kinh ('có bốn thời này.' / 'đây là bốn thời.”') đồng bộ 'kālena' = 'đúng thời'; giữ khóa nhan đề an4.146:0.3 theo config.py (R1-01 MODIFIED)."
+    },
+    {
+      "seg_id": "an4.147:1.1, 1.4, 2.2",
+      "update": "Đổi 'bốn thời gian' → 'bốn thời', bỏ chữ 'có' dư ở 1.1, lược 'sẽ' ở cả 3 đoạn sát 'pāpenti', và chỉnh 1.4 thành 'bốn thời này,' khớp 'Ime kho ... cattāro kālā'; giữ khóa nhan đề an4.147:0.3 theo config.py (R1-02 MODIFIED)."
+    },
+    {
+      "seg_id": "an4.147:2.1",
+      "update": "Sửa cả 2 lượt 'lạch khe' → 'nhánh khe' ('các hang núi, khe núi và nhánh khe') sát nghĩa 'sākhā' và khử lặp tiếng 'khe' (R1-05 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.150:2.3",
+      "update": "Sửa câu kệ Uddāna 'Hai Thời Gian cùng hai kinh Hạnh,' → 'Hai kinh Thời cùng hai kinh Hạnh,' giữ đủ 7 chữ và đồng bộ thân kinh an4.146–147 (R1-01 MODIFIED)."
+    }
+  ]
+}

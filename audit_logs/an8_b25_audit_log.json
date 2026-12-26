@@ -1,0 +1,240 @@
+{
+  "batch_id": "an8_b25",
+  "phase": "phase5_17",
+  "role": "T2_ADJUDICATOR_CLEAN_CONTEXT",
+  "uids": [
+    "an8.71",
+    "an8.72",
+    "an8.73",
+    "an8.74"
+  ],
+  "sutta_range": "AN 8.71–8.74",
+  "label": "AN 8.71–8.74 Phẩm 8 (Yamakavagga, phần 1/3) (167 đoạn)",
+  "segment_count": 167,
+  "t1_sha256": "2023717c68147a5bd33235f9085f15885f4b9c71d7cb14aa55f52928ee5cd8ce",
+  "final_sha256": "e3ea0d8df2bf564f773f8e0c059377ea2922763735dba4b18523f3cdb551815c",
+  "gate1_note": "Gate 1 PASS (hard_errors=0, warnings=0, t1_sha256=2023717c68147a5bd33235f9085f15885f4b9c71d7cb14aa55f52928ee5cd8ce).",
+  "gate1_warnings_adjudicated": [],
+  "r1_total_findings": 9,
+  "decision_counts": {
+    "ACCEPTED": 4,
+    "MODIFIED": 0,
+    "REJECTED": 5
+  },
+  "edited_segments_count": 10,
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "key": "an8.73:1.1",
+      "severity": "MEDIUM",
+      "category": "proper_noun_orthography",
+      "decision": "REJECTED",
+      "rationale": "Đã đối chiếu trực tiếp với audit_gate.py (dòng 2939, khóa 'ñātik': chặn cứng r'\\bNātika\\b' là lỗi DIACRITIC_CORRUPT và khóa chuẩn 'Ñātika'), tm_matches.json (khớp nguyên văn 'Một thời, Thế Tôn trú tại Ñātika, trong ngôi nhà bằng gạch.') và toàn bộ kho Tương Ưng Bộ & Tăng Chi Bộ đã khóa sổ (sn12.45, sn14.13, sn35.113, sn44.11, sn55.8, sn55.10, an6.19, an6.20, an6.59 đều thống nhất 'Ñātika'). Về ngữ văn, 'Ñātika' (từ nguyên ñāti / Skt. Jñātika) là chính tả chuẩn học thuật quốc tế (PTS, DPPN, Sujato EN), còn 'nātike' trong Mahāsaṅgīti là biến thể âm răng 'n' được bảo toàn nguyên vẹn ở dòng Pāli song ngữ 1–1; do đó giữ nguyên 'Ñātika' và ghi rõ dị bản trong philological_notes.",
+      "applied_change": "Không sửa văn bản (giữ chuẩn toàn kho 'Ñātika')."
+    },
+    {
+      "id": "R1-02",
+      "key": "an8.74:1.1",
+      "severity": "MEDIUM",
+      "category": "proper_noun_orthography",
+      "decision": "REJECTED",
+      "rationale": "Cùng căn cứ như R1-01: giữ nguyên 'Ñātika' để tuân thủ khóa cứng 'ñātik' trong audit_gate.py, đồng bộ 100% với an8.73:1.1, tm_matches.json và bản song song AN 6.19–20; dòng Pāli song ngữ 1–1 bên dưới bảo toàn nguyên dạng Mahāsaṅgīti 'nātike'.",
+      "applied_change": "Không sửa văn bản (giữ chuẩn toàn kho 'Ñātika')."
+    },
+    {
+      "id": "R1-03",
+      "key": "an8.72:3.1",
+      "severity": "MEDIUM",
+      "category": "peyyala_syntax",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn phân tích cú pháp SOV → SVO của R1: trong Pāli 'āsavānañca khayā …pe… sacchikatvā upasampajja viharati;', tân ngữ trực tiếp bị gom vào phần tỉnh lược trước chuỗi động từ, nên khi dịch sang tiếng Việt mà chỉ giữ '…v.v… chứng ngộ, chứng đạt và an trú;' thì cụm ngoại động từ cuối câu bị cụt tân ngữ. Khôi phục tân ngữ hậu vị 'tâm giải thoát vô lậu, tuệ giải thoát vô lậu' (khớp nguyên văn an8.72:2.6 và 2.9) đồng thời giữ nguyên dấu tỉnh lược '…v.v…' ở đúng vị trí '…pe…'.",
+      "applied_change": "an8.72:3.1: 'và do đoạn tận các lậu hoặc …v.v… chứng ngộ, chứng đạt và an trú;' → 'và do đoạn tận các lậu hoặc …v.v… chứng ngộ, chứng đạt và an trú tâm giải thoát vô lậu, tuệ giải thoát vô lậu;'."
+    },
+    {
+      "id": "R1-04",
+      "key": "an8.71:3.4",
+      "severity": "LOW",
+      "category": "syntax_clarity",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận góp ý làm rõ phạm vi phủ định của 'no ca ... nikāmalābhī hoti akicchalābhī akasiralābhī': đổi 'nhưng không chứng đắc theo ý muốn, không khó khăn, không chật vật...' thành 'nhưng không phải là người chứng đắc theo ý muốn, không khó khăn, không chật vật...', vừa phản ánh sát danh từ tác thể '-lābhī hoti' (song hành với an8.71:3.1 'nhưng không phải là vị thuyết pháp'), vừa xóa hoàn toàn khả năng đọc nhầm phạm vi của ba chữ 'không' liền kề mà vẫn bảo toàn nguyên vẹn công thức khóa AN 5–AN 8 phía sau.",
+      "applied_change": "an8.71:3.4: 'nhưng không chứng đắc theo ý muốn' → 'nhưng không phải là người chứng đắc theo ý muốn'."
+    },
+    {
+      "id": "R1-05",
+      "key": "an8.73:10.4, an8.73:10.8, an8.73:10.12, an8.73:11.3",
+      "severity": "LOW",
+      "category": "particle_cohesion",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận khôi phục liên từ 'Và' tương ứng tiểu từ 'ca' trong 'Yo cāyaṁ' tại cả 4 phân đoạn an8.73:10.4, 10.8, 10.12 và 11.3. Trong bản T1, việc chỉ dịch 'và' ở 10.6 và 10.10 (sau dấu chấm phẩy) mà lược ở 4 vị trí còn lại là hệ quả kế thừa cơ học từ bản AN 6.19; khôi phục 'Và' giúp đồng nhất toàn bộ 6 mệnh đề 'yo cāyaṁ' trong bài kinh và giữ mạch nối chặt chẽ của chủ ngữ kép dẫn về kết ngữ 'ime vuccanti' ('những vị ấy được gọi là') ở 10.14 và 11.5.",
+      "applied_change": "an8.73:10.4, 10.8, 10.12, 11.3: 'Này các Tỷ-kheo, vị Tỷ-kheo nào tu tập niệm chết như sau:' → 'Và này các Tỷ-kheo, vị Tỷ-kheo nào tu tập niệm chết như sau:'."
+    },
+    {
+      "id": "R1-06",
+      "key": "an8.74:3.2, an8.74:5.2, an8.74:7.2, an8.74:9.2",
+      "severity": "LOW",
+      "category": "punctuation_consistency",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận đưa dấu phẩy phân cách vế điều kiện 'nếu ...: ‘...’, thì ...' ra ngoài dấu ngoặc đơn đóng ở cả 4 phân đoạn (an8.74:3.2, 5.2, 7.2, 9.2), khớp đúng dấu câu Pāli nguyên bản ('...antarāyāyā’ti, tena...'), chuẩn chính tả dấu câu tiếng Việt và nhất quán với chính bản T1 ở an8.73:10.5, 10.9 ('...’;') và 10.13, 11.4 ('...’—').",
+      "applied_change": "an8.74:3.2, 5.2, 7.2, 9.2: ',’ thì' → '’, thì'."
+    },
+    {
+      "id": "R1-07",
+      "key": "an8.71:3.4",
+      "severity": "INFO",
+      "category": "philological_nuance",
+      "decision": "REJECTED",
+      "rationale": "Đã đối chiếu toàn bộ kho AN đã khóa sổ: cụm 'bốn tầng thiền thuộc tăng thượng tâm, đem lại an lạc trú ngay trong hiện tại' đã được chuẩn hóa đồng bộ xuyên suốt AN 5 (an5.87, an5.104, an5.106, an5.109, an5.110, an5.166, an5.232–234) và chính AN 8 (an8.57:1.7, an8.58:1.9). Giữ nguyên để bảo toàn tính nhất quán liên kinh trong cùng tập Tăng Chi Bộ 8, đồng thời ghi chú sắc thái đồng vị ngữ của 'diṭṭhadhammasukhavihārānaṁ' trong philological_notes.",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "R1-08",
+      "key": "an8.74:2.6",
+      "severity": "INFO",
+      "category": "style_idiom",
+      "decision": "REJECTED",
+      "rationale": "Cặp đối ứng 'loài người ... phi nhân' (manussā ... amanussā) là cách diễn đạt Phật học chuẩn mực đã dùng thống nhất trong Tăng Chi Bộ (ví dụ an8.1:2.3 'được loài người thương mến, được phi nhân thương mến', an3.60:10.1 'của loài người, hoặc phi nhân, hoặc chư Thiên'), chỉ rõ hai loài hữu tình đối lập nhau; tương tự, 'thức ăn ta đã ăn có thể gây hại cho ta' (bhattaṁ vā me bhuttaṁ byāpajjeyya) khớp nguyên văn bản song song đã khóa sổ an6.20:2.5, 5.5. Giữ nguyên văn bản.",
+      "applied_change": "Không sửa văn bản."
+    },
+    {
+      "id": "R1-09",
+      "key": "an8.74:2.9",
+      "severity": "INFO",
+      "category": "terminology_precision",
+      "decision": "REJECTED",
+      "rationale": "Cụm 'những pháp ác bất thiện ... chưa được đoạn tận' / 'để đoạn tận chính những pháp ác bất thiện ấy' (appahīnā / pahānāya) đã khớp 100% với bản song song AN 6.20 đã khóa sổ và tm_matches.json (an8.74:4.2, 8.2 khớp tuyệt đối TM). Việc giữ nguyên 'đoạn tận' bảo toàn sự thống nhất toàn bộ cặp kinh Niệm Chết AN 6.20 – AN 8.74; sắc thái từ nguyên phân biệt căn √hā (pahāna/appahīna) với căn √khi (khaya) được ghi nhận đầy đủ trong philological_notes.",
+      "applied_change": "Không sửa văn bản."
+    }
+  ],
+  "edits_applied": [
+    {
+      "seg_id": "an8.71:3.4",
+      "finding_ids": [
+        "R1-04"
+      ],
+      "before": "tự tin thuyết pháp cho hội chúng, nhưng không chứng đắc theo ý muốn, không khó khăn, không chật vật bốn tầng thiền thuộc tăng thượng tâm, đem lại an lạc trú ngay trong hiện tại …v.v…",
+      "after": "tự tin thuyết pháp cho hội chúng, nhưng không phải là người chứng đắc theo ý muốn, không khó khăn, không chật vật bốn tầng thiền thuộc tăng thượng tâm, đem lại an lạc trú ngay trong hiện tại …v.v…",
+      "reason": "Làm rõ phạm vi phủ định của 'no ca ... nikāmalābhī hoti', xóa nhập nhằng giữa 'không' đầu vế với 'không khó khăn, không chật vật' phía sau."
+    },
+    {
+      "seg_id": "an8.72:3.1",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "Và này các Tỷ-kheo, khi nào vị Tỷ-kheo có lòng tin, có giới, nghe nhiều, là vị thuyết pháp, thường lui tới hội chúng, tự tin thuyết pháp cho hội chúng, với thân xúc chạm và an trú những pháp giải thoát tịch tịnh, vượt khỏi các sắc, thuộc vô sắc ấy, và do đoạn tận các lậu hoặc …v.v… chứng ngộ, chứng đạt và an trú;",
+      "after": "Và này các Tỷ-kheo, khi nào vị Tỷ-kheo có lòng tin, có giới, nghe nhiều, là vị thuyết pháp, thường lui tới hội chúng, tự tin thuyết pháp cho hội chúng, với thân xúc chạm và an trú những pháp giải thoát tịch tịnh, vượt khỏi các sắc, thuộc vô sắc ấy, và do đoạn tận các lậu hoặc …v.v… chứng ngộ, chứng đạt và an trú tâm giải thoát vô lậu, tuệ giải thoát vô lậu;",
+      "reason": "Khôi phục tân ngữ trực tiếp hậu vị cho chuỗi ngoại động từ 'chứng ngộ, chứng đạt và an trú' theo trật tự SVO tiếng Việt, đồng thời giữ nguyên dấu tỉnh lược '…v.v…'."
+    },
+    {
+      "seg_id": "an8.73:10.4",
+      "finding_ids": [
+        "R1-05"
+      ],
+      "before": "Này các Tỷ-kheo, vị Tỷ-kheo nào tu tập niệm chết như sau:",
+      "after": "Và này các Tỷ-kheo, vị Tỷ-kheo nào tu tập niệm chết như sau:",
+      "reason": "Khôi phục liên từ 'Và' cho tiểu từ 'ca' trong 'Yo cāyaṁ', nối mạch chủ ngữ kép dẫn về kết ngữ 'ime vuccanti' ở 10.14."
+    },
+    {
+      "seg_id": "an8.73:10.8",
+      "finding_ids": [
+        "R1-05"
+      ],
+      "before": "Này các Tỷ-kheo, vị Tỷ-kheo nào tu tập niệm chết như sau:",
+      "after": "Và này các Tỷ-kheo, vị Tỷ-kheo nào tu tập niệm chết như sau:",
+      "reason": "Khôi phục liên từ 'Và' cho tiểu từ 'ca' trong 'Yo cāyaṁ', đồng bộ với an8.73:10.4, 10.6, 10.10, 10.12."
+    },
+    {
+      "seg_id": "an8.73:10.12",
+      "finding_ids": [
+        "R1-05"
+      ],
+      "before": "Này các Tỷ-kheo, vị Tỷ-kheo nào tu tập niệm chết như sau:",
+      "after": "Và này các Tỷ-kheo, vị Tỷ-kheo nào tu tập niệm chết như sau:",
+      "reason": "Khôi phục liên từ 'Và' cho tiểu từ 'ca' trong 'Yo cāyaṁ', đồng bộ với các mệnh đề quan hệ liền kề."
+    },
+    {
+      "seg_id": "an8.73:11.3",
+      "finding_ids": [
+        "R1-05"
+      ],
+      "before": "Này các Tỷ-kheo, vị Tỷ-kheo nào tu tập niệm chết như sau:",
+      "after": "Và này các Tỷ-kheo, vị Tỷ-kheo nào tu tập niệm chết như sau:",
+      "reason": "Khôi phục liên từ 'Và' cho tiểu từ 'ca' trong 'Yo cāyaṁ', nối mệnh đề vị Tỷ-kheo thứ 8 với vị thứ 7 dẫn về 'ime vuccanti' ở 11.5."
+    },
+    {
+      "seg_id": "an8.74:3.2",
+      "finding_ids": [
+        "R1-06"
+      ],
+      "before": "‘Ta còn những pháp ác bất thiện chưa được đoạn tận, có thể gây chướng ngại cho ta khi ta mệnh chung trong đêm nay,’ thì này các Tỷ-kheo, để đoạn tận chính những pháp ác bất thiện ấy, vị Tỷ-kheo ấy phải phát khởi ý muốn, nỗ lực, sự hăng hái, sự dốc sức, sự không thối chuyển, niệm và tỉnh giác đặc biệt mãnh liệt.",
+      "after": "‘Ta còn những pháp ác bất thiện chưa được đoạn tận, có thể gây chướng ngại cho ta khi ta mệnh chung trong đêm nay’, thì này các Tỷ-kheo, để đoạn tận chính những pháp ác bất thiện ấy, vị Tỷ-kheo ấy phải phát khởi ý muốn, nỗ lực, sự hăng hái, sự dốc sức, sự không thối chuyển, niệm và tỉnh giác đặc biệt mãnh liệt.",
+      "reason": "Đưa dấu phẩy ngăn cách vế điều kiện ra ngoài dấu ngoặc đơn đóng, khớp Pāli '’ti,' và chuẩn dấu câu tiếng Việt."
+    },
+    {
+      "seg_id": "an8.74:5.2",
+      "finding_ids": [
+        "R1-06"
+      ],
+      "before": "‘Ta không có những pháp ác bất thiện nào chưa được đoạn tận, có thể gây chướng ngại cho ta khi ta mệnh chung trong đêm nay,’ thì này các Tỷ-kheo, vị Tỷ-kheo ấy nên sống với chính niềm hỷ và hân hoan ấy, ngày đêm tu học trong các thiện pháp.",
+      "after": "‘Ta không có những pháp ác bất thiện nào chưa được đoạn tận, có thể gây chướng ngại cho ta khi ta mệnh chung trong đêm nay’, thì này các Tỷ-kheo, vị Tỷ-kheo ấy nên sống với chính niềm hỷ và hân hoan ấy, ngày đêm tu học trong các thiện pháp.",
+      "reason": "Đưa dấu phẩy ra ngoài dấu ngoặc đơn đóng, đồng bộ với an8.74:3.2, 7.2, 9.2."
+    },
+    {
+      "seg_id": "an8.74:7.2",
+      "finding_ids": [
+        "R1-06"
+      ],
+      "before": "‘Ta còn những pháp ác bất thiện chưa được đoạn tận, có thể gây chướng ngại cho ta khi ta mệnh chung trong ngày hôm nay,’ thì này các Tỷ-kheo, để đoạn tận chính những pháp ác bất thiện ấy, vị Tỷ-kheo ấy phải phát khởi ý muốn, nỗ lực, sự hăng hái, sự dốc sức, sự không thối chuyển, niệm và tỉnh giác đặc biệt mãnh liệt.",
+      "after": "‘Ta còn những pháp ác bất thiện chưa được đoạn tận, có thể gây chướng ngại cho ta khi ta mệnh chung trong ngày hôm nay’, thì này các Tỷ-kheo, để đoạn tận chính những pháp ác bất thiện ấy, vị Tỷ-kheo ấy phải phát khởi ý muốn, nỗ lực, sự hăng hái, sự dốc sức, sự không thối chuyển, niệm và tỉnh giác đặc biệt mãnh liệt.",
+      "reason": "Đưa dấu phẩy ra ngoài dấu ngoặc đơn đóng, khớp Pāli '’ti,' cho chu kỳ ban ngày."
+    },
+    {
+      "seg_id": "an8.74:9.2",
+      "finding_ids": [
+        "R1-06"
+      ],
+      "before": "‘Ta không có những pháp ác bất thiện nào chưa được đoạn tận, có thể gây chướng ngại cho ta khi ta mệnh chung trong ngày hôm nay,’ thì này các Tỷ-kheo, vị Tỷ-kheo ấy nên sống với chính niềm hỷ và hân hoan ấy, ngày đêm tu học trong các thiện pháp.",
+      "after": "‘Ta không có những pháp ác bất thiện nào chưa được đoạn tận, có thể gây chướng ngại cho ta khi ta mệnh chung trong ngày hôm nay’, thì này các Tỷ-kheo, vị Tỷ-kheo ấy nên sống với chính niềm hỷ và hân hoan ấy, ngày đêm tu học trong các thiện pháp.",
+      "reason": "Đưa dấu phẩy ra ngoài dấu ngoặc đơn đóng, hoàn tất đồng bộ cả 4 vị trí trong an8.74."
+    }
+  ],
+  "philological_notes": [
+    "Khóa cấu trúc Bilara 1–1 & tiêu đề Phẩm 8 (an8.71–8.74:0.1–0.3, 4.4/3.4/12.4/9.4): Bảo toàn đủ 167/167 khóa khớp 1–1 nguyên bản Mahāsaṅgīti (an8.71: 28 đoạn; an8.72: 24 đoạn; an8.73: 80 đoạn; an8.74: 35 đoạn), giữ chặt khóa cứng config.py (:0.1 = ‘Tăng Chi Bộ 8’, :0.2 = ‘8. Phẩm Song Đôi’, an8.71:0.3 = ‘Kinh Tín Thứ Nhất’, an8.72:0.3 = ‘Kinh Tín Thứ Hai’, an8.73:0.3 = ‘Kinh Niệm Chết Thứ Nhất’, an8.74:0.3 = ‘Kinh Niệm Chết Thứ Hai’), sửa ký tự Iceland Ð (U+00D0) thành Đ (U+0110) và khôi phục trọn vẹn 4 dòng kết kinh (Paṭhamaṁ..Catutthaṁ).",
+    "Ngữ pháp công cụ cách tác thể ‘Tena taṁ aṅgaṁ paripūretabbaṁ’ & danh từ ‘samantapāsādika’ (an8.71–8.72): Đại từ ‘tena’ là công cụ cách chỉ tác thể của phân từ tương lai thụ động ‘paripūretabbaṁ’ (‘Người ấy cần phải làm đầy đủ chi phần ấy:’), đính chính cách dịch liên từ ‘Do vậy’ ở bản tham khảo HTMC; đồng thời dịch rõ sắc thái chủ động ‘samantapāsādiko’ = ‘đem lại niềm tịnh tín về mọi mặt’ và thống nhất ‘aṭṭhahi dhammehi’ = ‘tám pháp này’ trên cả hai kinh Tín.",
+    "Công thức bốn tầng thiền ‘nikāmalābhī hoti akicchalābhī akasiralābhī’ & ‘diṭṭhadhammasukhavihārānaṁ’ (an8.71:3.4–4.1; R1-04, R1-07): Khôi phục nghĩa chính xác của ‘nikāmalābhī’ (‘chứng đắc theo ý muốn’) và phạm vi phủ định ‘no ca … hoti’ bằng cụm ‘nhưng không phải là người chứng đắc theo ý muốn, không khó khăn, không chật vật…’ ở 3.4 (sửa sai lệch nghiêm trọng ‘chứng được có khó khăn, có mệt nhọc, có phí sức’ ở HTMC); đồng thời giữ nguyên cụm khóa AN 5–AN 8 ‘đem lại an lạc trú ngay trong hiện tại’ (ghi nhận sắc thái đồng vị ngữ gốc của ‘diṭṭhadhammasukhavihāra’ là chính bốn tầng thiền là sự an trú lạc ngay trong hiện tại) và bảo toàn trọn vẹn 8 chi phần theo MS ở 3.8 và 4.1.",
+    "Cú pháp peyyāla SOV → SVO & giải thoát vô sắc (an8.72:2.5–3.1; R1-03): Thống nhất ‘kāyena phusitvā viharati’ = ‘với thân xúc chạm và an trú’ (khớp AN 4.87–90, MN 69), khôi phục trọn vẹn mệnh đề diệt tận lậu hoặc ở 2.9 theo MS và hiệu đính an8.72:3.1 bằng cách bổ sung tân ngữ hậu vị ‘tâm giải thoát vô lậu, tuệ giải thoát vô lậu’ sau chuỗi ngoại động từ ‘chứng ngộ, chứng đạt và an trú’ trong khi vẫn bảo toàn dấu tỉnh lược ‘…v.v…’ đúng vị trí ‘…pe…’ của nguyên bản.",
+    "Chính tả địa danh ‘Ñātika’ vs dị bản MS ‘nātike’ & nhà gạch ‘giñjakāvasathe’ (an8.73:1.1, an8.74:1.1; R1-01, R1-02): Giữ chuẩn toàn kho ‘Ñātika’ theo khóa cứng ‘ñātik’ trong audit_gate.py, tm_matches.json và toàn bộ kho SN & AN 6 (an6.19, an6.20, an6.59), phản ánh đúng từ nguyên *Ñātika* (< *ñāti*, Skt. *Jñātika*) trong văn học Pāli (PTS/DPPN/Sujato EN); ghi nhận chính tả âm răng ‘nātike’ là dị bản Mahāsaṅgīti (vẫn giữ nguyên văn ở dòng Pāli 1–1), còn ‘giñjakāvasathe’ dịch nghĩa gọn sạch ‘trong ngôi nhà bằng gạch’ không mở ngoặc Pāli thừa.",
+    "Câu hỏi nghi vấn ‘Bhāvetha no tumhe’, nguyện cầu cách ‘assa’ & khôi phục trọn vẹn cấu trúc 8 vị Tỷ-kheo (an8.73:1.7, 2.5–11.5; R1-05): Khôi phục tiểu từ nghi vấn ‘no’ (= nu) ở 1.7 (‘các ông có tu tập niệm chết không?’ thay vì câu mệnh lệnh ở HTMC) và thì nguyện cầu cách ‘bahu vata me kataṁ assa’ (‘thật sự ta sẽ làm được nhiều điều.’ nằm trọn trong ngoặc suy nghĩ); khôi phục đủ 8 vị Tỷ-kheo (gồm 2 bậc bổ sung của AN 8 so với AN 6.19 là ‘nửa ngày’ và ‘nửa bữa khất thực’), phục hồi đoạn kết phê bình 6 vị đầu ở 10.14 và vị thứ 7 ở 11.1–11.2 bị khuyết/lặp nặng trong HTMC [TTC 11]; đồng thời khôi phục liên từ ‘Và’ cho ‘Yo cāyaṁ’ ở 10.4, 10.8, 10.12 và 11.3 để nối mạch chủ ngữ kép về ‘ime vuccanti’.",
+    "Cân bằng ngoặc kép khuyết đầu trong MS & mở rộng 2 nhân duyên đặc thù AN 8.74 (an8.74:1.3, 2.6, 6.5; R1-08): Do phân đoạn 1.2 mang ký hiệu tỉnh lược ‘…pe…’, nguyên bản MS khuyết dấu mở ngoặc kép đầu 1.3 trong khi vẫn đóng ngoặc kép ở 9.3; bản Việt bổ sung ‘“’ đầu 1.3 cho cân bằng tuyệt đối (dq=31/31, sq=32/32, diff=0/0 toàn lô). Bảo toàn đầy đủ hai nhân duyên tăng thêm đặc trưng của AN 8.74 so với AN 6.20 là ‘manussā vā maṁ upakkameyyuṁ, amanussā vā maṁ upakkameyyuṁ’ → ‘loài người có thể tấn công ta, hay phi nhân có thể tấn công ta’ (cặp đối ứng ‘loài người … phi nhân’ nhất quán với an8.1:2.3 và an3.60) cùng ‘bhattaṁ vā me bhuttaṁ byāpajjeyya’ đồng bộ AN 6.20.",
+    "Câu hỏi tự vấn ‘atthi nu kho me’, vị trí dấu phẩy ngoài ngoặc đơn đóng & sắc thái ‘pahāna’ vs ‘khaya’ (an8.74:2.9–9.2; R1-06, R1-09): Khôi phục câu hỏi tự vấn ở 2.9 và 6.8 (thay cho câu điều kiện ở HTMC), giữ đúng ‘sati’ = ‘niệm’ (không thêm ‘chánh’) và chuẩn chính tả ‘bọ cạp / rết / Tỷ-kheo’. Đưa dấu phẩy phân cách mệnh đề điều kiện ra ngoài ngoặc đơn đóng (‘’, thì’) tại 3.2, 5.2, 7.2, 9.2 đúng theo ‘ti,’ của nguyên bản Pāli. Giữ nguyên ‘đoạn tận’ cho ‘appahīnā/pahānāya’ để bảo toàn đối xứng 100% với AN 6.20 và TM, đồng thời ghi chú sắc thái từ nguyên: ‘pahāna/appahīna’ xuất phát từ căn √hā (từ bỏ, đoạn trừ), khác với ‘khaya’ từ căn √khi (diệt tận, đoạn tận) dùng cho ‘āsavānaṁ khayā’ trong an8.71–73."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an8.71:3.4",
+      "update": "Cập nhật theo R1-04: chỉnh ‘nhưng không chứng đắc theo ý muốn’ → ‘nhưng không phải là người chứng đắc theo ý muốn’ để làm rõ phạm vi phủ định của ‘no ca … nikāmalābhī hoti’ trong khi giữ nguyên công thức khóa AN 5–AN 8 ‘bốn tầng thiền thuộc tăng thượng tâm, đem lại an lạc trú ngay trong hiện tại’ (R1-07 bác bỏ)."
+    },
+    {
+      "seg_id": "an8.72:3.1",
+      "update": "Cập nhật theo R1-03: khôi phục tân ngữ trực tiếp hậu vị ‘tâm giải thoát vô lậu, tuệ giải thoát vô lậu’ sau ‘…v.v… chứng ngộ, chứng đạt và an trú’ để trọn cú pháp SVO tiếng Việt."
+    },
+    {
+      "seg_id": "an8.73:1.1, an8.74:1.1",
+      "update": "Xác nhận sau đối chiếu audit_gate.py (dòng 2939, khóa ‘ñātik’) và tm_matches.json (R1-01, R1-02 bác bỏ): giữ chuẩn toàn kho ‘Ñātika’ (đồng bộ SN & AN 6.19–20/6.59) và ghi rõ dị bản âm răng ‘nātike’ của Mahāsaṅgīti trong philological_notes."
+    },
+    {
+      "seg_id": "an8.73:10.4, 10.8, 10.12, 11.3",
+      "update": "Cập nhật theo R1-05: khôi phục liên từ ‘Và’ cho ‘Yo cāyaṁ’ ở cả 4 phân đoạn (‘Và này các Tỷ-kheo, vị Tỷ-kheo nào tu tập niệm chết như sau:’) để đồng nhất toàn bộ 6 mệnh đề quan hệ dẫn về ‘ime vuccanti’."
+    },
+    {
+      "seg_id": "an8.74:3.2, 5.2, 7.2, 9.2",
+      "update": "Cập nhật theo R1-06: đưa dấu phẩy ngăn cách mệnh đề điều kiện ra ngoài dấu ngoặc đơn đóng (‘’, thì’) ở cả 4 phân đoạn, khớp Pāli ‘ti,’ và chuẩn dấu câu tiếng Việt; xác nhận giữ nguyên ‘loài người … phi nhân’, ‘gây hại’ và ‘đoạn tận’ (R1-08, R1-09 bác bỏ) để đồng bộ AN 8.1 và AN 6.20."
+    }
+  ],
+  "gate2_status": "PASS (hard_errors=0, warnings=0, sha256=e3ea0d8df2bf564f773f8e0c059377ea2922763735dba4b18523f3cdb551815c)",
+  "gate2_report": {
+    "passed": true,
+    "segment_count": 167,
+    "hard_error_count": 0,
+    "warning_count": 0,
+    "sha256": "e3ea0d8df2bf564f773f8e0c059377ea2922763735dba4b18523f3cdb551815c"
+  }
+}

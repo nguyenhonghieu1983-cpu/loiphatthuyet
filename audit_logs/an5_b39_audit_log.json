@@ -1,0 +1,142 @@
+{
+  "batch_id": "an5_b39",
+  "phase": "phase5_11",
+  "role": "T2-ADJUDICATOR",
+  "sutta_range": "an5.201-an5.210",
+  "label": "AN 5.201–5.210 Trọn Phẩm 21 (Kimilavagga) (119 đoạn)",
+  "segment_count": 119,
+  "final_sha256": "a09c67191d96d6166fced9adf5f6e8f72639b549c8adc3e109aaa5b0fa70e48b",
+  "gate1_note": "gate1_report.json ghi nhận passed=true, 0 lỗi cứng / 0 cảnh báo trên 119 phân đoạn T1 (sha256=2a1d4e286be0f4ba117d145a8ca68c2998f36a4590615f81ea76d1d66de34eb5).",
+  "gate1_warnings_reviewed": [],
+  "r1_total_findings": 11,
+  "decision_counts": {
+    "ACCEPTED": 4,
+    "MODIFIED": 2,
+    "REJECTED": 5
+  },
+  "edited_segments_count": 8,
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "seg_id": "an5.205:2.5",
+      "severity": "MEDIUM",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận hoàn toàn chẩn đoán về xung đột bộ nhớ dịch thuật (`tm_matches.json` kéo hai khuôn câu khác nhau từ `dn33:2.1.82` và `mn16:7.2`) làm lệch 3 cụm từ và đứt liên kết từ nguyên `khilajāto` ↔ `cetokhilo` (`tâm hoang vu`). Tinh chỉnh phương án R1 bằng cách đặt `đối với các vị đồng phạm hạnh` đứng đầu bổ nghĩa trọn cả 4 tính từ đúng cú pháp Pāli `sabrahmacārīsu kupito hoti anattamano āhatacitto khilajāto`, đồng thời bỏ chữ `thì` thừa ở giữa để tránh lặp `thì ... thì` tại `2.5` (khớp cấu trúc song song với `an5.206:1.3–1.4`).",
+      "applied_change": "an5.205:2.4: 'tức giận, bất mãn, tâm mang oán hận, trở nên hoang vu đối với các vị đồng phạm hạnh.' → 'đối với các vị đồng phạm hạnh tức giận, bất mãn, tâm mang oán hận, trở nên hoang vu.'; an5.205:2.5: 'phẫn nộ đối với các vị đồng phạm hạnh, bất mãn, tâm hiềm hận, chai cứng,' → 'đối với các vị đồng phạm hạnh tức giận, bất mãn, tâm mang oán hận, trở nên hoang vu,'"
+    },
+    {
+      "id": "R1-02",
+      "seg_id": "an5.206:2.2",
+      "severity": "MEDIUM",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn. Trong cùng bài `an5.206`, `avītarāgo` bị kéo lệch từ TM thành 3 cách dịch (`chưa lìa tham`, `chưa lìa lòng tham`, `chưa ly tham`). Đồng bộ tuyệt đối cả 4 phân đoạn (`1.3`, `1.4`, `2.1`, `2.2`) về `chưa lìa tham` để giữ mạch lặp `chưa lìa ...` xuyên suốt bài kinh.",
+      "applied_change": "an5.206:2.1: 'chưa lìa lòng tham' → 'chưa lìa tham' (kết hợp R1-03); an5.206:2.2: 'đối với sắc chưa ly tham …' → 'đối với sắc chưa lìa tham …'"
+    },
+    {
+      "id": "R1-03",
+      "seg_id": "an5.206:2.1",
+      "severity": "MEDIUM",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn. Xóa chú thích biên tập `(như trên) …` kế thừa từ TM (`mn16:9.1`) vốn không có trong nguyên bản Mahāsaṅgīti, đồng bộ trọn vẹn cả 6 vị trí tỉnh lược `…pe…` trong lô (`an5.205:2.1–2.3`, `an5.206:2.1–2.3`) về một dấu `…` duy nhất.",
+      "applied_change": "an5.206:2.1: 'Lại nữa, này các Tỷ-kheo, vị Tỷ-kheo đối với thân chưa lìa lòng tham … (như trên) …' → 'Lại nữa, này các Tỷ-kheo, vị Tỷ-kheo đối với thân chưa lìa tham …'"
+    },
+    {
+      "id": "R1-04",
+      "seg_id": "an5.203:1.1",
+      "severity": "LOW",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. `bhadra` khi bổ nghĩa cho `assājānīyo` (ngựa chiến/ngựa vua) có nghĩa là tốt, xuất sắc, quý; dùng `hiền thiện` thiên về phẩm hạnh con người. Đổi sang `tốt` ở cả `an5.203:1.1` và `2.3` sát nghĩa gốc `bhadra` và không thêm sắc thái văn chương dư như `tuấn mã`.",
+      "applied_change": "an5.203:1.1 và an5.203:2.3: 'một con ngựa hiền thiện thuần chủng của vua' → 'một con ngựa tốt thuần chủng của vua'"
+    },
+    {
+      "id": "R1-05",
+      "seg_id": "an5.203:2.4",
+      "severity": "LOW",
+      "decision": "REJECTED",
+      "rationale": "Không sửa. Cụm `đáng được chắp tay đảnh lễ` nằm trọn trong câu khóa `tm_matches.json` tại `an5.203:2.4` và đồng bộ tuyệt đối với `an5.203:3.3`; đây là cách diễn đạt tôn kính quen thuộc trong Phật học Việt ngữ. Ghi nhận nghĩa gốc chặt chẽ của `añjalikaraṇīya` (`đáng được chắp tay kính lễ`) vào `philological_notes`.",
+      "applied_change": "Không thay đổi an5.203:2.4 và an5.203:3.3 (giữ nguyên 'đáng được chắp tay đảnh lễ')."
+    },
+    {
+      "id": "R1-06",
+      "seg_id": "an5.206:2.3",
+      "severity": "LOW",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Đổi `lạc ngủ nghỉ` thành `lạc nằm nghỉ` để tách bạch rõ ba chi phần `seyyasukhaṁ` (nằm nghỉ), `passasukhaṁ` (nằm nghiêng) và `middhasukhaṁ` (thụy miên/ngủ mê), tránh trùng chữ `ngủ`.",
+      "applied_change": "an5.206:2.3: 'lạc ngủ nghỉ, lạc nằm nghiêng, lạc thụy miên …' → 'lạc nằm nghỉ, lạc nằm nghiêng, lạc thụy miên …'"
+    },
+    {
+      "id": "R1-07",
+      "seg_id": "an5.209:1.3",
+      "severity": "LOW",
+      "decision": "MODIFIED",
+      "rationale": "Giữ nguyên `an5.209:1.3` vì thêm `Tự mình cũng` ở vế đầu danh sách khiến câu tiếng Việt gượng gạo (tiểu từ liệt kê `-pi` đã thể hiện tự nhiên ở vế kế tiếp `người khác cũng`). Tuy nhiên chấp thuận phần tinh chỉnh bám chữ ở `an5.209:1.4`: lược bỏ chỉ từ `này` không có trong nguyên bản Pāli (`evamevaṁ kho samaṇā sakyaputtiyā`, không có `ime`).",
+      "applied_change": "Giữ nguyên an5.209:1.3; an5.209:1.4: 'các Sa-môn Thích tử này cũng ca hát như vậy' → 'các Sa-môn Thích tử cũng ca hát như vậy'"
+    },
+    {
+      "id": "R1-08",
+      "seg_id": "an5.201:0.1",
+      "severity": "INFO",
+      "decision": "REJECTED",
+      "rationale": "Không sửa. Theo quy chuẩn khóa cứng toàn AN 5 (cùng tiền lệ `an5_b29`–`an5_b34`), `:0.1` giữ `Tăng Chi Bộ 5`, `:0.2` giữ `21. Phẩm Kimila`, `:0.3` là tên kinh thuần Việt sạch không hậu tố Pāli; số hiệu kinh đã hiển thị ở khóa phân đoạn và dòng Pāli song ngữ 1–1.",
+      "applied_change": "Không thay đổi an5.201:0.1–an5.210:0.1 (giữ nguyên 'Tăng Chi Bộ 5')."
+    },
+    {
+      "id": "R1-09",
+      "seg_id": "an5.201:1.1",
+      "severity": "INFO",
+      "decision": "REJECTED",
+      "rationale": "Không sửa. Giữ dấu trường âm `Kimilā` cho địa danh (theo biến cách vị cách `kimilāyaṁ` MS) để phân biệt với nhân danh `Kimila`, bảo đảm 0 vết dị bản `Kimbila`; giữ `cung thuận`/`không cung thuận` cho `sappatissā`/`appatissā` (`an5.201:1.4, 2.2`) và `làm trong sạch điều đã nghe` cho `sutaṁ pariyodāpeti` (`an5.202:1.3`). Đưa nhận định vào `philological_notes`.",
+      "applied_change": "Không thay đổi an5.201:1.1, 1.4, 2.2 và an5.202:1.3."
+    },
+    {
+      "id": "R1-10",
+      "seg_id": "an5.206:0.3",
+      "severity": "INFO",
+      "decision": "REJECTED",
+      "rationale": "Không sửa. Tiêu đề `Kinh Tâm Trói Buộc` bám sát nội dung `cetasovinibandhā` và khớp kệ tóm tắt `uddāna` (`Vinibandhaṁ` → `Tâm Trói Buộc`). Cụm `(không) dùng que tăm chà răng` ở `an5.208:1.1, 1.4, 2.1, 2.4` tự nhiên với độc giả hiện đại; ghi nghĩa đen `(a)khādane` (`nhai`/`không nhai`) vào `philological_notes`.",
+      "applied_change": "Không thay đổi an5.206:0.3 và an5.208:1.1, 1.4, 2.1, 2.4."
+    },
+    {
+      "id": "R1-11",
+      "seg_id": "an5.210:2.6",
+      "severity": "INFO",
+      "decision": "REJECTED",
+      "rationale": "Không sửa. Dịch trung thành nguyên bản Mahāsaṅgīti `Kimilavaggo paṭhamo.` → `Phẩm Kimila là phẩm thứ nhất.` (phẩm thứ nhất của Năm mươi kinh thứ năm / `Pañcamapaṇṇāsaka`, tương ứng Phẩm 21 toàn AN 5); không chêm chú thích biên tập vào chính văn.",
+      "applied_change": "Không thay đổi an5.210:2.6 (giữ nguyên 'Phẩm Kimila là phẩm thứ nhất.')."
+    }
+  ],
+  "philological_notes": [
+    "an5.201:0.1–0.3 & toàn lô (Tiêu đề chuẩn AN 5 & chính tả MS `Kimila`) — Khóa cứng `:0.1`=`Tăng Chi Bộ 5`, `:0.2`=`21. Phẩm Kimila`, `:0.3`=tiêu đề thuần Việt sạch không hậu tố Pāli. Giữ tuyệt đối chính tả Mahāsaṅgīti `Kimila` (19 lần) và địa danh `Kimilā` (1 lần từ vị cách `kimilāyaṁ`), 0 trường hợp dị bản `Kimbila`; dịch `veḷuvane` là `tại Rừng Trúc` (không theo chú giải `Freshwater Mangrove Wood` của bản Sujato).",
+    "an5.201:1.3–2.3 (`parinibbute`, `appatissā`/`sappatissā`, `pana`) — Chuẩn hóa `parinibbute` thành `nhập Niết-bàn`, thống nhất `Chánh pháp` và `tồn tại lâu dài`, dịch sát `appatissā`/`sappatissā` bằng `không cung thuận`/`cung thuận` (phù hợp cho cả Tam bảo, học pháp lẫn `lẫn nhau`), đồng thời khôi phục tiểu từ tương phản `pana` (`Còn do nhân gì`) ở `2.1`.",
+    "an5.202:1.3 (`sutaṁ pariyodāpeti`, `diṭṭhiṁ ujuṁ karoti`, `vitarati`) — Giữ `làm trong sạch điều đã nghe` sát nguyên nghĩa `pariyodāpeti`; khóa `diṭṭhiṁ` thành `quan điểm` (phân biệt `ñāṇadassana` = tri kiến) và dịch sát `vitarati` là `vượt qua nghi ngờ`.",
+    "an5.203:1.1–3.3 (`bhadro assājānīyo`, `rājabhoggo`, `añjalikaraṇīyo`) — Chỉnh `bhadro` từ `hiền thiện` sang `tốt` (`1.1`, `2.3`); bảo toàn hiệu đính `rājabhoggo` (`thích hợp để vua dùng`), `rañño aṅgantveva saṅkhaṁ gacchati` (`được kể là một chi phần của nhà vua`) và cặp gạch ngang Bilara `—` ở `2.2`, `3.2`. Giữ cụm khóa TM `đáng được chắp tay đảnh lễ` (`2.4`, `3.3`) đồng thời ghi nhận nghĩa đen hẹp của `añjalikaraṇīya` là `chắp tay kính lễ`.",
+    "an5.204:0.3–1.4 (`balāni` — Năm lực) — Đồng bộ tiêu đề `Kinh Các Lực` với `năm lực` trong chính văn (`1.1`, `1.4`) và 5 danh từ thuật ngữ `Tín lực, tàm lực, quý lực, tinh tấn lực, tuệ lực—`, bảo toàn dấu gạch ngang Bilara `—`.",
+    "an5.205:2.4–2.5 (`sabrahmacārīsu kupito hoti anattamano āhatacitto khilajāto`) — Xử lý xung đột TM giữa `dn33:2.1.82` và `mn16:7.2`, đồng bộ tuyệt đối nguyên văn `đối với các vị đồng phạm hạnh tức giận, bất mãn, tâm mang oán hận, trở nên hoang vu` tại cả `2.4` và `2.5` (giữ liên kết từ nguyên `hoang vu` ↔ `cetokhilo` và bỏ `thì` thừa ở `2.5`).",
+    "an5.206:1.3–2.5 (`avītarāgo`, `…pe…`, `seyyasukhaṁ`, câu khôi phục) — Đồng bộ tuyệt đối `avītarāgo` = `chưa lìa tham` trên cả `1.3`, `1.4`, `2.1`, `2.2`; gỡ `(như trên) …` đưa cả 6 `…pe…` trong lô về một dấu `…`; tinh chỉnh `seyyasukhaṁ` thành `lạc nằm nghỉ` tách biệt với `lạc nằm nghiêng` (`passa`) và `lạc thụy miên` (`middha`). Bảo lưu vế điều kiện `Yassa cittaṁ...` bị HTMC lược ở `an5.205:1.5, 2.6` và `an5.206:1.5, 2.6`.",
+    "an5.207:1.3 & an5.208:1.1–2.4 (`khuddaṁ`, `vatthiṁ`, `dantakaṭṭha`, `chādeti`) — Tránh lỗi gán nghĩa của `dict_lookup.json` (`khuddaṁ` là biến thể chính tả của `khudā` = cơn đói, không phải `small/honey`; `chādeti` bỏ trống thực tế có nghĩa `ăn thấy ngon`); sửa chú thích `(hay thuyết quản)` thành `bàng quang`. Giữ cách chuyển ngữ tự nhiên `(không) dùng que tăm chà răng` (nghĩa đen `(a)khādane` là `(không) nhai`).",
+    "an5.209:1.1–1.4 (`āyatakena gītassarena`, `sarakuttiṁ`, `samaṇā sakyaputtiyā`) — Tránh lỗi `dict_lookup.json` (`āyatakena` = kéo dài, không phải `suddenly`; `sarakuttiṁ` khuyết mục từ = sự trau chuốt âm giọng); giữ `diṭṭhānugatiṁ` (`bắt chước theo điều đã thấy`). Giữ `1.3` tự nhiên tiếng Việt (không ép `Tự mình cũng`), đồng thời bỏ chỉ từ `này` không có trong Pāli tại `1.4` (`các Sa-môn Thích tử`).",
+    "an5.210:1.3–3.4 (`asuci muccati`, `Kimilavaggo paṭhamo`, `uddāna`) — Tránh nghĩa sai `becomes free` của `dict_lookup.json` và lược bỏ phần bình giải thêm `mộng tinh, di tinh` của HTMC (`bất tịnh tiết ra`); giữ `Phẩm Kimila là phẩm thứ nhất.` (`paṭhamo` tính trong `Pañcamapaṇṇāsaka`, tức Phẩm 21 toàn AN 5); kệ `uddāna` đủ 10 kinh đúng thứ tự, MS `Kimilo` → `Kimila`."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an5.203:1.1, an5.203:2.3",
+      "update": "Đổi `một con ngựa hiền thiện thuần chủng của vua` → `một con ngựa tốt thuần chủng của vua` sát nghĩa `bhadro` hơn (R1-04)."
+    },
+    {
+      "seg_id": "an5.205:2.4, an5.205:2.5",
+      "update": "Thay thế cặp TM xung đột (`dn33` vs `mn16`) bằng một công thức duy nhất đồng bộ tuyệt đối: `đối với các vị đồng phạm hạnh tức giận, bất mãn, tâm mang oán hận, trở nên hoang vu` (giữ liên kết `hoang vu` ↔ `cetokhilo`, tránh lặp `thì ... thì`) (R1-01)."
+    },
+    {
+      "seg_id": "an5.206:2.1, an5.206:2.2",
+      "update": "Đồng bộ `avītarāgo` thành `chưa lìa tham` trên toàn bộ `1.3–2.2` (bỏ `lòng tham` và `ly tham`) và xóa `(như trên) …` thống nhất 6 dấu tỉnh lược `…` trong lô (R1-02, R1-03)."
+    },
+    {
+      "seg_id": "an5.206:2.3",
+      "update": "Đổi `lạc ngủ nghỉ` → `lạc nằm nghỉ` tách biệt với `lạc nằm nghiêng` và `lạc thụy miên` (R1-06)."
+    },
+    {
+      "seg_id": "an5.209:1.4",
+      "update": "Bỏ chỉ từ `này` không có trong nguyên bản Pāli: `các Sa-môn Thích tử này` → `các Sa-môn Thích tử` (R1-07)."
+    }
+  ]
+}

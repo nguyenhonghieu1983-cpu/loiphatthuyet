@@ -1,0 +1,349 @@
+{
+  "batch_id": "sn31_b01",
+  "phase": "phase4_12",
+  "uids": [
+    "sn31.1",
+    "sn31.2",
+    "sn31.3",
+    "sn31.4-12",
+    "sn31.13-22",
+    "sn31.23-112"
+  ],
+  "glossary_version": "1.1.0-LOCKED",
+  "summary_counts": {
+    "segments_total": 153,
+    "segments_modified_from_t1": 17,
+    "r1_total": 7,
+    "r1_accepted": 2,
+    "r1_modified": 1,
+    "r1_rejected": 4,
+    "r1_high": 0,
+    "r1_medium": 1,
+    "r1_low": 6,
+    "t2_direct_polish": 0,
+    "gate1_warnings_total": 0,
+    "total_adjudications": 7,
+    "philological_notes_count": 10,
+    "diff_notes_updates_count": 7,
+    "quote_diff_all_6_articles": "0/0",
+    "quote_counts_by_article": {
+      "sn31.1": "dq=1/1, sq=0/0",
+      "sn31.2": "dq=2/2, sq=2/2",
+      "sn31.3": "dq=2/2, sq=2/2",
+      "sn31.4-12": "dq=2/2, sq=2/2",
+      "sn31.13-22": "dq=2/2, sq=2/2",
+      "sn31.23-112": "dq=2/2, sq=2/2"
+    }
+  },
+  "cross_batch_sync_needed": [
+    {
+      "target": "config.py (dòng 4664) — sn31.4-12",
+      "issue": "Nhan đề sn31.4-12 hiện đang là 'Kinh Chín Bài Người Bố Thí Hương Lõi Cây v.v. (Sāragandhādidātāsuttanavaka)', chưa đồng bộ mẫu loại từ 'Ba/Chín/Mười/Ba Mươi/Chín Mươi Bài Kinh' đã chốt tại sn29_b01, sn30_b01 (sn30_b01_audit_log.json cross_batch_sync_needed #2) và sn31.13-22 / sn31.23-112.",
+      "recommendation": "BẮT BUỘC cập nhật config.py dòng 4664 thành 'Chín Bài Kinh Người Bố Thí Hương Lõi Cây v.v. (Sāragandhādidātāsuttanavaka)' để khớp 100% với sn31_b01_final.json."
+    },
+    {
+      "target": "00_TU_DIEN_THUAT_NGU_CHUAN.json (phiên bản tương lai sau v1.1.0-LOCKED)",
+      "issue": "R1-03 tiếp tục đề xuất đổi 'Anāthapiṇḍika' sang 'Cấp Cô Độc' khi đứng cạnh 'Xá-vệ' và 'Kỳ Viên'.",
+      "recommendation": "Không tự sửa Hiến pháp v1.1.0-LOCKED; giữ nguyên 'Anāthapiṇḍika' đồng bộ toàn SN 1–30 (khớp sn29.3:1.1 và 26+ lượt trong SN). Nếu khóa phiên bản Hiến pháp mới, Hội đồng có thể cân nhắc bổ sung hoặc giữ nguyên quy ước hiện hành."
+    },
+    {
+      "target": "config.py (dòng 3720) — ghi chú tham chiếu tên bộ SN 31",
+      "issue": "Mục lục config.py dùng tên rút gọn 'Gandhabbasaṁyutta' (khớp chữ rút gọn 'gandhabbe' ở uddāna 3.4), còn lời kết nguyên bản MS sn31.23-112:3.5 ghi đầy đủ 'Gandhabbakāyasaṁyuttaṁ samattaṁ'.",
+      "recommendation": "Không bắt buộc đổi config.py dòng 3720 vì tên ngắn là quy ước phổ biến trên SuttaCentral; đã bảo toàn nguyên văn 'Gandhabbakāyasaṁyutta' tại sn31.23-112:3.5 và thuyết minh trong philological_notes."
+    }
+  ],
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "source": "R1",
+      "seg_id": "sn31.1:1.15",
+      "also_applied_to": [
+        "sn31.4-12:1.11",
+        "sn31.4-12:1.24",
+        "sn31.4-12:1.33",
+        "sn31.4-12:1.34",
+        "sn31.4-12:1.35",
+        "sn31.23-112:1.11",
+        "sn31.23-112:1.14",
+        "sn31.23-112:1.16",
+        "sn31.23-112:1.27",
+        "sn31.23-112:1.28"
+      ],
+      "severity": "MEDIUM",
+      "category": "terminology_naturalness",
+      "decision": "MODIFIED",
+      "before": "hương mùi thơm",
+      "after": "hương của các mùi thơm",
+      "rationale": "Chấp thuận chẩn đoán của R1 rằng cụm 'hương mùi thơm' bị dồn hai từ đồng nghĩa sát nhau gây lủng củng. Tuy nhiên, bác bỏ hai phương án đề xuất 'hương liệu' (vì DN/MN đã dùng 'hương liệu' cho danh từ đơn gandha, nếu dùng ở đây sẽ làm mờ từ ghép lặp gandhagandha và lệch khỏi 'hương' ở sn31.13-22:1.14) và 'hương của chất thơm' (tự thêm từ 'chất' không có mặt trong nguyên ngữ). Chọn 'hương của các mùi thơm' (so với phương án rút gọn 'hương thơm'): giữ vững khung cú pháp song hành 'hương + [loại]' của trọn 10 mục trong SN 31, phản ánh trung thực cấu trúc từ ghép lặp gandha-gandha và dạng số nhiều sở hữu cách gandhagandhānaṁ ngay trong bản song ngữ 1–1. Áp dụng đồng bộ đủ 11/11 phân đoạn."
+    },
+    {
+      "id": "R1-02",
+      "source": "R1",
+      "seg_id": "sn31.13-22:0.3",
+      "also_checked": [
+        "sn31.23-112:0.3"
+      ],
+      "severity": "LOW",
+      "category": "no_unwarranted_addition",
+      "decision": "REJECTED",
+      "before": "Mười Bài Kinh Bố Thí Trợ Duyên Tái Sinh Về Hương Rễ Cây (Mūlagandhadānūpakārasuttadasaka) | Chín Mươi Bài Kinh Bố Thí Trợ Duyên Tái Sinh Về Hương Lõi Cây v.v. (Sāragandhādidānūpakārasuttanavutika)",
+      "after": "Mười Bài Kinh Bố Thí Trợ Duyên Tái Sinh Về Hương Rễ Cây (Mūlagandhadānūpakārasuttadasaka) | Chín Mươi Bài Kinh Bố Thí Trợ Duyên Tái Sinh Về Hương Lõi Cây v.v. (Sāragandhādidānūpakārasuttanavutika)",
+      "rationale": "Bác bỏ thay đổi: cả hai nhan đề khớp nguyên văn config.py dòng 4665–4666 và quy ước tiêu đề [H1] loạt dānūpakāra đã khóa xuyên suốt sn29–sn32 (sn29.11-20:0.3, sn29.21-50:0.3, sn30.7-16:0.3, sn30.17-46:0.3, sn32.3-12, sn32.13-52). Cụm 'Tái Sinh' là chủ đích biên tập ở cấp tiêu đề để khử hiểu nhầm 'bố thí cho ...' (tức tránh nhầm đối tượng nhận bố thí thay vì bố thí trợ duyên cho tái sinh cộng trú, khớp cấu trúc sahabyataṁ upapajjati). Riêng trong kệ uddāna sn31.23-112:3.3 ('Dānūpakārā satadhā'), việc rút gọn thành 'một trăm phần Bố Thí Trợ Duyên' hoàn toàn nhất quán với tiền lệ sn29.21-50:4.4 ('và bốn mươi bài Bố Thí Trợ Duyên;')."
+    },
+    {
+      "id": "R1-03",
+      "source": "R1",
+      "seg_id": "sn31.1:1.1",
+      "severity": "LOW",
+      "category": "proper_noun_consistency",
+      "decision": "REJECTED",
+      "before": "Một thời, Thế Tôn trú tại Xá-vệ, ở Kỳ Viên, khu vườn của ông Anāthapiṇḍika …",
+      "after": "Một thời, Thế Tôn trú tại Xá-vệ, ở Kỳ Viên, khu vườn của ông Anāthapiṇḍika …",
+      "rationale": "Bác bỏ thay đổi ở cấp lô, đồng bộ hoàn toàn với phán quyết R1-09 tại sn29_b01: Hiến pháp 00_TU_DIEN_THUAT_NGU_CHUAN.json v1.1.0-LOCKED chưa đưa 'Anāthapiṇḍika' vào bảng familiar_vietnamese_canonical (trong khi 'Sāvatthī' và 'Jetavana' đã khóa thành 'Xá-vệ' và 'Kỳ Viên'). Giữ nguyên 'Anāthapiṇḍika' bảo toàn tính thống nhất toàn SN 1–30 (khớp sn29.3:1.1 và 26+ lượt trong các lô sn2x đã nghiệm thu). Chuyển ý kiến cân nhắc sang cross_batch_sync_needed cho phiên cập nhật Hiến pháp sau."
+    },
+    {
+      "id": "R1-04",
+      "source": "R1",
+      "seg_id": "sn31.4-12:0.3",
+      "severity": "LOW",
+      "category": "title_syntax_consistency",
+      "decision": "ACCEPTED",
+      "before": "Kinh Chín Bài Người Bố Thí Hương Lõi Cây v.v. (Sāragandhādidātāsuttanavaka)",
+      "after": "Chín Bài Kinh Người Bố Thí Hương Lõi Cây v.v. (Sāragandhādidātāsuttanavaka)",
+      "rationale": "Chấp thuận hoàn toàn: trật tự từ 'Chín Bài Kinh ...' tự nhiên hơn 'Kinh Chín Bài ...' và thực thi đúng khuyến nghị đồng bộ liên lô từ sn30_b01_audit_log.json (cross_batch_sync_needed #2), thống nhất hệ thống loại từ với sn29.11-20 ('Mười Bài Kinh'), sn29.21-50 ('Ba Mươi Bài Kinh'), sn30.4-6 ('Ba Bài Kinh'), sn30.7-16 ('Mười Bài Kinh'), sn31.13-22 ('Mười Bài Kinh') và sn31.23-112 ('Chín Mươi Bài Kinh'). Đã ghi nợ đồng bộ bắt buộc cho config.py dòng 4664 trong cross_batch_sync_needed."
+    },
+    {
+      "id": "R1-05",
+      "source": "R1",
+      "seg_id": "sn31.1:1.14",
+      "also_applied_to": [
+        "sn31.4-12:1.10",
+        "sn31.4-12:1.23",
+        "sn31.4-12:1.32",
+        "sn31.23-112:1.10"
+      ],
+      "severity": "LOW",
+      "category": "terminology_clarity",
+      "decision": "ACCEPTED",
+      "before": "hương nhựa",
+      "after": "hương nhựa cây",
+      "rationale": "Chấp thuận hoàn toàn: bổ sung chữ 'cây' giúp khử hoàn toàn mơ hồ với chất liệu 'nhựa' tổng hợp trong tiếng Việt hiện đại, giữ tính song hành chặt chẽ với 'hương rễ cây', 'hương lõi cây', 'hương dác cây', 'hương lá cây' trong cùng liệt kê 10 loại hương thực vật (rasa = nhựa cây, khớp Sujato 'fragrant sap' và phân biệt rõ với HTMC dịch 'vị'). Áp dụng đồng bộ đủ 5/5 phân đoạn."
+    },
+    {
+      "id": "R1-06",
+      "source": "R1",
+      "seg_id": "sn31.3:1.9",
+      "also_checked": [
+        "sn31.4-12:1.25",
+        "sn31.4-12:1.26",
+        "sn31.4-12:1.27",
+        "sn31.4-12:1.28",
+        "sn31.4-12:1.29",
+        "sn31.4-12:1.30",
+        "sn31.4-12:1.31",
+        "sn31.4-12:1.32",
+        "sn31.4-12:1.33"
+      ],
+      "severity": "LOW",
+      "category": "style_redundancy",
+      "decision": "REJECTED",
+      "before": "Người ấy là người bố thí hương rễ cây.",
+      "after": "Người ấy là người bố thí hương rễ cây.",
+      "rationale": "Bác bỏ thay đổi: hai gợi ý thay thế của R1 đều phát sinh đánh đổi ngữ nghĩa hoặc nhất quán đại từ ('Vị ấy' mang sắc thái kính trọng không khớp với chuỗi 'người ấy' dùng cho ekacco/tassa/so ngay trong cùng bài kinh tại 1.4, 1.5, 1.7, 1.10; 'hay bố thí' tự thêm sắc thái phó từ thường xuyên). Giữ nguyên 'Người ấy là người bố thí ...' giúp bảo toàn sự đối chiếu cú pháp chính xác giữa vị ngữ danh từ tác nhân 'So dātā hoti' ở sn31.3–12 và động từ hữu hạn 'So annaṁ deti' ở sn31.13–112."
+    },
+    {
+      "id": "R1-07",
+      "source": "R1",
+      "seg_id": "sn31.23-112:3.4",
+      "severity": "LOW",
+      "category": "uddana_precision",
+      "decision": "REJECTED",
+      "before": "được khéo thuyết giảng trong Tương Ưng Càn-thát-bà.",
+      "after": "được khéo thuyết giảng trong Tương Ưng Càn-thát-bà.",
+      "rationale": "Bác bỏ thay đổi: giữ nguyên để khớp 100% với tiền lệ kệ tóm tắt uddāna đã khóa tại sn29.21-50:4.6 (nguyên bản 'nāgamhi suppakāsitāti.' dịch là 'được khéo thuyết giảng trong Tương Ưng Loài Rồng.'). Trong văn thể kệ tóm tắt, định vị cách 'gandhabbe' mang phép hoán dụ chỉ trọn Tương Ưng Càn-thát-bà chứ không chỉ riêng phẩm đơn độc; đã thuyết minh chi tiết trong philological_notes."
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "sn31.1:1.3–1.5, 1.16",
+      "pali": "gandhabbakāyike vo, bhikkhave, deve desessāmi … Katamā ca, bhikkhave, gandhabbakāyikā devā? … Ime vuccanti, bhikkhave, gandhabbakāyikā devā",
+      "note": "Cụm 'gandhabbakāyikā devā' được dịch thống nhất là 'chư Thiên thuộc bộ chúng Càn-thát-bà' (theo NCPED 'belonging to the assembly of the gandhabbas', tránh cách diễn ý tự do 'centaur realm' của Sujato). Ghi nhận bất nhất giống ngữ pháp ngay trong nguyên bản MS: câu hỏi 1.5 dùng đại từ giống cái số nhiều 'Katamā' đi với 'gandhabbakāyikā devā', trong khi câu kết 1.16 dùng giống đực số nhiều 'Ime' (vốn chuẩn hợp giống với 'devā' / 'gandhabbā'). 'Taṁ suṇātha.' được khôi phục sát nghĩa 'Hãy lắng nghe điều ấy.'."
+    },
+    {
+      "seg_id": "sn31.1:1.6–1.13; sn31.4-12:1.3–1.9, 1.16–1.22, 1.25–1.31",
+      "pali": "mūlagandhe, sāragandhe, pheggugandhe, tacagandhe, papaṭikagandhe, pattagandhe, pupphagandhe, phalagandhe",
+      "note": "Đối chiếu song song với Đại Kinh Thí Dụ Lõi Cây (mn29:2.9, 2.11–2.12: 'sāraṁ ... phegguṁ ... tacaṁ ... papaṭikaṁ') và từ điển NCPED ('pheggu' = wood surrounding the pith; 'papaṭikā' = outer dry bark or crust of a tree), khóa vững trật tự giải phẫu thực vật từ trong ra ngoài: rễ cây (mūla), lõi cây (sāra), dác cây (pheggu — hiệu đính lỗi chính tả 'giác cây' của HTMC), vỏ trong (taca), vỏ ngoài (papaṭika — MS rút ngắn nguyên âm cuối 'ā' thành 'a' trong từ ghép), lá cây (patta), hoa (puppha), quả (phala). Khác biệt với bản EN Sujato dịch 'taca' là 'bark' và 'papaṭika' là 'shoots/sprouts' (dễ đảo lộn lớp cấu trúc cây và lệch với chính mn29_b01_final.json); bản dịch giữ chuẩn học thuật 'vỏ trong' / 'vỏ ngoài' khớp truyền thống HTMC."
+    },
+    {
+      "seg_id": "sn31.1:1.15; sn31.4-12:1.11, 1.24, 1.33–1.35; sn31.23-112:1.11, 1.14, 1.16, 1.27–1.28",
+      "pali": "gandhagandhe adhivatthā devā / gandhagandhānaṁ",
+      "note": "Từ ghép lặp 'gandhagandha' (được NCPED chú dấu nghi vấn: 'perfume from fragrant plants (?); a totally fragrant plant (?)', HTMC dịch 'hương hương', Sujato dịch 'fragrant scents') là mục thứ 10 khép lại khuôn mẫu 'X-gandha' sau 9 bộ phận/tiết chất cây. Qua phán quyết R1-01 (MODIFIED), T2 đổi cụm T1 lủng củng 'hương mùi thơm' sang 'hương của các mùi thơm' trên đủ 11/11 phân đoạn: tránh đồng nghĩa sát nhau, tránh va chạm với 'hương liệu' (vốn dịch danh từ đơn gandha trong DN/MN) và tránh tự thêm 'chất' hay làm phẳng từ ghép lặp thành 'hương thơm'."
+    },
+    {
+      "seg_id": "sn31.1:1.14; sn31.4-12:1.10, 1.23, 1.32; sn31.23-112:1.10",
+      "pali": "rasagandhe / rasagandhānaṁ",
+      "note": "Danh từ 'rasa' có nghĩa rộng (vị, chất lỏng, nhựa/dịch cây). Trong danh mục thực vật song hành với rễ, lõi, dác, vỏ trong, vỏ ngoài, lá, hoa, quả, HTMC dịch 'hương vị' là lệch sang cảm giác vị giác, còn Sujato dịch chính xác 'fragrant sap'. Theo R1-05 (ACCEPTED), T2 chỉnh 'hương nhựa' thành 'hương nhựa cây' trên cả 5/5 phân đoạn để khử mơ hồ với nhựa tổng hợp hiện đại và đồng bộ khuôn '[bộ phận] + cây'."
+    },
+    {
+      "seg_id": "sn31.1:1.1; sn31.2:1.3–1.10; sn31.3:1.3–1.12",
+      "pali": "sāvatthiyaṁ viharati jetavane anāthapiṇḍikassa ārāme; ekacco … tassa … so … ahaṁ; bhikkhu; kāyassa bhedā paraṁ maraṇā; dīghāyukā vaṇṇavanto sukhabahulā",
+      "note": "Hiệu đính 3 lỗi hệ thống của bản tham chiếu HTMC: (1) khôi phục ngôi số ít 'ekacco … tassa … so … ahaṁ' ('có một người … người ấy … ta') thay vì tự đổi sang số nhiều ('chúng sanh … họ … chúng ta'); (2) hô cách số ít 'bhikkhu' sửa về 'này Tỷ-kheo' (không phải 'này các Tỷ-kheo'); (3) chuẩn hóa chính tả toàn dân hiện đại 'tái sinh cộng trú' thay 'sanh cọng trú' (Hiến pháp v1.1.0-LOCKED). Cụm 'kāyassa bhedā paraṁ maraṇā' dịch sát 'sau khi thân hoại, sau khi chết'; 'dīghāyukā vaṇṇavanto sukhabahulā' khóa đồng bộ sn29–sn30 ('sống lâu, dung sắc tốt đẹp, hưởng nhiều an lạc'). Câu mở đầu sn31.1:1.1 giữ 'Anāthapiṇḍika' theo v1.1.0-LOCKED (R1-03 REJECTED), khôi phục đủ 'Kỳ Viên, khu vườn của ông Anāthapiṇḍika …' bị HTMC lược bỏ."
+    },
+    {
+      "seg_id": "sn31.3:1.9; sn31.4-12:1.14, 1.25–1.35; sn31.23-112:1.28",
+      "pali": "So dātā hoti mūlagandhānaṁ … gandhagandhānaṁ; adhivatthānaṁ / adhivatthā",
+      "note": "Phân biệt chặt hai kiểu diễn đạt nhân quả: nhóm sn31.3–12 dùng câu vị ngữ danh từ tác nhân 'So dātā hoti <X>-gandhānaṁ' ('Người ấy là người bố thí hương <X>') nhấn mạnh phẩm tính người hay hiến tặng chính loại hương tương ứng với trú xứ mong cầu, khác với động từ hữu hạn 'So <vật> deti' ở sn31.13–112 (nên bác bỏ R1-06 để giữ đối chiếu cú pháp và đại từ 'người ấy'). Đồng thời bảo lưu 'cư ngụ nơi' cho phân từ 'adhivattha' ở sn31.4-12:1.35 và sn31.23-112:1.28 (khác Sujato tự đổi từ 'live in' sang 'live on'), và không chêm '… fragrant scents' ngoài MS vào sn31.4-12:1.14."
+    },
+    {
+      "seg_id": "sn31.4-12:0.3; sn31.13-22:0.3; sn31.23-112:0.3, 3.3",
+      "pali": "Sāragandhādidātāsuttanavaka; Mūlagandhadānūpakārasuttadasaka; Sāragandhādidānūpakārasuttanavutika; Dānūpakārā satadhā",
+      "note": "Hệ thống hóa cú pháp nhan đề loạt kinh gộp của sn29–sn32: (1) chấp thuận R1-04 đổi sn31.4-12:0.3 thành 'Chín Bài Kinh Người Bố Thí Hương Lõi Cây v.v.' theo đúng nợ đồng bộ sn30_b01_audit_log.json (báo cáo cập nhật config.py dòng 4664); (2) bác bỏ R1-02 để bảo lưu cụm diễn ý 'Tái Sinh Về' trong hai nhan đề dānūpakāra (khớp config.py dòng 4665–4666 và tiền lệ 'Tái Sinh Vào' ở sn29, sn30, sn32), còn câu kệ uddāna sn31.23-112:3.3 rút gọn 'một trăm phần Bố Thí Trợ Duyên' tương tự sn29.21-50:4.4. So với sn29/sn30 dùng 'Vào Loài ...', sn31 dùng 'Về Hương ...' hợp nghĩa tiếng Việt và đúng config.py."
+    },
+    {
+      "seg_id": "sn31.13-22:1.9–1.18; sn31.23-112:1.17–1.26",
+      "pali": "annaṁ, pānaṁ, vatthaṁ, yānaṁ, mālaṁ, gandhaṁ, vilepanaṁ, seyyaṁ, āvasathaṁ, padīpeyyaṁ",
+      "note": "Khôi phục trọn 1–1 danh mục 10 vật bố thí trợ duyên (bị HTMC dồn thành 1 dòng), đồng bộ tuyệt đối với sn29_b01_final.json (sn29.11-20:2.6–2.17), sn30_b01_final.json và song bản dn33:3.1.98, 3.1.128: (1) annaṁ = thức ăn, (2) pānaṁ = nước uống, (3) vatthaṁ = vải vóc, (4) yānaṁ = xe cộ, (5) mālaṁ = vòng hoa, (6) gandhaṁ = hương, (7) vilepanaṁ = dầu thoa, (8) seyyaṁ = giường nằm, (9) āvasathaṁ = chỗ ở, (10) padīpeyyaṁ = đèn đuốc. Nhịp rút gọn '…' bảo toàn trung thực theo phân đoạn MS Bilara."
+    },
+    {
+      "seg_id": "sn31.1:1.6, 1.15; sn31.2:1.3; sn31.13-22:1.13, 1.16, 1.17; sn31.23-112:2.1",
+      "pali": "santi; bhedā; mālaṁ; seyyaṁ; āvasathaṁ; piṇḍakena; upapajjatī; gandhagandhe; desessāmi; sutaṁ",
+      "note": "Kiểm toán các lỗi lemmatization và mục từ lỗi của NCPED trong dict_lookup.json lô sn31_b01 để phòng tránh lây lỗi cho các lô sau: (1) 'santi' bị gán danh từ nữ tính 'peace; tranquility', thực chất là động từ ngôi 3 số nhiều của √as ('có'); (2) 'bhedā' tra nghĩa 'breach; disunion' lệch ngữ cảnh tan rã của thân thể; (3) 'mālaṁ' tra nhầm nam tính māla ('sân tròn') thay vì nữ tính mālā ('vòng hoa'); (4) 'seyyaṁ' tra nhầm tính từ seyya ('tốt hơn') thay vì nữ tính seyyā ('giường nằm'); (5) 'piṇḍakena' tra nghĩa đen 'một nắm thức ăn', thực chất là trạng từ công cụ cách 'tính tổng cộng'; (6) 'upapajjatī' bị gắn sai nhãn phân từ hiện tại thay vì động từ hữu hạn kéo dài âm ī trước -ti; (7) mục 'āvasathaṁ' dính lỗi chính tả NCPED ('hose' thay vì 'house'); (8) 'gandhagandhe' kèm hai dấu nghi vấn '(?)', và 'desessāmi' để trống nghĩa."
+    },
+    {
+      "seg_id": "sn31.1:1.17; sn31.2:1.11; sn31.3:1.13; sn31.4-12:1.36; sn31.13-22:1.21; sn31.23-112:1.29–3.5",
+      "pali": "Dvādasamaṁ; Bāvīsatimaṁ; Dvādasasatimaṁ; Evaṁ piṇḍakena ekasatañca dvādasa ca suttantā honti … Dānūpakārā satadhā, gandhabbe suppakāsitāti. Gandhabbakāyasaṁyuttaṁ samattaṁ.",
+      "note": "Khôi phục trọn vẹn phần kết bài, tổng kết số lượng, kệ tóm tắt uddāna và lời kết (HTMC bỏ trống toàn bộ 2.1–3.4; Sujato bỏ trống 1.17–3.4). Kiểm chứng số học khớp 100%: 1 (Suddhika, 31.1) + 1 (Sucarita, 31.2) + 10 (dātā, 31.3–12; 1+9) + 100 (dānūpakārā satadhā, 31.13–112; 10 loại hương × 10 vật thí = 10 + 90) = 112 bài kinh ('ekasatañca dvādasa ca suttantā'). Dấu mốc kết bài: 'Paṭhamaṁ.' (1, không dùng 'nhứt'), 'Dutiyaṁ.' (2), 'Tatiyaṁ.' (3), 'Dvādasamaṁ.' (12), 'Bāvīsatimaṁ.' (22 = 12 + 10), 'Dvādasasatimaṁ.' (112 = 12 + 100). Câu uddāna 3.4 'gandhabbe suppakāsitāti.' giữ 'trong Tương Ưng Càn-thát-bà.' khớp sn29.21-50:4.6 (R1-07 REJECTED). Tại 3.5, bảo toàn nguyên bản MS 'Gandhabbakāyasaṁyuttaṁ samattaṁ.' ('Tương Ưng Bộ Chúng Càn-thát-bà đến đây là kết thúc.') và phân biệt với tên bộ rút gọn 'Gandhabbasaṁyutta' trong config.py dòng 3720."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "sn31.1:1.15; sn31.4-12:1.11, 1.24, 1.33–1.35; sn31.23-112:1.11, 1.14, 1.16, 1.27–1.28",
+      "t1": "hương mùi thơm",
+      "final": "hương của các mùi thơm",
+      "reason": "T2 chỉnh R1-01 (MODIFIED): khử trùng nghĩa lủng củng, tránh va chạm 'hương liệu' (gandha ở DN/MN), không thêm 'chất', giữ cấu trúc lặp gandhagandha (11/11 phân đoạn)."
+    },
+    {
+      "seg_id": "sn31.13-22:0.3; sn31.23-112:0.3",
+      "t1": "Mười/Chín Mươi Bài Kinh Bố Thí Trợ Duyên Tái Sinh Về ...",
+      "final": "Mười/Chín Mươi Bài Kinh Bố Thí Trợ Duyên Tái Sinh Về ...",
+      "reason": "T2 bác bỏ R1-02 (REJECTED): khớp nguyên văn config.py dòng 4665–4666 và quy ước [H1] dānūpakāra của sn29–sn32 (uddāna 3.3 rút gọn như sn29.21-50:4.4)."
+    },
+    {
+      "seg_id": "sn31.1:1.1",
+      "t1": "Anāthapiṇḍika",
+      "final": "Anāthapiṇḍika",
+      "reason": "T2 bác bỏ R1-03 (REJECTED): bảo toàn Hiến pháp v1.1.0-LOCKED và nhất quán toàn SN 1–30 (khớp sn29.3:1.1 và R1-09 sn29_b01)."
+    },
+    {
+      "seg_id": "sn31.4-12:0.3",
+      "t1": "Kinh Chín Bài Người Bố Thí Hương Lõi Cây v.v. (Sāragandhādidātāsuttanavaka)",
+      "final": "Chín Bài Kinh Người Bố Thí Hương Lõi Cây v.v. (Sāragandhādidātāsuttanavaka)",
+      "reason": "T2 chấp thuận R1-04 (ACCEPTED): chuẩn hóa loại từ 'Chín Bài Kinh' theo khuyến nghị sn30_b01_audit_log.json và ghi nợ cập nhật config.py dòng 4664."
+    },
+    {
+      "seg_id": "sn31.1:1.14; sn31.4-12:1.10, 1.23, 1.32; sn31.23-112:1.10",
+      "t1": "hương nhựa",
+      "final": "hương nhựa cây",
+      "reason": "T2 chấp thuận R1-05 (ACCEPTED): khử mơ hồ với nhựa tổng hợp, đồng bộ song hành với rễ/lõi/dác/lá cây (5/5 phân đoạn)."
+    },
+    {
+      "seg_id": "sn31.3:1.9; sn31.4-12:1.25–1.33",
+      "t1": "Người ấy là người bố thí ...",
+      "final": "Người ấy là người bố thí ...",
+      "reason": "T2 bác bỏ R1-06 (REJECTED): giữ nhất quán đại từ 'người ấy' và đối chiếu cú pháp tác nhân 'dātā hoti' vs động từ 'deti'."
+    },
+    {
+      "seg_id": "sn31.23-112:3.4",
+      "t1": "được khéo thuyết giảng trong Tương Ưng Càn-thát-bà.",
+      "final": "được khéo thuyết giảng trong Tương Ưng Càn-thát-bà.",
+      "reason": "T2 bác bỏ R1-07 (REJECTED): khớp 100% tiền lệ uddāna sn29.21-50:4.6 ('trong Tương Ưng Loài Rồng.')."
+    }
+  ],
+  "modified_segments": [
+    {
+      "seg_id": "sn31.1:1.14",
+      "before": "Này các Tỷ-kheo, có chư Thiên cư ngụ nơi hương nhựa.",
+      "after": "Này các Tỷ-kheo, có chư Thiên cư ngụ nơi hương nhựa cây."
+    },
+    {
+      "seg_id": "sn31.1:1.15",
+      "before": "Này các Tỷ-kheo, có chư Thiên cư ngụ nơi hương mùi thơm.",
+      "after": "Này các Tỷ-kheo, có chư Thiên cư ngụ nơi hương của các mùi thơm."
+    },
+    {
+      "seg_id": "sn31.4-12:0.3",
+      "before": "Kinh Chín Bài Người Bố Thí Hương Lõi Cây v.v. (Sāragandhādidātāsuttanavaka)",
+      "after": "Chín Bài Kinh Người Bố Thí Hương Lõi Cây v.v. (Sāragandhādidātāsuttanavaka)"
+    },
+    {
+      "seg_id": "sn31.4-12:1.10",
+      "before": "với chư Thiên cư ngụ nơi hương nhựa …",
+      "after": "với chư Thiên cư ngụ nơi hương nhựa cây …"
+    },
+    {
+      "seg_id": "sn31.4-12:1.11",
+      "before": "với chư Thiên cư ngụ nơi hương mùi thơm?”",
+      "after": "với chư Thiên cư ngụ nơi hương của các mùi thơm?”"
+    },
+    {
+      "seg_id": "sn31.4-12:1.23",
+      "before": "với chư Thiên cư ngụ nơi hương nhựa …",
+      "after": "với chư Thiên cư ngụ nơi hương nhựa cây …"
+    },
+    {
+      "seg_id": "sn31.4-12:1.24",
+      "before": "với chư Thiên cư ngụ nơi hương mùi thơm!’",
+      "after": "với chư Thiên cư ngụ nơi hương của các mùi thơm!’"
+    },
+    {
+      "seg_id": "sn31.4-12:1.32",
+      "before": "người ấy là người bố thí hương nhựa …",
+      "after": "người ấy là người bố thí hương nhựa cây …"
+    },
+    {
+      "seg_id": "sn31.4-12:1.33",
+      "before": "người ấy là người bố thí hương mùi thơm.",
+      "after": "người ấy là người bố thí hương của các mùi thơm."
+    },
+    {
+      "seg_id": "sn31.4-12:1.34",
+      "before": "Sau khi thân hoại, sau khi chết, người ấy tái sinh cộng trú với chư Thiên cư ngụ nơi hương mùi thơm.",
+      "after": "Sau khi thân hoại, sau khi chết, người ấy tái sinh cộng trú với chư Thiên cư ngụ nơi hương của các mùi thơm."
+    },
+    {
+      "seg_id": "sn31.4-12:1.35",
+      "before": "Đây chính là nhân, này Tỷ-kheo, đây chính là duyên mà ở đây có một người sau khi thân hoại, sau khi chết, tái sinh cộng trú với chư Thiên cư ngụ nơi hương mùi thơm.”",
+      "after": "Đây chính là nhân, này Tỷ-kheo, đây chính là duyên mà ở đây có một người sau khi thân hoại, sau khi chết, tái sinh cộng trú với chư Thiên cư ngụ nơi hương của các mùi thơm.”"
+    },
+    {
+      "seg_id": "sn31.23-112:1.10",
+      "before": "với chư Thiên cư ngụ nơi hương nhựa …",
+      "after": "với chư Thiên cư ngụ nơi hương nhựa cây …"
+    },
+    {
+      "seg_id": "sn31.23-112:1.11",
+      "before": "với chư Thiên cư ngụ nơi hương mùi thơm?”",
+      "after": "với chư Thiên cư ngụ nơi hương của các mùi thơm?”"
+    },
+    {
+      "seg_id": "sn31.23-112:1.14",
+      "before": "‘Chư Thiên cư ngụ nơi hương mùi thơm sống lâu, dung sắc tốt đẹp, hưởng nhiều an lạc.’",
+      "after": "‘Chư Thiên cư ngụ nơi hương của các mùi thơm sống lâu, dung sắc tốt đẹp, hưởng nhiều an lạc.’"
+    },
+    {
+      "seg_id": "sn31.23-112:1.16",
+      "before": "‘Ôi, mong sao sau khi thân hoại, sau khi chết, ta được tái sinh cộng trú với chư Thiên cư ngụ nơi hương mùi thơm!’",
+      "after": "‘Ôi, mong sao sau khi thân hoại, sau khi chết, ta được tái sinh cộng trú với chư Thiên cư ngụ nơi hương của các mùi thơm!’"
+    },
+    {
+      "seg_id": "sn31.23-112:1.27",
+      "before": "Sau khi thân hoại, sau khi chết, người ấy tái sinh cộng trú với chư Thiên cư ngụ nơi hương mùi thơm.",
+      "after": "Sau khi thân hoại, sau khi chết, người ấy tái sinh cộng trú với chư Thiên cư ngụ nơi hương của các mùi thơm."
+    },
+    {
+      "seg_id": "sn31.23-112:1.28",
+      "before": "Đây chính là nhân, này Tỷ-kheo, đây chính là duyên mà ở đây có một người sau khi thân hoại, sau khi chết, tái sinh cộng trú với chư Thiên cư ngụ nơi hương mùi thơm.”",
+      "after": "Đây chính là nhân, này Tỷ-kheo, đây chính là duyên mà ở đây có một người sau khi thân hoại, sau khi chết, tái sinh cộng trú với chư Thiên cư ngụ nơi hương của các mùi thơm.”"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iti 45 — Kinh Sống Độc Cư (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Iti 45 · Kinh Sống Độc Cư</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti44_Song_Ngu_Pali_Viet.html">&larr; Iti 44</a> · <a class="nav-link" href="iti46_Song_Ngu_Pali_Viet.html">Iti 46 &rarr;</a></div>
+    <h1 class="doc-title">Iti 45 — Kinh Sống Độc Cư</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Paṭisallānasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Phật Thuyết Như Vậy (Itivuttaka) — Chương Hai Pháp (Dukanipāta) — Phẩm Thứ Hai (Dutiyavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 20 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-iti45:0.1"><div class="vi-line"><span class="seg-id">iti45:0.1</span> Kinh Phật Thuyết Như Vậy 45</div><div class="pali-line">Itivuttaka 45</div></div><div class="seg seg-para" id="seg-iti45:0.2"><div class="vi-line"><span class="seg-id">iti45:0.2</span> Chương Hai Pháp</div><div class="pali-line">Dukanipāta</div></div><div class="seg seg-para" id="seg-iti45:0.3"><div class="vi-line"><span class="seg-id">iti45:0.3</span> Phẩm Thứ Hai</div><div class="pali-line">Dutiyavagga</div></div><div class="seg seg-h1" id="seg-iti45:0.4"><div class="vi-line"><span class="seg-id">iti45:0.4</span> Kinh Sống Độc Cư</div><div class="pali-line">Paṭisallānasutta</div></div><div class="seg seg-para" id="seg-iti45:1.1"><div class="vi-line"><span class="seg-id">iti45:1.1</span> Điều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, tôi đã nghe như vậy:</div><div class="pali-line">Vuttañhetaṁ bhagavatā vuttamarahatāti me sutaṁ:</div></div><div class="seg seg-para" id="seg-iti45:2.1"><div class="vi-line"><span class="seg-id">iti45:2.1</span> “Này các Tỷ-kheo, hãy sống ưa thích độc cư, vui thích trong độc cư, chuyên cần tu tập nội tâm tịnh chỉ, không xao lãng thiền định, thành tựu tuệ quán, thường xuyên lui tới các ngôi nhà trống.</div><div class="pali-line">“Paṭisallānārāmā, bhikkhave, viharatha paṭisallānaratā, ajjhattaṁ cetosamathamanuyuttā, anirākatajjhānā, vipassanāya samannāgatā, brūhetāro suññāgārānaṁ.</div><div class="phil-note"><strong>Ngữ văn học (iti45:2.1):</strong> Bài kinh Iti 45 nêu đầy đủ sự phối hợp cân bằng giữa định và tuệ trong đời sống viễn ly: paṭisallāna (độc cư, tĩnh lặng một mình), ajjhattaṁ cetosamathamanuyuttā (chuyên cần tu tập nội tâm tịnh chỉ), anirākatajjhānā (không xao lãng thiền định — a-nirākata từ nir-ā-√kar: không bỏ phế), vipassanāya samannāgatā (thành tựu tuệ quán), và brūhetāro suññāgārānaṁ (từ brūheti: bồi đắp, thường xuyên lui tới các ngôi nhà trống/am thất vắng lặng).</div></div><div class="seg seg-para" id="seg-iti45:2.2"><div class="vi-line"><span class="seg-id">iti45:2.2</span> Này các Tỷ-kheo, đối với những vị sống ưa thích độc cư, vui thích trong độc cư, chuyên cần tu tập nội tâm tịnh chỉ, không xao lãng thiền định, thành tựu tuệ quán, thường xuyên lui tới các ngôi nhà trống, thì có thể chờ đợi một trong hai quả vị này—</div><div class="pali-line">Paṭisallānārāmānaṁ, bhikkhave, viharataṁ paṭisallānaratānaṁ ajjhattaṁ cetosamathamanuyuttānaṁ anirākatajjhānānaṁ vipassanāya samannāgatānaṁ brūhetānaṁ suññāgārānaṁ dvinnaṁ phalānaṁ aññataraṁ phalaṁ pāṭikaṅkhaṁ—</div></div><div class="seg seg-para" id="seg-iti45:2.3"><div class="vi-line"><span class="seg-id">iti45:2.3</span> chánh trí ngay trong hiện tại, hoặc nếu còn dư y thì chứng quả Bất Lai.”</div><div class="pali-line">diṭṭheva dhamme aññā, sati vā upādisese anāgāmitā”ti.</div><div class="phil-note"><strong>Ngữ văn học (iti45:2.3):</strong> Công thức hai quả vị diṭṭheva dhamme aññā, sati vā upādisese anāgāmitā (lặp lại nhất quán suốt bộ ba Iti 45–47) cho thấy sắc thái tinh tế của từ upādisesa tùy ngữ cảnh: nếu trong Iti 44 upādisesa chỉ phần dư ngũ uẩn vật lý còn lại của bậc A-la-hán, thì trong công thức sati vā upādisese ở Iti 45–47 (với kết quả là quả Bất Lai — anāgāmitā), upādisesa chỉ phần dư vi tế của năm thượng phần kiết sử / chấp thủ còn sót lại.</div></div><div class="seg seg-para" id="seg-iti45:2.4"><div class="vi-line"><span class="seg-id">iti45:2.4</span> Thế Tôn đã nói lên ý nghĩa này.</div><div class="pali-line">Etamatthaṁ bhagavā avoca.</div></div><div class="seg seg-para" id="seg-iti45:2.5"><div class="vi-line"><span class="seg-id">iti45:2.5</span> Tại đây, điều này được nói đến như sau:</div><div class="pali-line">Tatthetaṁ iti vuccati:</div></div><div class="seg seg-verse" id="seg-iti45:3.1"><div class="vi-line"><span class="seg-id">iti45:3.1</span> “Những ai tâm an tịnh, sáng suốt,</div><div class="pali-line">“Ye santacittā nipakā,</div></div><div class="seg seg-verse" id="seg-iti45:3.2"><div class="vi-line"><span class="seg-id">iti45:3.2</span> Có chánh niệm và tu tập thiền định;</div><div class="pali-line">satimanto ca jhāyino;</div></div><div class="seg seg-verse" id="seg-iti45:3.3"><div class="vi-line"><span class="seg-id">iti45:3.3</span> Chân chánh quán chiếu Pháp,</div><div class="pali-line">Sammā dhammaṁ vipassanti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti45:3.4"><div class="vi-line"><span class="seg-id">iti45:3.4</span> Không còn quyến luyến các dục.</div><div class="pali-line">kāmesu anapekkhino.</div></div><div class="seg seg-verse" id="seg-iti45:4.1"><div class="vi-line"><span class="seg-id">iti45:4.1</span> Vui thích không phóng dật, an tịnh,</div><div class="pali-line">Appamādaratā santā,</div><div class="diff-note"><strong>Đối chiếu (iti45:4.1):</strong> Đối chiếu HT. Thích Minh Châu: Ưa muốn không phóng dật, Sống an tịnh có mặt, — Hiệu đính từ &#x27;santā&#x27;: trong bối cảnh &#x27;Appamādaratā santā&#x27; (phân từ quá khứ của √sam = an tịnh/tịch tĩnh), không phải phân từ hiện tại của √as (&#x27;có mặt&#x27;).</div></div><div class="seg seg-verse" id="seg-iti45:4.2"><div class="vi-line"><span class="seg-id">iti45:4.2</span> Thấy sự nguy hiểm trong phóng dật;</div><div class="pali-line">pamāde bhayadassino;</div><div class="phil-note"><strong>Ngữ văn học (iti45:4.2):</strong> Trong khổ kệ Appamādaratā santā, pamāde bhayadassino (tương ứng Dhp 31–32): santā là quá khứ phân từ của ngữ căn √sam (“an tịnh, tịch tĩnh”), không phải phân từ hiện tại của √as (“có mặt”); còn bhaya trong hợp từ bhayadassino mang nghĩa chuyên môn là “mối nguy hiểm, hiểm họa” cần sáng suốt nhận diện trong sự phóng dật, không phải trạng thái sợ hãi yếu đuối.</div><div class="diff-note"><strong>Đối chiếu (iti45:4.2):</strong> Đối chiếu HT. Thích Minh Châu: Thấy sợ hãi phóng dật, — Chuẩn hóa sắc thái chuyên môn của bhaya trong bhayadassino là “sự nguy hiểm” thay vì cảm xúc “sự sợ hãi”.</div></div><div class="seg seg-verse" id="seg-iti45:4.3"><div class="vi-line"><span class="seg-id">iti45:4.3</span> Họ không thể bị thối đọa,</div><div class="pali-line">Abhabbā parihānāya,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti45:4.4"><div class="vi-line"><span class="seg-id">iti45:4.4</span> Mà đã ở ngay gần kề Niết-bàn.”</div><div class="pali-line">nibbānasseva santike”ti.</div></div><div class="seg seg-para" id="seg-iti45:5.1"><div class="vi-line"><span class="seg-id">iti45:5.1</span> Ý nghĩa này cũng được Thế Tôn nói đến, tôi đã nghe như vậy.</div><div class="pali-line">Ayampi attho vutto bhagavatā, iti me sutanti.</div></div><div class="seg seg-para" id="seg-iti45:5.2"><div class="vi-line"><span class="seg-id">iti45:5.2</span> Bài thứ tám.</div><div class="pali-line">Aṭṭhamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti44_Song_Ngu_Pali_Viet.html">&larr; Iti 44</a> · <a class="nav-link" href="iti46_Song_Ngu_Pali_Viet.html">Iti 46 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>Kinh 45. Phật Thuyết Như Vậy (45) — Paṭisallānasutta</h2><p>- **Mã kinh:** `ITI 45` (*Paṭisallānasutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Phật Thuyết Như Vậy (Itivuttaka)<br>- **Phẩm / Chương:** Chương Hai - Hai Pháp · Phẩm II<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [ITI 45 — *Paṭisallānasutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/04_Kinh_Phat_Thuyet_Nhu_Vay_iti/iti45_Patisallanasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/iti45](https://suttacentral.net/iti45)</p><p>---</p><p>Ðiều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, và tôi đã được nghe:</p><p>Này các Tỷ-kheo, hãy sống ưa muốn ẩn dật thiền định, thích thú ẩn dật thiền định, chuyên chú nội tâm tịnh chỉ, không gián đoạn thiền tịnh, thành tựu quán tri, hành trì hạnh đi đến các ngôi nhà trống. Này các Tỷ-kheo sống ưa muốn ẩn dật thiền định, thích thú ẩn dật thiền tịnh, chuyên chú vào nội tâm tịnh chỉ, không gián đoạn thiền tịnh, thành tựu quán trí, hành tri hạnh đi đến các ngôi nhà trống, thời được chờ đợi là một trong hai quả này: ngay trong hiện tại được chánh trí, hay nếu có dư y, được quả Bất Lai.</p><p>Thế Tôn đã nói lên ý nghĩa này. Ở đây, điều này được nói đến.</p><p>&gt; Những ai tâm an tịnh,<br>&gt; Thông minh và thận trọng,<br>&gt; Chánh niệm tu thiền định,<br>&gt; Quán nhìn pháp chơn chánh,<br>&gt; Không chờ đợi ham muốn,<br>&gt; Ðối với các loại dục,<br>&gt; Ưa muốn không phóng dật,<br>&gt; Sống an tịnh có mặt,<br>&gt; Thấy được sự sợ hãi,<br>&gt; Trong nếp sống phóng dật,<br>&gt; Họ không bị thối đọa,<br>&gt; Họ đến gần Niết bàn.</p><p>Ý nghĩa này được Thế Tôn nói đến và tôi đã được nghe.</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb14-ptnv1.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb14-ptnv1.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

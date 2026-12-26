@@ -1,0 +1,305 @@
+{
+  "batch_id": "mn65_b02",
+  "summary": {
+    "total_findings": 11,
+    "accepted": 8,
+    "modified": 3,
+    "rejected": 0,
+    "t2_extra_refinements": 0,
+    "gate1_warnings_total": 0,
+    "gate1_warnings_false_positive": 0,
+    "gate2_hard_errors": 0,
+    "gate2_warnings": 0,
+    "philological_notes_count": 9,
+    "segments_total": 85,
+    "segments_modified": 22,
+    "final_sha256": "3ca3035e7251cddb22c29b34fa40a68f51490c30cc9839de494efb0093a2d6b1",
+    "final_sha256_short12": "3ca3035e7251",
+    "modified_segment_ids": [
+      "mn65:23.2",
+      "mn65:23.5",
+      "mn65:24.2",
+      "mn65:24.5",
+      "mn65:25.2",
+      "mn65:25.5",
+      "mn65:26.2",
+      "mn65:26.5",
+      "mn65:27.1",
+      "mn65:27.3",
+      "mn65:27.5",
+      "mn65:28.3",
+      "mn65:28.5",
+      "mn65:28.7",
+      "mn65:30.1",
+      "mn65:31.4",
+      "mn65:31.5",
+      "mn65:32.1",
+      "mn65:33.7",
+      "mn65:33.8",
+      "mn65:33.10",
+      "mn65:34.6"
+    ],
+    "cross_sutta_sync_recommendations": [
+      "Ghi nhận đồng bộ dấu phẩy trong ngoặc kép ở mn65:32.11 (‘“Thưa vâng, bạch Thế Tôn,”’) khớp với mn65_b01 (‘“Bạch Thế Tôn,”’), nhưng khác quy ước ngoài ngoặc kép ở mn58–mn60 và mn64_b01; cần thống nhất một chuẩn duy nhất ở bước biên tập tổng thể.",
+      "Đề xuất bổ sung quy ước liên kinh cho công thức kết ‘attamano ... abhinandi’ theo hướng sát từ nguyên Pāli (‘hài lòng, hoan hỷ đón nhận / tán thán’, không thêm ‘tín thọ’) như đã áp dụng thống nhất trên mn59, mn61, mn62, mn63, mn64 và nay là mn65_b02."
+    ],
+    "quote_balance": {
+      "double_curly": "14/14",
+      "single_curly": "12/12",
+      "parens": "0/0",
+      "dq_diff": 0,
+      "dq_min_depth": 0,
+      "dq_end_depth": 0,
+      "sq_diff": 0,
+      "sq_min_depth": 0,
+      "sq_end_depth": 0,
+      "paren_diff": 0,
+      "paren_min_depth": 0,
+      "paren_end_depth": 0,
+      "straight_quotes": 0,
+      "nesting_errors": 0,
+      "comma_inside_quote": 1,
+      "comma_outside_quote": 0,
+      "em_dash_vi": 3,
+      "em_dash_pali": 3,
+      "ascii_ellipsis": 0,
+      "u00d0": 0,
+      "non_nfc": 0,
+      "hidden_chars": 0,
+      "double_spaces": 0,
+      "bad_dialect": 0,
+      "bad_bhaddali": 0,
+      "html": 0,
+      "utm": 0
+    }
+  },
+  "gate1_warning_resolutions": [],
+  "adjudications": [
+    {
+      "finding_id": "R1-01",
+      "seg_id": "mn65:27.5",
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "grammar_negation",
+      "verdict": "MODIFIED",
+      "r1_issue": "Sau mệnh đề điều kiện mn65:27.4 (‘Sace mayaṁ ... karissāma—’), ‘mā ... parihāyī’ bị dịch là mệnh lệnh ‘đừng để vị ấy đánh mất...’, gây khập khiễng logic.",
+      "t2_rationale": "Đồng ý chẩn đoán ngữ pháp của R1: trong cấu trúc aposiopesis ‘sace ... karissāma— mā + aorist (parihāyī)’, tiểu từ ‘mā’ diễn đạt nỗi e ngại trước hậu quả của giả định ở vế trước. Tuy nhiên, không nhận nguyên phương án ‘kẻo...’ hay ‘e rằng... đánh mất’ vì: (1) trong tiếng Việt, cặp ‘Nếu ..., kẻo ...’ gượng về liên kết cú pháp hơn ‘Nếu ..., e rằng ...’; (2) cụm ‘e rằng ... đánh mất’ không còn marker phủ định tường minh cho regex NEGATION_REVIEW của Gate 2. Sửa thành ‘e rằng vị ấy sẽ không còn giữ được ngay cả chút lòng tin và chút lòng mến mộ mà vị ấy đang có!’ bảo toàn đồng thời: tính tự nhiên tuyệt đối của câu điều kiện-lo ngại, nghĩa gốc ‘tamhāpi parihāyī’ (mất đi chính chút sẵn có) và cực phủ định tường minh (‘không’), đạt 0 lỗi cứng / 0 cảnh báo mềm.",
+      "before": "đừng để vị ấy đánh mất luôn cả chút lòng tin và chút lòng mến mộ mà vị ấy đang có!’",
+      "after": "e rằng vị ấy sẽ không còn giữ được ngay cả chút lòng tin và chút lòng mến mộ mà vị ấy đang có!’"
+    },
+    {
+      "finding_id": "R1-02",
+      "seg_id": "mn65:28.7",
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "grammar_negation",
+      "verdict": "MODIFIED",
+      "r1_issue": "Lặp lại song song lỗi cú pháp ‘mā ... parihāyī’ ở mn65:27.5 ngay sau mn65:28.6 (‘Sace ... karissāma—’).",
+      "t2_rationale": "Đồng bộ hoàn toàn với phán quyết R1-01 tại mn65:27.5: chuyển sang ‘e rằng vị ấy sẽ không còn giữ được ngay cả ...’ để khớp cú pháp điều kiện-lo ngại tiếng Việt và giữ cực phủ định tường minh (‘không’).",
+      "before": "đừng để vị ấy đánh mất luôn cả chút lòng tin và chút lòng mến mộ mà vị ấy đang có!’",
+      "after": "e rằng vị ấy sẽ không còn giữ được ngay cả chút lòng tin và chút lòng mến mộ mà vị ấy đang có!’"
+    },
+    {
+      "finding_id": "R1-03",
+      "seg_id": "mn65:31.4",
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "lexical_precision",
+      "verdict": "ACCEPTED",
+      "r1_issue": "‘rattaññutaṁ’ đi với chủ ngữ ‘saṅgho’ (toàn thể Tăng chúng) nhưng T1 dịch là ‘sự trưởng thượng lâu năm’, vừa lặp nghĩa vừa gợi nhầm phẩm trật bậc thera.",
+      "t2_rationale": "Xác nhận theo từ nguyên Pāli: ‘rattaññutā’ = ratta (đêm / năm tháng đã qua, cùng gốc với ‘dīgharattaṁ’) + ññū (biết / từng trải) + -tā (danh từ trừu tượng), chỉ bề dày tồn tại lâu đời của cả Tăng đoàn (‘saṅgho mahattaṁ / lābhaggaṁ / yasaggaṁ / bāhusaccaṁ / rattaññutaṁ patto hoti’). Đổi thành ‘chưa đạt đến sự lâu đời’ chính xác, cô đọng, không lặp nghĩa và không lẫn với bậc thera cá nhân.",
+      "before": "chưa đạt đến sự trưởng thượng lâu năm.",
+      "after": "chưa đạt đến sự lâu đời."
+    },
+    {
+      "finding_id": "R1-04",
+      "seg_id": "mn65:31.5",
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "lexical_precision",
+      "verdict": "ACCEPTED",
+      "r1_issue": "Lặp lại song song ‘rattaññutaṁ’ ở mn65:31.4 (‘sự trưởng thượng lâu năm’).",
+      "t2_rationale": "Đồng bộ với R1-03 ở mn65:31.4 thành ‘đạt đến sự lâu đời’. Đồng thời giữ nguyên tắc bám sát 1–1 nguyên bản Mahāsaṅgīti Bilara: chỉ giữ ‘rattaññutaṁ’, không tự chêm lại ba yếu tố trước (‘lābhaggaṁ, yasaggaṁ, bāhusaccaṁ’).",
+      "before": "khi nào, này Bhaddāli, Tăng chúng đạt đến sự trưởng thượng lâu năm,",
+      "after": "khi nào, này Bhaddāli, Tăng chúng đạt đến sự lâu đời,"
+    },
+    {
+      "finding_id": "R1-05",
+      "seg_id": "mn65:23.2",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "idiom_style",
+      "verdict": "ACCEPTED",
+      "r1_issue": "Lặp ở cả 8 đoạn (23.2, 23.5, 24.2, 24.5, 25.2, 25.5, 26.2, 26.5): ‘lomaṁ pāteti’ dịch ‘chịu quy phục’ hơi nặng sắc thái khuất phục; ‘netthāraṁ vattati’ dịch ‘hành xử hướng đến sự giải tỏa’ hơi mơ hồ tâm lý.",
+      "t2_rationale": "Chấp nhận cả hai chỉnh sửa đồng bộ trên 8 phân đoạn: ‘lomaṁ pāteti’ (nghĩa đen: hạ/xẹp lông thân, ngược lại với dựng lông chống đối) → ‘chịu nhún nhường’ vừa sát hình ảnh vừa đúng tinh thần hòa giải Luật tạng; ‘netthāraṁ vattati’ (netthāra = ni- + √tar, đưa ra khỏi/giải trừ/thanh toán) → ‘hành xử hướng đến sự giải quyết vụ việc’ rõ nghĩa pháp quy Luật tạng hơn ‘sự giải tỏa’.",
+      "before": "chịu quy phục, ... hành xử hướng đến sự giải tỏa,",
+      "after": "chịu nhún nhường, ... hành xử hướng đến sự giải quyết vụ việc,"
+    },
+    {
+      "finding_id": "R1-06",
+      "seg_id": "mn65:27.1",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "style_naturalness",
+      "verdict": "ACCEPTED",
+      "r1_issue": "Lặp ở 4 đoạn (27.1, 27.3, 28.3, 28.5): ‘vahati’ dịch ‘chỉ duy trì bằng’ khiến động từ ‘duy trì’ thiếu tân ngữ, đọc lửng.",
+      "t2_rationale": "Chấp nhận phương án ‘chỉ trụ lại nhờ chút lòng tin và chút lòng mến mộ’ cho cả 4 phân đoạn: tự nhiên trong ngữ cảnh Tăng đoàn, giới từ ‘nhờ’ phản ánh chính xác cách 3 công cụ (-ena) của ‘saddhāmattakena pemamattakena’, và không tự thêm danh từ ngoài Pāli như ‘trong Tăng chúng’.",
+      "before": "chỉ duy trì bằng chút lòng tin và chút lòng mến mộ.",
+      "after": "chỉ trụ lại nhờ chút lòng tin và chút lòng mến mộ."
+    },
+    {
+      "finding_id": "R1-07",
+      "seg_id": "mn65:30.1",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "lexical_precision",
+      "verdict": "ACCEPTED",
+      "r1_issue": "‘sattesu hāyamānesu’ dịch ‘khi chúng sinh suy giảm’ dễ gợi nghĩa giảm số lượng hơn là suy thoái phẩm chất.",
+      "t2_rationale": "‘hāyamāna’ (phân từ hiện tại của ‘hāyati’, √hā) diễn đạt sự suy tàn, sa sút về phẩm hạnh/căn cơ (HTMC: ‘bị thối thất’; Sujato: ‘in decline’). Đổi sang ‘khi chúng sinh suy thoái’ chính xác hơn và sóng đôi tự nhiên với ‘Chánh pháp dần mai một’, giữ đúng chính tả ‘sinh’ theo Hiến pháp v1.1.0-LOCKED.",
+      "before": "khi chúng sinh suy giảm và Chánh pháp dần mai một,",
+      "after": "khi chúng sinh suy thoái và Chánh pháp dần mai một,"
+    },
+    {
+      "finding_id": "R1-08",
+      "seg_id": "mn65:32.1",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "fidelity_addition",
+      "verdict": "ACCEPTED",
+      "r1_issue": "Thêm từ ‘hiện diện’ không có trong Pāli ‘Appakā kho tumhe, bhaddāli, tena samayena ahuvattha’, thu hẹp mạch nối với ‘saṅgho mahattaṁ’ ở 31.1–31.2.",
+      "t2_rationale": "Nguyên bản chỉ nói ‘các ông thời ấy còn ít’ (động từ aorist ‘ahuvattha’, căn √bhū). Bỏ chữ ‘hiện diện’ và sửa thành ‘vào thời ấy các ông còn ít người’ giữ nguyên nghĩa quy mô Tăng chúng nhỏ thuở ban đầu (khớp HTMC ‘các Ông còn số ít’) và tuyệt đối không thêm ý ngoài gốc.",
+      "before": "Này Bhaddāli, vào thời ấy chỉ có ít người trong các ông hiện diện,",
+      "after": "Này Bhaddāli, vào thời ấy các ông còn ít người,"
+    },
+    {
+      "finding_id": "R1-09",
+      "seg_id": "mn65:33.7",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "lexical_precision",
+      "verdict": "MODIFIED",
+      "r1_issue": "Trong 10 kỹ năng huấn luyện ngựa hiền (lặp 2 mục cuối ở 33.8), cần rà soát ‘khurakāse’ (‘dậm móng’), từ hiếm ‘davatte’ (‘xung trận’), ‘rājavaṁse’ (‘truyền thống hoàng gia’), ‘uttame haye’ (‘sự nhanh nhẹn tối thắng’) và ‘uttame sākhalye’ (‘sự hòa nhã tối thắng’).",
+      "t2_rationale": "Phán quyết tách từng mục: (1) ‘khurakāse’ (khura = móng + kāsa = kéo/cào rạch đất, xem NCPED ‘dragging/furrowing with the hoof’) → chấp nhận ‘cào móng’; (2) ‘davatte’ (từ khó/crux MN 65, có dị bản ‘ravatte’ = hí, không có từ gốc chiến trận saṅgāma/yuddha) → chấp nhận mềm hóa sang ‘phi nhảy diễn tập’ và ghi rõ crux trong philological_notes; (3) ‘rājavaṁse’ → chấp nhận ‘phép tắc hoàng gia’ thay ‘truyền thống hoàng gia’; (4) ‘uttame sākhalye’ (sākhalya = dịu dàng, thuần tính) → chấp nhận ‘sự thuần hậu tối thắng’ (đồng bộ sang 33.8); (5) bác bỏ việc thay ‘uttame haye’ vì trong bộ ba ‘java / haya / sākhalya’, ‘java’ chỉ tốc lực thẳng còn ‘haya’ (với nghĩa bóng từ danh từ ‘ngựa/tuấn mã’) chỉ sự nhanh nhẹn/linh hoạt xoay trở (khớp truyền thống ‘tốc lực / nhanh nhẹn’ ở HTMC và ‘speed / fleetness’ ở Sujato).",
+      "before": "dậm móng, phi nước đại, xung trận, phong thái đế vương, truyền thống hoàng gia, tốc độ tối thắng, sự nhanh nhẹn tối thắng và sự hòa nhã tối thắng.",
+      "after": "cào móng, phi nước đại, phi nhảy diễn tập, phong thái đế vương, phép tắc hoàng gia, tốc độ tối thắng, sự nhanh nhẹn tối thắng và sự thuần hậu tối thắng."
+    },
+    {
+      "finding_id": "R1-10",
+      "seg_id": "mn65:33.10",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "style_and_crux_note",
+      "verdict": "ACCEPTED",
+      "r1_issue": "Câu ‘ban cho nó sự chải chuốt bộ lông và xoa bóp bằng tay’ hơi cứng do dịch sát ‘anuppavecchati’; ghi chú rõ chi tiết ngữ cảnh ‘bộ lông’ cho ‘vaṇṇiya’ và crux chính tả ‘pāṇiyañca’ vs ‘pānīya’.",
+      "t2_rationale": "Giữ vững bản đọc Mahāsaṅgīti ‘pāṇiyañca’ (âm uốn lưỡi ṇ, nguyên âm ngắn i, từ gốc ‘pāṇi’ = bàn tay, khác hẳn ‘pānīya’ = nước uống), đồng thời làm mượt cấu trúc câu tiếng Việt bỏ cách nói danh hóa nặng ‘ban cho nó sự...’, và ghi chú riêng cả ‘vaṇṇiya’ lẫn ‘pāṇiya’ trong philological_notes.",
+      "before": "người huấn luyện ngựa tiếp tục ban cho nó sự chải chuốt bộ lông và xoa bóp bằng tay.",
+      "after": "người huấn luyện ngựa tiếp tục chải chuốt bộ lông và xoa bóp bằng tay cho nó."
+    },
+    {
+      "finding_id": "R1-11",
+      "seg_id": "mn65:34.6",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "lexical_precision",
+      "verdict": "ACCEPTED",
+      "r1_issue": "‘abhinandi’ dịch ‘tín thọ’ theo thói quen cũ không có gốc từ ‘tín’ (saddhā) trong Pāli.",
+      "t2_rationale": "‘attamano’ = hài lòng/đẹp lòng và ‘abhinandi’ (abhi- + √nand) = hoan hỷ đón nhận/tán thán. Kiểm tra chéo các bài MN ngay liền trước đã duyệt (mn59_b01, mn61_b01, mn62_b01, mn63_b01, mn64_b01) đều đã bỏ ‘tín thọ’ để bám sát từ nguyên Pāli. Đổi thành ‘Tôn giả Bhaddāli hài lòng, hoan hỷ đón nhận lời Thế Tôn dạy.’ vừa chuẩn ngữ văn vừa đồng bộ mạch MN 59–65.",
+      "before": "Tôn giả Bhaddāli hoan hỷ tín thọ lời Thế Tôn dạy.",
+      "after": "Tôn giả Bhaddāli hài lòng, hoan hỷ đón nhận lời Thế Tôn dạy."
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "mn65:27.5, 28.7 (đối chiếu mn65:28.2)",
+      "note": "Cấu trúc điều kiện-lo ngại ngắt nhịp (aposiopesis) ‘Sace mayaṁ ... kāraṇaṁ karissāma— mā yampissa taṁ saddhāmattakaṁ pemamattakaṁ tamhāpi parihāyī’ti’ dùng tiểu từ ‘mā’ + aorist (parihāyi, trường hóa i > ī trước ’ti) để biểu thị nỗi sợ hậu quả xảy ra. Bản Final dịch 27.5 và 28.7 thành ‘e rằng vị ấy sẽ không còn giữ được ngay cả...’ để vừa tự nhiên trong tiếng Việt sau vế ‘Nếu...—’, vừa giữ nguyên cực phủ định tường minh (‘không’); riêng 28.2 không có mệnh đề ‘Sace’ đi trước (trực tiếp sau ‘rakkheyyuṁ:’) nên bảo lưu ‘đừng để người ấy đánh mất luôn cả...’."
+    },
+    {
+      "seg_id": "mn65:31.4, 31.5",
+      "note": "‘rattaññutaṁ’ (ratta ‘đêm/năm tháng’ + ññū ‘từng trải’ + -tā) đi cùng chủ ngữ ‘saṅgho’ chỉ sự lâu đời của toàn thể Tăng chúng, khác với danh hiệu cá nhân ‘trưởng thượng’ (thera) hay ‘địa vị kỳ cựu’. Đổi sang ‘sự lâu đời’ ở cả hai đoạn; đồng thời giữ đúng 1–1 nguyên bản Mahāsaṅgīti Bilara ở 31.5 (chỉ nêu ‘rattaññutaṁ’, không tự chêm 3 mục trước từ 31.4)."
+    },
+    {
+      "seg_id": "mn65:23.2, 23.5, 24.2, 24.5, 25.2, 25.5, 26.2, 26.5",
+      "note": "Cặp thành ngữ Luật tạng ‘lomaṁ pāteti’ (nghĩa đen: hạ/xẹp lông xuống, đối lập phản xạ dựng lông khi giận dữ/kháng cự) và ‘netthāraṁ vattati’ (netthāra < ni- + √tar: đưa ra khỏi tranh tụng, thanh toán/giải trừ vụ việc) được chỉnh đồng bộ cả 8 đoạn thành ‘chịu nhún nhường’ và ‘hành xử hướng đến sự giải quyết vụ việc’, sát nghĩa và tự nhiên hơn ‘chịu quy phục’ / ‘sự giải tỏa’."
+    },
+    {
+      "seg_id": "mn65:27.1, 27.3, 28.3, 28.5",
+      "note": "‘vahati’ (√vah: chuyên chở, trôi đi, tiếp tục cầm cự) kết hợp cách 3 công cụ ‘saddhāmattakena ... pemamattakena’ được dịch thành ‘chỉ trụ lại nhờ chút lòng tin và chút lòng mến mộ’, khắc phục tình trạng thiếu tân ngữ của ‘duy trì’ ở T1 mà không thêm từ ngoài nguyên bản."
+    },
+    {
+      "seg_id": "mn65:30.1",
+      "note": "‘sattesu hāyamānesu’ kết hợp phân biệt từ đồng âm ‘satta’ (chúng sinh, không phải số bảy) với nghĩa suy tàn về phẩm chất của ‘hāyamāna’ (√hā) → ‘khi chúng sinh suy thoái’, đối xứng nhịp nhàng với ‘Chánh pháp dần mai một’ và tuân thủ chính tả toàn dân ‘sinh’ (Hiến pháp v1.1.0-LOCKED)."
+    },
+    {
+      "seg_id": "mn65:32.1",
+      "note": "‘Appakā kho tumhe, bhaddāli, tena samayena ahuvattha’ không có từ tương đương ‘hiện diện’ (có mặt tại buổi thuyết hôm ấy). Lược từ thêm này thành ‘vào thời ấy các ông còn ít người’ để khôi phục mạch lập luận liền trước (mn65:31.1–31.2: thuở Tăng chúng chưa lớn mạnh)."
+    },
+    {
+      "seg_id": "mn65:33.7, 33.8",
+      "note": "Bảo toàn đủ 10/10 kỹ năng luyện ngựa hiền (‘assājānīya’) và rà soát chính xác từng từ: ‘khurakāse’ (‘cào móng’, khớp NCPED dragging/furrowing with the hoof), crux ‘davatte’ (dị bản ‘ravatte’ = hí; mềm hóa thành ‘phi nhảy diễn tập’ thay vì giả định quân sự ‘xung trận’), ‘rājavaṁse’ (‘phép tắc hoàng gia’), phân biệt ‘uttame jave’ (‘tốc độ tối thắng’) với ‘uttame haye’ (‘sự nhanh nhẹn tối thắng’), và ‘uttame sākhalye’ (‘sự thuần hậu tối thắng’, đồng bộ sang 33.8)."
+    },
+    {
+      "seg_id": "mn65:33.10",
+      "note": "Crux chính tả quyết định trong MN 65: nguyên bản Mahāsaṅgīti chép ‘pāṇiyañca’ (âm uốn lưỡi ṇ, nguyên âm ngắn i, từ gốc ‘pāṇi’ = bàn tay), phân biệt tuyệt đối với ‘pānīya’ (nước uống); do đó giữ nghĩa ‘xoa bóp bằng tay’ (cùng ‘vaṇṇiyañca’ = ‘chải chuốt bộ lông’, trong đó ‘bộ lông’ là chi tiết diễn giải từ ngữ cảnh loài ngựa cho sắc thái chăm sóc diện mạo ‘vaṇṇiya’). Câu được làm mượt thành ‘tiếp tục chải chuốt bộ lông và xoa bóp bằng tay cho nó.’."
+    },
+    {
+      "seg_id": "mn65:34.6, 34.7",
+      "note": "Phân tích sát từ nguyên ‘attamano’ (hài lòng) và ‘abhinandi’ (hoan hỷ đón nhận, không có gốc ‘tín’/saddhā), đổi ‘hoan hỷ tín thọ’ thành ‘hài lòng, hoan hỷ đón nhận’ khớp quy ước liên kinh mn59–mn64. Câu kết 34.7 giữ nguyên chuẩn dấu phụ ‘Bhaddāli’ và thứ tự ‘pañcamaṁ’ (‘bài kinh thứ năm’). Hậu kiểm 85/85 đoạn: DQ=14/14 (diff=0, min=0), SQ=12/12 (diff=0, min=0), PR=0/0, straight=0, nest_err=0, em_dash VI/Pāli=3/3, comma_in=1 (mn65:32.11 khớp mn65_b01), ASCII ellipsis=0, U+00D0=0, non-NFC=0, ẩn=0, khoảng trắng kép=0, phương ngữ=0, lỗi Bhaddāli=0, HTML=0."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "mn65:23.2, 23.5, 24.2, 24.5, 25.2, 25.5, 26.2, 26.5",
+      "minh_chau": "không/có tự lắng dịu, không/có chấm dứt giới tội (SC 37–40)",
+      "new_vi": "‘chịu nhún nhường, hành xử hướng đến sự giải quyết vụ việc’ (phủ định tương ứng ở 4 đoạn bất hợp tác)",
+      "reason": "Cập nhật ghi chú T1 theo R1-05: mềm hóa ‘chịu quy phục’ → ‘chịu nhún nhường’ và làm rõ ‘sự giải tỏa’ → ‘sự giải quyết vụ việc’ cho ‘lomaṁ pāteti, netthāraṁ vattati’."
+    },
+    {
+      "seg_id": "mn65:27.1, 27.3, 28.3, 28.5",
+      "minh_chau": "còn sống (trong Tăng chúng) với một ít lòng tin, với một ít lòng thương (SC 41)",
+      "new_vi": "chỉ trụ lại nhờ chút lòng tin và chút lòng mến mộ",
+      "reason": "Chấp nhận R1-06: bỏ ‘duy trì bằng’ (thiếu tân ngữ), dùng ‘trụ lại nhờ’ sát ‘vahati’ và cách 3 công cụ."
+    },
+    {
+      "seg_id": "mn65:27.5, 28.7",
+      "minh_chau": "Vậy chúng ta hãy đừng để cho chút ít lòng tin, chút ít lòng thương của vị ấy (bị) đoạn diệt (SC 41)",
+      "new_vi": "e rằng vị ấy sẽ không còn giữ được ngay cả chút lòng tin và chút lòng mến mộ mà vị ấy đang có!’",
+      "reason": "Điều chỉnh R1-01/R1-02: sửa câu điều kiện-lo ngại ngắt nhịp ‘sace ...— mā ... parihāyī’ tự nhiên hơn ‘đừng để’ và giữ cực phủ định tường minh (‘không’)."
+    },
+    {
+      "seg_id": "mn65:30.1",
+      "minh_chau": "khi các loài hữu tình bị thối thất (SC 44)",
+      "new_vi": "khi chúng sinh suy thoái và Chánh pháp dần mai một",
+      "reason": "Cập nhật ghi chú T1 theo R1-07: đổi ‘suy giảm’ → ‘suy thoái’ cho sát sắc thái phẩm chất của ‘hāyamānesu’."
+    },
+    {
+      "seg_id": "mn65:31.4, 31.5",
+      "minh_chau": "chưa/đã đạt được địa vị kỳ cựu (SC 44)",
+      "new_vi": "chưa đạt đến sự lâu đời / đạt đến sự lâu đời",
+      "reason": "Cập nhật ghi chú T1 theo R1-03/R1-04: sửa ‘sự trưởng thượng lâu năm’ → ‘sự lâu đời’ cho ‘rattaññutaṁ’ gắn với toàn thể Tăng chúng; giữ nguyên lược 3 mục ở 31.5 đúng Mahāsaṅgīti."
+    },
+    {
+      "seg_id": "mn65:32.1",
+      "minh_chau": "các Ông còn số ít (SC 45)",
+      "new_vi": "Này Bhaddāli, vào thời ấy các ông còn ít người,",
+      "reason": "Chấp nhận R1-08: bỏ từ thêm ‘hiện diện’ để nối thẳng mạch quy mô Tăng chúng ở 31.1–31.2."
+    },
+    {
+      "seg_id": "mn65:33.7, 33.8",
+      "minh_chau": "đi đầu móng chân, chạy phi, hí, các trò chơi vương giả, vương lực, ... tối thượng thiện hành (SC 53)",
+      "new_vi": "cào móng, phi nước đại, phi nhảy diễn tập, phong thái đế vương, phép tắc hoàng gia, tốc độ tối thắng, sự nhanh nhẹn tối thắng và sự thuần hậu tối thắng",
+      "reason": "Cập nhật ghi chú T1 theo R1-09: chỉnh ‘khurakāse’ (‘cào móng’), ‘davatte’ (‘phi nhảy diễn tập’ + ghi nhận crux ‘ravatte’), ‘rājavaṁse’ (‘phép tắc hoàng gia’), ‘sākhalye’ (‘sự thuần hậu tối thắng’, đồng bộ 33.8)."
+    },
+    {
+      "seg_id": "mn65:33.10",
+      "minh_chau": "giúp thêm con ngựa ấy về phần sắc đẹp và trang sức (SC 54)",
+      "new_vi": "người huấn luyện ngựa tiếp tục chải chuốt bộ lông và xoa bóp bằng tay cho nó.",
+      "reason": "Chấp nhận R1-10: làm mượt cú pháp ‘anuppavecchati’, bảo lưu đọc âm uốn lưỡi ‘pāṇiyañca’ (‘bàn tay’, không phải ‘nước uống’)."
+    },
+    {
+      "seg_id": "mn65:34.6",
+      "minh_chau": "Tôn giả Bhaddali hoan hỷ tín thọ lời Thế Tôn dạy. (SC 56)",
+      "new_vi": "Tôn giả Bhaddāli hài lòng, hoan hỷ đón nhận lời Thế Tôn dạy.",
+      "reason": "Chấp nhận R1-11: bỏ ‘tín thọ’ (không có gốc ‘saddhā’), đồng bộ ‘attamano ... abhinandi’ với mn59–mn64 và giữ đúng dấu phụ ‘Bhaddāli’."
+    }
+  ]
+}

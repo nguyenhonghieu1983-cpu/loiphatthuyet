@@ -1,0 +1,417 @@
+{
+  "batch_id": "an4_b32",
+  "phase": "phase5_07",
+  "sutta_range": "an4.184–an4.186",
+  "sutta_titles": [
+    "an4.184: Kinh Không Sợ Hãi (Abhayasutta)",
+    "an4.185: Kinh Sự Thật Của Bà-la-môn (Brāhmaṇasaccasutta)",
+    "an4.186: Kinh Hướng Đặt Vấn Đề (Ummaggasutta) [ĐÃ ĐỔI TỪ 'Kinh Đường Hầm' — CẦN ĐỒNG BỘ config.py]"
+  ],
+  "config_sync_required": [
+    {
+      "uid": "an4.186",
+      "field": "title_vi",
+      "old_value": "Kinh Đường Hầm",
+      "new_value": "Kinh Hướng Đặt Vấn Đề",
+      "reason": "F01 (HIGH): khớp nghĩa tích cực ummaggo trong thân kinh (an4.186:2.2, 4.2, 6.2, 8.2)."
+    }
+  ],
+  "segment_count": 149,
+  "final_sha256": "ca04cbae2f2df7f614a9584655158d2f6a4347e0a5daa8bf5c350e33ae913d48",
+  "r1_summary": {
+    "total_findings": 15,
+    "by_severity": {
+      "HIGH": 1,
+      "MEDIUM": 2,
+      "LOW": 7,
+      "INFO": 5
+    },
+    "critical_focus": "1H (F01 an4.186:0.3 Ummaggasutta 'Kinh Đường Hầm' lệch thân kinh); 2M (F02 an4.185:6.2 …pe… & tadabhiññāya; F03 an4.186 đại từ 'thầy' → 'ông' trên 8 đoạn); 7L (F04–F10); 5I (F11–F15)."
+  },
+  "t2_summary": {
+    "verdict_counts": {
+      "ACCEPTED": 9,
+      "MODIFIED": 4,
+      "REJECTED": 2
+    },
+    "edited_segments_count": 33,
+    "edited_segments": [
+      "an4.184:6.1",
+      "an4.184:6.4",
+      "an4.184:9.5",
+      "an4.184:10.1",
+      "an4.184:10.4",
+      "an4.184:11.1",
+      "an4.185:1.2",
+      "an4.185:2.2",
+      "an4.185:3.3",
+      "an4.185:4.1",
+      "an4.185:4.4",
+      "an4.185:4.6",
+      "an4.185:5.4",
+      "an4.185:6.2",
+      "an4.185:7.2",
+      "an4.185:7.4",
+      "an4.185:7.6",
+      "an4.186:0.3",
+      "an4.186:2.2",
+      "an4.186:2.3",
+      "an4.186:4.2",
+      "an4.186:4.3",
+      "an4.186:4.4",
+      "an4.186:5.2",
+      "an4.186:5.3",
+      "an4.186:6.2",
+      "an4.186:6.3",
+      "an4.186:6.4",
+      "an4.186:6.5",
+      "an4.186:6.11",
+      "an4.186:8.2",
+      "an4.186:8.3",
+      "an4.186:8.4"
+    ],
+    "philological_notes_count": 10,
+    "quote_balance": {
+      "double": "26/26",
+      "single": "40/40",
+      "double_diff": 0,
+      "single_diff": 0,
+      "nesting_errors": 0,
+      "nesting_error_details": [],
+      "by_sutta": {
+        "an4.184": {
+          "double": "3/3",
+          "single": "9/9",
+          "double_diff": 0,
+          "single_diff": 0
+        },
+        "an4.185": {
+          "double": "4/4",
+          "single": "20/20",
+          "double_diff": 0,
+          "single_diff": 0
+        },
+        "an4.186": {
+          "double": "19/19",
+          "single": "11/11",
+          "double_diff": 0,
+          "single_diff": 0
+        }
+      }
+    },
+    "hygiene_clean": true,
+    "hygiene_issues": [],
+    "em_dash_balance": "1/1",
+    "em_dash_note": "1 dấu gạch ngang dài (—) tại an4.186:4.7 khớp đúng dấu '—' sau desitā trong nguyên bản Bilara Pāli."
+  },
+  "known_gate_false_positives": [],
+  "adjudications": [
+    {
+      "id": "F01",
+      "seg_id": "an4.186:0.3",
+      "severity": "HIGH",
+      "category": "TITLE_BODY_MISMATCH",
+      "verdict": "ACCEPTED",
+      "reason": "Sửa tiêu đề Ummaggasutta từ 'Kinh Đường Hầm' (nghĩa địa lý vật lý ở văn cảnh khác như Jātaka) sang 'Kinh Hướng Đặt Vấn Đề', khớp 100% với bốn lượt khen ngợi 'Bhaddako kho te, bhikkhu, ummaggo' ('hướng đặt vấn đề của ông thật tốt đẹp') tại an4.186:2.2, 4.2, 6.2, 8.2, đồng thời khắc phục nghĩa dịch nhầm 'Con Đường Sai Lạc' ở bản HT. Thích Minh Châu. CẦN ĐỒNG BỘ config.py cho an4.186:0.3 -> 'Kinh Hướng Đặt Vấn Đề'.",
+      "applied_segs": [
+        "an4.186:0.3"
+      ],
+      "final_text": "Kinh Hướng Đặt Vấn Đề"
+    },
+    {
+      "id": "F02",
+      "seg_id": "an4.185:6.2",
+      "severity": "MEDIUM",
+      "category": "ELLIPSIS_AND_FORMULA",
+      "verdict": "ACCEPTED",
+      "reason": "Sửa trọn cả 2 lỗi tại đoạn tỉnh lược …pe…: (1) chèn dấu ngăn lược '…' và viết hoa 'Nhờ' sau dấu đóng nháy đơn để báo rõ khoảng tỉnh lược 'dukkhā vipariṇāmadhammā’ti. Iti vadaṁ brāhmaṇo... Api ca yadeva tattha saccaṁ' (đồng điệu cách trình bày EN Sujato); (2) khôi phục quy chiếu 'tad-' trong tadabhiññāya thành 'chính điều chân thật trong đó', thống nhất công thức với 4.7, 5.5, 7.5 và tránh hiểu nhầm 'điều ấy' trỏ ngược về vế cụt 'vô thường'.",
+      "applied_segs": [
+        "an4.185:6.2"
+      ],
+      "final_text": "‘Tất cả các hữu đều là vô thường…’ … Nhờ thắng tri chính điều chân thật trong đó, vị ấy chỉ thực hành hướng đến sự nhàm chán, ly tham và đoạn diệt đối với các hữu."
+    },
+    {
+      "id": "F03",
+      "seg_id": "an4.186:2.2",
+      "severity": "MEDIUM",
+      "category": "PRONOUN_REGISTER",
+      "verdict": "ACCEPTED",
+      "reason": "Đổi đại từ Thế Tôn xưng gọi một vị Tỷ-kheo đơn lẻ (te, tvaṁ) từ 'thầy' (kế thừa bản HT. Minh Châu) sang 'ông' trên cả 8 đoạn an4.186:2.2, 2.3, 4.2, 4.3, 6.2, 6.3, 8.2, 8.3, đúng vai vế Bậc Đạo sư với đệ tử và khớp hoàn toàn tiền lệ dự án (an3.84:1.5, 1.9, 2.1 dùng 'này Tỷ-kheo, ông'; an4.76:5.2 và an4.185:3.1 dùng 'các ông'; 0/27 lô AN4 đã chốt dùng 'thầy').",
+      "applied_segs": [
+        "an4.186:2.2",
+        "an4.186:2.3",
+        "an4.186:4.2",
+        "an4.186:4.3",
+        "an4.186:6.2",
+        "an4.186:6.3",
+        "an4.186:8.2",
+        "an4.186:8.3"
+      ],
+      "final_text": "Này Tỷ-kheo, hướng đặt vấn đề của ông thật tốt đẹp, biện tài của ông thật tốt đẹp, câu hỏi của ông thật khéo léo. / Vì rằng, này Tỷ-kheo, ông đã hỏi như sau:"
+    },
+    {
+      "id": "F04",
+      "seg_id": "an4.185:0.3",
+      "severity": "LOW",
+      "category": "TERMINOLOGY_NUANCE",
+      "verdict": "MODIFIED",
+      "reason": "Giữ nguyên tiêu đề an4.185:0.3 là 'Kinh Sự Thật Của Bà-la-môn' theo lối tựa khái quát tiếng Việt (tương đồng '19. Phẩm Bà-la-môn' cho Brāhmaṇavagga) và giữ ổn định config.py, nhưng bổ sung 'các' tại cả 4 đoạn thân kinh (an4.185:2.2, 3.3, 4.1, 7.6) thành 'sự thật của các Bà-la-môn' để loại bỏ mơ hồ số lượng và bảo toàn liên kết từ vựng với 'saccaṁ āha, no musā' ('sự thật'), không nâng nhầm lên thuật ngữ khóa 'Thánh đế' (ariyasacca).",
+      "applied_segs": [
+        "an4.185:2.2",
+        "an4.185:3.3",
+        "an4.185:4.1",
+        "an4.185:7.6"
+      ],
+      "final_text": "“Sự thật của các Bà-la-môn là thế này, sự thật của các Bà-la-môn là thế kia.” / “Này các du sĩ, bốn sự thật của các Bà-la-môn này đã được Ta tự mình chứng ngộ bằng thắng trí và tuyên bố."
+    },
+    {
+      "id": "F05",
+      "seg_id": "an4.185:7.2",
+      "severity": "LOW",
+      "category": "SYNTAX_PRECISION",
+      "verdict": "ACCEPTED",
+      "reason": "Gỡ liên từ 'hay là' không có trong nguyên bản (không có vā), dịch sát cấu trúc sở hữu cách 'kassaci kiñcanatasmiṁ' nối thẳng mạch với 'ākiñcaññaṁ paṭipadaṁ' ('con đường vô sở hữu') ở 7.5.",
+      "applied_segs": [
+        "an4.185:7.2"
+      ],
+      "final_text": "‘Ta không là gì của bất kỳ ai ở bất cứ đâu; và cũng không có gì là của ta ở bất cứ nơi nào, đối với bất cứ điều gì.’"
+    },
+    {
+      "id": "F06",
+      "seg_id": "an4.184:6.1",
+      "severity": "LOW",
+      "category": "WORD_CHOICE",
+      "verdict": "ACCEPTED",
+      "reason": "Đổi 'sự quyết định' thành 'sự xác quyết' cho niṭṭhaṅgata / aniṭṭhaṅgato tại cả 4 đoạn an4.184:6.1, 6.4, 10.1, 10.4, diễn đạt chính xác trạng thái tâm tin chắc dứt khoát không còn nghi hoặc đối với chánh pháp (nâng độ sắc nét so với 'quyết định' ở sn22.81:12.9).",
+      "applied_segs": [
+        "an4.184:6.1",
+        "an4.184:6.4",
+        "an4.184:10.1",
+        "an4.184:10.4"
+      ],
+      "final_text": "Lại nữa, này Bà-la-môn, ở đây có người còn nghi ngờ, do dự, chưa đạt đến sự xác quyết đối với chánh pháp."
+    },
+    {
+      "id": "F07",
+      "seg_id": "an4.184:5.6",
+      "severity": "LOW",
+      "category": "WORD_CHOICE",
+      "verdict": "REJECTED",
+      "reason": "Bác bỏ đề xuất đổi 'Ôi,' của tiểu từ hô ngữ bho trong lời tự nhủ (an4.184:5.6, 9.6). Hai đoạn này khớp nguyên văn TM đã chốt (mn129:5.7 và mn129:30.7 đều dùng 'Ôi, cảnh giới nào dành cho...'). Trong tiếng Việt độc thoại nội tâm ('tassa evaṁ hoti:'), 'Này,' nghe gượng như gọi người khác, 'Thật vậy,' làm nhòa phân biệt giữa bho (hô ngữ) và vata ('Quả thật,' ở 9.4), còn 'Ôi,' diễn đạt tự nhiên cả nỗi thở dài hối tiếc (5.6) lẫn niềm cảm khái vững tâm (9.6) mà không trùng 'Than ôi,' (vata) ở 5.4.",
+      "applied_segs": [],
+      "final_text": "Ôi, cảnh giới nào dành cho những kẻ không làm điều tốt đẹp, không làm điều thiện, không làm chỗ nương náu cho người sợ hãi, mà làm điều ác, làm điều hung bạo, làm điều tội lỗi, thì sau khi chết ta sẽ đi đến cảnh giới ấy.’"
+    },
+    {
+      "id": "F08",
+      "seg_id": "an4.184:3.3",
+      "severity": "LOW",
+      "category": "IDIOM_LITERALISM",
+      "verdict": "REJECTED",
+      "reason": "Bác bỏ đề xuất đổi 'chạm đến' thành 'ập đến' hoặc 'mắc phải' trên 16 đoạn an4.184:3.3–10.3. Động từ phusati / phuṭṭha mang gốc nghĩa xúc chạm (tương ứng danh từ khóa 'xúc'); giữ 'chạm đến' bảo toàn trọn vẹn cấu trúc chủ-bị song song (tamenaṁ... phusati / tassa... phuṭṭhassa), không làm lệch ngữ pháp do nội động từ 'ập đến' ghép gượng với 'bị', không thêm sắc thái quân sự/thần linh như 'tấn công'/'giáng xuống', và không làm mất chủ ngữ 'rogātaṅko' như khi đổi sang 'mắc phải'.",
+      "applied_segs": [],
+      "final_text": "Rồi một chứng bệnh trầm trọng chạm đến người ấy. Khi bị một chứng bệnh trầm trọng chạm đến, người ấy nghĩ như sau:"
+    },
+    {
+      "id": "F09",
+      "seg_id": "an4.186:4.4",
+      "severity": "LOW",
+      "category": "STYLE_QUOTE_CONSISTENCY",
+      "verdict": "MODIFIED",
+      "reason": "Chấp nhận loại bỏ chữ 'là' gượng trước cụm lặp đôi tại an4.186:4.4, 6.4, 8.4 nhưng KHÔNG chèn ngoặc kép cấp ba “...” bên trong ngoặc đơn ‘...’ như gợi ý R1, vì nguyên bản Bilara Pāli tại 4.4, 6.4, 8.4 cũng lược dấu trích dẫn trong cùng cấp để giữ chuẩn lồng ngoặc hai tầng (“ → ‘ → ’ → ”). Đổi 'người ta nói là ' thành 'người ta nói: ' giúp đồng bộ nhịp câu với 3.2, 5.2, 7.2 và đảm bảo 0 lỗi lồng ngoặc.",
+      "applied_segs": [
+        "an4.186:4.4",
+        "an4.186:6.4",
+        "an4.186:8.4"
+      ],
+      "final_text": "‘Bạch Thế Tôn, người ta nói: bậc nghe nhiều, trì pháp; bậc nghe nhiều, trì pháp."
+    },
+    {
+      "id": "F10",
+      "seg_id": "an4.185:4.6",
+      "severity": "LOW",
+      "category": "TERMINOLOGY_NUANCE",
+      "verdict": "ACCEPTED",
+      "reason": "Đổi 'không nghĩ' thành 'không khởi niệm' cho động từ maññati (15 lượt trên 3 đoạn an4.185:4.6, 5.4, 7.4) nhằm làm bật sắc thái mạn tưởng/chấp tưởng mạnh hơn 'nghĩ' (cinteti / evaṁ hoti), tránh lặp từ 'là' khi so với 'không tự cho là', giữ nguyên cấu trúc trích dẫn trực tiếp ‘...’ cho '-ti' và khớp tiền lệ snp4.15:17.1.",
+      "applied_segs": [
+        "an4.185:4.6",
+        "an4.185:5.4",
+        "an4.185:7.4"
+      ],
+      "final_text": "Do điều ấy, vị ấy không khởi niệm ‘Ta là Sa-môn’, không khởi niệm ‘Ta là Bà-la-môn’, không khởi niệm ‘Ta hơn’, không khởi niệm ‘Ta bằng’, không khởi niệm ‘Ta thua kém’."
+    },
+    {
+      "id": "F11",
+      "seg_id": "an4.185:1.2",
+      "severity": "INFO",
+      "category": "REDUNDANCY_AND_QUANTIFIER",
+      "verdict": "ACCEPTED",
+      "reason": "Lược chú thích thừa '(Sippinikātīra)' (vì Sippinikā đã giữ nguyên dấu phụ Pāli và tīra đã dịch là 'bờ', thống nhất với an4.185:1.3; riêng '(Gijjhakūṭa)' ở 1.1 được giữ do 'Linh Thứu' là tên dịch Hán-Việt) và đổi 'nhiều vị du sĩ rất nổi tiếng khác' thành 'các vị du sĩ rất nổi tiếng khác' cho sát cụm 'aññe ca' không có sambahulā.",
+      "applied_segs": [
+        "an4.185:1.2"
+      ],
+      "final_text": "Lúc bấy giờ, nhiều vị du sĩ rất nổi tiếng trú tại khu vườn du sĩ bên bờ sông Sippinikā, như là Annabhāra, Varadhara, du sĩ Sakuludāyī và các vị du sĩ rất nổi tiếng khác."
+    },
+    {
+      "id": "F12",
+      "seg_id": "an4.186:5.2",
+      "severity": "INFO",
+      "category": "TERMINOLOGY_NUANCE",
+      "verdict": "ACCEPTED",
+      "reason": "Đổi 'trí tuệ thể nhập' thành 'trí tuệ xuyên thấu' cho nibbedhikapañño trên cả 5 đoạn (an4.186:5.2, 5.3, 6.4, 6.5, 6.11) để nối khít ẩn dụ đâm thủng/xuyên thấu với ativijjha passati ('xuyên thấu mà thấy được') ở 6.7–6.10 và khớp tiền lệ an3.112:5.4, 6.4, 7.2 cùng mn87:29.2.",
+      "applied_segs": [
+        "an4.186:5.2",
+        "an4.186:5.3",
+        "an4.186:6.4",
+        "an4.186:6.5",
+        "an4.186:6.11"
+      ],
+      "final_text": "“Bạch Thế Tôn, người ta nói: ‘bậc đa văn có trí tuệ xuyên thấu; bậc đa văn có trí tuệ xuyên thấu’."
+    },
+    {
+      "id": "F13",
+      "seg_id": "an4.184:5.5",
+      "severity": "INFO",
+      "category": "FORMULA_MICRO_CONSISTENCY",
+      "verdict": "ACCEPTED",
+      "reason": "Đồng bộ nhịp công thức đối xứng ở 4 vế (5.4, 5.5, 9.4, 9.5) bằng cách lược 2 chữ 'đã' lặp thừa tại an4.184:9.5 để khớp mẫu câu gọn và nhất quán với 5.4, 5.5, 9.4 (cùng đặt 'đã' duy nhất ở động từ đầu).",
+      "applied_segs": [
+        "an4.184:9.5"
+      ],
+      "final_text": "ta đã làm điều tốt đẹp, làm điều thiện, làm chỗ nương náu cho người sợ hãi."
+    },
+    {
+      "id": "F14",
+      "seg_id": "an4.184:11.1",
+      "severity": "INFO",
+      "category": "ELLIPSIS_NOTATION",
+      "verdict": "MODIFIED",
+      "reason": "Giữ ký hiệu '…' cho …pe… theo đúng quy chuẩn toàn dự án (0/786 lô đã chốt dùng '[lược]'), đồng thời đổi 'người cư sĩ' thành 'người cận sự nam' để thể hiện rõ giống đực của upāsakaṁ và khớp tiền lệ đa số (an2.16:3.4, an2.17:3.1, an2.34:3.1, an2.37:10.4, an2.38:4.1, an3.53:5.4, an3.54:8.2, an3.55:5.2), giữ đại từ 'tôi' nhất quán với an4.184:2.1.",
+      "applied_segs": [
+        "an4.184:11.1"
+      ],
+      "final_text": "“Thật tuyệt vời, thưa Tôn giả Gotama! Thật tuyệt vời, thưa Tôn giả Gotama! … Từ hôm nay cho đến trọn đời, xin Tôn giả Gotama ghi nhận tôi là người cận sự nam đã quy y.”"
+    },
+    {
+      "id": "F15",
+      "seg_id": "an4.185:4.4",
+      "severity": "INFO",
+      "category": "MINOR_AMBIGUITY",
+      "verdict": "MODIFIED",
+      "reason": "Không dùng gợi ý đầu 'đều không được phép giết hại' của R1 vì vẫn mang nguyên tính mơ hồ chủ động/bị động, cũng tránh 'không đáng bị' hơi nhẹ sắc thái quy phạm so với avajjhā (tính từ khả năng bị động phủ định của √vadh). Chốt '‘Tất cả các loài hữu tình đều không nên bị giết hại.’' — bị động rõ ràng 100%, giữ gốc nghĩa sát hại và khớp sắc thái EN Sujato ('should be killed').",
+      "applied_segs": [
+        "an4.185:4.4"
+      ],
+      "final_text": "‘Tất cả các loài hữu tình đều không nên bị giết hại.’"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "an4.184:0.2",
+      "term": "19. Brāhmaṇavagga",
+      "note": "Bảo toàn tên phẩm '19. Phẩm Bà-la-môn' khớp Mahāsaṅgīti Bilara; đính chính lỗi đầu đề web của bản HT. Thích Minh Châu vốn ghi nhầm thành 'XIX. Phẩm Chiến Sĩ' (thuộc phẩm Yodhājīva trước đó)."
+    },
+    {
+      "seg_id": "an4.184:3.5, 4.4, 7.5, 8.4; 7.4, 8.1, 8.3",
+      "term": "Hiệu đính phủ định & liên từ ca (đối chiếu HT. Minh Châu)",
+      "note": "Giữ toàn bộ hiệu đính trọng yếu của T1 so với bản cũ: khôi phục từ phủ định 'na' bị rớt tại 7.4 và 8.3 ('không nghĩ như sau:'), sửa thêm nhầm 'không' trước 'vītarāgo' tại 8.1 ('đã ly tham đối với thân'), sửa 'ca' bị dịch thành 'hay' tại 3.5, 4.4, 7.5, 8.4 ('và'), khôi phục động từ kilamati ('mỏi mệt') cùng 6 tính từ bị lược bằng dấu … tại 4.1, 7.2, 8.1."
+    },
+    {
+      "seg_id": "an4.184:6.1, 6.4, 10.1, 10.4",
+      "term": "aniṭṭhaṅgato / niṭṭhaṅgato saddhamme",
+      "note": "Nâng cấp 'sự quyết định' lên 'sự xác quyết' (chưa/đã đạt đến sự xác quyết đối với chánh pháp) để phản ánh đúng trạng thái kết luận vững chắc, dứt hết nghi hoặc (niṭṭha + gata), phân biệt với nghĩa thông thường 'ra quyết định' (F06). Ghi chú song song sn22.81:12.9 từng dùng 'quyết định'."
+    },
+    {
+      "seg_id": "an4.184:3.3–10.3; 5.6, 9.6; 11.1",
+      "term": "phusati / bho / upāsakaṁ",
+      "note": "Giữ 'chạm đến' (√phus) bảo toàn cấu trúc chủ-bị tamenaṁ... phusati / phuṭṭhassa qua 16 đoạn (F08) và giữ 'Ôi,' cho hô ngữ tự nhủ bho khớp TM mn129:5.7, 30.7 (F07); chốt 'người cận sự nam' thể hiện đúng giống đực của upāsakaṁ theo 8 tiền lệ an2–an3, giữ 'tôi' nhất quán với 2.1 và giữ '…' cho …pe… theo chuẩn toàn kho (F14)."
+    },
+    {
+      "seg_id": "an4.185:0.3, 2.2, 3.3, 4.1, 7.6",
+      "term": "Brāhmaṇasacca",
+      "note": "Giữ tựa khái quát 'Kinh Sự Thật Của Bà-la-môn' (nhất quán cấu trúc 'Phẩm Bà-la-môn') và làm rõ 'các Bà-la-môn' trong thân kinh (2.2, 3.3, 4.1, 7.6), giữ 'sự thật' để nối với saccaṁ āha, no musā và tách biệt rạch ròi với 'Thánh đế' (ariyasacca) (F04)."
+    },
+    {
+      "seg_id": "an4.185:4.4, 4.6, 5.4, 7.4",
+      "term": "avajjhā / maññati",
+      "note": "Chuyển avajjhā (tính từ khả năng bị động phủ định từ √vadh) sang câu bị động không mơ hồ 'đều không nên bị giết hại' (F15); nâng maññati trong chuỗi đoạn trừ ngã mạn từ 'không nghĩ' sang 'không khởi niệm' (15 lượt, khớp snp4.15:17.1) để tách khỏi cinteti / evaṁ hoti (F10)."
+    },
+    {
+      "seg_id": "an4.185:6.2",
+      "term": "…pe… & tadabhiññāya",
+      "note": "Bổ sung khoảng ngăn lược '…' và viết hoa 'Nhờ' sau dấu đóng nháy đơn để báo rõ đoạn tỉnh lược từ 'dukkhā vipariṇāmadhammā’ti' tới 'Api ca yadeva tattha saccaṁ'. Phục hồi quy chiếu 'tad-' = 'chính điều chân thật trong đó' khớp 4.7, 5.5, 7.5 — đây là khôi phục đối tượng bị ẩn trong …pe… của Mahāsaṅgīti, không phải lời bình thêm (F02)."
+    },
+    {
+      "seg_id": "an4.185:7.2, 7.5",
+      "term": "kiñcanatasmiṁ / ākiñcaññaṁ paṭipadaṁ",
+      "note": "Sửa vế đầu 'nāhaṁ kvacani kassaci kiñcanatasmiṁ' thành 'Ta không là gì của bất kỳ ai ở bất cứ đâu' (bỏ 'hay là' thừa vì không có vā), làm sáng rõ cấu trúc sở hữu cách kassaci + kiñcanatā (tính chất 'có gì / là sở hữu') đối xứng với ākiñcaññaṁ paṭipadaṁ ('con đường vô sở hữu') ngay ở 7.5 (F05)."
+    },
+    {
+      "seg_id": "an4.186:0.3, 2.2, 4.2, 6.2, 8.2",
+      "term": "Ummaggasutta / ummaggo / xưng hô 'ông'",
+      "note": "Hiệu đính lớn (HIGH) tiêu đề từ 'Kinh Đường Hầm' (nghĩa địa lý Jātaka) sang 'Kinh Hướng Đặt Vấn Đề' (F01), đồng thời bác nghĩa 'Con Đường Sai Lạc' ở bản HT. Minh Châu; đối chiếu song song sn45.18–20 và sn47.21–23 cũng dùng cùng công thức khen ngợi 'bhaddako kho te... ummaggo, bhaddakaṁ paṭibhānaṁ, kalyāṇī paripucchā' (dịch 'sự thấu suốt' trong văn cảnh đối thoại giữa Ānanda và Bhadda). Đổi 'thầy' thành 'ông' (8 đoạn) theo đúng vai vế Thế Tôn gọi một Tỷ-kheo đơn lẻ (an3.84:1.5–2.1) (F03)."
+    },
+    {
+      "seg_id": "an4.186:4.4, 4.7–4.9, 5.2–6.11, 8.7",
+      "term": "vuccati / 9 chi phần (aṅga) / nibbedhikapañña / ceteti vs cinteti",
+      "note": "Chỉnh 'người ta nói là' thành 'người ta nói:' tại 4.4, 6.4, 8.4 mà không mở ngoặc kép cấp ba (F09); bảo toàn dấu '—' duy nhất của lô tại 4.7 khớp Bilara Pāli và đủ 9 chi phần giáo pháp (Cảm hứng ngữ = udāna, Bổn sinh = jātaka); đổi nibbedhikapañño thành 'trí tuệ xuyên thấu' (5 đoạn) đồng bộ trực tiếp với ativijjha passati ở 6.7–6.10 và tiền lệ an3.112, mn87 (F12); phân biệt rạch ròi ceteti ('chủ tâm', tránh nhầm với manasikāra = 'tác ý') và cinteti ('suy nghĩ') ở 8.7; lưu ý 2.6 trả lời bằng citta ('tâm'), khác taṇhā ở SN 1.63."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an4.184:6.1, 6.4, 10.1, 10.4",
+      "update": "Đổi 'sự quyết định' → 'sự xác quyết' cho niṭṭhaṅgata / aniṭṭhaṅgato (F06 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.184:9.5",
+      "update": "Lược 2 chữ 'đã' lặp thừa: 'ta đã làm điều tốt đẹp, làm điều thiện, làm chỗ nương náu cho người sợ hãi.' đồng bộ nhịp với 5.4, 5.5, 9.4 (F13 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.184:11.1",
+      "update": "Đổi 'người cư sĩ' → 'người cận sự nam' thể hiện đúng giống đực upāsakaṁ (khớp 8 tiền lệ an2–an3); giữ '…' cho …pe… và giữ 'tôi' (F14 MODIFIED)."
+    },
+    {
+      "seg_id": "an4.184:5.6, 9.6; 3.3–10.3",
+      "update": "Giữ nguyên 'Ôi,' (khớp TM mn129:5.7, 30.7) và 'chạm đến' (bảo toàn √phus / phuṭṭhassa) (F07, F08 REJECTED)."
+    },
+    {
+      "seg_id": "an4.185:1.2",
+      "update": "Lược chú ngoặc thừa '(Sippinikātīra)' và đổi 'nhiều vị du sĩ rất nổi tiếng khác' → 'các vị du sĩ rất nổi tiếng khác' sát 'aññe ca' (F11 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.185:2.2, 3.3, 4.1, 7.6",
+      "update": "Giữ tựa an4.185:0.3 'Kinh Sự Thật Của Bà-la-môn'; thêm 'các' thành 'sự thật của các Bà-la-môn' trong thân kinh (F04 MODIFIED)."
+    },
+    {
+      "seg_id": "an4.185:4.4",
+      "update": "Đổi 'đều không được giết hại.' → 'đều không nên bị giết hại.' khử mơ hồ chủ động/bị động cho avajjhā (F15 MODIFIED)."
+    },
+    {
+      "seg_id": "an4.185:4.6, 5.4, 7.4",
+      "update": "Đổi 15 lượt 'không nghĩ' → 'không khởi niệm' cho maññati (khớp snp4.15:17.1) (F10 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.185:6.2",
+      "update": "Chèn ngăn lược '…' + viết hoa 'Nhờ' và khôi phục quy chiếu 'tadabhiññāya' → 'Nhờ thắng tri chính điều chân thật trong đó,' khớp 4.7, 5.5, 7.5 (F02 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.185:7.2",
+      "update": "Sửa 'nāhaṁ kvacani kassaci kiñcanatasmiṁ' bỏ 'hay là' thừa → '‘Ta không là gì của bất kỳ ai ở bất cứ đâu; và cũng không có gì là của ta ở bất cứ nơi nào, đối với bất cứ điều gì.’' (F05 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.186:0.3",
+      "update": "HIGH: Đổi tựa Ummaggasutta từ 'Kinh Đường Hầm' → 'Kinh Hướng Đặt Vấn Đề' khớp thân kinh 2.2, 4.2, 6.2, 8.2. CẦN ĐỒNG BỘ config.py (F01 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.186:2.2, 2.3, 4.2, 4.3, 6.2, 6.3, 8.2, 8.3",
+      "update": "Đổi đại từ Thế Tôn gọi một Tỷ-kheo đơn lẻ từ 'thầy' → 'ông' (khớp an3.84:1.5–2.1) (F03 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.186:4.4, 6.4, 8.4",
+      "update": "Đổi 'người ta nói là ' → 'người ta nói: ' không mở ngoặc cấp ba, giữ chuẩn lồng ngoặc 2 tầng (F09 MODIFIED)."
+    },
+    {
+      "seg_id": "an4.186:5.2, 5.3, 6.4, 6.5, 6.11",
+      "update": "Đổi 'trí tuệ thể nhập' → 'trí tuệ xuyên thấu' đồng bộ với ativijjha passati ở 6.7–6.10 và tiền lệ an3.112, mn87 (F12 ACCEPTED)."
+    }
+  ]
+}

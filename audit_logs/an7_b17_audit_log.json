@@ -1,0 +1,166 @@
+{
+  "batch_id": "an7_b17",
+  "phase": "phase5_14",
+  "role": "T2",
+  "uids": [
+    "an7.65",
+    "an7.66"
+  ],
+  "sutta_range": "an7.65..an7.66",
+  "label": "AN 7.65–7.66 Phẩm 7 phần 1 (Mahāvagga) (122 đoạn)",
+  "segment_count": 122,
+  "final_sha256": "6f85c9a991bf00425a9c4ca48bce231ddb3c73e5f18b86fa9757e182b7b8249a",
+  "gate1_note": "gate1_report.json ghi nhận passed=true, hard_error_count=0, warning_count=0 trên 122 phân đoạn T1 (sha256=a9246782a714a831bc0a6dfdd12af11093d56d23bb700ed2539a901346d6d444).",
+  "gate1_warnings_adjudicated": [],
+  "r1_total_findings": 12,
+  "decision_counts": {
+    "ACCEPTED": 6,
+    "MODIFIED": 1,
+    "REJECTED": 5
+  },
+  "edited_segments_count": 13,
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "seg_id": "an7.66:6.3",
+      "severity": "MEDIUM",
+      "category": "proper_noun_consistency",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ đề xuất đổi 6 tên hồ đầu sang đuôi -a. Dù nguyên dạng từ nguyên của 6 hồ đầu là -a (và nguyên bản MS dùng đại từ giống cái số nhiều tā cho cả cụm 7 hồ), bộ khóa cứng PROPER_NOUN_DIACRITICS trong audit_gate.py (dòng 3935–3973) đã chốt chuẩn AN 7 cho cả 7 hồ là Anotattā, Sīhapapātā, Rathakārā, Kaṇṇamuṇḍā, Kuṇālā, Chaddantā, Mandākinī (chặn lỗi cứng \\bAnotatta\\b và \\bChaddanta\\b), đồng nhất với bản dịch EN Sujato (“the Anotattā, Sīhapapātā, Rathakārā, Kaṇṇamuṇḍā, Kuṇālā, Chaddantā, and Mandākinī”). Riêng mandākiniyā (biến cách của danh từ giống cái đuôi -ī) được trả về nguyên dạng Mandākinī theo đúng khóa mandākinī_an7. Nếu dự án muốn đổi toàn bộ 6 hồ đầu về gốc -a thì phải cập nhật đồng thời audit_gate.py.",
+      "applied_change": "Không sửa; giữ nguyên “Anotattā, Sīhapapātā, Rathakārā, Kaṇṇamuṇḍā, Kuṇālā, Chaddantā, Mandākinī”."
+    },
+    {
+      "id": "R1-02",
+      "seg_id": "an7.65:2.8",
+      "severity": "LOW",
+      "category": "ellipsis_smoothness",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Đọc nối T1 an7.65:2.8–2.9 bị lặp cụm “nhân duyên thiết yếu” hai lần sát dấu lược “…”. Tách lại đúng vị trí …pe… của nguyên bản Pāli (upanisasampanno hoti …pe… / vimuttiñāṇadassanan”ti.) giúp câu nối trôi chảy tự nhiên và giữ căn chỉnh 1-1 chặt chẽ hơn (ghi đè TM match cũ tại 2.9).",
+      "applied_change": "an7.65:2.8: “... nhân duyên thiết yếu được thành tựu …” → “... nhân duyên thiết yếu …”; an7.65:2.9: “nhân duyên thiết yếu cho giải thoát tri kiến được thành tựu.”” → “cho giải thoát tri kiến được thành tựu.”” (ghi đè TM match cũ)."
+    },
+    {
+      "id": "R1-03",
+      "seg_id": "an7.66:9.3",
+      "severity": "LOW",
+      "category": "voice_passive",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Phân từ hiện tại bị động dayhamānānaṁ / dayhamānassa (“đang bị thiêu đốt”) bị dịch là “đang thiêu đốt” mang sắc thái chủ động, chưa khớp với “sẽ bị thiêu đốt” (dayhissanti) ngay tại an7.66:10.2. Sửa đồng bộ cả 5 đoạn 9.3–9.7 sang “đang bị thiêu đốt”; riêng vinassamānassa ở 9.4 (nội động từ “đang tiêu vong/tiêu tan”) đổi “đang tiêu hủy” → “đang tiêu tan” để tránh lặp chữ “bị” liên tiếp.",
+      "applied_change": "an7.66:9.3–9.7: “đang thiêu đốt” → “đang bị thiêu đốt”; an7.66:9.4: “đang tiêu hủy” → “đang tiêu tan”."
+    },
+    {
+      "id": "R1-04",
+      "seg_id": "an7.65:1.1",
+      "severity": "LOW",
+      "category": "phrasing_calque",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ đề xuất đổi “với người hư hỏng [X]” sang “đối với người suy hoại về [X]”. Kiểm chứng liên lô cho thấy công thức “với người hư hỏng giới, nhân duyên thiết yếu cho chánh định bị hủy hoại;” đã được khóa thống nhất trong 3 lô đã thẩm định trước đó là an5_b03 (an5.24:1.1, 1.7), an5_b31 (an5.168:1.2, 1.8) và đúng bài song song an6_b12 (an6.50:1.2, nguồn TM match của an7.65:1.3–1.6, 1.11–1.14). Giữ nguyên để bảo toàn nhất quán pháp số liên bộ; ghi nhận sắc thái cấu trúc ghép bahubbīhi trong philological_notes.",
+      "applied_change": "Không sửa; giữ nguyên “với người hư hỏng [X]” tại an7.65:1.1–1.6 và 1.9–1.14."
+    },
+    {
+      "id": "R1-05",
+      "seg_id": "an7.66:12.1",
+      "severity": "LOW",
+      "category": "punctuation_consistency",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Bổ sung dấu phẩy sau “Rồi” trước hô ngữ “này các Tỷ-kheo,” khớp nguyên bản Atha kho, bhikkhave, và đồng bộ với các đoạn chuyển ý khác trong cùng lô (“Ví như, này các Tỷ-kheo,”, “Cũng vậy, này các Tỷ-kheo,”, “Vậy mà, này các Tỷ-kheo,”).",
+      "applied_change": "an7.66:12.1, an7.66:13.1: “Rồi này các Tỷ-kheo,” → “Rồi, này các Tỷ-kheo,”."
+    },
+    {
+      "id": "R1-06",
+      "seg_id": "an7.65:1.8",
+      "severity": "INFO",
+      "category": "nuance_particle",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Khôi phục sắc thái tiểu từ nhấn mạnh -pi đầu tiên trên papaṭikāpi ở cả an7.65:1.8 (ghi đè TM match cũ) và an7.65:2.7 để nhịp song song bốn vế papaṭikāpi, tacopi, pheggupi, sāropi đều trọn vẹn.",
+      "applied_change": "an7.65:1.8: “Vỏ ngoài của nó không đi đến viên mãn;” → “Ngay cả vỏ ngoài của nó cũng không đi đến viên mãn;” (ghi đè TM match cũ); an7.65:2.7: “Vỏ ngoài của nó đi đến viên mãn;” → “Vỏ ngoài của nó cũng đi đến viên mãn;”."
+    },
+    {
+      "id": "R1-07",
+      "seg_id": "an7.66:1.2",
+      "severity": "INFO",
+      "category": "proper_noun_stem",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ đề xuất đổi “Ambapāli” thành “Ambapālī”. Dạng “Ambapāli” bám sát nguyên văn từ ghép Mahāsaṅgīti ambapālivane, trùng khớp tm_matches.json và ngoại lệ hình thái học trong audit_gate.py (dòng 4158–4159); ghi nhận nguyên dạng từ điển giống cái Ambapālī trong philological_notes.",
+      "applied_change": "Không sửa; giữ nguyên “trong rừng Ambapāli.”."
+    },
+    {
+      "id": "R1-08",
+      "seg_id": "an7.66:7.2",
+      "severity": "INFO",
+      "category": "nuance_particle",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ việc chèn thêm “đến / thậm chí” ở bảy mốc rút nước để giữ mạch văn trang nghiêm, gọn gàng và thuận tai (chính R1-08 cũng khuyến nghị giữ nguyên). Toàn bộ 7 bậc số 100–700 do-tuần đều chính xác tuyệt đối; ghi nhận sắc thái tiểu từ -pi trong philological_notes.",
+      "applied_change": "Không sửa; giữ nguyên an7.66:7.2."
+    },
+    {
+      "id": "R1-09",
+      "seg_id": "an7.66:8.3",
+      "severity": "INFO",
+      "category": "style_redundancy",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận khử lặp chữ “gốm” tại an7.66:8.3 bằng “lò nung của người thợ gốm” (sát nghĩa kumbhakārapāko: pāka = lò nung/sự nung). Không sửa “các gia đình gia chủ đại phú” ở an7.66:11.5 nhằm bảo toàn cấu trúc song hành ba vế với “các gia đình Sát-đế-lỵ đại phú” và “các gia đình Bà-la-môn đại phú” (tương ứng khattiya-/brāhmaṇa-/gahapatimahāsālānaṁ).",
+      "applied_change": "an7.66:8.3: “lò gốm của người thợ gốm” → “lò nung của người thợ gốm”; giữ nguyên an7.66:11.5."
+    },
+    {
+      "id": "R1-10",
+      "seg_id": "an7.66:13.5",
+      "severity": "INFO",
+      "category": "terminology_note",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận ghi nhận sắc thái từ nguyên. Giữ nguyên “bậc toàn kiến” (cách dịch chuẩn truyền thống cho danh hiệu Phạm thiên aññadatthudaso, không xung đột với khóa thuật ngữ jānatā passatā), đồng thời lưu nghĩa gốc “thấy chắc chắn / thấy đúng thực không nghi ngờ” vào philological_notes.",
+      "applied_change": "Không sửa văn bản; lưu ghi nhận từ nguyên vào philological_notes."
+    },
+    {
+      "id": "R1-11",
+      "seg_id": "an7.66:13.7",
+      "severity": "INFO",
+      "category": "nuance_condensation",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận tách đủ hai tính từ danh hiệu của vua Chuyển luân là cāturanto (“làm chủ bốn phương”) và vijitāvī (“bậc chiến thắng”) thay vì gộp gọn thành “chinh phục bốn phương”.",
+      "applied_change": "an7.66:13.7: “chinh phục bốn phương,” → “làm chủ bốn phương, bậc chiến thắng,”."
+    },
+    {
+      "id": "R1-12",
+      "seg_id": "an7.66:15.3",
+      "severity": "INFO",
+      "category": "verse_number_nuance",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ gợi ý đổi thành “Các pháp này giác ngộ,” vì bỏ chữ “được” làm mất thể bị động của quá khứ phân từ anubuddhā (đi kèm sở tác cách gotamena yasassinā ở 15.4) và dễ đọc nhầm thành các pháp tự giác ngộ. Giữ nguyên “Pháp này được giác ngộ,” (khớp tm_matches.json và đúng nhịp kệ 5 tiếng); ghi nhận dạng số nhiều ime dhammā trong philological_notes.",
+      "applied_change": "Không sửa; giữ nguyên “Pháp này được giác ngộ,”."
+    }
+  ],
+  "philological_notes": [
+    "an7.65:0.1–0.3 & an7.66:0.1–0.3 — Khóa chuẩn tiêu đề dự án: :0.1 = “Tăng Chi Bộ 7”, :0.2 = “7. Phẩm Lớn” (Mahāvagga), :0.3 thuần Việt sạch (TITLE_PARENS=[]) là “Kinh Tàm Quý” và “Kinh Bảy Mặt Trời”, sửa mã chữ “Ð” (U+00D0) của bản HTMC về “Đ” (U+0110).",
+    "an7.65:1.1–1.14 & 2.1–2.9 — Giữ công thức liên bộ “với người hư hỏng [X]” (khớp an5.24, an5.168 và an6.50, R1-04; lưu ý cấu trúc ghép bahubbīhi X-vipannassa chỉ người suy hoại về pháp ấy). Tách lại vị trí dấu lược tại 2.8–2.9 (“nhân duyên thiết yếu …” / “cho giải thoát tri kiến được thành tựu.””, R1-02) bám sát …pe… nguyên bản Pāli và khử lặp cụm.",
+    "an7.65:1.8 & 2.7 — Bảo toàn hiệu đính 4 bộ phận cây (papaṭikā vỏ ngoài, taco vỏ trong, pheggu dác gỗ, sāro lõi gỗ) và khôi phục tiểu từ nhấn mạnh -pi đầu tiên (papaṭikāpi: “Ngay cả vỏ ngoài ... cũng” ở 1.8 và “Vỏ ngoài của nó cũng” ở 2.7, R1-06).",
+    "an7.66:1.2 — Giữ “trong rừng Ambapāli” khớp nguyên văn từ ghép Mahāsaṅgīti ambapālivane, tm_matches.json và ngoại lệ hình thái học trong audit_gate.py dòng 4158–4159 (R1-07); ghi nhận nguyên dạng từ điển giống cái là Ambapālī.",
+    "an7.66:3.1, 7.2–7.7, 9.4 & 13.6–13.8 (Kiểm toán số học) — Chốt chính xác 84.000 do-tuần × 4 chiều núi Sineru (3.1); 7 bậc rút nước 100–700 do-tuần (7.2, giữ mạch gọn không lặp “đến/thậm chí”, R1-08); 7–1 cây thốt-nốt (tāla, 7.3), 7–0,5 tầm người (7.4), ngang mắt cá chân (gopphakamattāni, 7.6), khôi phục phủ định “không còn” (na hoti, 7.7); đỉnh núi 100–500 do-tuần (9.4); 7 năm và 7 kiếp hoại-thành (13.2); 36 lần Đế-thích (13.6); nhiều trăm lần Chuyển luân vương (anekasatakkhattuṁ, 13.7, tránh nhầm satta) và hơn 1.000 hoàng tử (parosahassaṁ, 13.8).",
+    "an7.66:6.3 (7 hồ lớn & khóa cổng kiểm tra) — Bảo toàn nguyên vẹn “Anotattā, Sīhapapātā, Rathakārā, Kaṇṇamuṇḍā, Kuṇālā, Chaddantā, Mandākinī” khớp khóa cứng PROPER_NOUN_DIACRITICS trong audit_gate.py dòng 3935–3973 (chặn \\bAnotatta\\b, \\bChaddanta\\b) và EN Sujato (R1-01). Ghi nhận về hình thái học: 6 tên đầu vốn có gốc -a nhưng MS giữ đuôi -ā đi với đại từ giống cái số nhiều tā, còn mandākiniyā (biến cách từ danh từ -ī) được quy về nguyên dạng Mandākinī.",
+    "an7.66:8.3 & 9.3–9.7 — Khử lặp chữ “gốm” tại 8.3 bằng “lò nung của người thợ gốm” (sát nghĩa kumbhakārapāko ālepito = được trét kín, R1-09), giữ song hành ba vế gia đình đại phú tại 11.5. Chỉnh thể bị động cho dayhamānānaṁ / dayhamānassa ở 9.3–9.7 (“đang bị thiêu đốt”, đồng bộ 10.2) và nội động từ vinassamānassa ở 9.4 (“đang tiêu tan”, R1-03).",
+    "an7.66:11.5, 12.1–12.2, 13.1–13.5 & 13.7 — Bổ sung dấu phẩy sau “Rồi” trước hô ngữ tại 12.1 và 13.1 (R1-05); chuẩn hóa 6 cõi trời theo Hiến pháp v1.1.0-LOCKED (Tha Hóa Tự Tại, Hóa Lạc, Đâu-suất, Dạ-ma, Đao Lợi, Tứ Thiên Vương) và cõi Quang Âm (saṁvaṭṭamāne đang hoại / vivaṭṭamāne đang thành); lưu sắc thái từ nguyên aññadatthudaso (“thấy chắc chắn / thấy đúng thực không nghi ngờ”, R1-10) khi giữ “bậc toàn kiến”; tách đủ “làm chủ bốn phương, bậc chiến thắng” (cāturanto vijitāvī, R1-11).",
+    "an7.66:14.4–16.4 — Bảo toàn phục hồi vế Thánh định bị HTMC lược ở 14.5, thuật ngữ khóa “hữu ái” (bhavataṇhā), “Bậc Hữu Nhãn tịch diệt.” (cakkhumā parinibbuto, 16.4). Tại kệ 15.3 giữ “Pháp này được giác ngộ,” nhằm bảo toàn thể bị động anubuddhā và nhịp 5 tiếng (ghi nhận dạng số nhiều ime dhammā, R1-12).",
+    "Kiểm chứng Hiến pháp v1.1.0-LOCKED — Toàn lô 122/122 đoạn chuẩn hóa NFC, 0 phương ngữ “sanh”/“nhứt”, nhất quán “Tỷ-kheo”/“Bà-la-môn”/“Sát-đế-lỵ”, U+00D0=0 / U+0110=6, 0 ngoặc kép thẳng, cân bằng tuyệt đối ngoặc cong “/” (5/5) và ‘/’ (3/3), 0 thẻ HTML, 0 từ nối văn máy sinh (chữ “hơn nữa” duy nhất ở 12.2 là cụm nghĩa trực tiếp của uttari mettaṁ = “từ tâm cao hơn nữa”)."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an7.65:1.8, 2.7",
+      "update": "Khôi phục tiểu từ nhấn mạnh -pi đầu tiên trên papaṭikāpi: 1.8 “Ngay cả vỏ ngoài của nó cũng không đi đến viên mãn;” (ghi đè TM match cũ); 2.7 “Vỏ ngoài của nó cũng đi đến viên mãn;” (R1-06)."
+    },
+    {
+      "seg_id": "an7.65:2.8–2.9",
+      "update": "Căn chỉnh lại dấu lược …pe… để khử lặp “nhân duyên thiết yếu”: 2.8 kết thúc bằng “nhân duyên thiết yếu …”, 2.9 “cho giải thoát tri kiến được thành tựu.”” (ghi đè TM match cũ, R1-02)."
+    },
+    {
+      "seg_id": "an7.66:6.3",
+      "update": "Xác nhận giữ nguyên 7 tên hồ “Anotattā, Sīhapapātā, Rathakārā, Kaṇṇamuṇḍā, Kuṇālā, Chaddantā, Mandākinī” theo đúng bộ khóa cứng PROPER_NOUN_DIACRITICS trong audit_gate.py (dòng 3935–3973) và bản dịch EN Sujato; bác bỏ đề xuất chuyển 6 hồ đầu về đuôi -a (R1-01)."
+    },
+    {
+      "seg_id": "an7.66:8.3, 9.3–9.7",
+      "update": "Đổi “lò gốm của người thợ gốm” → “lò nung của người thợ gốm” tại 8.3 (R1-09); sửa thể bị động dayhamānānaṁ/ssa “đang thiêu đốt” → “đang bị thiêu đốt” trên cả 5 đoạn 9.3–9.7 và vinassamānassa “đang tiêu hủy” → “đang tiêu tan” tại 9.4 (R1-03)."
+    },
+    {
+      "seg_id": "an7.66:12.1, 13.1, 13.7",
+      "update": "Thêm dấu phẩy sau “Rồi” trước hô ngữ “này các Tỷ-kheo,” tại 12.1 và 13.1 (R1-05); tách đủ hai danh hiệu cāturanto vijitāvī thành “làm chủ bốn phương, bậc chiến thắng,” tại 13.7 (R1-11)."
+    }
+  ]
+}

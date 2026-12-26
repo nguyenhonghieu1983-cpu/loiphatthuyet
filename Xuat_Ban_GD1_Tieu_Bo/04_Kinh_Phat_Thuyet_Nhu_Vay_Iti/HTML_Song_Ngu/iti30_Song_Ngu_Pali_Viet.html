@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iti 30 — Kinh Pháp Khiến Hối Hận (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Iti 30 · Kinh Pháp Khiến Hối Hận</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti29_Song_Ngu_Pali_Viet.html">&larr; Iti 29</a> · <a class="nav-link" href="iti31_Song_Ngu_Pali_Viet.html">Iti 31 &rarr;</a></div>
+    <h1 class="doc-title">Iti 30 — Kinh Pháp Khiến Hối Hận</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Tapanīyasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Phật Thuyết Như Vậy (Itivuttaka) — Chương Hai Pháp (Dukanipāta) — Phẩm Thứ Nhất (Paṭhamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 22 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-iti30:0.1"><div class="vi-line"><span class="seg-id">iti30:0.1</span> Kinh Phật Thuyết Như Vậy 30</div><div class="pali-line">Itivuttaka 30</div></div><div class="seg seg-para" id="seg-iti30:0.2"><div class="vi-line"><span class="seg-id">iti30:0.2</span> Chương Hai Pháp</div><div class="pali-line">Dukanipāta</div></div><div class="seg seg-para" id="seg-iti30:0.3"><div class="vi-line"><span class="seg-id">iti30:0.3</span> Phẩm Thứ Nhất</div><div class="pali-line">Paṭhamavagga</div></div><div class="seg seg-h1" id="seg-iti30:0.4"><div class="vi-line"><span class="seg-id">iti30:0.4</span> Kinh Pháp Khiến Hối Hận</div><div class="pali-line">Tapanīyasutta</div></div><div class="seg seg-para" id="seg-iti30:1.1"><div class="vi-line"><span class="seg-id">iti30:1.1</span> Điều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, tôi đã nghe như vậy:</div><div class="pali-line">Vuttañhetaṁ bhagavatā vuttamarahatāti me sutaṁ:</div></div><div class="seg seg-para" id="seg-iti30:2.1"><div class="vi-line"><span class="seg-id">iti30:2.1</span> “Này các Tỷ-kheo, có hai pháp này khiến nung nấu hối hận.</div><div class="pali-line">“Dveme, bhikkhave, dhammā tapanīyā.</div><div class="phil-note"><strong>Ngữ văn học (iti30:2.1):</strong> Tapanīya (và phủ định atapanīya ở Iti 31) là động tính từ khả năng/sai khiến (gerundive) lập từ ngữ căn √tap (đốt nóng, nung nấu) + hậu tố -anīya, chỉ những pháp “khiến bị nung nấu, giày vò hối hận”, hô ứng với động từ hữu biến tappati (“bị nung nấu hối hận”) ở iti30:2.4. Do đó nhan đề hai bài cần giữ rõ sắc thái tác động là “Kinh Pháp Khiến Hối Hận” và “Kinh Pháp Không Khiến Hối Hận”.</div></div><div class="seg seg-para" id="seg-iti30:2.2"><div class="vi-line"><span class="seg-id">iti30:2.2</span> Thế nào là hai?</div><div class="pali-line">Katame dve?</div></div><div class="seg seg-para" id="seg-iti30:2.3"><div class="vi-line"><span class="seg-id">iti30:2.3</span> Ở đây, này các Tỷ-kheo, có người không làm điều lành, không làm điều thiện, không tạo chỗ che chở cho người sợ hãi, làm điều ác, làm điều hung bạo, làm điều tội lỗi.</div><div class="pali-line">Idha, bhikkhave, ekacco akatakalyāṇo hoti, akatakusalo, akatabhīruttāṇo, katapāpo, kataluddo, katakibbiso.</div><div class="phil-note"><strong>Ngữ văn học (iti30:2.3):</strong> Chuỗi sáu tính từ đối lập akatakalyāṇo / akatakusalo / akatabhīruttāṇo và katapāpo / kataluddo / katakibbiso: theo NCPED, katabhīruttāṇa mang cả hai lớp nghĩa “tạo nơi che chở thoát khỏi sợ hãi/hiểm nguy” lẫn “tạo chỗ che chở cho người sợ hãi” (cách giải truyền thống trong Chú giải Itivuttaka-aṭṭhakathā); ludda (tàn ác, hung bạo) và kibbisa (tội lỗi, điều xấu ác) được hiệu đính rõ nghĩa so với lối dịch cũ “ngoan cố trong việc làm”.</div><div class="diff-note"><strong>Đối chiếu (iti30:2.3):</strong> Đối chiếu HT. Thích Minh Châu: làm điều ác, ngoan cố trong việc làm, làm điều không thiện. — Hiệu đính từ nguyên: &#x27;kataluddo&#x27; (ludda = hung bạo, tàn ác) bị dịch chệch thành &#x27;ngoan cố trong việc làm&#x27;; &#x27;katakibbiso&#x27; (kibbisa = tội lỗi, ác nghiệp) dịch rõ hơn &#x27;điều không thiện&#x27;.</div></div><div class="seg seg-para" id="seg-iti30:2.4"><div class="vi-line"><span class="seg-id">iti30:2.4</span> Người ấy bị nung nấu hối hận khi nghĩ: ‘Ta đã không làm điều lành’, và cũng bị nung nấu hối hận khi nghĩ: ‘Ta đã làm điều ác’.</div><div class="pali-line">So ‘akataṁ me kalyāṇan’tipi tappati, ‘kataṁ me pāpan’tipi tappati.</div><div class="diff-note"><strong>Đối chiếu (iti30:2.4):</strong> Đối chiếu HT. Thích Minh Châu: Người ấy bị nung nấu bởi ý nghĩ: &quot;Ta đã làm điều ác&quot;. — Khôi phục vế đầu bị lược trong bản số hóa cũ và chuẩn hóa ngoặc trích dẫn nội tâm lồng bên trong lời thoại sang ngoặc đơn cong ‘...’ đúng nguyên bản Pāli (áp dụng đồng bộ cho iti31:2.4).</div></div><div class="seg seg-para" id="seg-iti30:2.5"><div class="vi-line"><span class="seg-id">iti30:2.5</span> Này các Tỷ-kheo, chính hai pháp này khiến nung nấu hối hận.”</div><div class="pali-line">Ime kho, bhikkhave, dve dhammā tapanīyā”ti.</div><div class="diff-note"><strong>Đối chiếu (iti30:2.5):</strong> Đối chiếu HT. Thích Minh Châu: Này các Tỷ-kho, hai pháp này làm cho nung nấu. — Sửa lỗi đánh máy &#x27;Tỷ-kho&#x27; trong bản số hóa cũ và làm rõ sắc thái &#x27;tapanīyā&#x27; (nung nấu hối hận).</div></div><div class="seg seg-para" id="seg-iti30:2.6"><div class="vi-line"><span class="seg-id">iti30:2.6</span> Thế Tôn đã nói lên ý nghĩa này.</div><div class="pali-line">Etamatthaṁ bhagavā avoca.</div></div><div class="seg seg-para" id="seg-iti30:2.7"><div class="vi-line"><span class="seg-id">iti30:2.7</span> Tại đây, điều này được nói đến như sau:</div><div class="pali-line">Tatthetaṁ iti vuccati:</div></div><div class="seg seg-verse" id="seg-iti30:3.1"><div class="vi-line"><span class="seg-id">iti30:3.1</span> “Làm thân ác hạnh,</div><div class="pali-line">“Kāyaduccaritaṁ katvā,</div></div><div class="seg seg-verse" id="seg-iti30:3.2"><div class="vi-line"><span class="seg-id">iti30:3.2</span> và các khẩu ác hạnh;</div><div class="pali-line">vacīduccaritāni ca;</div></div><div class="seg seg-verse" id="seg-iti30:3.3"><div class="vi-line"><span class="seg-id">iti30:3.3</span> làm ý ác hạnh,</div><div class="pali-line">Manoduccaritaṁ katvā,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti30:3.4"><div class="vi-line"><span class="seg-id">iti30:3.4</span> cùng mọi điều khác gắn với lỗi lầm.</div><div class="pali-line">yañcaññaṁ dosasañhitaṁ.</div></div><div class="seg seg-verse" id="seg-iti30:4.1"><div class="vi-line"><span class="seg-id">iti30:4.1</span> Không làm nghiệp thiện,</div><div class="pali-line">Akatvā kusalaṁ kammaṁ,</div></div><div class="seg seg-verse" id="seg-iti30:4.2"><div class="vi-line"><span class="seg-id">iti30:4.2</span> lại làm nhiều nghiệp bất thiện;</div><div class="pali-line">katvānākusalaṁ bahuṁ;</div><div class="diff-note"><strong>Đối chiếu (iti30:4.2):</strong> Đối chiếu HT. Thích Minh Châu: Làm các điều bất thiện, — Khôi phục lượng từ &#x27;bahuṁ&#x27; (nhiều) bị lược trong bản cũ.</div></div><div class="seg seg-verse" id="seg-iti30:4.3"><div class="vi-line"><span class="seg-id">iti30:4.3</span> khi thân hoại, kẻ kém tuệ,</div><div class="pali-line">Kāyassa bhedā duppañño,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti30:4.4"><div class="vi-line"><span class="seg-id">iti30:4.4</span> người ấy tái sinh vào địa ngục.”</div><div class="pali-line">nirayaṁ sopapajjatī”ti.</div></div><div class="seg seg-para" id="seg-iti30:5.1"><div class="vi-line"><span class="seg-id">iti30:5.1</span> Ý nghĩa này cũng được Thế Tôn nói đến, tôi đã nghe như vậy.</div><div class="pali-line">Ayampi attho vutto bhagavatā, iti me sutanti.</div></div><div class="seg seg-para" id="seg-iti30:5.2"><div class="vi-line"><span class="seg-id">iti30:5.2</span> Bài thứ ba.</div><div class="pali-line">Tatiyaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti29_Song_Ngu_Pali_Viet.html">&larr; Iti 29</a> · <a class="nav-link" href="iti31_Song_Ngu_Pali_Viet.html">Iti 31 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>Kinh 30. Phật Thuyết Như Vậy (30) — Tapanīyasutta</h2><p>- **Mã kinh:** `ITI 30` (*Tapanīyasutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Phật Thuyết Như Vậy (Itivuttaka)<br>- **Phẩm / Chương:** Chương Hai - Hai Pháp · Phẩm I<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [ITI 30 — *Tapanīyasutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/04_Kinh_Phat_Thuyet_Nhu_Vay_iti/iti30_Tapaniyasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/iti30](https://suttacentral.net/iti30)</p><p>---</p><p>Ðiều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, và tôi đã được nghe:</p><p>Này các Tỷ-kheo, có hai pháp này làm cho nung nấu. Thế nào là hai? Ở đây, này các Tỷ-kheo, có người không làm điều lành, không làm điều thiện, không che chở người sợ hãi, làm điều ác, ngoan cố trong việc làm, làm điều không thiện. Người ấy bị nung nấu bởi ý nghĩ: &quot;Ta đã làm điều ác&quot;. Này các Tỷ-kho, hai pháp này làm cho nung nấu.</p><p>Thế Tôn đã nói lên ý nghĩa này. Ở đây, điều này đã được nói đến.</p><p>&gt; Làm xong thân ác hạnh,<br>&gt; Hay nói các lời ác,<br>&gt; Làm xong ý ác hạnh,<br>&gt; Hay bất cứ gì khác<br>&gt; Có liên hệ lỗi lầm.<br>&gt; Không làm các nghiệp lành,<br>&gt; Làm các điều bất thiện,<br>&gt; Khi thân hoại mạng chung,<br>&gt; Người có ác trí tuệ<br>&gt; Bị sanh vào địa ngục.</p><p>Ý nghĩa này được Thế Tôn nói đến, và tôi đã được nghe.</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb14-ptnv1.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb14-ptnv1.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

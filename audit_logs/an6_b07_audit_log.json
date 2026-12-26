@@ -1,0 +1,94 @@
+{
+  "batch_id": "an6_b07",
+  "phase": "phase5_12",
+  "role": "T2",
+  "sutta_range": "an6.29..an6.30",
+  "label": "AN 6.29–6.30 Kết trọn Phẩm 3 (Anuttariyavagga) (119 đoạn)",
+  "segment_count": 119,
+  "final_sha256": "784db2a7fafb8929a6bcdb11e9e653440eb5cb60e10d59dcb8f72147e3e853a7",
+  "gate1_note": "gate1_report.json ghi nhận passed=true, hard_error_count=0, warning_count=0 trên 119 phân đoạn T1 (sha256=209dd4816dbd730d4bda85c2572348236945db5fc6aa27d316fde06dbc180ac4).",
+  "gate1_warnings_reviewed": [],
+  "r1_total_findings": 5,
+  "decision_counts": {
+    "ACCEPTED": 3,
+    "MODIFIED": 0,
+    "REJECTED": 2
+  },
+  "edited_segments_count": 3,
+  "adjudications": [
+    {
+      "id": "F01",
+      "seg_id": "an6.29:0.1",
+      "severity": "minor",
+      "category": "title_omission",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ đề xuất bổ sung '.29' vào :0.1 để bảo toàn quy ước cố định toàn kho AN 5–6: tất cả dòng :0.1 trong an5_b44..an5_b45 ('Tăng Chi Bộ 5', khóa tại an5_b45_audit_log.json mục I2) và an6_b01..an6_b05 ('Tăng Chi Bộ 6', đồng bộ với phán quyết an6_b04 R1-01 và an6_b05 R1-09) đều chỉ ghi tên bộ kèm số chương, không lặp số hiệu kinh (vốn đã nằm ở khóa và dòng Pāli song ngữ 1-1).",
+      "applied_change": "Không sửa; giữ nguyên 'Tăng Chi Bộ 6'."
+    },
+    {
+      "id": "F02",
+      "seg_id": "an6.30:0.1",
+      "severity": "minor",
+      "category": "title_omission",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ nhất quán cùng quy ước :0.1 với F01 (an6.29:0.1) trên toàn kho AN 5–6.",
+      "applied_change": "Không sửa; giữ nguyên 'Tăng Chi Bộ 6'."
+    },
+    {
+      "id": "F03",
+      "seg_id": "an6.29:2.4",
+      "severity": "minor",
+      "category": "word_order_nuance",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận chỉnh lại đúng trật tự từ nguyên Pāli 'sākāraṁ sauddesaṁ' ('sākāraṁ' = với các chi tiết/hình thái; 'sauddesaṁ' = với các nét đại cương/chỉ định). Quan trọng hơn, cách xếp này khớp nguyên văn tiền lệ đã chốt ngay trong cùng Tăng Chi Bộ 6 tại an6_b01_final.json (an6.2:4.1: 'cùng với các chi tiết và các nét đại cương.').",
+      "applied_change": "an6.29:2.4: 'cùng với các nét đại cương và các chi tiết.' → 'cùng với các chi tiết và các nét đại cương.'."
+    },
+    {
+      "id": "F04",
+      "seg_id": "an6.30:12.2",
+      "severity": "minor",
+      "category": "ungrounded_addition",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận bỏ chữ 'Xứ' vì trong kệ tóm tắt uddāna nguyên bản Mahāsaṅgīti chỉ có 'himavānussati' (himavā + anussati), không có thành tố 'ṭṭhāna'. Quy tắc bám sát dạng rút gọn thi ca của kệ uddāna và không thêm chữ ngoài nguyên bản khớp trực tiếp với tiền lệ phán quyết an6_b04 R1-12 (an6.20:9.3: 'Gia chủ Nakula, Giấc Ngủ cùng Người Bắt Cá,' → 'Nakula, Giấc Ngủ cùng Cá,').",
+      "applied_change": "an6.30:12.2: 'Sợ Hãi, Tuyết Sơn, Tùy Niệm Xứ;' → 'Sợ Hãi, Tuyết Sơn, Tùy Niệm;'."
+    },
+    {
+      "id": "F05",
+      "seg_id": "an6.30:11.2",
+      "severity": "minor",
+      "category": "lexical_nuance",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận đổi 'thận trọng' thành 'sáng suốt' để sát nghĩa gốc trong dict_lookup.json ('nipaka': 'intelligent; clever; adept'), giữ nguyên nhịp 6 tiếng cân đối với khổ kệ và đồng bộ đa số tiền lệ đã chốt trong các lô Nikāya trước (an3.49:2.2, an5.27:1.1–2.2, dhp328–329).",
+      "applied_change": "an6.30:11.2: 'thận trọng, thu thúc trong giới;' → 'sáng suốt, thu thúc trong giới;'."
+    }
+  ],
+  "philological_notes": [
+    "an6.29:0.1–0.3 & an6.30:0.1–0.3 — Tiêu đề thuần Việt sạch, giữ nguyên :0.1 = 'Tăng Chi Bộ 6' đồng bộ toàn kho AN 5–6 (an5_b44..b45, an6_b01..b05); :0.2 = '3. Phẩm Vô Thượng' (không kèm Pāli trong ngoặc); :0.3 giữ dấu phụ NFC chuẩn 'Kinh Udāyī' và 'Kinh Vô Thượng'.",
+    "an6.29:1.1–3.4 — Bảo toàn đủ 3 lượt hỏi/im lặng và từ gọi udāyi (khôi phục thiếu sót bản Minh Châu); sửa đúng 'satthā' = 'bậc Đạo Sư' (2.2); sửa trật tự 'sākāraṁ sauddesaṁ' → 'cùng với các chi tiết và các nét đại cương' (2.4, F03) khớp nguyên văn an6.2:4.1 (an6_b01_final.json); dịch sắc nét phủ định kép 'nevāyaṁ udāyī moghapuriso' (3.3).",
+    "an6.29:4.3–5.3 — Bám sát văn lược Mahāsaṅgīti (vivicceva kāmehi …pe…); giữ phân biệt khóa cứng 'manasi karoti' = 'tác ý' (tuyệt đối không lẫn với 'anussati' = 'tùy niệm'); giữ 'apariyonaddhena' = 'không bị che lấp' và bỏ dấu nháy đơn dư cuối câu TM tại 5.2.",
+    "an6.29:6.1–6.3 — Đủ 31/31 phần thân thể đúng thứ tự từ kesā đến muttaṁ; sửa 3 lỗi bản Minh Châu (udariyaṁ = 'thức ăn chưa tiêu', pubbo = 'mủ', siṅghāṇikā = 'nước mũi'); phân biệt rõ medo ('mỡ') và vasā ('mỡ lỏng'), lasikā ('dịch khớp'); dịch sát kāmarāga = 'dục tham'.",
+    "an6.29:7.1–9.7 — Ghi nhận biến thể chính tả MS 'sivathikāya' (7.1) và 'sīvathikāya' (8.1, 9.1); giữ đủ 6 loài ăn xác (8.1), 3 giai đoạn xương dính thịt/máu/gân (9.1–9.3), 12/12 mảnh xương rải rác bị bản Minh Châu lược mất 5 mảnh (9.4), 3 giai đoạn mục nát cuối (terovassikāni = 'lâu hơn một năm') và 'asmimāna' = 'ngã mạn ‘Tôi là’' (9.7).",
+    "an6.29:10.1–11.5 — Giữ đúng phần lược MS ở thiền thứ tư (10.1); khôi phục chi phần thứ ba 'satova tiṭṭhati' ('chánh niệm đứng') bị bản Minh Châu bỏ sót, đủ 6 oai nghi/hành động tại 11.3; bổ sung dòng kết 'Kinh thứ chín.' (Navamaṁ, 11.5).",
+    "an6.30:1.1–8.1 — Hiệu đính trọn vẹn 6/6 cấu trúc phủ định kép bị bản Minh Châu dịch đảo ngược 180 độ (atthetaṁ/attheso/atthesā ...; netaṁ/neso/nesā natthīti vadāmi tại 2.3, 3.3, 4.3, 5.3, 6.3, 7.3); sửa 'vīṇā' ('đàn cầm', 3.2), 'adhicitta' ('tăng thượng tâm', 5.5), lỗi sao chép 'phục vụ' → 'tùy niệm' (7.2), lỗi 'sáu tùy niệm' → 'sáu điều vô thượng' (8.1); giữ '…' đúng MS tại 6.4; tránh bẫy đồng âm dict_lookup ở sattānaṁ ('chúng sinh') và saddhaṁ ('lòng tin').",
+    "an6.30:9.1–11.6 — Phản ánh chuẩn xác khác biệt giữa 'anuttaraṁ' ('tối thượng', 9.1–9.2) và 'anuttariyaṁ' ('vô thượng', 9.3–9.4); hiệu đính 'nipakā' từ 'thận trọng' → 'sáng suốt' (11.2, F05) bám sát dict_lookup.json, giữ nguyên nhịp 6 tiếng và khớp đa số tiền lệ (an3.49, an5.27, dhp328–329); bổ sung dòng kết 'Kinh thứ mười.' và 'Phẩm Vô Thượng là phẩm thứ ba.' thuần Việt không kèm ngoặc Pāli.",
+    "an6.30:12.0–12.4 — Kệ tóm tắt uddāna ghi đủ 10 kinh của Phẩm 3 (Anuttariyavagga); hiệu đính 'himavānussati' từ 'Tùy Niệm Xứ' → 'Tùy Niệm' (12.2, F04) theo tiền lệ an6_b04 R1-12 (lưu ý 'Tùy Niệm' trỏ về an6.25 Kinh Tùy Niệm Xứ / Anussatiṭṭhānasutta). Ghi chú đồng bộ liên lô cho T2 của an6_b06 (hiện mới có bản T1): đối chiếu 'Kaccāna' (uddāna 12.3) với 'Kinh Mahākaccāna' (an6.26:0.3) và 'hai kinh Thời Điểm' (samayā, 12.3) với 'Kinh Thời Gian Thứ Nhất/Hai' (an6.27–28:0.3)."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an6.29:2.4",
+      "update": "Chỉnh trật tự 'sākāraṁ sauddesaṁ': 'cùng với các nét đại cương và các chi tiết.' → 'cùng với các chi tiết và các nét đại cương.' (F03), khớp nguyên văn an6.2:4.1 (an6_b01_final.json)."
+    },
+    {
+      "seg_id": "an6.30:11.2",
+      "update": "Hiệu đính sắc thái từ nguyên 'nipakā': 'thận trọng, thu thúc trong giới;' → 'sáng suốt, thu thúc trong giới;' (F05), sát dict_lookup.json và tiền lệ an3.49, an5.27, dhp328–329."
+    },
+    {
+      "seg_id": "an6.30:12.2",
+      "update": "Bỏ chữ thêm 'Xứ' ngoài nguyên bản 'himavānussati': 'Sợ Hãi, Tuyết Sơn, Tùy Niệm Xứ;' → 'Sợ Hãi, Tuyết Sơn, Tùy Niệm;' (F04), đồng bộ tiền lệ an6_b04 R1-12."
+    },
+    {
+      "seg_id": "an6_b06 (an6.26..an6.28)",
+      "update": "Lưu ý liên lô (chưa chốt T2): an6_b06_t1.json ghi 'Kinh Mahākaccāna' (an6.26) và 'Kinh Thời Gian Thứ Nhất/Hai' (an6.27–28), trong khi kệ uddāna an6.30:12.3 ghi 'Kaccāna và hai kinh Thời Điểm,' ('Kaccāno dve ca samayā,'). Cần lưu tâm thống nhất khi chốt T2 cho an6_b06."
+    }
+  ]
+}

@@ -1,0 +1,363 @@
+{
+  "batch_id": "mn58_b01",
+  "summary": {
+    "total_findings": 16,
+    "accepted": 12,
+    "modified": 4,
+    "rejected": 0,
+    "t2_extra_refinements": 0,
+    "gate1_warnings_total": 0,
+    "gate1_warnings_false_positive": 0,
+    "gate2_hard_errors": 0,
+    "gate2_warnings": 0,
+    "philological_notes_count": 9,
+    "segments_total": 95,
+    "segments_modified": 24,
+    "final_sha256": "51e2a648f2c1f12af659c50a6c96cd9f9bc68145b3e0a59b49745c9b5704c297",
+    "final_sha256_short12": "51e2a648f2c1",
+    "modified_segment_ids": [
+      "mn58:3.6",
+      "mn58:3.8",
+      "mn58:3.10",
+      "mn58:3.12",
+      "mn58:4.1",
+      "mn58:5.2",
+      "mn58:5.3",
+      "mn58:6.2",
+      "mn58:6.9",
+      "mn58:6.14",
+      "mn58:6.16",
+      "mn58:6.18",
+      "mn58:6.20",
+      "mn58:6.21",
+      "mn58:6.22",
+      "mn58:6.23",
+      "mn58:6.26",
+      "mn58:7.1",
+      "mn58:7.4",
+      "mn58:7.6",
+      "mn58:8.3",
+      "mn58:8.6",
+      "mn58:10.9",
+      "mn58:12.2"
+    ],
+    "cross_sutta_sync_recommendations": [
+      "ĐỒNG BỘ CHUẨN DẤU PHẨY NGOÀI NGOẶC (‘’,’ / ‘”,’) và thuật ngữ ‘Nigaṇṭha Nāṭaputta’ đủ dấu phụ (ṭ có chấm dưới) xuyên suốt MN 56–MN 58.",
+      "Ghi nhận cách phân biệt ‘rathiko’ = ‘người đi chiến xa’ (khác ‘sārathi’ = ‘người đánh xe’) và chuẩn bảo toàn ký hiệu lược tụng kinh điển ‘…pe…’ vào quy ước biên tập chung của Trung Bộ Kinh."
+    ],
+    "quote_balance": {
+      "double_curly": "27/27",
+      "single_curly": "14/14",
+      "parens": "4/4",
+      "dq_diff": 0,
+      "dq_min_depth": 0,
+      "dq_end_depth": 0,
+      "sq_diff": 0,
+      "sq_min_depth": 0,
+      "sq_end_depth": 0,
+      "paren_diff": 0,
+      "paren_min_depth": 0,
+      "paren_end_depth": 0,
+      "straight_quotes": 0,
+      "nesting_errors": 0,
+      "consec_dup_quotes_mn58_6": 0,
+      "comma_inside_quote": 0,
+      "em_dash_vi": 1,
+      "em_dash_pali": 3,
+      "ascii_ellipsis": 0,
+      "u00d0": 0,
+      "non_nfc": 0,
+      "hidden_chars": 0,
+      "double_spaces": 0,
+      "bad_dialect": 0,
+      "html": 0
+    }
+  },
+  "gate1_warning_resolutions": [],
+  "adjudications": [
+    {
+      "finding_id": "R1-01",
+      "seg_id": "mn58:6.23",
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "quote_nesting",
+      "issue": "Dấu đóng ngoặc đơn (’) cuối đoạn sao chép máy móc từ Bilara Pāli đã đóng sớm dấu ngoặc đơn (‘) của mn58:6.13 (lời Nigaṇṭha dặn Vương tử Abhaya) ngay giữa lời dạy, khiến ba đoạn sau (mn58:6.24–6.26: “Này vương tử, khi bị ông hỏi câu hỏi lưỡng nan hai ngã này...”) bị đặt ra ngoài ngoặc trích dẫn của Nigaṇṭha như thể Vương tử Abhaya đang tự nói trực tiếp với Thế Tôn và gọi Thế Tôn là “Này vương tử” / “ông”.",
+      "pali_evidence": "mn58:6.13 ‘Ehi tvaṁ... | mn58:6.20 ...tamenaṁ tvaṁ evaṁ vadeyyāsi— | mn58:6.21 atha kiñcarahi... | mn58:6.23 ...devadatto kupito ahosi anattamano’ti. | mn58:6.24 Imaṁ kho te, rājakumāra...",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Trong chuỗi mn58:6.7–6.26, dấu ’ cuối 6.23 (kế thừa lỗi ngắt ngoặc của Bilara/Mahāsaṅgīti ‘anattamano’ti’) đã đóng sớm lời dặn của Nigaṇṭha mở từ 6.13, đẩy 6.24–6.26 ra ngoài phạm vi lời Nigaṇṭha. Khôi phục cấu trúc ngoặc lồng 4 cấp luân phiên chuẩn LIFO: mở ngoặc cấp 3 “ ở 6.21, hạ trích dẫn Devadatta ở 6.22 sang ngoặc cấp 4 ‘…’, và đóng ngoặc cấp 3 ” ở 6.23.",
+      "before": "Và do lời nói ấy của ngài, Devadatta đã phẫn nộ, bất mãn.’",
+      "after": "Và do lời nói ấy của ngài, Devadatta đã phẫn nộ, bất mãn.”"
+    },
+    {
+      "finding_id": "R1-02",
+      "seg_id": "mn58:6.26",
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "quote_nesting",
+      "issue": "Thiếu dấu đóng ngoặc đơn (’) cho lời Nigaṇṭha mở ở mn58:6.13 trước dấu đóng ngoặc kép (”) cho lời Vương tử Abhaya mở ở mn58:6.7 (cùng lỗi kế thừa quy ước ngoặc lồng của Bilara Pāli ở mn58:6.20–6.26 với R1-01).",
+      "pali_evidence": "evameva kho te, rājakumāra, samaṇo gotamo imaṁ ubhatokoṭikaṁ pañhaṁ puṭṭho samāno neva sakkhiti uggilituṁ na sakkhiti ogilitun”ti.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn, liên động với R1-01. Bản Bilara Mahāsaṅgīti tại mn58:6.26 thiếu dấu đóng ’ (do đã đóng nhầm ở 6.23). Bổ sung ’ trước ” (nuốt vào.’”) để đóng trọn vẹn cả trích dẫn cấp 2 của Nigaṇṭha (mở ở 6.13) lẫn trích dẫn cấp 1 của Vương tử Abhaya (mở ở 6.7), đạt cân bằng DQ/SQ/PR = 0/0/0 và 0 lỗi lồng ngoặc.",
+      "before": "cũng vậy, này vương tử, khi bị ông hỏi câu hỏi lưỡng nan hai ngã này, Sa-môn Gotama sẽ không thể nhả ra, cũng không thể nuốt vào.”",
+      "after": "cũng vậy, này vương tử, khi bị ông hỏi câu hỏi lưỡng nan hai ngã này, Sa-môn Gotama sẽ không thể nhả ra, cũng không thể nuốt vào.’”"
+    },
+    {
+      "finding_id": "R1-03",
+      "seg_id": "mn58:6.20",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "omission_and_punctuation",
+      "issue": "Lược mất từ `evaṁ` (“như sau”) so với đoạn song song mn58:3.12 (“thì ông hãy nói với vị ấy như sau:”), đồng thời dùng dấu gạch ngang dài `—` dính sát chữ không khoảng trắng (theo nguyên dạng Bilara) và không mở ngoặc trích dẫn ở 6.21.",
+      "pali_evidence": "“na, rājakumāra, tathāgato taṁ vācaṁ bhāseyya yā sā vācā paresaṁ appiyā amanāpā”ti, tamenaṁ tvaṁ evaṁ vadeyyāsi—",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Nguyên bản Pāli ghi rõ ‘tamenaṁ tvaṁ evaṁ vadeyyāsi—’ nhưng T1 lược mất ‘evaṁ’ (‘như sau’) và giữ dấu gạch ngang dài dính sát chữ. Sửa thành ‘thì ông hãy nói với vị ấy như sau:’ đồng bộ với mn58:3.12 và mn58:6.16, tạo điểm mở tự nhiên cho dấu “ ở mn58:6.21 (kết hợp đồng bộ R1-05 và R1-07 trong cùng câu).",
+      "before": "“Này vương tử, Như Lai không thể nói lời nói mà lời ấy khiến người khác không ưa, không thích,” thì ông hãy nói với vị ấy—",
+      "after": "“Này vương tử, Như Lai không nói lời nói mà lời ấy khiến người khác không ưa, không thích”, thì ông hãy nói với vị ấy như sau:"
+    },
+    {
+      "finding_id": "R1-04",
+      "seg_id": "mn58:6.9",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "punctuation_typography",
+      "issue": "Dấu gạch ngang dài `—` dính sát vào chữ cuối (`vang xa—`) không có khoảng trắng theo kiểu mã nguồn Bilara.",
+      "pali_evidence": "Evaṁ te kalyāṇo kittisaddo abbhuggacchissati—",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận theo phương án bảo toàn dấu gạch ngang gốc của Bilara (‘abbhuggacchissati—’) phù hợp Hiến pháp v1.1.0-LOCKED, đồng thời thêm khoảng trắng chuẩn tiếng Việt (‘vang xa —’). Cách xử lý này tránh chèn thêm ngoặc kép cấp 3 vào mn58:6.10 (nơi Pāli không mở ngoặc trích dẫn) mà vẫn tự nhiên, thoáng mắt.",
+      "before": "Như vậy, tiếng đồn tốt đẹp về ông sẽ vang xa—",
+      "after": "Như vậy, tiếng đồn tốt đẹp về ông sẽ vang xa —"
+    },
+    {
+      "finding_id": "R1-05",
+      "seg_id": "mn58:9.2",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "punctuation_consistency",
+      "issue": "Đặt dấu phẩy ngoài dấu ngoặc đóng (`như vậy’,`), không nhất quán với quy ước đặt dấu phẩy trong ngoặc ở mn58:3.8 (`không thích,’`), mn58:3.12 (`không thích,’`), mn58:4.1 (`Tôn giả,”`), mn58:6.16 (`không thích,”`) và mn58:6.20 (`không thích,”`).",
+      "pali_evidence": "‘ye maṁ upasaṅkamitvā evaṁ pucchissanti tesāhaṁ evaṁ puṭṭho evaṁ byākarissāmī’ti, udāhu...",
+      "decision": "MODIFIED",
+      "rationale": "Đồng ý thống nhất một quy chuẩn dấu phẩy toàn bài, nhưng điều chỉnh hướng thống nhất: giữ dấu phẩy NGOÀI ngoặc đóng (‘như vậy’,’) ở mn58:9.2 khớp đúng ranh giới Pāli ‘byākarissāmī’ti, udāhu’, chuẩn trình bày học thuật tiếng Việt và tiền lệ dự án (mn56_b03). Đồng bộ chuyển dấu phẩy ra ngoài ngoặc đóng tại 5 vị trí còn lại: mn58:3.8, 3.12, 4.1, 6.16 và 6.20.",
+      "before": "thì bạch Thế Tôn, điều ấy có được Thế Tôn suy xét trước trong tâm rằng: ‘Những ai đến hỏi Ta như vậy, khi được hỏi như vậy Ta sẽ trả lời như vậy’, hay điều ấy lập tức hiện khởi nơi Như Lai ngay tại chỗ?”",
+      "after": "thì bạch Thế Tôn, điều ấy có được Thế Tôn suy xét trước trong tâm rằng: ‘Những ai đến hỏi Ta như vậy, khi được hỏi như vậy Ta sẽ trả lời như vậy’, hay điều ấy lập tức hiện khởi nơi Như Lai ngay tại chỗ?”"
+    },
+    {
+      "finding_id": "R1-06",
+      "seg_id": "mn58:10.8",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "punctuation_consistency",
+      "issue": "Đặt dấu phẩy ngoài dấu ngoặc đóng (`như vậy’,`), lặp lại sự thiếu nhất quán với quy ước đặt dấu phẩy trong ngoặc ở mn58:3.8, 3.12, 4.1, 6.16, 6.20.",
+      "pali_evidence": "‘ye maṁ upasaṅkamitvā evaṁ pucchissanti tesāhaṁ evaṁ puṭṭho evaṁ byākarissāmī’ti, udāhu...",
+      "decision": "MODIFIED",
+      "rationale": "Điều chỉnh đồng bộ với R1-05: giữ dấu phẩy ngoài ngoặc đóng (‘như vậy’,’) tại mn58:10.8 khớp đúng nguyên bản Pāli ‘byākarissāmī’ti, udāhu’ và chuẩn tiếng Việt, trong khi đã chuẩn hóa 5 đoạn 3.8, 3.12, 4.1, 6.16 và 6.20 cho nhất quán toàn bài (0 trường hợp dấu phẩy lọt trong ngoặc đóng).",
+      "before": "thì điều ấy có được ông suy xét trước trong tâm rằng: ‘Những ai đến hỏi ta như vậy, khi được hỏi như vậy ta sẽ trả lời như vậy’, hay điều ấy sẽ lập tức hiện khởi nơi ông ngay tại chỗ?”",
+      "after": "thì điều ấy có được ông suy xét trước trong tâm rằng: ‘Những ai đến hỏi ta như vậy, khi được hỏi như vậy ta sẽ trả lời như vậy’, hay điều ấy sẽ lập tức hiện khởi nơi ông ngay tại chỗ?”"
+    },
+    {
+      "finding_id": "R1-07",
+      "seg_id": "mn58:3.12",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "tense_mood_nuance",
+      "issue": "Thể khả năng/giả định (optative) `na ... bhāseyya` dịch là “không thể nói” hơi trượt sắc thái từ ý giả định/tự nguyện (“sẽ không nói / không nói”) sang năng lực/bất khả năng (“không thể nói”). Cùng cách dịch “có thể nói / không thể nói” xuất hiện xuyên suốt ở mn58:3.6, 3.8, 3.10, 6.2, 6.14, 6.16, 6.18, 6.20.",
+      "pali_evidence": "‘na, rājakumāra, tathāgato taṁ vācaṁ bhāseyya yā sā vācā paresaṁ appiyā amanāpā’ti",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận nhận xét sắc thái thể giả định/khả năng (optative) ‘bhāseyya’ ≠ bất khả năng thể chất ‘không thể nói’, nhưng tinh chỉnh phương án dịch: dùng ‘có nói … chăng? / có nói / cũng nói / không nói’ thay vì ‘sẽ nói / sẽ không nói’. Lý do ngữ văn: câu phản bác về Devadatta ngay sau đó (3.13, 6.21) là sự kiện quá khứ, nên cách nói quy phạm phi thời tính (‘không nói’) sắc bén và chuẩn sát hơn ‘sẽ không nói’ thiên về thì tương lai; áp dụng đồng bộ cả 9 đoạn: mn58:3.6, 3.8, 3.10, 3.12, 6.2, 6.14, 6.16, 6.18, 6.20.",
+      "before": "‘Này vương tử, Như Lai không thể nói lời nói mà lời ấy khiến người khác không ưa, không thích,’ thì ông hãy nói với vị ấy như sau:",
+      "after": "‘Này vương tử, Như Lai không nói lời nói mà lời ấy khiến người khác không ưa, không thích’, thì ông hãy nói với vị ấy như sau:"
+    },
+    {
+      "finding_id": "R1-08",
+      "seg_id": "mn58:5.2",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "terminology_precision",
+      "issue": "Cụm `nivāsetvā pattacīvaramādāya` dịch là “đắp y, cầm bình bát và y” bị lặp từ “y” hai lần, làm mờ sự phân biệt giữa việc chỉnh/mặc nội y (`nivāsetvā`) và mang theo bình bát cùng thượng y/y ngoài (`pattacīvaramādāya`).",
+      "pali_evidence": "pubbaṇhasamayaṁ nivāsetvā pattacīvaramādāya yena abhayassa rājakumārassa nivesanaṁ tenupasaṅkami;",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Trong công thức Luật tạng ‘nivāsetvā pattacīvaramādāya’, ‘nivāsetvā’ chỉ việc mặc/chỉnh nội y (antaravāsaka), còn ‘pattacīvaramādāya’ chỉ việc cầm bình bát và thượng y/y ngoài. Sửa thành ‘mặc nội y, cầm bình bát và thượng y’ khử lặp chữ ‘y’ và làm sáng rõ nghi thức đắp y truyền thống.",
+      "before": "Rồi khi đêm ấy đã qua, vào buổi sáng, Thế Tôn đắp y, cầm bình bát và y, đi đến tư dinh của Vương tử Abhaya; đến nơi, ngài ngồi trên chỗ ngồi đã được chuẩn bị sẵn.",
+      "after": "Rồi khi đêm ấy đã qua, vào buổi sáng, Thế Tôn mặc nội y, cầm bình bát và thượng y, đi đến tư dinh của Vương tử Abhaya; đến nơi, ngài ngồi trên chỗ ngồi đã được chuẩn bị sẵn."
+    },
+    {
+      "finding_id": "R1-09",
+      "seg_id": "mn58:5.3",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "syntax_clarity",
+      "issue": "Cụm `santappesi sampavāresi` bị đảo thứ tự và đặt “thỏa mãn” ngay sau “Thế Tôn” (“mời mọc, phục vụ Thế Tôn thỏa mãn”), nghe hơi cứng và có thể gây hiểu nhầm ngữ pháp “Thế Tôn thỏa mãn” thay vì hành động làm cho ngài thỏa mãn.",
+      "pali_evidence": "bhagavantaṁ paṇītena khādanīyena bhojanīyena sahatthā santappesi sampavāresi.",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận khắc phục cấu trúc cú pháp cứng và dễ hiểu nhầm của T1, đồng thời điều chỉnh so với bản đề xuất của R1 để giữ đúng trật tự hai động từ sai khiến gốc Pāli (‘santappesi’ trước rồi mới đến ‘sampavāresi’) và bảo lưu nét nghĩa ‘tận tình dâng mời’ của ‘sampavāresi’ thay vì chỉ còn ‘đầy đủ’.",
+      "before": "Bấy giờ, Vương tử Abhaya tự tay mời mọc, phục vụ Thế Tôn thỏa mãn với các món ăn cứng và món ăn mềm thượng vị.",
+      "after": "Bấy giờ, Vương tử Abhaya tự tay làm cho Thế Tôn được thỏa mãn và tận tình dâng mời với các món ăn cứng và món ăn mềm thượng vị."
+    },
+    {
+      "finding_id": "R1-10",
+      "seg_id": "mn58:7.1",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "minor_compression",
+      "issue": "Hai tính từ phân biệt `daharo` (trẻ, còn nhỏ) và `mando` (ngây dại, khờ dại, chưa biết gì) bị gộp thành một từ duy nhất “thơ dại”.",
+      "pali_evidence": "Tena kho pana samayena daharo kumāro mando uttānaseyyako abhayassa rājakumārassa aṅke nisinno hoti.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Tách bạch rõ hai tính từ gốc Pāli ‘daharo’ (còn nhỏ/trẻ) và ‘mando’ (ngây dại/chưa hiểu biết), thay vì nén chung thành một từ ‘thơ dại’.",
+      "before": "Lúc bấy giờ, có một bé trai thơ dại, đang tuổi nằm ngửa, ngồi trên đùi Vương tử Abhaya.",
+      "after": "Lúc bấy giờ, có một bé trai còn nhỏ, ngây dại, đang tuổi nằm ngửa, ngồi trên đùi Vương tử Abhaya."
+    },
+    {
+      "finding_id": "R1-11",
+      "seg_id": "mn58:7.4",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "lexical_precision",
+      "issue": "Từ `kaṭṭhaṁ` (mẩu gỗ, que gỗ, miếng gỗ, cành cây nhỏ) dịch là “cây gậy” mang nghĩa quá lớn so với vật mà một đứa trẻ đang tuổi nằm ngửa đưa vào miệng.",
+      "pali_evidence": "kaṭṭhaṁ vā kaṭhalaṁ vā mukhe āhareyya, kinti naṁ kareyyāsī”ti?",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Với một em bé đang tuổi nằm ngửa đưa vật vào miệng, ‘kaṭṭhaṁ’ là ‘mẩu gỗ’ hoặc ‘que gỗ’, không phải ‘cây gậy’ (quá lớn, lệch kích cỡ hình ảnh thí dụ).",
+      "before": "Nếu đứa bé này, do sự sơ suất của ông hay do sự sơ suất của nhũ mẫu, mà đưa cây gậy hay hòn sỏi vào miệng, thì ông sẽ làm gì với nó?”",
+      "after": "Nếu đứa bé này, do sự sơ suất của ông hay do sự sơ suất của nhũ mẫu, mà đưa mẩu gỗ hay hòn sỏi vào miệng, thì ông sẽ làm gì với nó?”"
+    },
+    {
+      "finding_id": "R1-12",
+      "seg_id": "mn58:7.6",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "minor_omission",
+      "issue": "Cụm `dakkhiṇena hatthena vaṅkaṅguliṁ karitvā` lược mất danh từ `hatthena` (“bàn tay phải”), gộp thành “dùng ngón tay phải uốn cong như cái móc”.",
+      "pali_evidence": "vāmena hatthena sīsaṁ pariggahetvā dakkhiṇena hatthena vaṅkaṅguliṁ karitvā salohitampi āhareyyaṁ.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Khôi phục danh từ công cụ ‘hatthena’ (‘bàn tay phải’) trong cụm ‘dakkhiṇena hatthena vaṅkaṅguliṁ karitvā’ để cân xứng với ‘vāmena hatthena’ (‘tay trái’) ở vế trước.",
+      "before": "Nếu ngay lúc đầu con không thể lấy ra được, bạch Thế Tôn, thì con sẽ dùng tay trái giữ lấy đầu nó, dùng ngón tay phải uốn cong như cái móc để móc ra, dù có làm chảy máu đi nữa.",
+      "after": "Nếu ngay lúc đầu con không thể lấy ra được, bạch Thế Tôn, thì con sẽ dùng tay trái giữ lấy đầu nó, dùng bàn tay phải uốn cong ngón tay như cái móc để móc ra, dù có làm chảy máu đi nữa."
+    },
+    {
+      "finding_id": "R1-13",
+      "seg_id": "mn58:8.3",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "lexical_precision",
+      "issue": "Cụm `tassā vācāya veyyākaraṇāya` dịch là “để giải thích lời nói ấy” hơi thu hẹp nghĩa tiếng Việt: trong ngữ cảnh câu hỏi “Như Lai có nói lời ấy không?”, `veyyākaraṇa` mang nghĩa trình bày/nói ra/tuyên thuyết/trả lời (không chỉ là chú giải một lời đã nói).",
+      "pali_evidence": "tatra kālaññū tathāgato hoti tassā vācāya veyyākaraṇāya.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Trong thế đối chiếu với ‘na … bhāsati’ ở 8.1–8.2 và 8.4–8.5, ‘veyyākaraṇāya’ (vi + ā + √kar) rộng hơn nghĩa ‘giải thích’ (dễ hiểu hẹp là chú giải lời đã nói). Đổi sang ‘để trình bày lời nói ấy’ vừa sát nghĩa tuyên thuyết/nêu rõ, vừa tránh trùng lặp kiểu ‘nói ra lời nói’.",
+      "before": "Còn lời nói nào Như Lai biết là thật, đúng, mang lại lợi ích, nhưng lời ấy khiến người khác không ưa, không thích, thì Như Lai biết rõ thời điểm thích hợp để giải thích lời nói ấy.",
+      "after": "Còn lời nói nào Như Lai biết là thật, đúng, mang lại lợi ích, nhưng lời ấy khiến người khác không ưa, không thích, thì Như Lai biết rõ thời điểm thích hợp để trình bày lời nói ấy."
+    },
+    {
+      "finding_id": "R1-14",
+      "seg_id": "mn58:8.6",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "lexical_precision",
+      "issue": "Lặp lại sắc thái hơi hẹp của `veyyākaraṇāya` (“để giải thích lời nói ấy”) như ở mn58:8.3.",
+      "pali_evidence": "tatra kālaññū tathāgato hoti tassā vācāya veyyākaraṇāya.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đồng bộ tuyệt đối với R1-13 tại mn58:8.3 để bảo toàn tính đối xứng của 6 trường hợp lời nói Như Lai.",
+      "before": "Còn lời nói nào Như Lai biết là thật, đúng, mang lại lợi ích, và lời ấy khiến người khác ưa, thích, thì Như Lai biết rõ thời điểm thích hợp để giải thích lời nói ấy.",
+      "after": "Còn lời nói nào Như Lai biết là thật, đúng, mang lại lợi ích, và lời ấy khiến người khác ưa, thích, thì Như Lai biết rõ thời điểm thích hợp để trình bày lời nói ấy."
+    },
+    {
+      "finding_id": "R1-15",
+      "seg_id": "mn58:10.9",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "lexical_precision",
+      "issue": "Từ `rathiko` (chiến binh/người đi chiến xa, chuyên gia về cỗ xe) dịch là “người đánh xe” dễ trùng với `sārathi` (người điều khiển xe/phu xe).",
+      "pali_evidence": "“Ahañhi, bhante, rathiko saññāto kusalo rathassa aṅgapaccaṅgānaṁ.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. ‘Rathiko’ (ratha + -ika) chỉ chiến sĩ/người đi chiến xa (phân biệt với ‘sārathi’ là phu xe/người đánh xe), phù hợp hơn với địa vị vương tử con vua Bimbisāra. Chọn ‘người đi chiến xa’ ngắn gọn, trung thực với nguyên nghĩa Pāli và không lặp với tính từ ‘thành thạo’ liền sau.",
+      "before": "“Bạch Thế Tôn, con vốn nổi tiếng là người đánh xe thành thạo về các bộ phận lớn nhỏ của cỗ xe.",
+      "after": "“Bạch Thế Tôn, con vốn nổi tiếng là người đi chiến xa, thành thạo về các bộ phận lớn nhỏ của cỗ xe."
+    },
+    {
+      "finding_id": "R1-16",
+      "seg_id": "mn58:12.2",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "canonical_marker",
+      "issue": "Ký hiệu lược tụng kinh điển `…pe…` (`peyyāla`) bị rút gọn chỉ còn dấu ba chấm `…`, làm mất dấu chỉ lược văn chuẩn và khiến đoạn mn58:12.3 (“từ hôm nay trở đi, trọn đời quy y.”) trông như câu bị ngắt bỏ lửng.",
+      "pali_evidence": "“abhikkantaṁ, bhante, abhikkantaṁ, bhante …pe…",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Phục hồi ký hiệu lược tụng kinh điển ‘…pe…’ (peyyāla) đúng 1–1 theo Mahāsaṅgīti để người đọc hiểu rõ mạch nối giữa lời tán thán ở mn58:12.2 và lời quy y trọn đời ở mn58:12.3.",
+      "before": "“Thật vi diệu thay, bạch Thế Tôn! Thật vi diệu thay, bạch Thế Tôn! …",
+      "after": "“Thật vi diệu thay, bạch Thế Tôn! Thật vi diệu thay, bạch Thế Tôn! …pe…"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "mn58:6.7–6.26 (lỗi lồng ngoặc 4 cấp R1-01/R1-02 & phục hồi evaṁ ở 6.20 R1-03)",
+      "note": "Bản số hóa Bilara/Mahāsaṅgīti tại mn58:6.20 dùng dấu gạch ngang dài ‘vadeyyāsi—’ thay vì mở ngoặc cấp 3 ở 6.21, rồi lại đóng nhầm dấu ngoặc đơn ‘anattamano’ti’ ở 6.23 và bỏ thiếu dấu ’ trước ” ở 6.26 (‘ogilitun”ti’). Nếu giữ nguyên, ba đoạn 6.24–6.26 bị văng khỏi lời dặn của Nigaṇṭha. Bản Final dựng lại ngăn xếp ngoặc lồng 4 cấp luân phiên chuẩn LIFO: mở “ (cấp 1) ở 6.7, mở ‘ (cấp 2) ở 6.13, phục hồi ‘evaṁ’ = ‘như sau:’ ở 6.20 (khớp 3.12, 6.16), mở “ (cấp 3) ở 6.21, hạ trích dẫn Devadatta ở 6.22 sang ‘…’ (cấp 4), đóng ” (cấp 3) ở 6.23, và đóng ’” (cấp 2+1) ở 6.26."
+    },
+    {
+      "seg_id": "mn58:6.9 (bảo toàn dấu gạch ngang dài Bilara kèm khoảng trắng chuẩn Việt R1-04)",
+      "note": "Tại mn58:6.9 (‘Evaṁ te kalyāṇo kittisaddo abbhuggacchissati—’), bản gốc không mở ngoặc cấp 3 ở 6.10. T2 bảo toàn dấu gạch ngang dài theo Hiến pháp v1.1.0-LOCKED nhưng thêm khoảng trắng chuẩn tiếng Việt (‘vang xa —’), không tạo ngoặc thừa ở 6.10. Toàn bài chỉ còn 1 dấu ‘—’ (so với 3 dấu ‘—’ trong Bilara Pāli; hai vị trí kia là 1.1 chuyển sang ‘:’ theo Hiến pháp và 6.20 chuyển sang ‘:’ để khôi phục lồng ngoặc)."
+    },
+    {
+      "seg_id": "mn58:3.8, 3.12, 4.1, 6.16, 6.20, 9.2, 10.8 (thống nhất dấu phẩy ngoài ngoặc đóng R1-05/R1-06)",
+      "note": "Bảy vị trí chuyển tiếp sau câu trích dẫn từng không nhất quán giữa dấu phẩy trong ngoặc (kiểu Mỹ ở 3.8, 3.12, 4.1, 6.16, 6.20) và ngoài ngoặc (9.2, 10.8). Bản Final thống nhất 100% dấu phẩy đặt NGOÀI ngoặc đóng (‘’,’ và ‘”,’), khớp chính xác ranh giới tiểu từ ‘ti,’ của Pāli, quy chuẩn trình bày học thuật tiếng Việt và tiền lệ dự án (mn56_b03). Toàn bài đạt 0 trường hợp dấu phẩy lọt trong ngoặc đóng."
+    },
+    {
+      "seg_id": "mn58:3.6, 3.8, 3.10, 3.12, 6.2, 6.14, 6.16, 6.18, 6.20 (thể optative bhāseyya R1-07)",
+      "note": "Động từ optative ‘bhāseyya’ diễn tả hành vi giả định/quy phạm (would utter), không mang nghĩa bất khả năng thể chất (‘không thể nói’). Hơn nữa, việc chọn cách dịch phi thời tính ‘có nói … chăng? / có nói / cũng nói / không nói’ (thay vì ‘sẽ nói / sẽ không nói’) gắn kết chặt chẽ hơn với phản chứng quá khứ về Devadatta ngay sau đó (‘sao ngài lại tuyên bố về Devadatta…’), đồng thời tách bạch với câu phủ định ‘không thể trả lời một chiều’ (‘na … ekaṁsenā’) ở mn58:6.3."
+    },
+    {
+      "seg_id": "mn58:5.2–5.3 (từ vựng Luật tạng nivāsetvā pattacīvaramādāya & santappesi sampavāresi R1-08/R1-09)",
+      "note": "Tại mn58:5.2, ‘nivāsetvā pattacīvaramādāya’ được tách bạch thành ‘mặc nội y, cầm bình bát và thượng y’, khử trùng lặp từ ‘y’ và bảo toàn phân biệt của Luật tạng giữa nội y và thượng y. Tại mn58:5.3, giữ đúng thứ tự hai động từ sai khiến gốc Pāli: ‘santappesi’ (‘làm cho Thế Tôn được thỏa mãn’) đặt trước ‘sampavāresi’ (‘tận tình dâng mời’), xóa bỏ sự mơ hồ ngữ pháp của ‘phục vụ Thế Tôn thỏa mãn’."
+    },
+    {
+      "seg_id": "mn58:7.1–7.6 (thí dụ đứa trẻ: daharo mando, kaṭṭhaṁ & dakkhiṇena hatthena R1-10/R1-11/R1-12)",
+      "note": "Phục hồi đủ cả hai tính từ ‘daharo’ (‘còn nhỏ’) và ‘mando’ (‘ngây dại’) ở mn58:7.1. Điều chỉnh ‘kaṭṭhaṁ’ từ ‘cây gậy’ (quá khổ so với miệng hài nhi nằm ngửa) thành ‘mẩu gỗ’ ở mn58:7.4 (bảo lưu hiệu đính T1 bỏ chữ ‘nuốt’ tự thêm trong bản HTMC). Khôi phục danh từ ‘hatthena’ (‘bàn tay phải’) trong cụm ‘dakkhiṇena hatthena vaṅkaṅguliṁ karitvā’ ở mn58:7.6 cho đối xứng với ‘vāmena hatthena’ (‘tay trái’)."
+    },
+    {
+      "seg_id": "mn58:8.3 & 8.6 (ngữ nghĩa veyyākaraṇāya & thuật ngữ khóa cứng ‘chúng sinh’ R1-13/R1-14)",
+      "note": "Trong ma trận 6 trường hợp lời nói của Như Lai (đối xứng 3 bất ái/bất lạc với 3 khả ái/khả lạc), ‘tassā vācāya veyyākaraṇāya’ (vi + ā + √kar) đối lập trực tiếp với ‘na … bhāsati’ ở các vế trước. Đổi ‘để giải thích lời nói ấy’ (hơi hẹp, gợi nghĩa chú giải văn bản có sẵn) sang ‘để trình bày lời nói ấy’ vừa sát sức nặng Pāli vừa tránh trùng âm ‘nói ra lời nói’. Chính tả toàn dân ‘chúng sinh’ (‘sattesu’, 8.8) được bảo toàn tuyệt đối."
+    },
+    {
+      "seg_id": "mn58:10.9–11.3 (rathiko ≠ sārathi, khôi phục 10.10 & suppaṭividdhā dhammadhātu R1-15)",
+      "note": "‘Rathiko’ (chiến binh/người đi chiến xa) khác biệt với ‘sārathi’ (người đánh xe/phu xe), phù hợp địa vị vương tử hoàng tộc của Abhaya; sửa thành ‘người đi chiến xa’ tại mn58:10.9. Bảo lưu toàn bộ các hiệu đính trọng yếu của T1: khôi phục trọn vẹn câu ‘Sabbāni me rathassa aṅgapaccaṅgāni suviditāni’ bị bản HTMC lược mất (10.10), dịch chuẩn ‘dhammadhātu suppaṭividdhā’ thành ‘Pháp giới đã được Như Lai thâm nhập trọn vẹn’ (11.3), và giữ đúng phân biệt ‘bhagavato’ (Thế Tôn) / ‘tathāgataṁ’ (Như Lai) ở 9.2."
+    },
+    {
+      "seg_id": "mn58:12.2–12.4 & hậu kiểm cơ học 95/95 đoạn (R1-16)",
+      "note": "Khôi phục ký hiệu lược tụng kinh điển ‘…pe…’ (peyyāla) ở mn58:12.2 nối mạch sang mn58:12.3 (‘từ hôm nay trở đi, trọn đời quy y.’), giữ đúng tên gọi ‘Nigaṇṭha Nāṭaputta’ đủ dấu phụ toàn bài và dòng kết kinh Mahāsaṅgīti ở 12.4. Hậu kiểm cơ học 95/95 đoạn: DQ=27/27 (diff=0, min=0, end=0), SQ=14/14 (diff=0, min=0, end=0), PR=4/4 (diff=0, min=0, end=0), nest_err=0, consec_dup_quote=0, comma_in_quote=0, straight=0, em_dash VI/Pāli=1/3, ASCII ellipsis=0, U+00D0=0, non-NFC=0, ẩn=0, khoảng trắng kép=0, phương ngữ=0, HTML=0."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "mn58:3.6, 3.8, 3.10, 3.12, 6.2, 6.14, 6.16, 6.18, 6.20",
+      "minh_chau": "có thể nói / không thể nói lời nói… (SC 5, SC 10, SC 14)",
+      "new_vi": "có nói … chăng? / có nói / cũng nói / không nói (đồng bộ cả 9 đoạn)",
+      "reason": "Điều chỉnh R1-07: phản ánh đúng thể giả định/quy phạm optative ‘bhāseyya’ (không phải năng lực thể chất), giữ cách nói phi thời tính khớp phản chứng Devadatta quá khứ."
+    },
+    {
+      "seg_id": "mn58:3.8, 3.12, 4.1, 6.16, 6.20, 9.2, 10.8",
+      "minh_chau": "dấu câu trích dẫn lộn xộn và lỗi ngắt ngoặc (SC 5, SC 6, SC 14, SC 19, SC 22)",
+      "new_vi": "Thống nhất dấu phẩy NGOÀI ngoặc đóng (‘’,’ và ‘”,’) trên toàn bộ 7 đoạn",
+      "reason": "Điều chỉnh R1-05, R1-06: tuân thủ ranh giới Pāli ‘ti,’ và chuẩn trình bày tiếng Việt học thuật (đồng bộ mn56_b03)."
+    },
+    {
+      "seg_id": "mn58:5.2–5.3",
+      "minh_chau": "đắp y, cầm theo y bát (SC 9); mời mọc, làm cho Thế Tôn thỏa mãn (SC 9)",
+      "new_vi": "mặc nội y, cầm bình bát và thượng y (5.2); tự tay làm cho Thế Tôn được thỏa mãn và tận tình dâng mời (5.3)",
+      "reason": "Chấp nhận R1-08 (tách bạch nội y/thượng y); điều chỉnh R1-09 (giữ đúng trật tự ‘santappesi’ trước ‘sampavāresi’ và nghĩa ‘dâng mời tận tình’)."
+    },
+    {
+      "seg_id": "mn58:6.9, 6.20–6.23, 6.26",
+      "minh_chau": "lỗi đóng/mở ngoặc kép lồng nhau và dấu ‘-”’ hỏng (SC 14)",
+      "new_vi": "vang xa — (6.9); như sau: (6.20); mở “ ở 6.21, hạ trích dẫn Devadatta sang ‘…’ ở 6.22, đóng ” ở 6.23, đóng ’” ở 6.26",
+      "reason": "Chấp nhận R1-01, R1-02 (vá lỗi lồng ngoặc Bilara 6.23/6.26), R1-03 (phục hồi ‘evaṁ’) và R1-04 (thêm khoảng trắng chuẩn quanh ‘—’)."
+    },
+    {
+      "seg_id": "mn58:7.1, 7.4, 7.6",
+      "minh_chau": "đứa con nít ngây thơ; thọc một cái que hay nuốt một hòn đá; với tay mặt lấy ngón tay (SC 15–17)",
+      "new_vi": "bé trai còn nhỏ, ngây dại (7.1); đưa mẩu gỗ hay hòn sỏi vào miệng (7.4); dùng bàn tay phải uốn cong ngón tay như cái móc (7.6)",
+      "reason": "Chấp nhận R1-10 (‘daharo mando’), R1-11 (‘kaṭṭhaṁ’ = mẩu gỗ) và R1-12 (phục hồi ‘hatthena’ = bàn tay phải)."
+    },
+    {
+      "seg_id": "mn58:8.3, 8.6, 10.9, 12.2",
+      "minh_chau": "biết thời giải thích lời nói ấy (SC 18); người đánh xe nổi tiếng (SC 23); khai triển đầy đủ đoạn thí dụ (SC 26)",
+      "new_vi": "để trình bày lời nói ấy (8.3, 8.6); người đi chiến xa (10.9); …pe… (12.2)",
+      "reason": "Chấp nhận R1-13, R1-14 (‘veyyākaraṇāya’), R1-15 (‘rathiko’ ≠ ‘sārathi’) và R1-16 (phục hồi ký hiệu lược tụng kinh điển Mahāsaṅgīti)."
+    }
+  ]
+}

@@ -1,0 +1,437 @@
+{
+  "batch_id": "mn36_b02",
+  "final_sha256": "d087ec9e64c7d6958da014c2052a37cd9691d1b34db82cb05433421133b043b1",
+  "summary": {
+    "total_findings": 21,
+    "accepted": 16,
+    "modified": 5,
+    "rejected": 0,
+    "gate1_warnings_total": 1,
+    "gate1_warnings_false_positive": 1,
+    "philological_notes_count": 10,
+    "segments_modified": 26,
+    "modified_segment_ids": [
+      "mn36:19.1",
+      "mn36:19.10",
+      "mn36:19.11",
+      "mn36:19.12",
+      "mn36:20.2",
+      "mn36:20.3",
+      "mn36:20.4",
+      "mn36:20.6",
+      "mn36:28.2",
+      "mn36:28.3",
+      "mn36:28.4",
+      "mn36:28.6",
+      "mn36:28.9",
+      "mn36:28.11",
+      "mn36:30.2",
+      "mn36:30.3",
+      "mn36:30.4",
+      "mn36:31.2",
+      "mn36:35-37.3",
+      "mn36:35-37.5",
+      "mn36:45.6",
+      "mn36:47.5",
+      "mn36:47.7",
+      "mn36:48.1",
+      "mn36:48.5",
+      "mn36:48.12"
+    ],
+    "mandatory_tm_sync_segments": [],
+    "gate2_result": "PASS | segments=180 | hard_errors=0 | warnings=1",
+    "quote_balance": {
+      "double_curly": "12/13 (dq_diff=-1; nối đóng ngoặc từ mn36_b01 vốn có dq_diff=+1; khớp 1-1 pali_root.json trên từng phân đoạn)",
+      "single_curly": "40/40 (sq_diff=0; 39/39 khớp pali_root.json + 1 cặp ‘Đã giải thoát.’ tại mn36:43.2 cho vimuttamiti)",
+      "parens": "1/1 (p_diff=0; chỉ còn (Mahāsaccakasutta) tại mn36:48.18 sau khi bỏ (jambu) tại mn36:31.2)",
+      "brackets": "0/0",
+      "straight_quotes": 0,
+      "em_dashes": "1 (khớp 1-1 với 1 dấu ‘—’ tại mn36:38.2 trong pali_root.json)",
+      "en_dashes": 0,
+      "ellipses": "6 (khớp 9 ký tự ‘…’ trong pali_root.json: 3 cụm ‘…pe…’ tại 38.2, 40.2, 48.7 gộp mỗi cụm thành 1 ‘…’, cùng 3 dấu ‘…’ tại 48.8–48.10)",
+      "eth_char_u00d0": 0,
+      "double_spaces": 0,
+      "nesting_errors": 0
+    }
+  },
+  "gate1_warning_resolutions": [
+    {
+      "check": "NEGATION_REVIEW",
+      "seg_id": "mn36:33.5",
+      "status": "FALSE_POSITIVE",
+      "pali": "‘yaṁ kho samaṇo gotamo dhammaṁ adhigamissati, taṁ no ārocessatī’ti.",
+      "final_vi": "‘Sa-môn Gotama chứng đạt pháp nào thì sẽ nói lại cho chúng ta biết.’",
+      "explanation": "Từ `no` trong `taṁ no ārocessatī’ti` không phải phủ định từ `no` ('không'), mà là đại từ nhân xưng ngôi thứ nhất số nhiều vị cách/đối cách/sở hữu cách enklitic của `mayaṁ` (tương đương `amhākaṁ` = 'cho chúng ta'). Bộ lọc regex Gate 1/2 kích hoạt cảnh báo giả do trùng hình tự `no`. Bản dịch `‘Sa-môn Gotama chứng đạt pháp nào thì sẽ nói lại cho chúng ta biết.’` trung thực tuyệt đối với nguyên bản Pāli."
+    }
+  ],
+  "adjudications": [
+    {
+      "finding_id": "R1-01",
+      "seg_id": "mn36:19.10",
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "locked_term",
+      "issue": "Thuật ngữ khóa cứng strict_audit `vedanā` (chỉ cho phép: `thọ`, `cảm thọ`, `các cảm thọ`) bị dịch thành `cảm giác` ở cả hai mệnh đề trong mn36:19.10.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Đối chiếu từ điển khóa v1.1.0-LOCKED, `vedanā` bắt buộc dịch `thọ`/`cảm thọ`/`các cảm thọ`. Chuyển động từ `vedayanti` sang `trải qua` và danh từ `vedanā` sang `những cảm thọ` ở cả hai mệnh đề (khẳng định và phủ định) giúp tuân thủ khóa thuật ngữ và tránh lặp chữ nặng `cảm thọ những cảm thọ`.",
+      "before": "“Cũng vậy, này Aggivessana, những Sa-môn hay Bà-la-môn nào sống viễn ly các dục cả về thân lẫn tâm, và nơi nội tâm của họ, lòng ham muốn dục lạc, sự quyến luyến dục lạc, sự mê đắm dục lạc, cơn khát dục lạc và sự thiêu đốt vì dục lạc đã được khéo đoạn trừ và khéo làm cho lắng dịu, thì dù các Sa-môn, Bà-la-môn tôn quý ấy có cảm thọ những cảm giác đau đớn, nhói buốt, gay gắt, khốc liệt do tinh cần khổ hạnh, họ vẫn có khả năng đạt đến tri kiến và vô thượng giác ngộ. Và dù các Sa-môn, Bà-la-môn tôn quý ấy không cảm thọ những cảm giác đau đớn, nhói buốt, gay gắt, khốc liệt do tinh cần khổ hạnh, họ vẫn có khả năng đạt đến tri kiến và vô thượng giác ngộ.",
+      "after": "“Cũng vậy, này Aggivessana, những Sa-môn hay Bà-la-môn nào sống viễn ly các dục cả về thân lẫn tâm, và nơi nội tâm của họ, lòng ham muốn dục lạc, sự quyến luyến dục lạc, sự mê đắm dục lạc, cơn khát dục lạc và sự thiêu đốt vì dục lạc đã được khéo đoạn trừ và khéo làm cho lắng dịu, thì dù các Sa-môn, Bà-la-môn tôn quý ấy có trải qua những cảm thọ đau đớn, nhói buốt, gay gắt, khốc liệt do nỗ lực tinh cần, họ vẫn có khả năng đạt đến tri kiến và vô thượng giác ngộ. Và dù các Sa-môn, Bà-la-môn tôn quý ấy không trải qua những cảm thọ đau đớn, nhói buốt, gay gắt, khốc liệt do nỗ lực tinh cần, họ vẫn có khả năng đạt đến tri kiến và vô thượng giác ngộ."
+    },
+    {
+      "finding_id": "R1-02",
+      "seg_id": "mn36:19.10",
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "lexical_precision",
+      "issue": "`opakkamikā` bị thêm khái niệm `khổ hạnh` (`do tinh cần khổ hạnh`) không có trực tiếp trong nguyên bản (tới 30.5 mới có `dukkarakārikāya`).",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. `opakkamikā` phái sinh từ `upakkama` (sự nỗ lực/tác động mạnh/tinh cần tác động, đối chiếu DPD/PED & EN Sujato `due to exertion`). Đổi `do tinh cần khổ hạnh` → `do nỗ lực tinh cần` ở cả hai mệnh đề, bỏ hẳn yếu tố nội suy `khổ hạnh` (khác với `mn14:15.2–16.2` vốn dành riêng bối cảnh hành xác Nigaṇṭha).",
+      "before": "“Cũng vậy, này Aggivessana, những Sa-môn hay Bà-la-môn nào sống viễn ly các dục cả về thân lẫn tâm, và nơi nội tâm của họ, lòng ham muốn dục lạc, sự quyến luyến dục lạc, sự mê đắm dục lạc, cơn khát dục lạc và sự thiêu đốt vì dục lạc đã được khéo đoạn trừ và khéo làm cho lắng dịu, thì dù các Sa-môn, Bà-la-môn tôn quý ấy có cảm thọ những cảm giác đau đớn, nhói buốt, gay gắt, khốc liệt do tinh cần khổ hạnh, họ vẫn có khả năng đạt đến tri kiến và vô thượng giác ngộ. Và dù các Sa-môn, Bà-la-môn tôn quý ấy không cảm thọ những cảm giác đau đớn, nhói buốt, gay gắt, khốc liệt do tinh cần khổ hạnh, họ vẫn có khả năng đạt đến tri kiến và vô thượng giác ngộ.",
+      "after": "“Cũng vậy, này Aggivessana, những Sa-môn hay Bà-la-môn nào sống viễn ly các dục cả về thân lẫn tâm, và nơi nội tâm của họ, lòng ham muốn dục lạc, sự quyến luyến dục lạc, sự mê đắm dục lạc, cơn khát dục lạc và sự thiêu đốt vì dục lạc đã được khéo đoạn trừ và khéo làm cho lắng dịu, thì dù các Sa-môn, Bà-la-môn tôn quý ấy có trải qua những cảm thọ đau đớn, nhói buốt, gay gắt, khốc liệt do nỗ lực tinh cần, họ vẫn có khả năng đạt đến tri kiến và vô thượng giác ngộ. Và dù các Sa-môn, Bà-la-môn tôn quý ấy không trải qua những cảm thọ đau đớn, nhói buốt, gay gắt, khốc liệt do nỗ lực tinh cần, họ vẫn có khả năng đạt đến tri kiến và vô thượng giác ngộ."
+    },
+    {
+      "finding_id": "R1-03",
+      "seg_id": "mn36:30.2",
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "locked_term",
+      "issue": "Thuật ngữ khóa cứng strict_audit `vedanā` bị dịch thành `cảm giác` trong thì quá khứ (`vedayiṁsu`).",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn, đồng bộ với R1-01: đổi `đã cảm thọ những cảm giác` → `đã trải qua những cảm thọ`.",
+      "before": "‘Những Sa-môn hay Bà-la-môn nào trong thuở quá khứ đã cảm thọ những cảm giác đau đớn, nhói buốt, gay gắt, khốc liệt do tinh cần khổ hạnh, thì cũng chỉ đến mức này là tối đa, không còn vượt hơn nữa.",
+      "after": "‘Những Sa-môn hay Bà-la-môn nào trong thuở quá khứ đã trải qua những cảm thọ đau đớn, nhói buốt, gay gắt, khốc liệt do nỗ lực tinh cần, thì cũng chỉ đến mức này là tối đa, không còn vượt hơn nữa."
+    },
+    {
+      "finding_id": "R1-04",
+      "seg_id": "mn36:30.2",
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "lexical_precision",
+      "issue": "Lặp lại việc thêm chữ `khổ hạnh` không có trong `opakkamikā` tại thì quá khứ.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn, đồng bộ với R1-02: đổi `do tinh cần khổ hạnh` → `do nỗ lực tinh cần`.",
+      "before": "‘Những Sa-môn hay Bà-la-môn nào trong thuở quá khứ đã cảm thọ những cảm giác đau đớn, nhói buốt, gay gắt, khốc liệt do tinh cần khổ hạnh, thì cũng chỉ đến mức này là tối đa, không còn vượt hơn nữa.",
+      "after": "‘Những Sa-môn hay Bà-la-môn nào trong thuở quá khứ đã trải qua những cảm thọ đau đớn, nhói buốt, gay gắt, khốc liệt do nỗ lực tinh cần, thì cũng chỉ đến mức này là tối đa, không còn vượt hơn nữa."
+    },
+    {
+      "finding_id": "R1-05",
+      "seg_id": "mn36:30.3",
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "locked_term",
+      "issue": "Thuật ngữ khóa cứng strict_audit `vedanā` bị dịch thành `cảm giác` trong thì tương lai (`vedayissanti`).",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn, đồng bộ với R1-01: đổi `sẽ cảm thọ những cảm giác` → `sẽ trải qua những cảm thọ`.",
+      "before": "Những Sa-môn hay Bà-la-môn nào trong thuở tương lai sẽ cảm thọ những cảm giác đau đớn, nhói buốt, gay gắt, khốc liệt do tinh cần khổ hạnh, thì cũng chỉ đến mức này là tối đa, không còn vượt hơn nữa.",
+      "after": "Những Sa-môn hay Bà-la-môn nào trong thuở tương lai sẽ trải qua những cảm thọ đau đớn, nhói buốt, gay gắt, khốc liệt do nỗ lực tinh cần, thì cũng chỉ đến mức này là tối đa, không còn vượt hơn nữa."
+    },
+    {
+      "finding_id": "R1-06",
+      "seg_id": "mn36:30.3",
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "lexical_precision",
+      "issue": "Lặp lại việc thêm chữ `khổ hạnh` không có trong `opakkamikā` tại thì tương lai.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn, đồng bộ với R1-02: đổi `do tinh cần khổ hạnh` → `do nỗ lực tinh cần`.",
+      "before": "Những Sa-môn hay Bà-la-môn nào trong thuở tương lai sẽ cảm thọ những cảm giác đau đớn, nhói buốt, gay gắt, khốc liệt do tinh cần khổ hạnh, thì cũng chỉ đến mức này là tối đa, không còn vượt hơn nữa.",
+      "after": "Những Sa-môn hay Bà-la-môn nào trong thuở tương lai sẽ trải qua những cảm thọ đau đớn, nhói buốt, gay gắt, khốc liệt do nỗ lực tinh cần, thì cũng chỉ đến mức này là tối đa, không còn vượt hơn nữa."
+    },
+    {
+      "finding_id": "R1-07",
+      "seg_id": "mn36:30.4",
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "locked_term",
+      "issue": "Thuật ngữ khóa cứng strict_audit `vedanā` bị dịch thành `cảm giác` trong thì hiện tại (`vedayanti`).",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn, đồng bộ với R1-01: đổi `đang cảm thọ những cảm giác` → `đang trải qua những cảm thọ`.",
+      "before": "Những Sa-môn hay Bà-la-môn nào trong hiện tại đang cảm thọ những cảm giác đau đớn, nhói buốt, gay gắt, khốc liệt do tinh cần khổ hạnh, thì cũng chỉ đến mức này là tối đa, không còn vượt hơn nữa.",
+      "after": "Những Sa-môn hay Bà-la-môn nào trong hiện tại đang trải qua những cảm thọ đau đớn, nhói buốt, gay gắt, khốc liệt do nỗ lực tinh cần, thì cũng chỉ đến mức này là tối đa, không còn vượt hơn nữa."
+    },
+    {
+      "finding_id": "R1-08",
+      "seg_id": "mn36:30.4",
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "lexical_precision",
+      "issue": "Lặp lại việc thêm chữ `khổ hạnh` không có trong `opakkamikā` tại thì hiện tại.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn, đồng bộ với R1-02: đổi `do tinh cần khổ hạnh` → `do nỗ lực tinh cần`.",
+      "before": "Những Sa-môn hay Bà-la-môn nào trong hiện tại đang cảm thọ những cảm giác đau đớn, nhói buốt, gay gắt, khốc liệt do tinh cần khổ hạnh, thì cũng chỉ đến mức này là tối đa, không còn vượt hơn nữa.",
+      "after": "Những Sa-môn hay Bà-la-môn nào trong hiện tại đang trải qua những cảm thọ đau đớn, nhói buốt, gay gắt, khốc liệt do nỗ lực tinh cần, thì cũng chỉ đến mức này là tối đa, không còn vượt hơn nữa."
+    },
+    {
+      "finding_id": "R1-09",
+      "seg_id": "mn36:35-37.3",
+      "source": "R1-BLIND",
+      "severity": "M",
+      "category": "syntax_accuracy",
+      "issue": "Lệch tiền ngữ/cú pháp Thiền thứ ba: T1 để `lạc thọ` làm tiền ngữ trực tiếp của `là ‘bậc có xả, có niệm, an trú lạc’` (gọi cảm thọ là một `bậc`).",
+      "decision": "MODIFIED",
+      "rationale": "Tiếp nhận đầy đủ phát hiện lỗi cú pháp của R1 (`yaṁ taṁ` chỉ trạng thái thiền thứ ba chứ không gọi `lạc thọ` là một `bậc`), đồng thời tinh chỉnh câu dẫn theo tiền lệ đã khóa `dn17_final.json` (`dn17:2.3.3`: `trạng thái mà các bậc Thánh tuyên thuyết rằng:`) → dùng `trạng thái mà các bậc Thánh tuyên bố rằng: ‘vị có xả, có niệm, an trú lạc.’` thay cho `tuyên bố là:`, tránh lặp danh từ và trôi chảy hơn.",
+      "before": "Và nhờ ly hỷ, Ta an trú xả, có niệm và tỉnh giác; thân Ta cảm nhận lạc thọ mà các bậc Thánh tuyên bố là ‘bậc có xả, có niệm, an trú lạc’, Ta chứng và trú thiền thứ ba.",
+      "after": "Và nhờ ly hỷ, Ta an trú xả, có niệm và tỉnh giác; thân Ta cảm nhận lạc thọ; Ta chứng và trú thiền thứ ba, trạng thái mà các bậc Thánh tuyên bố rằng: ‘vị có xả, có niệm, an trú lạc.’"
+    },
+    {
+      "finding_id": "R1-10",
+      "seg_id": "mn36:19.1",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "lexical_nuance",
+      "issue": "Gộp hơi gọn `paṭibhāsi` (hiện khởi trong trí) và `anacchariyā` (tự khởi/tự nhiên) ở `19.1`, `19.11`, `19.12`.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Đổi `tự khởi nơi Ta` → `tự khởi hiện nơi Ta` đồng bộ trên cả `mn36:19.1`, `mn36:19.11`, `mn36:19.12`, vừa bảo toàn tiền lệ `tự khởi` của `dn14_b04_final.json` (`dn14:3.2.1`, `dn14:3.4.10`) vừa hiển minh động từ `paṭibhāsi` (`hiện`).",
+      "before": "19.1: Lại nữa, này Aggivessana, một ví dụ thứ ba tự khởi nơi Ta, trước đây chưa từng được nghe. | 19.11: Này Aggivessana, đó là ví dụ thứ ba tự khởi nơi Ta, trước đây chưa từng được nghe. | 19.12: Này Aggivessana, đó là ba ví dụ tự khởi nơi Ta, trước đây chưa từng được nghe.",
+      "after": "19.1: Lại nữa, này Aggivessana, một ví dụ thứ ba tự khởi hiện nơi Ta, trước đây chưa từng được nghe. | 19.11: Này Aggivessana, đó là ví dụ thứ ba tự khởi hiện nơi Ta, trước đây chưa từng được nghe. | 19.12: Này Aggivessana, đó là ba ví dụ tự khởi hiện nơi Ta, trước đây chưa từng được nghe."
+    },
+    {
+      "finding_id": "R1-11",
+      "seg_id": "mn36:20.2",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "lexical_precision",
+      "issue": "`tālu` là ngạc cứng/vòm miệng (phía trên lưỡi), còn `vòm họng` chỉ sâu vùng hầu họng. Lặp lại ở `20.2`, `20.3`, `20.4`, `20.6`.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Chỉnh `vòm họng` → `vòm miệng` đồng bộ trên cả 4 phân đoạn `mn36:20.2`, `mn36:20.3`, `mn36:20.4`, `mn36:20.6` cho chính xác giải phẫu và tự nhiên.",
+      "before": "20.2: ‘Hay là Ta hãy nghiến răng, ép chặt lưỡi lên vòm họng, dùng tâm chế ngự tâm, đè nén tâm, thiêu đốt tâm.’ | 20.3: Rồi này Aggivessana, Ta nghiến răng, ép chặt lưỡi lên vòm họng, dùng tâm chế ngự tâm, đè nén tâm, thiêu đốt tâm. | 20.4: Này Aggivessana, trong khi Ta nghiến răng, ép chặt lưỡi lên vòm họng, dùng tâm chế ngự tâm, đè nén tâm, thiêu đốt tâm như vậy, mồ hôi tuôn ra từ hai nách Ta. | 20.6: cũng vậy, này Aggivessana, trong khi Ta nghiến răng, ép chặt lưỡi lên vòm họng, dùng tâm chế ngự tâm, đè nén tâm, thiêu đốt tâm như vậy, mồ hôi tuôn ra từ hai nách Ta.",
+      "after": "20.2: ‘Hay là Ta hãy nghiến răng, ép chặt lưỡi lên vòm miệng, dùng tâm chế ngự tâm, đè nén tâm, thiêu đốt tâm.’ | 20.3: Rồi này Aggivessana, Ta nghiến răng, ép chặt lưỡi lên vòm miệng, dùng tâm chế ngự tâm, đè nén tâm, thiêu đốt tâm. | 20.4: Này Aggivessana, trong khi Ta nghiến răng, ép chặt lưỡi lên vòm miệng, dùng tâm chế ngự tâm, đè nén tâm, thiêu đốt tâm như vậy, mồ hôi tuôn ra từ hai nách Ta. | 20.6: cũng vậy, này Aggivessana, trong khi Ta nghiến răng, ép chặt lưỡi lên vòm miệng, dùng tâm chế ngự tâm, đè nén tâm, thiêu đốt tâm như vậy, mồ hôi tuôn ra từ hai nách Ta."
+    },
+    {
+      "finding_id": "R1-12",
+      "seg_id": "mn36:28.2",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "style_register",
+      "issue": "`nước súp` mang âm hưởng hiện đại/ngoại lai nhẹ trong ngữ cảnh kinh điển (lặp ở `28.2`, `28.3`, `28.4`).",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Chọn `nước luộc đậu` (sát nghĩa `yūsa` và đúng tinh thần khổ hạnh đạm bạc hơn `nước canh đậu`), áp dụng đồng bộ cả 12 lần xuất hiện trên `mn36:28.2`, `mn36:28.3`, `mn36:28.4`.",
+      "before": "‘Hay là Ta hãy ăn từng chút từng chút một, mỗi lần một vốc tay, hoặc nước súp đậu xanh, hoặc nước súp đậu kulattha, hoặc nước súp đậu kaḷāya, hoặc nước súp đậu hareṇuka.’",
+      "after": "‘Hay là Ta hãy ăn từng chút từng chút một, mỗi lần một vốc tay, hoặc nước luộc đậu xanh, hoặc nước luộc đậu kulattha, hoặc nước luộc đậu kaḷāya, hoặc nước luộc đậu hareṇuka.’"
+    },
+    {
+      "finding_id": "R1-13",
+      "seg_id": "mn36:28.6",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "style_register",
+      "issue": "`bàn mông` không tự nhiên trong tiếng Việt chuẩn (lây nghĩa từ `bàn trôn` cổ hoặc `bàn tay/bàn chân`).",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Sửa `bàn mông` → `vùng mông` cho chuẩn mực tiếng Việt hiện đại (ghi chú thêm rằng bản đã khóa `mn12_b02_final.json` còn giữ `bàn mông` do kế thừa TM; tại `mn36_b02` ưu tiên chuẩn hóa tự nhiên).",
+      "before": "Cũng ví như dấu chân lạc đà; bàn mông của Ta cũng trở nên như thế vì ăn quá ít như vậy.",
+      "after": "Cũng ví như dấu chân lạc đà; vùng mông của Ta cũng trở nên như thế vì ăn quá ít như vậy."
+    },
+    {
+      "finding_id": "R1-14",
+      "seg_id": "mn36:28.9",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "lexical_nuance",
+      "issue": "Vế ứng dụng (`akkhitārakā`) bỏ sót sắc thái `okkhāyikā` (thấp thoáng/mờ xa), chưa đối xứng với vế ví dụ.",
+      "decision": "MODIFIED",
+      "rationale": "Tiếp nhận yêu cầu khôi phục đối xứng 1-1 cho `gambhīragatā okkhāyikā dissanti` ở cả hai vế; đồng thời gọt `một cái giếng sâu thẳm` → `một cái giếng sâu` để tránh lặp nặng chữ `sâu thẳm ... chìm sâu` và đặt `trông chìm sâu, thấp thoáng xa xăm` cân đối hoàn toàn hai vế.",
+      "before": "Cũng ví như ánh nước nơi đáy một cái giếng sâu thẳm nhìn xa xăm thăm thẳm; con ngươi trong hốc mắt Ta cũng chìm sâu thăm thẳm như thế vì ăn quá ít như vậy.",
+      "after": "Cũng ví như ánh nước nơi đáy một cái giếng sâu trông chìm sâu, thấp thoáng xa xăm; con ngươi trong hốc mắt Ta cũng trông chìm sâu, thấp thoáng xa xăm như thế vì ăn quá ít như vậy."
+    },
+    {
+      "finding_id": "R1-15",
+      "seg_id": "mn36:28.11",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "punctuation",
+      "issue": "Thiếu dấu phẩy ngăn cách trước hô ngữ `Aggivessana` trong `yāvassu me, aggivessana,`.",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận sửa lỗi thiếu dấu phẩy; chọn phương án `đến mức ấy, này Aggivessana,` (thay vì `đến mức này, này Aggivessana,` lặp âm `này, này`) cho đúng nghĩa `yāvassu` và nhất quán cách gọi `này Aggivessana` trong toàn kinh.",
+      "before": "Này Aggivessana, khi Ta muốn sờ da bụng thì lại nắm trúng xương sống, khi muốn sờ xương sống thì lại nắm trúng da bụng, đến mức này Aggivessana, da bụng Ta bám sát vào xương sống chỉ vì ăn quá ít như vậy.",
+      "after": "Này Aggivessana, khi Ta muốn sờ da bụng thì lại nắm trúng xương sống, khi muốn sờ xương sống thì lại nắm trúng da bụng, đến mức ấy, này Aggivessana, da bụng Ta bám sát vào xương sống chỉ vì ăn quá ít như vậy."
+    },
+    {
+      "finding_id": "R1-16",
+      "seg_id": "mn36:31.2",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "style_consistency",
+      "issue": "Chú thích nội dòng `(jambu)` là chú thích từ thực vật duy nhất trong phần thân văn (dòng Pāli song ngữ bên dưới đã có sẵn).",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Bỏ `(jambu)` để thống nhất hình thức với các tên thực vật khác (`āsītika`, `kāḷa`, `kulattha`, `kaḷāya`, `hareṇuka`, `ta-la`), giữ `cây trâm` gọn sạch và chỉ bảo lưu ngoặc đơn tên kinh `(Mahāsaccakasutta)` tại `mn36:48.18`.",
+      "before": "‘Ta nhớ rằng, trong khi phụ thân dòng Sakya của Ta đang làm công việc, Ta ngồi dưới bóng mát cây trâm (jambu), ly dục, ly các pháp bất thiện, đã chứng và trú thiền thứ nhất, có tầm, có tứ, có hỷ và lạc do ly dục sinh.",
+      "after": "‘Ta nhớ rằng, trong khi phụ thân dòng Sakya của Ta đang làm công việc, Ta ngồi dưới bóng mát cây trâm, ly dục, ly các pháp bất thiện, đã chứng và trú thiền thứ nhất, có tầm, có tứ, có hỷ và lạc do ly dục sinh."
+    },
+    {
+      "finding_id": "R1-17",
+      "seg_id": "mn36:35-37.5",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "lexical_nuance",
+      "issue": "`đồng thời với sự chấm dứt của hỷ và ưu trước đó` gợi mâu thuẫn thời gian với `pubbeva` (chấm dứt từ trước).",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Đổi thành `cùng với sự chấm dứt từ trước của hỷ và ưu,` phản ánh chính xác phó từ `pubbeva` trong công thức Thiền thứ tư.",
+      "before": "Do đoạn trừ lạc và đoạn trừ khổ, đồng thời với sự chấm dứt của hỷ và ưu trước đó, Ta chứng và trú thiền thứ tư, không khổ không lạc, xả niệm thanh tịnh.",
+      "after": "Do đoạn trừ lạc và đoạn trừ khổ, cùng với sự chấm dứt từ trước của hỷ và ưu, Ta chứng và trú thiền thứ tư, không khổ không lạc, xả niệm thanh tịnh."
+    },
+    {
+      "finding_id": "R1-18",
+      "seg_id": "mn36:45.6",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "style_register",
+      "issue": "`an lắng` và `nhất tâm` vốn là nội động từ/tính từ nên khi đặt làm ngoại động từ chung tân ngữ `tâm` nghe gượng.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn (đồng hướng với tiền lệ `mn19_final.json`, `mn19:8.11`: `làm lắng dịu, hợp nhất và định tĩnh tâm ngay nơi nội tâm`). Đổi thành `Ta liền tự mình thiết lập, làm lắng dịu, làm cho nhất tâm và định tĩnh tâm ngay nơi nội tâm trên chính định tướng trước đó`.",
+      "before": "Này Aggivessana, ngay khi bài giảng ấy kết thúc, Ta liền tự mình thiết lập, an lắng, nhất tâm và định tĩnh tâm ở nội tâm ngay trên chính định tướng trước đó, là trạng thái mà Ta thường xuyên an trú.”",
+      "after": "Này Aggivessana, ngay khi bài giảng ấy kết thúc, Ta liền tự mình thiết lập, làm lắng dịu, làm cho nhất tâm và định tĩnh tâm ngay nơi nội tâm trên chính định tướng trước đó, là trạng thái mà Ta thường xuyên an trú.”"
+    },
+    {
+      "finding_id": "R1-19",
+      "seg_id": "mn36:47.5",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "lexical_nuance",
+      "issue": "`tālāvatthukatā` nghĩa sát là `làm cho thành như gốc/nền đất cây ta-la`, hơi khác với `tālo matthakacchinno` (`cây ta-la bị chặt đứt ngọn`) ở 47.6.",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận phân biệt ngữ nghĩa chính xác của R1 (tương hợp tiền lệ `mn22:31.2`: `như gốc cây thốt nốt bị chặt cụt`), giữ tên `cây ta-la` đồng bộ với ví dụ `47.6` và đổi thành `làm cho như gốc cây ta-la bị triệt hạ,`; đồng thời **mở rộng áp dụng đối xứng cho cả `mn36:47.7`** (điệp câu y hệt bị R1 bỏ sót).",
+      "before": "47.5: Này Aggivessana, đối với Như Lai, các lậu hoặc gây ô nhiễm, đưa đến tái sinh, đầy khổ lụy, trổ quả khổ và dẫn đến sinh, già, chết trong tương lai đã được đoạn trừ, cắt đứt tận gốc, làm cho như thân cây ta-la bị chặt ngọn, bị tiêu hủy đến mức không còn hiện hữu, không còn khả năng sinh khởi trong tương lai. | 47.7: cũng vậy, này Aggivessana, đối với Như Lai, các lậu hoặc gây ô nhiễm, đưa đến tái sinh, đầy khổ lụy, trổ quả khổ và dẫn đến sinh, già, chết trong tương lai đã được đoạn trừ, cắt đứt tận gốc, làm cho như thân cây ta-la bị chặt ngọn, bị tiêu hủy đến mức không còn hiện hữu, không còn khả năng sinh khởi trong tương lai.”",
+      "after": "47.5: Này Aggivessana, đối với Như Lai, các lậu hoặc gây ô nhiễm, đưa đến tái sinh, đầy khổ lụy, trổ quả khổ và dẫn đến sinh, già, chết trong tương lai đã được đoạn trừ, cắt đứt tận gốc, làm cho như gốc cây ta-la bị triệt hạ, bị tiêu hủy đến mức không còn hiện hữu, không còn khả năng sinh khởi trong tương lai. | 47.7: cũng vậy, này Aggivessana, đối với Như Lai, các lậu hoặc gây ô nhiễm, đưa đến tái sinh, đầy khổ lụy, trổ quả khổ và dẫn đến sinh, già, chết trong tương lai đã được đoạn trừ, cắt đứt tận gốc, làm cho như gốc cây ta-la bị triệt hạ, bị tiêu hủy đến mức không còn hiện hữu, không còn khả năng sinh khởi trong tương lai.”"
+    },
+    {
+      "finding_id": "R1-20",
+      "seg_id": "mn36:48.1",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "pronoun_register",
+      "issue": "Saccaka là nhà biện luận ngoại đạo luôn gọi Đức Phật là `bho gotama`, không dùng `bhante`; động từ `bạch với` ở 48.1 quá cung kính. (R1 cũng gợi ý ngoặc đơn cân nhắc `46.7` `thuyết giảng như sau` → `nói như sau`.)",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận sửa lỗi chính tại `mn36:48.1`: `bạch với Thế Tôn rằng:` → `nói với Thế Tôn rằng:` cho khớp vai nhân vật (Pāli `bhagavantaṁ etadavoca`). Bảo lưu không sửa gợi ý phụ trong ngoặc đơn tại `mn36:46.7` vì `Thế Tôn thuyết giảng như sau:` là khuôn thức dẫn kinh chuẩn TM khi Đức Phật sắp trình bày định nghĩa giáo lý `47.1–47.7`.",
+      "before": "Khi nghe nói vậy, Saccaka Nigaṇṭhaputta bạch với Thế Tôn rằng:",
+      "after": "Khi nghe nói vậy, Saccaka Nigaṇṭhaputta nói với Thế Tôn rằng:"
+    },
+    {
+      "finding_id": "R1-21",
+      "seg_id": "mn36:48.5",
+      "source": "R1-BLIND",
+      "severity": "L",
+      "category": "style_register",
+      "issue": "Thành ngữ `đánh trống lảng` hơi khẩu ngữ/đời thường so với văn phong kinh điển (lặp ở `48.5` và `48.12`).",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Đổi `đánh trống lảng sang chuyện khác` → `nói lảng sang chuyện khác` đồng bộ cả `mn36:48.5` và `mn36:48.12`, trang nghiêm và ăn khớp với vế `lái câu chuyện ra ngoài đề` kế sau (tương hợp tinh thần `mn15:6.31`).",
+      "before": "48.5: Vị ấy khi bị tôi khơi mào tranh luận liền đánh trống lảng sang chuyện khác, lái câu chuyện ra ngoài đề, rồi bộc lộ sự tức giận, sân hận và bực bội. | 48.12: Vị ấy khi bị tôi khơi mào tranh luận liền đánh trống lảng sang chuyện khác, lái câu chuyện ra ngoài đề, rồi bộc lộ sự tức giận, sân hận và bực bội.",
+      "after": "48.5: Vị ấy khi bị tôi khơi mào tranh luận liền nói lảng sang chuyện khác, lái câu chuyện ra ngoài đề, rồi bộc lộ sự tức giận, sân hận và bực bội. | 48.12: Vị ấy khi bị tôi khơi mào tranh luận liền nói lảng sang chuyện khác, lái câu chuyện ra ngoài đề, rồi bộc lộ sự tức giận, sân hận và bực bội."
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "mn36:19.1–19.12",
+      "note": "Ví dụ thứ ba (khúc gỗ khô trên đất khô) khép lại cụm `tisso upamā` (ba ví dụ). Hiệu đính `anacchariyā` + `paṭibhāsi` thành `tự khởi hiện nơi Ta` (R1-10, đồng nhất `dn14_b04_final.json` `dn14:3.2.1`), giữ không mở lại ngoặc kép tại `19.1` và đóng `”` đúng tại `19.6` để nối tiếp cân bằng ngoặc kép từ `mn36_b01` (`dq_diff = -1` trong lô này). Khôi phục `cả về thân lẫn tâm`, `khéo làm cho lắng dịu` và câu kết `19.12` (`ba ví dụ`)."
+    },
+    {
+      "seg_id": "mn36:19.10 & mn36:30.2–30.4",
+      "note": "Hiệu đính hai lỗi ngữ học trọng tâm do R1 phát hiện (R1-01..R1-08): (1) khóa cứng `vedanā` thành `những cảm thọ` (thay `cảm giác`, đổi động từ `vedayanti` → `trải qua` để tránh lặp chữ); (2) loại bỏ nội suy `khổ hạnh` khỏi `opakkamikā` (`do nỗ lực tinh cần`), tách bạch rạch ròi với `kaṭukāya dukkarakārikāya` chỉ xuất hiện ở `30.5`. Giữ đủ 3 thì quá khứ/tương lai/hiện tại (`30.2–30.4`) vốn bị EN Sujato gộp trống."
+    },
+    {
+      "seg_id": "mn36:20.1–25.8",
+      "note": "Chuỗi khổ hạnh nghiến răng và thiền nín thở (`appāṇakaṁ jhānaṁ`): sửa thuật ngữ giải phẫu `tālu` từ `vòm họng` → `vòm miệng` trên cả 4 đoạn `20.2`, `20.3`, `20.4`, `20.6` (R1-11). Bảo toàn `nắm lấy đầu hay nắm lấy vai` (bỏ nội suy `or throat`), `dùng mũi nhọn sắc bén khoan xoáy` (sửa lỗi `thanh kiếm` của TM), dịch đủ 5 câu ứng dụ `21.6..25.6`, và giữ đúng `sato` là sở hữu cách phân từ `sant` trong `padhānābhitunnassa sato`. Lưu ý `dukkhappadhānena` ở `20.7..25.7` có gốc `dukkha` nên giữ `sự tinh cần khổ hạnh` là chuẩn xác."
+    },
+    {
+      "seg_id": "mn36:26.1–27.8",
+      "note": "Đối thoại chư Thiên khi Bồ-tát kiệt sức và từ chối truyền dưỡng chất qua lỗ chân lông: bảo toàn dạng hiếm Mahāsaṅgīti `ajajjitaṁ` (`tuyệt thực hoàn toàn`, `27.7`), sửa `taṁ mamassa musā` thành `lời nói dối đối với Ta` (không phải `tự dối Ta`) và giữ khẩu khí dứt khoát `‘halan’ti vadāmi` (`‘Thôi, không cần đâu.’`)."
+    },
+    {
+      "seg_id": "mn36:28.1–28.13",
+      "note": "Chuỗi ví dụ thân thể gầy guộc (`adhimattakasimānaṁ`): chuẩn hóa văn phong `yūsa` từ `nước súp đậu` → `nước luộc đậu` (`28.2–28.4`, R1-12); sửa `bàn mông` → `vùng mông` cho tự nhiên tiếng Việt hiện đại (`28.6`, R1-13, lưu ý khác tiền lệ `mn12_b02_final.json` còn giữ `bàn mông` từ TM); khôi phục đối xứng 1-1 `gambhīragatā okkhāyikā dissanti` = `trông chìm sâu, thấp thoáng xa xăm` ở cả hai vế (`28.9`, R1-14); thêm dấu phẩy trước hô ngữ `đến mức ấy, này Aggivessana,` (`28.11`, R1-15); sửa lỗi số hóa TM `ngã qu?` và khôi phục `ngay tại chỗ ấy` cùng `lông mục rễ` (`lomāni`)."
+    },
+    {
+      "seg_id": "mn36:29.1–31.5",
+      "note": "Phục hồi đúng 3 câu nhận xét màu da Mahāsaṅgīti (`kāḷo`, `sāmo`, `maṅguracchavi`), loại bỏ câu lặp số 4 trong bản TM. Tại `31.2`, dịch `pitu sakkassa kammante` sát nghĩa `đang làm công việc` (bỏ nội suy `đang cày`), bỏ chú thích nội dòng `(jambu)` theo R1-16 để thống nhất toàn thân văn (dòng Pāli song ngữ có sẵn `jambucchāyāya`), và khóa thuật ngữ `viññāṇa` = `tâm thức` tại `31.4`."
+    },
+    {
+      "seg_id": "mn36:33.2–35-37.6",
+      "note": "Chốt giải trình cảnh báo giả `NEGATION_REVIEW` tại `mn36:33.5` (`no` là đại từ `cho chúng ta`, không phải phủ định). Dịch nhất quán `odanakummāsaṁ` = `cơm và cháo`. Tại Thiền thứ ba (`35-37.3`, R1-09), sửa lỗi lệch tiền ngữ (gọi `lạc thọ` là một `bậc`), căn chỉnh với `dn17_final.json` (`dn17:2.3.3`) thành `trạng thái mà các bậc Thánh tuyên bố rằng: ‘vị có xả, có niệm, an trú lạc.’` Tại Thiền thứ tư (`35-37.5`, R1-17), sửa `đồng thời với ... trước đó` → `cùng với sự chấm dứt từ trước của hỷ và ưu`, đúng nghĩa `pubbeva`. Bảo toàn nguyên văn Mahāsaṅgīti `sukhā vedanā` (`lạc thọ`) ở `35-37.6` ngay sau Thiền thứ tư mà không tự ý sửa thành `xả thọ`."
+    },
+    {
+      "seg_id": "mn36:38.1–44.3",
+      "note": "Tam minh: bảo toàn chuẩn khóa `anussati` = `tùy niệm` (`38.1–38.2`), `avijjā` = `vô minh` (`39.2`, `41.2`, `44.2`), chính tả toàn dân `sinh`/`nhất`, dấu `—` đối ứng duy nhất ở `38.2`, dấu lược `…` ứng `…pe…` ở `38.2` và `40.2`, và ngoặc đơn `‘Đã giải thoát.’` rõ nghĩa cho `vimuttamiti` (`43.2`)."
+    },
+    {
+      "seg_id": "mn36:45.1–47.7",
+      "note": "Sửa lỗi nghiêm trọng TM nhầm `abhijānāti` ('nhớ rằng/từng') với `anujānāti` ('cho phép') tại `45.8` và `46.1` (đồng thời bỏ nội suy `lion's posture`). Tại `45.6` (R1-18), chỉnh cú pháp ngoại động từ thành `thiết lập, làm lắng dịu, làm cho nhất tâm và định tĩnh tâm ngay nơi nội tâm` (tương hợp `mn19_final.json` `mn19:8.11`). Tại `46.5`, giữ chuẩn Chốt chặn 3 `khéo tác ý` (`sādhukaṁ manasi karohi`). Khôi phục trọn vẹn đối xứng `47.1–47.4` (TM SC 69 lặp câu và sót `47.2`), và hiệu đính `tālāvatthukatā` thành `như gốc cây ta-la bị triệt hạ` đối xứng ở **cả `47.5` lẫn `47.7`** (R1-19 mở rộng, hài hòa tiền lệ `mn22:31.2`)."
+    },
+    {
+      "seg_id": "mn36:48.1–48.18 & Hậu kiểm Gate 2",
+      "note": "Sửa xưng hô vai nhân vật tại `48.1` (R1-20): `bạch với` → `nói với` do Saccaka luôn gọi Đức Phật là `bho gotama` (giữ `46.7` theo khuôn thức TM). Chỉnh thành ngữ khẩu ngữ `đánh trống lảng` → `nói lảng sang chuyện khác` tại `48.5` và `48.12` (R1-21). Chuẩn hóa đủ dấu phụ Mahāsaṅgīti cho lục sư ngoại đạo (`Pūraṇa Kassapa`, `Makkhali Gosāla`, `Ajita Kesakambala`, `Pakudha Kaccāyana`, `Sañjaya Belaṭṭhaputta`, `Nigaṇṭha Nāṭaputta`) và giữ câu kết `48.18` (`(Mahāsaccakasutta)`). Hậu kiểm 180/180 khóa: `dq = 12/13 (diff=-1, nối từ mn36_b01)`, `sq = 40/40 (diff=0)`, `parens = 1/1 (diff=0)`, `brackets = 0/0`, `straight = 0`, `em = 1/1`, `en = 0`, `ell = 6` (khớp 9 ký tự `…` Pāli khi gộp 3 cụm `…pe…` tại `38.2`, `40.2`, `48.7`), `eth = 0`, `dbl_sp = 0`, `nesting_errors = 0`, `0` lỗi `sanh`/`nhứt`/`Tỳ-kheo`/`Tì-kheo`/`anh`/HTML/AI. Tổng sửa T2: 26 đoạn (16 A, 5 M, 0 R). Code Gate 2: PASS | segments=180 | hard_errors=0 | warnings=1 (giải trình giả dương `mn36:33.5`)."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "mn36:19.1, 19.11, 19.12",
+      "minh_chau": "vi diệu, từ trước chưa từng được nghe (T1: tự khởi nơi Ta)",
+      "new_vi": "tự khởi hiện nơi Ta, trước đây chưa từng được nghe.",
+      "reason": "T2 chấp nhận R1-10 (L): hiển minh đủ cả `anacchariyā` (`tự khởi`, khớp `dn14:3.2.1`) và `paṭibhāsi` (`hiện`)."
+    },
+    {
+      "seg_id": "mn36:19.10, 30.2, 30.3, 30.4",
+      "minh_chau": "thình lình cảm thọ những cảm giác... (T1: cảm thọ những cảm giác ... do tinh cần khổ hạnh)",
+      "new_vi": "trải qua những cảm thọ đau đớn, nhói buốt, gay gắt, khốc liệt do nỗ lực tinh cần",
+      "reason": "T2 chấp nhận R1-01..R1-08 (M): thực thi khóa cứng `vedanā` = `cảm thọ` (không dùng `cảm giác`) và bỏ nội suy `khổ hạnh` khỏi `opakkamikā`."
+    },
+    {
+      "seg_id": "mn36:20.2, 20.3, 20.4, 20.6",
+      "minh_chau": "dán chặt lưỡi lên nóc họng (T1: ép chặt lưỡi lên vòm họng)",
+      "new_vi": "ép chặt lưỡi lên vòm miệng",
+      "reason": "T2 chấp nhận R1-11 (L): sửa chuẩn giải phẫu `tālu` = `vòm miệng`."
+    },
+    {
+      "seg_id": "mn36:28.2, 28.3, 28.4",
+      "minh_chau": "xúp đậu xanh... (T1: nước súp đậu...)",
+      "new_vi": "nước luộc đậu xanh ... nước luộc đậu kulattha ... nước luộc đậu kaḷāya ... nước luộc đậu hareṇuka",
+      "reason": "T2 chấp nhận R1-12 (L): bỏ từ ngoại lai nhẹ `súp`, dùng `nước luộc đậu` sát nghĩa `yūsa` và đúng bối cảnh khổ hạnh."
+    },
+    {
+      "seg_id": "mn36:28.6",
+      "minh_chau": "bàn trôn (T1: bàn mông)",
+      "new_vi": "Cũng ví như dấu chân lạc đà; vùng mông của Ta cũng trở nên như thế vì ăn quá ít như vậy.",
+      "reason": "T2 chấp nhận R1-13 (L): sửa kết hợp từ gượng `bàn mông` thành `vùng mông` chuẩn tiếng Việt hiện đại."
+    },
+    {
+      "seg_id": "mn36:28.9",
+      "minh_chau": "ánh nước long lanh nằm sâu thẳm... (T1: vế sau sót okkhāyikā)",
+      "new_vi": "Cũng ví như ánh nước nơi đáy một cái giếng sâu trông chìm sâu, thấp thoáng xa xăm; con ngươi trong hốc mắt Ta cũng trông chìm sâu, thấp thoáng xa xăm như thế vì ăn quá ít như vậy.",
+      "reason": "T2 điều chỉnh R1-14 (L → M): khôi phục đối xứng 1-1 cho `gambhīragatā okkhāyikā dissanti` và bớt lặp chữ `thẳm`."
+    },
+    {
+      "seg_id": "mn36:28.11",
+      "minh_chau": "nên này Aggivessana, da bụng... (T1: đến mức này Aggivessana,)",
+      "new_vi": "đến mức ấy, này Aggivessana, da bụng Ta bám sát vào xương sống chỉ vì ăn quá ít như vậy.",
+      "reason": "T2 điều chỉnh R1-15 (L → M): thêm dấu phẩy trước hô ngữ và tránh lặp âm `này, này`."
+    },
+    {
+      "seg_id": "mn36:31.2",
+      "minh_chau": "cây diêm-phù-đề (jambu) (T1: cây trâm (jambu))",
+      "new_vi": "dưới bóng mát cây trâm,",
+      "reason": "T2 chấp nhận R1-16 (L): bỏ chú thích nội dòng `(jambu)` để thống nhất hình thức phần thân văn (đã có dòng Pāli song ngữ)."
+    },
+    {
+      "seg_id": "mn36:35-37.3, 35-37.5",
+      "minh_chau": "T1: gọi 'lạc thọ' là 'bậc...'; dùng 'đồng thời với ... trước đó'",
+      "new_vi": "35-37.3: ... thân Ta cảm nhận lạc thọ; Ta chứng và trú thiền thứ ba, trạng thái mà các bậc Thánh tuyên bố rằng: ‘vị có xả, có niệm, an trú lạc.’ | 35-37.5: ... cùng với sự chấm dứt từ trước của hỷ và ưu,",
+      "reason": "T2 điều chỉnh R1-09 (M, khớp `dn17:2.3.3`) và chấp nhận R1-17 (L): sửa lệch tiền ngữ Thiền thứ ba và mốc thời gian `pubbeva` Thiền thứ tư."
+    },
+    {
+      "seg_id": "mn36:45.6",
+      "minh_chau": "Ta an trú nội tâm, làm cho tịnh chỉ... (T1: thiết lập, an lắng, nhất tâm và định tĩnh tâm ở nội tâm)",
+      "new_vi": "Ta liền tự mình thiết lập, làm lắng dịu, làm cho nhất tâm và định tĩnh tâm ngay nơi nội tâm trên chính định tướng trước đó",
+      "reason": "T2 chấp nhận R1-18 (L): sửa ngữ pháp ngoại động từ, đồng hướng `mn19:8.11`."
+    },
+    {
+      "seg_id": "mn36:47.5, 47.7",
+      "minh_chau": "như cây ta-la bị chặt đầu (T1: như thân cây ta-la bị chặt ngọn)",
+      "new_vi": "làm cho như gốc cây ta-la bị triệt hạ,",
+      "reason": "T2 điều chỉnh R1-19 (L → M): phân biệt chính xác `tālāvatthukatā` với `tālo matthakacchinno` (47.6) và mở rộng đối xứng cho cả `mn36:47.7`."
+    },
+    {
+      "seg_id": "mn36:48.1, 48.5, 48.12",
+      "minh_chau": "bạch Thế Tôn... tránh né với một vấn đề khác (T1: bạch với... đánh trống lảng sang chuyện khác)",
+      "new_vi": "48.1: nói với Thế Tôn rằng: | 48.5, 48.12: liền nói lảng sang chuyện khác,",
+      "reason": "T2 điều chỉnh R1-20 (L → M, giữ khuôn TM `46.7`) và chấp nhận R1-21 (L): chuẩn hóa vai nhân vật Saccaka và nâng cấp văn phong kinh điển."
+    }
+  ]
+}

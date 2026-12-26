@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iti 103 — Kinh Sa-môn Và Bà-la-môn (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Iti 103 · Kinh Sa-môn Và Bà-la-môn</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti102_Song_Ngu_Pali_Viet.html">&larr; Iti 102</a> · <a class="nav-link" href="iti104_Song_Ngu_Pali_Viet.html">Iti 104 &rarr;</a></div>
+    <h1 class="doc-title">Iti 103 — Kinh Sa-môn Và Bà-la-môn</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Samaṇabrāhmaṇasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Phật Thuyết Như Vậy (Itivuttaka) — Chương Bốn Pháp (Catukkanipāta) — Phẩm Bà-la-môn Pháp Thí (Brāhmaṇadhammayāgavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 33 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-iti103:0.1"><div class="vi-line"><span class="seg-id">iti103:0.1</span> Kinh Phật Thuyết Như Vậy 103</div><div class="pali-line">Itivuttaka 103</div></div><div class="seg seg-para" id="seg-iti103:0.2"><div class="vi-line"><span class="seg-id">iti103:0.2</span> Chương Bốn Pháp</div><div class="pali-line">Catukkanipāta</div></div><div class="seg seg-para" id="seg-iti103:0.3"><div class="vi-line"><span class="seg-id">iti103:0.3</span> Phẩm Bà-la-môn Pháp Thí</div><div class="pali-line">Brāhmaṇadhammayāgavagga</div></div><div class="seg seg-h1" id="seg-iti103:0.4"><div class="vi-line"><span class="seg-id">iti103:0.4</span> Kinh Sa-môn Và Bà-la-môn</div><div class="pali-line">Samaṇabrāhmaṇasutta</div></div><div class="seg seg-para" id="seg-iti103:1.1"><div class="vi-line"><span class="seg-id">iti103:1.1</span> Điều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, tôi đã nghe như vậy:</div><div class="pali-line">Vuttañhetaṁ bhagavatā vuttamarahatāti me sutaṁ:</div></div><div class="seg seg-para" id="seg-iti103:2.1"><div class="vi-line"><span class="seg-id">iti103:2.1</span> “Này các Tỷ-kheo, bất cứ Sa-môn hay Bà-la-môn nào không như thật rõ biết ‘Đây là khổ’; không như thật rõ biết ‘Đây là khổ tập’; không như thật rõ biết ‘Đây là khổ diệt’; không như thật rõ biết ‘Đây là con đường đưa đến khổ diệt’;</div><div class="pali-line">“Ye hi keci, bhikkhave, samaṇā vā brāhmaṇā vā ‘idaṁ dukkhan’ti yathābhūtaṁ nappajānanti; ‘ayaṁ dukkhasamudayo’ti yathābhūtaṁ nappajānanti; ‘ayaṁ dukkhanirodho’ti yathābhūtaṁ nappajānanti; ‘ayaṁ dukkhanirodhagāminī paṭipadā’ti yathābhūtaṁ nappajānanti—</div></div><div class="seg seg-para" id="seg-iti103:2.2"><div class="vi-line"><span class="seg-id">iti103:2.2</span> này các Tỷ-kheo, những Sa-môn hay Bà-la-môn ấy không được Ta công nhận là Sa-môn trong hàng Sa-môn, hay là Bà-la-môn trong hàng Bà-la-môn; và các vị tôn giả ấy ngay trong hiện tại cũng không tự mình với thắng trí chứng ngộ, chứng đạt và an trú mục đích của Sa-môn hạnh hay mục đích của Bà-la-môn hạnh.</div><div class="pali-line">na me te, bhikkhave, samaṇā vā brāhmaṇā vā samaṇesu vā samaṇasammatā brāhmaṇesu vā brāhmaṇasammatā, na ca panete āyasmanto sāmaññatthaṁ vā brahmaññatthaṁ vā diṭṭheva dhamme sayaṁ abhiññā sacchikatvā upasampajja viharanti.</div><div class="phil-note"><strong>Ngữ văn học (iti103:2.2):</strong> Iti 103 tương phản hai đoạn văn xuôi qua chi tiết liên từ tinh vi trong nguyên bản Mahāsaṅgīti: đoạn phủ định (2.2) dùng liên từ lựa chọn vā... vā (“không được Ta công nhận là Sa-môn trong hàng Sa-môn, hay là Bà-la-môn trong hàng Bà-la-môn... mục đích của Sa-môn hạnh hay mục đích của Bà-la-môn hạnh”), trong khi đoạn khẳng định (3.2) chuyển sang cặp liên từ kết hợp ceva... ca và ca... ca (“và... và...”). Trong kệ tụng, antakiriyāya (5.3, 7.3) là danh từ tặng cách (“đạt sự chấm dứt”), và dukkhūpasamagāminaṁ (4.6, 6.6) phân biệt upasama (“sự lắng dịu”) với uparujjhati (“đoạn diệt” ở 4.4, 6.4).</div></div><div class="seg seg-para" id="seg-iti103:3.1"><div class="vi-line"><span class="seg-id">iti103:3.1</span> Này các Tỷ-kheo, còn bất cứ Sa-môn hay Bà-la-môn nào như thật rõ biết ‘Đây là khổ’; như thật rõ biết ‘Đây là khổ tập’; như thật rõ biết ‘Đây là khổ diệt’; như thật rõ biết ‘Đây là con đường đưa đến khổ diệt’;</div><div class="pali-line">Ye ca kho keci, bhikkhave, samaṇā vā brāhmaṇā vā ‘idaṁ dukkhan’ti yathābhūtaṁ pajānanti; ‘ayaṁ dukkhasamudayo’ti yathābhūtaṁ pajānanti; ‘ayaṁ dukkhanirodho’ti yathābhūtaṁ pajānanti; ‘ayaṁ dukkhanirodhagāminī paṭipadā’ti yathābhūtaṁ pajānanti—</div></div><div class="seg seg-para" id="seg-iti103:3.2"><div class="vi-line"><span class="seg-id">iti103:3.2</span> này các Tỷ-kheo, những Sa-môn hay Bà-la-môn ấy được Ta công nhận là Sa-môn trong hàng Sa-môn và là Bà-la-môn trong hàng Bà-la-môn; và các vị tôn giả ấy ngay trong hiện tại tự mình với thắng trí chứng ngộ, chứng đạt và an trú mục đích của Sa-môn hạnh và mục đích của Bà-la-môn hạnh.”</div><div class="pali-line">te kho me, bhikkhave, samaṇā vā brāhmaṇā vā samaṇesu ceva samaṇasammatā brāhmaṇesu ca brāhmaṇasammatā, te ca panāyasmanto sāmaññatthañca brahmaññatthañca diṭṭheva dhamme sayaṁ abhiññā sacchikatvā upasampajja viharantī”ti.</div><div class="diff-note"><strong>Đối chiếu (iti103:3.2):</strong> Đối chiếu HT. Thích Minh Châu: chứng đạt và an trú mục đích Sa-môn hạnh hay mục đích Bà-la-môn hạnh. — Bản Pāli đoạn khẳng định dùng cặp liên từ &#x27;ceva... ca&#x27; và &#x27;ca... ca&#x27; (và), khác với &#x27;vā... vā&#x27; (hay) ở đoạn phủ định 2.2.</div></div><div class="seg seg-para" id="seg-iti103:3.3"><div class="vi-line"><span class="seg-id">iti103:3.3</span> Thế Tôn đã nói lên ý nghĩa này.</div><div class="pali-line">Etamatthaṁ bhagavā avoca.</div></div><div class="seg seg-para" id="seg-iti103:3.4"><div class="vi-line"><span class="seg-id">iti103:3.4</span> Tại đây, điều này được nói đến như sau:</div><div class="pali-line">Tatthetaṁ iti vuccati:</div></div><div class="seg seg-verse" id="seg-iti103:4.1"><div class="vi-line"><span class="seg-id">iti103:4.1</span> “Những ai không rõ biết về khổ,</div><div class="pali-line">“Ye dukkhaṁ nappajānanti,</div></div><div class="seg seg-verse" id="seg-iti103:4.2"><div class="vi-line"><span class="seg-id">iti103:4.2</span> Cũng như sự tập khởi của khổ;</div><div class="pali-line">atho dukkhassa sambhavaṁ;</div><div class="diff-note"><strong>Đối chiếu (iti103:4.2):</strong> Đối chiếu HT. Thích Minh Châu: Khổ và khổ hiện hữu, — Thống nhất dịch &#x27;dukkhassa sambhavaṁ&#x27; là &#x27;sự tập khởi của khổ&#x27; ở cả 4.2 và 6.2 (bản cũ dịch lệch thành &#x27;khổ hiện hữu&#x27; ở 4.2).</div></div><div class="seg seg-verse" id="seg-iti103:4.3"><div class="vi-line"><span class="seg-id">iti103:4.3</span> Và nơi nào tất cả khổ đau,</div><div class="pali-line">Yattha ca sabbaso dukkhaṁ,</div></div><div class="seg seg-verse" id="seg-iti103:4.4"><div class="vi-line"><span class="seg-id">iti103:4.4</span> Đều bị đoạn diệt không dư sót;</div><div class="pali-line">asesaṁ uparujjhati;</div></div><div class="seg seg-verse" id="seg-iti103:4.5"><div class="vi-line"><span class="seg-id">iti103:4.5</span> Và chẳng rõ biết con đường ấy,</div><div class="pali-line">Tañca maggaṁ na jānanti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti103:4.6"><div class="vi-line"><span class="seg-id">iti103:4.6</span> Đưa đến sự lắng dịu khổ đau.</div><div class="pali-line">dukkhūpasamagāminaṁ.</div></div><div class="seg seg-verse" id="seg-iti103:5.1"><div class="vi-line"><span class="seg-id">iti103:5.1</span> Họ thiếu vắng tâm giải thoát,</div><div class="pali-line">Cetovimuttihīnā te,</div></div><div class="seg seg-verse" id="seg-iti103:5.2"><div class="vi-line"><span class="seg-id">iti103:5.2</span> Và cả tuệ giải thoát nữa;</div><div class="pali-line">Atho paññāvimuttiyā;</div></div><div class="seg seg-verse" id="seg-iti103:5.3"><div class="vi-line"><span class="seg-id">iti103:5.3</span> Họ không thể đạt sự chấm dứt,</div><div class="pali-line">Abhabbā te antakiriyāya,</div><div class="diff-note"><strong>Đối chiếu (iti103:5.3):</strong> Đối chiếu HT. Thích Minh Châu: Họ không thể chấm dứt, / Sanh già họ phải đến. — Diễn đạt trọn vẹn danh từ tặng cách &#x27;antakiriyāya&#x27; (&#x27;đạt sự chấm dứt&#x27;, tránh động từ treo thiếu bổ ngữ và tránh lặp &#x27;đi đến&#x27; với 5.4), áp dụng đối xứng tại 7.3 và chuẩn hóa &#x27;sinh&#x27; thay cho &#x27;sanh&#x27;.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti103:5.4"><div class="vi-line"><span class="seg-id">iti103:5.4</span> Thật sự đi đến sinh và già.</div><div class="pali-line">Te ve jātijarūpagā.</div></div><div class="seg seg-verse" id="seg-iti103:6.1"><div class="vi-line"><span class="seg-id">iti103:6.1</span> Còn những ai rõ biết về khổ,</div><div class="pali-line">Ye ca dukkhaṁ pajānanti,</div></div><div class="seg seg-verse" id="seg-iti103:6.2"><div class="vi-line"><span class="seg-id">iti103:6.2</span> Cũng như sự tập khởi của khổ;</div><div class="pali-line">atho dukkhassa sambhavaṁ;</div></div><div class="seg seg-verse" id="seg-iti103:6.3"><div class="vi-line"><span class="seg-id">iti103:6.3</span> Và nơi nào tất cả khổ đau,</div><div class="pali-line">Yattha ca sabbaso dukkhaṁ,</div></div><div class="seg seg-verse" id="seg-iti103:6.4"><div class="vi-line"><span class="seg-id">iti103:6.4</span> Đều bị đoạn diệt không dư sót;</div><div class="pali-line">asesaṁ uparujjhati;</div></div><div class="seg seg-verse" id="seg-iti103:6.5"><div class="vi-line"><span class="seg-id">iti103:6.5</span> Và rõ biết con đường ấy,</div><div class="pali-line">Tañca maggaṁ pajānanti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti103:6.6"><div class="vi-line"><span class="seg-id">iti103:6.6</span> Đưa đến sự lắng dịu khổ đau.</div><div class="pali-line">dukkhūpasamagāminaṁ.</div></div><div class="seg seg-verse" id="seg-iti103:7.1"><div class="vi-line"><span class="seg-id">iti103:7.1</span> Họ thành tựu tâm giải thoát,</div><div class="pali-line">Cetovimuttisampannā,</div></div><div class="seg seg-verse" id="seg-iti103:7.2"><div class="vi-line"><span class="seg-id">iti103:7.2</span> Và cả tuệ giải thoát nữa;</div><div class="pali-line">atho paññāvimuttiyā;</div></div><div class="seg seg-verse" id="seg-iti103:7.3"><div class="vi-line"><span class="seg-id">iti103:7.3</span> Họ có thể đạt sự chấm dứt,</div><div class="pali-line">Bhabbā te antakiriyāya,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti103:7.4"><div class="vi-line"><span class="seg-id">iti103:7.4</span> Không còn đi đến sinh và già.”</div><div class="pali-line">na te jātijarūpagā”ti.</div></div><div class="seg seg-para" id="seg-iti103:8.1"><div class="vi-line"><span class="seg-id">iti103:8.1</span> Ý nghĩa này cũng được Thế Tôn nói đến, tôi đã nghe như vậy.</div><div class="pali-line">Ayampi attho vutto bhagavatā, iti me sutanti.</div></div><div class="seg seg-para" id="seg-iti103:8.2"><div class="vi-line"><span class="seg-id">iti103:8.2</span> Bài thứ tư.</div><div class="pali-line">Catutthaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti102_Song_Ngu_Pali_Viet.html">&larr; Iti 102</a> · <a class="nav-link" href="iti104_Song_Ngu_Pali_Viet.html">Iti 104 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>Kinh 103. Phật Thuyết Như Vậy (103) — Samaṇabrāhmaṇasutta</h2><p>- **Mã kinh:** `ITI 103` (*Samaṇabrāhmaṇasutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Phật Thuyết Như Vậy (Itivuttaka)<br>- **Phẩm / Chương:** Chương Bốn - Bốn Pháp · Phẩm I<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [ITI 103 — *Samaṇabrāhmaṇasutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/04_Kinh_Phat_Thuyet_Nhu_Vay_iti/iti103_Samanabrahmanasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/iti103](https://suttacentral.net/iti103)</p><p>---</p><p>Này các Tỷ-kheo, những Sa-môn hay Bà-la-môn nào không như thật quán tri: &quot;Ðây là Khổ&quot;, không như thật quán tri: &quot;Ðây là Khổ tập&quot;, không như thật quán tri: &quot;Ðây là Khổ diệt&quot;, không như thật quán tri: &quot;Ðây là Con đường đưa đến khổ diệt&quot;. Những Sa-môn, Bà-la-môn ấy, này các Tỷ-kheo, không được Ta chấp nhận là Sa-môn trong các hàng Sa-môn, hay là Bà-la-môn trong các Bà-la-môn. Và các vị Tôn giả ấy, ngay trong hiện tại cũng không tự mình với thắng trí, chứng ngộ, chứng đạt và an trú mục đích Sa-môn hạnh hay mục đích Bà-la-môn hạnh.</p><p>Những Sa-môn hay Bà-la-môn nào, này các Tỷ-kheo, như thật quán tri: &quot;Ðây là Khổ&quot;, như thật quán tri: &quot;Ðây là Khổ tập&quot;, như thật quán tri: &quot;Ðây là Khổ diệt&quot;, như thật quán tri: &quot;Ðây là Con đường đưa đến khổ diệt&quot;, thời này các Tỷ-kheo, các Sa-môn hay Bà-la-môn ấy được Ta chấp nhận là Sa-môn trong các hàng Sa-môn, hay Bà-la-môn trong các hàng Bà-la-môn. Và các vị Tôn giả ấy ngay trong hiện tại, tự mình với thắng trí chứng ngộ, chứng đạt và an trú mục đích Sa-môn hạnh hay mục đích Bà-la-môn hạnh.</p><p>&gt; Những ai không quán tri,<br>&gt; Khổ và khổ hiện hữu,<br>&gt; Ở đấy, khổ hoàn toàn,<br>&gt; Ðược đoạn tận, không dư,<br>&gt; Và không biết đường ấy,<br>&gt; Ðưa đến chỉ tịnh khổ,<br>&gt; Những vị ấy không có<br>&gt; Tâm và tuệ giải thoát,<br>&gt; Họ không thể chấm dứt,<br>&gt; Phải đi đến sanh già.<br>&gt;<br>&gt; *Những vị nào quán tri,*<br>&gt; *Khổ và khổ tập khởi,*<br>&gt; *Ở đấy, khổ hoàn toàn,*<br>&gt; *Ðược đoạn tận, không dư;*<br>&gt; *Rõ biết con đường ấy,*<br>&gt; *Ðưa đến chỉ tịnh khổ,*<br>&gt; *Tâm giải thoát thành tựu,*<br>&gt; *Và cả tuệ giải thoát,*<br>&gt; *Họ có thể chấm dứt,*<br>&gt; *Không đi đến sanh già*.</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb14-ptnv3.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb14-ptnv3.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+{
+  "batch_id": "an5_b45",
+  "phase": "phase5_11",
+  "role": "T2-ADJUDICATOR",
+  "sutta_range": "an5.272-an5.308-1152",
+  "label": "AN 5.272–5.308–1152 Trọn Phẩm 27–29 (Sammuti–Sikkhāpada–Rāgapeyyāla) (144 đoạn)",
+  "segment_count": 144,
+  "final_sha256": "e345c7fe716600f767f22db62d4d402c74781762a9eb1d0ff76e43ef5823905c",
+  "gate1_note": "gate1_report.json ghi nhận passed=true, hard_error_count=0, warning_count=0 trên 144 phân đoạn T1 (sha256=fc23a5a32271294275353e0497aae692b60fdb014d4e26469e2167208e541bc1).",
+  "gate1_warnings_reviewed": [],
+  "r1_total_findings": 13,
+  "decision_counts": {
+    "ACCEPTED": 2,
+    "MODIFIED": 5,
+    "REJECTED": 6
+  },
+  "edited_segments_count": 16,
+  "adjudications": [
+    {
+      "id": "M1",
+      "seg_id": "an5.272:0.2–an5.308-1152:2.4 (15 đoạn)",
+      "severity": "MEDIUM",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận chẩn đoán bất nhất giữa 'Lược Đồ' (14 chỗ) và 'Lược Thuyết Về' (1 chỗ cuối do tm_matches.json kéo tiền lệ an3.183-352:4.3). Tuy nhiên bác bỏ đề xuất đổi cả 15 chỗ sang 'Lược Thuyết', vì AN_VAGGA_NAMES trong pali_translator_pipeline/config.py (L8375–8377) đã khóa cứng cả ba phẩm 27–29 của AN 5 là 'Phẩm Lược Đồ Chỉ Định', 'Phẩm Lược Đồ Học Giới' và 'Phẩm Lược Đồ Tham'. Sửa đồng bộ an5.308-1152:2.4 sang 'Lược Đồ' (đồng thời bỏ ngoặc Pāli theo L1) để thống nhất tuyệt đối 15/15 chỗ với config.py.",
+      "applied_change": "an5.308-1152:2.4: 'Phần Lược Thuyết Về Tham (Rāgapeyyāla) đến đây hoàn tất.' → 'Phần Lược Đồ Tham đến đây hoàn tất.' (giữ nguyên 12 dòng :0.2 dùng 'Lược Đồ')."
+    },
+    {
+      "id": "M2",
+      "seg_id": "an5.303:0.3–an5.308-1152:0.3",
+      "severity": "MEDIUM",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận nhận xét sai lệch số ít/nhiều: năm tệp an5.303–307 mỗi tệp là một kinh đơn lẻ (tương ứng 'Untitled Discourse on Greed (1st)–(5th)' của bản Sujato), cần đổi 'Các Kinh' sang 'Kinh'. Giữ nguyên cụm 'Không Tựa Đề' để báo rõ dấu '~' không tựa đề trong nguyên bản Mahāsaṅgīti theo quy ước an3_b32 (an3.163:0.3, an3.183-352:0.3) và config.py (L9230–9235). Giữ nguyên an5.308-1152:0.3 là 'Các Kinh Không Tựa Đề Về Liễu Tri Tham…' khớp config.py L9235 và mẫu số nhiều của 845 kinh lược đồ.",
+      "applied_change": "an5.303:0.3–an5.307:0.3: 'Các Kinh Không Tựa Đề Về Thắng Tri Tham (1)'..'(5)' → 'Kinh Không Tựa Đề Về Thắng Tri Tham (1)'..'(5)' (giữ nguyên an5.308-1152:0.3)."
+    },
+    {
+      "id": "L1",
+      "seg_id": "an5.273-285:14.6, an5.294-302:1.6, an5.308-1152:2.4",
+      "severity": "LOW",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận bỏ cả 3 chú thích Pāli trong ngoặc đơn ở dòng Việt của câu kết phẩm để tránh lặp với dòng Pāli song ngữ 1–1 và đồng bộ với các dòng :0.2 (không có ngoặc Pāli) cũng như nguyên bản MS (không có dấu ngoặc). Tinh chỉnh so với đề xuất của R1: giữ thuật ngữ 'Lược Đồ' (thay vì 'Lược Thuyết') theo phán quyết M1.",
+      "applied_change": "an5.273-285:14.6 → 'Phần Lược Đồ Chỉ Định đến đây hoàn tất.'; an5.294-302:1.6 → 'Phần Lược Đồ Học Giới đến đây hoàn tất.'; an5.308-1152:2.4 → 'Phần Lược Đồ Tham đến đây hoàn tất.'."
+    },
+    {
+      "id": "L2",
+      "seg_id": "an5.308-1152:1.1, an5.308-1152:1.2, an5.308-1152:3.3",
+      "severity": "LOW",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ để bảo toàn tính nhất quán liên chương AN 2–3–4–5 và canonical_tm.json. Cả an2_b11_final.json (an2.310-319:2.1), an3_b32_final.json (an3.183-352:2.7, 7.5), an4_b44_final.json (an4.277-303:1.1) lẫn toàn bộ chuỗi dukkhanirodha / virāgāya nirodhāya / nirodhasaññā trong canonical_tm.json đều khóa nirodha = 'đoạn diệt'. Trong từ điển chuẩn, từ khóa triết học bị cấm lẫn là 'Đoạn kiến' (ucchedavāda); còn trong ngữ cảnh giải thoát của Rāgapeyyāla, 'đoạn diệt' hoàn toàn sáng nghĩa và phân biệt rõ với pahānāya ('đoạn trừ').",
+      "applied_change": "Không sửa; giữ nguyên 'để đoạn diệt' / 'đoạn diệt'."
+    },
+    {
+      "id": "L3",
+      "seg_id": "an5.305:1.3, an5.308-1152:1.1, an5.308-1152:1.2, an5.308-1152:3.3",
+      "severity": "LOW",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ việc ép đồng nhất cơ học, giữ sự phân biệt có chủ đích theo bộ nhớ chuẩn liên chương: (1) an5.305:1.3 giữ 'tưởng ly tham' (virāgasaññā) khớp nguyên văn an5_b13_final.json (an5.72:1.3) và toàn bộ canonical_tm.json; (2) an5.308-1152:1.1, 1.2, 3.3 giữ 'để ly nhiễm' / 'Ly nhiễm' (virāgāya / Virāga-) đồng bộ 100% với an2_b11, an3_b32 (2.6, 7.5) và an4_b44 (1.1), đồng thời tránh cụm trùng từ 'ly tham tham' khi ghép với rāgassa.",
+      "applied_change": "Không sửa; ghi nhận phân biệt ngữ cảnh có chủ đích trong philological_notes."
+    },
+    {
+      "id": "L4",
+      "seg_id": "an5.308-1152:3.5, an5.308-1152:4.13",
+      "severity": "LOW",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Dòng 4.13 trong Pāli MS là Pañcakanipātapāḷi niṭṭhitā. (có hậu tố -pāḷi), khác dòng 3.5 Pañcakanipāto niṭṭhito. Dùng 'Kinh văn Chương Năm Pháp đến đây là kết thúc.' khớp chính xác tiền lệ Mahāvaggapāḷi niṭṭhitā. trong canonical_tm.json ('Kinh văn Phẩm Lớn đến đây là kết thúc.') và phân biệt rạch ròi với dòng 3.5.",
+      "applied_change": "an5.308-1152:4.13: 'Chương Năm Pháp đến đây là kết thúc.' → 'Kinh văn Chương Năm Pháp đến đây là kết thúc.' (giữ nguyên 3.5)."
+    },
+    {
+      "id": "L5",
+      "seg_id": "an5.272:3.1, an5.273-285:13.2",
+      "severity": "LOW",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Nguyên bản Pāli an5.272:3.1 chỉ có sammato na pesetabbo (không có tiểu từ nhượng bộ api). Bỏ sắc thái 'dù… cũng' để sát nguyên văn Pāli và khớp song song 100% với an5.273-285:13.2.",
+      "applied_change": "an5.272:3.1: 'dù đã được chỉ định cũng không nên sai cử …pe…' → 'đã được chỉ định thì không nên sai cử …pe…'."
+    },
+    {
+      "id": "L6",
+      "seg_id": "an5.293:0.3, an5.293:1.1, an5.293:1.4, an5.294-302:0.3, an5.294-302:1.1",
+      "severity": "LOW",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ để giữ đồng bộ nội bộ giữa chính văn với tiêu đề :0.3 đã khóa trong config.py L9228–9229 ('Kinh Du Sĩ Ājīvaka', 'Các Kinh Du Sĩ Nigaṇṭha v.v.'). Hiến pháp thuật ngữ (00_TU_DIEN_THUAT_NGU_CHUAN.json) khóa paribbājaka = 'du sĩ / du sĩ ngoại đạo' nhưng không cấm dùng 'du sĩ' cho các phái xuất gia du hành khác như Ājīvaka hay Nigaṇṭha. Ghi nhận tiền lệ canonical_tm.json ('đạo sĩ Ājīvaka', 'đạo sĩ bện tóc') cho trường hợp hiệu đính tiêu đề config.py ở cấp toàn bộ sau này.",
+      "applied_change": "Không sửa; giữ nguyên 'vị du sĩ Ājīvaka' và 'vị du sĩ Nigaṇṭha' khớp tiêu đề :0.3."
+    },
+    {
+      "id": "L7",
+      "seg_id": "an5.272:1.3, 2.3, 3.3; an5.273-285:0.3, 1.1, 2.1, 3.1, 10.1",
+      "severity": "LOW",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận tinh chỉnh (a) và (c): đổi 'điều đã chỉ định và chưa chỉ định' (uddiṭṭhānuddiṭṭhaṁ) thành 'phần đã chỉ định và chưa chỉ định' ở an5.272:1.3, 2.3, 3.3 để sát đối tượng phần ăn được chỉ định và đồng bộ với chuỗi 'phần đã…' trong an5.273-285; đổi 'phần đã bảo vệ và chưa bảo vệ' (guttāguttaṁ) thành 'phần đã bảo quản và chưa bảo quản' ở an5.273-285:3.1 cho tự nhiên trong ngữ cảnh người giữ kho (bhaṇḍāgāriko). Bác bỏ sửa (b) 'ngọa cụ' để không lệch tiêu đề :0.3 đã khóa trong config.py L9225 ('Các Kinh Về Người Sắp Xếp Ngọa Cụ v.v.'); giữ (d) 'vải tắm' (sāṭiya) theo truyền thống Luật tạng (udakasāṭikā) và bản Sujato ('bathing cloths').",
+      "applied_change": "an5.272:1.3, 2.3, 3.3: 'điều đã chỉ định và chưa chỉ định.' → 'phần đã chỉ định và chưa chỉ định.'; an5.273-285:3.1: sửa cả 2 cụm 'phần đã bảo vệ và chưa bảo vệ' → 'phần đã bảo quản và chưa bảo quản'."
+    },
+    {
+      "id": "I1",
+      "seg_id": "an5.287-292:1.1, 1.3, 1.4, 2.3",
+      "severity": "INFO",
+      "decision": "REJECTED",
+      "rationale": "Không sửa chánh văn. Bản T1 trung thành 100% với đặc điểm văn bản Mahāsaṅgīti (lồng cả sāmaṇero, upāsako giống đực và các bậc xuất gia vào khuôn giống cái samannāgatā kết bằng upāsikā với học giới kāmesumicchācārinī/ā).",
+      "applied_change": "Không sửa; có thể thêm chú thích biên tập khi dàn trang ấn phẩm."
+    },
+    {
+      "id": "I2",
+      "seg_id": "an5.272:0.1–an5.294-302:0.1",
+      "severity": "INFO",
+      "decision": "REJECTED",
+      "rationale": "Không sửa. Dòng tiêu đề bộ :0.1 = 'Tăng Chi Bộ 5' (không kèm số kinh) là quy ước khóa cứng trên toàn bộ Chương Năm Pháp (đồng bộ an5_b37–b44 và 6 tệp cuối an5.303–308-1152).",
+      "applied_change": "Không sửa; giữ nguyên 'Tăng Chi Bộ 5' trên cả 12 tệp."
+    },
+    {
+      "id": "I3",
+      "seg_id": "an5.287-292:1.1; an5.308-1152:1.2, 4.3, 4.5, 4.7, 4.8, 4.10, 4.11",
+      "severity": "INFO",
+      "decision": "REJECTED",
+      "rationale": "Không sửa: (a) 'hiềm hận' cho upanāha (1.2) khớp an2_b11–an4_b44, và 'Hiềm Hận' cho āghāta (4.8) khớp tên phẩm 17 khóa trong config.py L8365 ('Phẩm Hiềm Hận'); (b) kệ vagguddāna dùng đúng tên đầy đủ các phẩm 1–26 trong config.py; riêng 4.12 giữ đúng 'Cụ Túc Giới' khớp an5_b44 (an5.251:0.2) và ghi nhận lỗi chính tả 'Cử Túc Giới' trong config.py L8374; (c) 'chánh học nữ' (sikkhamānā) viết thường đúng truyền thống dịch nghĩa của cố HT. Thích Minh Châu.",
+      "applied_change": "Không sửa; ghi nhận lưu ý lỗi chính tả config.py L8374 ('Cử Túc Giới' → nên sửa thành 'Cụ Túc Giới')."
+    },
+    {
+      "id": "I4",
+      "seg_id": "an5.272:1.3, 3.1; an5.273-285:12.1, 14.3; an5.294-302:1.1; an5.308-1152:1.1, 1.2",
+      "severity": "INFO",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận 2 điểm trau chuốt rõ nghĩa, không xung đột tiền lệ: (1) an5.294-302:1.1 đổi 'vị tu sĩ bện tóc' → 'vị tu sĩ tóc bện' (jaṭilako = 'ascetic with twisted locks of hair', hết mơ hồ động từ); (2) an5.308-1152:1.1 bỏ chữ 'tham' lặp dư ở cuối ('để từ bỏ tham,' → 'để từ bỏ,'), khớp nguyên bản Pāli (Rāgassa chỉ xuất hiện 1 lần ở đầu) và an4.277-303:1.1. Giữ nguyên 5 điểm còn lại theo tiền lệ đã khóa: 'vì dục' (an2.46:1.5, 2.2), 'tự giữ mình bị thương tích và tổn hại' (an2.134:1.1, 2.1), 'người sai cử người phục dịch tinh xá' (đồng bộ cú pháp 'người…' của 14 chức danh), 'việc đã sai cử và chưa sai cử' (tự nhiên, bao quát), 'kiêu căng' (mada khớp an2_b11–an4_b44).",
+      "applied_change": "an5.294-302:1.1: 'vị tu sĩ bện tóc' → 'vị tu sĩ tóc bện'; an5.308-1152:1.1: 'để từ bỏ tham, năm pháp cần phải tu tập.' → 'để từ bỏ, năm pháp cần phải tu tập.'"
+    }
+  ],
+  "philological_notes": [
+    "an5.272–an5.308-1152:0.1–0.3 — Khóa cứng cấu trúc tiêu đề chuẩn AN 5: `:0.1`=`Tăng Chi Bộ 5` trên cả 12 tệp (không kèm số kinh); `:0.2` giữ đúng 3 phẩm lược đồ theo MS & config.py L8375–8377 (`27. Phẩm Lược Đồ Chỉ Định`, `28. Phẩm Lược Đồ Học Giới`, `29. Phẩm Lược Đồ Tham`), khắc phục lỗi bản tham chiếu SuttaCentral gộp sai vào Phẩm 26; `:0.3` thuần Việt sạch và sửa số ít `Kinh` cho 5 kinh đơn `an5.303–307`.",
+    "an5.272:1.3, 2.3, 3.1, 3.3 & an5.273-285:14.3 — Các công thức nền bám đúng tiền lệ AN 2 đã duyệt: `agatiṁ gacchati` = `đi vào nẻo thiên vị vì dục/sân/si/sợ hãi` (`an2.46:1.5, 2.2`), `khataṁ upahataṁ attānaṁ pariharati` = `tự giữ mình bị thương tích và tổn hại` (`an2.134:1.1, 2.1`); tinh chỉnh `uddiṭṭhānuddiṭṭhaṁ` = `phần đã chỉ định và chưa chỉ định` và bỏ sắc thái nhượng bộ dư ở `sammato na pesetabbo` (`272:3.1`).",
+    "an5.273-285:1.1–14.5 — Khôi phục đầy đủ 13 chức danh tăng sự nối tiếp `bhattuddesako` (`Cuddasamaṁ` = Thứ mười bốn), giữ chuẩn nghĩa sai khiến (`-gāhāpaka` = `phân bổ` vs `-paṭiggāhaka` = `tiếp nhận`); đổi `guttāguttaṁ` = `phần đã bảo quản và chưa bảo quản` ở `3.1` cho sát nghiệp vụ giữ kho; giữ `ngọa cụ` đồng bộ `config.py` L9225 và `vải tắm` (`sāṭiya`) theo Luật tạng (`udakasāṭikā`).",
+    "an5.273-285:14.6, an5.294-302:1.6, an5.308-1152:2.4 — Đồng bộ 15/15 vị trí thuộc tính `peyyāla` sang **`Lược Đồ`** theo `AN_VAGGA_NAMES` (`config.py` L8375–8377), ghi nhận nguyên nhân lệch của T1 tại `an5.308-1152:2.4` là do `tm_matches.json` kéo `an3.183-352:4.3` (`Lược Thuyết Về Tham`). Tẩy sạch cả 3 chú Pāli trong ngoặc đơn ở dòng Việt để phù hợp ấn bản song ngữ 1–1.",
+    "an5.286:1.1–2.5 & an5.287-292:1.1–2.5 — Khôi phục đúng nội dung Pāli MS (bản tham chiếu SuttaCentral chép nhầm lặp lại đoạn chức danh tăng sự từ `an5.286` đến `an5.308-1152`), dịch đủ `pamādaṭṭhāyī` (`là nhân gây phóng dật`), giữ nguyên đặc điểm MS gộp đối tượng nam (`sāmaṇero`, `upāsako`) vào khuôn giống cái kết bằng `upāsikā` với giới `kāmesumicchācārinī/ā` (`tà hạnh trong các dục`).",
+    "an5.293:1.1–1.5 & an5.294-302:1.1–1.5 — Bảo toàn chính xác dấu phụ NFC Pāli của 6 danh xưng ngoại đạo (`Ājīvaka`, `Nigaṇṭha`, `Māgaṇḍika`, `Āruddhaka`, `Gotamaka`, `Devadhammika`), sửa `jaṭilako` thành `vị tu sĩ tóc bện` rõ nghĩa, giữ `du sĩ Ājīvaka` / `du sĩ Nigaṇṭha` khớp tiêu đề `config.py` L9228–9229 và ghi nhận tiền lệ TM (`đạo sĩ Ājīvaka`) nếu hiệu đính `config.py` sau này.",
+    "an5.305:1.3 & an5.308-1152:1.1–1.2, 3.3 — Xác nhận đồng bộ liên chương AN 2–3–4–5 (`an2_b11`, `an3_b32`, `an4_b44`, `an5.72:1.3`, `canonical_tm.json`): khóa `nirodha` = `đoạn diệt` (không đổi `diệt tận`); giữ phân biệt có chủ đích `virāgasaññā` = `tưởng ly tham` (`305:1.3`) vs `virāgāya` / `Virāga-` = `ly nhiễm` (`308-1152`, tránh lặp `ly tham tham`); ghi nhận `pariññāya` = `liễu tri` tại `an5.308-1152:0.3, 1.1, 1.2, 3.1` đồng bộ `config.py` L9235 (khác nhẹ `biến tri` ở AN 2–4).",
+    "an5.308-1152:1.1–1.2 — Xác minh toán học và đếm dấu lược: 17 phiền não (`rāga` ở `1.1` + 16 mục `dosa`..`pamāda` ngăn bởi 15 dấu `…` ở `1.2`) × 10 phương thức (`abhiññāya`..`paṭinissaggāya`) × 5 bộ pháp (`303–307`) = 850 kinh (`5.303–1152`). Đã bỏ chữ `tham` lặp dư ở cuối câu `1.1` để khớp nguyên bản Pāli (`Rāgassa` xuất hiện 1 lần) và `an4.277-303:1.1`.",
+    "an5.308-1152:3.0–3.5 & 4.0–4.13 — Đầy đủ kệ tóm tắt 10 phương thức (`mười điều`), dòng kết Chương Năm Pháp (`3.5`), kệ tổng kết 26 phẩm (`4.0–4.12`, khớp `aṭṭhamaṁ` = thứ tám, `dvādasaṁ` = thứ mười hai và tên đầy đủ 26 phẩm trong `config.py` L8349–8374), và đổi `4.13` (`Pañcakanipātapāḷi niṭṭhitā.`) thành `Kinh văn Chương Năm Pháp đến đây là kết thúc.` khớp tiền lệ `Mahāvaggapāḷi niṭṭhitā.`.",
+    "Cảnh báo đồng bộ hạ tầng (`config.py` L8374) — Dòng `('an5', '26. Upasampadāvagga')` trong `AN_VAGGA_NAMES` hiện ghi nhầm `'Phẩm 26: Phẩm Cử Túc Giới (Upasampadāvagga)'`; bản T1/T2 của `an5_b44` (`an5.251:0.2`) và kệ tổng kết `an5.308-1152:4.12` đều dịch đúng **`Cụ Túc Giới`**. Đề nghị điều phối viên sửa lỗi chính tả này tại `config.py` L8374 khi khóa xuất bản GĐ5."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an5.272:1.3, 2.3, 3.3",
+      "update": "Tinh chỉnh `điều đã chỉ định và chưa chỉ định` → `phần đã chỉ định và chưa chỉ định` (`uddiṭṭhānuddiṭṭhaṁ`) (L7)."
+    },
+    {
+      "seg_id": "an5.272:3.1",
+      "update": "Bỏ sắc thái nhượng bộ thêm: `dù đã được chỉ định cũng không nên sai cử` → `đã được chỉ định thì không nên sai cử` (L5), khớp `an5.273-285:13.2`."
+    },
+    {
+      "seg_id": "an5.273-285:3.1",
+      "update": "Tinh chỉnh 2 cụm `phần đã bảo vệ và chưa bảo vệ` → `phần đã bảo quản và chưa bảo quản` (`guttāguttaṁ`) sát nghiệp vụ giữ kho (L7)."
+    },
+    {
+      "seg_id": "an5.273-285:14.6, an5.294-302:1.6",
+      "update": "Bỏ chú Pāli trong ngoặc đơn `(Sammutipeyyāla)`, `(Sikkhāpadapeyyāla)` ở dòng Việt kết phẩm (L1), giữ `Lược Đồ` khớp `config.py` L8375–8376."
+    },
+    {
+      "seg_id": "an5.294-302:1.1",
+      "update": "Đổi `vị tu sĩ bện tóc` → `vị tu sĩ tóc bện` (`jaṭilako`) rõ nghĩa hơn (I4)."
+    },
+    {
+      "seg_id": "an5.303:0.3–an5.307:0.3",
+      "update": "Sửa số nhiều sang số ít cho 5 kinh đơn: `Các Kinh Không Tựa Đề Về Thắng Tri Tham (1)–(5)` → `Kinh Không Tựa Đề Về Thắng Tri Tham (1)–(5)` (M2)."
+    },
+    {
+      "seg_id": "an5.308-1152:1.1",
+      "update": "Bỏ chữ `tham` lặp dư: `để từ bỏ tham, năm pháp` → `để từ bỏ, năm pháp` khớp Pāli (`Rāgassa` 1 lần) và `an4.277-303:1.1` (I4)."
+    },
+    {
+      "seg_id": "an5.308-1152:2.4",
+      "update": "Sửa `Phần Lược Thuyết Về Tham (Rāgapeyyāla) đến đây hoàn tất.` → `Phần Lược Đồ Tham đến đây hoàn tất.` (M1 + L1), đồng bộ `AN_VAGGA_NAMES` (`config.py` L8377) và 14 chỗ khác trong lô; ghi đè đề xuất lệch từ `tm_matches.json` (`an3.183-352:4.3`)."
+    },
+    {
+      "seg_id": "an5.308-1152:4.13",
+      "update": "Phản ánh thành tố `-pāḷi`: `Chương Năm Pháp đến đây là kết thúc.` → `Kinh văn Chương Năm Pháp đến đây là kết thúc.` (L4), phân biệt với dòng `3.5`."
+    },
+    {
+      "seg_id": "config.py L8374 (cảnh báo)",
+      "update": "Giữ nguyên `Cụ Túc Giới` tại `an5.308-1152:4.12`; báo cáo lỗi đánh máy `Cử Túc Giới` trong `AN_VAGGA_NAMES` (`config.py` L8374) để điều phối viên xử lý riêng."
+    }
+  ]
+}

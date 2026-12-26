@@ -1,0 +1,232 @@
+{
+  "batch_id": "sn45_b12",
+  "phase": "phase4_18",
+  "uids": [
+    "sn45.161",
+    "sn45.162",
+    "sn45.163",
+    "sn45.164",
+    "sn45.165",
+    "sn45.166",
+    "sn45.167",
+    "sn45.168",
+    "sn45.169",
+    "sn45.170"
+  ],
+  "glossary_version": "1.1.0-LOCKED",
+  "summary_counts": {
+    "total_r1": 10,
+    "total_r1_findings": 5,
+    "total_r1_info": 5,
+    "total_gate1_warnings": 0,
+    "total_adjudications": 10,
+    "accepted": 0,
+    "modified": 3,
+    "rejected": 7,
+    "high": 0,
+    "critical": 0,
+    "major": 0,
+    "medium": 4,
+    "minor": 1,
+    "info": 5,
+    "gate1_hard_errors": 0,
+    "gate1_warnings_total": 0,
+    "segments_total": 162,
+    "segments_modified": 5,
+    "propagated_edits": 1,
+    "titles_0_2_modified": 0,
+    "titles_0_3_modified": 0,
+    "title_diffs_vs_config": 0,
+    "quotes_double": "11/11",
+    "quotes_single": "3/3",
+    "quotes_straight": "0/0"
+  },
+  "propagated_consistency_edits": [
+    {
+      "term": "khổ tánh (dukkhatā, R1-001)",
+      "seg_ids": [
+        "sn45.165:1.1",
+        "sn45.165:1.3",
+        "sn45.165:1.4",
+        "sn45.165:1.5"
+      ],
+      "description": "Đồng bộ chính tả ‘khổ tính’ → ‘khổ tánh’ trên trọn 4/4 câu chính văn của sn45.165 để khớp tuyệt đối với tiêu đề khóa 0.3 (‘Kinh Khổ Tánh (Dukkhatāsutta)’, config.py dòng 5263) và kệ uddāna sn45.170:2.13 (‘Hữu, Khổ Tánh và Hoang Vu;’)."
+    }
+  ],
+  "adjudications": [
+    {
+      "id": "R1-001",
+      "seg_id": "sn45.165:0.3",
+      "severity": "MEDIUM",
+      "category": "orthography_inconsistency",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận chẩn đoán bất nhất ‘tánh’/‘tính’ ngay trong sn45.165 nhưng chọn phương án thứ hai của R1 (không đổi tiêu đề 0.3 sang ‘Khổ Tính’): giữ nguyên tiêu đề khóa sn45.165:0.3 ‘Kinh Khổ Tánh (Dukkhatāsutta)’ khớp 100% config.py dòng 5263 (TITLE_DIFFS=[]), đồng thời đồng bộ cả 4 câu chính văn (sn45.165:1.1, 1.3, 1.4, 1.5) từ ‘khổ tính’ → ‘khổ tánh’ để khớp cả tiêu đề lẫn kệ uddāna sn45.170:2.13 và HTMC (‘Khổ khổ tánh, hành khổ tánh, hoại khổ tánh’). Biến thể Hán-Việt ‘tánh’ không nằm trong danh sách cấm của style_constitution (chỉ cấm ‘sanh’ và ‘nhứt’); dị biệt với sn38.14:1.3–1.5 (‘khổ tính’) được ghi chú rõ tại philological_notes.",
+      "before": "sn45.165:0.3 ‘Kinh Khổ Tánh (Dukkhatāsutta)’ | sn45.165:1.1, 1.3, 1.4, 1.5 dùng ‘khổ tính’",
+      "after": "sn45.165:0.3 giữ nguyên ‘Kinh Khổ Tánh (Dukkhatāsutta)’ | sn45.165:1.1, 1.3, 1.4, 1.5 đồng bộ ‘khổ tánh’"
+    },
+    {
+      "id": "R1-002",
+      "seg_id": "sn45.170:2.13",
+      "severity": "MEDIUM",
+      "category": "orthography_inconsistency",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ đề xuất đổi ‘Khổ Tánh’ → ‘Khổ Tính’ tại câu kệ uddāna ‘bhavo ca dukkhatā khilā;’: sau khi đồng bộ sn45.165:1.1, 1.3, 1.4, 1.5 sang ‘khổ tánh’ theo R1-001, câu kệ ‘Hữu, Khổ Tánh và Hoang Vu;’ đã thống nhất 100% với tiêu đề khóa config.py dòng 5263 và toàn bộ chính văn sn45.165.",
+      "before": "Hữu, Khổ Tánh và Hoang Vu;",
+      "after": "Hữu, Khổ Tánh và Hoang Vu;"
+    },
+    {
+      "id": "R1-003",
+      "seg_id": "sn45.168:0.3",
+      "severity": "MEDIUM",
+      "category": "semantic_precision",
+      "decision": "MODIFIED",
+      "rationale": "Bác bỏ việc đổi chữ ‘chướng ngại’ trong chánh văn/tiêu đề để giữ nguyên khóa config.py dòng 5266 (‘Kinh Chướng Ngại (Nīghasutta)’, TITLE_DIFFS=[]) và nhất quán trọn sn45.168:0.3, 1.1, 1.3–1.5 cùng kệ uddāna sn45.170:2.14; đồng thời chấp nhận phương án dự phòng của R1 là ghi chú minh bạch nghĩa gốc Pāli của ‘nīgha’ (NCPED: ‘affliction; destroying’ = sự khổ lụy / não hại / phá hoại; đối chiếu sn41.5:5.6 ‘Rāgo kho, bhante, nīgho...’ đã dịch ‘ưu não’, phân biệt với antarāya/nīvaraṇa và kiñcana tại sn41.7:6.6) trong philological_notes và diff_notes_updates.",
+      "before": "Kinh Chướng Ngại (Nīghasutta) [chưa kèm chú thích từ nguyên nīgha trong audit log T2]",
+      "after": "Kinh Chướng Ngại (Nīghasutta) [giữ nguyên chữ khớp config.py; bổ sung chú thích rõ nghĩa gốc nīgha = sự khổ lụy / não hại / chướng ngại trong philological_notes & diff_notes_updates]"
+    },
+    {
+      "id": "R1-004",
+      "seg_id": "sn45.170:2.15",
+      "severity": "MEDIUM",
+      "category": "uddana_count_ambiguity",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận phát hiện mơ hồ số đếm của ‘hai Khát Ái cùng Cơn Khát.’ (dễ đọc nhầm thành 2 + 1 = 3 bài, tổng 12 thay vì 11 kinh ‘Ekādasamaṁ’ tại sn45.170:2.9). Điều chỉnh gọn từ các gợi ý của R1 thành ‘hai kinh Khát Ái và Cơn Khát.’ (7 tiếng, dùng danh từ trang nghiêm ‘kinh’ thay cho ‘bài’, giữ ‘và’ khớp liên từ ‘ca’, không thêm dấu hai chấm trong kệ) để thể hiện rõ ‘dve’ gộp 2 kinh cuối phẩm là #10 Taṇhāsutta (Dasamaṁ) và #11 Tasināsutta (Ekādasamaṁ). Giải thích đầy đủ cấu trúc ‘dve taṇhā tasināya cāti’ tại philological_notes.",
+      "before": "hai Khát Ái cùng Cơn Khát.",
+      "after": "hai kinh Khát Ái và Cơn Khát."
+    },
+    {
+      "id": "R1-005",
+      "seg_id": "sn45.170:2.4",
+      "severity": "LOW",
+      "category": "punctuation_typography",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ đề xuất xóa dấu chấm sau ‘…’: giữ nguyên ‘….’ để phản chiếu 1-1 dấu câu gốc MS Bilara ‘pahānāya …pe….’, nhất quán với tiền lệ đã hậu kiểm T2 tại sn45_b07_final.json (sn45.64-68:1.7, 71-75:1.8, 78-82:1.5, 85-89:1.5).",
+      "before": "Này các Tỷ-kheo, để thắng tri, liễu tri, đoạn tận, đoạn trừ ba cơn khát này ….",
+      "after": "Này các Tỷ-kheo, để thắng tri, liễu tri, đoạn tận, đoạn trừ ba cơn khát này …."
+    },
+    {
+      "id": "R1-006",
+      "seg_id": "sn45.161:1.6",
+      "severity": "INFO",
+      "category": "terminology_nuance",
+      "decision": "REJECTED",
+      "rationale": "Không sửa đổi: giữ nguyên bộ 4 thuật ngữ chuẩn hóa xuyên suốt cả 10 kinh (‘thắng tri’ = abhiññāya, ‘liễu tri’ = pariññāya, ‘đoạn tận’ = parikkhayāya, ‘đoạn trừ’ = pahānāya), khắc phục lỗi lẫn lộn và lỗi gõ ‘Parikkaya’ của HTMC. Ghi nhận sắc thái từ nguyên (parikkhaya = làm kiệt tận/diệt tận; pahāna = từ bỏ/xả bỏ) tại philological_notes.",
+      "before": "thắng tri … liễu tri … đoạn tận … đoạn trừ",
+      "after": "thắng tri … liễu tri … đoạn tận … đoạn trừ"
+    },
+    {
+      "id": "R1-007",
+      "seg_id": "sn45.166:1.3",
+      "severity": "INFO",
+      "category": "terminology_grammar",
+      "decision": "REJECTED",
+      "rationale": "Không sửa đổi: giữ nguyên ‘Tham là hoang vu, sân là hoang vu, si là hoang vu—’ khớp tiêu đề khóa config.py dòng 5264 (‘Kinh Hoang Vu (Khilasutta)’), chính tả nguyên âm ngắn ‘khilo’ của MS Pāli và nghĩa chính trong dict_lookup (‘barrenness, sterility’). Ghi nhận sắc thái danh từ và nghĩa phụ (‘stiffness, rigidity; hostility, resistance’) tại philological_notes.",
+      "before": "Tham là hoang vu, sân là hoang vu, si là hoang vu—",
+      "after": "Tham là hoang vu, sân là hoang vu, si là hoang vu—"
+    },
+    {
+      "id": "R1-008",
+      "seg_id": "sn45.170:2.0",
+      "severity": "INFO",
+      "category": "terminology_verification",
+      "decision": "REJECTED",
+      "rationale": "Không sửa đổi bản dịch: giữ vững đối lập rõ rệt ‘taṇhā’ (‘khát ái’) ở 0.3–1.8 và ‘tasinā’ (‘cơn khát’) ở 2.0–2.8 & 2.15, đồng thời không can thiệp tệp đầu vào dict_lookup.json. Ghi nhận danh sách 5 mục từ đang để trống nghĩa trong dict_lookup.json (‘tasinā’, ‘tasinānaṁ’, ‘tasināya’, ‘abhiññāya’, ‘dukkhadukkhatā’) tại philological_notes.",
+      "before": "Kinh Cơn Khát (Tasināsutta)",
+      "after": "Kinh Cơn Khát (Tasināsutta)"
+    },
+    {
+      "id": "R1-009",
+      "seg_id": "sn45.170:2.10",
+      "severity": "INFO",
+      "category": "structure_cross_ref",
+      "decision": "REJECTED",
+      "rationale": "Không sửa đổi: giữ nguyên ‘Phẩm Tầm Cầu là phẩm thứ bảy.’ trung thành 1-1 với nguyên bản MS Pāli ‘Esanāvaggo sattamo.’ (dù tiêu đề 0.2 ghi ‘13. Esanāvagga’), hoàn toàn khớp tiền lệ sn45_b10 F13 (‘Appamādavaggo pañcamo.’ → ‘phẩm thứ năm’ dù 0.2 ghi ‘11.’). Ghi nhận khác biệt hai hệ đánh số phẩm (toàn thiên vs chuỗi peyyāla) tại philological_notes.",
+      "before": "Phẩm Tầm Cầu là phẩm thứ bảy.",
+      "after": "Phẩm Tầm Cầu là phẩm thứ bảy."
+    },
+    {
+      "id": "R1-010",
+      "seg_id": "sn45.161:4.7",
+      "severity": "INFO",
+      "category": "stylistic_nuance",
+      "decision": "REJECTED",
+      "rationale": "Không sửa đổi: giữ nguyên cụm khóa TM (canonical_tm.json dòng 55446) và tiền lệ đã hậu kiểm T2 tại sn45_b10_final.json (sn45.139:4.6) ‘nghiêng về Niết-bàn, xuôi về Niết-bàn, hướng về Niết-bàn.’ (lặp tại sn45.170:2.7), bảo đảm tính đồng bộ xuyên suốt SN 45 và gạch nối ‘Niết-bàn’. Ghi nhận sắc thái hình ảnh dốc đổ (‘pabbhāra’) tại philological_notes.",
+      "before": "nghiêng về Niết-bàn, xuôi về Niết-bàn, hướng về Niết-bàn.",
+      "after": "nghiêng về Niết-bàn, xuôi về Niết-bàn, hướng về Niết-bàn."
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "sn45.165:0.3, 1.1–1.5 & sn45.170:2.13",
+      "note": "Thống nhất ‘dukkhatā’ theo biến thể Hán-Việt cổ điển ‘khổ tánh’ trên toàn bộ bài kinh: giữ nguyên tiêu đề khóa 0.3 ‘Kinh Khổ Tánh (Dukkhatāsutta)’ (config.py dòng 5263, TITLE_DIFFS=[]) và kệ uddāna sn45.170:2.13 ‘Hữu, Khổ Tánh và Hoang Vu;’ (R1-002), đồng thời sửa 4 câu chính văn 1.1, 1.3, 1.4, 1.5 từ ‘khổ tính’ → ‘khổ tánh’ (‘Khổ khổ tánh, hành khổ tánh, hoại khổ tánh—’, khớp HTMC; R1-001). Ghi chú đối chiếu liên lô: sn38.14:1.3–1.5 (sn38_b02_final.json) dùng dạng hiện đại ‘khổ tính’; từ điển Hiến pháp v1.1.0-LOCKED chỉ cấm ‘sanh’/‘nhứt’, không cấm thuật ngữ Hán-Việt ‘tánh’ khi cần khớp tuyệt đối tiêu đề đã khóa."
+    },
+    {
+      "seg_id": "sn45.168:0.3, 1.1–1.5 & sn45.170:2.14",
+      "note": "Chú thích từ nguyên trọng tâm cho ‘nīgha’ (R1-003): giữ nguyên ‘chướng ngại’ trong sn45.168:0.3, 1.1, 1.3–1.5 và sn45.170:2.14 để khớp tuyệt đối tiêu đề khóa config.py dòng 5266 (‘Kinh Chướng Ngại (Nīghasutta)’, TITLE_DIFFS=[]), đồng thời ghi rõ nghĩa gốc Pāli của ‘nīgha’ (NCPED: ‘affliction; destroying’) là sự khổ lụy, não hại, phá hoại/sự bức hại (phân biệt với ‘antarāya’ = chướng ngại, ‘nīvaraṇa’ = triền cái, và ‘kiñcana’ ở sn41.7:6.6 ‘Rāgo kho, bhante, kiñcanaṁ…’ = chướng ngại/vướng bận). Đối chiếu liên lô: sn41.5:5.6 (‘Rāgo kho, bhante, nīgho, doso nīgho, moho nīgho.’) đã dịch ‘ưu não’; bản HTMC SN 45.168 dịch nhầm thành ‘dao động’ và còn sót lỗi đánh máy ‘giao động’."
+    },
+    {
+      "seg_id": "sn45.170:1.9, 2.0–2.9 & 2.15",
+      "note": "Giải thích cách đếm 11 kinh (‘Ekādasamaṁ’) trong kệ tóm tắt ‘dve taṇhā tasināya cāti.’ (R1-004): phẩm Esanāvagga gồm 11 kinh trong MS Pāli — #1 Esanā (Paṭhamaṁ), #2 Vidhā (Dutiyaṁ), #3 Āsavo (Tatiyaṁ), #4 Bhavo (Catutthaṁ), #5 Dukkhatā (Pañcamaṁ), #6 Khilā (Chaṭṭhaṁ), #7 Malaṁ (Sattamaṁ), #8 Nīgho (Aṭṭhamaṁ), #9 Vedanā (Navamaṁ), #10 Taṇhā (Dasamaṁ, sn45.170:1.x) và #11 Tasinā (Ekādasamaṁ, sn45.170:2.x; SuttaCentral gộp #10 và #11 chung UID sn45.170). Trong câu kệ 8 âm tiết, ‘dve taṇhā tasināya cāti’ dùng ‘dve’ (‘hai’) để chỉ trọn cặp hai kinh về ái (‘taṇhā’ và ‘tasinā’), tức 9 + 2 = 11 kinh chứ không phải 2 + 1 = 3. T2 chỉnh câu kệ 2.15 thành ‘hai kinh Khát Ái và Cơn Khát.’ nhằm xóa hẳn cách hiểu nhầm 12 kinh."
+    },
+    {
+      "seg_id": "sn45.161:1.6–7.9",
+      "note": "Kiểm chứng bộ bốn mục đích tu tập xuyên suốt trọn 10 bài: ‘abhiññāya’ (‘để thắng tri’), ‘pariññāya’ (‘để liễu tri’), ‘parikkhayāya’ (‘để đoạn tận’), ‘pahānāya’ (‘để đoạn trừ’). Ở đây các từ tận cùng -āya là tặng cách mục đích (không phải tuyệt đối phân từ như dict_lookup gán cho ‘abhiññāya’/‘pariññāya’). Bản HTMC mắc lỗi đánh máy ‘Parikkaya’ và dùng lẫn ‘đoạn tận’ cho cả hai mục cuối; T2 giữ nguyên bộ chuẩn hóa đồng bộ của T1 và ghi nhận sắc thái gốc: ‘parikkhaya’ thiên về làm kiệt tận/diệt tận (‘exhaustion; waste; decay; loss’), còn ‘pahāna’ thiên về từ bỏ/xả bỏ (‘removal; giving up; abandoning; avoidance’; R1-006)."
+    },
+    {
+      "seg_id": "sn45.161:4.7 & sn45.170:2.7",
+      "note": "Cụm ‘nibbānaninnaṁ nibbānapoṇaṁ nibbānapabbhāraṁ.’ được bảo lưu nguyên văn theo mẫu neo canonical_tm.json dòng 55446 và tiền lệ đã hậu kiểm T2 sn45_b10_final.json (sn45.139:4.6): ‘nghiêng về Niết-bàn, xuôi về Niết-bàn, hướng về Niết-bàn.’ (giữ chuẩn gạch nối ‘Niết-bàn’). Ghi nhận sắc thái ẩn dụ tăng tiến của ‘pabbhāra’ (‘bending, heading towards’, gợi hình ảnh triền dốc đổ hẳn về phía trước; R1-010)."
+    },
+    {
+      "seg_id": "sn45.166:1.3 & sn45.167:1.3",
+      "note": "Cấu trúc mệnh đề danh từ đồng vị/vị ngữ ‘Rāgo khilo, doso khilo, moho khilo—’ và ‘Rāgo malaṁ, doso malaṁ, moho malaṁ—’ được chuyển dịch tường minh với hệ từ ‘là’ (‘Tham là hoang vu…’, ‘Tham là cấu uế…’), khớp tiêu đề khóa config.py dòng 5264–5265 (‘Kinh Hoang Vu’, ‘Kinh Cấu Uế’, thay ‘cấu nhiễm’ của HTMC). Lưu ý ‘khilo’ (nguyên âm ngắn MS) là danh từ với nghĩa chính ‘barrenness, sterility’ (sự hoang vu/cằn cỗi) cùng nghĩa phụ ‘stiffness, rigidity; hostility, resistance’ (R1-007)."
+    },
+    {
+      "seg_id": "sn45.170:0.3 & 2.0–2.8",
+      "note": "Khắc phục lỗi sao chép tiêu đề của bản HTMC tại SN 45.170 (ghi nhầm ‘# 45.170. Thọ (I-IV)’ từ bài 45.169) bằng đúng tiêu đề khóa ‘Kinh Khát Ái (Taṇhāsutta)’, đồng thời tách bạch rạch ròi ‘taṇhā’ (‘khát ái’: dục ái, hữu ái, phi hữu ái) với từ đồng nghĩa ‘tasinā’ (‘cơn khát’: cơn khát dục, cơn khát hữu, cơn khát phi hữu). Ghi nhận 5 mục từ đang trống phần giải nghĩa trong dict_lookup.json (‘tasinā’, ‘tasinānaṁ’, ‘tasināya’, ‘abhiññāya’, ‘dukkhadukkhatā’) để bổ sung ở đợt bảo trì từ điển sau (R1-008)."
+    },
+    {
+      "seg_id": "sn45.170:2.10",
+      "note": "Xác nhận dị biệt hai hệ đánh số phẩm vốn có trong nguyên bản MS Pāli: tiêu đề đầu mỗi kinh (0.2) ghi ‘13. Esanāvagga’ (‘13. Phẩm Tầm Cầu’, đánh số tuần tự toàn thiên SN 45), trong khi câu kết phẩm 2.10 ghi ‘Esanāvaggo sattamo.’ (‘Phẩm Tầm Cầu là phẩm thứ bảy.’, tính theo chuỗi các phẩm lặp peyyāla). T2 giữ nguyên ‘phẩm thứ bảy’ trung thành 1-1 với nguyên bản, nhất quán với tiền lệ sn45_b10 F13 (‘Appamādavaggo pañcamo.’ → ‘phẩm thứ năm’ dù 0.2 ghi ‘11.’; R1-009)."
+    },
+    {
+      "seg_id": "sn45.162:1.3 & sn45.169:1.3",
+      "note": "Chuẩn hóa ‘vidhā’ theo mẫu dn33:1.10.49 thành ‘tự mạn ‘ta hơn’, tự mạn ‘ta bằng’, tự mạn ‘ta kém’—’ (3/3 cặp nháy đơn cong, tránh bẫy đồng hình dict_lookup gán ‘vidhānaṁ’ sang hậu tố ‘-fold’ của ‘vidha’). Tại sn45.169:1.3, áp dụng chuẩn mẫu neo TM và Hiến pháp v1.1.0-LOCKED: ‘Lạc thọ, khổ thọ, bất khổ bất lạc thọ—’ (thay ‘phi khổ phi lạc thọ’ của HTMC). Cũng loại trừ các mục nhiễu khác của dict_lookup (‘maggo’ in nhầm ‘oath’, ‘rūpabhavo’ thu hẹp thành ‘Brahma world’, ‘vedanā’ thiếu nghĩa lạc/trung tính)."
+    },
+    {
+      "seg_id": "sn45.161–170",
+      "note": "Kiểm toán hình thức, dấu câu và cân bằng ngoặc: giữ nguyên ‘….’ tại sn45.170:2.4 khớp 1-1 MS ‘…pe….’ (tiền lệ sn45_b07_final.json; R1-005); khử dấu sao Markdown ‘*Sāvatthi*’ ở 161:1.1, khôi phục toàn bộ các đoạn lặp và dòng kết ‘Kinh thứ nhất.’–‘Kinh thứ mười một.’ bị HTMC lược bỏ; giữ nguyên TITLE_DIFFS=[] so với config.py dòng 5259–5268; cân bằng tuyệt đối ngoặc cong diff=0/0 trên trọn 10/10 bài kinh (11/11 ngoặc kép cong, 3/3 nháy đơn cong, 0 ngoặc thẳng)."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "sn45.165:0.3, 1.1, 1.3–1.5 & sn45.170:2.13",
+      "minh_chau": "45.165. Khổ Tánh (Dukkhatà) (I-IV) / Khổ khổ tánh, hành khổ tánh, hoại khổ tánh.",
+      "new_vi": "Giữ nguyên tiêu đề khóa 0.3 ‘Kinh Khổ Tánh (Dukkhatāsutta)’ (config.py dòng 5263) và câu kệ 170:2.13 ‘Hữu, Khổ Tánh và Hoang Vu;’; đồng bộ toàn bộ 4 câu chính văn 165:1.1, 1.3, 1.4, 1.5 từ ‘khổ tính’ → ‘khổ tánh’ (ghi chú đối chiếu sn38.14 dùng ‘khổ tính’).",
+      "reason": "R1-001 MODIFIED; R1-002 REJECTED."
+    },
+    {
+      "seg_id": "sn45.168:0.3, 1.1, 1.3–1.5 & sn45.170:2.14",
+      "minh_chau": "45.168. Dao Ðộng (I-IV) / Tham giao động, sân dao động, si dao động.",
+      "new_vi": "Giữ nguyên ‘chướng ngại’ khớp tiêu đề khóa config.py dòng 5266 (‘Kinh Chướng Ngại (Nīghasutta)’, TITLE_DIFFS=[]); hiệu đính lỗi dịch ‘dao động’ và lỗi đánh máy ‘giao động’ của HTMC, đồng thời chú thích rõ nghĩa gốc ‘nīgha’ = sự khổ lụy / não hại / phá hoại (NCPED: affliction; destroying; sn41.5:5.6 dịch ‘ưu não’; phân biệt với ‘kiñcana’ ở sn41.7:6.6).",
+      "reason": "R1-003 MODIFIED (giữ chữ khớp config.py, bổ sung chú thích từ nguyên)."
+    },
+    {
+      "seg_id": "sn45.170:2.15",
+      "minh_chau": "(Lược toàn bộ kệ tóm tắt uddāna)",
+      "new_vi": "‘hai Khát Ái cùng Cơn Khát.’ → ‘hai kinh Khát Ái và Cơn Khát.’ cho ‘dve taṇhā tasināya cāti.’ (giải thích rõ ‘dve’ gộp 2 kinh #10 Taṇhāsutta và #11 Tasināsutta = tổng 11 kinh ‘Ekādasamaṁ’, tránh hiểu nhầm 12 kinh).",
+      "reason": "R1-004 MODIFIED."
+    },
+    {
+      "seg_id": "sn45.170:2.4 & sn45.161:4.7",
+      "minh_chau": "… thiên về Niết-bàn, hướng về Niết-bàn, xuôi về Niết-bàn …",
+      "new_vi": "Giữ nguyên ‘….’ tại 170:2.4 (khớp 1-1 MS ‘…pe….’, tiền lệ sn45_b07) và giữ nguyên mẫu neo TM ‘nghiêng về Niết-bàn, xuôi về Niết-bàn, hướng về Niết-bàn.’ tại 161:4.7 & 170:2.7 (khớp sn45_b10_final.json sn45.139:4.6).",
+      "reason": "R1-005, R1-010 REJECTED (ghi nhận không sửa đổi)."
+    },
+    {
+      "seg_id": "sn45.161:1.6, sn45.166:1.3, sn45.170:2.0 & 2.10",
+      "minh_chau": "Parikkaya / đoạn tận (dùng trùng) / Tham hoang vu / (lược Tasināsutta và Esanāvaggo sattamo)",
+      "new_vi": "Xác nhận giữ nguyên bộ ‘thắng tri / liễu tri / đoạn tận / đoạn trừ’ (161:1.6–7.9), ‘Tham là hoang vu…’ (166:1.3), phân biệt ‘khát ái’ vs ‘cơn khát’ (170:2.0–2.8; lưu ý 5 mục trống trong dict_lookup.json), và ‘Phẩm Tầm Cầu là phẩm thứ bảy.’ (sattamo, 170:2.10).",
+      "reason": "R1-006, R1-007, R1-008, R1-009 REJECTED (ghi nhận không sửa đổi)."
+    }
+  ]
+}

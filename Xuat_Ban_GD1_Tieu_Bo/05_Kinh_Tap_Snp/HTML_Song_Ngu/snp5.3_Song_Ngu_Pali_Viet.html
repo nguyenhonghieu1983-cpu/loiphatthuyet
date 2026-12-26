@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snp 5.3 — Câu Hỏi Của Thanh Niên Tissametteyya (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Snp 5.3 · Câu Hỏi Của Thanh Niên Tissametteyya</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SNP.html">Mục lục</a> · <a class="nav-link" href="snp5.2_Song_Ngu_Pali_Viet.html">&larr; Snp 5.2</a> · <a class="nav-link" href="snp5.4_Song_Ngu_Pali_Viet.html">Snp 5.4 &rarr;</a></div>
+    <h1 class="doc-title">Snp 5.3 — Câu Hỏi Của Thanh Niên Tissametteyya</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Tissametteyyamāṇavapucchā</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Tập (Sutta Nipāta) — Phẩm 5: Phẩm Đường Đến Bờ Kia (Pārāyanavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 19 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-snp5.3:0.1"><div class="vi-line"><span class="seg-id">snp5.3:0.1</span> Kinh Tập 5.3</div><div class="pali-line">Sutta Nipāta 5.3</div></div><div class="seg seg-h1" id="seg-snp5.3:0.2"><div class="vi-line"><span class="seg-id">snp5.3:0.2</span> Câu Hỏi Của Thanh Niên Tissametteyya</div><div class="pali-line">Tissametteyyamāṇavapucchā</div><div class="diff-note"><strong>Đối chiếu (snp5.3:0.2):</strong> Đối chiếu HT. Thích Minh Châu: Các câu hỏi của thanh niên Tissametmeyya — Hiệu đính lỗi đánh máy nhân danh &#x27;Tissametmeyya&#x27; / &#x27;Yissa&#x27; trong bản điện tử cũ về chính tả Pāli chuẩn &#x27;Tissametteyya&#x27;.</div></div><div class="seg seg-verse" id="seg-snp5.3:1.1"><div class="vi-line"><span class="seg-id">snp5.3:1.1</span> “Ai là người mãn túc ở thế gian này,</div><div class="pali-line">“Kodha santusito loke,</div><div class="phil-note"><strong>Ngữ văn học (snp5.3:1.1):</strong> ‘Santusito’ (quá khứ phân từ của saṁ-√tus, tương đương ‘santuṭṭha’) có nghĩa căn bản là ‘mãn túc, tri túc, hài lòng biết đủ’. Dùng ‘mãn túc’ thay cho ‘mãn nguyện’ bảo toàn tính nhất quán giáo lý với câu trả lời ‘vītataṇho’ (không còn khát ái) ở 5.3:2.3.</div><div class="diff-note"><strong>Đối chiếu (snp5.3:1.1):</strong> Đối chiếu HT. Thích Minh Châu: Ai thỏa mãn ở đời, — Dịch chuẩn ‘santusito’ (= santuṭṭha, saṁ-√tus) là ‘mãn túc’ (biết đủ, tri túc), tránh sắc thái thỏa mãn ham muốn của ‘thỏa mãn/mãn nguyện’ và ăn khớp với ‘vītataṇho’ ở 5.3:2.3.</div></div><div class="seg seg-para" id="seg-snp5.3:1.2"><div class="vi-line"><span class="seg-id">snp5.3:1.2</span> (Tôn giả Tissametteyya thưa)</div><div class="pali-line">(iccāyasmā tissametteyyo)</div></div><div class="seg seg-verse" id="seg-snp5.3:1.3"><div class="vi-line"><span class="seg-id">snp5.3:1.3</span> Đối với ai không có những dao động;</div><div class="pali-line">Kassa no santi iñjitā;</div></div><div class="seg seg-verse" id="seg-snp5.3:1.4"><div class="vi-line"><span class="seg-id">snp5.3:1.4</span> Ai sau khi thắng tri cả hai biên,</div><div class="pali-line">Ko ubhantamabhiññāya,</div><div class="phil-note"><strong>Ngữ văn học (snp5.3:1.4):</strong> ‘Ko ubhantamabhiññāya, / Majjhe mantā na lippati’ (lặp lại ở 5.3:3.1–3.2): cụm ‘ubho ante’ (hai biên) và ‘majjhe’ (khoảng giữa) từng là đề tài thảo luận trực tiếp của các Trưởng lão trong Kinh Majjhe (AN 6.61) với sáu cách giảng (như xúc là một biên, tập khởi xúc là biên thứ hai, diệt xúc là khoảng giữa; hoặc quá khứ–tương lai–hiện tại...). Từ ‘mantā’ ở đây là công cụ cách rút gọn của danh từ nữ tính ‘mantā’ (trí tuệ, tư duy phân biệt = ‘mantāya’), không phải ‘manta’ (chú thuật).</div></div><div class="seg seg-verse" id="seg-snp5.3:1.5"><div class="vi-line"><span class="seg-id">snp5.3:1.5</span> Với trí tuệ, không dính mắc ở khoảng giữa;</div><div class="pali-line">Majjhe mantā na lippati;</div></div><div class="seg seg-verse" id="seg-snp5.3:1.6"><div class="vi-line"><span class="seg-id">snp5.3:1.6</span> Ai là người Ngài gọi là bậc Đại nhân,</div><div class="pali-line">Kaṁ brūsi mahāpurisoti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp5.3:1.7"><div class="vi-line"><span class="seg-id">snp5.3:1.7</span> Ai ở đây đã vượt qua kẻ khâu nối?”</div><div class="pali-line">Ko idha sibbinimaccagā”.</div><div class="phil-note"><strong>Ngữ văn học (snp5.3:1.7):</strong> ‘Sibbinimaccagā’ (sibbiniṁ + accagā, lặp lại ở 5.3:3.4): ‘sibbinī’ nghĩa đen là ‘người thợ khâu / kẻ khâu nối’ (nữ tính từ căn √siv = khâu vá), ẩn dụ cổ điển cho khát ái (‘taṇhā’) chuyên khâu nối nghiệp với quả tái sinh và căn với trần (theo AN 6.61 và Cūḷaniddesa). Giữ nguyên hình ảnh ‘kẻ khâu nối’ bảo toàn phong vị ẩn dụ nguyên sơ của Pārāyanavagga.</div><div class="diff-note"><strong>Đối chiếu (snp5.3:1.7):</strong> Đối chiếu HT. Thích Minh Châu: Ở đời, ai vượt khỏi, / Thêu dệt các ái nhiễm? — Pāli &#x27;sibbinimaccagā&#x27; (&#x27;sibbiniṁ&#x27; = người thợ khâu / kẻ khâu nối, ẩn dụ cổ điển cho khát ái). Giữ nguyên ẩn dụ gốc không chèn thêm từ chú giải &#x27;các ái nhiễm tham muốn&#x27;.</div></div><div class="seg seg-verse" id="seg-snp5.3:2.1"><div class="vi-line"><span class="seg-id">snp5.3:2.1</span> “Sống đời Phạm hạnh giữa các dục,</div><div class="pali-line">“Kāmesu brahmacariyavā,</div></div><div class="seg seg-para" id="seg-snp5.3:2.2"><div class="vi-line"><span class="seg-id">snp5.3:2.2</span> (Thế Tôn đáp: ‘Này Metteyya,’)</div><div class="pali-line">(metteyyāti bhagavā)</div></div><div class="seg seg-verse" id="seg-snp5.3:2.3"><div class="vi-line"><span class="seg-id">snp5.3:2.3</span> Không còn khát ái, luôn luôn chánh niệm;</div><div class="pali-line">Vītataṇho sadā sato;</div></div><div class="seg seg-verse" id="seg-snp5.3:2.4"><div class="vi-line"><span class="seg-id">snp5.3:2.4</span> Vị Tỷ-kheo sau khi thẩm sát đã được tịch tịnh,</div><div class="pali-line">Saṅkhāya nibbuto bhikkhu,</div><div class="diff-note"><strong>Đối chiếu (snp5.3:2.4):</strong> Đối chiếu HT. Thích Minh Châu: Tỷ-kheo lặng tính toán, — Pāli &#x27;Saṅkhāya nibbuto bhikkhu&#x27;: &#x27;saṅkhāya&#x27; là bất biến quá khứ phân từ (sau khi thẩm sát/cân nhắc), không phải tân ngữ của &#x27;nibbuto&#x27; (đã tịch tịnh/mát mẻ).</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp5.3:2.5"><div class="vi-line"><span class="seg-id">snp5.3:2.5</span> Đối với vị ấy không có những dao động.</div><div class="pali-line">Tassa no santi iñjitā.</div></div><div class="seg seg-verse" id="seg-snp5.3:3.1"><div class="vi-line"><span class="seg-id">snp5.3:3.1</span> Vị ấy sau khi thắng tri cả hai biên,</div><div class="pali-line">So ubhantamabhiññāya,</div></div><div class="seg seg-verse" id="seg-snp5.3:3.2"><div class="vi-line"><span class="seg-id">snp5.3:3.2</span> Với trí tuệ, không dính mắc ở khoảng giữa;</div><div class="pali-line">Majjhe mantā na lippati;</div></div><div class="seg seg-verse" id="seg-snp5.3:3.3"><div class="vi-line"><span class="seg-id">snp5.3:3.3</span> Vị ấy Ta gọi là bậc Đại nhân,</div><div class="pali-line">Taṁ brūmi mahāpurisoti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp5.3:3.4"><div class="vi-line"><span class="seg-id">snp5.3:3.4</span> Chính vị ấy ở đây đã vượt qua kẻ khâu nối.”</div><div class="pali-line">So idha sibbinimaccagā”ti.</div></div><div class="seg seg-para" id="seg-snp5.3:3.5"><div class="vi-line"><span class="seg-id">snp5.3:3.5</span> Câu Hỏi Của Thanh Niên Tissametteyya là bài thứ hai.</div><div class="pali-line">Tissametteyyamāṇavapucchā dutiyā.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SNP.html">Mục lục</a> · <a class="nav-link" href="snp5.2_Song_Ngu_Pali_Viet.html">&larr; Snp 5.2</a> · <a class="nav-link" href="snp5.4_Song_Ngu_Pali_Viet.html">Snp 5.4 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>5.3. Các câu hỏi của thanh niên Tissametmeyya</h2><p>- **Mã kinh:** `SNP 5.3` (*Tissametteyyamāṇavapucchā*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Tập (Suttanipāta)<br>- **Phẩm / Chương:** Chương 5: Phẩm Con Đường Đến Bờ Bên Kia (Pārāyanavagga)<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SNP 5.3 — *Tissametteyyamāṇavapucchā*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/05_Kinh_Tap_snp/snp5.3_Tissametteyyamanavapuccha.md)<br>- **Nguồn gốc:** [https://suttacentral.net/snp5.3](https://suttacentral.net/snp5.3)</p><p>---</p><p>Yissa:</p><p>&gt; 1040. Tissa Met-tey-ya:<br>&gt; Ai thỏa mãn ở đời,<br>&gt; Với ai không dao động,<br>&gt; Ai thắng tri hai biên,<br>&gt; Ở giữa, không dính líu,<br>&gt; Ai Ngài gọi đại nhân,<br>&gt; Ở đời, ai vượt khỏi,<br>&gt; Thêu dệt các ái nhiễm?</p><p>Thế Tôn:</p><p>&gt; 1041. Thế Tôn liền đáp rằng:<br>&gt; Hỡi này Met-tê-ya!<br>&gt; Giữa dục, sống Phạm hạnh,<br>&gt; Không ái, luôn chánh niệm,<br>&gt; Tỷ-kheo lặng tính toán,<br>&gt; An tịnh, không dao động.<br>&gt;<br>&gt; 1042. Ai thắng tri hai biên,<br>&gt; Chặng giữa, nhờ suy tư,<br>&gt; Không dính líu bị nhiễm,<br>&gt; Ta gọi là đại nhân,<br>&gt; Vị ấy, ở đời này,<br>&gt; Vượt khỏi sự thêu dệt,<br>&gt; Các ái nhiễm tham muốn.</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb15-kt5.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb15-kt5.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

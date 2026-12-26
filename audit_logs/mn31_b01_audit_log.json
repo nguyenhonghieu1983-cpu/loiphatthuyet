@@ -1,0 +1,350 @@
+{
+  "batch_id": "mn31_b01",
+  "sutta": "MN 31 (Cūḷagosiṅgasutta)",
+  "range": "mn31:0.1..mn31:22.16",
+  "final_sha256": "1b0d1704e954a090bd80a528c7e5e350450a14caae029e1fe53b6cb6b0495246",
+  "summary": {
+    "total_segments": 147,
+    "total_findings": 10,
+    "findings_by_severity": {
+      "A_CRITICAL": 1,
+      "B_MAJOR": 1,
+      "C_MINOR": 8
+    },
+    "accepted": 8,
+    "modified": 1,
+    "rejected": 1,
+    "gate1_warnings_total": 4,
+    "gate1_warnings_false_positive": 4,
+    "gate2_status": "PASS",
+    "gate2_hard_errors": 0,
+    "gate2_warnings": 4,
+    "philological_notes_count": 9,
+    "segments_modified": 49,
+    "modified_segment_ids": [
+      "mn31:3.2",
+      "mn31:3.3",
+      "mn31:3.5",
+      "mn31:4.1",
+      "mn31:4.2",
+      "mn31:4.3",
+      "mn31:5.7",
+      "mn31:5.8",
+      "mn31:7.4",
+      "mn31:7.5",
+      "mn31:7.6",
+      "mn31:7.16",
+      "mn31:7.17",
+      "mn31:7.18",
+      "mn31:10.2",
+      "mn31:10.4",
+      "mn31:10.5",
+      "mn31:11-13.2",
+      "mn31:11-13.4",
+      "mn31:11-13.5",
+      "mn31:14.2",
+      "mn31:14.4",
+      "mn31:14.5",
+      "mn31:15.2",
+      "mn31:15.4",
+      "mn31:15.5",
+      "mn31:16.2",
+      "mn31:16.4",
+      "mn31:16.5",
+      "mn31:17.2",
+      "mn31:17.4",
+      "mn31:17.7",
+      "mn31:18.2",
+      "mn31:18.4",
+      "mn31:18.5",
+      "mn31:18.6",
+      "mn31:18.8",
+      "mn31:20.2",
+      "mn31:22.2",
+      "mn31:22.3",
+      "mn31:22.4",
+      "mn31:22.5",
+      "mn31:22.6",
+      "mn31:22.7",
+      "mn31:22.8",
+      "mn31:22.9",
+      "mn31:22.10",
+      "mn31:22.11",
+      "mn31:22.12"
+    ],
+    "tm_override_do_not_propagate": [
+      {
+        "seg_id": "mn31:3.3",
+        "pali": "Disvāna bhagavantaṁ etadavoca:",
+        "legacy_tm": "Trông thấy vậy, Tôn giả bạch Thế Tôn:",
+        "local_final": "Trông thấy vậy, người giữ rừng nói với Thế Tôn:",
+        "policy": "DO_NOT_OVERWRITE_SHARED_TM — Chỉ sửa cục bộ cho mn31:3.3; tuyệt đối không ghi đè vào TM cũ dùng chung vì câu Pāli khuyết chủ ngữ này ở các bài kinh khác có thể mang chủ ngữ Tôn giả/Tỷ-kheo."
+      }
+    ],
+    "quote_balance": {
+      "double_curly": "36/36 (diff=0; khớp 1-1 pali_root.json trên từng phân đoạn)",
+      "single_curly": "12/12 (diff=0; khớp 1-1 pali_root.json trên từng phân đoạn)",
+      "parens": "0/0",
+      "straight_quotes": 0,
+      "em_dashes": 4,
+      "en_dashes": 0,
+      "ellipses": 11,
+      "eth_char_u00d0": 0,
+      "nesting_errors": 0
+    }
+  },
+  "gate1_warning_resolutions": [
+    {
+      "seg_id": "mn31:4.4",
+      "check": "NEGATION_REVIEW",
+      "trigger": "no",
+      "pali": "Satthā no bhagavā anuppatto”ti.",
+      "vi_final": "Thế Tôn, bậc Đạo Sư của chúng tôi đã đến.”",
+      "resolution": "FALSE_POSITIVE",
+      "rationale": "Chữ 'no' ở đây là đại từ nhân xưng enclitic ngôi thứ nhất số nhiều (sở hữu cách = 'amhākaṁ', loại trừ người nghe là người giữ rừng), KHÔNG phải phó từ phủ định 'no' ('không'). Bản dịch 'của chúng tôi' chính xác 100%."
+    },
+    {
+      "seg_id": "mn31:4.6",
+      "check": "NEGATION_REVIEW",
+      "trigger": "no",
+      "pali": "“abhikkamathāyasmanto, abhikkamathāyasmanto, satthā no bhagavā anuppatto”ti.",
+      "vi_final": "“Xin chư Tôn giả hãy bước ra, xin chư Tôn giả hãy bước ra! Thế Tôn, bậc Đạo Sư của chúng ta đã đến.”",
+      "resolution": "FALSE_POSITIVE",
+      "rationale": "Chữ 'no' là đại từ nhân xưng enclitic ngôi thứ nhất số nhiều (sở hữu cách gộp cả người nghe Nandiya và Kimila), KHÔNG phải phó từ phủ định. Bản dịch 'của chúng ta' chính xác 100%."
+    },
+    {
+      "seg_id": "mn31:7.10",
+      "check": "NEGATION_REVIEW",
+      "trigger": "no",
+      "pali": "Nānā hi kho no, bhante, kāyā ekañca pana maññe cittan”ti.",
+      "vi_final": "Bạch Thế Tôn, thân của chúng con tuy khác biệt, nhưng con nghĩ tâm chỉ là một.”",
+      "resolution": "FALSE_POSITIVE",
+      "rationale": "Chữ 'no' là đại từ nhân xưng enclitic ngôi thứ nhất số nhiều (sở hữu cách bổ nghĩa cho 'kāyā'), KHÔNG phải phó từ phủ định. Bản dịch 'thân của chúng con' chính xác 100%."
+    },
+    {
+      "seg_id": "mn31:7.22",
+      "check": "NEGATION_REVIEW",
+      "trigger": "no",
+      "pali": "Nānā hi kho no, bhante, kāyā ekañca pana maññe cittan”ti.",
+      "vi_final": "Bạch Thế Tôn, thân của chúng con tuy khác biệt, nhưng con nghĩ tâm chỉ là một.”",
+      "resolution": "FALSE_POSITIVE",
+      "rationale": "Lặp lại nguyên văn cấu trúc mn31:7.10 trong lời bạch của Tôn giả Kimila; 'no' là đại từ sở hữu 'của chúng con', KHÔNG phải từ phủ định."
+    }
+  ],
+  "adjudications": [
+    {
+      "finding_id": "F01",
+      "seg_id": "mn31:3.3",
+      "source": "R1-BLIND",
+      "severity": "A (CRITICAL)",
+      "category": "subject_and_honorific_error",
+      "issue": "Sai chủ ngữ ('Tôn giả' thay vì 'người giữ rừng/vườn' dāyapālo ở 3.2) và sai kính ngữ ('bạch' dù ở 3.4 người giữ rừng gọi Đức Phật là 'samaṇa').",
+      "decision": "ACCEPTED",
+      "rationale": "Sửa dứt điểm lỗi nghiêm trọng kép kế thừa sai ngữ cảnh từ tm_matches.json. Đồng bộ với F03 dùng 'người giữ rừng' và đổi 'bạch' thành 'nói với'. BẮT BUỘC giữ nguyên tm_matches.json / kho TM dùng chung, tuyệt đối không ghi đè bản sửa đặc thù ngữ cảnh này vào TM cũ vì câu Pāli 'Disvāna bhagavantaṁ etadavoca:' thường đi kèm chủ ngữ Tỷ-kheo/Tôn giả ở các kinh khác.",
+      "before": "Trông thấy vậy, Tôn giả bạch Thế Tôn:",
+      "after": "Trông thấy vậy, người giữ rừng nói với Thế Tôn:"
+    },
+    {
+      "finding_id": "F02",
+      "seg_id": "mn31:14.4",
+      "source": "R1-BLIND",
+      "severity": "B (MAJOR)",
+      "category": "syntax_antecedent_error",
+      "issue": "Mệnh đề quan hệ 'yaṁ taṁ ariyā ācikkhanti: ‘upekkhako satimā sukhavihārī’ti' bổ nghĩa cho 'tatiyaṁ jhānaṁ' (Thiền thứ ba), nhưng bản T1 đặt chữ 'mà' ngay sau 'lạc thọ' khiến quy chiếu sai chủ thể; đồng thời 'satā' dịch 'chánh niệm' còn 'satimā' dịch 'có niệm'.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn và đồng bộ cấu trúc cú pháp với bản khóa mn27:21.1 (và mn26:36.1): đặt '; chúng con chứng đạt và an trú Thiền thứ ba, điều mà các bậc Thánh tuyên bố:' ngay sau 'lạc thọ' để quy chiếu chính xác về Thiền thứ ba. Đồng bộ 'satā'/'satimā' đều dịch 'chánh niệm', giữ dấu ':' khớp nguyên bản Pāli, và tích hợp tinh chỉnh 'bất cứ bao lâu chúng con muốn' từ F05.",
+      "before": "Ở đây, bạch Thế Tôn, bao lâu tùy chúng con muốn, do ly hỷ, chúng con trú xả, chánh niệm, tỉnh giác, thân cảm nhận lạc thọ mà các bậc Thánh tuyên bố là: ‘vị ấy trú xả, có niệm, sống an lạc’, chứng đạt và an trú Thiền thứ ba.",
+      "after": "Ở đây, bạch Thế Tôn, bất cứ bao lâu chúng con muốn, do ly hỷ, chúng con trú xả, chánh niệm, tỉnh giác, và thân cảm nhận lạc thọ; chúng con chứng đạt và an trú Thiền thứ ba, điều mà các bậc Thánh tuyên bố: ‘vị ấy trú xả, chánh niệm, sống an lạc’."
+    },
+    {
+      "finding_id": "F03",
+      "seg_id": "mn31:3.2, mn31:3.4, mn31:4.1, mn31:4.2, mn31:4.3",
+      "source": "R1-BLIND",
+      "severity": "C (MINOR)",
+      "category": "lexical_consistency_and_vocative",
+      "issue": "Lệch gốc từ 'dāya' giữa 'khu rừng' (2.1, 3.1, 3.4) và 'người giữ vườn' (3.2, 4.1, 4.2, 4.3); cụm hô cách 'Này Hiền giả giữ vườn' ở 4.3 hơi gượng.",
+      "decision": "ACCEPTED",
+      "rationale": "Thống nhất trọn bộ 'dāyapālo' = 'người giữ rừng' tại 3.2, 3.3, 4.1, 4.2, 4.3 để khớp hoàn toàn với 'khu rừng' (2.1, 3.1, 3.4), đồng thời sửa hô cách 'āvuso dāyapāla' ở 4.3 thành 'Này Hiền giả, người giữ rừng' tự nhiên và đúng cú pháp.",
+      "before": "3.2/4.1/4.2: người giữ vườn | 4.3: “Này Hiền giả giữ vườn, chớ ngăn cản Thế Tôn.",
+      "after": "3.2/4.1/4.2: người giữ rừng | 4.3: “Này Hiền giả, người giữ rừng, chớ ngăn cản Thế Tôn."
+    },
+    {
+      "finding_id": "F04",
+      "seg_id": "mn31:7.4, mn31:7.5, mn31:7.6, mn31:7.16, mn31:7.17, mn31:7.18",
+      "source": "R1-BLIND",
+      "severity": "C (MINOR)",
+      "category": "idiomatic_precision",
+      "issue": "'con luôn hiện khởi thân/khẩu/ý nghiệp từ ái' biến nội động từ 'hiện khởi' thành ngoại động từ cho quá khứ phân từ 'paccupaṭṭhitaṁ'.",
+      "decision": "ACCEPTED",
+      "rationale": "Đổi sang cấu trúc trạng thái 'thân/khẩu/ý nghiệp từ ái luôn được thiết lập nơi con', bám sát ngữ pháp Pāli 'Tassa mayhaṁ ... paccupaṭṭhitaṁ' và đồng bộ với cách dịch 'được thiết lập nơi vị ấy' tại mn10:5.3..45.3. Giữ nguyên dấu ';' (7.4–7.5) và ',' (7.16–7.17) khớp 1-1 Pāli.",
+      "before": "Bạch Thế Tôn, đối với các Tôn giả này, con luôn hiện khởi thân nghiệp từ ái, cả nơi công khai lẫn chốn riêng tư; (và khẩu/ý nghiệp; lặp 7.16–7.18)",
+      "after": "Bạch Thế Tôn, đối với các Tôn giả này, thân nghiệp từ ái luôn được thiết lập nơi con, cả nơi công khai lẫn chốn riêng tư; (và khẩu/ý nghiệp; lặp 7.16–7.18)"
+    },
+    {
+      "finding_id": "F05",
+      "seg_id": "mn31:10.2..mn31:18.8",
+      "source": "R1-BLIND",
+      "severity": "C (MINOR)",
+      "category": "phrasing_and_register",
+      "issue": "'bao lâu tùy chúng con muốn' (yāvadeva ākaṅkhāma) hơi cứng cú pháp và 'một sự an trú thoải mái' (phāsuvihāro) hơi khẩu ngữ trong văn cảnh thiền chứng.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận cả hai tinh chỉnh: đổi 'bao lâu tùy chúng con muốn' → 'bất cứ bao lâu chúng con muốn' trên 7 đoạn (10.4, 11-13.4, 14.4, 15.4, 16.4, 17.4, 18.4) và đổi 'an trú thoải mái' → 'an trú an lạc' trên 16 đoạn (10.2, 10.5, 11-13.2, 11-13.5, 14.2, 14.5, 15.2, 15.5, 16.2, 16.5, 17.2, 17.7, 18.2, 18.5, 18.6, 18.8), trang nghiêm và tương thông với 'đời sống an lạc' (phāsuvihāra) ở mn21:7.5, 7.7.",
+      "before": "bao lâu tùy chúng con muốn / một sự an trú thoải mái / sự an trú thoải mái",
+      "after": "bất cứ bao lâu chúng con muốn / một sự an trú an lạc / sự an trú an lạc"
+    },
+    {
+      "finding_id": "F06",
+      "seg_id": "mn31:0.2, mn31:1.2, mn31:2.1, mn31:3.1",
+      "source": "R1-BLIND",
+      "severity": "C (MINOR)",
+      "category": "proper_noun_constitution_check",
+      "issue": "Nātika, Giñjakāvasatha ('Ngôi nhà Gạch') và Gosiṅga ('Sừng Bò' ở nhan đề, 'Gosiṅga' trong thân bài) chưa có trong proper_noun_canonical_map v1.1.0-LOCKED.",
+      "decision": "REJECTED",
+      "rationale": "Không sửa chính văn vì 'Nātika' và 'Ngôi nhà Gạch' đã khóa đồng bộ liên kinh tại dn16_b03_final.json và dn18_b01_final.json ('dn18:1.2: Một thời, Thế Tôn trú tại Nātika, ở Ngôi nhà Gạch.'), đồng thời nhan đề 'Tiểu Kinh Rừng Sừng Bò' quen thuộc theo truyền thống HT. Thích Minh Châu còn thân bài giữ nguyên dấu phụ chuẩn Mahāsaṅgīti 'Gosiṅga' và 'sālā'. Ghi nhận đề xuất bổ sung 3 mục này vào bảng proper_noun_canonical_map ở kỳ cập nhật Hiến pháp tới.",
+      "before": "Tiểu Kinh Rừng Sừng Bò / Nātika, ở Ngôi nhà Gạch / khu rừng sālā Gosiṅga",
+      "after": "Tiểu Kinh Rừng Sừng Bò / Nātika, ở Ngôi nhà Gạch / khu rừng sālā Gosiṅga"
+    },
+    {
+      "finding_id": "F07",
+      "seg_id": "mn31:3.5",
+      "source": "R1-BLIND",
+      "severity": "C (MINOR)",
+      "category": "phrasing_naturalness",
+      "issue": "Cụm 'cho tự mình' (attakāmarūpā) hơi dịch sát/thô.",
+      "decision": "ACCEPTED",
+      "rationale": "Gọt nhẹ sang 'cho chính mình' để câu văn tự nhiên, chuẩn xác.",
+      "before": "Ở đây có ba vị thiện nam tử đang trú, những vị vốn mong cầu lợi ích cho tự mình.",
+      "after": "Ở đây có ba vị thiện nam tử đang trú, những vị vốn mong cầu lợi ích cho chính mình."
+    },
+    {
+      "finding_id": "F08",
+      "seg_id": "mn31:5.7, mn31:5.8",
+      "source": "R1-BLIND",
+      "severity": "C (MINOR)",
+      "category": "nuance_precision",
+      "issue": "'yāpanīyaṁ' thêm chữ 'sức' hơi dư và 'piṇḍakena na kilamathā' (tạo cách chỉ nguyên nhân) nhấn vào mệt nhọc vì khất thực hơn là hành động đi khất thực.",
+      "decision": "ACCEPTED",
+      "rationale": "Đồng bộ cả câu hỏi (5.7) lẫn câu đáp (5.8) sát từ nguyên 'yāpanīyaṁ' và tạo cách 'piṇḍakena'.",
+      "before": "5.7: có đủ sức duy trì không, đi khất thực có khỏi mệt nhọc không? | 5.8: vẫn đủ sức duy trì; và bạch Thế Tôn, chúng con đi khất thực không bị mệt nhọc.",
+      "after": "5.7: có thể duy trì được không, có khỏi mệt nhọc vì khất thực không? | 5.8: vẫn có thể duy trì được; và bạch Thế Tôn, chúng con không bị mệt nhọc vì khất thực."
+    },
+    {
+      "finding_id": "F09",
+      "seg_id": "mn31:20.2",
+      "source": "R1-BLIND",
+      "severity": "C (MINOR)",
+      "category": "tense_nuance",
+      "issue": "'evamārocimha' (bất định quá khứ 1pl) nên dịch 'đã nói' thay vì 'từng nói' (vốn gợi mốc thời gian xa).",
+      "decision": "ACCEPTED",
+      "rationale": "Đổi 'từng nói' → 'đã nói' khớp thì aorist và ngữ cảnh đối thoại ngay sau khi Thế Tôn vừa rời đi.",
+      "before": "“Có phải chúng tôi từng nói với Tôn giả Anuruddha như thế này:",
+      "after": "“Có phải chúng tôi đã nói với Tôn giả Anuruddha như thế này:"
+    },
+    {
+      "finding_id": "F10",
+      "seg_id": "mn31:22.2..mn31:22.12",
+      "source": "R1-BLIND",
+      "severity": "C (MINOR)",
+      "category": "syntax_readability_and_particle",
+      "issue": "Ở 22.2–22.7 vị trí 'với tâm tịnh tín' dễ gây hiểu nhầm bổ nghĩa cho ba vị thiện nam tử thay vì gia đình/làng/xứ; lược sắc thái '-pi / cepi'; 'nhớ lại' (anussareyya) chưa tự nhiên ở 22.8–22.12; 'janapada' (22.7) dịch 'đất nước' hơi rộng.",
+      "decision": "MODIFIED",
+      "rationale": "Tiếp nhận đầy đủ 4 điểm biên tập: (1) đưa 'với tâm tịnh tín' về cuối vế và thêm liên từ 'mà' trước 'nhớ đến' ở 22.2–22.7 để xác định rõ chủ ngữ; (2) khôi phục sắc thái tăng tiến 'cepi' bằng 'nếu ngay cả ...' (22.2–22.7) và 'dù tất cả ...' / 'dù thế giới ...' (22.8–22.12); (3) đổi 'nhớ lại' → 'nhớ đến' tự nhiên hơn trong bối cảnh không phải hồi ức trực tiếp; (4) đổi 'đất nước' → 'xứ sở' (janapada) ở 22.7. Không thêm chữ 'biết' ngoài nguyên bản Pāli như đề xuất gốc.",
+      "before": "22.2–22.7: nếu [đơn vị] mà từ đó ... sống không gia đình, với tâm tịnh tín mà nhớ lại ... (22.7: đất nước) | 22.8–22.12: nếu tất cả ... với tâm tịnh tín mà nhớ lại ...",
+      "after": "22.2–22.7: nếu ngay cả [đơn vị] mà từ đó ... sống không gia đình, mà nhớ đến ba vị thiện nam tử này với tâm tịnh tín ... (22.7: xứ sở) | 22.8–22.12: dù tất cả ... / dù thế giới ... nhớ đến ba vị thiện nam tử này với tâm tịnh tín ..."
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "mn31:0.1–2.1",
+      "note": "Nhan đề và bối cảnh mở đầu: bác bỏ F06 để giữ 'Tiểu Kinh Rừng Sừng Bò' (quen thuộc truyền thống HT. Thích Minh Châu), 'Nātika' và 'Ngôi nhà Gạch' (khớp 100% khóa liên kinh dn16_b03_final.json và dn18_b01_final.json: 'Một thời, Thế Tôn trú tại Nātika, ở Ngôi nhà Gạch.'), đồng thời bảo toàn chính tả Mahāsaṅgīti 'Kimila', 'Gosiṅga', và 'sālā' (hiệu đính lỗi thực vật học 'cây ta-la' của bản tham chiếu cũ). Đề xuất bổ sung Nātika, Giñjakāvasatha và Gosiṅga vào proper_noun_canonical_map ở kỳ nâng cấp Hiến pháp tiếp theo."
+    },
+    {
+      "seg_id": "mn31:3.1–4.6",
+      "note": "Cuộc gặp người giữ rừng và Tôn giả Anuruddha: khắc phục lỗi CRITICAL F01 tại mn31:3.3 ('Trông thấy vậy, Tôn giả bạch Thế Tôn:' → 'Trông thấy vậy, người giữ rừng nói với Thế Tôn:') và gắn cảnh báo bắt buộc KHÔNG ghi đè bản sửa cục bộ này vào TM cũ dùng chung (tm_matches.json) vì 'Disvāna bhagavantaṁ etadavoca:' ở kinh khác có thể mang chủ ngữ Tỷ-kheo. Chấp nhận F03 thống nhất gốc từ 'dāya' ('người giữ rừng' tại 3.2, 3.3, 4.1, 4.2, 4.3; hô cách 'Này Hiền giả, người giữ rừng' phục hồi 'āvuso dāyapāla'), chấp nhận F07 ('cho chính mình'), và giải trừ 2 cảnh báo Gate 1 tại 4.4 ('của chúng tôi') và 4.6 ('của chúng ta') vì 'no' là đại từ enclitic, không phải từ phủ định."
+    },
+    {
+      "seg_id": "mn31:5.1–6.3",
+      "note": "Lời thăm hỏi ban đầu và nếp sống hòa hợp: giữ nguyên dấu '—' tại mn31:5.1 khớp 1-1 Pāli; chấp nhận F08 sửa đồng bộ 5.7–5.8 sát nghĩa 'yāpanīyaṁ' ('có thể duy trì được') và tạo cách nguyên nhân 'piṇḍakena' ('mệt nhọc vì khất thực'); bảo toàn thứ tự từ ghép 'khīrodakībhūtā' = 'hòa quyện như sữa với nước' (6.1–6.3)."
+    },
+    {
+      "seg_id": "mn31:7.1–7.23",
+      "note": "Tâm từ hòa hợp của ba vị Tôn giả: chấp nhận F04 đổi 'con luôn hiện khởi thân/khẩu/ý nghiệp từ ái' thành 'thân/khẩu/ý nghiệp từ ái luôn được thiết lập nơi con' (7.4–7.6, 7.16–7.18), bám sát phân từ quá khứ 'paccupaṭṭhitaṁ' và đồng bộ mn10:5.3..45.3, giữ nguyên dấu ';' (7.4–7.5) và ',' (7.16–7.17) theo Pāli. Giải trừ 2 cảnh báo Gate 1 tại 7.10 và 7.22 do 'no' là đại từ sở hữu ('thân của chúng con'). Bảo toàn hiệu đính 'evaṁ hoti' ('ý nghĩ này'), số ít 'mayhaṁ' và 'āvi ceva raho ca' ('cả nơi công khai lẫn chốn riêng tư')."
+    },
+    {
+      "seg_id": "mn31:8.1–9.9",
+      "note": "Đời sống không phóng dật và tinh cần cộng trụ: phân đoạn mn31:9.4 ('no ce ākaṅkhati') có từ phủ định 'no' thật và đã được chuyển ngữ chính xác ('nếu không muốn'); mn31:9.7 giữ hiệu đính quan trọng 'hatthavilaṅghakena' ('cùng ghé tay khiêng đặt lên') và 'vācaṁ bhindāma' ('mở lời phá vỡ sự im lặng'), lược bỏ câu thoại chèn thêm ngoài Pāli của bản số hóa tham chiếu."
+    },
+    {
+      "seg_id": "mn31:10.1–18.8",
+      "note": "Chuỗi 9 tầng thiền chứng (4 thiền sắc giới, 4 vô sắc xứ, Diệt thọ tưởng định) và Lậu tận: sửa lỗi MAJOR F02 tại mn31:14.4, đồng bộ cấu trúc quy chiếu 'Thiền thứ ba' với mn27:21.1 (và mn26:36.1) — '; chúng con chứng đạt và an trú Thiền thứ ba, điều mà các bậc Thánh tuyên bố: ‘vị ấy trú xả, chánh niệm, sống an lạc’.' — đồng bộ cả 'satā' lẫn 'satimā' thành 'chánh niệm'. Chấp nhận F05 chuẩn hóa 'yāvadeva ākaṅkhāma' ('bất cứ bao lâu chúng con muốn', 7 đoạn) và 'phāsuvihāra' ('an trú an lạc', 16 đoạn, tương thông mn21:7.5/7.7). Bảo toàn chuẩn chính tả 'sinh' và thuật ngữ khóa 'không tác ý' (amanasikārā)."
+    },
+    {
+      "seg_id": "mn31:19.1–20.9",
+      "note": "Khởi hành và đoạn đối thoại hậu kiểm giữa ba vị Tôn giả: giữ đúng thứ tự 4 động từ Pāli 'sandassetvā samādapetvā samuttejetvā sampahaṁsetvā' (19.1, đồng bộ mn27); chấp nhận F09 sửa 'từng nói' → 'đã nói' (20.2) sát thì bất định quá khứ 'evamārocimha' trong câu hỏi tu từ 'kiṁ nu kho ...?' và bảo toàn nghĩa 'cetasā ceto paricca' ('dùng tâm thấu biết tâm', 20.5)."
+    },
+    {
+      "seg_id": "mn31:21.1–22.16",
+      "note": "Lời tán thán của dạ-xoa Dīgha Parajana và chư Thiên: giữ dấu '—' khớp Pāli tại 21.3, 21.7, 21.17; khóa chuẩn 'Như Lai', 'bậc A-la-hán, bậc Chánh Đẳng Giác' và đủ 6 cõi dục giới + 'chư Thiên Phạm chúng' / 'cõi Phạm thiên'; phục hồi đủ 3 đơn vị thời gian tại 21.19 ('sát-na ấy, khoảnh khắc ấy, giây phút ấy'). Điều chỉnh F10 trên 22.2–22.12 (khử mơ hồ chủ ngữ, sắc thái tăng tiến 'cepi', 'nhớ đến', 'xứ sở' cho 'janapada'), giữ đầy đủ 'lợi ích, phước lạc và an vui' (atthāya hitāya sukhāya, 22.13) và câu kết 'là bài kinh thứ nhất' (paṭhamaṁ, 22.16)."
+    },
+    {
+      "seg_id": "Hậu kiểm hình thức 147 đoạn & Code Gate 2",
+      "note": "Đối chiếu toàn vẹn 147/147 khóa khớp tuyệt đối pali_root.json (SHA-256: 1b0d1704e954a090bd80a528c7e5e350450a14caae029e1fe53b6cb6b0495246): ngoặc kép cong '36/36' (dq_diff=0), ngoặc đơn cong '12/12' (sq_diff=0) khớp từng phân đoạn 1-1 với Pāli; 4 dấu '—' (khớp 4 vị trí thân bài ngoài 'Evaṁ me sutaṁ:' theo Hiến pháp); 11 dấu '…'; 0 ngoặc thẳng, 0 ngoặc tròn, 0 en-dash, 0 ETH 'Ð', 0 sanh/nhứt/Tỳ-kheo/Tì-kheo, 0 từ nối AI, 0 khoảng trắng thừa. 49 phân đoạn chỉnh sửa (8 A, 1 M, 1 R). Code Gate 2: PASS (hard_errors=0, warnings=4 đều là FALSE_POSITIVE đại từ 'no')."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "mn31:3.2, mn31:3.3, mn31:4.1–4.3",
+      "minh_chau": "3.3 TM kế thừa: 'Trông thấy vậy, Tôn giả bạch Thế Tôn:' | 3.2/4.1–4.3: người giữ vườn / Hiền giả giữ vườn",
+      "new_vi": "3.3: 'Trông thấy vậy, người giữ rừng nói với Thế Tôn:' | 3.2/4.1–4.2: người giữ rừng | 4.3: 'Này Hiền giả, người giữ rừng'",
+      "reason": "T2 chấp nhận F01 (A/CRITICAL) và F03 (C/MINOR): sửa dứt điểm lỗi chủ ngữ/kính ngữ tại 3.3 (cảnh báo KHÔNG ghi đè vào TM cũ dùng chung) và thống nhất gốc từ 'dāya' = rừng."
+    },
+    {
+      "seg_id": "mn31:3.5",
+      "minh_chau": "rất ái luyến tự ngã (SC 4) / mong cầu lợi ích cho tự mình (T1)",
+      "new_vi": "Ở đây có ba vị thiện nam tử đang trú, những vị vốn mong cầu lợi ích cho chính mình.",
+      "reason": "T2 chấp nhận F07 (C/MINOR): làm mượt diễn đạt 'attakāmarūpā'."
+    },
+    {
+      "seg_id": "mn31:5.7, mn31:5.8",
+      "minh_chau": "có đủ sức duy trì không, đi khất thực có khỏi mệt nhọc không? (T1)",
+      "new_vi": "có thể duy trì được không, có khỏi mệt nhọc vì khất thực không? (và đồng bộ 5.8)",
+      "reason": "T2 chấp nhận F08 (C/MINOR): bám sát 'yāpanīyaṁ' và tạo cách nguyên nhân 'piṇḍakena'."
+    },
+    {
+      "seg_id": "mn31:7.4–7.6, mn31:7.16–7.18",
+      "minh_chau": "con luôn hiện khởi thân/khẩu/ý nghiệp từ ái (T1)",
+      "new_vi": "thân/khẩu/ý nghiệp từ ái luôn được thiết lập nơi con",
+      "reason": "T2 chấp nhận F04 (C/MINOR): bám sát quá khứ phân từ 'paccupaṭṭhitaṁ', đồng bộ mn10:5.3..45.3."
+    },
+    {
+      "seg_id": "mn31:10.2–18.8 (23 phân đoạn)",
+      "minh_chau": "bao lâu tùy chúng con muốn / một sự an trú thoải mái (T1)",
+      "new_vi": "bất cứ bao lâu chúng con muốn / một sự an trú an lạc",
+      "reason": "T2 chấp nhận F05 (C/MINOR): tự nhiên và trang nghiêm hơn, tương thông 'đời sống an lạc' (mn21:7.5, 7.7)."
+    },
+    {
+      "seg_id": "mn31:14.4",
+      "minh_chau": "thân cảm nhận lạc thọ mà các bậc Thánh tuyên bố là: ‘vị ấy trú xả, có niệm, sống an lạc’, chứng đạt và an trú Thiền thứ ba (T1)",
+      "new_vi": "và thân cảm nhận lạc thọ; chúng con chứng đạt và an trú Thiền thứ ba, điều mà các bậc Thánh tuyên bố: ‘vị ấy trú xả, chánh niệm, sống an lạc’.",
+      "reason": "T2 chấp nhận F02 (B/MAJOR): sửa quy chiếu mệnh đề quan hệ về đúng 'Thiền thứ ba' đồng bộ mn27:21.1, thống nhất 'satā'/'satimā' = 'chánh niệm'."
+    },
+    {
+      "seg_id": "mn31:20.2",
+      "minh_chau": "Có phải chúng tôi từng nói với Tôn giả Anuruddha như thế này: (T1)",
+      "new_vi": "“Có phải chúng tôi đã nói với Tôn giả Anuruddha như thế này:",
+      "reason": "T2 chấp nhận F09 (C/MINOR): sát thì bất định quá khứ (aorist) 'evamārocimha'."
+    },
+    {
+      "seg_id": "mn31:22.2–22.12",
+      "minh_chau": "nếu [đơn vị] ... với tâm tịnh tín mà nhớ lại ... / đất nước (T1)",
+      "new_vi": "nếu ngay cả [đơn vị] ... mà nhớ đến ba vị thiện nam tử này với tâm tịnh tín / xứ sở / dù tất cả ... dù thế giới ...",
+      "reason": "T2 điều chỉnh F10 (C/MINOR): khử mơ hồ chủ ngữ, phục hồi sắc thái 'cepi', đổi 'nhớ lại' → 'nhớ đến' và 'đất nước' → 'xứ sở' (janapada)."
+    },
+    {
+      "seg_id": "mn31:0.2, mn31:1.2, mn31:2.1, mn31:3.1",
+      "minh_chau": "Tiểu Kinh Rừng Sừng Bò / Nātika, ở Ngôi nhà Gạch",
+      "new_vi": "giữ nguyên (khớp dn16_b03_final.json và dn18_b01_final.json)",
+      "reason": "T2 bác bỏ F06 (C/MINOR): bảo toàn nhất quán liên kinh; đề xuất bổ sung Nātika, Giñjakāvasatha và Gosiṅga vào proper_noun_canonical_map."
+    }
+  ]
+}

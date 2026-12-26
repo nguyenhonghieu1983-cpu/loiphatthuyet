@@ -1,0 +1,870 @@
+{
+  "batch_id": "mn128_b01",
+  "phase": "phase3_13",
+  "sha256_final": "61f3feb9838da4cc08ae4d0beb55ede8dc8021177d96b267408db5165773549f",
+  "final_sha256": "61f3feb9838da4cc08ae4d0beb55ede8dc8021177d96b267408db5165773549f",
+  "gate1_warnings_reviewed": [
+    "mn128:6.17",
+    "mn128:9.4",
+    "mn128:10.2",
+    "mn128:12.10",
+    "mn128:12.22"
+  ],
+  "gate1_warning_resolutions": [
+    {
+      "check": "NEGATION_REVIEW",
+      "seg_id": "mn128:6.17",
+      "resolution": "NEGATION_PLACED_ON_PAIRED_LINE",
+      "pali_excerpt": "Na hi verena verāni,",
+      "vi_final": "Hận thù bởi hận thù, / Đời này chẳng hề nguôi;",
+      "rationale": "Cảnh báo mềm do phủ định ‘Na hi’ (chẳng bao giờ / chẳng hề) nằm ở dòng kệ lẻ mn128:6.17 (‘Na hi verena verāni,’) trong khi tiếng Việt đặt phủ định ‘chẳng hề’ (ứng với ‘na hi ... kudācanaṁ’) trên câu đối mn128:6.18 (‘Đời này chẳng hề nguôi;’). Đúng 100% ngữ nghĩa phủ định và đồng bộ nguyên văn với bản đã khóa dhp5:1–2 (dhp_b01); không cần thêm chữ phủ định thừa vào 6.17."
+    },
+    {
+      "check": "NEGATION_REVIEW",
+      "seg_id": "mn128:9.4",
+      "resolution": "FALSE_POSITIVE_ENCLITIC_PRONOUN",
+      "pali_excerpt": "Satthā no bhagavā anuppatto”ti.",
+      "vi_final": "Thế Tôn, bậc Đạo sư của chúng tôi đã đến.”",
+      "rationale": "Dương tính giả do regex phủ định bắt nhầm đại từ hậu tố (enclitic) ‘no’ (= cách 4/cách 6 số nhiều của ‘mayaṁ’: ‘của chúng tôi’) trong cụm ‘Satthā no bhagavā’ (‘Thế Tôn, bậc Đạo sư của chúng tôi’), không phải phó từ phủ định ‘no’ (‘không’). Đối chiếu Sujato (‘Our Teacher, the Blessed One, has arrived.’) xác nhận câu khẳng định; giữ nguyên bản dịch."
+    },
+    {
+      "check": "NEGATION_REVIEW",
+      "seg_id": "mn128:10.2",
+      "resolution": "FALSE_POSITIVE_ENCLITIC_PRONOUN",
+      "pali_excerpt": "“abhikkamathāyasmanto, abhikkamathāyasmanto, satthā no bhagavā anuppatto”ti.",
+      "vi_final": "“Xin chư Tôn giả hãy bước ra, xin chư Tôn giả hãy bước ra! Thế Tôn, bậc Đạo sư của chúng ta đã đến.”",
+      "rationale": "Dương tính giả do regex bắt nhầm đại từ enclitic ‘no’ (= ‘của chúng ta’, ngôi 1 số nhiều bao gồm người nghe) trong ‘satthā no bhagavā anuppatto’ti’ (‘Thế Tôn, bậc Đạo sư của chúng ta đã đến’). Đối chiếu Sujato (‘Our Teacher, the Blessed One, has arrived!’) xác nhận mệnh đề khẳng định; giữ nguyên bản dịch."
+    },
+    {
+      "check": "NEGATION_REVIEW",
+      "seg_id": "mn128:12.10",
+      "resolution": "FALSE_POSITIVE_ENCLITIC_PRONOUN",
+      "pali_excerpt": "Nānā hi kho no, bhante, kāyā, ekañca pana maññe cittan”ti.",
+      "vi_final": "Bạch Thế Tôn, tuy thân chúng con khác nhau, nhưng con nghĩ tâm chúng con chỉ là một.”",
+      "rationale": "Dương tính giả do regex bắt nhầm đại từ enclitic ‘no’ (= ‘của chúng con’, cách 6 số nhiều của ‘mayaṁ’) trong ‘Nānā hi kho no, bhante, kāyā’ (‘tuy thân chúng con khác nhau’), hoàn toàn không mang nghĩa phủ định. Đối chiếu Sujato (‘Though we’re different in body, sir...’) xác nhận câu khẳng định; giữ nguyên bản dịch."
+    },
+    {
+      "check": "NEGATION_REVIEW",
+      "seg_id": "mn128:12.22",
+      "resolution": "FALSE_POSITIVE_ENCLITIC_PRONOUN",
+      "pali_excerpt": "Nānā hi kho no, bhante, kāyā, ekañca pana maññe cittanti.",
+      "vi_final": "Bạch Thế Tôn, tuy thân chúng con khác nhau, nhưng con nghĩ tâm chúng con chỉ là một.",
+      "rationale": "Dương tính giả lặp lại từ mn128:12.10 (lời bạch của Tôn giả Kimila): ‘no’ là đại từ enclitic sở hữu (‘của chúng con’) trong ‘Nānā hi kho no, bhante, kāyā’, không phải từ phủ định. Đối chiếu ngữ cảnh khẳng định (không đóng ngoặc kép cuối 12.22 vì lời thoại tiếp nối sang 12.23); giữ nguyên bản dịch."
+    }
+  ],
+  "gate1_warnings_resolved": [
+    "mn128:6.17",
+    "mn128:9.4",
+    "mn128:10.2",
+    "mn128:12.10",
+    "mn128:12.22"
+  ],
+  "summary": {
+    "total_findings": 36,
+    "high_findings": 0,
+    "medium_findings": 7,
+    "low_findings": 29,
+    "accepted": 27,
+    "modified": 6,
+    "rejected": 3,
+    "gate1_warnings_reviewed": 5,
+    "gate1_warnings_resolved": 5,
+    "philological_notes_count": 10,
+    "segments_total": 146,
+    "segments_modified": 34,
+    "final_sha256": "61f3feb9838da4cc08ae4d0beb55ede8dc8021177d96b267408db5165773549f",
+    "final_sha256_short12": "61f3feb9838d",
+    "modified_segment_ids": [
+      "mn128:2.1",
+      "mn128:3.2",
+      "mn128:3.3",
+      "mn128:4.4",
+      "mn128:4.6",
+      "mn128:4.7",
+      "mn128:4.11",
+      "mn128:4.13",
+      "mn128:4.14",
+      "mn128:4.18",
+      "mn128:4.20",
+      "mn128:4.21",
+      "mn128:6.1",
+      "mn128:6.6",
+      "mn128:6.7",
+      "mn128:6.12",
+      "mn128:6.15",
+      "mn128:6.16",
+      "mn128:6.31",
+      "mn128:6.32",
+      "mn128:6.35",
+      "mn128:6.39",
+      "mn128:7.9",
+      "mn128:8.2",
+      "mn128:9.3",
+      "mn128:10.9",
+      "mn128:12.8",
+      "mn128:12.20",
+      "mn128:14.3",
+      "mn128:14.4",
+      "mn128:14.7",
+      "mn128:14.8",
+      "mn128:15.2",
+      "mn128:15.5"
+    ],
+    "quote_balance": {
+      "double_curly": "26/26",
+      "single_curly": "6/6",
+      "parens": "1/1",
+      "dq_diff": 0,
+      "dq_min_depth": 0,
+      "dq_max_depth": 1,
+      "dq_end_depth": 0,
+      "sq_diff": 0,
+      "sq_min_depth": 0,
+      "sq_max_depth": 1,
+      "sq_end_depth": 0,
+      "paren_diff": 0,
+      "paren_min_depth": 0,
+      "paren_max_depth": 1,
+      "paren_end_depth": 0,
+      "straight_quotes": 0,
+      "guillemets": 0,
+      "nesting_errors": 0,
+      "em_dash_vi": 0,
+      "em_dash_pali": 3,
+      "ascii_ellipsis": 0,
+      "u00d0": 0,
+      "non_nfc": 0,
+      "hidden_chars": 0,
+      "double_spaces": 0,
+      "bad_dialect": 0,
+      "html": 0,
+      "utm_source": 0,
+      "square_brackets": 0,
+      "ai_cliche": 0
+    }
+  },
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "finding_id": "R1-01",
+      "seg_id": "mn128:2.1",
+      "affected_segs": [
+        "mn128:2.1",
+        "mn128:3.2"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "style_metaphor",
+      "pali_evidence": "mukhasattīhi",
+      "issue": "Cụm 'mukhasattīhi' (binh khí/gươm giáo nơi miệng) dịch thành 'những binh khí miệng lưỡi' hơi gượng về sắc thái tiếng Việt hiện đại.",
+      "decision": "MODIFIED",
+      "rationale": "Tiếp thu nhận xét cụm ‘những binh khí miệng lưỡi’ hơi gượng, nhưng điều chỉnh thành ‘những binh khí nơi miệng’ thay vì diễn giải dài ‘những lời nói sắc nhọn như binh khí’; vừa bám sát hợp từ ‘mukha-sattīhi’ vừa đồng bộ tiền lệ dn29:1.4 (‘những binh khí nơi cửa miệng’), đồng thời thống nhất ‘tại Kosambī’ với mn128:1.2 và mn128:3.2.",
+      "before": "ở Kosambī ... những binh khí miệng lưỡi",
+      "after": "tại Kosambī ... những binh khí nơi miệng"
+    },
+    {
+      "id": "R1-02",
+      "finding_id": "R1-02",
+      "seg_id": "mn128:3.2",
+      "affected_segs": [
+        "mn128:3.2"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "internal_consistency",
+      "pali_evidence": "kosambiyaṁ bhikkhū ... mukhasattīhi",
+      "issue": "Dùng giới từ 'tại Kosambī' lệch nhẹ so với 'ở Kosambī' ở đoạn dẫn nhập mn128:2.1 cùng câu Pāli gốc 'kosambiyaṁ bhikkhū...'; đồng thời lặp cụm 'binh khí miệng lưỡi'.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận thống nhất ‘tại Kosambī’ ở cả mn128:2.1 và mn128:3.2 (tránh lặp từ ‘ở đây ... ở’ tại 3.2 và khớp mn128:1.2 ‘trú tại Kosambī’), đồng bộ ‘những binh khí nơi miệng’.",
+      "before": "tại Kosambī ... những binh khí miệng lưỡi",
+      "after": "tại Kosambī ... những binh khí nơi miệng"
+    },
+    {
+      "id": "R1-03",
+      "finding_id": "R1-03",
+      "seg_id": "mn128:3.3",
+      "affected_segs": [
+        "mn128:3.3"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "terminology_nuance",
+      "pali_evidence": "anukampaṁ upādāyā",
+      "issue": "'anukampaṁ upādāya' dịch 'vì lòng bi mẫn' dễ chồng nhẹ với 'karuṇā' (lòng bi / bi mẫn).",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đổi ‘vì lòng bi mẫn’ sang ‘vì lòng lân mẫn’ để phân biệt rạch ròi ‘anukampā’ với ‘karuṇā’ (bi / bi mẫn) và đồng bộ tiền lệ kho mn103:2.11, mn103:2.14.",
+      "before": "vì lòng bi mẫn",
+      "after": "vì lòng lân mẫn"
+    },
+    {
+      "id": "R1-04",
+      "finding_id": "R1-04",
+      "seg_id": "mn128:4.4",
+      "affected_segs": [
+        "mn128:4.4",
+        "mn128:4.11",
+        "mn128:4.18"
+      ],
+      "source": "R1",
+      "severity": "MEDIUM",
+      "category": "semantic_nuance",
+      "pali_evidence": "āgametu, bhante",
+      "issue": "'āgametu, bhante.' (thể mệnh lệnh ngôi 3 từ 'āgameti': chờ đã, khoan đã, chớ vội) dịch 'Xin hãy dừng lại, bạch Thế Tôn.' dễ hiểu thành bảo Thế Tôn ngừng bước/dừng việc đang làm (giống 'tiṭṭhatu' / 'viramatu') thay vì sắc thái gạt ra, xin khoan can dự.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận sửa lỗi sắc thái M: ‘āgametu’ (thể mệnh lệnh ngôi 3 từ ‘āgameti’: chờ đã, khoan đã) khác với ‘tiṭṭhatu/viramatu’ (dừng lại); đổi sang ‘Xin hãy khoan đã, bạch Thế Tôn.’ sát thái độ gạt ra, xin khoan can dự của vị Tỷ-kheo bất hòa (đồng bộ 4.11, 4.18).",
+      "before": "Xin hãy dừng lại, bạch Thế Tôn.",
+      "after": "Xin hãy khoan đã, bạch Thế Tôn."
+    },
+    {
+      "id": "R1-05",
+      "finding_id": "R1-05",
+      "seg_id": "mn128:4.6",
+      "affected_segs": [
+        "mn128:4.6",
+        "mn128:4.13",
+        "mn128:4.20"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "style_repetition",
+      "pali_evidence": "diṭṭhadhammasukhavihāraṁ anuyutto viharatu",
+      "issue": "Cụm 'trú trong lạc trú ngay trong hiện tại' hơi lặp từ 'trú' và 'trong'.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận khử lặp ‘trú ... trú’ và ‘trong ... trong’, sửa thành ‘chuyên tâm sống trong hiện tại lạc trú;’ giữ chuẩn pháp danh kinh điển và đúng nghĩa ‘viharatu’ (đồng bộ 4.13, 4.20).",
+      "before": "chuyên tâm trú trong lạc trú ngay trong hiện tại;",
+      "after": "chuyên tâm sống trong hiện tại lạc trú;"
+    },
+    {
+      "id": "R1-06",
+      "finding_id": "R1-06",
+      "seg_id": "mn128:4.7",
+      "affected_segs": [
+        "mn128:4.7",
+        "mn128:4.14",
+        "mn128:4.21"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "lexical_nuance",
+      "pali_evidence": "paññāyissāmā",
+      "issue": "'paññāyissāmā' (tương lai bị động 'sẽ được biết/nhận rõ') dịch 'sẽ được biết đến qua...' trong tiếng Việt hiện đại hơi gợi nghĩa 'nổi danh/được khen biết', lệch nhẹ sắc thái cộc lốc/tự chịu trách nhiệm của người nói.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đổi sang ‘sẽ được nhận biết qua’ để bảo toàn thể bị động tương lai của ‘paññāyissāma’ (tương đồng Sujato ‘will be known for’) mà bỏ sắc thái khen ngợi/nổi danh của ‘được biết đến’ (đồng bộ 4.14, 4.21); không dùng ‘tự rõ’ vì làm mất thể bị động.",
+      "before": "chúng con sẽ được biết đến qua",
+      "after": "chúng con sẽ được nhận biết qua"
+    },
+    {
+      "id": "R1-07",
+      "finding_id": "R1-07",
+      "seg_id": "mn128:4.11",
+      "affected_segs": [
+        "mn128:4.11"
+      ],
+      "source": "R1",
+      "severity": "MEDIUM",
+      "category": "semantic_nuance",
+      "pali_evidence": "āgametu, bhante",
+      "issue": "Lặp lại lỗi sắc thái từ mn128:4.4: 'āgametu, bhante.' dịch 'Xin hãy dừng lại' thay vì nghĩa gốc 'khoan đã / chờ đã'.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đồng bộ với mn128:4.4 (R1-04) ở lần lặp thứ hai: sửa ‘Xin hãy dừng lại’ thành ‘Xin hãy khoan đã, bạch Thế Tôn.’ đúng nghĩa động từ ‘āgameti’.",
+      "before": "Xin hãy dừng lại, bạch Thế Tôn.",
+      "after": "Xin hãy khoan đã, bạch Thế Tôn."
+    },
+    {
+      "id": "R1-08",
+      "finding_id": "R1-08",
+      "seg_id": "mn128:4.13",
+      "affected_segs": [
+        "mn128:4.13"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "style_repetition",
+      "pali_evidence": "diṭṭhadhammasukhavihāraṁ anuyutto viharatu",
+      "issue": "Lặp cụm 'trú trong lạc trú ngay trong hiện tại' như mn128:4.6.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đồng bộ với mn128:4.6 (R1-05) ở lần lặp thứ hai.",
+      "before": "chuyên tâm trú trong lạc trú ngay trong hiện tại;",
+      "after": "chuyên tâm sống trong hiện tại lạc trú;"
+    },
+    {
+      "id": "R1-09",
+      "finding_id": "R1-09",
+      "seg_id": "mn128:4.14",
+      "affected_segs": [
+        "mn128:4.14"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "lexical_nuance",
+      "pali_evidence": "paññāyissāmā",
+      "issue": "Lặp sắc thái 'sẽ được biết đến qua...' ('paññāyissāmā') như mn128:4.7.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đồng bộ với mn128:4.7 (R1-06) ở lần lặp thứ hai.",
+      "before": "chúng con sẽ được biết đến qua",
+      "after": "chúng con sẽ được nhận biết qua"
+    },
+    {
+      "id": "R1-10",
+      "finding_id": "R1-10",
+      "seg_id": "mn128:4.18",
+      "affected_segs": [
+        "mn128:4.18"
+      ],
+      "source": "R1",
+      "severity": "MEDIUM",
+      "category": "semantic_nuance",
+      "pali_evidence": "āgametu, bhante",
+      "issue": "Lặp lại lỗi sắc thái từ mn128:4.4: 'āgametu, bhante.' dịch 'Xin hãy dừng lại' thay vì nghĩa gốc 'khoan đã / chờ đã'.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đồng bộ với mn128:4.4 (R1-04) ở lần lặp thứ ba: sửa ‘Xin hãy dừng lại’ thành ‘Xin hãy khoan đã, bạch Thế Tôn.’.",
+      "before": "Xin hãy dừng lại, bạch Thế Tôn.",
+      "after": "Xin hãy khoan đã, bạch Thế Tôn."
+    },
+    {
+      "id": "R1-11",
+      "finding_id": "R1-11",
+      "seg_id": "mn128:4.20",
+      "affected_segs": [
+        "mn128:4.20"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "style_repetition",
+      "pali_evidence": "diṭṭhadhammasukhavihāraṁ anuyutto viharatu",
+      "issue": "Lặp cụm 'trú trong lạc trú ngay trong hiện tại' như mn128:4.6.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đồng bộ với mn128:4.6 (R1-05) ở lần lặp thứ ba.",
+      "before": "chuyên tâm trú trong lạc trú ngay trong hiện tại;",
+      "after": "chuyên tâm sống trong hiện tại lạc trú;"
+    },
+    {
+      "id": "R1-12",
+      "finding_id": "R1-12",
+      "seg_id": "mn128:4.21",
+      "affected_segs": [
+        "mn128:4.21"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "lexical_nuance",
+      "pali_evidence": "paññāyissāmā",
+      "issue": "Lặp sắc thái 'sẽ được biết đến qua...' ('paññāyissāmā') như mn128:4.7.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đồng bộ với mn128:4.7 (R1-06) ở lần lặp thứ ba.",
+      "before": "chúng con sẽ được biết đến qua",
+      "after": "chúng con sẽ được nhận biết qua"
+    },
+    {
+      "id": "R1-13",
+      "finding_id": "R1-13",
+      "seg_id": "mn128:6.1",
+      "affected_segs": [
+        "mn128:6.1"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "verse_syntax",
+      "pali_evidence": "Puthusaddo samajano",
+      "issue": "'Puthusaddo samajano' là chủ cách ('đám đông lắm tiếng ồn ào'), bản dịch chuyển thành trạng ngữ nơi chốn 'Giữa đám đông...'.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận giữ đúng chủ cách ‘Đám đông lắm tiếng ồn ào,’ (không chuyển thành trạng ngữ nơi chốn ‘Giữa đám đông...’), câu vẫn mạch lạc khi nối với mn128:6.2.",
+      "before": "“Giữa đám đông lắm tiếng ồn ào,",
+      "after": "“Đám đông lắm tiếng ồn ào,"
+    },
+    {
+      "id": "R1-14",
+      "finding_id": "R1-14",
+      "seg_id": "mn128:6.6",
+      "affected_segs": [
+        "mn128:6.6"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "verse_omission",
+      "pali_evidence": "vācāgocarabhāṇino",
+      "issue": "'vācāgocarabhāṇino' (những kẻ nói năng lấy lời nói làm nơi dong ruổi) dịch 'Lấy lời nói làm nơi dong ruổi;' gộp nhẹ thành tố '-bhāṇino' (nói năng).",
+      "decision": "MODIFIED",
+      "rationale": "Tiếp thu bổ sung thành tố ‘-bhāṇino’ (nói năng), sửa thành ‘Nói năng lấy lời làm nơi dong ruổi;’ — bỏ chữ ‘Chỉ’ thêm ngoài Pāli và giữ hình ảnh ‘dong ruổi’ sát nghĩa ‘gocara’ (bãi ăn/vùng lui tới) hơn ‘rong chơi’.",
+      "before": "Lấy lời nói làm nơi dong ruổi;",
+      "after": "Nói năng lấy lời làm nơi dong ruổi;"
+    },
+    {
+      "id": "R1-15",
+      "finding_id": "R1-15",
+      "seg_id": "mn128:6.7",
+      "affected_segs": [
+        "mn128:6.7"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "verse_addition",
+      "pali_evidence": "Yāvicchanti mukhāyāmaṁ",
+      "issue": "'Yāvicchanti mukhāyāmaṁ' (mở/kéo dài miệng bao nhiêu tùy ý) dịch 'Mở rộng miệng mặc tình tuôn lời,' có thêm cụm 'tuôn lời' cho nhịp kệ.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận bỏ cụm thêm ‘tuôn lời’, sửa thành ‘Mở rộng miệng bao nhiêu tùy thích,’ bám sát ‘yāva icchanti’ (bao nhiêu tùy thích) và ‘mukhāyāmaṁ’ (độ mở/kéo dài miệng).",
+      "before": "Mở rộng miệng mặc tình tuôn lời,",
+      "after": "Mở rộng miệng bao nhiêu tùy thích,"
+    },
+    {
+      "id": "R1-16",
+      "finding_id": "R1-16",
+      "seg_id": "mn128:6.12",
+      "affected_segs": [
+        "mn128:6.12",
+        "mn128:6.16"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "verse_faithfulness",
+      "pali_evidence": "veraṁ tesaṁ na sammati",
+      "issue": "'veraṁ tesaṁ na sammati.' (hận thù của họ không nguôi) thêm trợ động từ 'thể' ('chẳng thể nguôi') và để ngầm đại từ 'tesaṁ' ('của họ').",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận bỏ trợ động từ thêm ‘thể’ và phục hồi đại từ ‘tesaṁ’ (‘họ’): ‘Hận thù họ chẳng nguôi.’; đồng thời chỉnh đối xứng mn128:6.16 (‘veraṁ tesūpasammati’) thành ‘Hận thù họ lắng yên.’ để bảo toàn ‘tesaṁ’ và thể nội động từ ‘upasammati’.",
+      "before": "Hận thù chẳng thể nguôi. / Hận thù được lắng yên.",
+      "after": "Hận thù họ chẳng nguôi. / Hận thù họ lắng yên."
+    },
+    {
+      "id": "R1-17",
+      "finding_id": "R1-17",
+      "seg_id": "mn128:6.15",
+      "affected_segs": [
+        "mn128:6.15"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "verse_parallelism",
+      "pali_evidence": "Ye ca taṁ nupanayhanti",
+      "issue": "Dùng 'ôm ý ấy' lệch nhẹ với câu đối xứng mn128:6.11 ('ôm giữ ý ấy') dù cùng động từ 'upanayhanti' / 'nupanayhanti'.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đồng bộ song đối ‘Ai không ôm giữ ý ấy,’ với mn128:6.11 (‘Ai ôm giữ ý ấy,’) vì cùng gốc động từ ‘upanayhati’.",
+      "before": "Ai không ôm ý ấy,",
+      "after": "Ai không ôm giữ ý ấy,"
+    },
+    {
+      "id": "R1-18",
+      "finding_id": "R1-18",
+      "seg_id": "mn128:6.20",
+      "affected_segs": [
+        "mn128:6.20"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "lexical_nuance",
+      "pali_evidence": "esa dhammo sanantano",
+      "issue": "'sanantano' (vĩnh cửu, cổ xưa, thường hằng từ muôn thuở) dịch 'pháp ngàn xưa' hơi nghiêng về quá khứ.",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ sửa đổi để bảo lưu 100% tính thống nhất với bản đã khóa dhp5:4 (dhp_b01: ‘Đó là pháp ngàn xưa.’) và truyền thống Pháp Cú Việt ngữ; ‘ngàn xưa’ vừa đúng nghĩa cổ sơ (‘sanantana’) vừa hàm chứa tính trường tồn bất biến.",
+      "before": "Đó là pháp ngàn xưa.",
+      "after": "Đó là pháp ngàn xưa."
+    },
+    {
+      "id": "R1-19",
+      "finding_id": "R1-19",
+      "seg_id": "mn128:6.31",
+      "affected_segs": [
+        "mn128:6.31",
+        "mn128:6.35"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "verse_syntax",
+      "pali_evidence": "Saddhiṁ caraṁ sādhuvihāri dhīraṁ",
+      "issue": "Câu 'Đồng hành, khéo an trú, bậc hiền trí,' đặt danh ngữ 'bậc hiền trí' sau hai tính từ nối tiếp nghe hơi gượng ('dhīraṁ' ở đây là tính từ bổ nghĩa cho 'sahāyaṁ').",
+      "decision": "MODIFIED",
+      "rationale": "Tiếp thu nhận xét cú pháp ‘bậc hiền trí’ gượng sau chuỗi tính từ, nhưng không dùng đề xuất ‘lại hiền trí’; điều chỉnh đồng bộ trực tiếp với bản đã khóa dhp328:2 (dhp_b08): ‘Sánh bước cùng, sống thiện lành, kiên định,’ — mượt cú pháp và phân biệt rạch ròi ‘dhīraṁ’ (kiên định) với ‘nipakaṁ’ (sáng suốt) ở câu trước.",
+      "before": "Đồng hành, khéo an trú, bậc hiền trí,",
+      "after": "Sánh bước cùng, sống thiện lành, kiên định,"
+    },
+    {
+      "id": "R1-20",
+      "finding_id": "R1-20",
+      "seg_id": "mn128:6.32",
+      "affected_segs": [
+        "mn128:6.32"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "style",
+      "pali_evidence": "Abhibhuyya sabbāni parissayāni",
+      "issue": "Cụm 'tất cả mọi hiểm nguy' hơi lặp nghĩa giữa 'tất cả' và 'mọi'.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận gọt lặp nghĩa ‘tất cả mọi’ thành ‘tất cả’ (‘Hãy vượt thắng tất cả hiểm nguy,’), bám sát ‘sabbāni’.",
+      "before": "Hãy vượt thắng tất cả mọi hiểm nguy,",
+      "after": "Hãy vượt thắng tất cả hiểm nguy,"
+    },
+    {
+      "id": "R1-21",
+      "finding_id": "R1-21",
+      "seg_id": "mn128:6.35",
+      "affected_segs": [
+        "mn128:6.35"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "verse_syntax",
+      "pali_evidence": "Saddhiṁ caraṁ sādhuvihāri dhīraṁ",
+      "issue": "Lặp cú pháp hơi gượng 'Đồng hành, khéo an trú, bậc hiền trí,' như mn128:6.31.",
+      "decision": "MODIFIED",
+      "rationale": "Đồng bộ chỉnh sửa với mn128:6.31 (R1-19) và bản đã khóa dhp329:2 (dhp_b08): ‘Sánh bước cùng, sống thiện lành, kiên định,’.",
+      "before": "Đồng hành, khéo an trú, bậc hiền trí,",
+      "after": "Sánh bước cùng, sống thiện lành, kiên định,"
+    },
+    {
+      "id": "R1-22",
+      "finding_id": "R1-22",
+      "seg_id": "mn128:6.37",
+      "affected_segs": [
+        "mn128:6.37"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "verse_addition",
+      "pali_evidence": "mātaṅgaraññeva nāgo",
+      "issue": "'mātaṅgaraññeva nāgo' ('araññe' = trong rừng) dịch 'như voi chúa trong rừng vắng' có thêm tính từ 'vắng' để hợp nhịp điệu.",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ bỏ từ ‘vắng’ để đồng bộ tuyệt đối với bản đã khóa dhp329:4 và dhp330:4 (dhp_b08: ‘như voi chúa trong rừng vắng’); ‘vắng’ là sắc thái thi ca nhẹ hài hòa với ‘eko’ (độc hành) và giữ nhịp kệ cân đối mà không làm lệch nghĩa gốc ‘araññe’.",
+      "before": "Hãy độc hành như voi chúa trong rừng vắng.",
+      "after": "Hãy độc hành như voi chúa trong rừng vắng."
+    },
+    {
+      "id": "R1-23",
+      "finding_id": "R1-23",
+      "seg_id": "mn128:6.39",
+      "affected_segs": [
+        "mn128:6.39"
+      ],
+      "source": "R1",
+      "severity": "MEDIUM",
+      "category": "semantic_nuance",
+      "pali_evidence": "Natthi bāle sahāyatā",
+      "issue": "'Natthi bāle sahāyatā;' mang nghĩa tồn tại ('nơi/với kẻ ngu không có tình bạn/sự đồng hành chân chính'), bản dịch 'Chẳng thể kết bạn với kẻ ngu;' dịch lệch nhẹ sang sắc thái năng lực/cấm đoán ('chẳng thể').",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận sửa lỗi sắc thái M: ‘natthi’ là phủ định tồn tại (‘chẳng có’), không phải cấm đoán/năng lực (‘chẳng thể’); đổi thành ‘Nơi kẻ ngu chẳng có tình bạn;’ (sát cấu trúc cách 7 ‘bāle’ và danh từ trừu tượng ‘sahāyatā’, nối mạch với dhp61:4 ‘Nơi kẻ ngu không bạn.’).",
+      "before": "Chẳng thể kết bạn với kẻ ngu;",
+      "after": "Nơi kẻ ngu chẳng có tình bạn;"
+    },
+    {
+      "id": "R1-24",
+      "finding_id": "R1-24",
+      "seg_id": "mn128:6.41",
+      "affected_segs": [
+        "mn128:6.41"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "verse_addition",
+      "pali_evidence": "mātaṅgaraññeva nāgo",
+      "issue": "Lặp thêm chữ 'vắng' trong 'trong rừng vắng' ('araññe') như mn128:6.37.",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ đồng bộ với mn128:6.37 (R1-22) và dhp330:4 (dhp_b08): giữ ‘Thảnh thơi như voi chúa trong rừng vắng.”’.",
+      "before": "Thảnh thơi như voi chúa trong rừng vắng.”",
+      "after": "Thảnh thơi như voi chúa trong rừng vắng.”"
+    },
+    {
+      "id": "R1-25",
+      "finding_id": "R1-25",
+      "seg_id": "mn128:7.9",
+      "affected_segs": [
+        "mn128:7.9",
+        "mn128:10.9"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "style",
+      "pali_evidence": "kacci piṇḍakena na kilamasī",
+      "issue": "Cấu trúc 'có khỏi mệt nhọc vì đồ ăn khất thực không?' hơi cứng so với tiếng Việt tự nhiên.",
+      "decision": "MODIFIED",
+      "rationale": "Đồng ý ‘có khỏi mệt nhọc ... không?’ hơi cứng, nhưng không đổi thành ‘có không mệt nhọc ... không?’ (lặp ‘không’) hay ‘có bị mệt nhọc ... không?’ (mất kỳ vọng phủ định ‘kacci ... na’); sửa thành ‘ông không bị mệt nhọc vì đồ ăn khất thực chứ?’ để vừa tự nhiên vừa giữ đúng sắc thái hỏi thăm mang hàm ý mong đáp ‘không’ (đồng bộ 10.9).",
+      "before": "có khỏi mệt nhọc vì đồ ăn khất thực không?",
+      "after": "ông không bị mệt nhọc vì đồ ăn khất thực chứ?"
+    },
+    {
+      "id": "R1-26",
+      "finding_id": "R1-26",
+      "seg_id": "mn128:8.2",
+      "affected_segs": [
+        "mn128:8.2"
+      ],
+      "source": "R1",
+      "severity": "MEDIUM",
+      "category": "common_noun_consistency",
+      "pali_evidence": "Addasā kho dāyapālo",
+      "issue": "'dāyapālo' là danh từ chung chỉ nghề nghiệp (người giữ rừng / người coi vườn), không phải nhân danh riêng; ghi chú 'Người giữ rừng (Dāyapāla)' (viết hoa) dễ gây hiểu nhầm là tên riêng, thêm chữ ngoài Pāli gốc, và không nhất quán vì các câu sau (mn128:8.3, 9.1, 9.2, 9.3) đều bỏ chú thích '(Dāyapāla)'. Lưu ý dấu phụ Pāli 'Dāyapāla' bản thân viết đúng.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận sửa lỗi M: ‘dāyapālo’ là danh từ chung chỉ người giữ rừng/vườn (khớp tiền lệ dn14:3.9.2 ‘người giữ vườn’ và từ điển PTS), không phải nhân danh riêng; bỏ chú thích ‘(Dāyapāla)’ viết hoa trong chính văn để thống nhất ‘người giữ rừng’ xuyên suốt 8.2, 8.3, 9.1, 9.2 và ghi từ nguyên ‘dāyapāla’ đủ dấu phụ trong philological_notes.",
+      "before": "Người giữ rừng (Dāyapāla) trông thấy",
+      "after": "Người giữ rừng trông thấy"
+    },
+    {
+      "id": "R1-27",
+      "finding_id": "R1-27",
+      "seg_id": "mn128:9.3",
+      "affected_segs": [
+        "mn128:9.3"
+      ],
+      "source": "R1",
+      "severity": "MEDIUM",
+      "category": "address_register",
+      "pali_evidence": "mā, āvuso dāyapāla",
+      "issue": "'mā, āvuso dāyapāla' dịch 'Này Hiền giả người giữ rừng' nghe gượng về tiếng Việt (chữ 'Hiền giả' viết hoa thường dùng giữa đồng tu Tỷ-kheo, ít hợp khi gọi một cư sĩ giữ rừng).",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận sửa lỗi M về sắc thái xưng hô: đổi ‘Này Hiền giả người giữ rừng,’ thành ‘Này hiền hữu giữ rừng,’ — bỏ viết hoa ‘Hiền giả’ (dễ nhầm xưng hô giữa đồng tu Tỷ-kheo), giữ sắc thái lịch sự của ‘āvuso’ khi Tỷ-kheo gọi cư sĩ giữ rừng (từ điển PTS xác nhận cách dùng này), tự nhiên và thống nhất phạm trù ‘giữ rừng’.",
+      "before": "“Này Hiền giả người giữ rừng,",
+      "after": "“Này hiền hữu giữ rừng,"
+    },
+    {
+      "id": "R1-28",
+      "finding_id": "R1-28",
+      "seg_id": "mn128:10.9",
+      "affected_segs": [
+        "mn128:10.9"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "style",
+      "pali_evidence": "kacci piṇḍakena na kilamathā",
+      "issue": "Lặp cách diễn đạt hơi cứng 'có khỏi mệt nhọc vì đồ ăn khất thực không?' như mn128:7.9.",
+      "decision": "MODIFIED",
+      "rationale": "Đồng bộ với mn128:7.9 (R1-25): ‘các ông không bị mệt nhọc vì đồ ăn khất thực chứ?’ để vừa tự nhiên tiếng Việt vừa bảo toàn sắc thái phủ định ‘kacci ... na’.",
+      "before": "có khỏi mệt nhọc vì đồ ăn khất thực không?",
+      "after": "các ông không bị mệt nhọc vì đồ ăn khất thực chứ?"
+    },
+    {
+      "id": "R1-29",
+      "finding_id": "R1-29",
+      "seg_id": "mn128:12.8",
+      "affected_segs": [
+        "mn128:12.8",
+        "mn128:12.20"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "syntax_question",
+      "pali_evidence": "yannūnāhaṁ ... vatteyyan",
+      "issue": "Cấu trúc 'Hay là ta hãy gác lại...?' ghép 'Hay là' với 'hãy' trong câu hỏi tự vấn gây gượng ngữ pháp tiếng Việt.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận bỏ ‘hãy’ trong câu hỏi tự vấn ‘Hay là ta hãy ...?’ gây gượng ngữ pháp tiếng Việt, sửa thành ‘Hay là ta gác lại...?’ (đồng bộ 12.20).",
+      "before": "‘Hay là ta hãy gác lại tâm ý riêng của mình",
+      "after": "‘Hay là ta gác lại tâm ý riêng của mình"
+    },
+    {
+      "id": "R1-30",
+      "finding_id": "R1-30",
+      "seg_id": "mn128:12.20",
+      "affected_segs": [
+        "mn128:12.20"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "syntax_question",
+      "pali_evidence": "yannūnāhaṁ ... vatteyyan",
+      "issue": "Lặp cấu trúc gượng 'Hay là ta hãy gác lại...?' như mn128:12.8.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đồng bộ bỏ ‘hãy’ với mn128:12.8 (R1-29).",
+      "before": "‘Hay là ta hãy gác lại tâm ý riêng của mình",
+      "after": "‘Hay là ta gác lại tâm ý riêng của mình"
+    },
+    {
+      "id": "R1-31",
+      "finding_id": "R1-31",
+      "seg_id": "mn128:14.3",
+      "affected_segs": [
+        "mn128:14.3",
+        "mn128:14.4"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "word_order",
+      "pali_evidence": "yo paṭhamaṁ gāmato piṇḍāya paṭikkamati",
+      "issue": "'ai từ làng đi khất thực trở về trước' hơi đảo nhẹ trật tự tự nhiên.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đảo trật tự từ mượt mà hơn: ‘ai đi khất thực từ làng trở về trước’ (đồng bộ 14.4), vừa tự nhiên tiếng Việt vừa bám mạch ‘piṇḍāya’ + ‘gāmato paṭikkamati’.",
+      "before": "ai từ làng đi khất thực trở về trước",
+      "after": "ai đi khất thực từ làng trở về trước"
+    },
+    {
+      "id": "R1-32",
+      "finding_id": "R1-32",
+      "seg_id": "mn128:14.4",
+      "affected_segs": [
+        "mn128:14.4"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "word_order",
+      "pali_evidence": "Yo pacchā gāmato piṇḍāya paṭikkamati",
+      "issue": "Lặp trật tự hơi ngược 'Ai từ làng đi khất thực trở về sau' như mn128:14.3.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận đồng bộ trật tự từ với mn128:14.3 (R1-31): ‘Ai đi khất thực từ làng trở về sau’.",
+      "before": "Ai từ làng đi khất thực trở về sau",
+      "after": "Ai đi khất thực từ làng trở về sau"
+    },
+    {
+      "id": "R1-33",
+      "finding_id": "R1-33",
+      "seg_id": "mn128:14.7",
+      "affected_segs": [
+        "mn128:14.7"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "semantic_addition",
+      "pali_evidence": "hatthavilaṅghakena upaṭṭhāpema",
+      "issue": "'upaṭṭhāpema' chỉ nghĩa chung là đặt vào chỗ/chuẩn bị sẵn, bản dịch 'khiêng đặt lên' thêm nhẹ hướng 'lên'.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận bỏ hướng ‘lên’ không có trong động từ ‘upaṭṭhāpema’ (đặt vào chỗ/sắp đặt sẵn), sửa thành ‘cùng ghé tay khiêng đặt vào chỗ;’.",
+      "before": "cùng ghé tay khiêng đặt lên;",
+      "after": "cùng ghé tay khiêng đặt vào chỗ;"
+    },
+    {
+      "id": "R1-34",
+      "finding_id": "R1-34",
+      "seg_id": "mn128:14.8",
+      "affected_segs": [
+        "mn128:14.8"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "redundancy",
+      "pali_evidence": "dhammiyā kathāya sannisīdāma",
+      "issue": "Từ 'pañcāhikaṁ' dịch 'cứ năm ngày một lần' đã được kiểm tra chính xác (phù hợp cấu trúc với 'sabbarattiṁ'). Tuy nhiên cụm 'đàm luận pháp thoại' hơi lặp nghĩa giữa 'đàm luận' và 'thoại'.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận khử lặp nghĩa giữa ‘đàm luận’ và ‘thoại’; sửa thành ‘để trao đổi pháp thoại.’ nhằm giữ liên thông trực tiếp với ‘dhammiyā kathāya’ = ‘pháp thoại’ tại mn128:7.11.",
+      "before": "để đàm luận pháp thoại.",
+      "after": "để trao đổi pháp thoại."
+    },
+    {
+      "id": "R1-35",
+      "finding_id": "R1-35",
+      "seg_id": "mn128:15.2",
+      "affected_segs": [
+        "mn128:15.2"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "style",
+      "pali_evidence": "phāsuvihāro",
+      "issue": "Cụm 'một sự an lạc trú' giữ nguyên cấu trúc danh từ ghép Hán-Việt nên nghe hơi cứng.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận trau chuốt ‘một sự an lạc trú’ (ghép Hán-Việt hơi cứng) thành ‘một sự trú an lạc’, tự nhiên hơn mà vẫn bảo toàn thành tố ‘vihāra’ (‘trú’) và gọn hơn ‘sự an trú an lạc’ (mn31:10.2).",
+      "before": "một sự an lạc trú không?”",
+      "after": "một sự trú an lạc không?”"
+    },
+    {
+      "id": "R1-36",
+      "finding_id": "R1-36",
+      "seg_id": "mn128:15.5",
+      "affected_segs": [
+        "mn128:15.5"
+      ],
+      "source": "R1",
+      "severity": "MEDIUM",
+      "category": "terminology_negation",
+      "pali_evidence": "tañca nimittaṁ nappaṭivijjhāmā",
+      "issue": "Trong 'tañca nimittaṁ nappaṭivijjhāmā', từ 'nimittaṁ' ở ngữ cảnh này chỉ nguyên nhân / dấu hiệu / nhân tướng khiến hào quang và sắc tướng biến mất, không đơn thuần là đề mục thiền; dịch gọn 'tướng ấy' dễ gây mơ hồ. Đồng thời phủ định hiện tại 'na' bị chuyển nhẹ thành 'chưa' (mang hàm ý thời gian).",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận sửa lỗi M (2 điểm): (1) trong ngữ cảnh hào quang và sắc tướng biến mất, ‘nimittaṁ’ chỉ nguyên nhân/căn nguyên (Ps iv 207 giải thích = ‘kāraṇaṁ’; Sujato: ‘the basis of that’), nên dịch ‘nguyên nhân ấy’ thay vì ‘tướng ấy’ mơ hồ (và tránh ‘nhân tướng’ dễ gợi nghĩa xem tướng mạo); (2) ‘nappaṭivijjhāma’ là phủ định hiện tại ‘na’, không phải sắc thái thời gian ‘chưa’, nên sửa ‘chưa thấu hiểu rõ’ thành ‘không thấu hiểu rõ’.",
+      "before": "và chúng con chưa thấu hiểu rõ tướng ấy.”",
+      "after": "và chúng con không thấu hiểu rõ nguyên nhân ấy.”"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "mn128:1.2, 2.1, 3.2–3.3 (R1-01, R1-02, R1-03)",
+      "note": "Bảo toàn dấu phụ Pāli cho Kosambī và Ghositārāma; thống nhất giới từ ‘tại Kosambī’ trên cả 1.2, 2.1 và 3.2 (tránh lặp ‘ở ... ở’ tại 3.2). Hợp từ ‘mukhasattīhi’ (‘mũi giáo/binh khí nơi miệng’) được điều chỉnh từ ‘những binh khí miệng lưỡi’ sang ‘những binh khí nơi miệng’, đồng bộ tiền lệ dn29:1.4 (‘những binh khí nơi cửa miệng’). Đổi ‘anukampaṁ upādāya’ sang ‘vì lòng lân mẫn’ (khớp mn103:2.11, 2.14) để tách bạch với ‘karuṇā’ (bi mẫn)."
+    },
+    {
+      "seg_id": "mn128:4.2–4.21 (R1-04..R1-12)",
+      "note": "Khôi phục trọn vẹn đoạn lặp lần thứ hai (mn128:4.8–4.14 bị bản Sujato lược trống) và bảo toàn đủ 4 danh từ ‘bhaṇḍana, kalaha, viggaha, vivāda’. Sửa dứt điểm 3 lượt lỗi M ‘āgametu, bhante’ (4.4, 4.11, 4.18) từ ‘Xin hãy dừng lại’ thành ‘Xin hãy khoan đã, bạch Thế Tôn.’ theo đúng nghĩa chờ/khoan can dự của ‘āgameti’. Chuẩn hóa ‘diṭṭhadhammasukhavihāraṁ anuyutto viharatu’ thành ‘chuyên tâm sống trong hiện tại lạc trú;’ và dạng bị động tương lai ‘paññāyissāmā’ thành ‘sẽ được nhận biết qua’ (trung tính hơn ‘được biết đến’)."
+    },
+    {
+      "seg_id": "mn128:5.1–5.2 & 6.1–6.8 (R1-13, R1-14, R1-15)",
+      "note": "Bảo toàn hiệu đính ‘pattacīvaramādāya’ = ‘cầm y bát’ (5.1) và ‘pacchābhattaṁ piṇḍapātapaṭikkanto’ = ‘ăn xong, từ chuyến khất thực trở về’ (5.2). Ở bài kệ mở đầu (6.1–6.8), chỉnh ‘Puthusaddo samajano’ về đúng chủ cách ‘Đám đông lắm tiếng ồn ào,’, khôi phục thành tố ‘-bhāṇino’ trong ‘vācāgocarabhāṇino’ (‘Nói năng lấy lời làm nơi dong ruổi;’), và bỏ cụm thêm ‘tuôn lời’ ở ‘Yāvicchanti mukhāyāmaṁ’ (‘Mở rộng miệng bao nhiêu tùy thích,’)."
+    },
+    {
+      "seg_id": "mn128:6.9–6.24 (R1-16, R1-17, R1-18 & Gate 1 mn128:6.17)",
+      "note": "Ở nhóm kệ Pháp Cú tương ứng Dhp 3–6, bổ sung ngoặc đơn cong ‘…’ lồng trong kệ “…” cho lời ôm hận (6.9–6.10, 6.13–6.14); đồng bộ cặp ‘ôm giữ ý ấy’ / ‘không ôm giữ ý ấy’ (6.11, 6.15); bảo toàn đại từ ‘tesaṁ’ và bỏ trợ động từ thêm ‘thể’ thành ‘Hận thù họ chẳng nguôi.’ (6.12) đối xứng ‘Hận thù họ lắng yên.’ (6.16). Bác bỏ R1-18 để giữ nguyên ‘Đó là pháp ngàn xưa.’ (6.20) khớp bản đã khóa dhp5:4. Xác nhận ‘yamāmase’ (6.22) theo truyền thống chú giải Ps iv 197 (‘marāma’ = ‘Ở đây ta phải chết;’), đồng thời ghi chú cách đọc động từ phản thân √yam (‘tự chế ngự’) của Sujato/K.R. Norman."
+    },
+    {
+      "seg_id": "mn128:6.25–6.41 (R1-19..R1-24)",
+      "note": "Khôi phục trọn vẹn câu ‘aṭṭhicchinnā’ (‘Kẻ bẻ xương’, 6.25) và dòng lặp thứ hai của Dhp 329 (6.35). Đồng bộ trực tiếp với bản đã khóa dhp_b08: ‘Sánh bước cùng, sống thiện lành, kiên định,’ (6.31, 6.35 — phân biệt rõ ‘dhīra’ [kiên định] với ‘nipaka’ [sáng suốt] ở 6.30, 6.34); gọt lặp ‘tất cả mọi’ thành ‘tất cả’ (6.32); bảo lưu ‘trong rừng vắng’ (6.37, 6.41) khớp dhp329:4 & dhp330:4. Sửa dứt điểm lỗi M ‘Natthi bāle sahāyatā;’ (6.39) thành ‘Nơi kẻ ngu chẳng có tình bạn;’ đúng phủ định tồn tại ‘natthi’ và cách 7 ‘bāle’."
+    },
+    {
+      "seg_id": "mn128:7.1–7.11 & 10.9–10.10 (R1-25, R1-28)",
+      "note": "Giữ chuẩn dấu phụ Pāli cho Bālakaloṇakāra, Bhagu và Pācīnavaṁsadāya. Sửa câu hỏi thăm quen thuộc ‘kacci piṇḍakena na kilamasi / kilamatha?’ (7.9, 10.9) từ ‘có khỏi mệt nhọc vì đồ ăn khất thực không?’ sang ‘ông/các ông không bị mệt nhọc vì đồ ăn khất thực chứ?’ nhằm giữ sự tự nhiên trong tiếng Việt đồng thời bảo toàn cấu trúc hỏi thăm mang hàm ý mong đáp phủ định ‘kacci ... na’ (khớp lời đáp khẳng định phủ định ở 7.10, 10.10)."
+    },
+    {
+      "seg_id": "mn128:8.1–9.4 (R1-26, R1-27 & Gate 1 mn128:9.4)",
+      "note": "Bám sát dị bản Mahāsaṅgīti ‘Kimila’ (8.1, 10.1, 10.3, 12.12). Xử lý triệt để cặp lỗi M về ‘dāyapālo’: bỏ chú thích ‘(Dāyapāla)’ viết hoa gây hiểu nhầm nhân danh riêng tại 8.2 để thống nhất danh từ chung ‘người giữ rừng’ xuyên suốt 8.2–9.2 (tương ứng tiền lệ dn14:3.9.2 ‘người giữ vườn’; ghi nhận từ nguyên Pāli ‘dāyapāla’ đủ dấu phụ tại đây), và chỉnh ‘mā, āvuso dāyapāla’ (9.3) từ ‘Này Hiền giả người giữ rừng,’ sang ‘Này hiền hữu giữ rừng,’ (tự nhiên hơn, giữ đúng sắc thái lịch sự của ‘āvuso’ khi Tỷ-kheo gọi cư sĩ). Bảo toàn hiệu đính chủ ngữ TM tại 8.3 (‘người giữ rừng nói với Thế Tôn’) và thành tố ‘mahā’ tại 8.4 (‘Đại Sa-môn’)."
+    },
+    {
+      "seg_id": "mn128:10.2, 12.8–12.22 (R1-29, R1-30 & Gate 1 mn128:10.2/12.10/12.22)",
+      "note": "Giải trình 3 cảnh báo dương tính giả Gate 1 do enclitic ‘no’ (= ‘của chúng ta/chúng con’, cách 6 số nhiều của ‘mayaṁ’) tại 10.2, 12.10 và 12.22 (cùng 9.4). Khử lỗi ngữ pháp ‘Hay là ta hãy ...?’ tại 12.8 và 12.20 thành ‘Hay là ta gác lại tâm ý riêng của mình và sống thuận theo tâm ý của chính các Tôn giả này?’. Kiểm chứng mn128:12.22 không đóng ngoặc kép cuối đoạn vì lời thoại Tôn giả Kimila nối tiếp sang 12.23 mới kết thúc bằng ‘”ti.’."
+    },
+    {
+      "seg_id": "mn128:14.3–14.8 (R1-31..R1-34)",
+      "note": "Bảo toàn đầy đủ các chi tiết bị bản Sujato lược bớt: ‘paribhojanīyaṁ’ (nước dùng), ‘avakkārapātiṁ’ (bát đựng đồ thừa), ‘dhovitvā’ (rửa sạch, 14.5). Đảo trật tự mượt hơn thành ‘đi khất thực từ làng trở về trước/sau’ (14.3, 14.4); bỏ chữ thêm ‘lên’ trong ‘khiêng đặt vào chỗ’ (14.7, ‘upaṭṭhāpema’); chuẩn hóa số học ‘pañcāhikaṁ’ = ‘cứ năm ngày một lần’ và khử lặp ‘đàm luận pháp thoại’ thành ‘trao đổi pháp thoại’ (14.8, nối mạch ‘dhammiyā kathāya’ = ‘pháp thoại’ ở 7.11)."
+    },
+    {
+      "seg_id": "mn128:15.2–15.5 (R1-35, R1-36)",
+      "note": "Trau chuốt ‘phāsuvihāro’ (15.2) từ ‘một sự an lạc trú’ sang ‘một sự trú an lạc’. Tại câu chốt lô mn128:15.5 (‘tañca nimittaṁ nappaṭivijjhāmā’), hiệu đính cả 2 điểm M: (1) dịch ‘nimittaṁ’ là ‘nguyên nhân ấy’ thay vì ‘tướng ấy’ (Ps iv 207 chú giải ‘nimittaṁ = kāraṇaṁ’, Sujato: ‘the basis of that’; tránh ‘nhân tướng’ dễ gợi nghĩa xem tướng mạo — mở đường trực tiếp cho mn128:16.1 phần 2 ‘Taṁ kho pana vo, anuruddhā, nimittaṁ paṭivijjhitabbaṁ’ về 11 tùy phiền não khiến hào quang biến mất); (2) dịch chính xác phủ định hiện tại ‘na’ thành ‘không thấu hiểu rõ’ thay vì ‘chưa’. Hậu kiểm 146/146 đoạn: SHA-256 61f3feb9838d, DQ=26/26 (diff=0), SQ=6/6 (diff=0), PR=1/1 (diff=0), nest_errs=0."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "mn128:2.1, 3.2–3.3",
+      "minh_chau": "tại Kosambi ... đâm chọc nhau bằng những binh khí miệng lưỡi ... vì lòng bi mẫn [T1: ở/tại Kosambī ... binh khí miệng lưỡi ... bi mẫn]",
+      "new_vi": "tại Kosambī ... những binh khí nơi miệng ... vì lòng lân mẫn",
+      "reason": "Điều chỉnh R1-01, chấp nhận R1-02 và R1-03: thống nhất giới từ, đồng bộ dn29:1.4 và phân biệt ‘anukampā’ với ‘karuṇā’ (mn103:2.11, 2.14)."
+    },
+    {
+      "seg_id": "mn128:4.4–4.21",
+      "minh_chau": "Xin Thế Tôn hãy chờ đợi ... chịu trách nhiệm về [T1: Xin hãy dừng lại ... trú trong lạc trú ngay trong hiện tại ... được biết đến qua]",
+      "new_vi": "“Xin hãy khoan đã, bạch Thế Tôn. ... chuyên tâm sống trong hiện tại lạc trú; ... sẽ được nhận biết qua sự tranh chấp, cãi vã, phân tranh, tranh luận này.”",
+      "reason": "Chấp nhận R1-04..R1-12 (gồm 3 mục M): sửa chuẩn ‘āgametu’, khử lặp từ và giữ thể bị động tương lai ‘paññāyissāmā’ trung tính."
+    },
+    {
+      "seg_id": "mn128:6.1–6.16",
+      "minh_chau": "Giữa đám đông ... [T1: Giữa đám đông / Lấy lời nói ... / mặc tình tuôn lời / chẳng thể nguôi / ôm ý ấy / được lắng yên]",
+      "new_vi": "“Đám đông lắm tiếng ồn ào, ... Nói năng lấy lời làm nơi dong ruổi; ... Mở rộng miệng bao nhiêu tùy thích, ... Hận thù họ chẳng nguôi. ... Ai không ôm giữ ý ấy, ... Hận thù họ lắng yên.",
+      "reason": "Chấp nhận R1-13, R1-15, R1-16, R1-17 và điều chỉnh R1-14: sát chủ cách, bảo toàn ‘-bhāṇino’ và ‘tesaṁ’, bỏ từ thêm, đối xứng 6.11–6.16."
+    },
+    {
+      "seg_id": "mn128:6.20, 6.31–6.41",
+      "minh_chau": "Pháp cổ truyền / bạn thông minh ... / Không kết bạn người ngu [T1: Đồng hành, khéo an trú, bậc hiền trí / tất cả mọi / Chẳng thể kết bạn với kẻ ngu]",
+      "new_vi": "Giữ ‘Đó là pháp ngàn xưa.’ (6.20) và ‘trong rừng vắng’ (6.37, 6.41); sửa ‘Sánh bước cùng, sống thiện lành, kiên định,’ (6.31, 6.35), ‘tất cả hiểm nguy’ (6.32), ‘Nơi kẻ ngu chẳng có tình bạn;’ (6.39).",
+      "reason": "Bác bỏ R1-18/22/24 (khớp dhp_b01 & dhp_b08), điều chỉnh R1-19/21 (khớp dhp328–329), chấp nhận R1-20 & lỗi M R1-23 (‘natthi’ tồn tại)."
+    },
+    {
+      "seg_id": "mn128:7.9, 10.9",
+      "minh_chau": "có khỏi mệt nhọc vì khất thực không? [T1: có khỏi mệt nhọc vì đồ ăn khất thực không?]",
+      "new_vi": "ông/các ông không bị mệt nhọc vì đồ ăn khất thực chứ?",
+      "reason": "Điều chỉnh R1-25 và R1-28: tự nhiên tiếng Việt và giữ sắc thái kỳ vọng phủ định ‘kacci ... na’."
+    },
+    {
+      "seg_id": "mn128:8.2, 9.3",
+      "minh_chau": "người giữ vườn / Này Hiền giả (lỗi TM 8.3: ‘Tôn giả bạch Thế Tôn’) [T1: Người giữ rừng (Dāyapāla) / Này Hiền giả người giữ rừng]",
+      "new_vi": "Người giữ rừng trông thấy Thế Tôn đang từ xa đi tới. (8.2) / “Này hiền hữu giữ rừng, chớ ngăn cản Thế Tôn. (9.3)",
+      "reason": "Chấp nhận 2 mục M R1-26 và R1-27: bỏ chú thích viết hoa dễ nhầm tên riêng, thống nhất danh từ chung ‘người giữ rừng’ (dāyapāla) và xưng hô ‘āvuso’ với cư sĩ."
+    },
+    {
+      "seg_id": "mn128:12.8, 12.20",
+      "minh_chau": "Ta hãy từ bỏ tâm của ta [T1: ‘Hay là ta hãy gác lại...?’]",
+      "new_vi": "‘Hay là ta gác lại tâm ý riêng của mình và sống thuận theo tâm ý của chính các Tôn giả này?’",
+      "reason": "Chấp nhận R1-29 và R1-30: khử tổ hợp gượng ‘Hay là ... hãy ...?’."
+    },
+    {
+      "seg_id": "mn128:14.3–14.8",
+      "minh_chau": "từ làng đi khất thực trở về trước/sau ... đàm luận pháp thoại [T1: giữ nguyên như trên + ‘khiêng đặt lên’]",
+      "new_vi": "đi khất thực từ làng trở về trước/sau (14.3, 14.4); ‘khiêng đặt vào chỗ’ (14.7); ‘trao đổi pháp thoại’ (14.8).",
+      "reason": "Chấp nhận R1-31..R1-34: trật tự từ tự nhiên, bỏ chữ thêm ‘lên’, khử lặp ‘đàm luận ... thoại’."
+    },
+    {
+      "seg_id": "mn128:15.2, 15.5",
+      "minh_chau": "một an lạc trú / không thấu rõ tướng ấy [T1: một sự an lạc trú / chưa thấu hiểu rõ tướng ấy]",
+      "new_vi": "một sự trú an lạc (15.2) / và chúng con không thấu hiểu rõ nguyên nhân ấy.” (15.5)",
+      "reason": "Chấp nhận R1-35 và lỗi M R1-36: trau chuốt ‘phāsuvihāro’, làm rõ nghĩa ‘nimittaṁ’ (= ‘kāraṇaṁ’ theo Ps iv 207) và sửa phủ định hiện tại ‘na’ → ‘không’."
+    }
+  ]
+}

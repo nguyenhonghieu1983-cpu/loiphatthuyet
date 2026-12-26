@@ -1,0 +1,242 @@
+{
+  "batch_id": "sn44_b03",
+  "phase": "phase4_17",
+  "uids": [
+    "sn44.5",
+    "sn44.6",
+    "sn44.7"
+  ],
+  "glossary_version": "1.1.0-LOCKED",
+  "summary_counts": {
+    "total_r1": 11,
+    "total_r1_findings": 7,
+    "total_r1_info": 4,
+    "total_gate1_warnings": 0,
+    "total_adjudications": 11,
+    "accepted": 6,
+    "modified": 1,
+    "rejected": 4,
+    "high": 0,
+    "critical": 0,
+    "major": 0,
+    "medium": 1,
+    "minor": 6,
+    "info": 4,
+    "gate1_hard_errors": 0,
+    "gate1_warnings_total": 0,
+    "segments_total": 156,
+    "segments_modified": 7,
+    "propagated_edits": 2,
+    "titles_0_2_modified": 0,
+    "titles_0_3_modified": 0
+  },
+  "propagated_consistency_edits": [
+    {
+      "term": "dấu gạch ngang dài ‘ —’ (đồng bộ chế bản sn44_b02 & sn42_b04)",
+      "seg_ids": [
+        "sn44.6:1.6",
+        "sn44.7:3.1",
+        "sn44.7:3.3",
+        "sn44.7:4.4",
+        "sn44.7:4.10"
+      ],
+      "description": "Giữ nguyên cả 5 dấu gạch ngang dài ‘—’ khớp 1-1 nguyên bản Bilara Pāli và chèn 1 khoảng trắng trước ‘—’ (‘ —’) thống nhất với sn44.3:3.1, sn44.3:3.4 (sn44_b02) và sn42.12 (sn42_b04)."
+    },
+    {
+      "term": "samessati … yadidaṁ aggapadasmiṁ (điệp câu kết SN 44.7)",
+      "seg_ids": [
+        "sn44.7:8.2",
+        "sn44.7:8.6"
+      ],
+      "description": "Áp dụng đồng nhất cách hiệu đính R1-06 (‘hòa hợp … về điểm tối thượng ấy’) cho cả câu tán thán mở đầu (8.2) lẫn câu điệp kết kinh (8.6)."
+    }
+  ],
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "seg_id": "sn44.6:1.6",
+      "severity": "MEDIUM",
+      "category": "omission",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận bổ sung hô ngữ ‘này Hiền giả’ tương ứng trực tiếp với ‘āvuso’ trong nguyên bản MS ‘etampi kho, āvuso, abyākataṁ bhagavatā—’, đặt ngay trước dấu ‘—’ để khớp nhịp câu đối đáp chuẩn tại sn44.7:2.2 (‘Điều này không được Thế Tôn tuyên thuyết, này Vaccha:’) và cân bằng 100% số lượng ‘āvuso’ trong lô. Khoảng trắng trước ‘—’ được đồng bộ theo R1-05.",
+      "before": "‘Điều này cũng không được Thế Tôn tuyên thuyết—",
+      "after": "‘Điều này cũng không được Thế Tôn tuyên thuyết, này Hiền giả —"
+    },
+    {
+      "id": "R1-02",
+      "seg_id": "sn44.5:1.1, sn44.6:1.1, sn44.6:1.2, sn44.6:1.3",
+      "severity": "LOW",
+      "category": "terminology_consistency",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên ‘Tôn giả Mahākoṭṭhika’ và ‘Tôn giả Đại Mục-kiền-liên’. Từ điển v1.1.0-LOCKED (proper_noun_canonical_map.familiar_vietnamese_canonical) khóa cứng ‘Mahāmoggallāna’ là ‘Đại Mục-kiền-liên’; còn ‘Mahākoṭṭhika’ chưa thuộc danh sách Việt hóa nên áp dụng quy tắc (2) bảo toàn chính tả Pāli đủ dấu phụ, đồng thời khớp 100% lô liền trước sn44_b02 (sn44.3:1.1–1.3, sn44.4:1.1) và bộ kiểm tra chính tả Mahākoṭṭhika trong pipeline. Ghi nhận kiến nghị bổ sung mục này vào lần nâng cấp từ điển kế tiếp.",
+      "before": "Một thời, Tôn giả Xá-lợi-phất và Tôn giả Mahākoṭṭhika trú ở Ba-la-nại, tại Isipatana, trong Vườn Nai …",
+      "after": "Một thời, Tôn giả Xá-lợi-phất và Tôn giả Mahākoṭṭhika trú ở Ba-la-nại, tại Isipatana, trong Vườn Nai …"
+    },
+    {
+      "id": "R1-03",
+      "seg_id": "sn44.5:0.3, sn44.6:0.3",
+      "severity": "LOW",
+      "category": "title_style",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên văn nhan đề ‘Kinh Xá-lợi-phất Và Koṭṭhika Thứ Ba (Tatiyasāriputtakoṭṭhikasutta)’ và ‘Kinh Xá-lợi-phất Và Koṭṭhika Thứ Tư (Catutthasāriputtakoṭṭhikasutta)’ để khớp tuyệt đối trường vi_title_canon đã khóa trong config.py và thống nhất với sn44.3:0.3–sn44.4:0.3 ở lô sn44_b02.",
+      "before": "Kinh Xá-lợi-phất Và Koṭṭhika Thứ Ba (Tatiyasāriputtakoṭṭhikasutta)",
+      "after": "Kinh Xá-lợi-phất Và Koṭṭhika Thứ Ba (Tatiyasāriputtakoṭṭhikasutta)"
+    },
+    {
+      "id": "R1-04",
+      "seg_id": "sn44.5:1.4–1.5, 1.9–1.10, 1.15–1.16; sn44.6:2.1–2.4, 2.8–2.9, 3.1–3.2, 3.6–3.7, 4.3–4.6, 5.3–5.6, 6.3–6.6",
+      "severity": "LOW",
+      "category": "style_naturalness",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên cấu trúc ‘cũng khởi lên ý nghĩ ‘…’’ / ‘cũng không khởi lên ý nghĩ ‘…’’ xuyên suốt sn44.5 và sn44.6 nhằm bảo toàn sát sắc thái tiểu từ ‘-pi’ (‘api’) của cấu trúc ‘tipissa hoti’ ngay từ mệnh đề đầu tiên và đồng bộ chặt chẽ với tiền lệ sn44_b02 (sn44.4:1.4–1.7: ‘thì vị ấy cũng khởi lên ý nghĩ’).",
+      "before": "“Đối với sắc, này Hiền giả, nơi người chưa lìa tham, chưa lìa dục, chưa lìa ái luyến, chưa lìa cơn khát, chưa lìa nhiệt não, chưa lìa khát ái, cũng khởi lên ý nghĩ ‘Như Lai tồn tại sau khi chết’ …",
+      "after": "“Đối với sắc, này Hiền giả, nơi người chưa lìa tham, chưa lìa dục, chưa lìa ái luyến, chưa lìa cơn khát, chưa lìa nhiệt não, chưa lìa khát ái, cũng khởi lên ý nghĩ ‘Như Lai tồn tại sau khi chết’ …"
+    },
+    {
+      "id": "R1-05",
+      "seg_id": "sn44.6:1.6, sn44.7:3.1, sn44.7:3.3, sn44.7:4.4, sn44.7:4.10",
+      "severity": "LOW",
+      "category": "typography",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận phương án chèn 1 khoảng trắng trước dấu gạch ngang dài (‘ —’) tại cả 5 vị trí (sn44.6:1.6 kết hợp R1-01; sn44.7:3.1, 3.3, 4.4, 4.10). Giữ nguyên dấu ‘—’ (không thay bằng ‘:’) để khớp 1-1 cấu trúc dấu câu nguyên bản Bilara Pāli (hợp quy tắc anti_ai_rules) và đồng bộ quy chuẩn chế bản của sn44_b02 (sn44.3:3.1, 3.4) lẫn sn42_b04.",
+      "before": "“Thưa Tôn giả Mục-kiền-liên, do nhân gì, do duyên gì, khi được hỏi như vậy, các du sĩ ngoại đạo lại có câu trả lời như vầy—",
+      "after": "“Thưa Tôn giả Mục-kiền-liên, do nhân gì, do duyên gì, khi được hỏi như vậy, các du sĩ ngoại đạo lại có câu trả lời như vầy —"
+    },
+    {
+      "id": "R1-06",
+      "seg_id": "sn44.7:8.2, sn44.7:8.6",
+      "severity": "LOW",
+      "category": "semantic_nuance",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận tinh chỉnh hai cụm ngữ nghĩa theo R1 và áp dụng đồng nhất ở cả 8.2 lẫn 8.6: đổi ‘đồng nhất’ (samessati) thành ‘hòa hợp’ (tránh sắc thái triết học quá mạnh và tránh lặp từ ‘khớp’ sau ‘ăn khớp’); đổi ‘về điều tối thượng này’ (yadidaṁ aggapadasmiṁ) thành ‘về điểm tối thượng ấy’ (sát nghĩa aggapada, tránh tự thêm chỉ từ gần ‘này’).",
+      "before": "Thật đáng ngạc nhiên thay, giữa Bậc Đạo sư và người đệ tử, ý nghĩa với ý nghĩa, văn tự với văn tự lại ăn khớp, đồng nhất và không mâu thuẫn nhau về điều tối thượng này!",
+      "after": "Thật đáng ngạc nhiên thay, giữa Bậc Đạo sư và người đệ tử, ý nghĩa với ý nghĩa, văn tự với văn tự lại ăn khớp, hòa hợp và không mâu thuẫn nhau về điểm tối thượng ấy!"
+    },
+    {
+      "id": "R1-07",
+      "seg_id": "sn44.7:1.1, sn44.7:1.2, sn44.7:5.1, sn44.7:5.2",
+      "severity": "LOW",
+      "category": "terminology_precision",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên ‘du sĩ ngoại đạo Vacchagotta’ để bảo toàn nhất quán tuyệt đối với TM đã khóa (sn44.7:5.2), vi_primary của từ điển v1.1.0-LOCKED (‘du sĩ ngoại đạo / du sĩ’) và lô kế tiếp sn44_b04 (sn44.8:1.1, 1.2). Sắc thái khu biệt giữa ‘paribbājaka’ đơn lẻ và định ngữ ‘aññatitthiyā paribbājakā’ được ghi chú rõ tại philological_notes.",
+      "before": "Bấy giờ, du sĩ ngoại đạo Vacchagotta đi đến chỗ Tôn giả Đại Mục-kiền-liên; sau khi đến, vị ấy chào hỏi thân hữu với Tôn giả Đại Mục-kiền-liên.",
+      "after": "Bấy giờ, du sĩ ngoại đạo Vacchagotta đi đến chỗ Tôn giả Đại Mục-kiền-liên; sau khi đến, vị ấy chào hỏi thân hữu với Tôn giả Đại Mục-kiền-liên."
+    },
+    {
+      "id": "R1-08",
+      "seg_id": "sn44.7:2.1–2.28, 3.1, 3.3, 5.3, 5.5, 6.1, 6.4, 8.1, 8.3–8.5",
+      "severity": "INFO",
+      "category": "address_register",
+      "decision": "ACCEPTED",
+      "rationale": "Xác nhận giữ nguyên cách xưng hô ‘thưa Tôn giả Mục-kiền-liên’ / ‘thưa Tôn giả Gotama’ / ‘Tôn giả Gotama’ cho ‘bho’/‘bhoto’/‘bhavaṁ’ theo thông lệ dịch Nikāya Việt ngữ hiện hành, khớp bản tham chiếu HT. Thích Minh Châu và lô sn44_b04 (sn44.8:2.1), không lẫn với ‘bạch Thế Tôn’ (bhante) hay bẫy từ điển tự động.",
+      "before": "“Thưa Tôn giả Mục-kiền-liên, có phải thế giới là thường còn không?”",
+      "after": "“Thưa Tôn giả Mục-kiền-liên, có phải thế giới là thường còn không?”"
+    },
+    {
+      "id": "R1-09",
+      "seg_id": "sn44.7:5.4",
+      "severity": "INFO",
+      "category": "quote_balancing",
+      "decision": "ACCEPTED",
+      "rationale": "Xác nhận giữ nguyên việc bổ sung ngoặc kép đóng ‘”’ cuối đoạn sn44.7:5.4 (‘‘Thế giới là thường còn’ …”’) để vá lỗi khuyết ngoặc trong nguyên bản Bilara Mahāsaṅgīti (dq_net=+1) và lược dấu chấm thừa sau ‘…’, bảo đảm cân bằng tuyệt đối ‘“/”’ = 41/41 và ‘‘/’’ = 96/96 (diff=0/0).",
+      "before": "“Điều này không được Ta tuyên thuyết, này Vaccha: ‘Thế giới là thường còn’ …”",
+      "after": "“Điều này không được Ta tuyên thuyết, này Vaccha: ‘Thế giới là thường còn’ …”"
+    },
+    {
+      "id": "R1-10",
+      "seg_id": "sn44.6:2.5–2.8, sn44.6:3.3–3.6",
+      "severity": "INFO",
+      "category": "word_order_consistency",
+      "decision": "ACCEPTED",
+      "rationale": "Xác nhận giữ nguyên trật tự hô ngữ ‘này Hiền giả’ ở các uẩn từ thứ hai đến thứ năm (theo sát trật tự cú pháp Pāli ‘Vedanārāmassa kho, āvuso’ -> ‘Nơi người thích thú thọ, này Hiền giả’), trong khi giữ ‘Này Hiền giả,’ đứng đầu câu mở đoạn 2.1 và 3.1 để tạo nhịp đọc tự nhiên, tránh lặp đơn điệu.",
+      "before": "Nơi người thích thú thọ, này Hiền giả, đắm say thọ, hoan hỷ với thọ, không như thật biết, không như thật thấy sự đoạn diệt của thọ, cũng khởi lên ý nghĩ ‘Như Lai tồn tại sau khi chết’ …",
+      "after": "Nơi người thích thú thọ, này Hiền giả, đắm say thọ, hoan hỷ với thọ, không như thật biết, không như thật thấy sự đoạn diệt của thọ, cũng khởi lên ý nghĩ ‘Như Lai tồn tại sau khi chết’ …"
+    },
+    {
+      "id": "R1-11",
+      "seg_id": "sn44.7:3.4, sn44.7:4.11–4.12, sn44.7:6.5–6.6, sn44.7:7.11",
+      "severity": "INFO",
+      "category": "semantic_nuance",
+      "decision": "ACCEPTED",
+      "rationale": "Xác nhận giữ nguyên cách ngắt phẩy gọn gàng cho chuỗi 10 mệnh đề bất ký gắn tiểu từ ‘-tipi’ (tách biệt rõ với chuỗi ‘-ti vā’ dùng liên từ ‘hay’ tại 3.2, 4.5–4.6, 6.2–6.3, 7.5–7.6) nhằm giữ văn bản sáng rõ và dễ theo dõi.",
+      "before": "‘thế giới là thường còn’, ‘thế giới là không thường còn’, ‘thế giới là hữu biên’, ‘thế giới là vô biên’, ‘sinh mạng và thân thể là một’, ‘sinh mạng khác, thân thể khác’, ‘Như Lai tồn tại sau khi chết’, ‘Như Lai không tồn tại sau khi chết’, ‘Như Lai vừa tồn tại vừa không tồn tại sau khi chết’, ‘Như Lai không phải tồn tại, cũng không phải không tồn tại sau khi chết’?”",
+      "after": "‘thế giới là thường còn’, ‘thế giới là không thường còn’, ‘thế giới là hữu biên’, ‘thế giới là vô biên’, ‘sinh mạng và thân thể là một’, ‘sinh mạng khác, thân thể khác’, ‘Như Lai tồn tại sau khi chết’, ‘Như Lai không tồn tại sau khi chết’, ‘Như Lai vừa tồn tại vừa không tồn tại sau khi chết’, ‘Như Lai không phải tồn tại, cũng không phải không tồn tại sau khi chết’?”"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "sn44.5:0.1–0.3, sn44.6:0.1–0.3, sn44.7:0.1–0.3",
+      "note": "Khóa cứng 100% nhãn bộ kinh, phẩm và nhan đề theo config.py (vi_title_canon) và thống nhất với sn44_b02 (sn44.3–44.4): bỏ phụ chú ‘(hay Ái)’ / ‘(hay Vườn)’ / ‘(hay Xứ)’ của bản HTMC, giữ dấu phụ chuẩn Mahāsaṅgīti ‘Koṭṭhika’ (R1-03)."
+    },
+    {
+      "seg_id": "sn44.5:1.1, sn44.6:1.1–1.3",
+      "note": "Áp dụng proper_noun_canonical_map v1.1.0-LOCKED: dùng tên Việt quen thuộc ‘Xá-lợi-phất’, ‘Ba-la-nại’, ‘Vườn Nai’, ‘Đại Mục-kiền-liên’ (sn44.7); bảo toàn chính tả Pāli đủ dấu phụ ‘Isipatana’, ‘Mahākoṭṭhika’ (khớp sn44_b02, R1-02). Dọn sạch 100% ký hiệu ‘…pe…’ thành ‘…’ và khôi phục dòng ‘(sāyeva pucchā.)’ tại sn44.5:1.2 cùng 3 dòng chỉ mục ‘Kinh thứ năm / thứ sáu / thứ bảy.’."
+    },
+    {
+      "seg_id": "sn44.5:1.4, 1.9, 1.15",
+      "note": "Bốn hiệu đính trọng yếu so với bản HTMC: (1) ‘pariḷāha’ (cơn sốt, sự thiêu đốt phiền não; pari + √dah) sửa thành ‘nhiệt não’ (bản HTMC dịch nhầm ‘nhiệt tâm’ mang nghĩa tích cực); (2) tách bạch ‘pema’ (ái luyến) với ‘taṇhā’ (khát ái); (3) ‘avigata-/vigata-’ dịch sát ‘chưa lìa / đã lìa’ thay vì ‘đoạn trừ’ (pahīna); (4) giữ sắc thái ‘-pi’ của ‘tipissa hoti’ (‘cũng khởi lên ý nghĩ’, R1-04) đồng bộ sn44.4 (sn44_b02)."
+    },
+    {
+      "seg_id": "sn44.6:1.3–1.8",
+      "note": "Khôi phục tính từ ‘sāraṇīyaṁ’ (‘đáng ghi nhớ’) tại 1.3; sửa lỗi trích dẫn lồng nhau và số ít ‘etampi’ tại 1.4–1.7; bổ sung hô ngữ ‘này Hiền giả’ cho ‘āvuso’ bị bỏ sót tại 1.6 (R1-01 MEDIUM) và chèn khoảng trắng trước ‘—’ (R1-05), đưa tỷ lệ khớp ‘āvuso’ toàn lô lên 100%."
+    },
+    {
+      "seg_id": "sn44.6:2.1–6.6",
+      "note": "Khôi phục phủ định kép ‘không như thật biết, không như thật thấy’ (ajānato apassato) ở cả 6 vị trí (2.1, 2.5, 2.8, 4.3, 5.3, 6.3); tách rõ bộ ba ‘thích thú – đắm say – hoan hỷ’ (ārāma – rata – sammudita); khóa thuật ngữ ‘chấp thủ’ (upādāna), ‘khát ái’ (taṇhā), ‘các hành’ (saṅkhāresu); phân biệt ‘pariyāya’ (‘cách giải thích’) với ‘hetu–paccaya’ (‘nhân–duyên’) và xử lý mượt dấu phẩy thừa ‘neva, hoti’ trong MS tại 5.6. Giữ vị trí hô ngữ tự nhiên ở uẩn 2–5 (R1-10)."
+    },
+    {
+      "seg_id": "sn44.6:7.2–7.3",
+      "note": "Hiệu đính sai lệch giáo lý nghiêm trọng của bản HTMC tại 7.3: ‘vaṭṭaṁ’ (vòng luân hồi, vòng sinh tử; cf. saṁsāravaṭṭa) bị dịch nhầm thành ‘được tăng trưởng’ (lẫn với vaḍḍhi) -> sửa chuẩn thành ‘không còn vòng luân hồi để có thể nêu rõ nữa.’; chuẩn hóa ‘Ð’ (U+00D0) -> ‘Đ’ (U+0110) và ‘khát ái’."
+    },
+    {
+      "seg_id": "sn44.7:1.1–1.2, 2.1–3.4, 5.1–5.2",
+      "note": "Chuẩn hóa 10 câu hỏi abyākata: ‘asassato’ dịch sát là ‘không thường còn’ (khác ‘anicca’ = vô thường); ‘aññaṁ jīvaṁ aññaṁ sarīraṁ’ là ‘sinh mạng khác, thân thể khác’; đồng bộ 4 mệnh đề Như Lai sau khi chết theo TM. Giữ ‘du sĩ ngoại đạo Vacchagotta’ khớp TM 5.2 và sn44_b04 (R1-07), phân biệt sắc thái ‘bho/bhavaṁ’ với ‘bhante/āyasmā’ (R1-08) và tách nhịp ‘-ti vā’ (‘hay’) với ‘-tipi’ (ngắt phẩy, R1-11)."
+    },
+    {
+      "seg_id": "sn44.7:3.1, 3.3, 4.1–4.12, 5.4, 7.1–7.11",
+      "note": "Chèn khoảng trắng trước cả 4 dấu ‘—’ tại sn44.7:3.1, 3.3, 4.4, 4.10 khớp Bilara và sn44_b02/sn42_b04 (R1-05). Hiệu đính trật tự chủ ngữ ‘esohamasmi / nesohamasmi’ -> ‘tôi là cái này / tôi không phải là cái này’ (TM 4.8–4.9, 7.8–7.9). Vá lỗi khuyết ngoặc kép đóng của MS tại sn44.7:5.4 (R1-09), giữ cân bằng ‘“/”’ = 41/41 và ‘‘/’’ = 96/96 (diff=0/0) cho từng bài lẫn toàn lô."
+    },
+    {
+      "seg_id": "sn44.7:8.1–8.6",
+      "note": "Bỏ từ ‘nam’ thêm vào trước ‘đệ tử’ (sāvaka) và sửa ‘nay con đi đến’ thành quá khứ đơn ‘vừa rồi tôi đã đến gặp’ (idānāhaṁ … apucchiṁ, đúng vị thế ngang hàng của Vacchagotta). Theo R1-06, tinh chỉnh đồng thời cả 8.2 và 8.6: đổi ‘đồng nhất’ (samessati) thành ‘hòa hợp’ và ‘về điều tối thượng này’ (yadidaṁ aggapadasmiṁ) thành ‘về điểm tối thượng ấy’."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "sn44.6:1.6",
+      "minh_chau": "Ðược hỏi vậy, Hiền giả trả lời: “Thế Tôn không trả lời: ‘Như Lai có tồn tại sau khi chết …",
+      "new_vi": "‘Điều này cũng không được Thế Tôn tuyên thuyết, này Hiền giả —",
+      "reason": "R1-01 ACCEPTED (bổ sung hô ngữ ‘này Hiền giả’ cho ‘āvuso’ bị bỏ sót) & R1-05 ACCEPTED (khoảng trắng trước ‘—’)."
+    },
+    {
+      "seg_id": "sn44.7:3.1, 3.3, 4.4, 4.10",
+      "minh_chau": "… thời trả lời như thế này: / … trả lời như vầy: / … không có trả lời như vầy:",
+      "new_vi": "Giữ nguyên dấu ‘—’ khớp 1-1 Bilara Pāli và chèn 1 khoảng trắng trước ‘—’ (‘như vầy —’) đồng bộ sn44_b02 và sn42_b04.",
+      "reason": "R1-05 ACCEPTED."
+    },
+    {
+      "seg_id": "sn44.7:8.2, 8.6",
+      "minh_chau": "Vì rằng giữa Ðạo sư với nam đệ tử, ý nghĩa với ý nghĩa, văn ngôn với văn ngôn có sự tương đồng, có sự tương hòa, không có sự mâu thuẫn, tức là tối thượng văn cú.",
+      "new_vi": "Thật đáng ngạc nhiên thay, giữa Bậc Đạo sư và người đệ tử, ý nghĩa với ý nghĩa, văn tự với văn tự lại ăn khớp, hòa hợp và không mâu thuẫn nhau về điểm tối thượng ấy!",
+      "reason": "R1-06 MODIFIED (đổi ‘đồng nhất’ -> ‘hòa hợp’, ‘về điều tối thượng này’ -> ‘về điểm tối thượng ấy’ đồng bộ cả 8.2 và 8.6)."
+    },
+    {
+      "seg_id": "sn44.5:0.3, 44.6:0.3",
+      "minh_chau": "44.5. Sāriputta—Kotthika (3) (hay Ái) / 44.6. Sāriputta—Kotthika (4) (hay Vườn)",
+      "new_vi": "Giữ nguyên ‘Kinh Xá-lợi-phất Và Koṭṭhika Thứ Ba (Tatiyasāriputtakoṭṭhikasutta)’ và ‘Thứ Tư (Catutthasāriputtakoṭṭhikasutta)’ khớp config.py.",
+      "reason": "R1-03 REJECTED (bảo toàn khóa vi_title_canon)."
+    },
+    {
+      "seg_id": "sn44.5:1.1, 44.6:1.1–1.3",
+      "minh_chau": "Tôn giả Mahà Kotthika",
+      "new_vi": "Giữ nguyên ‘Tôn giả Mahākoṭṭhika’ đối chiếu ‘Tôn giả Đại Mục-kiền-liên’ (sn44.7).",
+      "reason": "R1-02 REJECTED (tuân thủ proper_noun_canonical_map v1.1.0-LOCKED và đồng bộ sn44_b02)."
+    },
+    {
+      "seg_id": "sn44.7:1.1, 1.2, 5.1, 5.2",
+      "minh_chau": "du sĩ Vacchagotta",
+      "new_vi": "Giữ nguyên ‘du sĩ ngoại đạo Vacchagotta’.",
+      "reason": "R1-07 REJECTED (đồng bộ TM sn44.7:5.2, v1.1.0-LOCKED và sn44_b04)."
+    }
+  ]
+}

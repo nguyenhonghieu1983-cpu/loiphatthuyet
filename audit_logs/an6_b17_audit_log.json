@@ -1,0 +1,142 @@
+{
+  "batch_id": "an6_b17",
+  "phase": "phase5_13",
+  "role": "T2",
+  "sutta_range": "an6.62",
+  "label": "AN 6.62 Phẩm 6 phần 4 (Mahāvagga) (157 đoạn)",
+  "segment_count": 157,
+  "final_sha256": "76430030eeb93841cc8daa55114bbf8c78b1e541cef0820ced9c0452d3d3d263",
+  "gate1_note": "gate1_report.json ghi nhận passed=true, hard_error_count=0, warning_count=0 trên 157 phân đoạn T1 (sha256=c09b9538e0f3901ff28c57519c9f1e76506f7668de020c136cc067942d1a79e7).",
+  "gate1_warnings_adjudicated": [],
+  "r1_total_findings": 9,
+  "decision_counts": {
+    "ACCEPTED": 6,
+    "MODIFIED": 1,
+    "REJECTED": 2
+  },
+  "edited_segments_count": 35,
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "seg_id": "an6.62:4.7",
+      "severity": "MAJOR",
+      "category": "omission",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn. Nguyên bản Pāli 'Yato ca kho ahaṁ, ānanda, devadattassa vālaggakoṭinittudanamattampi sukkadhammaṁ na addasaṁ;' có rõ hô cách 'ānanda', đối xứng trực tiếp với an6.62:4.4 ('Này Ānanda, chừng nào...') và an6.62:5.5 ('Cũng vậy, này Ānanda, từ khi...'). Bản T1 lược mất 'này Ānanda' là thiếu sót rõ ràng từ nguyên bản. Khôi phục 'Nhưng, này Ānanda, từ khi...' (đồng thời kết hợp chỉnh cụm 'vết châm của đầu mũi lông' theo R1-06).",
+      "applied_change": "an6.62:4.7: 'Nhưng từ khi Ta ...' → 'Nhưng, này Ānanda, từ khi Ta ...' (kèm hiệu đính R1-06: 'dù chỉ bằng vết châm của đầu mũi lông')."
+    },
+    {
+      "id": "R1-02",
+      "seg_id": "an6.62:0.1",
+      "severity": "LOW",
+      "category": "header_completeness",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ. Theo quy ước khóa cứng xuyên suốt dự án AN 6 (đồng bộ an6.1–6.56 / an6_b01..an6_b14 và tiền lệ AN 5), khóa ':0.1' luôn ghi thống nhất 'Tăng Chi Bộ 6' không kèm số kinh '.62'. Hai khóa ':0.2' ('6. Phẩm Lớn') và ':0.3' ('Kinh Trí Về Căn Tánh Con Người') đều thuần Việt sạch, chính xác và không kèm Pāli.",
+      "applied_change": "Không sửa; giữ nguyên 'Tăng Chi Bộ 6' tại an6.62:0.1."
+    },
+    {
+      "id": "R1-03",
+      "seg_id": "an6.62:3.6",
+      "severity": "LOW",
+      "category": "punctuation_nested_quote",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Nguyên bản Pāli đánh dấu dứt lời tuyên bố về Devadatta bằng tiểu từ trích dẫn 'ti' tại 'atekicchoti,' trước câu hỏi 'udāhu kenacideva pariyāyenā'ti?'. Mở và đóng cặp ngoặc trích dẫn cấp 3 '“...”' (luân phiên chuẩn “/” → ‘/’ → “/” bên trong phạm vi 3.2–3.8) giúp phân định rành mạch ranh giới câu trích tương đương an6.62:2.5, đồng thời đặt dấu phẩy sau dấu đóng '”' khớp 'atekicchoti,' và giữ tổng cặp ngoặc toàn bài cân bằng tuyệt đối (diff=0/0).",
+      "applied_change": "an6.62:3.6: bọc câu trích cấp 3 bằng cặp '“...”' → “Devadatta phải rơi vào đọa xứ, phải rơi vào địa ngục, lưu lại suốt một kiếp, không thể cứu chữa được”, hay chỉ là do một lối nói nào đó thôi?’"
+    },
+    {
+      "id": "R1-04",
+      "seg_id": "an6.62:10.8, an6.62:10.21, an6.62:11.5, an6.62:11.18",
+      "severity": "LOW",
+      "category": "grammar_redundancy",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận loại bỏ lặp tương phản kép 'Tuy nhiên, ... nhưng ...' trong cùng một câu. Tuy nhiên, điều chỉnh phương án R1: giữ nguyên vế mở 'Tuy nhiên, người ấy còn có cội gốc [thiện/bất thiện] chưa bị chặt đứt' (không đổi sang 'Vả lại' hay 'vẫn còn') để bảo toàn song đối nguyên văn với 'Atthi ca khvassa [a]kusalamūlaṁ asamucchinnaṁ' tại an6.62:7.5, 7.14, 8.5, 8.14; thay ', nhưng cội gốc ấy cũng...' bằng ', và cội gốc ấy cũng...' để diễn đạt mạch lạc liên kết 'tampi' ('cội gốc ấy cũng') mà không lặp tương phản.",
+      "applied_change": "an6.62:10.8, 10.21, 11.5, 11.18: 'chưa bị chặt đứt, nhưng cội gốc ấy cũng đang đi đến chỗ bị nhổ tận gốc hoàn toàn.' → 'chưa bị chặt đứt, và cội gốc ấy cũng đang đi đến chỗ bị nhổ tận gốc hoàn toàn.'"
+    },
+    {
+      "id": "R1-05",
+      "seg_id": "an6.62:7.5, an6.62:7.14, an6.62:8.5, an6.62:8.14",
+      "severity": "LOW",
+      "category": "omission_clarity",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn. Trong mệnh đề 'tamhā tassa kusalā kusalaṁ pātubhavissati.' (7.5, 7.14) và đối xứng 'akusalā akusalaṁ' (8.5, 8.14), 'tamhā ... kusalā' (sở xuất cách trung tính) quy chiếu trực tiếp về 'kusalamūlaṁ' đứng ngay trước đó, còn đại từ 'tassa' chỉ đối tượng 'nơi người ấy'. Khôi phục 'từ cội gốc [bất] thiện ấy' và 'nơi người ấy' làm rõ mạch quy chiếu ngữ pháp và khôi phục trọn vẹn thành phần Pāli.",
+      "applied_change": "an6.62:7.5, 7.14: '; từ điều thiện ấy, điều thiện sẽ hiện ra.' → '; từ cội gốc thiện ấy, điều thiện sẽ hiện ra nơi người ấy.'; an6.62:8.5, 8.14: tương ứng với 'cội gốc bất thiện ấy' và 'điều bất thiện'."
+    },
+    {
+      "id": "R1-06",
+      "seg_id": "an6.62:4.4, an6.62:4.7, an6.62:5.4, an6.62:5.5, an6.62:9.4, an6.62:9.11, an6.62:12.4, an6.62:12.11",
+      "severity": "INFO",
+      "category": "etymology_phrasing",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Trong hợp từ 'vālaggakoṭinittudanamattampi/pi', 'nittudana-matta' là danh từ chỉ mức độ/kích cỡ của vết châm bằng đầu mũi lông. Cách viết 'dù chỉ bằng vết châm của đầu mũi lông' khắc phục chỗ khuyết danh từ đơn vị của T1 ('bằng đầu mũi lông châm vào'), bám sát từng thành tố từ nguyên mà không tự thêm 'đuôi ngựa' như bản tham khảo HTMC, và khớp tự nhiên trong cả 8 ngữ cảnh (bao gồm 'một chỗ nào dù chỉ bằng vết châm của đầu mũi lông mà không dính phân' ở an6.62:5.4).",
+      "applied_change": "Đồng bộ 8/8 phân đoạn (4.4, 4.7, 5.4, 5.5, 9.4, 9.11, 12.4, 12.11): 'dù chỉ bằng đầu mũi lông châm vào' → 'dù chỉ bằng vết châm của đầu mũi lông'."
+    },
+    {
+      "id": "R1-07",
+      "seg_id": "an6.62:7.16-7.18, an6.62:8.16-8.18, an6.62:9.12-9.14, an6.62:10.23-10.25, an6.62:11.20-11.22, an6.62:12.12-12.14",
+      "severity": "INFO",
+      "category": "lexical_nuance",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận. Đổi liên từ mở đầu cụm đúc kết ba câu 'Evampi kho, ānanda,' từ 'Cũng vậy, này Ānanda,' sang 'Như thế này nữa, này Ānanda,' (phương án 1 của R1-07) giúp phân biệt rạch ròi giữa 'Evampi' (evaṁ + api: kết luận từng phương diện tri kiến) và 'Evamevaṁ' ('Cũng vậy,' — nối ví dụ sang ứng dụng ngay trước đó ở 7.10, 8.10, 9.8, 10.17, 11.14, 12.8). Giữ nguyên cấu trúc sát Pāli ở câu 'tathāgatassa purisindriyañāṇaṁ cetasā ceto paricca viditaṁ hoti'.",
+      "applied_change": "Đồng bộ 18/18 phân đoạn đúc kết (7.16–7.18, 8.16–8.18, 9.12–9.14, 10.23–10.25, 11.20–11.22, 12.12–12.14): 'Cũng vậy, này Ānanda,' → 'Như thế này nữa, này Ānanda,'."
+    },
+    {
+      "id": "R1-08",
+      "seg_id": "an6.62:5.8",
+      "severity": "INFO",
+      "category": "punctuation_nuance",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ. Động từ 'vibhajissāmi' ở thì tương lai trần thuật (ngôi 1 số ít: 'Ta sẽ phân tích'); dấu '?' cuối đoạn trong Bilara Mahāsaṅgīti biểu thị ngữ khí mời gọi lịch sự chứ không phải câu hỏi nghi vấn có tiểu từ nghi vấn. Giữ dấu chấm '.' (đồng thuận với bản HTMC và Sujato) tự nhiên hơn và tránh phải thêm cụm ', được chăng?' vốn không có mặt trong nguyên bản Pāli.",
+      "applied_change": "Không sửa; giữ dấu chấm '.' tại an6.62:5.8."
+    },
+    {
+      "id": "R1-09",
+      "seg_id": "an6.62:10.15",
+      "severity": "INFO",
+      "category": "source_reading_note",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận ghi nhận ngữ văn. Cụm 'abhido addharattaṁ bhattakālasamaye' trong Bilara Mahāsaṅgīti được dịch sát nghĩa đen 'gần đến nửa đêm vào giờ ăn', tương xứng với an6.62:11.12 ('abhido majjhanhike bhattakālasamaye' — 'gần đến giữa trưa vào giờ ăn') và khớp bản dịch Sujato ('nearly time for the midnight meal'). Bảo toàn trung thành nguyên bản, không lược bỏ 'vào giờ ăn'.",
+      "applied_change": "Không sửa văn bản; giữ nguyên 'gần đến nửa đêm vào giờ ăn' tại an6.62:10.15."
+    }
+  ],
+  "philological_notes": [
+    "an6.62:0.1–0.3 — Tiêu đề chuẩn toàn dự án AN 6: giữ ':0.1' = 'Tăng Chi Bộ 6' (bác bỏ R1-02 để đồng bộ an6.1–6.56); ':0.2' = '6. Phẩm Lớn' (khớp an6_b14); ':0.3' = 'Kinh Trí Về Căn Tánh Con Người' (Purisindriyañāṇasutta, giữ nguyên, không đổi — khắc phục lỗi tiêu đề 'Lời Cảm Hứng' và ký tự Ð U+00D0 của bản HTMC).",
+    "an6.62:2.5 & 3.6 — Hiệu đính trọng yếu 'udāhu kenacideva pariyāyena' = 'hay chỉ là do một lối nói nào đó thôi?' (sửa lỗi HTMC dịch nhầm thành 'nhờ một Thiên nhân'); đồng thời tại 3.6 mở cặp ngoặc cấp 3 '“...”' để đánh dấu ranh giới tiểu từ trích dẫn 'ti' tại 'atekicchoti,' (R1-03), cân bằng tuyệt đối hệ ngoặc kép/đơn toàn bài.",
+    "an6.62:3.2–3.8 — Bảo toàn dịch đủ 1–1 toàn bộ 7 phân đoạn mà bản EN Sujato lược gọn; giữ nhất quán địa danh 'Kiều-tát-la' (theo bảng chuẩn v1.1.0-LOCKED) và dấu phụ Pāli cho Daṇḍakappaka, Aciravatī, Ānanda, sửa các lỗi chính tả của bản HTMC.",
+    "an6.62:4.4, 4.7, 5.4, 5.5, 9.4, 9.11, 12.4, 12.11 — Khôi phục hô cách 'này Ānanda' tại 4.7 (R1-01, lỗi MAJOR) để khớp đối xứng với 4.4 và 5.5; đồng bộ 8/8 cụm 'vālaggakoṭinittudanamattampi/pi' thành 'dù chỉ bằng vết châm của đầu mũi lông' (R1-06), vừa đúng từ nguyên danh từ 'nittudana-matta' vừa không thêm chú giải 'đuôi ngựa'.",
+    "an6.62:5.5–5.8 — Bảo toàn mệnh đề phủ định 'yato ... na addasaṁ; athāhaṁ ... byākāsiṁ' (khắc phục lỗi đảo nghĩa khẳng định nghiêm trọng của bản HTMC); giữ dấu chấm '.' tại 5.8 cho động từ tương lai trần thuật 'vibhajissāmi' (bác bỏ R1-08).",
+    "an6.62:6.1–6.5 — Khớp trọn bộ mẫu TM chuẩn và thuật ngữ khóa cứng Hiến pháp v1.1.0-LOCKED: 'bạch Thế Tôn', 'này Ānanda', 'hãy khéo tác ý' (sādhukaṁ manasi karohi), 'Tỷ-kheo', 'Như Lai', 'Niết-bàn'.",
+    "an6.62:7.5, 7.14, 8.5, 8.14 — Khôi phục đại từ 'tassa' ('nơi người ấy') và quy chiếu sở xuất cách 'tamhā ... kusalā/akusalā' về 'cội gốc thiện / bất thiện ấy' (R1-05); đồng thời tại 7.16–7.18..12.12–12.14 đổi 18/18 vị trí 'Evampi' sang 'Như thế này nữa, này Ānanda,' (R1-07) để phân tách rõ với 'Evamevaṁ' ('Cũng vậy, này Ānanda,').",
+    "an6.62:10.8, 10.21, 11.5, 11.18 & 10.13–10.15, 11.10–11.12 — Loại bỏ lặp tương phản kép 'Tuy nhiên, ... nhưng ...' bằng ', và cội gốc ấy cũng...' đồng thời bảo toàn song đối 'Atthi ca khvassa ... asamucchinnaṁ' với 7.5/8.5 (R1-04) và không tự thêm tác nhân 'bởi người ấy'; giữ nguyên thì tương lai/quá khứ đối chiếu ở ví dụ mặt trời lặn/mọc và giữ nguyên 'gần đến nửa đêm vào giờ ăn' (abhido addharattaṁ bhattakālasamaye) ở 10.15 (R1-09).",
+    "an6.62:12.1 & 13.1–13.3 — Giữ chính xác bản MS Pāli không có 'evaṁ' ở 12.1 (nên không thêm 'như sau'); bảo toàn thứ tự chuẩn 13.2 ('một hạng bị thối đọa, một hạng không bị thối đọa, một hạng chắc chắn nhập Niết-bàn' — khắc phục lỗi đảo thứ tự của HTMC) và giữ lại câu kết 13.3 ('Thứ tám.')."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an6.62:3.6",
+      "update": "Thêm cặp ngoặc trích dẫn cấp 3 '“...”' quanh lời tuyên bố về Devadatta theo ranh giới 'ti' tại 'atekicchoti,' để cân bằng rõ với an6.62:2.5 (R1-03)."
+    },
+    {
+      "seg_id": "an6.62:4.7",
+      "update": "Khôi phục hô cách 'này Ānanda' bị sót ('Nhưng, này Ānanda, từ khi Ta...') khớp với 4.4 và 5.5 (R1-01, MAJOR)."
+    },
+    {
+      "seg_id": "an6.62:4.4, 4.7, 5.4, 5.5, 9.4, 9.11, 12.4, 12.11",
+      "update": "Đồng bộ hiệu đính 'vālaggakoṭinittudanamattampi/pi' → 'dù chỉ bằng vết châm của đầu mũi lông' thay vì 'bằng đầu mũi lông châm vào' (R1-06)."
+    },
+    {
+      "seg_id": "an6.62:7.5, 7.14, 8.5, 8.14",
+      "update": "Làm rõ quy chiếu 'tamhā ... kusalā/akusalā' về 'cội gốc [bất] thiện ấy' và khôi phục 'tassa' = 'nơi người ấy' (R1-05)."
+    },
+    {
+      "seg_id": "an6.62:7.16–7.18, 8.16–8.18, 9.12–9.14, 10.23–10.25, 11.20–11.22, 12.12–12.14",
+      "update": "Đổi 18/18 vị trí 'Evampi' từ 'Cũng vậy, này Ānanda,' → 'Như thế này nữa, này Ānanda,' để phân biệt với 'Evamevaṁ' (R1-07)."
+    },
+    {
+      "seg_id": "an6.62:10.8, 10.21, 11.5, 11.18",
+      "update": "Bỏ lặp tương phản kép 'Tuy nhiên, ... nhưng ...' → 'Tuy nhiên, ... chưa bị chặt đứt, và cội gốc ấy cũng đang đi đến chỗ bị nhổ tận gốc hoàn toàn.' (R1-04, MODIFIED)."
+    },
+    {
+      "seg_id": "an6.62:0.1, 5.8, 10.15",
+      "update": "Xác nhận giữ nguyên: ':0.1' = 'Tăng Chi Bộ 6' theo chuẩn AN 6 (R1-02 REJECTED); '5.8' giữ dấu '.' (R1-08 REJECTED); '10.15' giữ 'gần đến nửa đêm vào giờ ăn' đúng MS Pāli (R1-09 ACCEPTED)."
+    }
+  ]
+}

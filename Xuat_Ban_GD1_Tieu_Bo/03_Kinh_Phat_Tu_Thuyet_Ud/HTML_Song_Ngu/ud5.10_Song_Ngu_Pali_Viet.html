@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ud 5.10 — Kinh Cūḷapanthaka (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Ud 5.10 · Kinh Cūḷapanthaka</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_UD.html">Mục lục</a> · <a class="nav-link" href="ud5.9_Song_Ngu_Pali_Viet.html">&larr; Ud 5.9</a> · <a class="nav-link" href="ud6.1_Song_Ngu_Pali_Viet.html">Ud 6.1 &rarr;</a></div>
+    <h1 class="doc-title">Ud 5.10 — Kinh Cūḷapanthaka</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Cūḷapanthakasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Phật Tự Thuyết (Udāna) — Phẩm 5: Phẩm Soṇa (Soṇavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 20 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-ud5.10:0.1"><div class="vi-line"><span class="seg-id">ud5.10:0.1</span> Cảm Hứng Ngữ 5.10</div><div class="pali-line">Udāna 5.10</div></div><div class="seg seg-h1" id="seg-ud5.10:0.2"><div class="vi-line"><span class="seg-id">ud5.10:0.2</span> Kinh Cūḷapanthaka</div><div class="pali-line">Cūḷapanthakasutta</div></div><div class="seg seg-para" id="seg-ud5.10:1.1"><div class="vi-line"><span class="seg-id">ud5.10:1.1</span> Tôi đã nghe như vầy:</div><div class="pali-line">Evaṁ me sutaṁ—</div></div><div class="seg seg-para" id="seg-ud5.10:1.2"><div class="vi-line"><span class="seg-id">ud5.10:1.2</span> Một thời, Thế Tôn trú tại Xá-vệ, ở Kỳ Viên, khu vườn của ông Anāthapiṇḍika.</div><div class="pali-line">ekaṁ samayaṁ bhagavā sāvatthiyaṁ viharati jetavane anāthapiṇḍikassa ārāme.</div></div><div class="seg seg-para" id="seg-ud5.10:1.3"><div class="vi-line"><span class="seg-id">ud5.10:1.3</span> Lúc bấy giờ, Tôn giả Cūḷapanthaka đang ngồi không xa Thế Tôn, ngồi kiết-già, giữ thân thẳng đứng, an trú niệm trước mặt.</div><div class="pali-line">Tena kho pana samayena āyasmā cūḷapanthako bhagavato avidūre nisinno hoti pallaṅkaṁ ābhujitvā ujuṁ kāyaṁ paṇidhāya parimukhaṁ satiṁ upaṭṭhapetvā.</div></div><div class="seg seg-para" id="seg-ud5.10:2.1"><div class="vi-line"><span class="seg-id">ud5.10:2.1</span> Thế Tôn trông thấy Tôn giả Cūḷapanthaka đang ngồi không xa, ngồi kiết-già, giữ thân thẳng đứng, an trú niệm trước mặt.</div><div class="pali-line">Addasā kho bhagavā āyasmantaṁ cūḷapanthakaṁ avidūre nisinnaṁ pallaṅkaṁ ābhujitvā ujuṁ kāyaṁ paṇidhāya parimukhaṁ satiṁ upaṭṭhapetvā.</div></div><div class="seg seg-para" id="seg-ud5.10:3.1"><div class="vi-line"><span class="seg-id">ud5.10:3.1</span> Rồi sau khi hiểu rõ ý nghĩa ấy, vào lúc bấy giờ Thế Tôn thốt lên lời cảm hứng này:</div><div class="pali-line">Atha kho bhagavā etamatthaṁ viditvā tāyaṁ velāyaṁ imaṁ udānaṁ udānesi:</div></div><div class="seg seg-verse" id="seg-ud5.10:4.1"><div class="vi-line"><span class="seg-id">ud5.10:4.1</span> “Với thân an trú, tâm an trú,</div><div class="pali-line">“Ṭhitena kāyena ṭhitena cetasā,</div></div><div class="seg seg-verse" id="seg-ud5.10:4.2"><div class="vi-line"><span class="seg-id">ud5.10:4.2</span> Khi đứng, khi ngồi hay khi nằm;</div><div class="pali-line">Tiṭṭhaṁ nisinno uda vā sayāno;</div><div class="diff-note"><strong>Đối chiếu (ud5.10:4.2):</strong> Đối chiếu HT. Thích Minh Châu: Ðứng, ngồi hay nằm xuống, — Sửa lỗi ký tự ETH &#x27;Ð&#x27; và sau phân xử T2 dịch sát phân từ trạng thái tĩnh &#x27;sayāno&#x27; là &#x27;khi nằm&#x27; (không phải động tác &#x27;nằm xuống&#x27;), cân xứng cả ba oai nghi.</div></div><div class="seg seg-verse" id="seg-ud5.10:4.3"><div class="vi-line"><span class="seg-id">ud5.10:4.3</span> Tỷ-kheo kiên định giữ niệm này,</div><div class="pali-line">Etaṁ satiṁ bhikkhu adhiṭṭhahāno,</div></div><div class="seg seg-verse" id="seg-ud5.10:4.4"><div class="vi-line"><span class="seg-id">ud5.10:4.4</span> Sẽ chứng thù thắng trước nối sau;</div><div class="pali-line">Labhetha pubbāpariyaṁ visesaṁ;</div><div class="phil-note"><strong>Ngữ văn học (ud5.10:4.4):</strong> pubbāpariyaṁ visesaṁ ... Adassanaṁ maccurājassa gacche: &#x27;pubbāpariya&#x27; (pubba + apariya) chỉ sự thù thắng nối tiếp tuần tự từ giai đoạn trước sang giai đoạn sau (thiền định, Thánh đạo, Thánh quả); &#x27;maccurāja&#x27; là Tử vương (Vua Chết), phân biệt chính xác với danh từ riêng &#x27;Māra&#x27; (Ác ma / Ma vương).</div></div><div class="seg seg-verse" id="seg-ud5.10:4.5"><div class="vi-line"><span class="seg-id">ud5.10:4.5</span> Đã chứng thù thắng trước nối sau,</div><div class="pali-line">Laddhāna pubbāpariyaṁ visesaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-ud5.10:4.6"><div class="vi-line"><span class="seg-id">ud5.10:4.6</span> Vượt khỏi tầm mắt của Tử vương.”</div><div class="pali-line">Adassanaṁ maccurājassa gacche”ti.</div><div class="diff-note"><strong>Đối chiếu (ud5.10:4.6):</strong> Đối chiếu HT. Thích Minh Châu: Vượt tầm mắt ác ma. — Dịch chuẩn nguyên từ Pāli &#x27;maccurājassa&#x27; là &#x27;của Tử vương&#x27; (Vua Chết), phân biệt rõ với &#x27;Māra&#x27; (Ác ma / Ma vương).</div></div><div class="seg seg-para" id="seg-ud5.10:4.7"><div class="vi-line"><span class="seg-id">ud5.10:4.7</span> Bài kinh thứ mười.</div><div class="pali-line">Dasamaṁ.</div></div><div class="seg seg-para" id="seg-ud5.10:4.8"><div class="vi-line"><span class="seg-id">ud5.10:4.8</span> Phẩm Soṇa, phẩm thứ năm.</div><div class="pali-line">Soṇavaggo pañcamo.</div></div><div class="seg seg-para" id="seg-ud5.10:5.0"><div class="vi-line"><span class="seg-id">ud5.10:5.0</span> Kệ tóm tắt phẩm này:</div><div class="pali-line">Tassuddānaṁ</div></div><div class="seg seg-verse" id="seg-ud5.10:5.1"><div class="vi-line"><span class="seg-id">ud5.10:5.1</span> Thân ái, Thọ ngắn, Bệnh cùi,</div><div class="pali-line">Piyo appāyukā kuṭṭhī,</div><div class="diff-note"><strong>Đối chiếu (ud5.10:5.1):</strong> Đối chiếu HT. Thích Minh Châu: (bản cũ lược bỏ hoàn toàn phần kết Phẩm 5 và kệ tóm tắt uddāna) — Khôi phục đầy đủ dòng kết phẩm (&#x27;Soṇavaggo pañcamo&#x27;) và 4 câu kệ tóm tắt Phẩm 5 (&#x27;Tassuddānaṁ&#x27;) theo đúng nguyên bản Mahāsaṅgīti Bilara.</div></div><div class="seg seg-verse" id="seg-ud5.10:5.2"><div class="vi-line"><span class="seg-id">ud5.10:5.2</span> Các cậu bé, Lễ Bố-tát;</div><div class="pali-line">kumārakā uposatho;</div></div><div class="seg seg-verse" id="seg-ud5.10:5.3"><div class="vi-line"><span class="seg-id">ud5.10:5.3</span> Soṇa, Revata, Phá Tăng,</div><div class="pali-line">Soṇo ca revato bhedo,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-ud5.10:5.4"><div class="vi-line"><span class="seg-id">ud5.10:5.4</span> Cười cợt cùng Panthaka.</div><div class="pali-line">sadhāya panthakena cāti.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_UD.html">Mục lục</a> · <a class="nav-link" href="ud5.9_Song_Ngu_Pali_Viet.html">&larr; Ud 5.9</a> · <a class="nav-link" href="ud6.1_Song_Ngu_Pali_Viet.html">Ud 6.1 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>5.10. Kinh Phật Tự Thuyết 5.10 (Ud 61)</h2><p>- **Mã kinh:** `UD 5.10` (*Cūḷapanthakasutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Phật Tự Thuyết (Udāna)<br>- **Phẩm / Chương:** Chương 5: Phẩm Trưởng lão Soṇa (Soṇavagga)<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [UD 5.10 — *Cūḷapanthakasutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/03_Kinh_Phat_Tu_Thuyet_ud/ud5.10_Culapanthakasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/ud5.10](https://suttacentral.net/ud5.10)</p><p>---</p><p>Như vầy tôi nghe:</p><p>Một thời Thế Tôn trú ở *Sàvatthi*, tại *Jetavana,* khu vườn ông *Anàthapindika.* Lúc bấy giờ, Tôn giả *Cùlapanthaka* ngồi không xa Thế Tôn bao nhiêu, ngồi kiết già, lưng thẳng để niệm trước mặt. Thế Tôn thấy Tôn giả *Cùlapanthaka* ngồi không xa bao nhiêu, ngồi kiết già, lưng thẳng để niệm trước mặt.</p><p>Thế Tôn, sau khi hiểu biết ý nghĩa này, ngay trong lúc ấy, nói lên lời cảm hứng:</p><p>&gt; *10. Với thân, tâm an trú,*<br>&gt; *Ðứng, ngồi hay nằm xuống,*<br>&gt; *Tỷ-kheo an trú niệm,*<br>&gt; *Trước sau được thù thắng,*<br>&gt; *Trước sau được thù thắng,*<br>&gt; *Vượt tầm mắt ác ma.*</p><p>**BuddhaSasana Home Page**  <br>This document is written in Vietnamese, with **Unicode Times** font</p><p>**Tiểu Bộ - Khuddhaka Nikaya**  <br>*Hòa thượng Thích Minh Châu dịch Việt*</p><p>**Chương 6-8**</p><p>&gt; Chương 6: Phẩm Sanh Ra Ðã Mù<br>&gt; Chương 7: Phẩm Nhỏ<br>&gt; Chương 8: Phẩm Pataligamiya</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb13-ptt2.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb13-ptt2.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

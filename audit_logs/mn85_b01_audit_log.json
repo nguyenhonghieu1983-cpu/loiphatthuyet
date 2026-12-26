@@ -1,0 +1,524 @@
+{
+  "batch_id": "mn85_b01",
+  "phase": "phase3_09",
+  "sha256_final": "0212e7c7be8fb7c1f216ddadc166c7361e02218eb66688c102004046bf26f7e8",
+  "final_sha256": "0212e7c7be8fb7c1f216ddadc166c7361e02218eb66688c102004046bf26f7e8",
+  "summary": {
+    "total_findings": 19,
+    "accepted": 10,
+    "modified": 9,
+    "rejected": 0,
+    "gate1_warnings_resolved": 6,
+    "t2_extra_refinements": 0,
+    "gate2_hard_errors": 0,
+    "gate2_warnings": 6,
+    "philological_notes_count": 9,
+    "segments_total": 144,
+    "segments_modified": 34,
+    "final_sha256": "0212e7c7be8fb7c1f216ddadc166c7361e02218eb66688c102004046bf26f7e8",
+    "final_sha256_short12": "0212e7c7be8f",
+    "modified_segment_ids": [
+      "mn85:2.1",
+      "mn85:3.1",
+      "mn85:3.2",
+      "mn85:3.3",
+      "mn85:3.5",
+      "mn85:4.1",
+      "mn85:4.2",
+      "mn85:4.3",
+      "mn85:4.5",
+      "mn85:4.7",
+      "mn85:4.8",
+      "mn85:4.9",
+      "mn85:4.11",
+      "mn85:5.1",
+      "mn85:5.4",
+      "mn85:6.1",
+      "mn85:7.1",
+      "mn85:7.2",
+      "mn85:7.4",
+      "mn85:7.5",
+      "mn85:7.10",
+      "mn85:7.14",
+      "mn85:7.16",
+      "mn85:8.1",
+      "mn85:9.1",
+      "mn85:9.2",
+      "mn85:9.3",
+      "mn85:11.8",
+      "mn85:12.23",
+      "mn85:12.33",
+      "mn85:14.2",
+      "mn85:14.4",
+      "mn85:16.5",
+      "mn85:16.9"
+    ],
+    "quote_balance": {
+      "double_curly": "13/13",
+      "single_curly": "32/32",
+      "parens": "0/0",
+      "dq_diff": 0,
+      "dq_min_depth": 0,
+      "dq_max_depth": 1,
+      "dq_end_depth": 0,
+      "sq_diff": 0,
+      "sq_min_depth": 0,
+      "sq_max_depth": 1,
+      "sq_end_depth": 0,
+      "paren_diff": 0,
+      "paren_min_depth": 0,
+      "paren_max_depth": 0,
+      "paren_end_depth": 0,
+      "straight_quotes": 0,
+      "guillemets": 0,
+      "double_sq_closing": 0,
+      "nesting_errors": 0,
+      "em_dash_vi": 0,
+      "em_dash_pali": 2,
+      "ascii_ellipsis": 0,
+      "u00d0": 0,
+      "non_nfc": 0,
+      "hidden_chars": 0,
+      "double_spaces": 0,
+      "bad_dialect": 0,
+      "html": 0,
+      "square_brackets": 0
+    }
+  },
+  "adjudications": [
+    {
+      "id": "R1-001",
+      "finding_id": "R1-001",
+      "seg_id": "mn85:0.2",
+      "source": "R1",
+      "severity": "LOW",
+      "category": "proper_noun_consistency",
+      "issue": "Tiêu đề dùng Hán-Việt 'Bồ-đề', trong khi toàn bộ thân kinh (mn85:2.1–9.3) giữ nguyên tên Pāli 'Bodhi'.",
+      "pali_evidence": "Bodhirājakumārasutta",
+      "decision": "MODIFIED",
+      "rationale": "Tiếp nhận yêu cầu đồng bộ nội kinh nhưng điều chỉnh theo chiều ngược lại đề xuất đổi tiêu đề sang 'Bodhi': 'config.py' (dòng 2088, 2938–2959) đã khóa tên kinh 'Kinh Vương Tử Bồ-đề', và lô cuối cùng của chính bài kinh (mn85_b04, các đoạn 55.1–61.17) đã dùng nhất quán 'vương tử Bồ-đề' và 'ngài Bồ-đề'. Do đó giữ nguyên mn85:0.2 là 'Kinh Vương Tử Bồ-đề' và chuyển đồng bộ 22 phân đoạn thân kinh (mn85:2.1, 3.1, 3.3, 3.5, 4.1, 4.3, 4.5, 4.7, 4.9, 4.11, 5.1, 5.4, 6.1, 7.1, 7.2, 7.5, 7.10, 7.14, 8.1, 9.1, 9.2, 9.3) từ 'Bodhi' sang 'Bồ-đề' (dòng Pāli song ngữ vẫn bảo toàn nguyên văn 'Bodhi'). Các địa danh/nhân danh chưa có tên Việt chuẩn quen thuộc (Susumāragira, Bhesakaḷā, Bhagga, Sañjikāputta, Kokanada) vẫn giữ chính tả Pāli đủ dấu phụ theo Hiến pháp v1.1.0-LOCKED.",
+      "before": "Kinh Vương Tử Bồ-đề (thân kinh mn85:2.1–9.3 dùng 'vương tử Bodhi')",
+      "after": "Kinh Vương Tử Bồ-đề (đồng bộ 22/22 phân đoạn thân kinh thành 'vương tử Bồ-đề')"
+    },
+    {
+      "id": "R1-002",
+      "finding_id": "R1-002",
+      "seg_id": "mn85:3.2",
+      "source": "R1",
+      "severity": "MEDIUM",
+      "category": "terminology_precision",
+      "issue": "Ba điểm trong công thức hỏi thăm sức khỏe: 'khinh an' (lahuṭṭhāna) dễ nhầm với passaddhi, 'ít hoạn' (appātaṅkaṁ) tối nghĩa, 'an lạc trú' (phāsuvihāraṁ) cứng theo lối Hán-Việt.",
+      "pali_evidence": "appābādhaṁ appātaṅkaṁ lahuṭṭhānaṁ balaṁ phāsuvihāraṁ puccha:",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận toàn bộ ba chẩn đoán ngữ nghĩa xác đáng của R1, đồng thời tinh chỉnh phương án Việt ngữ cho sát Pāli và khớp tiền lệ Trung Bộ (mn21:7.5, mn65:2.2): (1) 'appābādhaṁ' = ít bệnh; (2) 'appātaṅkaṁ' = ít ốm đau (bỏ 'ít hoạn' dễ lẫn với tai hoạn); (3) 'lahuṭṭhānaṁ' (lahu = nhẹ/nhanh + uṭṭhāna = đứng dậy/khởi động) = nhẹ nhàng nhanh nhẹn (bỏ 'khinh an' để tránh nhầm thuật ngữ thiền học 'passaddhi', không thêm chữ 'thể' dư); (4) 'balaṁ' = khỏe mạnh (khôi phục chi phần bị thiếu trong bản HTMC); (5) 'phāsuvihāraṁ' = sống an lạc (mượt mà, tự nhiên hơn 'an lạc trú'). Đồng thời bỏ cụm 'sức khỏe:' không có trong nguyên bản Pāli để câu dẫn vào lời trực tiếp ở 3.3 gọn sắc.",
+      "before": "“Này bạn Sañjikāputta, hãy đi đến chỗ Thế Tôn; đến nơi, nhân danh ta cúi đầu đảnh lễ chân Thế Tôn, hỏi thăm sức khỏe: ít bệnh, ít hoạn, khinh an, khỏe mạnh, an lạc trú:",
+      "after": "“Này bạn Sañjikāputta, hãy đi đến chỗ Thế Tôn; đến nơi, nhân danh ta cúi đầu đảnh lễ chân Thế Tôn, hỏi thăm có ít bệnh, ít ốm đau, nhẹ nhàng nhanh nhẹn, khỏe mạnh, sống an lạc:"
+    },
+    {
+      "id": "R1-003",
+      "finding_id": "R1-003",
+      "seg_id": "mn85:3.3",
+      "source": "R1",
+      "severity": "LOW",
+      "category": "terminology_precision",
+      "issue": "Lặp lại cụm 'ít hoạn, khinh an, ... an lạc trú' từ mn85:3.2.",
+      "pali_evidence": "appābādhaṁ appātaṅkaṁ lahuṭṭhānaṁ balaṁ phāsuvihāraṁ pucchatī’ti.",
+      "decision": "MODIFIED",
+      "rationale": "Đồng bộ công thức hỏi thăm theo phương án tinh chỉnh tại R1-002 (mn85:3.2) và chuyển 'Bodhi' sang 'Bồ-đề' theo R1-001.",
+      "before": "‘Bạch Thế Tôn, vương tử Bodhi cúi đầu đảnh lễ chân Thế Tôn, hỏi thăm Thế Tôn có ít bệnh, ít hoạn, khinh an, khỏe mạnh, an lạc trú.’",
+      "after": "‘Bạch Thế Tôn, vương tử Bồ-đề cúi đầu đảnh lễ chân Thế Tôn, hỏi thăm Thế Tôn có ít bệnh, ít ốm đau, nhẹ nhàng nhanh nhẹn, khỏe mạnh, sống an lạc.’"
+    },
+    {
+      "id": "R1-004",
+      "finding_id": "R1-004",
+      "seg_id": "mn85:4.2",
+      "source": "R1",
+      "severity": "MEDIUM",
+      "category": "pronoun_address_register",
+      "issue": "Sañjikāputta là thanh niên ngoại đạo (māṇava), không đảnh lễ mà chỉ chào hỏi xã giao và gọi Đức Phật là 'bhoto/bhavaṁ/bho gotama'; dịch 'bạch Thế Tôn' dễ nhầm là đệ tử quy kính, còn đại từ 'anh' hơi đời thường.",
+      "pali_evidence": "Sammodanīyaṁ kathaṁ sāraṇīyaṁ vītisāretvā ekamantaṁ nisīdi. Ekamantaṁ nisinno kho sañjikāputto māṇavo bhagavantaṁ etadavoca:",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận cả hai lỗi MEDIUM về ngữ vực và xưng hô: Sañjikāputta chỉ nói lời chào xã giao ('sammodi'), về báo cáo gọi là 'Sa-môn Gotama' (mn85:4.12) và chưa quy y cho đến cuối kinh (mn85:61), do đó 'bạch Thế Tôn:' sai sắc thái quan hệ, cần đổi sang động từ trung tính 'nói với Thế Tôn:' (tương ứng cách dùng ở mn85:61.1). Thay đại từ khẩu ngữ 'anh' bằng 'vị thanh niên' (trang nghiêm hơn 'anh', không mang sắc thái ngôn tình của 'chàng', đồng thời giữ rõ chủ ngữ sau cụm 'cùng Thế Tôn' ở cuối mn85:4.1).",
+      "before": "Sau khi nói những lời chào hỏi thăm viếng thân hữu xong, anh ngồi xuống một bên. Ngồi xuống một bên, thanh niên Sañjikāputta bạch Thế Tôn:",
+      "after": "Sau khi nói những lời chào hỏi thăm viếng thân hữu xong, vị thanh niên ngồi xuống một bên. Ngồi xuống một bên, thanh niên Sañjikāputta nói với Thế Tôn:"
+    },
+    {
+      "id": "R1-005",
+      "finding_id": "R1-005",
+      "seg_id": "mn85:4.3",
+      "source": "R1",
+      "severity": "LOW",
+      "category": "pronoun_address_register",
+      "issue": "Dịch 'bhoto/bhavaṁ/bho gotama' thành 'Tôn giả Gotama' trùng với cách dịch 'āyasmā', khác với 'ngài' dùng cho vương tử Bodhi; lặp công thức hỏi thăm của mn85:3.2.",
+      "pali_evidence": "bhoto gotamassa pāde sirasā vandati, appābādhaṁ appātaṅkaṁ lahuṭṭhānaṁ balaṁ phāsuvihāraṁ pucchati.",
+      "decision": "MODIFIED",
+      "rationale": "Giữ nguyên 'Tôn giả Gotama' cho 'bhoto/bhavaṁ/bho gotama', không đổi sang 'ngài Gotama': đối chiếu toàn bộ kho dịch chuẩn Trung Bộ đã khóa (mn27:27.2, mn30:2.3, mn35:9.4/24.5, mn36:4.1–18.7) và chính bộ nhớ dịch chuẩn TM tại mn85:5.5 ('“Thưa Tôn giả Gotama, đã đến giờ, bữa ăn đã sẵn sàng.”'), 'Tôn giả Gotama' là chuẩn quy ước nhất quán dành cho người ngoài Tăng đoàn tôn xưng Đức Phật (phân biệt rạch ròi với 'Thế Tôn' / 'bhagavā-bhante' của hàng đệ tử, và với 'ngài' khi thanh niên nói với vương tử thế tục ở mn85:4.1, 4.8). Tiếp thu phần đồng bộ công thức hỏi thăm theo R1-002 và 'vương tử Bồ-đề' theo R1-001.",
+      "before": "“Vương tử Bodhi cúi đầu đảnh lễ chân Tôn giả Gotama, hỏi thăm Tôn giả có ít bệnh, ít hoạn, khinh an, khỏe mạnh, an lạc trú.",
+      "after": "“Vương tử Bồ-đề cúi đầu đảnh lễ chân Tôn giả Gotama, hỏi thăm Tôn giả có ít bệnh, ít ốm đau, nhẹ nhàng nhanh nhẹn, khỏe mạnh, sống an lạc."
+    },
+    {
+      "id": "R1-006",
+      "finding_id": "R1-006",
+      "seg_id": "mn85:4.8",
+      "source": "R1",
+      "severity": "LOW",
+      "category": "style_naturalness",
+      "issue": "Chữ 'ấy' (dịch sát 'taṁ') đặt ngay sau 'Tôn giả Gotama' nghe hơi sượng trong tiếng Việt tự nhiên.",
+      "pali_evidence": "“avocumha bhoto vacanena taṁ bhavantaṁ gotamaṁ:",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Trong Pāli, đại từ chỉ định hồi chỉ 'taṁ' đứng trước danh hiệu 'bhavantaṁ gotamaṁ' nhắc lại đối tượng vừa được trao đổi; khi dịch sang tiếng Việt tự nhiên, lược bỏ chữ 'ấy' giúp câu văn trôi chảy mà vẫn giữ nguyên vẹn nghĩa sở chỉ và danh xưng 'Tôn giả Gotama' đã khóa.",
+      "before": "“Chúng tôi đã nhân danh ngài thưa với Tôn giả Gotama ấy rằng:",
+      "after": "“Chúng tôi đã nhân danh ngài thưa với Tôn giả Gotama rằng:"
+    },
+    {
+      "id": "R1-007",
+      "finding_id": "R1-007",
+      "seg_id": "mn85:4.9",
+      "source": "R1",
+      "severity": "LOW",
+      "category": "terminology_precision",
+      "issue": "Lặp lại công thức 'ít hoạn, khinh an, ... an lạc trú' (mn85:3.2) và 'Tôn giả Gotama' (mn85:4.3).",
+      "pali_evidence": "bhoto gotamassa pāde sirasā vandati, appābādhaṁ appātaṅkaṁ lahuṭṭhānaṁ balaṁ phāsuvihāraṁ pucchati.",
+      "decision": "MODIFIED",
+      "rationale": "Giữ 'Tôn giả Gotama' nhất quán với R1-005 và TM mn85:5.5; đồng bộ công thức hỏi thăm theo R1-002 và 'vương tử Bồ-đề' theo R1-001.",
+      "before": "‘Vương tử Bodhi cúi đầu đảnh lễ chân Tôn giả Gotama, hỏi thăm Tôn giả có ít bệnh, ít hoạn, khinh an, khỏe mạnh, an lạc trú.",
+      "after": "‘Vương tử Bồ-đề cúi đầu đảnh lễ chân Tôn giả Gotama, hỏi thăm Tôn giả có ít bệnh, ít ốm đau, nhẹ nhàng nhanh nhẹn, khỏe mạnh, sống an lạc."
+    },
+    {
+      "id": "R1-008",
+      "finding_id": "R1-008",
+      "seg_id": "mn85:4.11",
+      "source": "R1",
+      "severity": "LOW",
+      "category": "punctuation_consistency",
+      "issue": "Chữ 'mong' viết thường sau dấu hai chấm ở mn85:4.10 trong khi các đoạn song song mn85:3.3, 3.5, 4.5 đều viết hoa.",
+      "pali_evidence": "adhivāsetu kira bhavaṁ gotamo bodhissa rājakumārassa svātanāya bhattaṁ saddhiṁ bhikkhusaṅghenā’ti.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận. Do mn85:4.10 đã chuyển dấu '—' của MS thành dấu hai chấm ':', mệnh đề thỉnh mời độc lập 'adhivāsetu...' mở đầu mn85:4.11 nên viết hoa 'Mong' để đồng bộ chính tả dấu câu với mn85:3.3, 3.5 và 4.5 (vẫn không mở ngoặc đơn mới vì lời trích đã mở tại mn85:4.9). Đồng bộ 'Bodhi' thành 'Bồ-đề' theo R1-001.",
+      "before": "mong Tôn giả Gotama nhận lời mời của vương tử Bodhi, ngày mai thọ thực cùng với chúng Tỷ-kheo.’",
+      "after": "Mong Tôn giả Gotama nhận lời mời của vương tử Bồ-đề, ngày mai thọ thực cùng với chúng Tỷ-kheo.’"
+    },
+    {
+      "id": "R1-009",
+      "finding_id": "R1-009",
+      "seg_id": "mn85:5.1",
+      "source": "R1",
+      "severity": "LOW",
+      "category": "clarity_style",
+      "issue": "'Bậc thang cuối cùng' dễ gây nhầm thoáng qua là bậc trên cùng; 'đồng thời' mang hơi hướng hành chính; lặp nhẹ từ 'rồi'.",
+      "pali_evidence": "kokanadañca pāsādaṁ odātehi dussehi santharāpetvā yāva pacchimasopānakaḷevarā, sañjikāputtaṁ māṇavaṁ āmantesi:",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận cả ba điểm nâng chất lượng văn phong và độ rõ không gian: 'pacchima' ở đây nghĩa là bậc ngoài cùng/dưới cùng của cầu thang khi trải vải từ trên lầu xuống (dict_lookup ghi rõ: latest; hindmost; lowest), nên 'bậc thang dưới cùng' triệt tiêu hẳn hiểu nhầm. Thay 'đồng thời' bằng 'và', thay 'rồi gọi' bằng 'sau đó gọi' giúp câu văn thuần chất kinh điển, đồng bộ 'vương tử Bồ-đề' theo R1-001.",
+      "before": "Rồi khi đêm ấy qua đi, vương tử Bodhi cho sửa soạn tại tư dinh mình các món ăn thượng vị loại cứng và loại mềm, đồng thời cho trải vải trắng khắp ngôi lầu Kokanada cho đến bậc thang cuối cùng, rồi gọi thanh niên Sañjikāputta và nói:",
+      "after": "Rồi khi đêm ấy qua đi, vương tử Bồ-đề cho sửa soạn tại tư dinh mình các món ăn thượng vị loại cứng và loại mềm, và cho trải vải trắng khắp ngôi lầu Kokanada xuống đến bậc thang dưới cùng, sau đó gọi thanh niên Sañjikāputta và nói:"
+    },
+    {
+      "id": "R1-010",
+      "finding_id": "R1-010",
+      "seg_id": "mn85:7.1",
+      "source": "R1",
+      "severity": "MEDIUM",
+      "category": "mistranslation",
+      "issue": "'dvārakoṭṭhaka' là nhà cổng / cổng ngoài khuôn viên tư dinh (nối tiếp mn85:6.1 'nivesanaṁ'), không phải 'cổng thành' (nagaradvāra).",
+      "pali_evidence": "Tena kho pana samayena bodhi rājakumāro bahidvārakoṭṭhake ṭhito hoti bhagavantaṁ āgamayamāno.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn lỗi MEDIUM nghiêm trọng về dịch sai địa điểm. Cụm 'bahidvārakoṭṭhake' (bahi + dvārakoṭṭhaka = bên ngoài nhà cổng/cổng ra vào tư dinh, đối chiếu tiền lệ mn26:4.3 và mn56:22.9, 22.12 đều dịch 'bên ngoài cổng') nối trực tiếp với 'bodhissa rājakumārassa nivesanaṁ' (tư dinh của vương tử Bồ-đề) ở mn85:6.1, tuyệt đối không phải cổng thành ('nagaradvāra'). Sửa thành 'bên ngoài cổng tư dinh' vừa chính xác từ nguyên, vừa ăn khớp mạch không gian 5.1–6.1–7.1, đồng bộ 'vương tử Bồ-đề' theo R1-001.",
+      "before": "Lúc bấy giờ, vương tử Bodhi đang đứng ngoài cổng thành chờ đón Thế Tôn.",
+      "after": "Lúc bấy giờ, vương tử Bồ-đề đang đứng bên ngoài cổng tư dinh chờ đón Thế Tôn."
+    },
+    {
+      "id": "R1-011",
+      "finding_id": "R1-011",
+      "seg_id": "mn85:7.4",
+      "source": "R1",
+      "severity": "LOW",
+      "category": "clarity",
+      "issue": "Cùng lý do với mn85:5.1: 'bậc thang cuối cùng' dễ gây hiểu nhầm là bậc trên cùng.",
+      "pali_evidence": "Atha kho bhagavā pacchimaṁ sopānakaḷevaraṁ nissāya aṭṭhāsi.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận và đồng bộ 100% với R1-009 (mn85:5.1). Đức Thế Tôn đứng ở chân cầu thang trước khi bước lên lầu, nên 'bậc thang dưới cùng' chính xác về vị trí không gian.",
+      "before": "Rồi Thế Tôn dừng lại bên bậc thang cuối cùng.",
+      "after": "Rồi Thế Tôn dừng lại bên bậc thang dưới cùng."
+    },
+    {
+      "id": "R1-012",
+      "finding_id": "R1-012",
+      "seg_id": "mn85:7.16",
+      "source": "R1",
+      "severity": "LOW",
+      "category": "addition_precision",
+      "issue": "'celapaṭikā' là dải/tấm vải trải; thêm chữ 'đường' không có trong Pāli và lệch bối cảnh vải trải trên lầu/cầu thang.",
+      "pali_evidence": "na bhagavā celapaṭikaṁ akkamissati.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Theo từ điển Pāli (dict_lookup: 'celapaṭikā = a cloth covering; a length of cloth'), không có yếu tố 'đường' trong nguyên bản; vải trắng được trải khắp ngôi lầu Kokanada xuống đến bậc thang dưới cùng (mn85:5.1). Lược chữ 'đường' giúp bám sát 100% nguyên văn MS.",
+      "before": "Thế Tôn sẽ không bước lên dải vải trải đường.",
+      "after": "Thế Tôn sẽ không bước lên dải vải trải."
+    },
+    {
+      "id": "R1-013",
+      "finding_id": "R1-013",
+      "seg_id": "mn85:11.8",
+      "source": "R1",
+      "severity": "LOW",
+      "category": "terminology_quote_clarity",
+      "issue": "'ñāṇavāda' và 'theravāda' nên dịch đúng nghĩa giáo thuyết hơn 'lời của người có trí / lời của bậc trưởng lão'; cụm 'tôi biết, tôi thấy' (jānāmi passāmīti) thiếu dấu trích dẫn nên va chạm đại từ 'tôi ... cả Ta'.",
+      "pali_evidence": "So kho ahaṁ, rājakumāra, tāvatakeneva oṭṭhapahatamattena lapitalāpanamattena ñāṇavādañca vadāmi, theravādañca jānāmi passāmīti ca paṭijānāmi, ahañceva aññe ca.",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận cả hai phát hiện của R1 và chuẩn hóa theo tiền lệ song song tại mn26:15.7: dịch 'ñāṇavādañca vadāmi, theravādañca' là 'đã nói giáo thuyết về trí và giáo thuyết của bậc trưởng lão' (chính xác hơn 'lời của người có trí', không tự dưng hóa thành lời khoe trí cá nhân), đồng thời bao dấu nháy đơn cong ‘tôi biết, tôi thấy’ tương ứng đúng tiểu từ dẫn lời trực tiếp 'ti' ('jānāmi passāmīti') — nằm gọn ở cấp lồng SQ=1 bên trong lời kể DQ=1 của Đức Phật, giúp tách bạch rõ ngôi tự nhận với đại từ 'cả Ta'.",
+      "before": "Rồi Ta, này vương tử, chỉ ngang qua mức độ động môi đọc thuộc và lặp đi lặp lại bằng lời nói, đã nói lời của người có trí và lời của bậc trưởng lão, và tự nhận rằng tôi biết, tôi thấy, cả Ta lẫn những người khác cũng vậy.",
+      "after": "Rồi Ta, này vương tử, chỉ ngang qua mức độ động môi đọc thuộc và lặp đi lặp lại bằng lời nói, đã nói giáo thuyết về trí và giáo thuyết của bậc trưởng lão, và tự nhận ‘tôi biết, tôi thấy’, cả Ta lẫn những người khác cũng vậy."
+    },
+    {
+      "id": "R1-014",
+      "finding_id": "R1-014",
+      "seg_id": "mn85:12.23",
+      "source": "R1",
+      "severity": "LOW",
+      "category": "clarity",
+      "issue": "Đại từ 'chính mình' đứng sau cả 'Ta' lẫn 'vị ấy' gây nhập nhằng thoáng qua về đối tượng quy chiếu.",
+      "pali_evidence": "Iti kho, rājakumāra, āḷāro kālāmo ācariyo me samāno attano antevāsiṁ maṁ samānaṁ attanā samasamaṁ ṭhapesi, uḷārāya ca maṁ pūjāya pūjesi.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Cụm 'dù Ta là đệ tử của vị ấy, vẫn đặt Ta ngang hàng với chính vị ấy' diễn đạt chính xác cấu trúc nhượng bộ song đôi 'ācariyo me samāno ... attano antevāsiṁ maṁ samānaṁ ... attanā samasamaṁ ṭhapesi' và loại bỏ hoàn toàn mơ hồ quy chiếu của từ 'chính mình'.",
+      "before": "Như vậy, này vương tử, Āḷāra Kālāma tuy là bậc thầy của Ta, đã đặt Ta là đệ tử của vị ấy ngang hàng với chính mình, và tôn kính Ta với sự tôn kính lớn lao.",
+      "after": "Như vậy, này vương tử, Āḷāra Kālāma tuy là bậc thầy của Ta, dù Ta là đệ tử của vị ấy, vẫn đặt Ta ngang hàng với chính vị ấy, và tôn kính Ta với sự tôn kính lớn lao."
+    },
+    {
+      "id": "R1-015",
+      "finding_id": "R1-015",
+      "seg_id": "mn85:12.33",
+      "source": "R1",
+      "severity": "LOW",
+      "category": "terminology_quote_clarity",
+      "issue": "Lặp lại đúng hai điểm song song đã nêu ở mn85:11.8.",
+      "pali_evidence": "So kho ahaṁ, rājakumāra, tāvatakeneva oṭṭhapahatamattena lapitalāpanamattena ñāṇavādañca vadāmi, theravādañca jānāmi passāmīti ca paṭijānāmi, ahañceva aññe ca.",
+      "decision": "MODIFIED",
+      "rationale": "Đồng bộ nguyên văn với phán quyết R1-013 tại mn85:11.8 (giáo thuyết về trí và giáo thuyết của bậc trưởng lão + dấu trích dẫn ‘tôi biết, tôi thấy’).",
+      "before": "Rồi Ta, này vương tử, chỉ ngang qua mức độ động môi đọc thuộc và lặp đi lặp lại bằng lời nói, đã nói lời của người có trí và lời của bậc trưởng lão, và tự nhận rằng tôi biết, tôi thấy, cả Ta lẫn những người khác cũng vậy.",
+      "after": "Rồi Ta, này vương tử, chỉ ngang qua mức độ động môi đọc thuộc và lặp đi lặp lại bằng lời nói, đã nói giáo thuyết về trí và giáo thuyết của bậc trưởng lão, và tự nhận ‘tôi biết, tôi thấy’, cả Ta lẫn những người khác cũng vậy."
+    },
+    {
+      "id": "R1-016",
+      "finding_id": "R1-016",
+      "seg_id": "mn85:14.2",
+      "source": "R1",
+      "severity": "LOW",
+      "category": "addition_precision",
+      "issue": "'supatittha' nghĩa là bờ bến tốt đẹp, thuận tiện dễ xuống; thêm 'bằng phẳng xinh đẹp' hơi vượt nhẹ so với gốc 'su-'.",
+      "pali_evidence": "Tatthaddasaṁ ramaṇīyaṁ bhūmibhāgaṁ, pāsādikañca vanasaṇḍaṁ, nadiñca sandantiṁ setakaṁ supatitthaṁ, ramaṇīyaṁ samantā ca gocaragāmaṁ.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận. Tính từ 'ramaṇīyaṁ' đứng sau đã được dịch là 'khả ái' ở cụm 'dòng sông khả ái đang chảy', nên 'supatitthaṁ' (su + patittha = có bến nước tốt, dễ tiếp cận) chỉ nên dịch gọn là 'bờ bến tốt đẹp' để không thêm thắt mỹ từ ngoài Pāli.",
+      "before": "Tại đó, Ta thấy một vùng đất khả ái, một khóm rừng thanh nhã, một dòng sông khả ái đang chảy, nước trong vắt, bến bằng phẳng xinh đẹp, và xung quanh có làng để đi khất thực.",
+      "after": "Tại đó, Ta thấy một vùng đất khả ái, một khóm rừng thanh nhã, một dòng sông khả ái đang chảy, nước trong vắt, bờ bến tốt đẹp, và xung quanh có làng để đi khất thực."
+    },
+    {
+      "id": "R1-017",
+      "finding_id": "R1-017",
+      "seg_id": "mn85:14.4",
+      "source": "R1",
+      "severity": "LOW",
+      "category": "register_tone",
+      "issue": "Thán từ 'Ôi chao' mang sắc thái khẩu ngữ/suồng sã, chưa khớp văn phong trang nghiêm diễn tả tâm niệm Bồ-tát tại Uruvelā; kèm lặp 'bến bằng phẳng xinh đẹp'.",
+      "pali_evidence": "‘ramaṇīyo vata bho bhūmibhāgo, pāsādiko ca vanasaṇḍo, nadī ca sandati setakā supatitthā, ramaṇīyā samantā ca gocaragāmo.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Cụm cảm thán 'ramaṇīyo vata bho bhūmibhāgo' chuyển thành 'Thật khả ái thay vùng đất này' toát lên đúng vẻ trầm tĩnh, trang nghiêm của lời tự niệm của Bồ-tát, đồng thời đồng bộ 'bờ bến tốt đẹp' theo R1-016.",
+      "before": "‘Ôi chao, vùng đất này thật khả ái, khóm rừng này thật thanh nhã, dòng sông đang chảy này thật khả ái, nước trong vắt, bến bằng phẳng xinh đẹp, và xung quanh có làng để đi khất thực.",
+      "after": "‘Thật khả ái thay vùng đất này, khóm rừng này thật thanh nhã, dòng sông đang chảy này thật khả ái, nước trong vắt, bờ bến tốt đẹp, và xung quanh có làng để đi khất thực."
+    },
+    {
+      "id": "R1-018",
+      "finding_id": "R1-018",
+      "seg_id": "mn85:16.5",
+      "source": "R1",
+      "severity": "LOW",
+      "category": "terminology_precision",
+      "issue": "'abhimanthento' nguyên nghĩa là xoay/khoan xoáy tạo ma sát lửa, chuẩn xác hơn 'cọ xát' nói chung.",
+      "pali_evidence": "api nu so puriso amuṁ allaṁ kaṭṭhaṁ sasnehaṁ udake nikkhittaṁ uttarāraṇiṁ ādāya abhimanthento aggiṁ abhinibbatteyya, tejo pātukareyyā”ti?",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Theo từ điển Pāli (dict_lookup: 'abhimanthento = churning, making rotate') và khớp nguyên văn tiền lệ tại mn36:17.6 và mn36:18.6 ('xoay cọ vào').",
+      "before": "Liệu người ấy cầm thanh gỗ khoan lửa cọ xát vào khúc gỗ tươi, mọng nhựa đang ngâm trong nước kia, có thể tạo ra lửa, có thể làm phát sinh sức nóng được không?”",
+      "after": "Liệu người ấy cầm thanh gỗ khoan lửa xoay cọ vào khúc gỗ tươi, mọng nhựa đang ngâm trong nước kia, có thể tạo ra lửa, có thể làm phát sinh sức nóng được không?”"
+    },
+    {
+      "id": "R1-019",
+      "finding_id": "R1-019",
+      "seg_id": "mn85:16.9",
+      "source": "R1",
+      "severity": "LOW",
+      "category": "syntax_naturalness",
+      "issue": "Liên từ 'mà' nối sau 'Vì khúc gỗ ấy...' (16.8) gượng về cú pháp nhân quả; 'phiền muộn' chưa sát sắc thái 'vighāta'.",
+      "pali_evidence": "yāvadeva ca pana so puriso kilamathassa vighātassa bhāgī assā”ti.",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận cả hai phê bình cú pháp và từ vựng: đổi liên từ 'mà' thành 'nên' để khép đúng quan hệ nhân quả từ mn85:16.8 ('Vì ... nên ...', đồng thời bỏ sắc thái tương phản giả). Tuy nhiên không dùng đề xuất 'phiền não' của R1 vì trong thuật ngữ Phật học 'phiền não' khóa riêng cho 'kilesa' (bất thiện tâm sở/cấu uế); dùng 'bực dọc' phản ánh chính xác nghĩa từ nguyên 'vighāta' (dict_lookup: destruction; distress; vexation; annoyance — tương ứng cảm giác bức bối, công cốc khi khoan lửa trên gỗ ướt, đối chiếu Sujato 'frustrated').",
+      "before": "mà người ấy chỉ chuốc lấy sự mệt mỏi và phiền muộn mà thôi.”",
+      "after": "nên người ấy chỉ chuốc lấy sự mệt mỏi và bực dọc mà thôi.”"
+    }
+  ],
+  "gate1_warnings_resolved": [
+    {
+      "seg_id": "mn85:12.2",
+      "check": "NEGATION_REVIEW",
+      "token": "no",
+      "pali_context": "‘kittāvatā no, āvuso kālāma, imaṁ dhammaṁ sayaṁ abhiññā sacchikatvā upasampajja viharāmīti pavedesī’ti?",
+      "resolution": "FALSE_POSITIVE_ENCLITIC_NON_NEGATION",
+      "explanation": "Từ 'no' trong 'kittāvatā no' KHÔNG phải từ phủ định (na/no²), mà là tiểu từ nhấn mạnh/nghi vấn enclave (biến thể ngữ âm của 'nu', PED no¹: 'then, pray, indeed') đứng sau đại từ nghi vấn 'kittāvatā' ('cho đến mức độ nào?'). Câu mang nghĩa hỏi mở hoàn toàn khẳng định nên không có từ phủ định trong bản Việt."
+    },
+    {
+      "seg_id": "mn85:12.13",
+      "check": "NEGATION_REVIEW",
+      "token": "no",
+      "pali_context": "‘ettāvatā no, āvuso kālāma, imaṁ dhammaṁ sayaṁ abhiññā sacchikatvā upasampajja pavedesī’ti?",
+      "resolution": "FALSE_POSITIVE_ENCLITIC_NON_NEGATION",
+      "explanation": "Từ 'no' trong 'ettāvatā no' là tiểu từ nghi vấn/nhấn mạnh enclave (= 'nu', PED no¹), tạo câu hỏi xác nhận 'có phải cho đến mức độ này...?' (được Āḷāra Kālāma xác nhận khẳng định ngay ở mn85:12.14: 'Ettāvatā kho ahaṁ...'). Không phải phủ định."
+    },
+    {
+      "seg_id": "mn85:12.16",
+      "check": "NEGATION_REVIEW",
+      "token": "no",
+      "pali_context": "‘Lābhā no, āvuso, suladdhaṁ no, āvuso,",
+      "resolution": "FALSE_POSITIVE_ENCLITIC_NON_NEGATION",
+      "explanation": "Cả hai chữ 'no' đều là đại từ nhân xưng ngôi thứ nhất số nhiều tặng cách/sở hữu cách dạng enclave (của 'amha/mayaṁ', nghĩa là 'cho chúng tôi / của chúng tôi'), dịch chính xác là 'Thật lợi ích cho chúng tôi, thưa Hiền giả; thật khéo đạt được cho chúng tôi, thưa Hiền giả,'. Tuyệt đối không phải từ phủ định."
+    },
+    {
+      "seg_id": "mn85:13.2",
+      "check": "NEGATION_REVIEW",
+      "token": "no",
+      "pali_context": "‘kittāvatā no, āvuso, rāmo imaṁ dhammaṁ sayaṁ abhiññā sacchikatvā upasampajja viharāmīti pavedesī’ti?",
+      "resolution": "FALSE_POSITIVE_ENCLITIC_NON_NEGATION",
+      "explanation": "Tương tự mn85:12.2: 'no' trong 'kittāvatā no' là tiểu từ nghi vấn/nhấn mạnh enclave (no¹ / 'nu'), không phải từ phủ định."
+    },
+    {
+      "seg_id": "mn85:13.13",
+      "check": "NEGATION_REVIEW",
+      "token": "no",
+      "pali_context": "‘ettāvatā no, āvuso, rāmo imaṁ dhammaṁ sayaṁ abhiññā sacchikatvā upasampajja pavedesī’ti?",
+      "resolution": "FALSE_POSITIVE_ENCLITIC_NON_NEGATION",
+      "explanation": "Tương tự mn85:12.13: 'no' trong 'ettāvatā no' là tiểu từ nghi vấn/nhấn mạnh enclave (no¹ / 'nu') tạo câu hỏi xác nhận (trả lời khẳng định ở mn85:13.14), không phải từ phủ định."
+    },
+    {
+      "seg_id": "mn85:13.16",
+      "check": "NEGATION_REVIEW",
+      "token": "no",
+      "pali_context": "‘Lābhā no, āvuso, suladdhaṁ no, āvuso,",
+      "resolution": "FALSE_POSITIVE_ENCLITIC_NON_NEGATION",
+      "explanation": "Tương tự mn85:12.16: 'no' là đại từ nhân xưng ngôi thứ nhất số nhiều tặng cách/sở hữu cách enclave ('cho chúng tôi'), hoàn toàn không phải từ phủ định."
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "mn85:0.2 & 2.1–9.3",
+      "note": "Đồng bộ xuyên lô nhân danh vương tử Bồ-đề (Bodhirājakumāra): config.py khóa nhan đề 'Kinh Vương Tử Bồ-đề' và lô mn85_b04 (55.1–61.17) dịch thống nhất 'vương tử Bồ-đề' / 'ngài Bồ-đề'. T2 xử lý R1-001 bằng cách giữ nguyên mn85:0.2 và chuyển đủ 22 phân đoạn thân kinh trong mn85_b01 từ 'Bodhi' sang 'Bồ-đề' (riêng địa danh/nhân danh chưa có tên Việt quen thuộc như Bhagga, Susumāragira, Bhesakaḷā, Kokanada, Sañjikāputta vẫn bảo toàn chính tả Pāli đủ dấu phụ Mahāsaṅgīti)."
+    },
+    {
+      "seg_id": "mn85:3.2, 3.3, 4.3, 4.9",
+      "note": "Hiệu đính toàn diện công thức hỏi thăm 5 chi phần 'appābādhaṁ appātaṅkaṁ lahuṭṭhānaṁ balaṁ phāsuvihāraṁ': khôi phục 'balaṁ' (khỏe mạnh) bị thiếu trong bản cũ HTMC, thay 'ít hoạn' (tối nghĩa) bằng 'ít ốm đau', thay 'khinh an' (dễ lẫn 'passaddhi') bằng 'nhẹ nhàng nhanh nhẹn' (khớp mn21:7.5 & mn65:2.2), và thay 'an lạc trú' cứng nhắc bằng 'sống an lạc'."
+    },
+    {
+      "seg_id": "mn85:4.1–4.12 & 5.4–5.5",
+      "note": "Chốt chuẩn ngữ vực xưng hô của thanh niên Bà-la-môn Sañjikāputta: chàng chỉ chào xã giao ('sammodi'), không đảnh lễ và về báo lại bằng 'Sa-môn Gotama' (4.12), nên mn85:4.2 đổi 'anh ... bạch Thế Tôn:' thành 'vị thanh niên ... nói với Thế Tôn:'. Riêng danh xưng 'bhoto/bhavaṁ/bho gotama' (4.3, 4.5, 4.8, 4.9, 4.11, 5.5) giữ 'Tôn giả Gotama' theo đúng chuẩn xuyên suốt Trung Bộ (mn27, mn30, mn35, mn36) và bộ nhớ TM khóa tại mn85:5.5 (khôi phục trọn hai phân đoạn 5.4–5.5 bị bản HTMC lược bỏ). Bỏ chữ 'ấy' sượng tại mn85:4.8 và viết hoa 'Mong' sau dấu hai chấm tại mn85:4.11."
+    },
+    {
+      "seg_id": "mn85:5.1, 7.1, 7.4, 7.16",
+      "note": "Chuẩn hóa chính xác không gian kiến trúc cung dinh Kokanada: (1) sửa lỗi dịch sai địa điểm 'bahidvārakoṭṭhake' từ 'ngoài cổng thành' ('nagaradvāra') sang 'bên ngoài cổng tư dinh' (nối liền 'nivesanaṁ' ở mn85:6.1 và khớp tiền lệ mn26:4.3, mn56:22.9); (2) chuyển 'pacchimasopānakaḷevara' (5.1, 7.4) thành 'bậc thang dưới cùng' thay vì 'cuối cùng'; (3) bỏ chữ 'đường' dư ngoài Pāli trong 'celapaṭikaṁ' (7.16 → 'dải vải trải')."
+    },
+    {
+      "seg_id": "mn85:7.9 & 7.17",
+      "note": "Bảo toàn đúng tỉnh lược peyyāla của Mahāsaṅgīti tại mn85:7.9 ('Dutiyampi kho …pe…') và chốt hiệu đính ngữ nghĩa quan trọng tại mn85:7.17: 'Pacchimaṁ janataṁ tathāgato anukampatī’ti' là 'Như Lai có lòng thương xót đối với thế hệ về sau', khắc phục lỗi dịch lệch nghiêm trọng 'những người thấp kém' ở bản cũ HTMC."
+    },
+    {
+      "seg_id": "mn85:11.8 & 12.33",
+      "note": "Hiệu đính hai phân đoạn song song 'ñāṇavādañca vadāmi, theravādañca jānāmi passāmīti ca paṭijānāmi': chuẩn hóa theo mn26:15.7 thành 'đã nói giáo thuyết về trí và giáo thuyết của bậc trưởng lão' (thay vì 'lời của người có trí'), đồng thời đặt dấu nháy đơn cong ‘tôi biết, tôi thấy’ đúng chức năng tiểu từ trích dẫn 'ti' để tránh va chạm đại từ 'tôi ... cả Ta'."
+    },
+    {
+      "seg_id": "mn85:12.2–13.16",
+      "note": "Giải trình triệt để 6 cảnh báo giả 'NEGATION_REVIEW' của Gate 1 bắt nhầm từ 'no': bốn vị trí 'kittāvatā no' / 'ettāvatā no' (12.2, 12.13, 13.2, 13.13) là tiểu từ nghi vấn/nhấn mạnh enclave ('nu'/no¹); hai vị trí 'Lābhā no ... suladdhaṁ no' (12.16, 13.16) là đại từ nhân xưng ngôi thứ nhất số nhiều enclave ('cho chúng tôi'). Đồng thời giữ trọn hiệu đính cốt lõi về Rāma đã quá vãng (12.35–13.23), 'viharāmi' (12.15, 13.15), 'upapatti' (tái sinh, 12.25, 13.25) và 'analaṅkaritvā' (xem là không đủ, 12.26, 13.26); làm rõ quy chiếu đại từ tại mn85:12.23 ('chính vị ấy' thay 'chính mình')."
+    },
+    {
+      "seg_id": "mn85:14.2 & 14.4",
+      "note": "Nâng chuẩn ngữ vực và bám sát Pāli trong mô tả Uruvelā: 'supatitthaṁ' gọn chuẩn là 'bờ bến tốt đẹp' (lược 'bằng phẳng xinh đẹp' dư so với gốc 'su-'; 'ramaṇīyaṁ' đã được dịch là 'khả ái' ngay trước), và đổi thán từ khẩu ngữ 'Ôi chao' ('vata bho') thành 'Thật khả ái thay vùng đất này' để khớp không khí trầm tĩnh trang nghiêm của lời tự niệm của Bồ-tát."
+    },
+    {
+      "seg_id": "mn85:15.1, 16.5, 16.9 & kiểm toán cơ học 144/144 đoạn",
+      "note": "Giữ 'anacchariyā' = 'tự phát' (15.1), đổi 'abhimanthento' thành 'xoay cọ vào' (16.5, khớp mn36:17.6–18.6), sửa cú pháp 'Vì ... mà' thành 'Vì ... nên' và đổi 'vighātassa' thành 'bực dọc' (16.9, tránh lệch sang 'phiền muộn' và tránh đụng thuật ngữ khóa 'phiền não' = kilesa). Kiểm toán cơ học 144/144 đoạn: SHA-256 0212e7c7be8f, DQ=13/13 (diff=0, min=0, max=1, end=0), SQ=32/32 (diff=0, min=0, max=1, end=0), PR=0/0, nest_err=0, straight=0, guillemets=0, dbl_sq=0, em_dash VI/Pāli=0/2, ascii_ell=0, U+00D0=0, non_nfc=0, ký tự ẩn=0, double_spaces=0, phương ngữ ('sanh'/'nhứt')=0, HTML=0, square_brackets=0, Bodhi còn sót=0."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "mn85:2.1",
+      "minh_chau": "vương tử Bodhi (T1; lặp qua 22 phân đoạn mn85:2.1–9.3)",
+      "new_vi": "vương tử Bồ-đề",
+      "reason": "Phán quyết R1-001 (M): đồng bộ thân kinh với nhan đề 'Kinh Vương Tử Bồ-đề' (config.py) và lô mn85_b04 (55.1–61.17)."
+    },
+    {
+      "seg_id": "mn85:3.2",
+      "minh_chau": "hỏi thăm sức khỏe: ít bệnh, ít hoạn, khinh an, khỏe mạnh, an lạc trú: (T1; lặp tại 3.3, 4.3, 4.9)",
+      "new_vi": "hỏi thăm có ít bệnh, ít ốm đau, nhẹ nhàng nhanh nhẹn, khỏe mạnh, sống an lạc:",
+      "reason": "Phán quyết R1-002/003/005/007 (M): chuẩn hóa cả 5 chi phần (bỏ 'ít hoạn'/'khinh an'/'an lạc trú', khôi phục 'balaṁ'), khớp tiền lệ mn21:7.5 & mn65:2.2."
+    },
+    {
+      "seg_id": "mn85:4.2",
+      "minh_chau": "Sau khi nói những lời chào hỏi thăm viếng thân hữu xong, anh ngồi xuống một bên. Ngồi xuống một bên, thanh niên Sañjikāputta bạch Thế Tôn: (T1)",
+      "new_vi": "Sau khi nói những lời chào hỏi thăm viếng thân hữu xong, vị thanh niên ngồi xuống một bên. Ngồi xuống một bên, thanh niên Sañjikāputta nói với Thế Tôn:",
+      "reason": "Phán quyết R1-004 (M): giữ đúng ngữ vực ngoại đạo chưa quy y ('nói với Thế Tôn:' thay 'bạch') và thay đại từ 'anh' bằng 'vị thanh niên'."
+    },
+    {
+      "seg_id": "mn85:4.8",
+      "minh_chau": "“Chúng tôi đã nhân danh ngài thưa với Tôn giả Gotama ấy rằng: (T1)",
+      "new_vi": "“Chúng tôi đã nhân danh ngài thưa với Tôn giả Gotama rằng:",
+      "reason": "Phán quyết R1-006 (A): bỏ chữ 'ấy' sượng sau danh xưng 'Tôn giả Gotama'; giữ 'Tôn giả Gotama' theo TM mn85:5.5."
+    },
+    {
+      "seg_id": "mn85:4.11",
+      "minh_chau": "mong Tôn giả Gotama nhận lời mời của vương tử Bodhi, ngày mai thọ thực cùng với chúng Tỷ-kheo.’ (T1)",
+      "new_vi": "Mong Tôn giả Gotama nhận lời mời của vương tử Bồ-đề, ngày mai thọ thực cùng với chúng Tỷ-kheo.’",
+      "reason": "Phán quyết R1-008 (A): viết hoa 'Mong' sau dấu hai chấm ở mn85:4.10, đồng bộ với mn85:3.3, 3.5, 4.5 và chuyển 'Bodhi' → 'Bồ-đề'."
+    },
+    {
+      "seg_id": "mn85:5.1",
+      "minh_chau": "đồng thời cho trải vải trắng khắp ngôi lầu Kokanada cho đến bậc thang cuối cùng, rồi gọi thanh niên Sañjikāputta và nói: (T1)",
+      "new_vi": "và cho trải vải trắng khắp ngôi lầu Kokanada xuống đến bậc thang dưới cùng, sau đó gọi thanh niên Sañjikāputta và nói:",
+      "reason": "Phán quyết R1-009 & R1-011 (A): làm rõ không gian 'bậc thang dưới cùng' (đồng bộ mn85:7.4), bỏ 'đồng thời' hành chính và tránh lặp 'rồi'."
+    },
+    {
+      "seg_id": "mn85:7.1",
+      "minh_chau": "Lúc bấy giờ, vương tử Bodhi đang đứng ngoài cổng thành chờ đón Thế Tôn. (T1)",
+      "new_vi": "Lúc bấy giờ, vương tử Bồ-đề đang đứng bên ngoài cổng tư dinh chờ đón Thế Tôn.",
+      "reason": "Phán quyết R1-010 (A): sửa lỗi dịch sai địa điểm 'bahidvārakoṭṭhake' (cổng tư dinh, không phải cổng thành), khớp mn85:6.1 và mn26/mn56."
+    },
+    {
+      "seg_id": "mn85:7.16",
+      "minh_chau": "Thế Tôn sẽ không bước lên dải vải trải đường. (T1)",
+      "new_vi": "Thế Tôn sẽ không bước lên dải vải trải.",
+      "reason": "Phán quyết R1-012 (A): bỏ chữ 'đường' không có trong 'celapaṭikaṁ'."
+    },
+    {
+      "seg_id": "mn85:11.8",
+      "minh_chau": "đã nói lời của người có trí và lời của bậc trưởng lão, và tự nhận rằng tôi biết, tôi thấy, cả Ta lẫn những người khác cũng vậy. (T1; lặp tại mn85:12.33)",
+      "new_vi": "đã nói giáo thuyết về trí và giáo thuyết của bậc trưởng lão, và tự nhận ‘tôi biết, tôi thấy’, cả Ta lẫn những người khác cũng vậy.",
+      "reason": "Phán quyết R1-013 & R1-015 (M): chuẩn hóa 'ñāṇavāda / theravāda' theo mn26:15.7 và thêm dấu nháy đơn cong đúng tiểu từ trích dẫn 'ti'."
+    },
+    {
+      "seg_id": "mn85:12.23",
+      "minh_chau": "tuy là bậc thầy của Ta, đã đặt Ta là đệ tử của vị ấy ngang hàng với chính mình, (T1)",
+      "new_vi": "tuy là bậc thầy của Ta, dù Ta là đệ tử của vị ấy, vẫn đặt Ta ngang hàng với chính vị ấy,",
+      "reason": "Phán quyết R1-014 (A): khử mơ hồ quy chiếu của đại từ 'chính mình'."
+    },
+    {
+      "seg_id": "mn85:14.2",
+      "minh_chau": "bến bằng phẳng xinh đẹp, (T1; lặp tại mn85:14.4 mở đầu bằng 'Ôi chao')",
+      "new_vi": "bờ bến tốt đẹp, (và mn85:14.4: ‘Thật khả ái thay vùng đất này,...)",
+      "reason": "Phán quyết R1-016 & R1-017 (A): sát nghĩa 'supatittha' và nâng ngữ vực trang nghiêm cho 'ramaṇīyo vata bho bhūmibhāgo'."
+    },
+    {
+      "seg_id": "mn85:16.5",
+      "minh_chau": "Liệu người ấy cầm thanh gỗ khoan lửa cọ xát vào (T1)",
+      "new_vi": "Liệu người ấy cầm thanh gỗ khoan lửa xoay cọ vào",
+      "reason": "Phán quyết R1-018 (A): sát nghĩa động từ xoay/khoan 'abhimanthento', khớp mn36:17.6–18.6."
+    },
+    {
+      "seg_id": "mn85:16.9",
+      "minh_chau": "mà người ấy chỉ chuốc lấy sự mệt mỏi và phiền muộn mà thôi.” (T1)",
+      "new_vi": "nên người ấy chỉ chuốc lấy sự mệt mỏi và bực dọc mà thôi.”",
+      "reason": "Phán quyết R1-019 (M): sửa cú pháp nhân quả 'Vì ... nên', dịch 'vighāta' là 'bực dọc' (tránh 'phiền não' = kilesa và 'phiền muộn')."
+    }
+  ]
+}

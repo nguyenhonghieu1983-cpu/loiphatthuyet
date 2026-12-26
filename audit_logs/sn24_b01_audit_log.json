@@ -1,0 +1,375 @@
+{
+  "batch_id": "sn24_b01",
+  "phase": "phase4_11",
+  "uids": [
+    "sn24.1",
+    "sn24.2",
+    "sn24.3",
+    "sn24.4"
+  ],
+  "glossary_version": "1.1.0-LOCKED",
+  "summary_counts": {
+    "r1_total": 10,
+    "r1_accepted": 0,
+    "r1_modified": 5,
+    "r1_rejected": 5,
+    "gate1_false_positives": 4,
+    "gate1_rejected": 4,
+    "total_adjudications": 14,
+    "total_accepted": 0,
+    "total_modified": 5,
+    "total_rejected": 9,
+    "segments_modified_from_t1": 24,
+    "philological_notes_count": 9,
+    "diff_notes_updates_count": 7
+  },
+  "cross_batch_sync_needed": [
+    {
+      "batch_id": "sn22_b34",
+      "uid": "sn22.153",
+      "segments": [
+        "sn22.153:1.3",
+        "sn22.153:1.6",
+        "sn22.153:1.11",
+        "sn22.153:1.18",
+        "sn22.153:1.28"
+      ],
+      "old_substring": "giả như điều ấy không có, sẽ không có gì thuộc về ta",
+      "new_substring": "giả như điều ấy đã không có, sẽ không có gì thuộc về ta",
+      "reason": "T2 sn24_b01 (R1-01 MODIFIED) bổ sung ‘đã’ để biểu thị tường minh hình thái quá khứ-giả định kālātipatti của nābhavissa (= na + abhavissa) đối chiếu với tương lai bhavissati (‘sẽ không có gì thuộc về ta’); giữ nguyên ‘chăng?”’ cuối câu hỏi ở 1.18 và 1.28 của sn22.153."
+    },
+    {
+      "file": "pali_translator_pipeline/config.py",
+      "lines": [
+        4513,
+        4549
+      ],
+      "uids": [
+        "sn22.153",
+        "sn24.4"
+      ],
+      "old_title": "Kinh Nếu Nó Không Là Của Tôi (Nocamesiyāsutta)",
+      "new_title": "Kinh Có Thể Không Có Gì Thuộc Về Ta (Nocamesiyāsutta)",
+      "reason": "Nhắc lại yêu cầu đồng bộ nhan đề từ sn22_b34_audit_log.json; sn24.4:0.3 trong sn24_b01_final.json đã khóa đúng nhan đề này."
+    }
+  ],
+  "tm_reuse_notes": [
+    "sn24.1:1.4/3.2/3.7/3.14/4.9/4.16 đã khóa ‘không mọc cũng không lặn; đứng vững như trụ đá’ cho esikaṭṭhāyiṭṭhitā (áp chung cho các hiện tượng, khớp DN 2 / MN 76) để tái dùng nguyên văn cho sn24.19, sn24.45 và sn24.71.",
+    "sn24.4:1.3/2.2/2.7/3.5/3.13/3.18 đã tinh chỉnh ‘giả như điều ấy đã không có, sẽ không có gì thuộc về ta’ cho nābhavissa, na me bhavissati; cần đồng bộ ngược 5 đoạn sn22.153 (sn22_b34) và tái dùng cho các bài lặp sau trong SN 24.",
+    "sn24.1:5.1–5.2 (cùng dạng lược sn24.2–24.4) đã khóa mẫu kết ‘đã đoạn trừ nghi hoặc ... cũng đã đoạn trừ nghi hoặc ... chắc chắn có đích đến là giác ngộ.’ cho toàn bộ phẩm Sotāpattivagga.",
+    "Quy ước dấu câu trích dẫn lồng: dấu chấm đặt NGOÀI nháy đơn (‘...’.) và dấu hỏi đặt NGOÀI nháy đơn (‘...’?”) cho mệnh đề kiến chấp sau dấu hai chấm; nhất quán với sn22_b11, sn22_b18 và sn22_b34."
+  ],
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "source": "R1",
+      "seg_id": "sn24.4:1.3",
+      "also_applied_to": [
+        "sn24.4:2.2",
+        "sn24.4:2.7",
+        "sn24.4:3.5",
+        "sn24.4:3.13",
+        "sn24.4:3.18"
+      ],
+      "severity": "HIGH",
+      "category": "mistranslation_syntax",
+      "decision": "MODIFIED",
+      "before": "‘Ta có thể không hiện hữu, và có thể không có gì thuộc về ta; giả như điều ấy không có, sẽ không có gì thuộc về ta’?”",
+      "after": "‘Ta có thể không hiện hữu, và có thể không có gì thuộc về ta; giả như điều ấy đã không có, sẽ không có gì thuộc về ta’?”",
+      "rationale": "Tiếp thu nhận xét sắc bén của R1 về sự thiếu rõ ràng của thức kālātipatti ở ‘nābhavissa’ (= na + abhavissa, thức điều kiện quá khứ-giả định ngôi 3 số ít của √bhū trong MS sn22.153 và sn24.4, phân biệt với dị bản ngôi 1 ‘nābhavissaṁ’ tại sn22.81:11.9). Tuy nhiên không đổi sang ngôi 1 tương lai (‘tôi sẽ không hiện hữu’) như gợi ý của R1 vì cách đó xóa dấu vết hình thái kālātipatti ngôi 3 của MS và phá vỡ mạch liên kết với sn22.153 (cũng như bỏ đại từ ‘tôi’ — xem R1-06). T2 tinh chỉnh ‘giả như điều ấy không có’ thành ‘giả như điều ấy đã không có’ để hiển thị tường minh sắc thái irrealis của tiền tố augment a- + -issa- (kālātipatti) tương phản rõ với thì tương lai bhavissati (‘sẽ không có gì thuộc về ta’), giữ âm hưởng gốc √bhū (‘có ... có’) và báo phiên điều phối đồng bộ lại 5 đoạn sn22.153 (sn22_b34: 1.3, 1.6, 1.11, 1.18, 1.28) để bảo toàn nhất quán 100% giữa sn22.153 và sn24.4."
+    },
+    {
+      "id": "R1-02",
+      "source": "R1",
+      "seg_id": "sn24.1:1.4",
+      "also_applied_to": [
+        "sn24.1:3.2",
+        "sn24.1:3.7",
+        "sn24.1:3.14",
+        "sn24.1:4.9",
+        "sn24.1:4.16"
+      ],
+      "severity": "MEDIUM",
+      "category": "syntax_scope_lexical",
+      "decision": "MODIFIED",
+      "before": "‘Gió không thổi, sông không chảy, phụ nữ mang thai không sinh, mặt trăng và mặt trời không mọc cũng không lặn mà đứng vững như trụ cột kiên cố’?”",
+      "after": "‘Gió không thổi, sông không chảy, phụ nữ mang thai không sinh, mặt trăng và mặt trời không mọc cũng không lặn; đứng vững như trụ đá’?”",
+      "rationale": "Chấp thuận cả hai phát hiện ngữ pháp và từ vựng của R1: (1) bỏ liên từ ‘mà’ để không khóa chặt ‘esikaṭṭhāyiṭṭhitā’ (chủ cách số nhiều giống đực gom chung các chủ ngữ đực/cái) vào riêng ‘mặt trăng và mặt trời’; dùng dấu chấm phẩy ‘;’ để tách vị ngữ khái quát áp chung cho cả 4 hiện tượng mà không tự chèn thêm ‘Tất cả đều’; (2) bỏ ‘trụ cột kiên cố’ (dễ mang nghĩa ẩn dụ hiện đại). Điều chỉnh từ vựng theo chuẩn đã khóa 6/6 chỗ trong kho hoàn thiện (DN 2 dn2:26.2/26.6 và MN 76 mn76:16.2/17.3): chốt ‘; đứng vững như trụ đá’ ở cả 6 lần lặp trong sn24.1 và khóa tái dùng cho sn24.19, sn24.45, sn24.71."
+    },
+    {
+      "id": "R1-03",
+      "source": "R1",
+      "seg_id": "sn24.1:1.3",
+      "also_applied_to": [
+        "sn24.1:3.1",
+        "sn24.1:3.6",
+        "sn24.2:1.2",
+        "sn24.2:1.5",
+        "sn24.2:1.10",
+        "sn24.3:1.2",
+        "sn24.3:2.1",
+        "sn24.3:2.6",
+        "sn24.4:1.2",
+        "sn24.4:2.1",
+        "sn24.4:2.6"
+      ],
+      "severity": "MEDIUM",
+      "category": "terminology_nuance",
+      "decision": "REJECTED",
+      "before": "“Này các Tỷ-kheo, khi có cái gì, do chấp thủ cái gì, do thiên chấp cái gì mà khởi lên kiến chấp như sau:",
+      "after": "“Này các Tỷ-kheo, khi có cái gì, do chấp thủ cái gì, do thiên chấp cái gì mà khởi lên kiến chấp như sau:",
+      "rationale": "Giữ nguyên ‘do thiên chấp’ (abhinivissa) để bảo đảm thống nhất 100% với 12 đoạn song song đã duyệt trong Diṭṭhivagga (sn22.151–154, lô sn22_b34) và thuật ngữ Phật học Việt Nam truyền thống cho phạm trù abhinivesa (chính R1 cũng lưu ý giữ nếu đã khóa truyền thống). Ghi nhận đầy đủ nghĩa gốc abhi + ni + √vis (‘đi sâu vào, bám chặt, chấp giữ’, không phải pakkhapāta) trong philological_notes."
+    },
+    {
+      "id": "R1-04",
+      "source": "R1",
+      "seg_id": "sn24.1:5.1",
+      "also_applied_to": [
+        "sn24.2:3.1",
+        "sn24.3:4.1",
+        "sn24.4:4.1"
+      ],
+      "severity": "MEDIUM",
+      "category": "omission_emphasis",
+      "decision": "MODIFIED",
+      "before": "“Này các Tỷ-kheo, khi nào vị Thánh đệ tử đoạn trừ được nghi hoặc đối với những cơ sở này, đoạn trừ được nghi hoặc đối với khổ, đoạn trừ được nghi hoặc đối với tập khởi của khổ, đoạn trừ được nghi hoặc đối với sự diệt khổ, đoạn trừ được nghi hoặc đối với con đường đưa đến sự diệt khổ—",
+      "after": "“Này các Tỷ-kheo, khi nào vị Thánh đệ tử đã đoạn trừ nghi hoặc đối với những cơ sở này, cũng đã đoạn trừ nghi hoặc đối với khổ, cũng đã đoạn trừ nghi hoặc đối với tập khởi của khổ, cũng đã đoạn trừ nghi hoặc đối với sự diệt khổ, cũng đã đoạn trừ nghi hoặc đối với con đường đưa đến sự diệt khổ—",
+      "rationale": "Chấp thuận cả hai điểm của R1: (1) bổ sung ‘đã’ phản ánh đúng thể quá khứ phân từ kết quả ‘pahīnā hoti’; (2) bổ sung ‘cũng’ tương ứng chuỗi tiểu từ bao hàm ‘ca ... pi ... pi ... pi ... pi’ nối từ những cơ sở tà kiến sang Tứ Thánh Đế. Tinh chỉnh gọn hơn đề xuất của R1 bằng cách lược chữ ‘được’ thừa (‘đã đoạn trừ nghi hoặc’ thay vì ‘đã đoạn trừ được nghi hoặc’), đồng thời giữ nguyên ‘những cơ sở này’ (MS đọc ‘ca’, không chèn ‘sáu’), ‘sự diệt khổ’ và dấu ‘—’ khớp Bilara MS."
+    },
+    {
+      "id": "R1-05",
+      "source": "R1",
+      "seg_id": "sn24.1:3.2",
+      "also_applied_to": [
+        "sn24.1:3.7",
+        "sn24.2:1.6",
+        "sn24.2:1.11",
+        "sn24.3:2.2",
+        "sn24.3:2.7",
+        "sn24.4:2.2",
+        "sn24.4:2.7"
+      ],
+      "severity": "LOW",
+      "category": "punctuation_consistency",
+      "decision": "REJECTED",
+      "before": "‘Gió không thổi, sông không chảy, phụ nữ mang thai không sinh, mặt trăng và mặt trời không mọc cũng không lặn mà đứng vững như trụ cột kiên cố’.",
+      "after": "‘Gió không thổi, sông không chảy, phụ nữ mang thai không sinh, mặt trăng và mặt trời không mọc cũng không lặn; đứng vững như trụ đá’.",
+      "rationale": "Giữ nguyên dấu chấm NGOÀI dấu nháy đơn đóng (‘...’.) theo đúng quy ước trích dẫn lồng logic đã thống nhất trên toàn bộ các lô song song SN 22 đã duyệt (sn22_b11 sn22.55:10.4, sn22_b18 sn22.81:10.7/11.7/11.9, sn22_b34 sn22.151:1.7, 152:1.6, 153:1.6): lời thoại độc lập trong ngoặc kép đặt dấu câu bên trong (“... .”), còn mệnh đề kiến chấp lồng sau dấu hai chấm đặt dấu kết thúc của câu khung bên ngoài (‘...’., ‘...’?”). Đã ghi tường minh quy ước này vào philological_notes và tm_reuse_notes."
+    },
+    {
+      "id": "R1-06",
+      "source": "R1",
+      "seg_id": "sn24.3:1.3",
+      "also_applied_to": [
+        "sn24.3:2.2",
+        "sn24.3:2.7",
+        "sn24.3:3.20",
+        "sn24.4:0.3",
+        "sn24.4:1.3",
+        "sn24.4:2.2",
+        "sn24.4:2.7",
+        "sn24.4:3.5",
+        "sn24.4:3.13",
+        "sn24.4:3.18"
+      ],
+      "severity": "LOW",
+      "category": "pronoun_consistency",
+      "decision": "REJECTED",
+      "before": "‘Cái ấy là tự ngã, cái ấy là thế giới; sau khi chết, ta sẽ là cái ấy, thường còn, bền vững, thường hằng, không chịu sự biến hoại’?”",
+      "after": "‘Cái ấy là tự ngã, cái ấy là thế giới; sau khi chết, ta sẽ là cái ấy, thường còn, bền vững, thường hằng, không chịu sự biến hoại’?”",
+      "rationale": "Bác bỏ đổi sang ‘tôi’ để giữ nhất quán 100% với toàn bộ bản đã khóa trong SN 22: công thức etaṁ mama (sn22.151/sn24.2) vốn dùng ‘tôi’ chuẩn kinh điển; trong khi so attā (sn22.81/sn22.152/sn24.3) và no cassaṁ (sn22.55/sn22.81/sn22.153/sn24.4, kể cả nhan đề khóa ‘Kinh Có Thể Không Có Gì Thuộc Về Ta (Nocamesiyāsutta)’ tại sn22_b34_audit_log.json) đều thống nhất dùng ‘ta’. Chữ ‘Ta’ đầu câu sn24.4 nằm trong nháy đơn trích dẫn trực tiếp tà kiến sau ‘khởi lên kiến chấp như sau:’ nên không lẫn với đại từ tự xưng ‘Ta’ không ngoặc đơn của Thế Tôn."
+    },
+    {
+      "id": "R1-07",
+      "source": "R1",
+      "seg_id": "sn24.1:4.11",
+      "also_applied_to": [
+        "sn24.2:2.12",
+        "sn24.3:3.17",
+        "sn24.4:3.15"
+      ],
+      "severity": "LOW",
+      "category": "omission_register",
+      "decision": "MODIFIED",
+      "before": "“Cái gì được thấy, được nghe, được cảm nhận, được thức tri, được đạt đến, được tìm cầu, được khảo sát bằng ý, cái ấy là thường hay vô thường?”",
+      "after": "“Ngay cả cái gì được thấy, được nghe, được cảm nhận, được thức tri, được đạt đến, được tìm cầu, được khảo sát bằng ý, cái ấy cũng là thường hay vô thường?”",
+      "rationale": "Chấp thuận điểm (1) của R1: khôi phục cặp tiểu từ bao hàm ‘pi ... pi’ trong ‘Yampidaṁ ... tampi’ thành ‘Ngay cả cái gì ... cái ấy cũng’. Tuy nhiên giữ ‘được khảo sát bằng ý’ cho ‘anuvicaritaṁ manasā’ (không đổi thành ‘suy xét bằng ý’) để bảo toàn 100% thống nhất từ vựng với bản hoàn thiện dn29_b02/dn29:29.1 và định nghĩa NCPED (‘explored; scrutinized’)."
+    },
+    {
+      "id": "R1-08",
+      "source": "R1",
+      "seg_id": "sn24.1:1.2",
+      "also_applied_to": [
+        "sn24.1:2.4"
+      ],
+      "severity": "LOW",
+      "category": "lexical_precision",
+      "decision": "REJECTED",
+      "before": "Thế Tôn thuyết giảng như sau:",
+      "after": "Thế Tôn thuyết giảng như sau:",
+      "rationale": "Giữ nguyên ‘Thế Tôn thuyết giảng như sau:’ vì đây là công thức TM chiếm ưu thế tuyệt đối trong kho hoàn thiện (104 lần khớp so với 26 lần ‘nói như sau:’), đã khóa xuyên suốt DN/MN/SN. Ghi nhận sắc thái gốc √vac trong philological_notes."
+    },
+    {
+      "id": "R1-09",
+      "source": "R1",
+      "seg_id": "sn24.1:2.1",
+      "severity": "LOW",
+      "category": "deictic_nuance",
+      "decision": "REJECTED",
+      "before": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn, lấy Thế Tôn làm người dẫn đường, lấy Thế Tôn làm nơi nương tựa. Lành thay, bạch Thế Tôn, mong sao ý nghĩa lời thuyết ấy được chính Thế Tôn giảng rõ. Sau khi nghe từ Thế Tôn, các Tỷ-kheo sẽ thọ trì.”",
+      "after": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn, lấy Thế Tôn làm người dẫn đường, lấy Thế Tôn làm nơi nương tựa. Lành thay, bạch Thế Tôn, mong sao ý nghĩa lời thuyết ấy được chính Thế Tôn giảng rõ. Sau khi nghe từ Thế Tôn, các Tỷ-kheo sẽ thọ trì.”",
+      "rationale": "Giữ nguyên câu TM chuẩn kế thừa nguyên văn từ sn22_b13/sn22.58:4.2 (‘ý nghĩa lời thuyết ấy’); trong Pāli, đại từ ‘etassa’ có cả chức năng hồi chỉ (‘ấy’, chỉ câu vừa nêu ngay trước đó) lẫn trực chỉ (‘này’). Ghi nhận đại từ ‘no’ = ‘của chúng con’ và ‘bhante’ = ‘bạch Thế Tôn’ hoàn toàn chuẩn xác."
+    },
+    {
+      "id": "R1-10",
+      "source": "R1",
+      "seg_id": "sn24.1:5.2",
+      "also_applied_to": [
+        "sn24.2:3.2",
+        "sn24.3:4.2",
+        "sn24.4:4.2"
+      ],
+      "severity": "LOW",
+      "category": "lexical_precision",
+      "decision": "MODIFIED",
+      "before": "này các Tỷ-kheo, vị Thánh đệ tử ấy được gọi là bậc Dự lưu, không còn bị đọa vào ác thú, chắc chắn hướng đến giác ngộ.”",
+      "after": "này các Tỷ-kheo, vị Thánh đệ tử ấy được gọi là bậc Dự lưu, không còn bị đọa vào ác thú, chắc chắn có đích đến là giác ngộ.”",
+      "rationale": "Giữ ‘không còn bị đọa vào ác thú’ cho ‘avinipātadhammo’ để đồng bộ đa số tuyệt đối 16/18 đoạn trong kho hoàn thiện (dn16:6.6.12, mn68:13.4, sn12.41:13.2, sn22.109:1.6). Chấp thuận điểm (2) của R1 về ‘sambodhiparāyano’ (parāyana = đích đến cuối cùng/tất yếu): tinh chỉnh từ ‘chắc chắn hướng đến giác ngộ’ thành ‘chắc chắn có đích đến là giác ngộ’ (tương đồng sn12.41:13.2 ‘nhất định có sự giác ngộ làm đích đến’, không nén thành ‘đạt đến’ để giữ đúng sắc thái tất yếu của tương lai)."
+    },
+    {
+      "id": "G1-01",
+      "source": "Gate1",
+      "seg_id": "sn24.1:2.1",
+      "severity": "WARNING",
+      "category": "NEGATION_REVIEW",
+      "decision": "REJECTED",
+      "before": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn, lấy Thế Tôn làm người dẫn đường, lấy Thế Tôn làm nơi nương tựa. Lành thay, bạch Thế Tôn, mong sao ý nghĩa lời thuyết ấy được chính Thế Tôn giảng rõ. Sau khi nghe từ Thế Tôn, các Tỷ-kheo sẽ thọ trì.”",
+      "after": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn, lấy Thế Tôn làm người dẫn đường, lấy Thế Tôn làm nơi nương tựa. Lành thay, bạch Thế Tôn, mong sao ý nghĩa lời thuyết ấy được chính Thế Tôn giảng rõ. Sau khi nghe từ Thế Tôn, các Tỷ-kheo sẽ thọ trì.”",
+      "rationale": "Cảnh báo dương tính giả của regex NEGATION_REVIEW: ‘no’ trong ‘Bhagavaṁmūlakā no, bhante, dhammā’ là hình thái enclitic của đại từ nhân xưng ngôi 1 số nhiều sở hữu/tặng cách (= amhākaṁ, ‘của chúng con’), không phải từ phủ định."
+    },
+    {
+      "id": "G1-02",
+      "source": "Gate1",
+      "seg_id": "sn24.2:1.4",
+      "severity": "WARNING",
+      "category": "NEGATION_REVIEW",
+      "decision": "REJECTED",
+      "before": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”",
+      "after": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”",
+      "rationale": "Cảnh báo dương tính giả tương tự G1-01: ‘no’ = đại từ sở hữu ‘của chúng con’ (= amhākaṁ)."
+    },
+    {
+      "id": "G1-03",
+      "source": "Gate1",
+      "seg_id": "sn24.3:1.4",
+      "severity": "WARNING",
+      "category": "NEGATION_REVIEW",
+      "decision": "REJECTED",
+      "before": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”",
+      "after": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”",
+      "rationale": "Cảnh báo dương tính giả tương tự G1-01: ‘no’ = đại từ sở hữu ‘của chúng con’ (= amhākaṁ)."
+    },
+    {
+      "id": "G1-04",
+      "source": "Gate1",
+      "seg_id": "sn24.4:1.4",
+      "severity": "WARNING",
+      "category": "NEGATION_REVIEW",
+      "decision": "REJECTED",
+      "before": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”",
+      "after": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”",
+      "rationale": "Cảnh báo dương tính giả tương tự G1-01: ‘no’ = đại từ sở hữu ‘của chúng con’ (= amhākaṁ)."
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "sn24.4:1.3",
+      "pali": "‘no cassaṁ, no ca me siyā, nābhavissa, na me bhavissatī’”ti?",
+      "note": "Công thức Đoạn kiến 4 mệnh đề: (1) ‘no cassaṁ’ (nguyện cách ngôi 1 số ít √as); (2) ‘no ca me siyā’ (nguyện cách ngôi 3 số ít √as + me); (3) ‘nābhavissa’ = na + abhavissa (thức kālātipatti ngôi 3 số ít √bhū có augment a- và hậu tố -issa-, khác dị bản ngôi 1 ‘nābhavissaṁ’ ở sn22.81:11.9); (4) ‘na me bhavissati’ (thì tương lai ngôi 3 số ít √bhū, không có ‘ca’). Trong khi bản Anh (Bodhi, Sujato) thường song đối hóa mệnh đề 3 về tương lai ngôi 1 (‘I will not be’), T2 giữ hướng đọc kālātipatti ngôi 3 của MS (phù hợp mạch Spk) và bổ sung ‘đã’ (‘giả như điều ấy đã không có, sẽ không có gì thuộc về ta’) để phân biệt rạch ròi kālātipatti với thì tương lai bhavissati và giữ âm hưởng √bhū (‘có ... có’). Đề nghị đồng bộ ngược 5 đoạn sn22.153 (sn22_b34) và giữ nguyên đại từ ‘ta’."
+    },
+    {
+      "seg_id": "sn24.1:1.4",
+      "pali": "‘na vātā vāyanti, na najjo sandanti, na gabbhiniyo vijāyanti, na candimasūriyā udenti vā apenti vā esikaṭṭhāyiṭṭhitā’”ti?",
+      "note": "‘esikaṭṭhāyiṭṭhitā’ (esikā + ṭhāyī + ṭhitā) là tính từ ghép chủ cách số nhiều giống đực (giống đại diện khi gom các chủ ngữ vātā m., najjo f., gabbhiniyo f., candimasūriyā m.). Bỏ liên từ ‘mà’ và dùng dấu chấm phẩy ‘;’ để vị ngữ đứng riêng áp chung cho cả 4 hiện tượng mà không tự chèn chữ ‘Tất cả đều’ ngoài Pāli; dịch ‘đứng vững như trụ đá’ khớp 100% DN 2 (dn2:26.2, 26.6) và MN 76 (mn76:16.2, 17.3), đồng thời sửa lỗi dịch ‘moon and stars’ của bản EN (candimasūriyā = mặt trăng và mặt trời). Áp dụng cả 6 lần lặp và khóa tái dùng cho sn24.19, sn24.45, sn24.71."
+    },
+    {
+      "seg_id": "sn24.1:1.3",
+      "pali": "“kismiṁ nu kho, bhikkhave, sati, kiṁ upādāya, kiṁ abhinivissa evaṁ diṭṭhi uppajjati:",
+      "note": "‘abhinivissa’ (bất biến quá khứ phân từ của abhinivisati = abhi + ni + √vis) mang nghĩa gốc ‘đi sâu vào, bám chặt, cố chấp bám giữ’ (không phải ‘thiên lệch’ pakkhapāta). T2 giữ cụm ‘do thiên chấp’ để thống nhất với 12 đoạn song song của Diṭṭhivagga (sn22.151–154) và thuật ngữ Phật học Việt ngữ truyền thống cho abhinivesa."
+    },
+    {
+      "seg_id": "sn24.1:2.1",
+      "pali": "Bhagavaṁmūlakā no, bhante, dhammā bhagavaṁnettikā bhagavaṁpaṭisaraṇā. Sādhu vata, bhante, bhagavantaññeva paṭibhātu etassa bhāsitassa attho.",
+      "note": "‘no’ là hình thái enclitic của đại từ nhân xưng ngôi 1 số nhiều sở hữu/tặng cách (= amhākaṁ, ‘của chúng con’), giải trình cả 4 cảnh báo giả NEGATION_REVIEW của Gate 1/2 (sn24.1:2.1, 24.2:1.4, 24.3:1.4, 24.4:1.4). ‘etassa’ giữ dịch hồi chỉ ‘ấy’ khớp TM chuẩn sn22.58:4.2."
+    },
+    {
+      "seg_id": "sn24.1:4.11",
+      "pali": "“Yampidaṁ diṭṭhaṁ sutaṁ mutaṁ viññātaṁ pattaṁ pariyesitaṁ anuvicaritaṁ manasā tampi niccaṁ vā aniccaṁ vā”ti?",
+      "note": "Khôi phục cặp tiểu từ bao hàm ‘pi ... pi’ trong ‘Yampidaṁ ... tampi’ thành ‘Ngay cả cái gì ... cái ấy cũng’. Giữ ‘được cảm nhận’ (mutaṁ: cảm giác mũi, lưỡi, xúc chạm), ‘được thức tri’ (viññātaṁ), và ‘được khảo sát bằng ý’ (anuvicaritaṁ manasā) đồng nhất với dn29_b02/dn29:29.1 và NCPED."
+    },
+    {
+      "seg_id": "sn24.1:5.1",
+      "pali": "“Yato kho, bhikkhave, ariyasāvakassa imesu ca ṭhānesu kaṅkhā pahīnā hoti, dukkhepissa kaṅkhā pahīnā hoti … dukkhanirodhagāminiyā paṭipadāyapissa kaṅkhā pahīnā hoti—",
+      "note": "Khôi phục sắc thái thể quá khứ phân từ kết quả của ‘pahīnā hoti’ (‘đã đoạn trừ’) và chuỗi tiểu từ bao hàm ‘ca ... pi ... pi ... pi ... pi’ (‘cũng đã đoạn trừ’). Bám sát nguyên bản MS ‘imesu ca ṭhānesu’ (‘những cơ sở này’, không chèn ‘sáu’ vì MS đọc liên từ ‘ca’ chứ không phải ‘cha’) và dịch chuẩn ‘nirodha’ = ‘sự diệt khổ’."
+    },
+    {
+      "seg_id": "sn24.1:5.2",
+      "pali": "ayaṁ vuccati, bhikkhave, ariyasāvako sotāpanno avinipātadhammo niyato sambodhiparāyano”ti.",
+      "note": "Giữ ‘không còn bị đọa vào ác thú’ (avinipātadhammo, khớp 16/18 đoạn trong kho hoàn thiện); nâng độ chính xác cho ‘sambodhiparāyano’ (parāyana = đích đến cuối cùng/tất yếu) thành ‘chắc chắn có đích đến là giác ngộ’ (tương đồng sn12.41:13.2)."
+    },
+    {
+      "seg_id": "sn24.1:1.2",
+      "pali": "Bhagavā etadavoca:",
+      "note": "Nghĩa gốc từ nguyên của ‘etadavoca’ (etad + avoca, gốc √vac) là ‘nói điều này / nói như sau’; giữ ‘Thế Tôn thuyết giảng như sau:’ theo TM chiếm ưu thế (104 lần khớp so với 26 lần ‘nói như sau:’)."
+    },
+    {
+      "seg_id": "sn24.1:3.2",
+      "pali": "‘na vātā vāyanti ... esikaṭṭhāyiṭṭhitā’ti.",
+      "note": "Quy chuẩn dấu câu trích dẫn lồng áp dụng xuyên suốt SN 22–24: lời thoại độc lập đặt dấu câu trong ngoặc kép (“... .”); mệnh đề kiến chấp lồng sau dấu hai chấm đặt dấu chấm/dấu hỏi của câu khung NGOÀI nháy đơn (‘...’., ‘...’?”). Khớp nhất quán với sn22_b11, sn22_b18 và sn22_b34."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "sn24.4:1.3",
+      "minh_chau": "“Nếu trước không có ta, thời đã không có của ta. Nếu sẽ không có ta, thời sẽ không có của ta”?",
+      "new_vi": "‘Ta có thể không hiện hữu, và có thể không có gì thuộc về ta; giả như điều ấy đã không có, sẽ không có gì thuộc về ta’?”",
+      "reason": "T2 chỉnh T1 (R1-01 MODIFIED): thêm ‘đã’ phản ánh đúng sắc thái kālātipatti ngôi 3 số ít của nābhavissa đối chiếu với tương lai bhavissati; áp dụng đồng nhất 6 chỗ (sn24.4:1.3, 2.2, 2.7, 3.5, 3.13, 3.18) và báo đồng bộ lại 5 đoạn sn22.153 (sn22_b34)."
+    },
+    {
+      "seg_id": "sn24.1:1.4",
+      "minh_chau": "“Gió không thổi, sông không chảy, đàn bà mang thai không sanh, mặt trăng, mặt trời không mọc hay không lặn. Tất cả đều đứng vững như cột trụ”?",
+      "new_vi": "‘Gió không thổi, sông không chảy, phụ nữ mang thai không sinh, mặt trăng và mặt trời không mọc cũng không lặn; đứng vững như trụ đá’?”",
+      "reason": "T2 chỉnh T1 (R1-02 MODIFIED): bỏ liên từ ‘mà’, tách bằng ‘;’ để vị ngữ esikaṭṭhāyiṭṭhitā áp chung cho cả 4 hiện tượng không thêm ‘Tất cả đều’; chốt ‘đứng vững như trụ đá’ khớp DN 2 / MN 76, áp dụng cả 6 chỗ (1.4, 3.2, 3.7, 3.14, 4.9, 4.16) và khóa tái dùng cho sn24.19, 24.45, 24.71."
+    },
+    {
+      "seg_id": "sn24.1:4.11",
+      "minh_chau": "—Cái gì được thấy, được nghe, được nghĩ đến, được biết, được đạt đến, được tìm cầu, được ý tư duy; cái ấy là thường hay vô thường?",
+      "new_vi": "“Ngay cả cái gì được thấy, được nghe, được cảm nhận, được thức tri, được đạt đến, được tìm cầu, được khảo sát bằng ý, cái ấy cũng là thường hay vô thường?”",
+      "reason": "T2 chỉnh T1 (R1-07 MODIFIED): khôi phục cặp tiểu từ ‘pi ... pi’ (Yampidaṁ ... tampi) thành ‘Ngay cả ... cũng’, giữ ‘được khảo sát bằng ý’ khớp dn29:29.1; áp dụng cả 4 bài (sn24.1:4.11, 24.2:2.12, 24.3:3.17, 24.4:3.15)."
+    },
+    {
+      "seg_id": "sn24.1:5.1",
+      "minh_chau": "—Khi nào vị Thánh đệ tử, này các Tỷ-kheo, đối với sáu xứ này, nghi hoặc được đoạn trừ; … đối với khổ đoạn diệt …",
+      "new_vi": "“Này các Tỷ-kheo, khi nào vị Thánh đệ tử đã đoạn trừ nghi hoặc đối với những cơ sở này, cũng đã đoạn trừ nghi hoặc đối với khổ, cũng đã đoạn trừ nghi hoặc đối với tập khởi của khổ, cũng đã đoạn trừ nghi hoặc đối với sự diệt khổ, cũng đã đoạn trừ nghi hoặc đối với con đường đưa đến sự diệt khổ—",
+      "reason": "T2 chỉnh T1 (R1-04 MODIFIED): bổ sung ‘đã’ (pahīnā hoti) và ‘cũng’ (ca ... pi), lược ‘được’ thừa, giữ ‘những cơ sở này’ (MS đọc ‘ca’) và ‘sự diệt khổ’; áp dụng đồng bộ dạng lược tại sn24.2:3.1, 24.3:4.1, 24.4:4.1."
+    },
+    {
+      "seg_id": "sn24.1:5.2",
+      "minh_chau": "như vậy, này các Tỷ-kheo gọi là bậc Thánh đệ tử đã chứng được Dự lưu, không còn bị thối đọa, quyết chắc hướng đến giác ngộ.",
+      "new_vi": "này các Tỷ-kheo, vị Thánh đệ tử ấy được gọi là bậc Dự lưu, không còn bị đọa vào ác thú, chắc chắn có đích đến là giác ngộ.”",
+      "reason": "T2 chỉnh T1 (R1-10 MODIFIED): giữ ‘không còn bị đọa vào ác thú’ (16/18 kho hoàn thiện), tinh chỉnh sambodhiparāyano thành ‘chắc chắn có đích đến là giác ngộ’ (sát parāyana, tương đồng sn12.41:13.2) ở cả 4 bài."
+    },
+    {
+      "seg_id": "sn24.1:1.3",
+      "minh_chau": "—Do có cái gì, này các Tỷ-kheo, do chấp thủ cái gì, do thiên chấp cái gì, (tà) kiến này khởi lên:",
+      "new_vi": "“Này các Tỷ-kheo, khi có cái gì, do chấp thủ cái gì, do thiên chấp cái gì mà khởi lên kiến chấp như sau:",
+      "reason": "T2 bác bỏ R1-03 (giữ ‘do thiên chấp’ khớp 12 đoạn song song sn22.151–154), bác bỏ R1-05 (dấu câu ngoài nháy đơn khớp sn22_b11/b18/b34), bác bỏ R1-06 (giữ ‘ta’ khớp sn22.55/81/152/153), bác bỏ R1-08 (‘thuyết giảng như sau:’ 104 TM hits) và R1-09 (khớp sn22.58:4.2)."
+    },
+    {
+      "seg_id": "sn24.1:2.1",
+      "minh_chau": "—Ðối với chúng con, bạch Thế Tôn, các pháp lấy Thế Tôn làm căn bản, …",
+      "new_vi": "“Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn, lấy Thế Tôn làm người dẫn đường, lấy Thế Tôn làm nơi nương tựa. Lành thay, bạch Thế Tôn, mong sao ý nghĩa lời thuyết ấy được chính Thế Tôn giảng rõ. Sau khi nghe từ Thế Tôn, các Tỷ-kheo sẽ thọ trì.”",
+      "reason": "T2 xác nhận 4 cảnh báo NEGATION_REVIEW của Gate 1 (sn24.1:2.1, 24.2:1.4, 24.3:1.4, 24.4:1.4) là dương tính giả: ‘no’ là đại từ sở hữu enclitic ngôi 1 số nhiều (= amhākaṁ), giữ nguyên bản dịch TM."
+    }
+  ]
+}

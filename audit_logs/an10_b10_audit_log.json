@@ -1,0 +1,453 @@
+{
+  "batch_id": "an10_b10",
+  "phase": "phase5_19",
+  "role": "T2_ADJUDICATOR_CLEAN_CONTEXT",
+  "uids": [
+    "an10.31",
+    "an10.32",
+    "an10.33",
+    "an10.34",
+    "an10.35",
+    "an10.36",
+    "an10.37",
+    "an10.38",
+    "an10.39",
+    "an10.40"
+  ],
+  "sutta_range": "an10.31..an10.40",
+  "label": "AN 10.31–10.40 Trọn Phẩm 4 (Upālivagga) (155 đoạn)",
+  "segment_count": 155,
+  "t1_sha256": "8eaa700000ddd270a829723a4da3d690a58acc571512770fcb8c394abf1d89ca",
+  "final_sha256": "d9638454c20f5432f7d76dadb1a76303daad9a30b85b25b5223cf12467fe4d25",
+  "gate1_note": "Gate 1 PASS (hard_errors=0, warnings=0, t1_sha256=8eaa700000ddd270a829723a4da3d690a58acc571512770fcb8c394abf1d89ca).",
+  "gate1_warning_resolutions": [],
+  "r1_total_findings": 23,
+  "decision_counts": {
+    "ACCEPTED": 16,
+    "MODIFIED": 4,
+    "REJECTED": 3
+  },
+  "edited_segments_count": 18,
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "key": "an10.33:1.8",
+      "severity": "M",
+      "category": "grammar_accuracy",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận phân tích ngữ pháp cốt lõi của R1: trong 5 động từ vô định đi với ubho atthapaccatthike, pekkhetuṁ (xem xét, quan sát) là động từ chủ động chứ không phải sai khiến (-āpetuṁ) như saññāpetuṁ, paññāpetuṁ, nijjhāpetuṁ, pasādetuṁ; đồng thời lược chữ thêm \"thuận hòa\" ở pasādetuṁ. Tinh gọn câu dịch bằng cách bỏ hai từ đệm \"đồng thời\" và \"kỹ lưỡng\" để bám sát mặt chữ Pāli.",
+      "applied_change": "an10.33:1.8: \"...tâm phục, quán xét và hoan hỷ thuận hòa;\" → \"...tâm phục; xem xét cả hai bên và làm cho họ hoan hỷ tin phục;\""
+    },
+    {
+      "id": "R1-02",
+      "key": "an10.33:1.1",
+      "severity": "M",
+      "category": "vinaya_terminology",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: trong Luật tạng (và từ điển dict_lookup.json), ubbāhikā (giống cái) chỉ thủ tục/ban xử đoán tranh sự (ủy ban các Tỷ-kheo được Tăng cử), không phải danh từ chỉ một cá nhân thẩm phán. Áp dụng đồng bộ cho cả an10.33:1.1, 1.2 và 1.14.",
+      "applied_change": "an10.33:1.1, 1.2, 1.14: \"làm vị xử đoán tranh sự\" → \"được cử vào ban xử đoán tranh sự\"."
+    },
+    {
+      "id": "R1-03",
+      "key": "an10.33:0.3",
+      "severity": "L",
+      "category": "vinaya_terminology",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận đổi nhan đề khớp chính xác nghĩa Luật tạng của ubbāhikā trong thân kinh (R1-02), ngắn gọn và không dùng ngoặc đơn. Báo rõ cho điều phối viên để đồng bộ config.py dòng 9810 (\"Kinh Vị Xử Đoán Tranh Sự\" → \"Kinh Ban Xử Đoán Tranh Sự\").",
+      "applied_change": "an10.33:0.3: \"Kinh Vị Xử Đoán Tranh Sự\" → \"Kinh Ban Xử Đoán Tranh Sự\" (cần đồng bộ config.py)."
+    },
+    {
+      "id": "R1-04",
+      "key": "an10.31:0.3",
+      "severity": "L",
+      "category": "fidelity_consistency",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ theo quy ước tiêu đề :0.3 khóa cứng của toàn bộ AN 8–10 (đã kiểm chứng trên an8.46, an8.82, an9.3, an9.4, an9.13, an9.14, an9.37, an10.7 đều viết hoa Title Case \"Kinh Tôn Giả ...\"), khớp config.py dòng 9808; thân kinh giữ chữ thường \"Tôn giả\".",
+      "applied_change": "Giữ nguyên \"Kinh Tôn Giả Upāli\" tại an10.31:0.3."
+    },
+    {
+      "id": "R1-05",
+      "key": "an10.39:0.3",
+      "severity": "L",
+      "category": "fidelity_consistency",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ tương tự R1-04 theo quy ước tiêu đề :0.3 khóa cứng toàn bộ AN 8–10 (so sánh an9.37:0.3 \"Kinh Tôn Giả Ānanda\"), khớp config.py dòng 9816.",
+      "applied_change": "Giữ nguyên \"Kinh Tôn Giả Ānanda Thứ Nhất\" tại an10.39:0.3."
+    },
+    {
+      "id": "R1-06",
+      "key": "an10.40:0.3",
+      "severity": "L",
+      "category": "fidelity_consistency",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ tương tự R1-04 và R1-05 theo quy ước tiêu đề :0.3 khóa cứng toàn bộ AN 8–10, khớp config.py dòng 9817.",
+      "applied_change": "Giữ nguyên \"Kinh Tôn Giả Ānanda Thứ Hai\" tại an10.40:0.3."
+    },
+    {
+      "id": "R1-07",
+      "key": "an10.31:2.3",
+      "severity": "L",
+      "category": "fidelity_nuance",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận cả hai điểm ngữ học của R1: giữ đối xứng cùng gốc từ pasīda (\"chưa tịnh tín\" / \"đã tịnh tín\") và bỏ danh từ \"niềm tịnh tín\" thu hẹp nghĩa của bhiyyobhāvāya. Chỉnh nhẹ cụm cuối thành \"được tăng trưởng thêm\" để sát mặt chữ bhiyyo-bhāvāya và trang nghiêm hơn \"ngày càng tăng trưởng hơn\".",
+      "applied_change": "an10.31:2.3: \"...niềm tịnh tín cho những người chưa có lòng tin, để làm tăng trưởng niềm tịnh tín cho những người đã có lòng tin,...\" → \"...niềm tịnh tín cho những người chưa tịnh tín, để những người đã tịnh tín được tăng trưởng thêm,...\""
+    },
+    {
+      "id": "R1-08",
+      "key": "an10.31:2.3",
+      "severity": "L",
+      "category": "register",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận nâng văn phong: \"khó trị\" trang nghiêm hơn \"cứng đầu\" và diễn đạt chính xác sắc thái Luật tạng của dummaṅku (người ngoan cố, khó chế ngự, đi kèm niggahāya) hơn cả \"khó dạy\" (vốn gần dubbaca).",
+      "applied_change": "an10.31:2.3: \"để chế ngự những người cứng đầu\" → \"để chế ngự những người khó trị\"."
+    },
+    {
+      "id": "R1-09",
+      "key": "an10.32:1.4",
+      "severity": "L",
+      "category": "vinaya_terminology",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận nhận định paṇḍaka rộng hơn khiếm khuyết giải phẫu (\"khiếm khuyết nam căn\"), nhưng thay vì \"người vô căn\" (vẫn gợi nghĩa giải phẫu \"căn\"), chốt dùng \"người bất nam (paṇḍaka)\" ở lần nhắc đầu và \"người bất nam\" ở lần nhắc sau nhằm đồng bộ 100% với bản đã nghiệm thu an5_b20_final.json (an5.102:2.2).",
+      "applied_change": "an10.32:1.4: \"người khiếm khuyết nam căn ... người khiếm khuyết nam căn\" → \"người bất nam (paṇḍaka) ... người bất nam\"."
+    },
+    {
+      "id": "R1-10",
+      "key": "an10.33:1.9",
+      "severity": "L",
+      "category": "clarity",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận: đổi \"trong sự phát sinh\" thành \"về cách phát sinh\" xóa bỏ hoàn toàn cách hiểu nhầm là \"khéo gây ra tranh sự\".",
+      "applied_change": "an10.33:1.9: \"thiện xảo trong sự phát sinh và lắng dịu các tranh sự—\" → \"thiện xảo về cách phát sinh và lắng dịu các tranh sự—\"."
+    },
+    {
+      "id": "R1-11",
+      "key": "an10.34:1.8",
+      "severity": "L",
+      "category": "vinaya_terminology",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: anabhirati đã được khóa nhất quán trong canonical_tm.json (dn1:2.4.1, dn19:43.3, dn24:2.16.1, sn46.2:4.2) là \"sự chán nản\" (nản lòng với đời sống Phạm hạnh), và vūpakāsetuṁ = \"xua tan\" đồng bộ trực tiếp với vinodetuṁ ngay câu 1.9. Áp dụng cả 3 kinh an10.34–36:1.8.",
+      "applied_change": "an10.34:1.8, an10.35:1.8, an10.36:1.8: \"...làm lắng dịu sự bất mãn hoặc nhờ người khác làm lắng dịu;\" → \"...xua tan sự chán nản hoặc nhờ người khác xua tan;\""
+    },
+    {
+      "id": "R1-12",
+      "key": "an10.39:1.1",
+      "severity": "L",
+      "category": "consistency",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận đồng bộ công thức mở đầu khớp tuyệt đối an10.31:1.1 (cùng nguyên bản Pāli trong cùng phẩm Upālivagga) và mẫu chiếm ưu thế toàn kho (436 đoạn dùng \"Ngồi xuống một bên,\").",
+      "applied_change": "an10.39:1.1: \"...đến nơi, ... Ngồi xuống một bên rồi, ... bạch Thế Tôn:\" → \"...sau khi đến, ... Ngồi xuống một bên, ... bạch Thế Tôn rằng:\""
+    },
+    {
+      "id": "R1-13",
+      "key": "an10.37:1.3",
+      "severity": "L",
+      "category": "consistency",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận đồng bộ trật tự \"Ở đây, này Upāli,\" / \"Ở đây, này Ānanda,\" sát nguyên bản Idhupāli / Idhānanda và thống nhất với an10.33–36:1.4.",
+      "applied_change": "an10.37:1.3, an10.38:1.3, an10.39:1.4, an10.40:1.3: đảo sang \"“Ở đây, này Upāli/Ānanda, các Tỷ-kheo...\""
+    },
+    {
+      "id": "R1-14",
+      "key": "an10.40:3.5",
+      "severity": "L",
+      "category": "consistency",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận hướng đồng bộ cặp kệ an10.39:3.5 / an10.40:3.5 và với an10.40:3.1 (\"Tăng hòa hợp\"), song bỏ chữ \"lại\" trong đề xuất của R1 vì Pāli chỉ có Saṅghaṁ samaggaṁ katvāna (không có từ chỉ \"lại\"), và lược \"được\" để giữ nhịp kệ gọn chắc (6 âm tiết). Ghi nhận bản TM gốc iti19:3.5 (\"Sau khi khiến chúng Tăng được hòa hợp,\") trong philological_notes.",
+      "applied_change": "an10.40:3.5: \"Sau khi khiến chúng Tăng được hòa hợp,\" → \"Sau khi khiến Tăng hòa hợp,\"."
+    },
+    {
+      "id": "R1-15",
+      "key": "an10.31:0.1",
+      "severity": "I",
+      "category": "formatting_convention",
+      "decision": "ACCEPTED",
+      "rationale": "Xác nhận giữ nguyên \"Tăng Chi Bộ 10\" cho toàn bộ 10 phân đoạn :0.1 theo quy ước tiêu đề bộ chung của dự án (đúng chỉ thị điều phối).",
+      "applied_change": "Không sửa đổi; giữ nguyên \"Tăng Chi Bộ 10\" tại an10.31–40:0.1."
+    },
+    {
+      "id": "R1-16",
+      "key": "an10.31:1.2",
+      "severity": "I",
+      "category": "nuance",
+      "decision": "ACCEPTED",
+      "rationale": "Xác nhận giữ \"tuyên đọc\" (pātimokkhaṁ uddiṭṭhaṁ) thống nhất với uddisanti ở an10.37–40 và văn cảnh Nikāya Việt ngữ; ghi chú sắc thái rộng hơn (\"ban bố/chỉ định/tuyên thuyết\") và cách dùng \"giới luật / Luật / luật\" trong philological_notes.",
+      "applied_change": "Không sửa đổi; giữ nguyên an10.31:1.2, 2.1, 2.3, 2.4."
+    },
+    {
+      "id": "R1-17",
+      "key": "an10.33:1.5",
+      "severity": "I",
+      "category": "nuance",
+      "decision": "ACCEPTED",
+      "rationale": "Xác nhận giữ \"khéo thông suốt bằng chánh kiến\" cho diṭṭhiyā suppaṭividdhā đúng TM và biến thể được duyệt trong Từ điển chuẩn v1.1.0-LOCKED (mục ditthi).",
+      "applied_change": "Không sửa đổi; giữ nguyên an10.33–36:1.5 và 1.6."
+    },
+    {
+      "id": "R1-18",
+      "key": "an10.33:1.1",
+      "severity": "I",
+      "category": "nuance",
+      "decision": "ACCEPTED",
+      "rationale": "Xác nhận giữ nhất quán cách dịch \"có thể\" cho toàn bộ nhóm phân từ thụ động tương lai đuôi -tabba trong an10.33–36.",
+      "applied_change": "Không sửa đổi."
+    },
+    {
+      "id": "R1-19",
+      "key": "an10.34:1.9",
+      "severity": "I",
+      "category": "vinaya_terminology",
+      "decision": "ACCEPTED",
+      "rationale": "Xác nhận giữ \"sự hối hận\" (kukkuccaṁ, sửa lỗi HTMC \"ác tác\") và \"kiến chấp\" (diṭṭhigataṁ, khớp Từ điển chuẩn) cùng \"phân tích và giải trừ\" (vivecetuṁ) trên an10.34–36:1.9–1.10.",
+      "applied_change": "Không sửa đổi."
+    },
+    {
+      "id": "R1-20",
+      "key": "an10.39:1.4",
+      "severity": "I",
+      "category": "punctuation",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận đổi dấu phẩy thành dấu chấm phẩy sau \"tuyên thuyết pháp là phi pháp;\" để đồng bộ dấu câu phân cặp với an10.37:1.3.",
+      "applied_change": "an10.39:1.4: \"tuyên thuyết pháp là phi pháp, tuyên thuyết phi luật\" → \"tuyên thuyết pháp là phi pháp; tuyên thuyết phi luật\"."
+    },
+    {
+      "id": "R1-21",
+      "key": "an10.39:2.2",
+      "severity": "I",
+      "category": "nuance",
+      "decision": "ACCEPTED",
+      "rationale": "Xác nhận giữ cặp phân biệt tự nhiên \"kéo dài một kiếp\" (kappaṭṭhikaṁ) và \"trọn một kiếp\" (kappaṁ / kappaṭṭho) tại an10.39–40.",
+      "applied_change": "Không sửa đổi."
+    },
+    {
+      "id": "R1-22",
+      "key": "an10.40:3.2",
+      "severity": "I",
+      "category": "number_precision",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận thêm \"những\" để phản ánh đúng sở hữu cách số nhiều samaggānaṁ (\"những người hòa hợp\"), đồng bộ với iti19:3.2 và cân bằng nhịp 8 âm tiết với câu 3.3–3.4.",
+      "applied_change": "an10.40:3.2: \"Và sự nâng đỡ người hòa hợp;\" → \"Và sự nâng đỡ những người hòa hợp;\""
+    },
+    {
+      "id": "R1-23",
+      "key": "an10.40:4.3",
+      "severity": "I",
+      "category": "uddana",
+      "decision": "ACCEPTED",
+      "rationale": "Xác nhận trọn vẹn kệ tóm tắt uddāna an10.40:4.1–4.4 trung thực 100% nguyên bản Mahāsaṅgīti (đủ 10 kinh, bảo toàn lối gọi tắt truyền thống dve bhedā cho cặp AN 10.37–38).",
+      "applied_change": "Không sửa đổi; giữ trọn uddāna an10.40:4.0–4.4."
+    }
+  ],
+  "edits_applied": [
+    {
+      "seg_id": "an10.31:2.3",
+      "finding_ids": [
+        "R1-07",
+        "R1-08"
+      ],
+      "before": "Để Tăng chúng được tốt đẹp, để Tăng chúng được an ổn, để chế ngự những người cứng đầu, để các Tỷ-kheo hiền thiện được sống an ổn, để phòng hộ các lậu hoặc ngay trong hiện tại, để ngăn chặn các lậu hoặc trong đời sau, để đem lại niềm tịnh tín cho những người chưa có lòng tin, để làm tăng trưởng niềm tịnh tín cho những người đã có lòng tin, để Diệu pháp được tồn tại, để nâng đỡ giới luật—",
+      "after": "Để Tăng chúng được tốt đẹp, để Tăng chúng được an ổn, để chế ngự những người khó trị, để các Tỷ-kheo hiền thiện được sống an ổn, để phòng hộ các lậu hoặc ngay trong hiện tại, để ngăn chặn các lậu hoặc trong đời sau, để đem lại niềm tịnh tín cho những người chưa tịnh tín, để những người đã tịnh tín được tăng trưởng thêm, để Diệu pháp được tồn tại, để nâng đỡ giới luật—",
+      "reason": "R1-08: nâng văn phong dummaṅkūnaṁ từ \"cứng đầu\" sang \"khó trị\"; R1-07: đồng bộ gốc từ appasannānaṁ/pasannānaṁ (\"chưa tịnh tín\"/\"đã tịnh tín\") và bỏ danh từ hẹp \"niềm tịnh tín\" ở bhiyyobhāvāya."
+    },
+    {
+      "seg_id": "an10.32:1.4",
+      "finding_ids": [
+        "R1-09"
+      ],
+      "before": "Có người phạm tội Ba-la-di đang ngồi trong hội chúng ấy, cuộc thảo luận về người phạm tội Ba-la-di còn dang dở, có người chưa thọ cụ túc giới đang ngồi trong hội chúng ấy, cuộc thảo luận về người chưa thọ cụ túc giới còn dang dở, có người đã từ bỏ học giới đang ngồi trong hội chúng ấy, cuộc thảo luận về người đã từ bỏ học giới còn dang dở, có người khiếm khuyết nam căn đang ngồi trong hội chúng ấy, cuộc thảo luận về người khiếm khuyết nam căn còn dang dở, có kẻ xâm hại Tỷ-kheo-ni đang ngồi trong hội chúng ấy, cuộc thảo luận về kẻ xâm hại Tỷ-kheo-ni còn dang dở—",
+      "after": "Có người phạm tội Ba-la-di đang ngồi trong hội chúng ấy, cuộc thảo luận về người phạm tội Ba-la-di còn dang dở, có người chưa thọ cụ túc giới đang ngồi trong hội chúng ấy, cuộc thảo luận về người chưa thọ cụ túc giới còn dang dở, có người đã từ bỏ học giới đang ngồi trong hội chúng ấy, cuộc thảo luận về người đã từ bỏ học giới còn dang dở, có người bất nam (paṇḍaka) đang ngồi trong hội chúng ấy, cuộc thảo luận về người bất nam còn dang dở, có kẻ xâm hại Tỷ-kheo-ni đang ngồi trong hội chúng ấy, cuộc thảo luận về kẻ xâm hại Tỷ-kheo-ni còn dang dở—",
+      "reason": "R1-09: chuẩn hóa paṇḍako theo bản nghiệm thu an5.102:2.2 thành \"người bất nam (paṇḍaka)\" ở lần đầu và \"người bất nam\" ở lần sau, tránh thu hẹp giải phẫu thành \"khiếm khuyết nam căn\"."
+    },
+    {
+      "seg_id": "an10.33:0.3",
+      "finding_ids": [
+        "R1-03"
+      ],
+      "before": "Kinh Vị Xử Đoán Tranh Sự",
+      "after": "Kinh Ban Xử Đoán Tranh Sự",
+      "reason": "R1-03: đồng bộ ubbāhikā (ban/ủy ban xử đoán tranh sự theo Luật tạng) với thân kinh an10.33:1.1, 1.2, 1.14; báo rõ để đồng bộ config.py (dòng 9810)."
+    },
+    {
+      "seg_id": "an10.33:1.1",
+      "finding_ids": [
+        "R1-02"
+      ],
+      "before": "“Bạch Thế Tôn, thành tựu bao nhiêu pháp thì một vị Tỷ-kheo có thể được cử làm vị xử đoán tranh sự?”",
+      "after": "“Bạch Thế Tôn, thành tựu bao nhiêu pháp thì một vị Tỷ-kheo có thể được cử vào ban xử đoán tranh sự?”",
+      "reason": "R1-02: ubbāhikāya sammannitabbo = được cử vào ban/ủy ban xử đoán tranh sự (không phải cá nhân \"vị xử đoán\")."
+    },
+    {
+      "seg_id": "an10.33:1.2",
+      "finding_ids": [
+        "R1-02"
+      ],
+      "before": "“Này Upāli, thành tựu mười pháp thì một vị Tỷ-kheo có thể được cử làm vị xử đoán tranh sự.",
+      "after": "“Này Upāli, thành tựu mười pháp thì một vị Tỷ-kheo có thể được cử vào ban xử đoán tranh sự.",
+      "reason": "R1-02: đồng bộ ubbāhikāya sammannitabbo với an10.33:1.1."
+    },
+    {
+      "seg_id": "an10.33:1.8",
+      "finding_ids": [
+        "R1-01"
+      ],
+      "before": "có khả năng làm cho cả hai bên đối tụng hiểu rõ, nhận biết, tâm phục, quán xét và hoan hỷ thuận hòa;",
+      "after": "có khả năng làm cho cả hai bên đối tụng hiểu rõ, nhận biết, tâm phục; xem xét cả hai bên và làm cho họ hoan hỷ tin phục;",
+      "reason": "R1-01: tách động từ chủ động pekkhetuṁ (không mang đuôi sai khiến -āpetuṁ) khỏi cụm sai khiến \"làm cho ... hiểu rõ, nhận biết, tâm phục\"; bỏ từ thêm \"thuận hòa\" trong pasādetuṁ."
+    },
+    {
+      "seg_id": "an10.33:1.9",
+      "finding_ids": [
+        "R1-10"
+      ],
+      "before": "thiện xảo trong sự phát sinh và lắng dịu các tranh sự—",
+      "after": "thiện xảo về cách phát sinh và lắng dịu các tranh sự—",
+      "reason": "R1-10: tránh hiểu nhầm \"thiện xảo trong sự phát sinh tranh sự\" thành khéo gây tranh sự."
+    },
+    {
+      "seg_id": "an10.33:1.14",
+      "finding_ids": [
+        "R1-02"
+      ],
+      "before": "Thành tựu mười pháp này, này Upāli, một vị Tỷ-kheo có thể được cử làm vị xử đoán tranh sự.”",
+      "after": "Thành tựu mười pháp này, này Upāli, một vị Tỷ-kheo có thể được cử vào ban xử đoán tranh sự.”",
+      "reason": "R1-02: đồng bộ ubbāhikāya sammannitabbo với an10.33:1.1 và 1.2."
+    },
+    {
+      "seg_id": "an10.34:1.8",
+      "finding_ids": [
+        "R1-11"
+      ],
+      "before": "có khả năng làm lắng dịu sự bất mãn hoặc nhờ người khác làm lắng dịu;",
+      "after": "có khả năng xua tan sự chán nản hoặc nhờ người khác xua tan;",
+      "reason": "R1-11: chuẩn hóa anabhiratiṁ = \"sự chán nản\" (khớp canonical_tm.json) và vūpakāsetuṁ = \"xua tan\" (đồng bộ với vinodetuṁ ở 1.9)."
+    },
+    {
+      "seg_id": "an10.35:1.8",
+      "finding_ids": [
+        "R1-11"
+      ],
+      "before": "có khả năng làm lắng dịu sự bất mãn hoặc nhờ người khác làm lắng dịu;",
+      "after": "có khả năng xua tan sự chán nản hoặc nhờ người khác xua tan;",
+      "reason": "R1-11: đồng bộ anabhiratiṁ vūpakāsetuṁ vā vūpakāsāpetuṁ vā với an10.34:1.8."
+    },
+    {
+      "seg_id": "an10.36:1.8",
+      "finding_ids": [
+        "R1-11"
+      ],
+      "before": "có khả năng làm lắng dịu sự bất mãn hoặc nhờ người khác làm lắng dịu;",
+      "after": "có khả năng xua tan sự chán nản hoặc nhờ người khác xua tan;",
+      "reason": "R1-11: đồng bộ anabhiratiṁ vūpakāsetuṁ vā vūpakāsāpetuṁ vā với an10.34:1.8."
+    },
+    {
+      "seg_id": "an10.37:1.3",
+      "finding_ids": [
+        "R1-13"
+      ],
+      "before": "“Này Upāli, ở đây các Tỷ-kheo tuyên thuyết phi pháp là pháp, tuyên thuyết pháp là phi pháp; tuyên thuyết phi luật là luật, tuyên thuyết luật là phi luật; tuyên thuyết điều Như Lai không nói, không thuyết là điều Như Lai đã nói, đã thuyết, tuyên thuyết điều Như Lai đã nói, đã thuyết là điều Như Lai không nói, không thuyết; tuyên thuyết điều Như Lai không thực hành là điều Như Lai đã thực hành, tuyên thuyết điều Như Lai đã thực hành là điều Như Lai không thực hành; tuyên thuyết điều Như Lai không chế định là điều Như Lai đã chế định, tuyên thuyết điều Như Lai đã chế định là điều Như Lai không chế định.",
+      "after": "“Ở đây, này Upāli, các Tỷ-kheo tuyên thuyết phi pháp là pháp, tuyên thuyết pháp là phi pháp; tuyên thuyết phi luật là luật, tuyên thuyết luật là phi luật; tuyên thuyết điều Như Lai không nói, không thuyết là điều Như Lai đã nói, đã thuyết, tuyên thuyết điều Như Lai đã nói, đã thuyết là điều Như Lai không nói, không thuyết; tuyên thuyết điều Như Lai không thực hành là điều Như Lai đã thực hành, tuyên thuyết điều Như Lai đã thực hành là điều Như Lai không thực hành; tuyên thuyết điều Như Lai không chế định là điều Như Lai đã chế định, tuyên thuyết điều Như Lai đã chế định là điều Như Lai không chế định.",
+      "reason": "R1-13: đồng bộ trật tự \"Ở đây, này Upāli,\" (Idhupāli) khớp an10.33–36:1.4 và đúng trật tự Pāli."
+    },
+    {
+      "seg_id": "an10.38:1.3",
+      "finding_ids": [
+        "R1-13"
+      ],
+      "before": "“Này Upāli, ở đây các Tỷ-kheo tuyên thuyết phi pháp là phi pháp, tuyên thuyết pháp là pháp; tuyên thuyết phi luật là phi luật, tuyên thuyết luật là luật; tuyên thuyết điều Như Lai không nói, không thuyết là điều Như Lai không nói, không thuyết, tuyên thuyết điều Như Lai đã nói, đã thuyết là điều Như Lai đã nói, đã thuyết; tuyên thuyết điều Như Lai không thực hành là điều Như Lai không thực hành, tuyên thuyết điều Như Lai đã thực hành là điều Như Lai đã thực hành; tuyên thuyết điều Như Lai không chế định là điều Như Lai không chế định, tuyên thuyết điều Như Lai đã chế định là điều Như Lai đã chế định.",
+      "after": "“Ở đây, này Upāli, các Tỷ-kheo tuyên thuyết phi pháp là phi pháp, tuyên thuyết pháp là pháp; tuyên thuyết phi luật là phi luật, tuyên thuyết luật là luật; tuyên thuyết điều Như Lai không nói, không thuyết là điều Như Lai không nói, không thuyết, tuyên thuyết điều Như Lai đã nói, đã thuyết là điều Như Lai đã nói, đã thuyết; tuyên thuyết điều Như Lai không thực hành là điều Như Lai không thực hành, tuyên thuyết điều Như Lai đã thực hành là điều Như Lai đã thực hành; tuyên thuyết điều Như Lai không chế định là điều Như Lai không chế định, tuyên thuyết điều Như Lai đã chế định là điều Như Lai đã chế định.",
+      "reason": "R1-13: đồng bộ trật tự \"Ở đây, này Upāli,\" (Idhupāli) khớp an10.33–37."
+    },
+    {
+      "seg_id": "an10.39:1.1",
+      "finding_ids": [
+        "R1-12"
+      ],
+      "before": "Rồi Tôn giả Ānanda đi đến chỗ Thế Tôn; đến nơi, đảnh lễ Thế Tôn rồi ngồi xuống một bên. Ngồi xuống một bên rồi, Tôn giả Ānanda bạch Thế Tôn:",
+      "after": "Rồi Tôn giả Ānanda đi đến chỗ Thế Tôn; sau khi đến, đảnh lễ Thế Tôn rồi ngồi xuống một bên. Ngồi xuống một bên, Tôn giả Ānanda bạch Thế Tôn rằng:",
+      "reason": "R1-12: đồng bộ công thức mở đầu khớp tuyệt đối an10.31:1.1 (cùng nguyên bản Pāli trong cùng phẩm Upālivagga)."
+    },
+    {
+      "seg_id": "an10.39:1.4",
+      "finding_ids": [
+        "R1-13",
+        "R1-20"
+      ],
+      "before": "“Này Ānanda, ở đây các Tỷ-kheo tuyên thuyết phi pháp là pháp, tuyên thuyết pháp là phi pháp, tuyên thuyết phi luật là luật …pe…",
+      "after": "“Ở đây, này Ānanda, các Tỷ-kheo tuyên thuyết phi pháp là pháp, tuyên thuyết pháp là phi pháp; tuyên thuyết phi luật là luật …pe…",
+      "reason": "R1-13: đồng bộ \"Ở đây, này Ānanda,\" (Idhānanda); R1-20: sửa dấu phẩy thành dấu chấm phẩy sau \"tuyên thuyết pháp là phi pháp;\" khớp an10.37:1.3."
+    },
+    {
+      "seg_id": "an10.40:1.3",
+      "finding_ids": [
+        "R1-13"
+      ],
+      "before": "“Này Ānanda, ở đây các Tỷ-kheo tuyên thuyết phi pháp là phi pháp, tuyên thuyết pháp là pháp; tuyên thuyết phi luật là phi luật, tuyên thuyết luật là luật; tuyên thuyết điều Như Lai không nói, không thuyết là điều Như Lai không nói, không thuyết, tuyên thuyết điều Như Lai đã nói, đã thuyết là điều Như Lai đã nói, đã thuyết; tuyên thuyết điều Như Lai không thực hành là điều Như Lai không thực hành, tuyên thuyết điều Như Lai đã thực hành là điều Như Lai đã thực hành; tuyên thuyết điều Như Lai không chế định là điều Như Lai không chế định, tuyên thuyết điều Như Lai đã chế định là điều Như Lai đã chế định.",
+      "after": "“Ở đây, này Ānanda, các Tỷ-kheo tuyên thuyết phi pháp là phi pháp, tuyên thuyết pháp là pháp; tuyên thuyết phi luật là phi luật, tuyên thuyết luật là luật; tuyên thuyết điều Như Lai không nói, không thuyết là điều Như Lai không nói, không thuyết, tuyên thuyết điều Như Lai đã nói, đã thuyết là điều Như Lai đã nói, đã thuyết; tuyên thuyết điều Như Lai không thực hành là điều Như Lai không thực hành, tuyên thuyết điều Như Lai đã thực hành là điều Như Lai đã thực hành; tuyên thuyết điều Như Lai không chế định là điều Như Lai không chế định, tuyên thuyết điều Như Lai đã chế định là điều Như Lai đã chế định.",
+      "reason": "R1-13: đồng bộ \"Ở đây, này Ānanda,\" (Idhānanda) khớp an10.33–39."
+    },
+    {
+      "seg_id": "an10.40:3.2",
+      "finding_ids": [
+        "R1-22"
+      ],
+      "before": "Và sự nâng đỡ người hòa hợp;",
+      "after": "Và sự nâng đỡ những người hòa hợp;",
+      "reason": "R1-22: bảo toàn số nhiều sở hữu cách samaggānaṁ (\"những người hòa hợp\"), đồng bộ số nhiều với iti19:3.2 và vẫn êm nhịp kệ (8 âm tiết)."
+    },
+    {
+      "seg_id": "an10.40:3.5",
+      "finding_ids": [
+        "R1-14"
+      ],
+      "before": "Sau khi khiến chúng Tăng được hòa hợp,",
+      "after": "Sau khi khiến Tăng hòa hợp,",
+      "reason": "R1-14: đồng bộ \"Tăng hòa hợp\" với an10.39:3.5 (\"Sau khi phá vỡ Tăng hòa hợp,\") và an10.40:3.1 (\"Vui thay, Tăng hòa hợp,\"), bỏ từ \"được\"/\"chúng\" không cần thiết và không thêm \"lại\" ngoài katvāna."
+    }
+  ],
+  "philological_notes": [
+    "Khóa cấu trúc Bilara 1–1 & xử lý triệt để lỗi lệch số toàn phẩm của HTMC (an10.31–10.40): Tệp HTMC an10.31 gộp AN 10.32 khiến toàn bộ an10.32..40 bị trượt số, gộp chung AN 10.35–36 vào tệp 34, cắt đôi AN 10.39 (tệp 37–38) và AN 10.40 (tệp 39–40), đồng thời dính ký tự lỗi Unicode \"Ð\" (U+00D0). Bản dịch cuối neo chuẩn 155/155 khóa Mahāsaṅgīti, giữ :0.1 = \"Tăng Chi Bộ 10\", :0.2 = \"4. Phẩm Upāli\", không ngoặc đơn ở :0.3.",
+    "Quy ước \"Tôn Giả\" ở :0.3 và thay đổi tiêu đề an10.33:0.3 (R1-03..R1-06): Bác bỏ đề nghị bỏ \"Tôn Giả\" ở an10.31/39/40:0.3 để giữ nhất quán toàn bộ AN 8–10 (an8.46, an8.82, an9.3/4/13/14/37, an10.7). Chấp thuận đổi an10.33:0.3 từ \"Kinh Vị Xử Đoán Tranh Sự\" sang \"Kinh Ban Xử Đoán Tranh Sự\" khớp nghĩa Luật tạng của ubbāhikā (cần đồng bộ config.py dòng 9810).",
+    "Ngữ pháp động từ chủ động pekkhetuṁ giữa chuỗi sai khiến (an10.33:1.8; R1-01): Trong 5 động từ vô định đối với ubho atthapaccatthike, bốn động từ (saññāpetuṁ, paññāpetuṁ, nijjhāpetuṁ, pasādetuṁ) mang hình thái sai khiến, riêng pekkhetuṁ là động từ chủ động (\"xem xét, quan sát\"). Bản cuối tách rõ: \"...tâm phục; xem xét cả hai bên và làm cho họ hoan hỷ tin phục;\" và loại từ thêm \"thuận hòa\".",
+    "Thuật ngữ Luật tạng ubbāhikā & adhikaraṇa (an10.33:1.1–1.2, 1.9, 1.14; R1-02, R1-10): ubbāhikā (giống cái) chỉ thủ tục/ban xử đoán tranh sự tập thể, được thống nhất \"được cử vào ban xử đoán tranh sự\". Cụm adhikaraṇasamuppādavūpasamakusalo chỉnh thành \"thiện xảo về cách phát sinh và lắng dịu các tranh sự—\" để tránh đọc nhầm thành \"khéo gây tranh sự\".",
+    "Mười mục đích chế định giới bổn & sắc thái uddiṭṭhaṁ (an10.31:1.2, 2.3; R1-07, R1-08, R1-16): Hiệu đính dummaṅkūnaṁ (\"người cứng đầu\" → \"người khó trị\"), khôi phục đối xứng gốc từ appasannānaṁ/pasannānaṁ (\"chưa tịnh tín\"/\"đã tịnh tín\") và bỏ danh từ thêm \"niềm tịnh tín\" tại pasannānaṁ bhiyyobhāvāya (\"để những người đã tịnh tín được tăng trưởng thêm\"). Giữ \"tuyên đọc\" cho uddiṭṭhaṁ thống nhất với uddisanti ở an10.37–40 (ghi chú thêm sắc thái rộng \"ban bố/tuyên thuyết\").",
+    "Chuẩn hóa paṇḍako và anabhiratiṁ trong bối cảnh Luật tạng (an10.32:1.4, an10.34–36:1.8; R1-09, R1-11): paṇḍako được đổi từ \"người khiếm khuyết nam căn\" sang \"người bất nam (paṇḍaka)\" ở lần nhắc đầu và \"người bất nam\" ở lần nhắc sau, khớp tuyệt đối bản đã nghiệm thu an5.102:2.2 và không thu hẹp thành khiếm khuyết giải phẫu. anabhiratiṁ vūpakāsetuṁ đồng bộ thành \"xua tan sự chán nản\" theo canonical_tm.json.",
+    "Phân biệt số ít/số nhiều pātimokkhaṁ & hiệu đính āveni kammāni (an10.33–36:1.6, an10.37–40:1.4): Bảo toàn số nhiều \"cả hai giới bổn Pātimokkha\" ở an10.33:1.6 và số ít \"giới bổn Pātimokkha\" ở an10.34–36:1.6 (khác EN Sujato và HTMC dịch số nhiều). Hiệu đính āveni kammāni karonti thành \"cử hành các Tăng sự riêng biệt\" (sửa lỗi nghiêm trọng của HTMC \"hành bất động yết-ma\") và giữ \"sự hối hận\" cho kukkuccaṁ (an10.34–36:1.9).",
+    "Nhất quán công thức mở đầu, trật tự Idhupāli/Idhānanda & dấu câu (an10.37–40; R1-12, R1-13, R1-20): Đồng bộ an10.39:1.1 theo an10.31:1.1 (\"sau khi đến... Ngồi xuống một bên, ... bạch Thế Tôn rằng:\"), thống nhất trật tự \"Ở đây, này Upāli/Ānanda,\" trên an10.37–40 khớp an10.33–36, và đổi dấu phẩy sang dấu chấm phẩy tại an10.39:1.4 khớp an10.37:1.3.",
+    "Đối xứng thi kệ phá/hòa hợp Tăng & bảo toàn uddāna (an10.39–40:3.1–4.4; R1-14, R1-21, R1-22, R1-23): Chỉnh an10.40:3.2 thành \"những người hòa hợp\" (số nhiều samaggānaṁ, khớp iti19:3.2) và an10.40:3.5 thành \"Sau khi khiến Tăng hòa hợp,\" (khớp an10.39:3.5 \"Sau khi phá vỡ Tăng hòa hợp,\" và an10.40:3.1; TM gốc iti19:3.5 dùng \"chúng Tăng\"). Giữ nguyên đối cặp kappaṭṭhikaṁ / kappaṁ và trọn kệ tóm tắt uddāna an10.40:4.0–4.4 (bảo toàn lối gọi tắt dve bhedā cho AN 10.37–38).",
+    "Hậu kiểm vệ sinh & Hiến pháp: Khớp 155/155 khóa Bilara, cân bằng 28/28 cặp ngoặc kép cong “ ”, khớp 100% dấu — và …pe…, 0 lỗi chính tả phương ngữ (sanh/nhứt/Tỳ-kheo), 0 ký tự \"Ð\", 0 dấu vết máy sinh và không ngoặc đơn ở :0.3."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an10.33:0.3, 1.1, 1.2, 1.14",
+      "update": "Cập nhật từ T2 (R1-02, R1-03): đổi ubbāhikā sang \"ban xử đoán tranh sự\" và đổi tiêu đề an10.33:0.3 sang \"Kinh Ban Xử Đoán Tranh Sự\" (CẦN ĐỒNG BỘ config.py dòng 9810)."
+    },
+    {
+      "seg_id": "an10.31:0.3, an10.39:0.3, an10.40:0.3",
+      "update": "Khóa cứng từ T2 (R1-04..R1-06): giữ nguyên \"Tôn Giả\" trong cả ba nhan đề :0.3 theo quy ước toàn bộ AN 8–10."
+    },
+    {
+      "seg_id": "an10.31:2.3, an10.32:1.4, an10.33:1.8, 1.9",
+      "update": "Cập nhật từ T2 (R1-01, R1-07..R1-10): \"khó trị\" (dummaṅkūnaṁ), \"chưa tịnh tín / đã tịnh tín được tăng trưởng thêm\", \"người bất nam (paṇḍaka)\" khớp an5.102:2.2, tách chủ động pekkhetuṁ, \"về cách phát sinh và lắng dịu\"."
+    },
+    {
+      "seg_id": "an10.34:1.8, an10.35:1.8, an10.36:1.8",
+      "update": "Cập nhật từ T2 (R1-11): đồng bộ anabhiratiṁ vūpakāsetuṁ → \"xua tan sự chán nản\" theo canonical_tm.json."
+    },
+    {
+      "seg_id": "an10.37:1.3, an10.38:1.3, an10.39:1.1, 1.4, an10.40:1.3, 3.2, 3.5",
+      "update": "Cập nhật từ T2 (R1-12..R1-14, R1-20, R1-22): đồng bộ công thức mở đầu an10.39:1.1, trật tự \"Ở đây, này Upāli/Ānanda,\", chấm phẩy an10.39:1.4, \"những người hòa hợp\" (3.2) và \"Sau khi khiến Tăng hòa hợp,\" (3.5)."
+    }
+  ],
+  "gate2_status": "PASS",
+  "gate2_report": {
+    "batch_id": "an10_b10",
+    "gate": 2,
+    "target_file": "g:\\My Drive\\Phật pháp\\Lời Phật thuyết\\Dich_Chuan_Pali_Viet\\batches\\an10_b10\\an10_b10_final.json",
+    "segment_count": 155,
+    "sha256": "d9638454c20f5432f7d76dadb1a76303daad9a30b85b25b5223cf12467fe4d25",
+    "passed": true,
+    "hard_error_count": 0,
+    "warning_count": 0,
+    "hard_errors": [],
+    "warnings": []
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "batch_id": "an5_b22",
+  "phase": "phase5_10",
+  "role": "T2-ADJUDICATOR",
+  "sutta_range": "an5.121-an5.130",
+  "label": "AN 5.121–5.130 (13. Gilānavagga — Phẩm Người Bệnh) (135 đoạn)",
+  "segment_count": 135,
+  "final_sha256": "fbb0e4c28498a03c96aafa9ebed4a72fc9053e6467b2d22360b1df03667e8f6a",
+  "gate1_note": "gate1_report.json ghi nhận passed=true, 0 lỗi cứng / 0 cảnh báo trên 135 phân đoạn T1 (sha256=ecec37788cb875968894d2e7a4d0a643787012ce613f3f96d1b4139098e2c13e).",
+  "r1_total_findings": 16,
+  "decision_counts": {
+    "ACCEPTED": 4,
+    "MODIFIED": 4,
+    "REJECTED": 8
+  },
+  "edited_segments_count": 9,
+  "adjudications": [
+    {
+      "id": "F01",
+      "seg_id": "an5.122:1.2",
+      "severity": "M",
+      "decision": "REJECTED",
+      "rationale": "Xác nhận chẩn đoán lỗi nhất quán của R1 giữa `an5.122:1.2` (`Bất hoàn`) và `an5.122:2.4` (`Bất Lai`), phát sinh từ hai bản kế thừa khác nguồn trong `tm_matches.json`. Kiểm chứng tiền lệ xuyên kho AN 5 tại `an5_b12_audit_log.json` (`an5.67:1.2, 2.8`) xác nhận dự án đã chốt thống nhất `anāgāmitā` = `Bất hoàn` cho công thức `diṭṭheva dhamme aññā, sati vā upādisese anāgāmitā` (đồng thời bản Việt HTMC cũng ghi `chứng quả Bất hoàn`). Động từ `chứng` giúp mạch tiếng Việt tự nhiên sau `dvinnaṁ phalānaṁ aññataraṁ phalaṁ pāṭikaṅkhaṁ` (`một trong hai quả`). Do `an5.122:1.2` đã dùng đúng dạng chuẩn `chứng quả Bất hoàn.`, không sửa phân đoạn này mà đồng bộ ở `an5.122:2.4` (xem F02).",
+      "applied_change": "Không thay đổi an5.122:1.2 (giữ nguyên 'chứng quả Bất hoàn.'; lỗi lệch thuật ngữ được xử lý dứt điểm tại an5.122:2.4 ở F02)."
+    },
+    {
+      "id": "F02",
+      "seg_id": "an5.122:2.4",
+      "severity": "M",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn. Nguyên bản Pāli `sati vā upādisese anāgāmitā”ti.` trùng khít `an5.122:1.2` và `an5.67:1.2, 2.8`. Trong `tm_matches.json`, `Bất Lai` là biến thể lệch nguồn xâm nhập từ ngoài cụm AN 5. Đổi sang `Bất hoàn` đảm bảo nhất quán 100% nội tại kinh `an5.122` và nối mạch chuẩn với `an5_b12_final.json` (ghi chú: trên toàn kho đa bộ hiện còn biến thể `Bất hoàn`/`Bất Lai`/`Bất lai`, cần đồng bộ liên bộ ở giai đoạn tổng duyệt sau).",
+      "applied_change": "'chánh trí ngay trong hiện tại, hoặc nếu còn dư y thì chứng quả Bất Lai.”' → 'chánh trí ngay trong hiện tại, hoặc nếu còn dư y thì chứng quả Bất hoàn.”'"
+    },
+    {
+      "id": "F03",
+      "seg_id": "an5.129:0.3",
+      "severity": "L",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận chẩn đoán lệch thuật ngữ của R1: tiêu đề `Parikuppasutta` lấy tên từ tính từ `parikuppa` (`pari-` nhấn mạnh + `√kup`: biến động dữ dội, trầm trọng/khốc liệt đến mức không thể hàn gắn; lưu ý `dict_lookup.json` quy từ nguyên nhầm thành động từ aorist `parikuppi`). Ở thân bài `an5.129:1.1, 1.4`, `parikuppā` được dịch `cực kỳ khốc liệt`, còn `atekicchā` (`a-` + `tekiccha`, đối chiếu `iti89` và `mn58`) mới mang nghĩa `không thể cứu chữa`. T1 đặt tiêu đề `Kinh Không Thể Cứu Chữa` là gán nhầm nghĩa của `atekicchā` cho `Parikuppasutta`. Chốt phương án đồng bộ sát từng thành tố với thân bài: `Kinh Cực Kỳ Khốc Liệt` (sạch, không hậu tố Pāli).",
+      "applied_change": "'Kinh Không Thể Cứu Chữa' → 'Kinh Cực Kỳ Khốc Liệt'"
+    },
+    {
+      "id": "F04",
+      "seg_id": "an5.130:3.4",
+      "severity": "L",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận cùng căn cứ từ nguyên như F03: trong kệ tóm tắt `uddāna`, `Parikuppaṁ byasanena cāti.` gọi tên kinh `an5.129` bằng `parikuppaṁ` chứ không phải `atekicchaṁ`. Đồng bộ sang gốc `khốc liệt` để khớp trực tiếp với `an5.129:0.3, 1.1, 1.4` và giữ nhịp cô đọng cho câu kệ cuối (6 tiếng, tương tự việc rút gọn thi kệ `satisūpaṭṭhi` ở câu 3.1).",
+      "applied_change": "'Không thể cứu chữa, cùng với suy vong.' → 'Khốc liệt, cùng với suy vong.'"
+    },
+    {
+      "id": "F05",
+      "seg_id": "an5.123:0.3",
+      "severity": "L",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn. Cặp `an5.123` (`Paṭhamaupaṭṭhākasutta`) và `an5.124` (`Dutiyaupaṭṭhākasutta`) cùng mang gốc tên `upaṭṭhākasutta`, nhưng nội dung `an5.123` nói về `người bệnh` (`gilāno`) `khó/dễ được săn sóc` (`dūpaṭṭhāko/sūpaṭṭhāko`), còn `an5.124` mới nói về `người săn sóc bệnh` (`gilānupaṭṭhāko`). Chữ `Người` ở tiêu đề `an5.123:0.3` dễ gây hiểu nhầm đảo chủ thể giữa hai kinh. Đổi `an5.123:0.3` thành `Kinh Săn Sóc Bệnh Thứ Nhất`, đồng thời đồng bộ cặp tiêu đề `an5.124:0.3` thành `Kinh Săn Sóc Bệnh Thứ Hai` (khớp cặp tên tiếng Việt của HTMC `Săn Sóc Bệnh` / `Săn Sóc Bệnh (2)`).",
+      "applied_change": "an5.123:0.3: 'Kinh Người Săn Sóc Bệnh Thứ Nhất' → 'Kinh Săn Sóc Bệnh Thứ Nhất'; đồng thời đồng bộ cặp an5.124:0.3: 'Kinh Người Săn Sóc Bệnh Thứ Hai' → 'Kinh Săn Sóc Bệnh Thứ Hai'."
+    },
+    {
+      "id": "F06",
+      "seg_id": "an5.121:1.1",
+      "severity": "L",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn. Trong `proper_noun_policy` v1.1.0-LOCKED, địa danh quen thuộc dùng tên Việt/Hán-Việt sạch trong dòng tiếng Việt vì dòng Pāli song ngữ 1-1 ngay bên dưới đã bảo toàn nguyên văn `kūṭāgārasālāyaṁ`. Trong cùng câu `an5.121:1.1`, `Vesālī` (`Tỳ-xá-ly`) và `Mahāvana` (`Đại Lâm`) đều không kèm chú ngoặc Pāli; kiểm tra toàn kho ghi nhận `an4.193:1.1`, `dn6:1.2`, `dn24` đều lược bỏ chú ngoặc thừa `(Kūṭāgārasālā)` (9 bản không ngoặc / 8 bản còn giữ theo TM cũ như `an5_b05/07/11`). Bỏ `(Kūṭāgārasālā)` để đồng nhất nội câu và đúng chuẩn song ngữ.",
+      "applied_change": "'Một thời, Thế Tôn trú tại Tỳ-xá-ly, trong Đại Lâm, tại giảng đường Trùng Các (Kūṭāgārasālā).' → 'Một thời, Thế Tôn trú tại Tỳ-xá-ly, trong Đại Lâm, tại giảng đường Trùng Các.'"
+    },
+    {
+      "id": "F07",
+      "seg_id": "an5.121:3.4",
+      "severity": "L",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ đề xuất Việt hóa hoặc khai triển `…pe…`. Tiền lệ khóa cứng xuyên kho tại `an5_b15_audit_log.json` (F19, F26, F27) cùng `an5_b04_final.json` (8 mục), `an5_b05_final.json`, `an5_b14_final.json` xác nhận chuẩn dự án bảo toàn trung thực ký hiệu tỉnh lược `peyyāla` (`…pe…`) từ nguyên bản Mahāsaṅgīti Bilara (`‘nacirasseva āsavānaṁ khayā …pe… sacchikatvā upasampajja viharissatī’”ti.`), tuyệt đối không tự chèn thêm diễn giải ngoài mặt chữ Bilara.",
+      "applied_change": "Không thay đổi an5.121:3.4 (giữ nguyên '…pe…')."
+    },
+    {
+      "id": "F08",
+      "seg_id": "an5.123:1.3",
+      "severity": "L",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận cả hai chẩn đoán của R1 và tinh chỉnh cú pháp cho mượt mà: (a) bổ sung động từ dẫn trích `nói là` tương ứng trợ từ `-ti` trong `abhikkamantaṁ vā abhikkamatīti paṭikkamantaṁ vā paṭikkamatīti ṭhitaṁ vā ṭhitoti`, đồng thời thay `rằng bệnh đang...` bằng `: khi đang...` để tránh lặp chữ `rằng` / `bệnh` và sát mạch thuật lại triệu chứng theo thời điểm; (b) `anadhivāsakajātiko` (`an-` + `adhivāsaka` từ `adhi + √vas` + `jātika` = có bản tính không kham nhẫn) phải đối xứng tuyệt đối về từ vựng với `adhivāsakajātiko` (`có bản tính kham nhẫn đối với`) ở `an5.123:2.3` và khớp chuẩn `không kham nhẫn đối với` tại `an5_b17_final.json` (`an5.85:1.3`), bỏ sắc thái thêm thắt `nổi` trong `không chịu đựng nổi`.",
+      "applied_change": "'về bệnh tình rằng bệnh đang nặng thêm thì là đang nặng thêm, đang thuyên giảm thì là đang thuyên giảm, đang đứng yên thì là đang đứng yên; và người ấy có bản tính không chịu đựng nổi các cảm thọ' → 'về bệnh tình: khi đang nặng thêm thì nói là đang nặng thêm, khi đang thuyên giảm thì nói là đang thuyên giảm, khi đang đứng yên thì nói là đang đứng yên; và người ấy có bản tính không kham nhẫn đối với các cảm thọ'"
+    },
+    {
+      "id": "F09",
+      "seg_id": "an5.123:2.3",
+      "severity": "L",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận cùng căn cứ như F08(a) để giữ song hành đối xứng tuyệt đối 1-1 giữa cặp vế phủ định `an5.123:1.3` và vế khẳng định `an5.123:2.3` cho chuỗi dẫn trích `-ti` (`abhikkamatīti / paṭikkamatīti / ṭhitoti`).",
+      "applied_change": "'về bệnh tình rằng bệnh đang nặng thêm thì là đang nặng thêm, đang thuyên giảm thì là đang thuyên giảm, đang đứng yên thì là đang đứng yên;' → 'về bệnh tình: khi đang nặng thêm thì nói là đang nặng thêm, khi đang thuyên giảm thì nói là đang thuyên giảm, khi đang đứng yên thì nói là đang đứng yên;'"
+    },
+    {
+      "id": "F10",
+      "seg_id": "an5.121:0.1",
+      "severity": "I",
+      "decision": "REJECTED",
+      "rationale": "Không sửa. Quy ước khóa chuẩn cho lô `an5_b22` (và các lô AN 5 gần đây như `an5_b17`) giữ nguyên tiêu đề bộ `:0.1` = `Tăng Chi Bộ 5` xuyên suốt cả 10 kinh `an5.121`–`5.130` (số kinh chi tiết đã hiển thị ngay ở khóa segment và dòng Pāli song ngữ).",
+      "applied_change": "Không thay đổi an5.121:0.1–an5.130:0.1 (giữ nguyên 'Tăng Chi Bộ 5')."
+    },
+    {
+      "id": "F11",
+      "seg_id": "an5.121:3.2",
+      "severity": "I",
+      "decision": "REJECTED",
+      "rationale": "Không sửa. Câu `an5.121:3.2` kế thừa nguyên văn `tm_matches.json` (`và tưởng về cái chết được vị ấy khéo an trú nơi nội tâm.`); cách diễn đạt chủ động hành giả thực hành thiền quán không làm sai nghĩa `maraṇasaññā kho panassa ajjhattaṁ sūpaṭṭhitā hoti` (và đồng bộ với `an5.122:2.2`). Ghi nhận sắc thái cú pháp cách chỉ định/sở hữu Pāli (`assa` / `bhikkhuno`) vào `philological_notes`.",
+      "applied_change": "Không thay đổi an5.121:3.2 và an5.122:2.2."
+    },
+    {
+      "id": "F12",
+      "seg_id": "an5.124:1.3",
+      "severity": "I",
+      "decision": "REJECTED",
+      "rationale": "Không sửa. Ba sắc thái R1 nêu ở mức I đều chuẩn nghĩa và tự nhiên: (a) `bhesajjaṁ saṁvidhātuṁ` dịch `pha chế thuốc men` sát y lý thực tiễn (HTMC cũng dùng `pha thuốc`); (b) `āmisantaro` (`āmisa + antara`) dịch `vì lòng ham cầu vật lợi` chuẩn nghĩa đen và phân biệt rõ với `lợi dưỡng` nói chung; (c) từ nối `nên` ở `2.4` thể hiện quan hệ nhân quả hợp lý giữa `jānāti` và `apanāmeti / upanāmeti` (khớp `so` trong bản Sujato).",
+      "applied_change": "Không thay đổi an5.124:1.3, 1.5, 2.3, 2.4, 2.5."
+    },
+    {
+      "id": "F13",
+      "seg_id": "an5.126:1.3",
+      "severity": "I",
+      "decision": "REJECTED",
+      "rationale": "Không sửa. (a) Cặp `dussīlo` / `sīlavā` dịch `sống ác giới` / `có giới hạnh` ở `an5.126:1.3, 2.3` đều đúng danh sách biến thể cho phép của thuật ngữ khóa `sīla`; (b) đặc biệt ở `an5.130:1.3, 1.4`, `rogabyasanaṁ` = `suy vong do bệnh tật` CHÍNH XÁC hơn đề xuất `suy vong về bệnh tật` (trong tiếng Việt, `suy vong về bệnh tật` dễ bị hiểu ngược thành bệnh tật giảm sút, trong khi `roga` là nguyên nhân gây suy sụp/tổn thất chứ không phải tài sản tốt đẹp bị mất mát như thân quyến, tài sản, giới, kiến).",
+      "applied_change": "Không thay đổi an5.126:1.3, 2.3 và an5.130:1.3, 1.4."
+    },
+    {
+      "id": "F14",
+      "seg_id": "an5.128:1.4",
+      "severity": "I",
+      "decision": "REJECTED",
+      "rationale": "Không sửa. Cả `đó là năm ...` (`an5.128–5.130`) và `năm pháp này` (`an5.125–5.127`) đều phản ánh tự nhiên đại từ chỉ định `Imāni/Ime/Imā` trong câu kết luận; cụm `không biết đủ với bất kỳ loại ... nào` (`asantuṭṭho hoti itarītarena ...`) hoàn toàn sáng rõ theo văn cảnh xuất gia (tương ứng `not content with any kind of ...` trong bản Sujato), không cần chêm thêm tính từ `bình thường` không có ở Pāli.",
+      "applied_change": "Không thay đổi."
+    },
+    {
+      "id": "F15",
+      "seg_id": "an5.129:1.1",
+      "severity": "I",
+      "decision": "REJECTED",
+      "rationale": "Không sửa. Trong `Pañcime, bhikkhave, āpāyikā nerayikā parikuppā atekicchā`, nguyên bản Pāli ẩn danh từ chỉ 5 hành vi nghiêm trọng ở `1.3`; bổ sung `trọng tội` giúp câu tiếng Việt hoàn chỉnh mà không tự ý chèn nhãn `vô gián` (`ānantariya`) vốn thuộc truyền thống Sớ giải. Sự phân biệt `āpāyikā` (`dẫn đến đọa xứ`, tính từ khớp `iti89`/`mn58`) ở `an5.129` với cặp danh từ liên hoàn `apāyaṁ` (`cõi dữ`) — `vinipātaṁ` (`đọa xứ`) ở `an5.130` là hoàn toàn chuẩn xác theo ngữ cảnh.",
+      "applied_change": "Không thay đổi an5.129:1.1, 1.4 và an5.130:1.4, 1.5."
+    },
+    {
+      "id": "F16",
+      "seg_id": "an5.130:3.2",
+      "severity": "I",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn đồng thời với F05: xác nhận `duvāyusā` là dạng rút gọn theo niêm luật thi kệ (lược tiền tố `an-` của `anāyussa`) nên `hai kinh tổn thọ` chính xác; đổi vế đầu `Hai người săn sóc` → `Hai kinh săn sóc` để đồng bộ với tiêu đề mới `Kinh Săn Sóc Bệnh Thứ Nhất / Thứ Hai` (F05) và cân đối nhịp kệ 4+4 (`Hai kinh săn sóc, hai kinh tổn thọ;`).",
+      "applied_change": "'Hai người săn sóc, hai kinh tổn thọ;' → 'Hai kinh săn sóc, hai kinh tổn thọ;'"
+    }
+  ],
+  "philological_notes": [
+    "an5.121:1.1 (Kūṭāgārasālā) — Loại bỏ chú ngoặc Pāli thừa `(Kūṭāgārasālā)` khỏi dòng tiếng Việt để thống nhất với `Tỳ-xá-ly` (`Vesālī`) và `Đại Lâm` (`Mahāvana`) ngay cùng câu, đúng `proper_noun_policy` v1.1.0-LOCKED (dòng Pāli song ngữ 1-1 đã bảo toàn `kūṭāgārasālāyaṁ`; tương đồng `an4.193:1.1`, `dn6:1.2`, `dn24`, trong khi các lô cũ `an5_b05/07/11` còn giữ theo TM).",
+    "an5.121:3.2 & an5.122:2.2 (assa / bhikkhuno ajjhattaṁ sūpaṭṭhitā hoti) — Nguyên bản dùng sở hữu/chỉ định cách đi với vị ngữ trạng thái `sūpaṭṭhitā hoti` (nghĩa trực diện: tưởng về cái chết / niệm được khéo an trú nơi nội tâm của vị ấy / vị Tỷ-kheo). Bản final bảo toàn dạng `tm_matches.json` (`được vị ấy / vị Tỷ-kheo khéo an trú`) vì không gây sai lệch nghĩa thực hành.",
+    "an5.121:3.4 (…pe…) — Bảo toàn nguyên vẹn ký hiệu tỉnh lược peyyāla `…pe…` theo đúng tiền lệ đã khóa tại `an5_b15_audit_log.json` (F19, F26, F27), `an5_b04`, `an5_b05`, `an5_b14`; không tự khai triển ngoài văn bản Mahāsaṅgīti Bilara.",
+    "an5.122:1.2 & 2.4 (anāgāmitā) — Chốt `Bất hoàn` theo đúng tiền lệ AN 5 tại `an5_b12_audit_log.json` (`an5.67:1.2, 2.8`), khử lỗi lệch `Bất Lai` lẫn vào từ `tm_matches.json` ở `an5.122:2.4`. Ghi nhận toàn kho đa bộ còn tồn tại song song `Bất hoàn` (23), `Bất Lai` (20), `Bất lai` (31) để rà soát đồng bộ liên bộ về sau.",
+    "an5.123:0.3, an5.124:0.3 & an5.130:3.2 (upaṭṭhākasutta / dūpaṭṭhāko / sūpaṭṭhāko) — Bỏ chữ `Người` ở cặp tiêu đề `an5.123–124` (`Kinh Săn Sóc Bệnh Thứ Nhất / Thứ Hai`) và chỉnh `an5.130:3.2` (`Hai kinh săn sóc`) nhằm ngăn hiểu nhầm chủ thể: `an5.123` bàn về người bệnh (`gilāno`) khó/dễ được săn sóc (`dūpaṭṭhāko/sūpaṭṭhāko`, hiệu đính lỗi HTMC dịch thành `tự săn sóc bệnh`), còn `an5.124` mới bàn về người săn sóc bệnh (`gilānupaṭṭhāko`).",
+    "an5.123:1.3 & 2.3 (abhikkamantaṁ/paṭikkamantaṁ/ṭhitaṁ + -ti; anadhivāsakajātiko) — Chỉnh câu dẫn trích `-ti` thành `: khi đang nặng thêm thì nói là đang nặng thêm, khi đang thuyên giảm thì nói là đang thuyên giảm, khi đang đứng yên thì nói là đang đứng yên;`. `anadhivāsakajātiko` (`an- + adhivāsaka + jātika`) chuẩn hóa thành `có bản tính không kham nhẫn đối với`, đối xứng chặt chẽ với `adhivāsakajātiko` (`có bản tính kham nhẫn đối với`) ở `2.3` và khớp `an5.85:1.3` (`an5_b17_final.json`).",
+    "an5.125:1.3 & 2.3 (apariṇatabhojī / pariṇatabhojī) — Giữ bản dịch `ăn khi thức ăn chưa tiêu hóa / đã tiêu hóa` theo nghĩa truyền thống Sớ giải Manorathapūraṇī (`apariṇate pure bhatte bhuñjati`), sát nghĩa đen `√nam` + `pari-` (chín/tiêu hóa); khác với sắc thái diễn ý `unfit/fit for consumption` của bản Anh Sujato.",
+    "an5.129:0.3, 1.1, 1.4 & an5.130:3.4 (parikuppa vs atekiccha) — `parikuppa` (nam danh/tính từ từ `pari- + √kup`, KHÔNG phải động từ quá khứ `parikuppi` như `dict_lookup.json` quy nhầm) mang nghĩa biến động cực độ / cực kỳ khốc liệt / tổn thương chí tử (Bhikkhu Bodhi: `in agony`, Sujato: `fatal wounds`; Sớ giải đồng nhất 5 trọng tội với 5 nghiệp vô gián `ānantariya`). Phân biệt dứt khoát với `atekiccha` (`a- + tekiccha` = `không thể cứu chữa`, khớp `iti89` và `mn58`), qua đó hiệu đính `an5.129:0.3` → `Kinh Cực Kỳ Khốc Liệt` và `an5.130:3.4` → `Khốc liệt, cùng với suy vong.`.",
+    "an5.130:1.3, 1.4 & 3.2 (rogabyasanaṁ; duvāyusā) — Bảo toàn `suy vong do bệnh tật` (`rogabyasanaṁ`) vì `roga` là tác nhân gây suy sụp/tổn thất (tránh mơ hồ `suy vong về bệnh tật`). Xác nhận `duvāyusā` trong kệ `uddāna` rút gọn âm tiết theo niêm luật (lược `an-` của `anāyussa`), khớp chuẩn cặp tiêu đề `Kinh Tổn Thọ Thứ Nhất / Thứ Hai`."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an5.121:1.1",
+      "update": "Đã bỏ chú ngoặc thừa `(Kūṭāgārasālā)` khỏi dòng tiếng Việt, chốt `tại giảng đường Trùng Các.` (giữ `Vesālī` = `Tỳ-xá-ly` và `Mahāvana` = `Đại Lâm` sạch)."
+    },
+    {
+      "seg_id": "an5.122:1.2, 2.4",
+      "update": "Đã đóng cờ `tm_variant_flag`: thống nhất `anāgāmitā` = `chứng quả Bất hoàn` ở cả `1.2` và `2.4` (khử `Bất Lai` từ `tm_matches.json`, khớp tiền lệ `an5_b12_audit_log.json`)."
+    },
+    {
+      "seg_id": "an5.123:0.3, 1.3, 2.3 & an5.124:0.3",
+      "update": "Đổi cặp tiêu đề thành `Kinh Săn Sóc Bệnh Thứ Nhất` / `Kinh Săn Sóc Bệnh Thứ Hai` (tránh nhầm chủ thể bệnh nhân với người chăm sóc). Chỉnh cú pháp dẫn trích `-ti` (`: khi đang ... thì nói là đang ...`) ở `1.3, 2.3` và chuẩn hóa `anadhivāsakajātiko` → `có bản tính không kham nhẫn đối với` ở `1.3` (đối xứng `2.3` và khớp `an5.85:1.3`)."
+    },
+    {
+      "seg_id": "an5.129:0.3 & an5.130:3.4",
+      "update": "Hiệu đính `Parikuppasutta` → `Kinh Cực Kỳ Khốc Liệt` và `Parikuppaṁ byasanena cāti.` → `Khốc liệt, cùng với suy vong.`, phân biệt rõ `parikuppa` (`cực kỳ khốc liệt`) với `atekiccha` (`không thể cứu chữa`)."
+    },
+    {
+      "seg_id": "an5.130:3.2",
+      "update": "Đồng bộ câu kệ tóm tắt `Dve upaṭṭhākā duvāyusā;` → `Hai kinh săn sóc, hai kinh tổn thọ;` khớp cặp tiêu đề `an5.123–124` và nhịp 4+4."
+    }
+  ]
+}

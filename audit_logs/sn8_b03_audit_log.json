@@ -1,0 +1,446 @@
+{
+  "batch_id": "sn8_b03",
+  "role": "T2-EDITOR-IN-CHIEF",
+  "final_sha256": "7fc6b9ee89a0dcf6032ab6691dd43e813193b69c34073586490a70448906b305",
+  "summary": {
+    "total_r1": 12,
+    "accepted": 11,
+    "modified": 1,
+    "rejected": 0,
+    "high": 0,
+    "medium": 2,
+    "low": 10,
+    "gate1_warnings_reviewed": 1,
+    "gate1_warnings_resolved": 1,
+    "segments_total": 102,
+    "segments_modified": 19,
+    "modified_seg_ids": [
+      "sn8.9:1.2",
+      "sn8.9:1.5",
+      "sn8.9:2.3",
+      "sn8.9:3.3",
+      "sn8.9:3.4",
+      "sn8.10:1.2",
+      "sn8.10:1.5",
+      "sn8.10:2.3",
+      "sn8.10:4.1",
+      "sn8.10:5.4",
+      "sn8.11:1.1",
+      "sn8.11:1.4",
+      "sn8.11:2.3",
+      "sn8.12:2.1",
+      "sn8.12:2.3",
+      "sn8.12:2.4",
+      "sn8.12:4.4",
+      "sn8.12:5.1",
+      "sn8.12:7.2"
+    ],
+    "final_sha256": "7fc6b9ee89a0dcf6032ab6691dd43e813193b69c34073586490a70448906b305",
+    "quote_balance": {
+      "sn8.9": "dq=5/5 (diff=0, min=0, max=1), sq=1/1 (diff=0, min=0, max=1)",
+      "sn8.10": "dq=4/4 (diff=0, min=0, max=1), sq=0/0 (diff=0, min=0, max=0)",
+      "sn8.11": "dq=4/4 (diff=0, min=0, max=1), sq=0/0 (diff=0, min=0, max=0)",
+      "sn8.12": "dq=1/1 (diff=0, min=0, max=1), sq=0/0 (diff=0, min=0, max=0)",
+      "all": "dq=14/14 (diff=0, min=0, max=1), sq=1/1 (diff=0, min=0, max=1)",
+      "straight_double": 0,
+      "straight_single": 0
+    },
+    "hygiene_check": {
+      "bad_eth_D": 0,
+      "html_tags": 0,
+      "em_dash_total": 0,
+      "en_dash_total": 0,
+      "ascii_ellipsis": 0,
+      "double_spaces": 0,
+      "non_nfc_segments": 0,
+      "invisible_chars": 0,
+      "sanh": 0,
+      "nhut": 0,
+      "ty_kheo_wrong": 0,
+      "a_la_han_no_hyphen": 0,
+      "buddha_without_pali_buddha_or_missing_the_ton": 0,
+      "udana_phrase_collision": 0,
+      "chúng_ta_remaining": 0,
+      "ai_cliches": 0
+    },
+    "arithmetic_and_uddana_check": {
+      "sn8_10_monks": "500 (sn8.10:1.1, 1.4: pañcamattehi bhikkhusatehi)",
+      "sn8_11_assembly": "500 Tỷ-kheo / 700 nam cư sĩ / 700 nữ cư sĩ / nhiều ngàn chư Thiên (sn8.11:1.1, 1.4)",
+      "sn8_11_verse_number": "số ít: một bài kệ thích hợp (sn8.11:1.6, 2.4)",
+      "sn8_12_uddana_count": "12/12 khớp dvādasāti; pesalā atimaññanā (7.2) = 1 bài (SN 8.3); Parosahassaṁ (7.5) = Hơn Một Ngàn (SN 8.8)"
+    },
+    "terminology_and_diacritics_check": {
+      "pali_diacritics_preserved": "Vaṅgīsavagga, Vaṅgīsa, Vaṅgīsasaṁyutta, Koṇḍañña, Aññāsikoṇḍañña, Isigili, Kāḷasilā, Campā, Gaggarā, Aṅgīrasa, Ānanda, Gotama đều đạt NFC chuẩn MS.",
+      "canonical_vn_places_and_names": "Vương Xá (Rājagaha), Xá-vệ (Sāvatthī), Kỳ Viên (Jetavana), Xá-lợi-phất (Sāriputta), Đại Mục-kiền-liên / Mục-kiền-liên (Mahāmoggallāna / Moggallāna) khớp v1.1.0-LOCKED.",
+      "locked_terms_check": "Thế Tôn (bhagavā), Đức Phật (chỉ khi có gốc buddh-), Tỷ-kheo, Tỷ-kheo-ni, A-la-hán, Bồ-đề, lạc giải thoát (vimuttisukhaṁ), sinh y / phát sinh (0 sanh/nhứt), paṭibhātu tách biệt khỏi udāna (‘lời cảm hứng’)."
+    },
+    "philological_notes_count": 9,
+    "diff_notes_updates_count": 19,
+    "self_verify_passed": true
+  },
+  "gate1_warnings_reviewed": [
+    {
+      "check": "NEGATION_REVIEW",
+      "seg_id": "sn8.12:2.4",
+      "pali_text": "Saddhā no upapajjatha.",
+      "t1_text": "lòng tin nơi chúng ta đã phát sinh.",
+      "final_text": "lòng tin nơi chúng tôi đã phát sinh.",
+      "status": "RESOLVED_FALSE_POSITIVE",
+      "ruling": "DISMISSED_NO_NEGATION_IN_PALI",
+      "rationale": "Cảnh báo mềm tự động của Gate 1 bắt nhầm token ‘no’ thành từ phủ định (na + u, thường đứng đầu mệnh đề hoặc trong cấu trúc đối lập như ‘no hetaṁ’). Trong câu ‘Saddhā no upapajjatha.’, ‘no’ là đại từ enclitic ngôi thứ nhất số nhiều (dạng tặng/sở hữu cách của amha/mayaṁ = ‘nơi chúng tôi / cho chúng tôi’), nối liền hai động từ ngôi 1 số nhiều trước đó là vicarimha (2.1) và athaddasāma (2.3) (đối chiếu EN Sujato: ‘and faith arose in us’). Hiểu thành phủ định sẽ mâu thuẫn trực tiếp với toàn bộ khổ 3 (3.1–3.4: nghe Pháp và xuất gia). Bản final đã chỉnh đại từ sang loại trừ ‘chúng tôi’ theo R1-01: ‘lòng tin nơi chúng tôi đã phát sinh.’."
+    }
+  ],
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "seg_id": "sn8.12:2.1",
+      "affected_segs": [
+        "sn8.12:2.1",
+        "sn8.12:2.3",
+        "sn8.12:2.4"
+      ],
+      "severity": "MEDIUM",
+      "category": "pronoun_and_nuance",
+      "pali_evidence": "“Kāveyyamattā vicarimha pubbe,",
+      "issue": "Dùng đại từ gộp 'chúng ta' (bao gồm cả người nghe/người đọc) cho động từ ngôi thứ nhất số nhiều 'vicarimha' (và lặp lại ở sn8.12:2.3 'athaddasāma' = 'chúng ta', sn8.12:2.4 'no' = 'nơi chúng ta'), trong khi lời tự sự này không bao gồm người nghe (từ 3.1 chuyển sang ngôi thứ nhất số ít 'me/ahaṁ/pabbajiṁ'). Nếu hiểu theo nghĩa số nhiều thực thì cần đại từ loại trừ 'chúng tôi'. Ngoài ra 'say mê thi ca' hơi nhẹ hơn sắc thái 'mattā' (say sưa/say đắm vì thi ca).",
+      "decision": "ACCEPTED",
+      "rationale": "Đồng ý hoàn toàn lỗi M: động từ ngôi 1 số nhiều vicarimha (2.1), athaddasāma (2.3) và đại từ enclitic ngôi 1 số nhiều no (2.4) không bao gồm người nghe/đọc nên bắt buộc dùng đại từ loại trừ ‘chúng tôi’ thay vì đại từ gộp ‘chúng ta’ (xuyên suốt 2.1, 2.3, 2.4). Đồng thời nâng ‘say mê thi ca’ thành ‘say sưa thi ca’ sát sắc thái kāveyyamattā (say sưa/đắm say vì thi ca).",
+      "before": "“Trước kia, chúng ta say mê thi ca, rong ruổi",
+      "after": "“Trước kia, chúng tôi say sưa thi ca, rong ruổi"
+    },
+    {
+      "id": "R1-02",
+      "seg_id": "sn8.12:4.4",
+      "affected_segs": [
+        "sn8.12:4.4"
+      ],
+      "severity": "MEDIUM",
+      "category": "syntax_meaning",
+      "pali_evidence": "ye niyāmagataddasā.",
+      "issue": "Cấu trúc 'thấy rõ đã đạt sự tất định' ghép hai động từ liền nhau thiếu liên từ/tân ngữ nên tối nghĩa và làm lệch quan hệ ngữ pháp của từ ghép 'niyāmagataddasā' (những vị thấy rõ con đường/đích tất định đã đạt được, hoặc những vị đã đạt đến và thấy rõ sự tất định).",
+      "decision": "ACCEPTED",
+      "rationale": "Đồng ý hoàn toàn lỗi M: cấu trúc ‘thấy rõ đã đạt sự tất định’ xếp chồng hai động từ thiếu liên từ gây tối nghĩa và làm lệch ngữ pháp từ ghép niyāmagataddasā. Sửa thành ‘những vị đã đạt và thấy rõ sự tất định.’ vừa trong sáng tiếng Việt vừa bảo toàn trọn vẹn ba thành tố niyāma (chánh tánh tất định/lộ trình chắc chắn), gata (đã đạt) và dasā/addasā (thấy rõ), tương hợp với cách dịch của Bhikkhu Bodhi (lưu song song cách đọc niyāma-gata + dasa trong philological_notes).",
+      "before": "những vị thấy rõ đã đạt sự tất định.",
+      "after": "những vị đã đạt và thấy rõ sự tất định."
+    },
+    {
+      "id": "R1-03",
+      "seg_id": "sn8.9:1.2",
+      "affected_segs": [
+        "sn8.9:1.2",
+        "sn8.9:1.5"
+      ],
+      "severity": "LOW",
+      "category": "literal_nuance",
+      "pali_evidence": "bhagavato pādesu sirasā nipatitvā",
+      "issue": "'sirasā nipatitvā' (áp dụng tương tự ở sn8.9:1.5) tả hành động cụ thể là phủ phục/cúi rạp đầu xuống dưới chân, ăn khớp với việc hôn và xoa bóp hai bàn chân ngay sau đó; dịch 'cúi đầu đảnh lễ' hơi nghi thức hóa.",
+      "decision": "ACCEPTED",
+      "rationale": "Đồng ý: sirasā nipatitvā diễn tả động tác cụ thể là cúi rạp đầu xuống dưới chân, ăn khớp tự nhiên với hành động hôn và xoa bóp hai bàn chân ngay sau đó; đồng bộ cả sn8.9:1.2 và sn8.9:1.5.",
+      "before": "Rồi Tôn giả Aññāsikoṇḍañña, sau một thời gian rất dài, đi đến chỗ Thế Tôn; khi đến nơi, ngài cúi đầu đảnh lễ dưới chân Thế Tôn, dùng miệng hôn và dùng tay xoa bóp hai bàn chân Thế Tôn, rồi xướng lên tên mình:",
+      "after": "Rồi Tôn giả Aññāsikoṇḍañña, sau một thời gian rất dài, đi đến chỗ Thế Tôn; khi đến nơi, ngài cúi rạp đầu xuống dưới chân Thế Tôn, dùng miệng hôn và dùng tay xoa bóp hai bàn chân Thế Tôn, rồi xướng lên tên mình:"
+    },
+    {
+      "id": "R1-04",
+      "seg_id": "sn8.9:2.3",
+      "affected_segs": [
+        "sn8.9:2.3",
+        "sn8.10:2.3",
+        "sn8.11:2.3"
+      ],
+      "severity": "LOW",
+      "category": "terminology_consistency",
+      "pali_evidence": "“Paṭibhātu taṁ, vaṅgīsā”ti bhagavā avoca.",
+      "issue": "Câu trước (2.2) dịch 'paṭibhāti' là 'Cảm hứng khởi lên', câu này (2.3) dịch 'paṭibhātu' là 'điều khởi hứng ấy', hơi lệch nhịp lặp động từ gốc Pāli (lặp lại ở sn8.10:2.3 và sn8.11:2.3).",
+      "decision": "MODIFIED",
+      "rationale": "Tiếp thu việc đồng bộ cặp động từ paṭibhāti (2.2: ‘Cảm hứng khởi lên’) và paṭibhātu (2.3) trên cả ba kinh (8.9, 8.10, 8.11), ghi nhận điều chỉnh vượt mẫu TM ‘điều khởi hứng’. Tuy nhiên bác phương án ‘lời cảm hứng’ vì cụm này đã khóa cứng cho thuật ngữ udāna trong từ điển v1.1.0-LOCKED; chốt ‘“Hãy nói lên cảm hứng ấy đi, này Vaṅgīsa,” Thế Tôn đáp.’.",
+      "before": "“Hãy nói lên điều khởi hứng ấy đi, này Vaṅgīsa,” Thế Tôn đáp.",
+      "after": "“Hãy nói lên cảm hứng ấy đi, này Vaṅgīsa,” Thế Tôn đáp."
+    },
+    {
+      "id": "R1-05",
+      "seg_id": "sn8.9:3.4",
+      "affected_segs": [
+        "sn8.9:3.3",
+        "sn8.9:3.4"
+      ],
+      "severity": "LOW",
+      "category": "number_and_repetition",
+      "pali_evidence": "vivekānaṁ abhiṇhaso.",
+      "issue": "'vivekānaṁ' ở số nhiều (các/những sự viễn ly), song song với 'sukhavihārānaṁ' ('các an lạc trú') ở 3.3. Ngoài ra trạng từ 'abhiṇhaso' chỉ xuất hiện một lần ở cuối câu nhưng được tách thành hai từ ở hai dòng ('thường' tại 3.3 và 'liên tục' tại 3.4).",
+      "decision": "ACCEPTED",
+      "rationale": "Đồng ý: chuyển vivekānaṁ về số nhiều (‘những sự viễn ly’) song song với sukhavihārānaṁ (‘các an lạc trú’), hạ chữ thường đầu dòng 3.3 sau dấu ‘;’ ở 3.2, và chỉ diễn đạt trạng từ abhiṇhaso một lần ở cuối dòng 3.4 (‘thường xuyên.’).",
+      "before": "cùng sự viễn ly liên tục.",
+      "after": "và những sự viễn ly thường xuyên."
+    },
+    {
+      "id": "R1-06",
+      "seg_id": "sn8.10:1.2",
+      "affected_segs": [
+        "sn8.10:1.2",
+        "sn8.10:1.5"
+      ],
+      "severity": "LOW",
+      "category": "syntax_ambiguity",
+      "pali_evidence": "cetasā cittaṁ samannesati vippamuttaṁ nirupadhiṁ.",
+      "issue": "Dấu phẩy ngay sau 'các vị ấy,' (lặp lại ở sn8.10:1.5) dễ khiến hai định ngữ số ít giống trung 'vippamuttaṁ nirupadhiṁ' (bổ nghĩa cho 'cittaṁ' = tâm) đọc thành bổ nghĩa cho 'các vị ấy' (số nhiều).",
+      "decision": "ACCEPTED",
+      "rationale": "Đồng ý: gỡ dấu phẩy gây mơ hồ để hai định ngữ giống trung số ít vippamuttaṁ nirupadhiṁ bổ nghĩa rạch ròi cho danh từ ‘tâm’ (cittaṁ) thay vì đọc nhầm thành bổ nghĩa cho ‘các vị ấy’; đồng bộ cả sn8.10:1.2 và sn8.10:1.5.",
+      "before": "Khi ấy, Tôn giả Đại Mục-kiền-liên dùng tâm mình quán xét tâm các vị ấy, đã được giải thoát hoàn toàn, không còn sinh y.",
+      "after": "Khi ấy, Tôn giả Đại Mục-kiền-liên dùng tâm mình quán xét tâm đã được giải thoát hoàn toàn, không còn sinh y của các vị ấy."
+    },
+    {
+      "id": "R1-07",
+      "seg_id": "sn8.10:1.5",
+      "affected_segs": [
+        "sn8.10:1.5"
+      ],
+      "severity": "LOW",
+      "category": "tense_framing",
+      "pali_evidence": "Tesaṁ sudaṁ āyasmā mahāmoggallāno cetasā cittaṁ samannesati vippamuttaṁ nirupadhiṁ.",
+      "issue": "Cụm 'Khi ấy,' (vốn không có từ chỉ quá khứ tương ứng trong 'Tesaṁ sudaṁ') được chép từ lời dẫn chuyện ở 1.2 vào bên trong độc thoại thì hiện tại của Tôn giả Vaṅgīsa ngay sau 1.4 ('Thế Tôn đây đang trú...'), tạo độ vênh với 'đang'.",
+      "decision": "ACCEPTED",
+      "rationale": "Đồng ý: đổi ‘Khi ấy,’ thành ‘Và’ trong độc thoại nội tâm thì hiện tại của Tôn giả Vaṅgīsa ngay sau ‘Thế Tôn đây đang trú...’ ở 1.4, tránh độ vênh thì và không thêm mốc quá khứ không có trong ‘Tesaṁ sudaṁ’.",
+      "before": "Khi ấy, Tôn giả Đại Mục-kiền-liên đang dùng tâm mình quán xét tâm các vị ấy, đã được giải thoát hoàn toàn, không còn sinh y.",
+      "after": "Và Tôn giả Đại Mục-kiền-liên đang dùng tâm mình quán xét tâm đã được giải thoát hoàn toàn, không còn sinh y của các vị ấy."
+    },
+    {
+      "id": "R1-08",
+      "seg_id": "sn8.10:4.1",
+      "affected_segs": [
+        "sn8.10:4.1"
+      ],
+      "severity": "LOW",
+      "category": "register_consistency",
+      "pali_evidence": "Te cetasā anupariyeti,",
+      "issue": "Dùng đại từ thông thường 'họ' để chỉ 500 vị A-la-hán ('Te'), không đồng nhất về kính ngữ với 'các vị ấy' ('nesaṁ') ở câu 4.3 liền sau (cũng gặp 'họ' ở 5.4). Động từ 'anupariyeti' (xoay quanh/lần lượt rà soát bằng tâm) dịch 'bao quát' hơi tĩnh.",
+      "decision": "ACCEPTED",
+      "rationale": "Đồng ý: thay đại từ ‘họ’ bằng ‘các vị ấy’ (đồng bộ nesaṁ ở 4.3 cho 500 vị A-la-hán), dùng ‘ngài’ cho Đại Mục-kiền-liên (tránh lặp ‘vị ấy’ hai lần và nhất quán với sn8.9), và chuyển ‘bao quát’ sang ‘quán khắp’ sát động thái rà soát lần lượt của anupariyeti.",
+      "before": "Bằng tâm mình, vị ấy bao quát họ,",
+      "after": "Bằng tâm mình, ngài quán khắp các vị ấy,"
+    },
+    {
+      "id": "R1-09",
+      "seg_id": "sn8.10:5.4",
+      "affected_segs": [
+        "sn8.10:5.4"
+      ],
+      "severity": "LOW",
+      "category": "syntax_register",
+      "pali_evidence": "Payirupāsanti gotaman”ti.",
+      "issue": "Chuyển câu chủ động trực tiếp 'Payirupāsanti gotamaṁ' (các vị ấy cung kính hầu cận đức Gotama) thành câu chẻ định danh 'chính là đức Gotama được họ hầu cận', đồng thời lược sắc thái 'cung kính' (đã dịch ở 3.3 cho cùng động từ 'payirupāsanti') và dùng đại từ 'họ' cho 500 vị A-la-hán.",
+      "decision": "ACCEPTED",
+      "rationale": "Đồng ý phương án nối tiếp tân ngữ từ 5.1–5.3: khôi phục sắc thái ‘cung kính’ (đồng bộ payirupāsanti ở 3.3), đổi ‘họ’ thành ‘các vị ấy’ để tôn kính 500 vị A-la-hán, và giữ nguyên ‘đức Gotama’ khớp MS gotamaṁ.",
+      "before": "chính là đức Gotama được họ hầu cận.”",
+      "after": "được các vị ấy cung kính hầu cận, chính là đức Gotama.”"
+    },
+    {
+      "id": "R1-10",
+      "seg_id": "sn8.11:1.1",
+      "affected_segs": [
+        "sn8.11:1.1",
+        "sn8.11:1.4"
+      ],
+      "severity": "LOW",
+      "category": "punctuation_number_ambiguity",
+      "pali_evidence": "mahatā bhikkhusaṅghena saddhiṁ pañcamattehi bhikkhusatehi sattahi ca upāsakasatehi sattahi ca upāsikāsatehi anekehi ca devatāsahassehi.",
+      "issue": "Số lượng đều đúng (500, 700, 700, nhiều ngàn), nhưng dấu phẩy giữa 'đại chúng Tỷ-kheo,' và 'khoảng năm trăm Tỷ-kheo,' (lặp lại ở sn8.11:1.4) khiến cụm đồng vị ('pañcamattehi bhikkhusatehi' không có 'ca') dễ bị đọc nhầm thành một mục liệt kê tách rời với đại chúng Tỷ-kheo, khác với cách dịch rõ ràng ở sn8.10:1.1.",
+      "decision": "ACCEPTED",
+      "rationale": "Đồng ý: bỏ dấu phẩy tách rời đồng vị ngữ pañcamattehi bhikkhusatehi khỏi mahatā bhikkhusaṅghena để tránh hiểu nhầm thành hai nhóm Tỷ-kheo khác nhau; đồng bộ cả sn8.11:1.1 và sn8.11:1.4 theo chuẩn sn8.10:1.1 (‘cùng với đại chúng Tỷ-kheo khoảng năm trăm vị, bảy trăm nam cư sĩ, bảy trăm nữ cư sĩ và nhiều ngàn chư Thiên.’).",
+      "before": "Một thời, Thế Tôn trú tại Campā, trên bờ hồ sen Gaggarā, cùng với đại chúng Tỷ-kheo, khoảng năm trăm Tỷ-kheo, bảy trăm nam cư sĩ, bảy trăm nữ cư sĩ và nhiều ngàn chư Thiên.",
+      "after": "Một thời, Thế Tôn trú tại Campā, trên bờ hồ sen Gaggarā, cùng với đại chúng Tỷ-kheo khoảng năm trăm vị, bảy trăm nam cư sĩ, bảy trăm nữ cư sĩ và nhiều ngàn chư Thiên."
+    },
+    {
+      "id": "R1-11",
+      "seg_id": "sn8.12:5.1",
+      "affected_segs": [
+        "sn8.12:5.1"
+      ],
+      "severity": "LOW",
+      "category": "style_repetition",
+      "pali_evidence": "Svāgataṁ vata me āsi,",
+      "issue": "Lặp từ 'thật' hai lần trong một câu ngắn ('Quả thật... thật tốt lành') và hơi gượng so với cấu trúc cảm thán 'Svāgataṁ vata me āsi'.",
+      "decision": "ACCEPTED",
+      "rationale": "Đồng ý: bỏ lặp từ ‘thật’ trong câu ngắn và chuyển sang cấu trúc cảm thán trang nghiêm sát ‘Svāgataṁ vata me āsi’: ‘Quả thật, sự đến của ta lành thay,’ (không thêm từ ‘đây’).",
+      "before": "Quả thật, ta đã đến thật tốt lành,",
+      "after": "Quả thật, sự đến của ta lành thay,"
+    },
+    {
+      "id": "R1-12",
+      "seg_id": "sn8.12:7.2",
+      "affected_segs": [
+        "sn8.12:7.2"
+      ],
+      "severity": "LOW",
+      "category": "uddana_formatting",
+      "pali_evidence": "pesalā atimaññanā;",
+      "issue": "Thiếu đồng bộ viết hoa đầu cụm so với các tên kinh khác trong kệ tóm tắt 7.1–7.7 ('Bước Ra', 'Bất Lạc', 'Lời Khéo Nói', 'Tự Tứ', 'Hơn Một Ngàn'...), và 'pesalā' ở số nhiều. Lưu ý: giữ nguyên là MỘT tên kinh (không tách đôi), vì câu 7.7 'dvādasāti' (mười hai) xác nhận 'pesalā atimaññanā' ứng với 1 kinh (SN 8.3) để tổng cộng đúng 12 kinh.",
+      "decision": "ACCEPTED",
+      "rationale": "Đồng ý: viết hoa đầu cụm đồng bộ với các nhan đề khác trong kệ tóm tắt 7.1–7.7 và phản ánh đúng số nhiều pesalā: ‘Khinh Miệt Các Bậc Ôn Hòa;’. Giữ nguyên là MỘT tên kinh duy nhất (ứng SN 8.3) để tổng số khớp chính xác dvādasāti (mười hai).",
+      "before": "khinh miệt bậc Ôn Hòa;",
+      "after": "Khinh Miệt Các Bậc Ôn Hòa;"
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "sn8.9:1.2, 1.5, 3.3–3.4",
+      "topic": "Động tác ‘sirasā nipatitvā’, ‘sucirasseva’ và số nhiều ‘sukhavihārānaṁ / vivekānaṁ’",
+      "note": "‘sirasā nipatitvā’ diễn tả động tác cụ thể cúi rạp đầu xuống dưới chân (dẫn trực tiếp sang hành vi hôn và xoa bóp hai bàn chân Thế Tôn), chỉnh từ ‘đảnh lễ’ sang ‘cúi rạp đầu xuống dưới chân’ ở cả 1.2 và 1.5 (R1-03). Giữ ‘sucirasseva’ = ‘sau một thời gian rất dài’ (chặt hơn ‘khá dài’ của HTMC). Tại 3.3–3.4, ‘vivekānaṁ’ được trả về số nhiều (‘những sự viễn ly’) song song với ‘sukhavihārānaṁ’ (‘các an lạc trú’), đồng thời chỉ diễn đạt trạng từ ‘abhiṇhaso’ một lần ở cuối câu (‘thường xuyên.’) (R1-05)."
+    },
+    {
+      "seg_id": "sn8.9:2.2–2.3; sn8.10:2.2–2.3; sn8.11:2.2–2.3",
+      "topic": "Đồng bộ ‘paṭibhāti / paṭibhātu’ và tách biệt với từ khóa ‘udāna’",
+      "note": "Cả ba kinh đều lặp cặp đối thoại ‘paṭibhāti maṁ...’ (2.2) và ‘Paṭibhātu taṁ...’ (2.3). T2 vượt mẫu TM (‘điều khởi hứng’) để thống nhất 2.3 thành ‘“Hãy nói lên cảm hứng ấy đi, này Vaṅgīsa,” Thế Tôn đáp.’ ăn khớp trực tiếp với 2.2 (‘Cảm hứng khởi lên’). T2 chủ động bác phương án ‘lời cảm hứng’ của R1-04 nhằm bảo toàn tuyệt đối thuật ngữ khóa ‘udāna’ (‘lời cảm hứng’) trong từ điển v1.1.0-LOCKED."
+    },
+    {
+      "seg_id": "sn8.9:4.3–4.4, 5.3",
+      "topic": "Tránh bẫy từ điển tự động ‘sabbassa’, ‘appamattassa’ và khôi phục ‘buddhadāyādo’",
+      "note": "Tại sn8.9:4.3–4.4, dict_lookup.json gợi sai ‘sabbassa’ = ‘toàn bộ tài sản’ và ‘appamattassa’ = ‘nhỏ bé/tầm thường’. Thực tế ngữ cảnh cho thấy ‘sabbassa’ là sandhi ‘sabbaṁ + assa’ (‘tất cả điều ấy [bởi] ngài’) và ‘appamattassa’ là ‘a-ppamatta’ (‘không phóng dật’). Tại 5.3, ‘buddhadāyādo’ được khôi phục sát nghĩa ‘người thừa tự của Đức Phật’ thay cho cách dịch rộng ‘Phật tử’ của HTMC."
+    },
+    {
+      "seg_id": "sn8.10:1.1–1.2, 1.4–1.5, 4.1, 4.4, 5.4",
+      "topic": "Chuẩn hóa ‘Isigili / Kāḷasilā’, gỡ mơ hồ ‘vippamuttaṁ nirupadhiṁ’ và kính ngữ cho 500 vị A-la-hán",
+      "note": "Giữ nguyên chính tả MS ‘Isigili’ và ‘Kāḷasilā’ (sửa lỗi HTMC dịch thành ‘núi Hắc Sơn’, vì ‘silā’ là tảng đá chứ không phải núi) và khôi phục đầy đủ mệnh đề 1.4 bị EN Sujato tỉnh lược bằng ‘…’. Ở 1.2 và 1.5, gỡ dấu phẩy để hai định ngữ số ít giống trung ‘vippamuttaṁ nirupadhiṁ’ bổ nghĩa rõ cho ‘tâm’ (cittaṁ) (R1-06); đổi ‘Khi ấy,’ sang ‘Và’ trong độc thoại hiện tại 1.5 (R1-07). Tại 4.1 và 5.4, đổi ‘họ’ thành ‘các vị ấy’, dùng ‘ngài quán khắp’ cho Đại Mục-kiền-liên (anupariyeti) và khôi phục sắc thái ‘cung kính’ của payirupāsanti (R1-08, R1-09). Ghi nhận biến thể niêm luật dài nguyên âm ‘nirūpadhiṁ’ (4.4) so với ‘nirupadhiṁ’ trong văn xuôi."
+    },
+    {
+      "seg_id": "sn8.11:1.1, 1.4, 1.6, 2.4, 3.1–3.4",
+      "topic": "Kiểm chứng số học ‘500 / 700 / 700’, số ít ‘sāruppāya gāthāya’ và phục hồi ‘Aṅgīrasa’",
+      "note": "Kiểm chứng số lượng chuẩn xác ở 1.1 và 1.4: khoảng 500 Tỷ-kheo (pañcamattehi bhikkhusatehi), 700 nam cư sĩ (sattahi ca upāsakasatehi), 700 nữ cư sĩ (sattahi ca upāsikāsatehi) và nhiều ngàn chư Thiên (anekehi devatāsahassehi, sửa ‘vài ngàn’ của HTMC). Gỡ dấu phẩy đồng vị để ‘khoảng năm trăm vị’ xác định trực tiếp ‘đại chúng Tỷ-kheo’ theo chuẩn sn8.10:1.1 (R1-10). Giữ số ít MS ‘sāruppāya gāthāya’ (‘một bài kệ thích hợp’ ở 1.6, 2.4; cả HTMC và EN Sujato đều chuyển sai thành số nhiều), phục hồi ‘pokkharaṇiyā’ (‘hồ sen’), danh hiệu ‘Aṅgīrasa’ (HTMC dịch thoát ‘Hiền Thánh’) và dịch sát ‘nabhe’ = ‘bầu trời’ (không thêm ‘night’ như EN Sujato)."
+    },
+    {
+      "seg_id": "sn8.12:1.1, 2.1, 2.3–2.4",
+      "topic": "Hiệu đính chủ thể SN 8.12 và đại từ loại trừ ‘chúng tôi’ (R1-01, lỗi M)",
+      "note": "Hiệu đính lỗi chủ thể nghiêm trọng trong HTMC tại 1.1: bản MS ghi rõ ‘āyasmā vaṅgīso’ (Tôn giả Vaṅgīsa), không phải Thế Tôn. Trong khổ kệ mở đầu (2.1–2.4), ba yếu tố ngôi thứ nhất số nhiều (‘vicarimha’, ‘athaddasāma’, ‘no’) được chuyển thống nhất từ đại từ gộp ‘chúng ta’ sang đại từ loại trừ ‘chúng tôi’ vì lời tự sự không bao gồm người nghe/đọc (trước khi chuyển sang ngôi thứ nhất số ít ‘me/ahaṁ/pabbajiṁ’ từ khổ 3); đồng thời nâng ‘kāveyyamattā’ thành ‘say sưa thi ca’ sát nghĩa gốc √mad (R1-01)."
+    },
+    {
+      "seg_id": "sn8.12:2.4",
+      "topic": "Giải trình cảnh báo mềm Gate 1: đại từ enclitic ‘no’ không phải phủ định",
+      "note": "Cảnh báo mềm NEGATION_REVIEW của Gate 1 bắt nhầm token ‘no’ trong ‘Saddhā no upapajjatha.’. Trong văn phạm Pāli, ‘no’ vừa có thể là tiểu từ phủ định/nhấn mạnh (na + u, thường đứng đầu câu như ‘no hetaṁ’), vừa là đại từ enclitic ngôi thứ nhất số nhiều (tặng/sở hữu cách của amha/mayaṁ = ‘nơi chúng tôi / cho chúng tôi’). Vị trí enclitic ngay sau chủ ngữ ‘Saddhā’ và mạch nối tiếp từ vicarimha (2.1), athaddasāma (2.3) sang xuất gia ở 3.1–3.4 khẳng định 100% nghĩa đại từ (‘lòng tin nơi chúng tôi đã phát sinh.’), khớp EN Sujato (‘and faith arose in us’)."
+    },
+    {
+      "seg_id": "sn8.12:4.4, 5.1",
+      "topic": "Phân tích từ ghép ‘niyāmagataddasā’ (R1-02, lỗi M) và cảm thán ‘Svāgataṁ vata me āsi’",
+      "note": "Từ ghép ‘niyāmagataddasā’ gồm niyāma (chánh tánh tất định / sammattaniyāma, lộ trình giải thoát chắc chắn), gata (đã đạt tới) và dasā/addasā (người thấy rõ). T1 dịch ‘thấy rõ đã đạt sự tất định’ xếp chồng hai động từ thiếu liên từ gây tối nghĩa; bản final sửa thành ‘những vị đã đạt và thấy rõ sự tất định.’ (R1-02, tương thích cách đọc ‘niyāma-gatā + addasā’ của Bhikkhu Bodhi, đồng thời ghi nhận cách đọc phụ ‘niyāma-gata + dasā’ của EN Sujato). Tại 5.1, khôi phục nghĩa gốc ‘svāgataṁ’ (đến tốt lành) và bỏ lặp chữ ‘thật’ thành ‘Quả thật, sự đến của ta lành thay,’ (R1-11)."
+    },
+    {
+      "seg_id": "sn8.12:7.0–7.8",
+      "topic": "Khôi phục trọn bộ ‘uddāna’ 12 kinh, dòng kết và tránh bẫy ‘parosahassaṁ’",
+      "note": "Khôi phục trọn vẹn kệ tóm tắt uddāna (sn8.12:7.0–7.7, bị cả HTMC lẫn EN Sujato lược) và dòng kết ‘Vaṅgīsasaṁyuttaṁ samattaṁ.’ (7.8, bị HTMC lược). Đếm chính xác 12 bài kinh khớp ‘dvādasāti’: (1) Bước Ra, (2) Bất Lạc, (3) Khinh Miệt Các Bậc Ôn Hòa (‘pesalā atimaññanā’ là 1 tên kinh duy nhất ứng SN 8.3 Pesalasutta, đã chuẩn hóa viết hoa và số nhiều theo R1-12), (4) Ānanda, (5) Lời Khéo Nói, (6) Xá-lợi-phất, (7) Tự Tứ, (8) Hơn Một Ngàn, (9) Koṇḍañña, (10) Mục-kiền-liên, (11) Gaggarā, (12) Vaṅgīsa. Tránh bẫy từ điển tự động dict_lookup.json ghi sai ‘parosahassaṁ’ là ‘more than a hundred’ (thực tế paro + sahassaṁ = hơn một ngàn, SN 8.8)."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "sn8.9:1.2",
+      "t1_rendering": "Rồi Tôn giả Aññāsikoṇḍañña, sau một thời gian rất dài, đi đến chỗ Thế Tôn; khi đến nơi, ngài cúi đầu đảnh lễ dưới chân Thế Tôn, dùng miệng hôn và dùng tay xoa bóp hai bàn chân Thế Tôn, rồi xướng lên tên mình:",
+      "final_rendering": "Rồi Tôn giả Aññāsikoṇḍañña, sau một thời gian rất dài, đi đến chỗ Thế Tôn; khi đến nơi, ngài cúi rạp đầu xuống dưới chân Thế Tôn, dùng miệng hôn và dùng tay xoa bóp hai bàn chân Thế Tôn, rồi xướng lên tên mình:",
+      "reason": "R1-03 (ACCEPTED)"
+    },
+    {
+      "seg_id": "sn8.9:1.5",
+      "t1_rendering": "“Tôn giả Aññāsikoṇḍañña này, sau một thời gian rất dài, đã đi đến chỗ Thế Tôn; khi đến nơi, ngài cúi đầu đảnh lễ dưới chân Thế Tôn, dùng miệng hôn và dùng tay xoa bóp hai bàn chân Thế Tôn, rồi xướng lên tên mình:",
+      "final_rendering": "“Tôn giả Aññāsikoṇḍañña này, sau một thời gian rất dài, đã đi đến chỗ Thế Tôn; khi đến nơi, ngài cúi rạp đầu xuống dưới chân Thế Tôn, dùng miệng hôn và dùng tay xoa bóp hai bàn chân Thế Tôn, rồi xướng lên tên mình:",
+      "reason": "R1-03 (ACCEPTED)"
+    },
+    {
+      "seg_id": "sn8.9:2.3",
+      "t1_rendering": "“Hãy nói lên điều khởi hứng ấy đi, này Vaṅgīsa,” Thế Tôn đáp.",
+      "final_rendering": "“Hãy nói lên cảm hứng ấy đi, này Vaṅgīsa,” Thế Tôn đáp.",
+      "reason": "R1-04 (MODIFIED)"
+    },
+    {
+      "seg_id": "sn8.9:3.3",
+      "t1_rendering": "thường đạt các an lạc trú,",
+      "final_rendering": "đạt được các an lạc trú,",
+      "reason": "R1-05 (ACCEPTED)"
+    },
+    {
+      "seg_id": "sn8.9:3.4",
+      "t1_rendering": "cùng sự viễn ly liên tục.",
+      "final_rendering": "và những sự viễn ly thường xuyên.",
+      "reason": "R1-05 (ACCEPTED)"
+    },
+    {
+      "seg_id": "sn8.10:1.2",
+      "t1_rendering": "Khi ấy, Tôn giả Đại Mục-kiền-liên dùng tâm mình quán xét tâm các vị ấy, đã được giải thoát hoàn toàn, không còn sinh y.",
+      "final_rendering": "Khi ấy, Tôn giả Đại Mục-kiền-liên dùng tâm mình quán xét tâm đã được giải thoát hoàn toàn, không còn sinh y của các vị ấy.",
+      "reason": "R1-06 (ACCEPTED)"
+    },
+    {
+      "seg_id": "sn8.10:1.5",
+      "t1_rendering": "Khi ấy, Tôn giả Đại Mục-kiền-liên đang dùng tâm mình quán xét tâm các vị ấy, đã được giải thoát hoàn toàn, không còn sinh y.",
+      "final_rendering": "Và Tôn giả Đại Mục-kiền-liên đang dùng tâm mình quán xét tâm đã được giải thoát hoàn toàn, không còn sinh y của các vị ấy.",
+      "reason": "R1-06 (ACCEPTED); R1-07 (ACCEPTED)"
+    },
+    {
+      "seg_id": "sn8.10:2.3",
+      "t1_rendering": "“Hãy nói lên điều khởi hứng ấy đi, này Vaṅgīsa,” Thế Tôn đáp.",
+      "final_rendering": "“Hãy nói lên cảm hứng ấy đi, này Vaṅgīsa,” Thế Tôn đáp.",
+      "reason": "R1-04 (MODIFIED)"
+    },
+    {
+      "seg_id": "sn8.10:4.1",
+      "t1_rendering": "Bằng tâm mình, vị ấy bao quát họ,",
+      "final_rendering": "Bằng tâm mình, ngài quán khắp các vị ấy,",
+      "reason": "R1-08 (ACCEPTED)"
+    },
+    {
+      "seg_id": "sn8.10:5.4",
+      "t1_rendering": "chính là đức Gotama được họ hầu cận.”",
+      "final_rendering": "được các vị ấy cung kính hầu cận, chính là đức Gotama.”",
+      "reason": "R1-09 (ACCEPTED)"
+    },
+    {
+      "seg_id": "sn8.11:1.1",
+      "t1_rendering": "Một thời, Thế Tôn trú tại Campā, trên bờ hồ sen Gaggarā, cùng với đại chúng Tỷ-kheo, khoảng năm trăm Tỷ-kheo, bảy trăm nam cư sĩ, bảy trăm nữ cư sĩ và nhiều ngàn chư Thiên.",
+      "final_rendering": "Một thời, Thế Tôn trú tại Campā, trên bờ hồ sen Gaggarā, cùng với đại chúng Tỷ-kheo khoảng năm trăm vị, bảy trăm nam cư sĩ, bảy trăm nữ cư sĩ và nhiều ngàn chư Thiên.",
+      "reason": "R1-10 (ACCEPTED)"
+    },
+    {
+      "seg_id": "sn8.11:1.4",
+      "t1_rendering": "“Thế Tôn đây đang trú tại Campā, trên bờ hồ sen Gaggarā, cùng với đại chúng Tỷ-kheo, khoảng năm trăm Tỷ-kheo, bảy trăm nam cư sĩ, bảy trăm nữ cư sĩ và nhiều ngàn chư Thiên.",
+      "final_rendering": "“Thế Tôn đây đang trú tại Campā, trên bờ hồ sen Gaggarā, cùng với đại chúng Tỷ-kheo khoảng năm trăm vị, bảy trăm nam cư sĩ, bảy trăm nữ cư sĩ và nhiều ngàn chư Thiên.",
+      "reason": "R1-10 (ACCEPTED)"
+    },
+    {
+      "seg_id": "sn8.11:2.3",
+      "t1_rendering": "“Hãy nói lên điều khởi hứng ấy đi, này Vaṅgīsa,” Thế Tôn đáp.",
+      "final_rendering": "“Hãy nói lên cảm hứng ấy đi, này Vaṅgīsa,” Thế Tôn đáp.",
+      "reason": "R1-04 (MODIFIED)"
+    },
+    {
+      "seg_id": "sn8.12:2.1",
+      "t1_rendering": "“Trước kia, chúng ta say mê thi ca, rong ruổi",
+      "final_rendering": "“Trước kia, chúng tôi say sưa thi ca, rong ruổi",
+      "reason": "R1-01 (ACCEPTED)"
+    },
+    {
+      "seg_id": "sn8.12:2.3",
+      "t1_rendering": "rồi chúng ta đã diện kiến bậc Chánh Giác,",
+      "final_rendering": "rồi chúng tôi đã diện kiến bậc Chánh Giác,",
+      "reason": "R1-01 (ACCEPTED)"
+    },
+    {
+      "seg_id": "sn8.12:2.4",
+      "t1_rendering": "lòng tin nơi chúng ta đã phát sinh.",
+      "final_rendering": "lòng tin nơi chúng tôi đã phát sinh.",
+      "reason": "R1-01 (ACCEPTED); Gate1 NEGATION_REVIEW (RESOLVED_FALSE_POSITIVE)"
+    },
+    {
+      "seg_id": "sn8.12:4.4",
+      "t1_rendering": "những vị thấy rõ đã đạt sự tất định.",
+      "final_rendering": "những vị đã đạt và thấy rõ sự tất định.",
+      "reason": "R1-02 (ACCEPTED)"
+    },
+    {
+      "seg_id": "sn8.12:5.1",
+      "t1_rendering": "Quả thật, ta đã đến thật tốt lành,",
+      "final_rendering": "Quả thật, sự đến của ta lành thay,",
+      "reason": "R1-11 (ACCEPTED)"
+    },
+    {
+      "seg_id": "sn8.12:7.2",
+      "t1_rendering": "khinh miệt bậc Ôn Hòa;",
+      "final_rendering": "Khinh Miệt Các Bậc Ôn Hòa;",
+      "reason": "R1-12 (ACCEPTED)"
+    }
+  ]
+}

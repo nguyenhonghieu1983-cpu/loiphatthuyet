@@ -1,0 +1,454 @@
+{
+  "batch_id": "sn29_b01",
+  "phase": "phase4_12",
+  "uids": [
+    "sn29.1",
+    "sn29.2",
+    "sn29.3",
+    "sn29.4",
+    "sn29.5",
+    "sn29.6",
+    "sn29.7",
+    "sn29.8",
+    "sn29.9",
+    "sn29.10",
+    "sn29.11-20",
+    "sn29.21-50"
+  ],
+  "glossary_version": "1.1.0-LOCKED",
+  "summary_counts": {
+    "segments_total": 166,
+    "segments_modified_from_t1": 24,
+    "r1_total": 10,
+    "r1_accepted": 6,
+    "r1_modified": 3,
+    "r1_rejected": 1,
+    "r1_high": 0,
+    "r1_medium": 4,
+    "r1_low": 6,
+    "t2_direct_polish": 1,
+    "gate1_warnings_total": 0,
+    "total_adjudications": 11,
+    "philological_notes_count": 10,
+    "diff_notes_updates_count": 11,
+    "ms_quote_fixes_sq_neg2": [
+      "sn29.3",
+      "sn29.4",
+      "sn29.5",
+      "sn29.6"
+    ],
+    "ms_quote_fixes_dq_neg1": [
+      "sn29.8",
+      "sn29.9"
+    ],
+    "quote_diff_all_12_articles": "0/0"
+  },
+  "cross_batch_sync_needed": [
+    {
+      "target": "config.py (dòng 4643, 4655, 4661, 4667) & các lô sn30_b01, sn31_b01, sn32_b01",
+      "issue": "Nhan đề Suddhikasutta đang là 'Kinh Thuần Bổn Loại (Suddhikasutta)' trong khi sn22.98 (config.py dòng 4474 & sn22_final) đã khóa 'Kinh Đơn Thuần (Suddhikasutta)'",
+      "recommendation": "Đồng bộ config.py dòng 4643 (sn29.1), 4655 (sn30.1), 4661 (sn31.1), 4667 (sn32.1) sang 'Kinh Đơn Thuần (Suddhikasutta)'."
+    },
+    {
+      "target": "config.py (dòng 4653, 4654, 4659, 4660, 4669, 4670; tùy chọn 4665, 4666) & các lô sn30_b01, sn31_b01, sn32_b01",
+      "issue": "Nhan đề loạt dānūpakāra đang viết 'Kinh Mười/Ba Mươi Bài Bố Thí Trợ Duyên Cho ...' gây mơ hồ là bố thí cho đối tượng nhận thay vì bố thí trợ duyên để tái sinh vào loài ấy",
+      "recommendation": "Đồng bộ sang 'Mười/Ba Mươi Bài Kinh Bố Thí Trợ Duyên Tái Sinh Vào ...' ở sn29.11-20 (4653), sn29.21-50 (4654), sn30.7-16 (4659), sn30.17-46 (4660), sn32.3-12 (4669), sn32.13-52 (4670); cân nhắc đồng bộ loại từ 'Mười/Chín Mươi Bài Kinh' tại sn31.13-22 (4665), sn31.23-112 (4666)."
+    },
+    {
+      "target": "00_TU_DIEN_THUAT_NGU_CHUAN.json (phiên bản tương lai sau v1.1.0-LOCKED)",
+      "issue": "Đề xuất của R1-09 về 'Anāthapiṇḍika' đứng cạnh 'Xá-vệ' và 'Kỳ Viên'",
+      "recommendation": "Không tự sửa v1.1.0-LOCKED; giữ nguyên 'Anāthapiṇḍika' khớp tm_matches.json và 26+ vị trí trong SN 1–28. Nếu khóa phiên bản Hiến pháp mới, cân nhắc giữ nguyên quy ước hiện hành hoặc bổ sung ánh xạ 'Cấp Cô Độc'."
+    }
+  ],
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "source": "R1",
+      "seg_id": "sn29.1:0.3",
+      "also_applied_to": [
+        "sn29.21-50:4.1"
+      ],
+      "severity": "MEDIUM",
+      "category": "terminology_title",
+      "decision": "ACCEPTED",
+      "before": "Kinh Thuần Bổn Loại (Suddhikasutta) | sn29.21-50:4.1: Kinh Thuần Bổn Loại, Thù Thắng Hơn,",
+      "after": "Kinh Đơn Thuần (Suddhikasutta) | sn29.21-50:4.1: Kinh Đơn Thuần, Thù Thắng Hơn,",
+      "rationale": "Chấp thuận hoàn toàn: 'suddhika' nghĩa gốc là đơn thuần/không triển khai thêm (chỉ nêu 4 loài sinh của loài rồng), còn 'Bổn Loại' là từ thêm ngoài Pāli và dễ nhầm thị giác/âm đọc với 'bốn loại'. Chọn 'Kinh Đơn Thuần (Suddhikasutta)' để khóa đồng bộ 100% với sn22.98:0.3 đã nghiệm thu trong cùng Tương Ưng Bộ (config.py dòng 4474), đồng thời cập nhật kệ tóm tắt uddāna sn29.21-50:4.1. Đã báo cáo rõ các dòng config.py 4643, 4655, 4661, 4667 cần đồng bộ sang sn30–sn32."
+    },
+    {
+      "id": "R1-02",
+      "source": "R1",
+      "seg_id": "sn29.11-20:0.3",
+      "severity": "MEDIUM",
+      "category": "semantic_ambiguity",
+      "decision": "MODIFIED",
+      "before": "Kinh Mười Bài Bố Thí Trợ Duyên Cho Loài Noãn Sinh (Aṇḍajadānūpakārasuttadasaka)",
+      "after": "Mười Bài Kinh Bố Thí Trợ Duyên Tái Sinh Vào Loài Noãn Sinh (Aṇḍajadānūpakārasuttadasaka)",
+      "rationale": "Chấp thuận chẩn đoán mơ hồ ngữ nghĩa của R1: 'Bố Thí Trợ Duyên Cho Loài Noãn Sinh' dễ đọc nhầm là bố thí cho đối tượng nhận là loài rồng noãn sinh, trái với nội dung kinh (bố thí để làm trợ duyên tái sinh cộng trú với loài rồng noãn sinh). Hiệu đính thành 'Mười Bài Kinh Bố Thí Trợ Duyên Tái Sinh Vào Loài Noãn Sinh': dùng 'Tái Sinh Vào' chuẩn xác hơn 'Làm' cho cấu trúc sahabyataṁ upapajjati và thuận áp dụng cho sn32 (chư Thiên mây), đồng thời chuẩn hóa cấu trúc số lượng 'suttadasaka' thành 'Mười Bài Kinh' tự nhiên trong tiếng Việt. Đã ghi chú đồng bộ config.py dòng 4653, 4659, 4669 (và tùy chọn 4665)."
+    },
+    {
+      "id": "R1-03",
+      "source": "R1",
+      "seg_id": "sn29.21-50:0.3",
+      "severity": "MEDIUM",
+      "category": "semantic_ambiguity",
+      "decision": "MODIFIED",
+      "before": "Kinh Ba Mươi Bài Bố Thí Trợ Duyên Cho Loài Thai Sinh v.v. (Jalābujādidānūpakārasuttattiṁsaka)",
+      "after": "Ba Mươi Bài Kinh Bố Thí Trợ Duyên Tái Sinh Vào Loài Thai Sinh v.v. (Jalābujādidānūpakārasuttattiṁsaka)",
+      "rationale": "Đồng bộ hoàn toàn với phán quyết R1-02 cho hợp từ Jalābujādidānūpakārasuttattiṁsaka (30 bài kinh: thai sinh, thấp sinh, hóa sinh × 10 vật thí). Đã ghi chú đồng bộ config.py dòng 4654, 4660, 4670 (và tùy chọn 4666)."
+    },
+    {
+      "id": "R1-04",
+      "source": "R1",
+      "seg_id": "sn29.3:2.2",
+      "also_applied_to": [
+        "sn29.7:2.1",
+        "sn29.11-20:2.1",
+        "sn29.21-50:2.1"
+      ],
+      "severity": "MEDIUM",
+      "category": "inline_gloss_consistency",
+      "decision": "ACCEPTED",
+      "before": "làm hai hạnh (thiện ác lẫn lộn) về thân, làm hai hạnh về lời nói, làm hai hạnh về ý",
+      "after": "làm hai hạnh về thân, làm hai hạnh về lời nói, làm hai hạnh về ý",
+      "rationale": "Chấp thuận hoàn toàn theo Hiến pháp v1.1.0-LOCKED (anti_ai_rules #3) và quy tắc phase4_11: tuyệt đối không chêm chú giải ngoặc tròn vào lời thoại chánh kinh. Bỏ '(thiện ác lẫn lộn)' ở cả 4 vị trí (sn29.3:2.2, sn29.7:2.1, sn29.11-20:2.1, sn29.21-50:2.1), giữ thống nhất 8/8 câu 'làm hai hạnh' khớp với nhan đề sn30.3 'Kinh Làm Hai Hạnh (Dvayakārīsutta)' trong config.py và chuyển toàn bộ giải nghĩa dvayakārī xuống philological_notes."
+    },
+    {
+      "id": "R1-05",
+      "source": "R1",
+      "seg_id": "sn29.3:1.3",
+      "also_applied_to": [
+        "sn29.3:2.6",
+        "sn29.4:1.3",
+        "sn29.4:1.5",
+        "sn29.5:1.3",
+        "sn29.5:1.5",
+        "sn29.6:1.3",
+        "sn29.6:2.6"
+      ],
+      "severity": "LOW",
+      "category": "lexical_precision",
+      "decision": "ACCEPTED",
+      "before": "giữ hạnh Bố-tát và xả bỏ thân của chúng",
+      "after": "giữ ngày Bố-tát và xả bỏ thân của chúng",
+      "rationale": "Chấp thuận chọn gợi ý thứ nhất 'giữ ngày Bố-tát' cho uposathaṁ upavasanti (uposatha = ngày Bố-tát/trai giới, không có từ gốc mang nghĩa 'hạnh' và không tự thêm từ 'trai giới' vào chánh văn). Hoàn toàn khớp tiền lệ kho SN đã duyệt: sn2.25:2.1, sn22.82:1.2 ('ngày Bố-tát') và ud5.5 ('Kinh Ngày Bố-tát'). Lan tỏa đủ 8/8 vị trí. Giữ nguyên 'xả bỏ thân của chúng' cho vossaṭṭhakāyā ca bhavanti."
+    },
+    {
+      "id": "R1-06",
+      "source": "R1",
+      "seg_id": "sn29.11-20:2.6",
+      "also_applied_to": [
+        "sn29.21-50:2.6"
+      ],
+      "severity": "LOW",
+      "category": "lexical_precision",
+      "decision": "ACCEPTED",
+      "before": "Người ấy bố thí cơm. | sn29.21-50:2.6: Người ấy bố thí cơm …",
+      "after": "Người ấy bố thí thức ăn. | sn29.21-50:2.6: Người ấy bố thí thức ăn …",
+      "rationale": "Chấp thuận hoàn toàn: 'anna' nghĩa rộng là thức ăn/lương thực (thường dùng cơm trong văn hóa Ấn Độ cổ theo dict_lookup). Đổi thành 'thức ăn' để bao quát đúng nguyên ngữ, cân xứng với 'nước uống' (pāna) và đồng bộ 100% với sn1.43:2.1, sn2.23:3.1/6.1/13.1 cùng song bản 10 vật bố thí tại dn33:3.1.98 và dn33:3.1.128."
+    },
+    {
+      "id": "R1-07",
+      "source": "R1",
+      "seg_id": "sn29.11-20:2.14",
+      "severity": "LOW",
+      "category": "literal_fidelity",
+      "decision": "ACCEPTED",
+      "before": "bố thí dầu xoa, phấn sáp …",
+      "after": "bố thí dầu thoa …",
+      "rationale": "Chấp thuận hoàn toàn: một danh từ Pāli vilepanaṁ (dầu thoa/hương liệu bôi xoa) không nên tách thành hai mục 'dầu xoa, phấn sáp' làm lệch nhịp 1-1 của chuỗi 10 vật thí. Chọn 'dầu thoa' khớp chính xác với song bản 10 vật thí tại dn33:3.1.98, dn33:3.1.128 và dn1:1.10.5 (kho SN chưa có 'phấn sáp', 0 lượt xuất hiện). Ghi nhận dị bản 'dầu xoa' ở sn3.11:4.1 trong philological_notes."
+    },
+    {
+      "id": "R1-08",
+      "source": "R1",
+      "seg_id": "sn29.3:2.4",
+      "also_applied_to": [
+        "sn29.6:2.4"
+      ],
+      "severity": "LOW",
+      "category": "literal_fidelity",
+      "decision": "ACCEPTED",
+      "before": "chúng ta có thể tái sinh lên cõi lành, thế giới chư Thiên.",
+      "after": "chúng ta có thể tái sinh lên cõi lành, cõi trời.",
+      "rationale": "Chấp thuận hoàn toàn: nguyên bản Pāli chỉ có 'sugatiṁ saggaṁ lokaṁ' (cõi lành, cõi trời), không có chữ 'devānaṁ' (chư Thiên). Cách dịch 'cõi lành, cõi trời' ngắn gọn, sát nguyên ngữ và khớp nguyên văn với mn41:5.2, mn41:14.7 cũng như song bản 'thiện thú, cõi trời' ở dn33:2.1.34, 2.1.56 (kho SN2x có 4 lượt 'cõi trời', 0 lượt 'thế giới chư Thiên')."
+    },
+    {
+      "id": "R1-09",
+      "source": "R1",
+      "seg_id": "sn29.3:1.1",
+      "severity": "LOW",
+      "category": "proper_noun_consistency",
+      "decision": "REJECTED",
+      "before": "Một thời, Thế Tôn trú tại Xá-vệ, ở Kỳ Viên, khu vườn của ông Anāthapiṇḍika.",
+      "after": "Một thời, Thế Tôn trú tại Xá-vệ, ở Kỳ Viên, khu vườn của ông Anāthapiṇḍika.",
+      "rationale": "Bác bỏ thay đổi ở cấp lô: Hiến pháp v1.1.0-LOCKED chưa đưa 'Anāthapiṇḍika' vào bảng familiar_vietnamese_canonical, câu mở đầu này khớp 100% tm_matches.json và thống nhất xuyên suốt SN 1–28 (26+ lượt 'Anāthapiṇḍika' trong các lô sn2x đã khóa, so với 1 lượt ngoại lệ 'Cấp Cô Độc'). Chuyển ý kiến cân nhắc cho phiên cập nhật Hiến pháp sau nếu muốn đổi quy ước."
+    },
+    {
+      "id": "R1-10",
+      "source": "R1",
+      "seg_id": "sn29.3:2.3",
+      "also_applied_to": [
+        "sn29.6:2.3"
+      ],
+      "severity": "LOW",
+      "category": "vietnamese_fluency",
+      "decision": "MODIFIED",
+      "before": "Vì chúng ta đã làm hai hạnh về thân, làm hai hạnh về lời nói, làm hai hạnh về ý ấy, nên sau khi thân hoại, sau khi chết, chúng ta đã tái sinh cộng trú với loài rồng",
+      "after": "Chính vì chúng ta đã làm hai hạnh về thân, làm hai hạnh về lời nói, làm hai hạnh về ý như vậy, nên sau khi thân hoại, sau khi chết, chúng ta đã tái sinh cộng trú với loài rồng",
+      "rationale": "Chấp thuận tinh chỉnh độ mượt cú pháp của R1 (tránh đặt chữ 'ấy' sát sau 'ý' gây bám nhầm riêng vào danh từ 'ý'), nhưng giữ chủ ngữ tường minh 'chúng ta' để sát nguyên bản Pāli 'Te mayaṁ ...'. Áp dụng đồng bộ cho sn29.3:2.3 (noãn sinh) và sn29.6:2.3 (hóa sinh)."
+    },
+    {
+      "id": "T2-01",
+      "source": "T2",
+      "seg_id": "sn29.1:1.2",
+      "severity": "LOW",
+      "category": "inline_gloss_consistency",
+      "decision": "ACCEPTED",
+      "before": "“Này các Tỷ-kheo, có bốn loài sinh của loài rồng (nāga).",
+      "after": "“Này các Tỷ-kheo, có bốn loài sinh của loài rồng.",
+      "rationale": "Phân xử viên T2 tự rà soát phát hiện và loại bỏ chú thích ngoặc tròn '(nāga)' chêm trực tiếp trong lời thoại Đức Phật để tuân thủ nhất quán quy tắc phase4_11 / anti_ai_rules #3 (tương tự R1-04). Trong ấn bản song ngữ Pāli–Việt 1-1, nguyên từ 'nāgayoniyo' đã hiện ngay bên dưới, đồng thời câu sau khi bỏ khớp tuyệt đối 1-1 với câu song song sn29.2:1.2."
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "sn29.1:1.2, 1.4–1.5; sn29.2:1.4–1.8",
+      "pali": "Catasso imā, bhikkhave, nāgayoniyo … Aṇḍajā nāgā, jalābujā nāgā, saṁsedajā nāgā, opapātikā nāgā",
+      "note": "Bốn loài sinh của loài rồng (nāgayoniyo) được dịch chuẩn toàn dân hiện đại (thay 'sanh' của HTMC bằng 'sinh'): aṇḍajā = noãn sinh (sinh từ trứng), jalābujā = thai sinh (sinh từ bào thai), saṁsedajā = thấp sinh (sinh từ ẩm ướt), opapātikā = hóa sinh (tự hóa sinh). Trong sn29.2, bậc hơn kém paṇītatarā giữ cấu trúc so sánh cách 5 (aṇḍajehi nāgehi ...). Dấu gạch ngang dài '—' ở sn29.1:1.4 bảo toàn 1-1 theo MS. T2 rút '(nāga)' khỏi lời thoại sn29.1:1.2 (T2-01) để tuân thủ nghiêm quy tắc không chêm chú thích nội dòng và khớp sn29.2:1.2."
+    },
+    {
+      "seg_id": "sn29.1:0.3; sn29.11-20:0.3; sn29.21-50:0.3, 4.1",
+      "pali": "Suddhikasutta; Aṇḍajadānūpakārasuttadasaka; Jalābujādidānūpakārasuttattiṁsaka",
+      "note": "Suddhika ('đơn thuần, mộc mạc, chưa triển khai') được hiệu đính từ 'Thuần Bổn Loại' sang 'Đơn Thuần' (khớp sn22.98:0.3 đã khóa, tránh nhầm 'bổn' với 'bốn'). Hai hợp từ dānūpakāra (dāna + upakāra: việc bố thí làm trợ duyên) được sửa từ 'Cho Loài ...' (dễ hiểu nhầm thành đối tượng nhận thí) sang 'Tái Sinh Vào Loài ...' (phản ánh đúng cấu trúc sahabyataṁ upapajjati), đồng thời đổi 'Kinh Mười/Ba Mươi Bài' thành 'Mười/Ba Mươi Bài Kinh' sát nghĩa suttadasaka/suttattiṁsaka. Đã lập danh sách đồng bộ ngược vào config.py (dòng 4643, 4653–4655, 4659–4661, 4665–4667, 4669–4670) cho các lô sn30–sn32."
+    },
+    {
+      "seg_id": "sn29.3:2.2–2.3; sn29.6:2.2–2.3; sn29.7:2.1; sn29.10:2.1; sn29.11-20:2.1; sn29.21-50:2.1",
+      "pali": "kāyena dvayakārī / dvayakārino, vācāya dvayakārī, manasā dvayakārī",
+      "note": "dvayakārī (dvaya 'hai mặt/hai loại' + kārī 'kẻ làm') chỉ người tạo nghiệp hỗn hợp cả thiện lẫn ác (kusala và akusala) về thân, lời nói và ý — theo Chú giải Spk (Sāratthappakāsinī), chính nghiệp thiện ác lẫn lộn này (tức 'hai hạnh') cùng tâm mong cầu là nguyên nhân dẫn tới tái sinh vào loài rồng (dài thọ, dung sắc đẹp nhưng vẫn thuộc đường súc sinh). Theo R1-04 và phase4_11, T2 gỡ toàn bộ chú thích '(thiện ác lẫn lộn)' khỏi 4 câu chánh kinh, thống nhất 'làm hai hạnh' xuyên suốt 8/8 vị trí khớp nhan đề sn30.3 'Kinh Làm Hai Hạnh (Dvayakārīsutta)'."
+    },
+    {
+      "seg_id": "sn29.3:1.3, 2.6; sn29.4:1.3, 1.5; sn29.5:1.3, 1.5; sn29.6:1.3, 2.6",
+      "pali": "uposathaṁ upavasanti vossaṭṭhakāyā ca bhavantī”ti?",
+      "note": "Hai cụm từ then chốt của nhóm kinh sn29.3–29.6: (1) uposathaṁ upavasanti = 'giữ ngày Bố-tát' (khắc phục việc HTMC để nguyên 'Uposatha' và chỉnh 'giữ hạnh' về đúng danh từ 'ngày Bố-tát' khớp sn2.25:2.1, sn22.82:1.2, ud5.5); (2) vossaṭṭhakāyā (vi + ava + √sṛj + kāya, quá khứ phân từ 'đã buông xả thân') được giữ 'xả bỏ thân của chúng' — sát từ nguyên và Chú giải Spk (loài rồng buông xả thân tướng thú rồng, hiến thân an tĩnh giữ giới trong ngày Bố-tát) cùng truyền thống HTMC ('từ bỏ thân của chúng'), khác với bản EN Sujato diễn ý tự do ('having transformed their bodies')."
+    },
+    {
+      "seg_id": "sn29.11-20:2.6–2.17; sn29.21-50:2.6–2.8",
+      "pali": "annaṁ, pānaṁ, vatthaṁ, yānaṁ, mālaṁ, gandhaṁ, vilepanaṁ, seyyaṁ, āvasathaṁ, padīpeyyaṁ",
+      "note": "Trọn bộ 10 vật bố thí trợ duyên (dānūpakāra) được đối chiếu với song bản dn33:3.1.98, 3.1.128 và dn1:1.10.5: (1) annaṁ = thức ăn (hiệu đính 'cơm' cho bao quát hơn, khớp sn1.43, sn2.23, dn33; Ấn Độ cổ vốn dùng cơm làm lương thực chính), (2) pānaṁ = nước uống, (3) vatthaṁ = vải vóc, (4) yānaṁ = xe cộ, (5) mālaṁ = vòng hoa, (6) gandhaṁ = hương, (7) vilepanaṁ = dầu thoa (bỏ ', phấn sáp' thừa so với dn33 & dn1; ghi nhận dị bản 'dầu xoa' ở sn3.11:4.1), (8) seyyaṁ = giường nằm, (9) āvasathaṁ = chỗ ở, (10) padīpeyyaṁ = đèn đuốc."
+    },
+    {
+      "seg_id": "sn29.3:1.3; sn29.11-20:2.12, 2.15; sn29.21-50:3.3",
+      "pali": "bhavantī; mālaṁ; seyyaṁ; dasahi; saha; upapajjatī",
+      "note": "Ghi nhận 6 lỗi lemmatization tự động của từ điển NCPED trong dict_lookup.json để phòng tránh tái lỗi ở các lô sau: (1) 'mālaṁ' bị tra nhầm nam tính māla ('khoảng sân tròn'), thực chất là nữ tính mālā ('vòng hoa'); (2) 'seyyaṁ' bị tra nhầm tính từ seyya ('tốt hơn'), thực chất là nữ tính seyyā ('giường nằm'); (3) 'dasahi' bị tra nhầm danh từ dasaha ('khoảng mười ngày'), thực chất là cách 3 số nhiều của số từ dasa ('mười'); (4) 'bhavantī' bị tra nhầm tính từ bhavanta ('thịnh vượng/quý ngài'), thực chất là động từ bhavanti (hiện tại 3 số nhiều của √bhū) kéo dài ī trước -ti; (5) 'saha' bị tra nhầm tính từ saha ('chịu đựng'), thực chất là giới từ 'cùng với'; (6) 'upapajjatī' bị gắn nhãn phân từ hiện tại, thực chất là động từ ngôi 3 số ít upapajjati kéo dài ī trước -ti."
+    },
+    {
+      "seg_id": "sn29.3:1.3, 2.6; sn29.4:1.3, 1.5; sn29.5:1.3, 1.5; sn29.6:1.3, 2.6",
+      "pali": "yena m’idhekacce",
+      "note": "Sửa lỗi lệch đếm ngoặc đơn MS (sq=-2) ở cả 4 bài sn29.3, sn29.4, sn29.5, sn29.6: nguyên bản Bilara Mahāsaṅgīti dùng dấu nháy đơn phải '’' (U+2019) làm ký tự lược âm nối chữ trong 'yena m’idhekacce' (= yena-m-idha-ekacce, khác dạng viết liền 'yena midhekacco' tại sn29.7–29.50). Bản dịch tiếng Việt diễn đạt tự nhiên ('mà ở đây một số...'), không chèn dấu lược âm, nhờ vậy từng bài kinh riêng lẻ đều đạt cân bằng tuyệt đối diff=0/0 (sn29.3 và sn29.6: dq=2/2, sq=1/1; sn29.4 và sn29.5: dq=2/2, sq=0/0)."
+    },
+    {
+      "seg_id": "sn29.8:1.5; sn29.9:1.5",
+      "pali": "Ayaṁ kho, bhikkhu, hetu, ayaṁ paccayo, yena midhekacco … upapajjatī”ti.",
+      "note": "Sửa lỗi khuyết dấu ngoặc kép mở MS (dq=-1) tại sn29.8:1.5 và sn29.9:1.5: do toàn bộ phần mở đầu lời đáp của Thế Tôn bị lược bằng '…pe…' tại đoạn 1.4, bản Bilara MS khuyết dấu mở '“' đầu câu 1.5 nhưng giữ dấu đóng '”' cuối câu. Đối chiếu song song với sn29.4:1.5 và sn29.5:1.5 (nơi MS vẫn bảo lưu '“' đầu câu), bản dịch khôi phục dấu mở '“' ở đầu sn29.8:1.5 và sn29.9:1.5 để bảo đảm từng bài đạt cân bằng tuyệt đối diff=0/0 (dq=2/2, sq=0/0)."
+    },
+    {
+      "seg_id": "sn29.3:1.1–1.2, 2.3–2.4; sn29.6:2.3–2.4; sn29.7–sn29.21-50",
+      "pali": "upasaṅkamitvā ekamantaṁ nisīdi; sugatiṁ saggaṁ lokaṁ; ekacco … tassa … so … ahaṁ; te mayaṁ",
+      "note": "Tổng hợp hiệu đính so với bản tham chiếu HTMC và T1: (1) bỏ cụm 'đảnh lễ Thế Tôn' do HTMC tự chêm tại sn29.3:1.2 (MS không có bhagavantaṁ abhivādetvā); (2) sửa 'sugatiṁ saggaṁ lokaṁ' từ 'thiên giới, thế giới này' (HTMC dư 'này') và 'thế giới chư Thiên' (T1 dư 'chư Thiên') thành 'cõi lành, cõi trời' khớp mn41:5.2, 14.7 & dn33:2.1.34, 56; (3) khôi phục sắc thái thời gian 'sacajja' ('nếu hôm nay') và 'etarahi' ('giờ đây'); (4) khôi phục ngôi số ít 'ekacco ... so ... ahaṁ' thay lối dịch số nhiều 'chúng sanh ... chúng ta' của HTMC và sửa 'sanh cọng trú' -> 'tái sinh cộng trú'; (5) giữ 'Anāthapiṇḍika' theo Hiến pháp v1.1.0-LOCKED (R1-09); (6) trau chuốt 'Te mayaṁ ...' thành 'Chính vì chúng ta đã ... như vậy' (R1-10)."
+    },
+    {
+      "seg_id": "sn29.21-50:3.1–4.7",
+      "pali": "Evaṁ catūsu yonīsu cattālīsaṁ veyyākaraṇā honti … Paṇṇāsa piṇḍato suttā, nāgamhi suppakāsitāti.",
+      "note": "Kiểm chứng số học kệ tóm tắt uddāna trọn vẹn Nāgasaṁyutta (đã khôi phục các đoạn bị HTMC và EN Sujato bỏ trống): 1 (Suddhika) + 1 (Paṇītatara) + 4 (caturo uposathā, SN 29.3–6) + 4 (caturo tassa sutaṁ, SN 29.7–10) + 40 (cattālīsaṁ / tālīsaṁ dānūpakārā: 4 loài × 10 vật thí, SN 29.11–50) = 50 bài kinh (paṇṇāsa suttā), khớp chính xác 100%. Số thứ tự kết bài từ 'Paṭhamaṁ.' ('Bài thứ nhất.', không dùng 'nhứt') đến 'Vīsatimaṁ.' ('Bài thứ hai mươi.'). Câu uddāna sn29.21-50:4.1 đồng bộ với sn29.1:0.3 ('Kinh Đơn Thuần, Thù Thắng Hơn,')."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "sn29.1:0.3; sn29.21-50:4.1",
+      "t1": "Kinh Thuần Bổn Loại (Suddhikasutta) | Kinh Thuần Bổn Loại, Thù Thắng Hơn,",
+      "final": "Kinh Đơn Thuần (Suddhikasutta) | Kinh Đơn Thuần, Thù Thắng Hơn,",
+      "reason": "T2 chấp thuận R1-01: đồng bộ với sn22.98:0.3 (config.py dòng 4474), tránh nhầm 'Bổn' với 'bốn'."
+    },
+    {
+      "seg_id": "sn29.1:1.2",
+      "t1": "“Này các Tỷ-kheo, có bốn loài sinh của loài rồng (nāga).",
+      "final": "“Này các Tỷ-kheo, có bốn loài sinh của loài rồng.",
+      "reason": "T2-01: bỏ chú thích nội dòng '(nāga)' trong lời thoại chánh kinh theo phase4_11, khớp 1-1 sn29.2:1.2."
+    },
+    {
+      "seg_id": "sn29.11-20:0.3",
+      "t1": "Kinh Mười Bài Bố Thí Trợ Duyên Cho Loài Noãn Sinh (Aṇḍajadānūpakārasuttadasaka)",
+      "final": "Mười Bài Kinh Bố Thí Trợ Duyên Tái Sinh Vào Loài Noãn Sinh (Aṇḍajadānūpakārasuttadasaka)",
+      "reason": "T2 chỉnh R1-02 (MODIFIED): khử hiểu nhầm 'Cho Loài Noãn Sinh' thành đối tượng nhận bố thí và chỉnh cấu trúc 'Mười Bài Kinh'."
+    },
+    {
+      "seg_id": "sn29.21-50:0.3",
+      "t1": "Kinh Ba Mươi Bài Bố Thí Trợ Duyên Cho Loài Thai Sinh v.v. (Jalābujādidānūpakārasuttattiṁsaka)",
+      "final": "Ba Mươi Bài Kinh Bố Thí Trợ Duyên Tái Sinh Vào Loài Thai Sinh v.v. (Jalābujādidānūpakārasuttattiṁsaka)",
+      "reason": "T2 chỉnh R1-03 (MODIFIED): đồng bộ cấu trúc nhan đề dānūpakāra với R1-02."
+    },
+    {
+      "seg_id": "sn29.3:2.2; sn29.7:2.1; sn29.11-20:2.1; sn29.21-50:2.1",
+      "t1": "làm hai hạnh (thiện ác lẫn lộn) về thân",
+      "final": "làm hai hạnh về thân",
+      "reason": "T2 chấp thuận R1-04: bỏ chú thích ngoặc tròn khỏi chánh kinh (4/4 vị trí), chuyển giải nghĩa dvayakārī xuống philological_notes, đồng bộ 8/8 câu 'làm hai hạnh'."
+    },
+    {
+      "seg_id": "sn29.3:1.3, 2.6; sn29.4:1.3, 1.5; sn29.5:1.3, 1.5; sn29.6:1.3, 2.6",
+      "t1": "giữ hạnh Bố-tát",
+      "final": "giữ ngày Bố-tát",
+      "reason": "T2 chấp thuận R1-05: sát nghĩa uposathaṁ upavasanti và đồng bộ sn2.25:2.1, sn22.82:1.2, ud5.5 (8/8 vị trí)."
+    },
+    {
+      "seg_id": "sn29.11-20:2.6; sn29.21-50:2.6",
+      "t1": "Người ấy bố thí cơm.",
+      "final": "Người ấy bố thí thức ăn.",
+      "reason": "T2 chấp thuận R1-06: chuẩn nghĩa rộng annaṁ khớp sn1.43, sn2.23, dn33:3.1.98, 3.1.128."
+    },
+    {
+      "seg_id": "sn29.11-20:2.14",
+      "t1": "bố thí dầu xoa, phấn sáp …",
+      "final": "bố thí dầu thoa …",
+      "reason": "T2 chấp thuận R1-07: gọn 1-1 cho vilepanaṁ, đồng bộ dn33:3.1.98, 3.1.128 và dn1:1.10.5."
+    },
+    {
+      "seg_id": "sn29.3:2.4; sn29.6:2.4",
+      "t1": "cõi lành, thế giới chư Thiên.",
+      "final": "cõi lành, cõi trời.",
+      "reason": "T2 chấp thuận R1-08: sát nguyên văn sugatiṁ saggaṁ lokaṁ (không có devānaṁ), khớp mn41:5.2, 14.7."
+    },
+    {
+      "seg_id": "sn29.3:1.1",
+      "t1": "Anāthapiṇḍika",
+      "final": "Anāthapiṇḍika",
+      "reason": "T2 bác bỏ R1-09: bảo toàn Hiến pháp v1.1.0-LOCKED, tm_matches.json và nhất quán 26+ lượt trong SN."
+    },
+    {
+      "seg_id": "sn29.3:2.3; sn29.6:2.3",
+      "t1": "Vì chúng ta đã làm hai hạnh về thân, làm hai hạnh về lời nói, làm hai hạnh về ý ấy,",
+      "final": "Chính vì chúng ta đã làm hai hạnh về thân, làm hai hạnh về lời nói, làm hai hạnh về ý như vậy,",
+      "reason": "T2 chỉnh R1-10 (MODIFIED): trau chuốt cú pháp hồi chỉ mệnh đề 'Te mayaṁ ...' và giữ tường minh 'chúng ta'."
+    }
+  ],
+  "modified_segments": [
+    {
+      "seg_id": "sn29.1:0.3",
+      "before": "Kinh Thuần Bổn Loại (Suddhikasutta)",
+      "after": "Kinh Đơn Thuần (Suddhikasutta)"
+    },
+    {
+      "seg_id": "sn29.1:1.2",
+      "before": "“Này các Tỷ-kheo, có bốn loài sinh của loài rồng (nāga).",
+      "after": "“Này các Tỷ-kheo, có bốn loài sinh của loài rồng."
+    },
+    {
+      "seg_id": "sn29.3:1.3",
+      "before": "“Bạch Thế Tôn, do nhân gì, do duyên gì mà ở đây một số loài rồng noãn sinh giữ hạnh Bố-tát và xả bỏ thân của chúng?”",
+      "after": "“Bạch Thế Tôn, do nhân gì, do duyên gì mà ở đây một số loài rồng noãn sinh giữ ngày Bố-tát và xả bỏ thân của chúng?”"
+    },
+    {
+      "seg_id": "sn29.3:2.2",
+      "before": "‘Thuở trước, chúng ta đã làm hai hạnh (thiện ác lẫn lộn) về thân, làm hai hạnh về lời nói, làm hai hạnh về ý.",
+      "after": "‘Thuở trước, chúng ta đã làm hai hạnh về thân, làm hai hạnh về lời nói, làm hai hạnh về ý."
+    },
+    {
+      "seg_id": "sn29.3:2.3",
+      "before": "Vì chúng ta đã làm hai hạnh về thân, làm hai hạnh về lời nói, làm hai hạnh về ý ấy, nên sau khi thân hoại, sau khi chết, chúng ta đã tái sinh cộng trú với loài rồng noãn sinh.",
+      "after": "Chính vì chúng ta đã làm hai hạnh về thân, làm hai hạnh về lời nói, làm hai hạnh về ý như vậy, nên sau khi thân hoại, sau khi chết, chúng ta đã tái sinh cộng trú với loài rồng noãn sinh."
+    },
+    {
+      "seg_id": "sn29.3:2.4",
+      "before": "Nếu hôm nay chúng ta thực hành thiện hạnh về thân, thực hành thiện hạnh về lời nói, thực hành thiện hạnh về ý, thì như vậy sau khi thân hoại, sau khi chết, chúng ta có thể tái sinh lên cõi lành, thế giới chư Thiên.",
+      "after": "Nếu hôm nay chúng ta thực hành thiện hạnh về thân, thực hành thiện hạnh về lời nói, thực hành thiện hạnh về ý, thì như vậy sau khi thân hoại, sau khi chết, chúng ta có thể tái sinh lên cõi lành, cõi trời."
+    },
+    {
+      "seg_id": "sn29.3:2.6",
+      "before": "Đây chính là nhân, này Tỷ-kheo, đây chính là duyên mà ở đây một số loài rồng noãn sinh giữ hạnh Bố-tát và xả bỏ thân của chúng.”",
+      "after": "Đây chính là nhân, này Tỷ-kheo, đây chính là duyên mà ở đây một số loài rồng noãn sinh giữ ngày Bố-tát và xả bỏ thân của chúng.”"
+    },
+    {
+      "seg_id": "sn29.4:1.3",
+      "before": "“Bạch Thế Tôn, do nhân gì, do duyên gì mà ở đây một số loài rồng thai sinh giữ hạnh Bố-tát và xả bỏ thân của chúng?”",
+      "after": "“Bạch Thế Tôn, do nhân gì, do duyên gì mà ở đây một số loài rồng thai sinh giữ ngày Bố-tát và xả bỏ thân của chúng?”"
+    },
+    {
+      "seg_id": "sn29.4:1.5",
+      "before": "“Đây chính là nhân, này Tỷ-kheo, đây chính là duyên mà ở đây một số loài rồng thai sinh giữ hạnh Bố-tát và xả bỏ thân của chúng.”",
+      "after": "“Đây chính là nhân, này Tỷ-kheo, đây chính là duyên mà ở đây một số loài rồng thai sinh giữ ngày Bố-tát và xả bỏ thân của chúng.”"
+    },
+    {
+      "seg_id": "sn29.5:1.3",
+      "before": "“Bạch Thế Tôn, do nhân gì, do duyên gì mà ở đây một số loài rồng thấp sinh giữ hạnh Bố-tát và xả bỏ thân của chúng?”",
+      "after": "“Bạch Thế Tôn, do nhân gì, do duyên gì mà ở đây một số loài rồng thấp sinh giữ ngày Bố-tát và xả bỏ thân của chúng?”"
+    },
+    {
+      "seg_id": "sn29.5:1.5",
+      "before": "“Đây chính là nhân, này Tỷ-kheo, đây chính là duyên mà ở đây một số loài rồng thấp sinh giữ hạnh Bố-tát và xả bỏ thân của chúng.”",
+      "after": "“Đây chính là nhân, này Tỷ-kheo, đây chính là duyên mà ở đây một số loài rồng thấp sinh giữ ngày Bố-tát và xả bỏ thân của chúng.”"
+    },
+    {
+      "seg_id": "sn29.6:1.3",
+      "before": "“Bạch Thế Tôn, do nhân gì, do duyên gì mà ở đây một số loài rồng hóa sinh giữ hạnh Bố-tát và xả bỏ thân của chúng?”",
+      "after": "“Bạch Thế Tôn, do nhân gì, do duyên gì mà ở đây một số loài rồng hóa sinh giữ ngày Bố-tát và xả bỏ thân của chúng?”"
+    },
+    {
+      "seg_id": "sn29.6:2.3",
+      "before": "Vì chúng ta đã làm hai hạnh về thân, làm hai hạnh về lời nói, làm hai hạnh về ý ấy, nên sau khi thân hoại, sau khi chết, chúng ta đã tái sinh cộng trú với loài rồng hóa sinh.",
+      "after": "Chính vì chúng ta đã làm hai hạnh về thân, làm hai hạnh về lời nói, làm hai hạnh về ý như vậy, nên sau khi thân hoại, sau khi chết, chúng ta đã tái sinh cộng trú với loài rồng hóa sinh."
+    },
+    {
+      "seg_id": "sn29.6:2.4",
+      "before": "Nếu hôm nay chúng ta thực hành thiện hạnh về thân, về lời nói … thực hành thiện hạnh về ý, thì như vậy sau khi thân hoại, sau khi chết, chúng ta có thể tái sinh lên cõi lành, thế giới chư Thiên.",
+      "after": "Nếu hôm nay chúng ta thực hành thiện hạnh về thân, về lời nói … thực hành thiện hạnh về ý, thì như vậy sau khi thân hoại, sau khi chết, chúng ta có thể tái sinh lên cõi lành, cõi trời."
+    },
+    {
+      "seg_id": "sn29.6:2.6",
+      "before": "Đây chính là nhân, này Tỷ-kheo, đây chính là duyên mà ở đây một số loài rồng hóa sinh giữ hạnh Bố-tát và xả bỏ thân của chúng.”",
+      "after": "Đây chính là nhân, này Tỷ-kheo, đây chính là duyên mà ở đây một số loài rồng hóa sinh giữ ngày Bố-tát và xả bỏ thân của chúng.”"
+    },
+    {
+      "seg_id": "sn29.7:2.1",
+      "before": "“Ở đây, này Tỷ-kheo, có người làm hai hạnh (thiện ác lẫn lộn) về thân, làm hai hạnh về lời nói, làm hai hạnh về ý.",
+      "after": "“Ở đây, này Tỷ-kheo, có người làm hai hạnh về thân, làm hai hạnh về lời nói, làm hai hạnh về ý."
+    },
+    {
+      "seg_id": "sn29.11-20:0.3",
+      "before": "Kinh Mười Bài Bố Thí Trợ Duyên Cho Loài Noãn Sinh (Aṇḍajadānūpakārasuttadasaka)",
+      "after": "Mười Bài Kinh Bố Thí Trợ Duyên Tái Sinh Vào Loài Noãn Sinh (Aṇḍajadānūpakārasuttadasaka)"
+    },
+    {
+      "seg_id": "sn29.11-20:2.1",
+      "before": "“Ở đây, này Tỷ-kheo, có người làm hai hạnh (thiện ác lẫn lộn) về thân, làm hai hạnh về lời nói, làm hai hạnh về ý.",
+      "after": "“Ở đây, này Tỷ-kheo, có người làm hai hạnh về thân, làm hai hạnh về lời nói, làm hai hạnh về ý."
+    },
+    {
+      "seg_id": "sn29.11-20:2.6",
+      "before": "Người ấy bố thí cơm.",
+      "after": "Người ấy bố thí thức ăn."
+    },
+    {
+      "seg_id": "sn29.11-20:2.14",
+      "before": "bố thí dầu xoa, phấn sáp …",
+      "after": "bố thí dầu thoa …"
+    },
+    {
+      "seg_id": "sn29.21-50:0.3",
+      "before": "Kinh Ba Mươi Bài Bố Thí Trợ Duyên Cho Loài Thai Sinh v.v. (Jalābujādidānūpakārasuttattiṁsaka)",
+      "after": "Ba Mươi Bài Kinh Bố Thí Trợ Duyên Tái Sinh Vào Loài Thai Sinh v.v. (Jalābujādidānūpakārasuttattiṁsaka)"
+    },
+    {
+      "seg_id": "sn29.21-50:2.1",
+      "before": "“Ở đây, này Tỷ-kheo, có người làm hai hạnh (thiện ác lẫn lộn) về thân, làm hai hạnh về lời nói, làm hai hạnh về ý.",
+      "after": "“Ở đây, này Tỷ-kheo, có người làm hai hạnh về thân, làm hai hạnh về lời nói, làm hai hạnh về ý."
+    },
+    {
+      "seg_id": "sn29.21-50:2.6",
+      "before": "Người ấy bố thí cơm …",
+      "after": "Người ấy bố thí thức ăn …"
+    },
+    {
+      "seg_id": "sn29.21-50:4.1",
+      "before": "Kinh Thuần Bổn Loại, Thù Thắng Hơn,",
+      "after": "Kinh Đơn Thuần, Thù Thắng Hơn,"
+    }
+  ]
+}

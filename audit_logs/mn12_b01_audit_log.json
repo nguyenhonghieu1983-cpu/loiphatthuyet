@@ -1,0 +1,319 @@
+{
+  "batch_id": "mn12_b01",
+  "summary": {
+    "total_findings": 15,
+    "accepted": 9,
+    "modified": 4,
+    "rejected": 2,
+    "gate1_warnings_total": 0,
+    "gate1_warnings_false_positive": 0,
+    "philological_notes_count": 10,
+    "segments_modified": 50,
+    "mandatory_tm_sync_segments": []
+  },
+  "gate1_warning_resolutions": [],
+  "adjudications": [
+    {
+      "finding_id": "F01",
+      "seg_id": "mn12:5.2",
+      "source": "R1-BLIND",
+      "severity": "medium",
+      "category": "locked_term",
+      "issue": "T1 dùng ‘bậc Phật, bậc Thế Tôn.’ không nằm trong vi_allowed_variants của mục bhagava (strict_audit: true) trong 00_TU_DIEN_THUAT_NGU_CHUAN.json v1.1.0-LOCKED (‘Thế Tôn’ / ‘Đức Thế Tôn’); cụm ‘bậc Phật’ gượng trong tiếng Việt chuẩn.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Đổi thành ‘Đức Phật, Đức Thế Tôn.’ để khớp chính xác quy định Hiến pháp v1.1.0-LOCKED (‘Đức Phật’ khi gốc là ‘buddha’, ‘Đức Thế Tôn’ thuộc vi_allowed_variants của ‘bhagavā’), đồng thời cân đối song song hai danh hiệu cuối câu tán thán và bảo toàn đúng dấu phẩy Mahāsaṅgīti gộp ‘anuttaro purisadammasārathi’.",
+      "before": "bậc Phật, bậc Thế Tôn.’",
+      "after": "Đức Phật, Đức Thế Tôn.’"
+    },
+    {
+      "finding_id": "F02",
+      "seg_id": "mn12:2.4, mn12:3.4, mn12:3.10, mn12:21.3, mn12:28.2, mn12:31.2, mn12:34.2",
+      "source": "R1-BLIND",
+      "severity": "medium",
+      "category": "mistranslation_nuance",
+      "issue": "‘sayampaṭibhānaṁ’ dịch ‘do tự mình khởi hiện’ tối nghĩa và dễ mang sắc thái tích cực/huyền bí, trái giọng điệu công kích của Sunakkhatta (lặp ở 7 đoạn).",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Sửa thống nhất cả 7 đoạn (mn12:2.4, 3.4, 3.10, 21.3, 28.2, 31.2, 34.2) thành ‘do tự mình nghĩ ra’ để sáng nghĩa tiếng Việt hiện đại và bảo toàn sắc thái hạ thấp (kiến giải tự phát riêng tư, không dựa trên thắng trí thượng nhân). Lưu ý liên hệ từ đồng gốc ‘tự mình ứng biện’ đã dùng trong ngữ cảnh thuyết giảng/phát ngôn ở DN 1 (dn1:2.13.2).",
+      "before": "do tự mình khởi hiện",
+      "after": "do tự mình nghĩ ra"
+    },
+    {
+      "finding_id": "F03",
+      "seg_id": "mn12:37.5, mn12:38.5, mn12:39.5",
+      "source": "R1-BLIND",
+      "severity": "medium",
+      "category": "mistranslation_lexical",
+      "issue": "‘tasito’ (căn √tas, Skt. tṛṣita = khát khô/cháy khát) bị T1 dịch nhầm thành ‘kiệt sức’, trùng với ‘kilanto’ và làm mất sắc thái cặp ‘tasito pipāsito’ (lặp ở 3 ví dụ).",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Sửa đồng bộ 3 đoạn (mn12:37.5, 38.5, 39.5) thành ‘mệt mỏi, khát khô và khát nước’, chuẩn từ nguyên √tas và thống nhất với bản đã khóa tại snp5.1:5.1 (‘khát khô’ cho ‘tasito’).",
+      "before": "mệt mỏi, kiệt sức và khát nước",
+      "after": "mệt mỏi, khát khô và khát nước"
+    },
+    {
+      "finding_id": "F04",
+      "seg_id": "mn12:8.9",
+      "source": "R1-BLIND",
+      "severity": "low",
+      "category": "terminology_clarity",
+      "issue": "‘tâm thâu rút’ cho ‘saṅkhittaṁ cittaṁ’ là từ ghép hiếm, dễ gợi nhầm tới ‘thâu nhiếp’ (định tâm), trong khi nghĩa gốc là tâm co rút/trì trệ (đối lập ‘vikkhittaṁ’ tán loạn).",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Đổi thành ‘tâm co rút, vị ấy biết rõ là tâm co rút;’ để rõ nghĩa và đồng bộ 100% với Trường Bộ đã khóa (dn2:91.9, dn2:92.10, dn10:2.28.9).",
+      "before": "tâm thâu rút, vị ấy biết rõ là tâm thâu rút;",
+      "after": "tâm co rút, vị ấy biết rõ là tâm co rút;"
+    },
+    {
+      "finding_id": "F05",
+      "seg_id": "mn12:8.13",
+      "source": "R1-BLIND",
+      "severity": "low",
+      "category": "readability_ambiguity",
+      "issue": "‘tâm hữu thượng’ đúng từ nguyên ‘sa-uttara’ (không đảo cực), nhưng độc giả hiện đại có thể nhầm là ‘tâm cao thượng’ thay vì ‘tâm còn có pháp vượt trên’.",
+      "decision": "REJECTED",
+      "rationale": "Không sửa chánh văn. Giữ vững ‘tâm hữu thượng’ để bảo toàn tính đối xứng thuật ngữ cổ điển với ‘tâm vô thượng’ (anuttaraṁ ở 8.14) và đồng bộ 100% với kho kinh đã khóa (dn22:12.12, mn6:16.12, mn10:34.12); tránh thêm ngoặc chú giải ngoài Pāli vào chánh kinh. Đã xác nhận nguyên bản Pāli Mahāsaṅgīti và dict_lookup.json (sauttara = having a superior; anuttara = having no superior), KHÔNG bị đảo cực như bản EN Sujato; giải nghĩa rõ trong philological_notes.",
+      "before": "tâm hữu thượng, vị ấy biết rõ là tâm hữu thượng;",
+      "after": "tâm hữu thượng, vị ấy biết rõ là tâm hữu thượng;"
+    },
+    {
+      "finding_id": "F06",
+      "seg_id": "mn12:10.2, mn12:11.2, mn12:12.2, mn12:13.2, mn12:14.2, mn12:15.2, mn12:16.2, mn12:17.2, mn12:18.2, mn12:19.2",
+      "source": "R1-BLIND",
+      "severity": "low",
+      "category": "minor_omission",
+      "issue": "Cả 10 đoạn điệp ngữ Thập lực (mn12:10.2–19.2) đều lược bỏ tiếng gọi ‘sāriputta’ lần thứ hai trước ‘idampi’.",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận khôi phục đủ 10/10 tiếng gọi ‘sāriputta’ thứ hai để khớp 1–1 tuyệt đối với nguyên bản Pāli Mahāsaṅgīti, nhưng tinh chỉnh vị trí đặt TRƯỚC ‘đây cũng là một lực’ (thay vì chêm giữa ‘đây cũng là’ và ‘một lực’ làm gãy cụm vị ngữ): 9 đoạn (10.2–17.2, 19.2) dùng ‘, này Xá-lợi-phất, đây cũng là một lực của Như Lai’; riêng 18.2 sau dấu chấm dùng ‘. Này Xá-lợi-phất, đây cũng là một lực của Như Lai’.",
+      "before": "10.2–17.2, 19.2: , đây cũng là một lực của Như Lai | 18.2: . Đây cũng là một lực của Như Lai",
+      "after": "10.2–17.2, 19.2: , này Xá-lợi-phất, đây cũng là một lực của Như Lai | 18.2: . Này Xá-lợi-phất, đây cũng là một lực của Như Lai"
+    },
+    {
+      "finding_id": "F07",
+      "seg_id": "mn12:11.1, mn12:11.2",
+      "source": "R1-BLIND",
+      "severity": "low",
+      "category": "tense_nuance",
+      "issue": "Cụm ‘đã thọ nhận trong quá khứ, vị lai và hiện tại’ tạo mâu thuẫn thì nhẹ khi chữ ‘đã’ chi phối cả ‘vị lai’; danh từ ‘kammasamādānānaṁ’ không buộc mang thì quá khứ.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Sửa cả mn12:11.1 và mn12:11.2 thành ‘của các nghiệp được thọ nhận trong quá khứ, vị lai và hiện tại’.",
+      "before": "của các nghiệp đã thọ nhận trong quá khứ, vị lai và hiện tại",
+      "after": "của các nghiệp được thọ nhận trong quá khứ, vị lai và hiện tại"
+    },
+    {
+      "finding_id": "F08",
+      "seg_id": "mn12:21.4, mn12:21.6, mn12:28.3, mn12:28.5, mn12:31.3, mn12:31.5, mn12:34.3, mn12:34.5",
+      "source": "R1-BLIND",
+      "severity": "low",
+      "category": "style_grammar",
+      "issue": "‘bị đặt thẳng vào địa ngục như được mang đến đặt xuống.’ lệch sắc thái bị động ‘bị’ / ‘được’ trong cùng mệnh đề (lặp ở 8 đoạn).",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận sửa bất nhất bị động ‘được’ thành ‘bị’ ở cả 8 đoạn, nhưng tinh chỉnh bỏ danh từ chêm ‘vật’ (không có trong Pāli ‘yathābhataṁ nikkhitto’) thành ‘như thể bị mang đến đặt xuống.’ để sát nguyên bản hơn và đồng bộ sắc thái với iti20:2.2 (‘như thể bị mang đến’).",
+      "before": "như được mang đến đặt xuống.",
+      "after": "như thể bị mang đến đặt xuống."
+    },
+    {
+      "finding_id": "F09",
+      "seg_id": "mn12:21.5, mn12:28.4, mn12:31.4, mn12:34.4",
+      "source": "R1-BLIND",
+      "severity": "low",
+      "category": "style_naturalness",
+      "issue": "Cụm ‘sự thành tựu này’ cho ‘evaṁ sampadamidaṁ’ mang âm hưởng tích cực, lệch sắc thái khi ví sự tất yếu đọa địa ngục (lặp ở 4 đoạn).",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận đổi ‘sự thành tựu này’ thành ‘kết cục này’ để hợp ngữ cảnh trung tính/cảnh báo ở cả 4 đoạn, nhưng lược chữ ‘chắc chắn’ (không có trạng từ tương ứng trong Pāli) để giữ sát ‘evaṁ sampadamidaṁ ... vadāmi’.",
+      "before": "Ta nói sự thành tựu này cũng giống như vậy.",
+      "after": "Ta nói kết cục này cũng giống như vậy."
+    },
+    {
+      "finding_id": "F10",
+      "seg_id": "mn12:2.5, mn12:3.5, mn12:3.11, mn12:4.5, mn12:26.1",
+      "source": "R1-BLIND",
+      "severity": "low",
+      "category": "style_modern_viet",
+      "issue": "Từ ‘dẫn xuất’ (cho ‘niyyāti’) trong tiếng Việt hiện đại gợi nghĩa phái sinh (toán/hóa), chưa thuận tự nhiên (lặp ở 5 đoạn).",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Sửa đồng bộ cả 5 đoạn thành ‘dẫn đưa người thực hành’ (26.1: ‘không dẫn đưa người thực hành’), chuẩn âm hưởng kinh điển và đồng bộ với dn13:4.2 (‘dẫn đưa người thực hành’).",
+      "before": "dẫn xuất người thực hành (26.1: không dẫn xuất người thực hành)",
+      "after": "dẫn đưa người thực hành (26.1: không dẫn đưa người thực hành)"
+    },
+    {
+      "finding_id": "F11",
+      "seg_id": "mn12:6.2",
+      "source": "R1-BLIND",
+      "severity": "low",
+      "category": "word_order",
+      "issue": "‘độn thổ và trồi lên’ đảo ngược thứ tự động tác của hợp từ Pāli ‘ummujjanimujjaṁ’ (ummujja = trồi lên, nimujja = lặn xuống).",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Đổi thành ‘trồi lên và lặn xuống giữa đất liền như trong nước;’ để khớp đúng thứ tự Pāli và đồng bộ với bản Trung Bộ đã khóa (mn6:14.1: ‘trồi lên, lặn xuống’).",
+      "before": "độn thổ và trồi lên giữa đất liền như trong nước;",
+      "after": "trồi lên và lặn xuống giữa đất liền như trong nước;"
+    },
+    {
+      "finding_id": "F12",
+      "seg_id": "mn12:17.1",
+      "source": "R1-BLIND",
+      "severity": "low",
+      "category": "tense_and_register",
+      "issue": "Không đồng nhất dấu thì quá khứ giữa ‘đã sinh khởi’ (udapādiṁ) và ‘sinh khởi’ (upapanno); dùng ‘sinh khởi’ cho sự tái sinh của chúng sinh kém tự nhiên so với ‘sinh ra’.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Đồng nhất cả hai vế trong mn12:17.1 thành ‘Ta đã sinh ra ở nơi nọ.’ và ‘Ta đã sinh ra ở đây.’, hợp ngữ cảnh tái sinh và đồng bộ với mn4:27.2 (‘sinh ra’).",
+      "before": "Chết từ nơi kia, Ta đã sinh khởi ở nơi nọ. … Chết từ nơi nọ, Ta sinh khởi ở đây.’",
+      "after": "Chết từ nơi kia, Ta đã sinh ra ở nơi nọ. … Chết từ nơi nọ, Ta đã sinh ra ở đây.’"
+    },
+    {
+      "finding_id": "F13",
+      "seg_id": "mn12:2.2, mn12:3.8",
+      "source": "R1-BLIND",
+      "severity": "low",
+      "category": "minor_addition",
+      "issue": "Thêm chữ ‘thường’ trước ‘tuyên bố’ tại mn12:2.2 và mn12:3.8 dù Pāli ‘bhāsati’ không có trạng từ chỉ tần suất và mn12:3.2 dịch gọn ‘tuyên bố’.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn. Bỏ chữ ‘thường’ ở cả mn12:2.2 và mn12:3.8 để bám sát 1–1 nguyên bản Pāli và thống nhất với mn12:3.2.",
+      "before": "Ông ta thường tuyên bố giữa hội chúng tại Tỳ-xá-ly",
+      "after": "Ông ta tuyên bố giữa hội chúng tại Tỳ-xá-ly"
+    },
+    {
+      "finding_id": "F14",
+      "seg_id": "mn12:30.7",
+      "source": "R1-BLIND",
+      "severity": "low",
+      "category": "repetition_across_ellipsis",
+      "issue": "Lặp động từ ‘đi đến’ qua dấu lược giữa mn12:30.1 (‘đã từng đi đến nhiều trăm hội chúng Bà-la-môn … (như trên) …’) và mn12:30.7 (‘đi đến hội chúng Phạm thiên.’).",
+      "decision": "REJECTED",
+      "rationale": "Không sửa chánh văn. Trong nguyên bản Bilara, động từ ‘upasaṅkamitā’ xuất hiện tường minh ở cuối phân đoạn mn12:30.7 (‘brahmaparisaṁ upasaṅkamitā.’) chứ không bị lược, trong khi từ ‘anekasataṁ’ (‘nhiều trăm’) chỉ nằm ở mn12:30.1. Thay ‘đi đến’ bằng ‘nhiều trăm’ sẽ làm sai khớp khóa Bilara 1–1 giữa dòng Pāli và dòng Việt ở mn12:30.7.",
+      "before": "đi đến hội chúng Phạm thiên.",
+      "after": "đi đến hội chúng Phạm thiên."
+    },
+    {
+      "finding_id": "F15",
+      "seg_id": "mn12:37.3, mn12:37.8, mn12:37.11, mn12:38.3, mn12:38.8, mn12:38.11",
+      "source": "R1-BLIND",
+      "severity": "low",
+      "category": "style_repetition",
+      "issue": "Cặp ‘kịch liệt và khốc liệt’ (tibbā kaṭukā) lặp âm cuối ‘-iệt’ và gần nghĩa, chưa tách rõ sắc thái ‘tibbā’ với ‘kaṭukā’ (lặp ở 6 đoạn).",
+      "decision": "MODIFIED",
+      "rationale": "Chấp nhận tách sắc thái hai tính từ và khử lặp âm cuối ‘-iệt’ ở cả 6 đoạn; chọn ‘dữ dội và gay gắt.’ (thay vì ‘mãnh liệt và khốc liệt’ vẫn lặp ‘-iệt’ hoặc ‘buốt rát’ hơi thiên về cảm giác nhiệt) để bao quát chuẩn xác cả cảnh địa ngục/hố than hồng (mn12:37) lẫn bàng sinh/hố phân (mn12:38), khớp từ điển ‘tibbā’ (intense, severe) và ‘kaṭukā’ (sharp, bitter, severe).",
+      "before": "kịch liệt và khốc liệt.",
+      "after": "dữ dội và gay gắt."
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "mn12:0.1–1.2",
+      "note": "Bảo toàn tiêu đề chuẩn ‘Kinh Đại Sư Tử Hống (Mahāsīhanādasutta)’, câu mở ‘Tôi đã nghe như vầy:’ (chuyển ‘—’ của Pāli sang ‘:’ theo Hiến pháp v1.1.0-LOCKED), danh xưng khóa ‘Thế Tôn’ (bhagavā) và địa danh khóa ‘Tỳ-xá-ly’ (Vesālī)."
+    },
+    {
+      "seg_id": "mn12:2.1–4.5",
+      "note": "T2 chấp nhận F02 (‘do tự mình nghĩ ra’ cho ‘sayampaṭibhānaṁ’ ở 7 đoạn, phản ánh đúng giọng công kích của Sunakkhatta; liên hệ ‘tự mình ứng biện’ ở dn1:2.13.2), F10 (‘dẫn đưa người thực hành’ cho ‘niyyāti’ ở 5 đoạn, đồng bộ dn13:4.2) và F13 (bỏ ‘thường’ ở 2.2 và 3.8). Giữ vững phân biệt ‘takkara’ = ‘taṁ + kara’ (‘người thực hành’, không nhầm ‘suy luận’), ‘kodhano’ (‘hay phẫn nộ’) với ‘moghapuriso’ (‘kẻ vô dụng’). Phục hồi trọn vẹn 3.3–3.5 và 3.9–3.11."
+    },
+    {
+      "seg_id": "mn12:5.1–7.2",
+      "note": "T2 chấp nhận F01 tại mn12:5.2 (‘Đức Phật, Đức Thế Tôn.’ thay ‘bậc Phật, bậc Thế Tôn.’, tuân thủ strict_audit mục bhagava và ghi chú dịch ‘buddha’ = ‘Đức Phật’), đồng thời giữ dấu phẩy Mahāsaṅgīti gộp ‘anuttaro purisadammasārathi’. T2 chấp nhận F11 tại mn12:6.2 (‘trồi lên và lặn xuống’ khớp đúng thứ tự ‘ummujja-nimujja’ và đồng bộ mn6:14.1), bảo toàn ‘abhijjamāne’ (‘không rẽ ra’) và ‘kāyena vasaṁ vatteti’ (‘làm chủ bằng thân mình’)."
+    },
+    {
+      "seg_id": "mn12:8.1–8.18",
+      "note": "Phục hồi trọn vẹn cả 8 cặp (16 trạng thái tâm). T2 chấp nhận F04 đổi ‘tâm thâu rút’ thành ‘tâm co rút’ (‘saṅkhittaṁ’, đồng bộ dn2:91.9, dn2:92.10, dn10:2.28.9). T2 bác bỏ F05, giữ nguyên ‘tâm hữu thượng’ (sauttaraṁ) đối xứng với ‘tâm vô thượng’ (anuttaraṁ) khớp dn22:12.12, mn6:16.12, mn10:34.12. Xác nhận từ nguyên Mahāsaṅgīti và dict_lookup.json: ‘sauttaraṁ’ = hữu thượng (có pháp vượt trên, bậc thấp hơn), ‘anuttaraṁ’ = vô thượng (không có pháp vượt trên, tối thượng); ghi nhận bản EN Sujato ở mn12:8.13–8.14 bị đảo nghĩa hai từ này."
+    },
+    {
+      "seg_id": "mn12:9.1–20.1",
+      "note": "Kiểm chứng đủ 10 lực của Như Lai (dasa tathāgatabalāni), loại bỏ tên Hán-Việt chêm ngoài Pāli và lỗi gõ của bản Minh Châu. T2 điều chỉnh F06 khôi phục trọn vẹn 10/10 tiếng gọi ‘này Xá-lợi-phất’ thứ hai của ‘sāriputta’ (10.2–17.2, 19.2 đặt trước ‘đây cũng là’; 18.2 sau dấu chấm viết ‘Này Xá-lợi-phất, đây cũng là’). T2 chấp nhận F07 (‘các nghiệp được thọ nhận’ tại 11.1–11.2) và F12 (‘Ta đã sinh ra ở nơi nọ / ở đây’ tại 17.1, đồng bộ mn4:27.2). Giữ đủ 13 mốc đời + 3 mốc kiếp ở 17.1, phục hồi ‘evamāhāro’ và trọn vẹn 18.2."
+    },
+    {
+      "seg_id": "mn12:21.1–21.6, 28, 31, 34",
+      "note": "T2 điều chỉnh F08 tại 8 đoạn (‘như thể bị mang đến đặt xuống.’ — đồng nhất sắc thái ‘bị’, bỏ danh từ chêm ‘vật’, đồng bộ iti20:2.2) và điều chỉnh F09 tại 4 đoạn (‘Ta nói kết cục này cũng giống như vậy.’ — thay ‘sự thành tựu này’ nhưng không thêm trạng từ ‘chắc chắn’ ngoài Pāli). Bảo toàn chính xác ‘evaṁ jānantaṁ evaṁ passantaṁ’ (‘đang biết như vậy, đang thấy như vậy’, không nhầm công thức ‘jānatā passatā’)."
+    },
+    {
+      "seg_id": "mn12:22.1–27.1",
+      "note": "Phục hồi đầy đủ 4 vô sở úy (cattāri vesārajjāni) và 6 nhóm đối chất (‘một Sa-môn, Bà-la-môn, một vị trời, Ma vương, Phạm thiên hay bất cứ ai ở đời’). Phân biệt rõ ‘abhayappatto’ (‘không sợ hãi’) với ‘vesārajjappatto’ (‘vô sở úy’). T2 chấp nhận F10 tại mn12:26.1 (‘không dẫn đưa người thực hành’)."
+    },
+    {
+      "seg_id": "mn12:29.1–30.10",
+      "note": "Chuẩn hóa tên 8 hội chúng theo Hiến pháp v1.1.0-LOCKED (cõi Tứ Thiên Vương, cõi Đao Lợi, Ma vương, Phạm thiên). Bảo toàn chuẩn xác nghĩa ‘đã từng’ của hậu tố ‘-pubba’ cả 6 lần (29.7, 30.8) và ‘sārajjaṁ’ = ‘sự rụt rè’. T2 bác bỏ F14 tại mn12:30.7, giữ ‘đi đến hội chúng Phạm thiên.’ để bảo toàn 1–1 động từ ‘upasaṅkamitā’ hiện diện tường minh trong phân đoạn Bilara mn12:30.7."
+    },
+    {
+      "seg_id": "mn12:32.1–39.11",
+      "note": "Kiểm chứng đủ 4 loại sinh (5 nơi thấp sinh, 4 nhóm hóa sinh), 5 cõi sinh thú (+ Niết-bàn), và phân biệt rạch ròi 3 cấp độ cảm thọ (37: ‘ekantadukkhā’ hoàn toàn khổ đau; 38: ‘dukkhā’ khổ đau; 39: ‘dukkhabahulā’ phần nhiều là khổ đau). T2 chấp nhận F03 (‘khát khô’ cho ‘tasito’ ở 37.5, 38.5, 39.5, sửa lỗi ‘kiệt sức’) và điều chỉnh F15 (‘dữ dội và gay gắt.’ cho ‘tibbā kaṭukā’ ở 6 đoạn, khử lặp âm ‘-iệt’ và hợp cả cảnh than hồng lẫn hố phân). Phục hồi đầy đủ 38.9–38.11 và 39.9–39.11."
+    },
+    {
+      "seg_id": "mn12:0.1–39.11 (punctuation & gate)",
+      "note": "Xác nhận nối mạch ngoặc kép xuyên lô: mn12:4.1 mở lời Thế Tôn bằng ‘“’ nối sang mn12_b02 và đóng tại mn12:63.3, do đó tỉ lệ “/” = 4/3 trong mn12_b01 KHỚP TUYỆT ĐỐI nguyên bản Pāli. Cặp ngoặc đơn ‘/’ = 27/27 cân bằng (21 cặp theo Pāli + 6 cặp bao lời nghĩ trực tiếp ở mn12:37.2, 37.10, 38.2, 38.10, 39.2, 39.10 ứng với ‘iti’); () = 3/3; dấu nháy thẳng = 0; gạch ngang dài VI/Pāli = 16/17 (riêng mn12:1.1 dùng ‘:’). Gate 1 có 0 cảnh báo mềm; không có lỗi Hiến pháp."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "mn12:5.2",
+      "minh_chau": "Phật, Thế Tôn (MC) / bậc Phật, bậc Thế Tôn.’ (T1)",
+      "new_vi": "Đức Phật, Đức Thế Tôn.’",
+      "reason": "T2 chấp nhận F01 (M): tuân thủ strict_audit mục bhagava và ghi chú ‘buddha’ = ‘Đức Phật’ trong Hiến pháp v1.1.0-LOCKED."
+    },
+    {
+      "seg_id": "mn12:2.4, 3.4, 3.10, 21.3, 28.2, 31.2, 34.2",
+      "minh_chau": "pháp ấy tự mình tạo ra (MC) / do tự mình khởi hiện (T1)",
+      "new_vi": "do tự mình nghĩ ra",
+      "reason": "T2 chấp nhận F02 (M): khử tối nghĩa/sắc thái huyền bí, sát ý công kích của Sunakkhatta (sayampaṭibhānaṁ)."
+    },
+    {
+      "seg_id": "mn12:37.5, 38.5, 39.5",
+      "minh_chau": "khô cổ, đắng họng (MC) / mệt mỏi, kiệt sức và khát nước (T1)",
+      "new_vi": "mệt mỏi, khát khô và khát nước",
+      "reason": "T2 chấp nhận F03 (M): sửa lỗi từ vựng ‘tasito’ (khát khô, không phải ‘kiệt sức’), đồng bộ snp5.1:5.1."
+    },
+    {
+      "seg_id": "mn12:8.9",
+      "minh_chau": "tâm chuyên chú (MC) / tâm thâu rút (T1)",
+      "new_vi": "tâm co rút",
+      "reason": "T2 chấp nhận F04 (L): tránh liên tưởng ‘thâu nhiếp’, đồng bộ dn2:91.9, dn2:92.10, dn10:2.28.9."
+    },
+    {
+      "seg_id": "mn12:10.2–19.2 (10 đoạn)",
+      "minh_chau": "(lược đoạn) / lược bỏ ‘sāriputta’ lần 2 (T1)",
+      "new_vi": ", này Xá-lợi-phất, đây cũng là một lực của Như Lai (18.2: . Này Xá-lợi-phất, đây cũng là một lực của Như Lai)",
+      "reason": "T2 điều chỉnh F06 (L): khôi phục đủ 10/10 tiếng gọi ‘sāriputta’ thứ hai bám sát 1–1 Pāli, đặt trước ‘đây cũng là’ để không chẻ đôi vị ngữ."
+    },
+    {
+      "seg_id": "mn12:11.1, 11.2",
+      "minh_chau": "của các nghiệp đã thọ nhận trong quá khứ, vị lai và hiện tại (T1)",
+      "new_vi": "của các nghiệp được thọ nhận trong quá khứ, vị lai và hiện tại",
+      "reason": "T2 chấp nhận F07 (L): bỏ dấu thì quá khứ ‘đã’ mâu thuẫn nhẹ với ‘vị lai’."
+    },
+    {
+      "seg_id": "mn12:21.4, 21.6, 28.3, 28.5, 31.3, 31.5, 34.3, 34.5",
+      "minh_chau": "như một gánh nặng bị quăng bỏ một bên (MC) / như được mang đến đặt xuống. (T1)",
+      "new_vi": "như thể bị mang đến đặt xuống.",
+      "reason": "T2 điều chỉnh F08 (L): đồng nhất sắc thái bị động ‘bị’ (không chêm ‘vật’), đồng bộ iti20:2.2."
+    },
+    {
+      "seg_id": "mn12:21.5, 28.4, 31.4, 34.4",
+      "minh_chau": "Ta nói sự thành tựu này cũng giống như vậy. (T1)",
+      "new_vi": "Ta nói kết cục này cũng giống như vậy.",
+      "reason": "T2 điều chỉnh F09 (L): bỏ âm hưởng tích cực của ‘sự thành tựu’, không chêm trạng từ ‘chắc chắn’."
+    },
+    {
+      "seg_id": "mn12:2.5, 3.5, 3.11, 4.5, 26.1",
+      "minh_chau": "dẫn xuất người thực hành (T1)",
+      "new_vi": "dẫn đưa người thực hành (26.1: không dẫn đưa người thực hành)",
+      "reason": "T2 chấp nhận F10 (L): thay từ toán/hóa ‘dẫn xuất’, đồng bộ dn13:4.2."
+    },
+    {
+      "seg_id": "mn12:6.2",
+      "minh_chau": "độn thổ và trồi lên giữa đất liền như trong nước; (T1)",
+      "new_vi": "trồi lên và lặn xuống giữa đất liền như trong nước;",
+      "reason": "T2 chấp nhận F11 (L): đúng thứ tự từ ghép ‘ummujja-nimujja’ và đồng bộ mn6:14.1."
+    },
+    {
+      "seg_id": "mn12:17.1",
+      "minh_chau": "được sanh ra chỗ nọ ... được sanh ra ở đây (MC) / đã sinh khởi ở nơi nọ ... sinh khởi ở đây (T1)",
+      "new_vi": "đã sinh ra ở nơi nọ ... đã sinh ra ở đây",
+      "reason": "T2 chấp nhận F12 (L): đồng nhất thì quá khứ hai vế và sắc thái tái sinh, đồng bộ mn4:27.2."
+    },
+    {
+      "seg_id": "mn12:2.2, 3.8",
+      "minh_chau": "Ông ta thường tuyên bố (T1)",
+      "new_vi": "Ông ta tuyên bố",
+      "reason": "T2 chấp nhận F13 (L): bỏ trạng từ thêm ngoài Pāli, đồng bộ mn12:3.2."
+    },
+    {
+      "seg_id": "mn12:37.3, 37.8, 37.11, 38.3, 38.8, 38.11",
+      "minh_chau": "kịch liệt và khốc liệt. (T1)",
+      "new_vi": "dữ dội và gay gắt.",
+      "reason": "T2 điều chỉnh F15 (L): tách rõ sắc thái ‘tibbā’/‘kaṭukā’, khử lặp âm ‘-iệt’, hợp cả cảnh than hồng và hố phân."
+    }
+  ]
+}

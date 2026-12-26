@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ud 8.9 — Kinh Dabba Thứ Nhất (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Ud 8.9 · Kinh Dabba Thứ Nhất</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_UD.html">Mục lục</a> · <a class="nav-link" href="ud8.8_Song_Ngu_Pali_Viet.html">&larr; Ud 8.8</a> · <a class="nav-link" href="ud8.10_Song_Ngu_Pali_Viet.html">Ud 8.10 &rarr;</a></div>
+    <h1 class="doc-title">Ud 8.9 — Kinh Dabba Thứ Nhất</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Paṭhamadabbasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Phật Tự Thuyết (Udāna) — Phẩm 8: Phẩm Pāṭaligāmiya (Pāṭaligāmiyavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 18 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-ud8.9:0.1"><div class="vi-line"><span class="seg-id">ud8.9:0.1</span> Cảm Hứng Ngữ 8.9</div><div class="pali-line">Udāna 8.9</div></div><div class="seg seg-h1" id="seg-ud8.9:0.2"><div class="vi-line"><span class="seg-id">ud8.9:0.2</span> Kinh Dabba Thứ Nhất</div><div class="pali-line">Paṭhamadabbasutta</div></div><div class="seg seg-para" id="seg-ud8.9:1.1"><div class="vi-line"><span class="seg-id">ud8.9:1.1</span> Tôi đã nghe như vầy:</div><div class="pali-line">Evaṁ me sutaṁ—</div></div><div class="seg seg-para" id="seg-ud8.9:1.2"><div class="vi-line"><span class="seg-id">ud8.9:1.2</span> Một thời, Thế Tôn trú tại thành Vương Xá, trong Trúc Lâm, tại chỗ nuôi dưỡng loài sóc.</div><div class="pali-line">ekaṁ samayaṁ bhagavā rājagahe viharati veḷuvane kalandakanivāpe.</div></div><div class="seg seg-para" id="seg-ud8.9:1.3"><div class="vi-line"><span class="seg-id">ud8.9:1.3</span> Rồi Tôn giả Dabba Mallaputta đi đến chỗ Thế Tôn; sau khi đến, Tôn giả đảnh lễ Thế Tôn rồi ngồi xuống một bên.</div><div class="pali-line">Atha kho āyasmā dabbo mallaputto yena bhagavā tenupasaṅkami; upasaṅkamitvā bhagavantaṁ abhivādetvā ekamantaṁ nisīdi.</div></div><div class="seg seg-para" id="seg-ud8.9:1.4"><div class="vi-line"><span class="seg-id">ud8.9:1.4</span> Ngồi xuống một bên, Tôn giả Dabba Mallaputta bạch Thế Tôn:</div><div class="pali-line">Ekamantaṁ nisinno kho āyasmā dabbo mallaputto bhagavantaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-ud8.9:1.5"><div class="vi-line"><span class="seg-id">ud8.9:1.5</span> “Bạch Thiện Thệ, nay đã đến thời con nhập Niết-bàn.”</div><div class="pali-line">“parinibbānakālo me dāni, sugatā”ti.</div></div><div class="seg seg-para" id="seg-ud8.9:1.6"><div class="vi-line"><span class="seg-id">ud8.9:1.6</span> “Này Dabba, nay thầy hãy làm điều gì thầy nghĩ là hợp thời.”</div><div class="pali-line">“Yassadāni tvaṁ, dabba, kālaṁ maññasī”ti.</div></div><div class="seg seg-para" id="seg-ud8.9:2.1"><div class="vi-line"><span class="seg-id">ud8.9:2.1</span> Rồi Tôn giả Dabba Mallaputta từ chỗ ngồi đứng dậy, đảnh lễ Thế Tôn, đi nhiễu quanh Ngài theo chiều hữu, bay lên hư không, ngồi kiết-già giữa bầu trời không trung, nhập định hỏa giới, xuất khỏi định ấy rồi nhập Niết-bàn.</div><div class="pali-line">Atha kho āyasmā dabbo mallaputto uṭṭhāyāsanā bhagavantaṁ abhivādetvā padakkhiṇaṁ katvā vehāsaṁ abbhuggantvā ākāse antalikkhe pallaṅkena nisīditvā tejodhātuṁ samāpajjitvā vuṭṭhahitvā parinibbāyi.</div></div><div class="seg seg-para" id="seg-ud8.9:3.1"><div class="vi-line"><span class="seg-id">ud8.9:3.1</span> Khi Tôn giả Dabba Mallaputta bay lên hư không, ngồi kiết-già giữa bầu trời không trung, nhập định hỏa giới, xuất khỏi định ấy rồi nhập Niết-bàn, thân thể Tôn giả bốc cháy và bị thiêu rụi mà chẳng thấy còn lại tro, cũng chẳng thấy muội than.</div><div class="pali-line">Atha kho āyasmato dabbassa mallaputtassa vehāsaṁ abbhuggantvā ākāse antalikkhe pallaṅkena nisīditvā tejodhātuṁ samāpajjitvā vuṭṭhahitvā parinibbutassa sarīrassa jhāyamānassa ḍayhamānassa neva chārikā paññāyittha na masi.</div><div class="phil-note"><strong>Ngữ văn học (ud8.9:3.1):</strong> jhāyamānassa ḍayhamānassa: cặp phân từ hiện tại đồng nghĩa tăng cường, trong đó &#x27;ḍayhamāna&#x27; ở thể bị động của √dah (&#x27;đang bị thiêu đốt/thiêu rụi&#x27;); thứ tự Pāli đặt &#x27;chārikā&#x27; (tro) trước &#x27;masi&#x27; (muội than).</div><div class="diff-note"><strong>Đối chiếu (ud8.9:3.1):</strong> Đối chiếu HT. Thích Minh Châu: thân của Tôn giả được cháy sạch, đốt sạch, không còn có than hay có tro có thể thấy được. — Sửa lỗi chính tả tên riêng &#x27;Dabha Mallputta&#x27; thành &#x27;Dabba Mallaputta&#x27;, giữ đúng thể bị động của &#x27;ḍayhamānassa&#x27; (&#x27;bị thiêu rụi&#x27;) và khôi phục đúng thứ tự Pāli &#x27;chārikā&#x27; (tro) trước, &#x27;masi&#x27; (muội than) sau.</div></div><div class="seg seg-para" id="seg-ud8.9:3.2"><div class="vi-line"><span class="seg-id">ud8.9:3.2</span> Cũng như khi bơ lỏng hay dầu bốc cháy và bị thiêu rụi thì chẳng thấy còn lại tro, cũng chẳng thấy muội than;</div><div class="pali-line">Seyyathāpi nāma sappissa vā telassa vā jhāyamānassa ḍayhamānassa neva chārikā paññāyati na masi;</div></div><div class="seg seg-para" id="seg-ud8.9:3.3"><div class="vi-line"><span class="seg-id">ud8.9:3.3</span> cũng vậy, khi Tôn giả Dabba Mallaputta bay lên hư không, ngồi kiết-già giữa bầu trời không trung, nhập định hỏa giới, xuất khỏi định ấy rồi nhập Niết-bàn, thân thể Tôn giả bốc cháy và bị thiêu rụi mà chẳng thấy còn lại tro, cũng chẳng thấy muội than.</div><div class="pali-line">evamevaṁ āyasmato dabbassa mallaputtassa vehāsaṁ abbhuggantvā ākāse antalikkhe pallaṅkena nisīditvā tejodhātuṁ samāpajjitvā vuṭṭhahitvā parinibbutassa sarīrassa jhāyamānassa ḍayhamānassa neva chārikā paññāyittha na masīti.</div></div><div class="seg seg-para" id="seg-ud8.9:4.1"><div class="vi-line"><span class="seg-id">ud8.9:4.1</span> Rồi sau khi hiểu rõ ý nghĩa ấy, vào lúc bấy giờ Thế Tôn thốt lên lời cảm hứng này:</div><div class="pali-line">Atha kho bhagavā etamatthaṁ viditvā tāyaṁ velāyaṁ imaṁ udānaṁ udānesi:</div></div><div class="seg seg-verse" id="seg-ud8.9:5.1"><div class="vi-line"><span class="seg-id">ud8.9:5.1</span> “Thân đã hoại, tưởng đã diệt,</div><div class="pali-line">“Abhedi kāyo nirodhi saññā,</div></div><div class="seg seg-verse" id="seg-ud8.9:5.2"><div class="vi-line"><span class="seg-id">ud8.9:5.2</span> Mọi cảm thọ đều nguội lạnh;</div><div class="pali-line">Vedanā sītibhaviṁsu sabbā;</div></div><div class="seg seg-verse" id="seg-ud8.9:5.3"><div class="vi-line"><span class="seg-id">ud8.9:5.3</span> Các hành đều đã lắng yên,</div><div class="pali-line">Vūpasamiṁsu saṅkhārā,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-ud8.9:5.4"><div class="vi-line"><span class="seg-id">ud8.9:5.4</span> Thức đi đến chỗ lặn tắt.”</div><div class="pali-line">Viññāṇaṁ atthamāgamā”ti.</div><div class="phil-note"><strong>Ngữ văn học (ud8.9:5.4):</strong> Viññāṇaṁ atthamāgamā: thành ngữ cổ &#x27;atthaṁ + agamā&#x27; (tương đương Skt. astaṁ gam = đi về hướng tây, mặt trời lặn), mang nghĩa &#x27;lặn tắt, chấm dứt, tịch diệt&#x27; — tuyệt đối không nhầm với danh từ đồng âm &#x27;attha&#x27; nghĩa là &#x27;lợi ích / mục đích&#x27;. Toàn bài kệ Ud 8.9:5.1–5.4 tóm tắt trọn vẹn sự tịch diệt của Ngũ uẩn khi bậc A-la-hán nhập Vô dư Niết-bàn.</div><div class="diff-note"><strong>Đối chiếu (ud8.9:5.4):</strong> Đối chiếu HT. Thích Minh Châu: Thức đạt được mục đích. — Sửa lỗi từ nguyên trọng yếu: thành ngữ &#x27;atthamāgamā&#x27; (&#x27;atthaṁ + agamā&#x27;, tương đương Skt. &#x27;astaṁ gam&#x27;) mang nghĩa &#x27;lặn tắt, chấm dứt, tịch diệt&#x27; (như mặt trời lặn), không phải &#x27;attha&#x27; nghĩa là &#x27;mục đích&#x27;.</div></div><div class="seg seg-para" id="seg-ud8.9:5.5"><div class="vi-line"><span class="seg-id">ud8.9:5.5</span> Bài kinh thứ chín.</div><div class="pali-line">Navamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_UD.html">Mục lục</a> · <a class="nav-link" href="ud8.8_Song_Ngu_Pali_Viet.html">&larr; Ud 8.8</a> · <a class="nav-link" href="ud8.10_Song_Ngu_Pali_Viet.html">Ud 8.10 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>8.9. Kinh Phật Tự Thuyết 8.9 (Ud 92)</h2><p>- **Mã kinh:** `UD 8.9` (*Paṭhamadabbasutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Phật Tự Thuyết (Udāna)<br>- **Phẩm / Chương:** Chương 8: Phẩm Pāṭaligāmiya (Pāṭaligāmiyavagga)<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [UD 8.9 — *Paṭhamadabbasutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/03_Kinh_Phat_Tu_Thuyet_ud/ud8.9_Pathamadabbasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/ud8.9](https://suttacentral.net/ud8.9)</p><p>---</p><p>Như vầy tôi nghe:</p><p>Một thời Thế Tôn trú ở Vương Xá, tại Trúc Lâm, chỗ nuôi dưỡng các con sóc. Rồi Tôn giả *Dabha Mallputta*đi đến Thế Tôn, sau khi đến, đảnh lễ Thế Tôn rồi ngồi xuống một bên. Ngồi xuống một bên, Tôn giả *Dabha Mallaputta*bạch Thế Tôn:</p><p>- Nay đã đến thời, con nhập Niết Bàn, bạch Thiện Thệ.</p><p>- Này *Dabba*, Thầy hãy làm những gì Thầy nghĩ là hợp thời!.</p><p>Rồi Tôn giả *Dabha Mallaputta* từ chỗ ngồi đứng dậy, đảnh lễ Thế Tôn, thân phía hữu hướng về Ngài, bay lên hư không, ngồi kiết-già giữa hư không, nhập định hỏa giới, xuất khỏi định và nhập Niết-bàn. Khi Tôn giả *Dabha Mallaputta*bay lên hư không, ngồi kiết-già giữa hư không, nhập định hỏa giới, xuất khỏi định và nhập Niết Bàn, thân của Tôn giả được cháy sạch, đốt sạch, không còn có than hay có tro có thể thấy được. Ví như bơ hay dầu được cháy, được đốt, không còn có than hay có tro có thể thấy được. Cũng vậy, khi Tôn giả *Dabha Mallaputta*bay lên hư không, ngồi kiết già giữa hư không, nhập định hỏa giới, xuất khỏi định và nhập Niết-bàn, thân của Tôn giả được cháy sạch, đốt sạch, không còn có than hay có tro có thể thấy được.</p><p>Rồi Thế Tôn sau khi hiểu biết ý nghĩa này, ngay trong lúc ấy, nói lên lời cảm hứng:</p><p>&gt; *9. Thân bị hoại, tưởng diệt,*<br>&gt; *Mọi thọ được nguội lạnh,*<br>&gt; *Các hành được lắng dịu,*<br>&gt; *Thức đạt được mục đích.*</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb13-ptt3.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb13-ptt3.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

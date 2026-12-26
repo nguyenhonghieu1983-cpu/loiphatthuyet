@@ -1,0 +1,294 @@
+{
+  "batch_id": "an11_b02",
+  "role": "T2_ADJUDICATOR_CLEAN_CONTEXT",
+  "uids": [
+    "an11.6",
+    "an11.7",
+    "an11.8",
+    "an11.9",
+    "an11.10"
+  ],
+  "sutta_range": "an11.6..an11.10",
+  "label": "AN 11.6–11.10 Kết trọn Phẩm 1 (Nissayavagga) 2/2 (175 đoạn)",
+  "segment_count": 175,
+  "glossary_version": "1.1.0-LOCKED",
+  "header_lock_verification": {
+    "an11.6:0.1": "Tăng Chi Bộ 11",
+    "an11.6:0.2": "1. Phẩm Sở Y",
+    "an11.6:0.3": "Kinh Tai Họa",
+    "an11.7:0.1": "Tăng Chi Bộ 11",
+    "an11.7:0.2": "1. Phẩm Sở Y",
+    "an11.7:0.3": "Kinh Tưởng",
+    "an11.8:0.1": "Tăng Chi Bộ 11",
+    "an11.8:0.2": "1. Phẩm Sở Y",
+    "an11.8:0.3": "Kinh Tác Ý",
+    "an11.9:0.1": "Tăng Chi Bộ 11",
+    "an11.9:0.2": "1. Phẩm Sở Y",
+    "an11.9:0.3": "Kinh Tôn Giả Saddha",
+    "an11.10:0.1": "Tăng Chi Bộ 11",
+    "an11.10:0.2": "1. Phẩm Sở Y",
+    "an11.10:0.3": "Kinh Vườn Nuôi Công",
+    "title_0_3_changed": false,
+    "pure_vietnamese_no_parens": true
+  },
+  "t1_sha256": "c0032bdf3def2c4e96e6eb53bac71d9cfcd4035d2d15167e902a77db78675259",
+  "final_sha256": "7f0c4c72260e38adb40a947a6b8932323d4b6d9d273da1d871ab9c9f3aa6bc37",
+  "gate1_note": "Gate 1 PASS (hard_errors=0, warnings=0, t1_sha256=c0032bdf3def2c4e96e6eb53bac71d9cfcd4035d2d15167e902a77db78675259); không có cảnh báo cần giải tỏa.",
+  "gate1_warning_resolutions": [],
+  "r1_total_findings": 12,
+  "r1_severity_counts": {
+    "H": 0,
+    "M": 1,
+    "L": 4,
+    "I": 7
+  },
+  "decision_counts": {
+    "ACCEPTED": 11,
+    "MODIFIED": 1,
+    "REJECTED": 0
+  },
+  "changed_segments_count": 7,
+  "edits_count": 7,
+  "edited_segments_count": 7,
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "seg_id": "an11.9:1.1",
+      "severity": "M",
+      "category": "proper_noun_ms_fidelity",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận khôi phục đúng nguyên văn Pāli Mahāsaṅgīti 'nātike' (phụ âm răng 'n', nguyên dạng Nātika) thay cho dị bản phụ âm ngạc 'Ñātika' ngoài MS. Ràng buộc chặn nhầm \\bNātika\\b trong audit_gate.py (dòng 3077) đã được phiên điều phối gỡ bỏ nên có thể bảo toàn trung thành chính tả MS; dị bản Nātika/Ñātika được ghi nhận đầy đủ trong philological_notes và diff_notes_updates.",
+      "applied_change": "an11.9:1.1: 'tại Ñātika,' -> 'tại Nātika,'."
+    },
+    {
+      "id": "R1-02",
+      "seg_id": "an11.10:9.2",
+      "severity": "L",
+      "category": "terminology_collision",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận đổi 'Sở Y' (dịch cho upanisā trong uddāna) sang 'Cận Y' để tách rạch ròi với 'Sở Y' (dịch cho nissaya trong Nissayavagga tại an11.6..10:0.2 và an11.10:8.6), đồng thời đồng bộ 100% với tiêu đề ba bài kinh an11.3..an11.5 trong lô an11_b01 ('Kinh Cận Y Thứ Nhất / Thứ Hai / Thứ Ba').",
+      "applied_change": "an11.10:9.2: 'Sở Y, và bài kinh Tai Họa;' -> 'Cận Y, và bài kinh Tai Họa;'."
+    },
+    {
+      "id": "R1-03",
+      "seg_id": "an11.6:1.1, an11.6:2.13, an11.6:3.1, an11.6:4.13",
+      "severity": "L",
+      "category": "syntax_nuance",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hiệu chỉnh cú pháp cụm 'akkosako paribhāsako ariyūpavādo sabrahmacārīnaṁ': trong Pāli, sở hữu cách số nhiều 'sabrahmacārīnaṁ' gắn trực tiếp làm đối tượng cho các động tính từ 'akkosako paribhāsako' (mắng nhiếc, chỉ trích), còn 'ariyūpavādo' là hợp từ khép kín (phỉ báng các bậc Thánh). Cách dịch cũ ép 'sabrahmacārīnaṁ' thành đồng vị ngữ giải thích cho 'ariyā' làm thiếu tân ngữ trực tiếp của hai động từ trước và thu hẹp nghĩa 'ariyūpavādo'.",
+      "applied_change": "4 đoạn an11.6 (1.1, 2.13, 3.1, 4.13): 'hay mắng nhiếc, chỉ trích, phỉ báng các bậc Thánh là những vị đồng Phạm hạnh' -> 'hay mắng nhiếc, chỉ trích các vị đồng Phạm hạnh, phỉ báng các bậc Thánh'."
+    },
+    {
+      "id": "R1-04",
+      "seg_id": "an11.6:1.1, an11.6:2.13, an11.6:3.1, an11.6:4.13",
+      "severity": "L",
+      "category": "lexicon_register",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận thay 'cơ hội' (sắc thái tích cực/thuận lợi trong tiếng Việt hiện đại) bằng 'khả năng' (trung tính, chuẩn xác cho 'avakāso / anavakāso' khi gắn với mười một tai họa byasana), bảo toàn trọn vẹn cấu trúc khẳng định ở 1.1, 2.13 và phủ định kép ở 3.1, 4.13.",
+      "applied_change": "an11.6:1.1, 2.13: 'có cơ hội để vị ấy rơi vào' -> 'có khả năng để vị ấy rơi vào'; an11.6:3.1, 4.13: 'không có cơ hội nào để vị ấy không rơi vào' -> 'không có khả năng nào để vị ấy không rơi vào'."
+    },
+    {
+      "id": "R1-05",
+      "seg_id": "an11.9:3.8",
+      "severity": "L",
+      "category": "syntax_nuance",
+      "decision": "MODIFIED",
+      "rationale": "Chấp thuận chẩn đoán của R1 rằng phó từ 'vẫn' ở câu tích cực tạo cảm giác việc vào rừng, đến gốc cây hay vào ngôi nhà trống là chướng ngại. Tuy nhiên, thay vì giữ liên từ nhượng bộ 'dù ... cũng', chuyển trọn cặp sang 'khi ... đều' để khử hoàn toàn sắc thái nhượng bộ không có trong Pāli (-pi ... -pi ... -pi ở câu tích cực biểu đạt nghĩa bao quát mọi trú xứ độc cư), đồng thời giữ nguyên cấu trúc song hành 'trú với tâm không bị...' với an11.9:3.9–3.12.",
+      "applied_change": "an11.9:3.8: 'dù đi vào rừng, đến gốc cây, hay vào ngôi nhà trống, vẫn trú với tâm không bị' -> 'khi đi vào rừng, đến gốc cây, hay vào ngôi nhà trống, đều trú với tâm không bị'."
+    },
+    {
+      "id": "R1-06",
+      "seg_id": "an11.9:7.1",
+      "severity": "I",
+      "category": "philology_verified",
+      "decision": "ACCEPTED",
+      "rationale": "Xác nhận 'vibhūtā' dịch là 'đã tan biến' (theo nghĩa ngữ cảnh và chú giải vigatā/niruddhā, tương ứng trực tiếp với 'neva ... nissāya jhāyati' và kinh song song an11.7), tránh đúng cạm bẫy đồng âm 'clear; distinct' trong dict_lookup.json và lỗi 'được sáng tỏ' ở bản HTMC; kiểm đếm đủ 11/11 đề mục chính xác.",
+      "applied_change": "Giữ nguyên an11.9:7.1."
+    },
+    {
+      "id": "R1-07",
+      "seg_id": "an11.10:9.3",
+      "severity": "I",
+      "category": "uddana_ms_fidelity",
+      "decision": "ACCEPTED",
+      "rationale": "Xác nhận bản dịch trung thành nguyên văn bài kệ tóm tắt (uddāna) của Mahāsaṅgīti ('Dve saññā' -> 'Hai kinh Tưởng'), dù kệ liệt kê tổng 11 tên trong khi Phẩm 1 có 10 bài kinh (kết bằng 'Dasamaṁ.'). Ghi chú rõ độ lệch văn bản học này trong philological_notes và diff_notes_updates.",
+      "applied_change": "Giữ nguyên an11.10:9.3."
+    },
+    {
+      "id": "R1-08",
+      "seg_id": "an11.9:0.3",
+      "severity": "I",
+      "category": "title_style",
+      "decision": "ACCEPTED",
+      "rationale": "Xác nhận tiêu đề 'Kinh Tôn Giả Saddha' giữ chuẩn nhân danh MS 'Saddha' (không đổi sang dị bản 'Sandha'), không có ngoặc đơn ở :0.3, và khớp đúng quy ước khóa tiêu đề của dự án (riêng uddāna an11.10:9.4 dùng dạng gọn 'kinh Saddha' theo nhịp kệ).",
+      "applied_change": "Giữ nguyên an11.9:0.3."
+    },
+    {
+      "id": "R1-09",
+      "seg_id": "an11.10:7.1",
+      "severity": "I",
+      "category": "minor_amplification",
+      "decision": "ACCEPTED",
+      "rationale": "Xác nhận việc bổ sung danh hiệu 'Phạm thiên' trước 'Sanaṅkumāra' (tiếp nối trực tiếp an11.10:5.5 'Brahmunā ... sanaṅkumārena') giúp câu văn mạch lạc, trang nghiêm mà không thêm ý ngoại lai hay sai lệch nghĩa gốc.",
+      "applied_change": "Giữ nguyên an11.10:7.1."
+    },
+    {
+      "id": "R1-10",
+      "seg_id": "an11.6:0.1",
+      "severity": "I",
+      "category": "heading_convention",
+      "decision": "ACCEPTED",
+      "rationale": "Xác nhận dòng :0.1 của cả 5 bài kinh (an11.6..an11.10) khóa thống nhất là 'Tăng Chi Bộ 11' đúng quy ước tiêu đề bộ chung của toàn dự án (nhất quán với an11_b01 và an10_b45).",
+      "applied_change": "Giữ nguyên :0.1 = 'Tăng Chi Bộ 11' trên cả 5 kinh."
+    },
+    {
+      "id": "R1-11",
+      "seg_id": "an11.6:2.8",
+      "severity": "I",
+      "category": "minor_amplification",
+      "decision": "ACCEPTED",
+      "rationale": "Xác nhận cụm 'hoàn tục trở lại đời thấp kém' (lặp lại ở an11.6:4.8) truyền đạt trọn vẹn cả thuật ngữ Phật học quen thuộc 'hoàn tục' lẫn nghĩa đen 'hīnāyāvattati' (hīnāya = đời thấp kém/thế tục, āvattati = quay trở lại).",
+      "applied_change": "Giữ nguyên an11.6:2.8 và an11.6:4.8."
+    },
+    {
+      "id": "R1-12",
+      "seg_id": "an11.9:3.15",
+      "severity": "I",
+      "category": "proper_noun_consistency",
+      "decision": "ACCEPTED",
+      "rationale": "Xác nhận bộ ba 'saindā devā sabrahmakā sapajāpatikā' (lặp lại ở an11.9:5.4 và 7.5) được dịch chuẩn xác: 'Đế-thích' và 'Phạm thiên' theo proper_noun_canonical_map, còn thần danh 'Pajāpati' giữ chính tả Pāli đầy đủ dấu phụ theo quy tắc (2) của v1.1.0-LOCKED (tránh hoàn toàn nghĩa phụ 'wife' trong dict_lookup.json).",
+      "applied_change": "Giữ nguyên an11.9:3.15, 5.4, 7.5."
+    }
+  ],
+  "edits_applied": [
+    {
+      "seg_id": "an11.6:1.1",
+      "finding_ids": [
+        "R1-03",
+        "R1-04"
+      ],
+      "before": "“Này các Tỷ-kheo, vị Tỷ-kheo nào hay mắng nhiếc, chỉ trích, phỉ báng các bậc Thánh là những vị đồng Phạm hạnh, thì có trường hợp, có cơ hội để vị ấy rơi vào một trong mười một tai họa.",
+      "after": "“Này các Tỷ-kheo, vị Tỷ-kheo nào hay mắng nhiếc, chỉ trích các vị đồng Phạm hạnh, phỉ báng các bậc Thánh, thì có trường hợp, có khả năng để vị ấy rơi vào một trong mười một tai họa.",
+      "reason": "Tách rõ tân ngữ 'sabrahmacārīnaṁ' gắn với 'akkosako paribhāsako' và hợp từ 'ariyūpavādo'; đổi 'cơ hội' (sắc thái tích cực) thành 'khả năng' (trung tính cho 'avakāso' đi kèm tai họa)."
+    },
+    {
+      "seg_id": "an11.6:2.13",
+      "finding_ids": [
+        "R1-03",
+        "R1-04"
+      ],
+      "before": "này các Tỷ-kheo, vị Tỷ-kheo nào hay mắng nhiếc, chỉ trích, phỉ báng các bậc Thánh là những vị đồng Phạm hạnh, thì có trường hợp, có cơ hội để vị ấy rơi vào một trong mười một tai họa này.",
+      "after": "này các Tỷ-kheo, vị Tỷ-kheo nào hay mắng nhiếc, chỉ trích các vị đồng Phạm hạnh, phỉ báng các bậc Thánh, thì có trường hợp, có khả năng để vị ấy rơi vào một trong mười một tai họa này.",
+      "reason": "Đồng bộ chỉnh sửa R1-03 và R1-04 với an11.6:1.1."
+    },
+    {
+      "seg_id": "an11.6:3.1",
+      "finding_ids": [
+        "R1-03",
+        "R1-04"
+      ],
+      "before": "Này các Tỷ-kheo, vị Tỷ-kheo nào hay mắng nhiếc, chỉ trích, phỉ báng các bậc Thánh là những vị đồng Phạm hạnh, thì không có trường hợp, không có cơ hội nào để vị ấy không rơi vào một trong mười một tai họa.",
+      "after": "Này các Tỷ-kheo, vị Tỷ-kheo nào hay mắng nhiếc, chỉ trích các vị đồng Phạm hạnh, phỉ báng các bậc Thánh, thì không có trường hợp, không có khả năng nào để vị ấy không rơi vào một trong mười một tai họa.",
+      "reason": "Đồng bộ chỉnh sửa R1-03 và R1-04 với vế phủ định kép 'aṭṭhānametaṁ anavakāso ... na nigaccheyya'."
+    },
+    {
+      "seg_id": "an11.6:4.13",
+      "finding_ids": [
+        "R1-03",
+        "R1-04"
+      ],
+      "before": "này các Tỷ-kheo, vị Tỷ-kheo nào hay mắng nhiếc, chỉ trích, phỉ báng các bậc Thánh là những vị đồng Phạm hạnh, thì không có trường hợp, không có cơ hội nào để vị ấy không rơi vào một trong mười một tai họa này.”",
+      "after": "này các Tỷ-kheo, vị Tỷ-kheo nào hay mắng nhiếc, chỉ trích các vị đồng Phạm hạnh, phỉ báng các bậc Thánh, thì không có trường hợp, không có khả năng nào để vị ấy không rơi vào một trong mười một tai họa này.”",
+      "reason": "Đồng bộ chỉnh sửa R1-03 và R1-04 với an11.6:3.1."
+    },
+    {
+      "seg_id": "an11.9:1.1",
+      "finding_ids": [
+        "R1-01"
+      ],
+      "before": "Một thời, Thế Tôn trú tại Ñātika, trong ngôi nhà gạch.",
+      "after": "Một thời, Thế Tôn trú tại Nātika, trong ngôi nhà gạch.",
+      "reason": "Khôi phục chính tả địa danh đúng nguyên bản Pāli Mahāsaṅgīti ('nātike', phụ âm răng 'n') sau khi gỡ bỏ ràng buộc chặn nhầm \\bNātika\\b trong audit_gate.py."
+    },
+    {
+      "seg_id": "an11.9:3.8",
+      "finding_ids": [
+        "R1-05"
+      ],
+      "before": "Cũng vậy, này Saddha, bậc thuần chủng hiền thiện giữa loài người, dù đi vào rừng, đến gốc cây, hay vào ngôi nhà trống, vẫn trú với tâm không bị dục tham ám ảnh, không bị dục tham chi phối, và như thật rõ biết sự xuất ly khỏi dục tham đã khởi lên,",
+      "after": "Cũng vậy, này Saddha, bậc thuần chủng hiền thiện giữa loài người, khi đi vào rừng, đến gốc cây, hay vào ngôi nhà trống, đều trú với tâm không bị dục tham ám ảnh, không bị dục tham chi phối, và như thật rõ biết sự xuất ly khỏi dục tham đã khởi lên,",
+      "reason": "Thay 'dù ... vẫn' bằng 'khi ... đều' để khử hoàn toàn sắc thái nhượng bộ không hợp ngữ cảnh tích cực, đồng thời giữ cấu trúc song hành 'trú với tâm không bị...' với các đoạn 3.9–3.12."
+    },
+    {
+      "seg_id": "an11.10:9.2",
+      "finding_ids": [
+        "R1-02"
+      ],
+      "before": "Sở Y, và bài kinh Tai Họa;",
+      "after": "Cận Y, và bài kinh Tai Họa;",
+      "reason": "Tách bạch 'upanisā' ('Cận Y') khỏi 'nissaya' ('Sở Y' trong Nissayavagga) và đồng bộ 100% với tiêu đề an11.3..an11.5 ở lô an11_b01."
+    }
+  ],
+  "philological_notes": [
+    "Khóa cấu trúc Bilara 1–1 & tiêu đề (an11.6..an11.10; R1-10): Đủ 175/175 khóa đúng thứ tự pali_root.json (27+22+17+58+41+10 mục kệ/colophon); :0.1 = 'Tăng Chi Bộ 11' (5/5), :0.2 = '1. Phẩm Sở Y' (5/5), cả 5 tiêu đề :0.3 thuần Việt/tên Pāli MS, 0 ngoặc đơn.",
+    "Khôi phục địa danh MS Nātika & dị bản Ñātika (an11.9:1.1; R1-01): Nguyên bản Mahāsaṅgīti ghi 'nātike' (phụ âm răng 'n', nguyên dạng Nātika), khác với dị bản phụ âm ngạc 'Ñātika' trong một số ấn bản khác và bản dịch EN Sujato; sau khi gỡ ràng buộc chặn nhầm \\bNātika\\b ở audit_gate.py dòng 3077, T2 khôi phục 'Nātika'. Cụm 'giñjakāvasathe' dịch sát 'trong ngôi nhà gạch' (không phải chỉ 'có lợp ngói' như bản số hóa HTMC).",
+    "Bảo toàn nhân danh MS Saddha & bộ ba thần danh (an11.9:0.3, 1.2, 3.15, 5.4, 7.5; R1-08, R1-12): Toàn bộ nguyên bản Bilara MS ghi phụ âm đôi '-ddh-' (Saddha), khác dị bản '-ndh-' (Sandha) ở HTMC và EN Sujato; bản giao giữ 100% 'Saddha' (0 'Sandha' trong chánh kinh). Trong 'saindā devā sabrahmakā sapajāpatikā', giữ đúng thần danh 'Pajāpati' đủ dấu phụ theo quy tắc (2) v1.1.0-LOCKED, tránh bẫy nghĩa phụ 'wife' trong dict_lookup.json.",
+    "Tách rạch ròi saññā (an11.7) và manasikāra (an11.8) (Hiến pháp v1.1.0-LOCKED): Kinh an11.7 khóa chặt 'saññā' = 'tưởng' cùng cấu trúc định sở + hợp từ (pathaviyaṁ pathavisaññī -> 'trong đất không có tưởng về đất', 0 lẫn 'tùy niệm'/'ức niệm'/'tác ý'). Kinh an11.8 khóa chặt 'manasikāra / manasi karoti' = 'tác ý' cùng cấu trúc đối cách đơn (pathaviṁ manasi kareyya -> 'không tác ý đến đất', hiệu đính lỗi EN Sujato chép nhầm 'earth in earth', 0 lẫn 'tùy niệm'/'ức niệm').",
+    "Hiệu đính lỗi đồng âm nghiêm trọng vibhūtā (an11.9:7.1; R1-06): Trong ngữ cảnh 'neva ... nissāya jhāyati', 'vibhūtā hoti' mang nghĩa chú giải 'vigatā / niruddhā' = 'đã tan biến', hoàn toàn khác nghĩa đồng âm 'clear; distinct' trong dict_lookup.json và lỗi dịch 'được sáng tỏ' ở HTMC; đủ 11/11 đề mục và sửa lỗi HTMC chép nhầm 'trong Thức vô biên xứ' thành 'trong Vô sở hữu xứ', đồng thời bỏ triền cái 'si' thêm dư ở HTMC TTC 4.",
+    "Bảo toàn cả 2 vế khẳng định/phủ định kép & cú pháp an11.6 (an11.6:1.1–4.13; R1-03, R1-04): Khác HTMC (lược toàn bộ vế 1) và EN Sujato (dịch nhầm chủ thể vế 2 thành 'does not abuse'), bản giao bảo toàn đầy đủ MS: vế 1 'ṭhānametaṁ avakāso' (khẳng định) và vế 2 'aṭṭhānametaṁ anavakāso ... na nigaccheyya' (phủ định kép). T2 tách rõ 'sabrahmacārīnaṁ' gắn với 'akkosako paribhāsako' khỏi 'ariyūpavādo' và đổi 'cơ hội' sang 'khả năng' trung tính.",
+    "Từ vựng học an11.6:2.4, 2.5, 2.8 & tương phản an11.9:2.9 vs 3.8 (R1-05, R1-11): Giữ 'các chánh pháp của vị ấy không được thanh tịnh tỏ rõ' cho 'saddhammassa na vodāyanti', 'tăng thượng mạn' cho 'adhimāniko' (sửa 'tự kiêu' HTMC), 'từ bỏ học giới mà hoàn tục trở lại đời thấp kém' cho 'sikkhaṁ paccakkhāya hīnāyāvattati' (sửa 'từ bỏ Phạm hạnh' HTMC). Ở an11.9:3.8, đổi 'dù ... vẫn' thành 'khi ... đều' để tránh sắc thái nhượng bộ đối với câu tích cực, giữ đúng 'dù ... vẫn' ở câu bất kham 2.9.",
+    "Chi tiết kệ Sanaṅkumāra (an11.10:5.5–8.4; R1-09): Dịch đúng số ít 'bài kệ' (gāthā bhāsitā), chính tả 'Sanaṅkumāra' (giữ danh hiệu 'Phạm thiên' ở 7.1 theo ngữ cảnh 5.5), không thêm câu dư 'khéo hát/vụng hát' như HTMC, và giữ đủ 'chư Thiên và loài người' (devamānuse) ở cả hai khổ kệ 6.4 và 8.4.",
+    "Đối chiếu kệ tóm tắt uddāna cuối Phẩm 1 (an11.10:9.0–9.4; R1-02, R1-07): Đổi 'upanisā' tại 9.2 từ 'Sở Y' sang 'Cận Y' để tách rạch ròi với 'nissaya' ('Sở Y' ở Nissayavagga) và đồng bộ tiêu đề an11.3..11.5 (an11_b01); giữ 'cetanā' = 'Chủ Ý' (9.1) tách khỏi 'manasikāro' = 'Tác Ý' (9.3) (ghi nhận riêng tiêu đề an11.2:0.3 ở lô trước dùng 'Kinh Không Cần Tác Ý'); dịch trung thành 'Dve saññā' = 'Hai kinh Tưởng' (9.3) theo nguyên văn MS và ghi nhận độ lệch 11 mục trong uddāna so với 10 bài kinh ('Dasamaṁ.').",
+    "Hậu kiểm vệ sinh văn bản & dấu câu (toàn lô 175 đoạn): Đủ 175/175 khóa khớp thứ tự pali_root.json, chuẩn Unicode NFC 100%, 20/20 cặp ngoặc kép cong “” (diff=0), 14/14 cặp ngoặc đơn cong ‘’ (diff=0), 0 ngoặc thẳng, 0 ngoặc đơn () ở :0.3, 0 …pe… thô, 0 sanh/nhứt/Tỳ-kheo/Tì-kheo/Tỷ kheo/A la hán/Niết bàn/Ð/HTML/khoảng trắng kép/từ nối AI/utm_source."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an11.9:1.1",
+      "category": "dị bản địa danh (MS Nātika vs Ñātika) & kiến trúc",
+      "pali_ms": "nātike viharati giñjakāvasathe",
+      "htmc_or_en": "HTMC: 'Nàtika, tại ngôi nhà có lợp ngói'; EN Sujato / một số ấn bản: 'Ñātika' (phụ âm ngạc ñ).",
+      "decision": "Cập nhật từ T2 (R1-01): khôi phục chính tả đúng nguyên bản Pāli Mahāsaṅgīti là 'Nātika' (phụ âm răng 'n') sau khi gỡ bỏ ràng buộc chặn nhầm \\bNātika\\b ở audit_gate.py; giữ 'trong ngôi nhà gạch' (giñjakāvasatha).",
+      "rationale": "Trung thành 100% nguyên bản Mahāsaṅgīti ('nātike') đồng thời bảo lưu đầy đủ thông tin dị bản Nātika/Ñātika để tra cứu học thuật."
+    },
+    {
+      "seg_id": "an11.9:0.3",
+      "category": "dị bản nhân danh (MS Saddha vs Sandha)",
+      "pali_ms": "Saddhasutta / āyasmā saddho / saddha",
+      "htmc_or_en": "HTMC & EN Sujato: 'Sandha' (phụ âm -ndh-).",
+      "decision": "Giữ vững 'Saddha' xuyên suốt 100% an11.9 theo nguyên bản Mahāsaṅgīti; không có chữ 'Sandha' trong chánh kinh.",
+      "rationale": "Bảo toàn trung thực nhân danh nguyên bản Bilara MS (-ddh-) và chỉ ghi chú dị bản Sandha ở tầng chú thích."
+    },
+    {
+      "seg_id": "an11.6:1.1, 2.13, 3.1, 4.13",
+      "category": "cú pháp & sắc thái từ vựng (R1-03, R1-04)",
+      "pali_ms": "akkosako paribhāsako ariyūpavādo sabrahmacārīnaṁ, [a]ṭhānametaṁ [an]avakāso",
+      "htmc_or_en": "HTMC lược hẳn vế 1 (1.1–2.13); EN Sujato dịch nhầm vế 2 thành 'does not abuse... will not fall into'.",
+      "decision": "Cập nhật từ T2 (R1-03, R1-04): sửa thành 'hay mắng nhiếc, chỉ trích các vị đồng Phạm hạnh, phỉ báng các bậc Thánh' và đổi 'cơ hội' -> 'khả năng' (khẳng định ở 1.1, 2.13; phủ định kép ở 3.1, 4.13).",
+      "rationale": "Tách đúng tân ngữ 'sabrahmacārīnaṁ' khỏi 'ariyūpavādo' và khử sắc thái tích cực của từ 'cơ hội' khi nói về mười một tai họa."
+    },
+    {
+      "seg_id": "an11.9:3.8",
+      "category": "sắc thái cú pháp đối ứng (R1-05)",
+      "pali_ms": "bhadro purisājānīyo araññagatopi rukkhamūlagatopi suññāgāragatopi na kāmarāgapariyuṭṭhitena cetasā viharati",
+      "htmc_or_en": "T1 chép theo cấu trúc nhượng bộ của 2.9 ('dù ... vẫn').",
+      "decision": "Cập nhật từ T2 (R1-05): đổi 'dù ... vẫn' thành 'khi ... đều' để khử hoàn toàn sắc thái nhượng bộ không hợp câu tích cực.",
+      "rationale": "Giữ cấu trúc song hành 'trú với tâm không bị...' với an11.9:3.9–3.12 và tránh ngụ ý các trú xứ độc cư là chướng ngại."
+    },
+    {
+      "seg_id": "an11.10:9.2",
+      "category": "tách thuật ngữ uddāna (R1-02)",
+      "pali_ms": "upanisā byasanena ca;",
+      "htmc_or_en": "T1 dịch 'upanisā' là 'Sở Y', trùng với 'Nissayavagga' = 'Phẩm Sở Y'.",
+      "decision": "Cập nhật từ T2 (R1-02): đổi 'Sở Y' -> 'Cận Y' ('Cận Y, và bài kinh Tai Họa;').",
+      "rationale": "Tránh đụng độ hai thuật ngữ nissaya vs upanisā trong cùng bài kinh và đồng bộ hoàn toàn với an11.3..an11.5 (an11_b01)."
+    },
+    {
+      "seg_id": "an11.10:9.3",
+      "category": "độ lệch cấu trúc uddāna MS (R1-07)",
+      "pali_ms": "Dve saññā manasikāro,",
+      "htmc_or_en": "HTMC không kèm uddāna; kệ tóm tắt MS nêu 11 tên dù Phẩm 1 đánh số 'Dasamaṁ' (10 kinh).",
+      "decision": "Giữ nguyên dịch sát 'Hai kinh Tưởng, kinh Tác Ý,' theo nguyên văn Mahāsaṅgīti và lưu ghi nhận dị lệch số lượng.",
+      "rationale": "Tôn trọng trung thực nguyên bản Bilara MS ở cả cấu trúc kệ kết thúc phẩm."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snp 5.11 — Câu Hỏi Của Thanh Niên Kappa (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Snp 5.11 · Câu Hỏi Của Thanh Niên Kappa</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SNP.html">Mục lục</a> · <a class="nav-link" href="snp5.10_Song_Ngu_Pali_Viet.html">&larr; Snp 5.10</a> · <a class="nav-link" href="snp5.12_Song_Ngu_Pali_Viet.html">Snp 5.12 &rarr;</a></div>
+    <h1 class="doc-title">Snp 5.11 — Câu Hỏi Của Thanh Niên Kappa</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Kappamāṇavapucchā</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Tập (Sutta Nipāta) — Phẩm 5: Phẩm Đường Đến Bờ Kia (Pārāyanavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 23 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-snp5.11:0.1"><div class="vi-line"><span class="seg-id">snp5.11:0.1</span> Kinh Tập 5.11</div><div class="pali-line">Sutta Nipāta 5.11</div></div><div class="seg seg-h1" id="seg-snp5.11:0.2"><div class="vi-line"><span class="seg-id">snp5.11:0.2</span> Câu Hỏi Của Thanh Niên Kappa</div><div class="pali-line">Kappamāṇavapucchā</div></div><div class="seg seg-verse" id="seg-snp5.11:1.1"><div class="vi-line"><span class="seg-id">snp5.11:1.1</span> “Cho những ai đang đứng giữa dòng nước,</div><div class="pali-line">“Majjhe sarasmiṁ tiṭṭhataṁ,</div></div><div class="seg seg-para" id="seg-snp5.11:1.2"><div class="vi-line"><span class="seg-id">snp5.11:1.2</span> (Tôn giả Kappa thưa:)</div><div class="pali-line">(iccāyasmā kappo)</div></div><div class="seg seg-verse" id="seg-snp5.11:1.3"><div class="vi-line"><span class="seg-id">snp5.11:1.3</span> Khi cơn bộc lưu kinh hoàng dâng tràn;</div><div class="pali-line">Oghe jāte mahabbhaye;</div></div><div class="seg seg-verse" id="seg-snp5.11:1.4"><div class="vi-line"><span class="seg-id">snp5.11:1.4</span> Cho những người bị già và chết vây khốn,</div><div class="pali-line">Jarāmaccuparetānaṁ,</div></div><div class="seg seg-verse" id="seg-snp5.11:1.5"><div class="vi-line"><span class="seg-id">snp5.11:1.5</span> Xin bậc Tôn quý chỉ cho một hòn đảo nương tựa;</div><div class="pali-line">Dīpaṁ pabrūhi mārisa;</div><div class="phil-note"><strong>Ngữ văn học (snp5.11:1.5):</strong> ‘Dīpaṁ pabrūhi mārisa’: Trong ngữ cảnh ‘majjhe sarasmiṁ tiṭṭhataṁ’ (đứng giữa dòng nước) và ‘oghe jāte mahabbhaye’ (cơn bộc lưu kinh hoàng dâng tràn), ‘dīpa’ (Skt. ‘dvīpa’) mang nghĩa rõ ràng là ‘hòn đảo nương tựa’ (chốn an toàn không bị lũ cuốn), phân biệt với từ đồng âm ‘dīpa’ (Skt. ‘dīpa’ = ngọn đèn). Khổ 3 định nghĩa hòn đảo ấy chính là Niết-bàn: ‘akiñcanaṁ anādānaṁ’ (không sở hữu gì, không chấp thủ gì).</div></div><div class="seg seg-verse" id="seg-snp5.11:1.6"><div class="vi-line"><span class="seg-id">snp5.11:1.6</span> Cúi xin Ngài thuyết giảng cho con hòn đảo ấy,</div><div class="pali-line">Tvañca me dīpamakkhāhi,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp5.11:1.7"><div class="vi-line"><span class="seg-id">snp5.11:1.7</span> Sao cho cảnh khổ này không còn tái diễn nữa.”</div><div class="pali-line">Yathāyidaṁ nāparaṁ siyā”.</div></div><div class="seg seg-verse" id="seg-snp5.11:2.1"><div class="vi-line"><span class="seg-id">snp5.11:2.1</span> “Cho những ai đang đứng giữa dòng nước,</div><div class="pali-line">“Majjhe sarasmiṁ tiṭṭhataṁ,</div></div><div class="seg seg-para" id="seg-snp5.11:2.2"><div class="vi-line"><span class="seg-id">snp5.11:2.2</span> (Thế Tôn đáp: này Kappa)</div><div class="pali-line">(kappāti bhagavā)</div></div><div class="seg seg-verse" id="seg-snp5.11:2.3"><div class="vi-line"><span class="seg-id">snp5.11:2.3</span> Khi cơn bộc lưu kinh hoàng dâng tràn;</div><div class="pali-line">Oghe jāte mahabbhaye;</div></div><div class="seg seg-verse" id="seg-snp5.11:2.4"><div class="vi-line"><span class="seg-id">snp5.11:2.4</span> Cho những người bị già và chết vây khốn,</div><div class="pali-line">Jarāmaccuparetānaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp5.11:2.5"><div class="vi-line"><span class="seg-id">snp5.11:2.5</span> Này Kappa, Ta chỉ cho ngươi một hòn đảo nương tựa.</div><div class="pali-line">Dīpaṁ pabrūmi kappa te.</div></div><div class="seg seg-verse" id="seg-snp5.11:3.1"><div class="vi-line"><span class="seg-id">snp5.11:3.1</span> Không sở hữu gì, không chấp thủ gì,</div><div class="pali-line">Akiñcanaṁ anādānaṁ,</div></div><div class="seg seg-verse" id="seg-snp5.11:3.2"><div class="vi-line"><span class="seg-id">snp5.11:3.2</span> Đó là hòn đảo vô song, không còn gì hơn nữa;</div><div class="pali-line">etaṁ dīpaṁ anāparaṁ;</div></div><div class="seg seg-verse" id="seg-snp5.11:3.3"><div class="vi-line"><span class="seg-id">snp5.11:3.3</span> Ta gọi hòn đảo ấy là Niết-bàn,</div><div class="pali-line">Nibbānaṁ iti naṁ brūmi,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp5.11:3.4"><div class="vi-line"><span class="seg-id">snp5.11:3.4</span> Là sự đoạn tận hoàn toàn già và chết.</div><div class="pali-line">jarāmaccuparikkhayaṁ.</div></div><div class="seg seg-verse" id="seg-snp5.11:4.1"><div class="vi-line"><span class="seg-id">snp5.11:4.1</span> Những ai liễu tri điều ấy, giữ trọn chánh niệm,</div><div class="pali-line">Etadaññāya ye satā,</div></div><div class="seg seg-verse" id="seg-snp5.11:4.2"><div class="vi-line"><span class="seg-id">snp5.11:4.2</span> Được tịch tịnh hoàn toàn ngay trong hiện tại;</div><div class="pali-line">Diṭṭhadhammābhinibbutā;</div></div><div class="seg seg-verse" id="seg-snp5.11:4.3"><div class="vi-line"><span class="seg-id">snp5.11:4.3</span> Họ không rơi vào quyền lực của Ma vương,</div><div class="pali-line">Na te māravasānugā,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp5.11:4.4"><div class="vi-line"><span class="seg-id">snp5.11:4.4</span> Họ chẳng phải là kẻ tùy tùng của Ma vương.”</div><div class="pali-line">Na te mārassa paddhagū”ti.</div></div><div class="seg seg-para" id="seg-snp5.11:4.5"><div class="vi-line"><span class="seg-id">snp5.11:4.5</span> Câu hỏi của thanh niên Kappa là bài thứ mười.</div><div class="pali-line">Kappamāṇavapucchā dasamā.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SNP.html">Mục lục</a> · <a class="nav-link" href="snp5.10_Song_Ngu_Pali_Viet.html">&larr; Snp 5.10</a> · <a class="nav-link" href="snp5.12_Song_Ngu_Pali_Viet.html">Snp 5.12 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>5.11. Câu hỏi của thanh niên Kappa</h2><p>- **Mã kinh:** `SNP 5.11` (*Kappamāṇavapucchā*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Tập (Suttanipāta)<br>- **Phẩm / Chương:** Chương 5: Phẩm Con Đường Đến Bờ Bên Kia (Pārāyanavagga)<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SNP 5.11 — *Kappamāṇavapucchā*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/05_Kinh_Tap_snp/snp5.11_Kappamanavapuccha.md)<br>- **Nguồn gốc:** [https://suttacentral.net/snp5.11](https://suttacentral.net/snp5.11)</p><p>---</p><p>Kappa:</p><p>&gt; 1092. Tôn giả Káp-pa nói:<br>&gt; Những ai đứng giữa nước,<br>&gt; Trong dòng nước mạnh chảy,<br>&gt; Giữa sợ hãi lớn lao,<br>&gt; Thưa Ngài hãy nói lên,<br>&gt; Hòn đảo cho những kẻ,<br>&gt; Bị già chết chinh phục,<br>&gt; Ngài nói con hòn đảo,<br>&gt; Ðể không có khổ khác,<br>&gt; Giống như đau khổ này.</p><p>Thế Tôn:</p><p>&gt; 1093. Thế Tôn nói Kap-pa,<br>&gt; Những ai đứng giữa nước,<br>&gt; Trong dòng nước mạnh chảy,<br>&gt; Giữa sợ hãi lớn lao,<br>&gt; Ta nói Ông hòn đảo,<br>&gt; Cho những ai đang bị,<br>&gt; Già và chết chinh phục.<br>&gt;<br>&gt; 1094. Hòn đảo vô song này,<br>&gt; Không sở hữu, chấp trước,<br>&gt; Ta nói Ông Niết-bàn,<br>&gt; Già chết được đoạn diệt,<br>&gt;<br>&gt; 1095. Biết vậy, giữ chánh niệm,<br>&gt; Hiện tại đạt mát lạnh,<br>&gt; Không rơi vào ma lực,<br>&gt; Không tùy tùng theo ma.</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb15-kt5.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb15-kt5.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

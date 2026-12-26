@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snp 2.11 — Kinh Rāhula (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Snp 2.11 · Kinh Rāhula</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SNP.html">Mục lục</a> · <a class="nav-link" href="snp2.10_Song_Ngu_Pali_Viet.html">&larr; Snp 2.10</a> · <a class="nav-link" href="snp2.12_Song_Ngu_Pali_Viet.html">Snp 2.12 &rarr;</a></div>
+    <h1 class="doc-title">Snp 2.11 — Kinh Rāhula</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Rāhulasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Tập (Sutta Nipāta) — Phẩm 2: Phẩm Nhỏ (Cūḷavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 36 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-snp2.11:0.1"><div class="vi-line"><span class="seg-id">snp2.11:0.1</span> Kinh Tập 2.11</div><div class="pali-line">Sutta Nipāta 2.11</div></div><div class="seg seg-h1" id="seg-snp2.11:0.2"><div class="vi-line"><span class="seg-id">snp2.11:0.2</span> Kinh Rāhula</div><div class="pali-line">Rāhulasutta</div></div><div class="seg seg-verse" id="seg-snp2.11:1.1"><div class="vi-line"><span class="seg-id">snp2.11:1.1</span> “Vì thường xuyên chung sống,</div><div class="pali-line">“Kacci abhiṇhasaṁvāsā,</div></div><div class="seg seg-verse" id="seg-snp2.11:1.2"><div class="vi-line"><span class="seg-id">snp2.11:1.2</span> Chắc con không khinh miệt bậc hiền trí?</div><div class="pali-line">nāvajānāsi paṇḍitaṁ;</div></div><div class="seg seg-verse" id="seg-snp2.11:1.3"><div class="vi-line"><span class="seg-id">snp2.11:1.3</span> Bậc cầm đuốc soi đường cho loài người,</div><div class="pali-line">Ukkādhāro manussānaṁ,</div><div class="phil-note"><strong>Ngữ văn học (snp2.11:1.3):</strong> Danh hiệu ukkādhāro manussānaṁ (&#x27;bậc cầm đuốc soi đường cho loài người&#x27;) theo Chú giải Pj II 341 chỉ Tôn giả Sāriputta, vị thầy tế độ mà Tôn giả Rāhula thường xuyên chung sống (abhiṇhasaṁvāsa).</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp2.11:1.4"><div class="vi-line"><span class="seg-id">snp2.11:1.4</span> Chắc vẫn được con cung kính tôn trọng?”</div><div class="pali-line">kacci apacito tayā”.</div></div><div class="seg seg-verse" id="seg-snp2.11:2.1"><div class="vi-line"><span class="seg-id">snp2.11:2.1</span> “Không đâu, dù thường xuyên chung sống,</div><div class="pali-line">“Nāhaṁ abhiṇhasaṁvāsā,</div></div><div class="seg seg-verse" id="seg-snp2.11:2.2"><div class="vi-line"><span class="seg-id">snp2.11:2.2</span> Con không hề khinh miệt bậc hiền trí;</div><div class="pali-line">avajānāmi paṇḍitaṁ;</div></div><div class="seg seg-verse" id="seg-snp2.11:2.3"><div class="vi-line"><span class="seg-id">snp2.11:2.3</span> Bậc cầm đuốc soi đường cho loài người,</div><div class="pali-line">Ukkādhāro manussānaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp2.11:2.4"><div class="vi-line"><span class="seg-id">snp2.11:2.4</span> Vẫn luôn được con cung kính tôn trọng.”</div><div class="pali-line">niccaṁ apacito mayā”.</div></div><div class="seg seg-verse" id="seg-snp2.11:3.1"><div class="vi-line"><span class="seg-id">snp2.11:3.1</span> “Sau khi từ bỏ năm dục trưởng dưỡng,</div><div class="pali-line">“Pañca kāmaguṇe hitvā,</div></div><div class="seg seg-verse" id="seg-snp2.11:3.2"><div class="vi-line"><span class="seg-id">snp2.11:3.2</span> Vốn khả ái và đẹp lòng;</div><div class="pali-line">piyarūpe manorame;</div></div><div class="seg seg-verse" id="seg-snp2.11:3.3"><div class="vi-line"><span class="seg-id">snp2.11:3.3</span> Với lòng tin đã xuất gia lìa nhà,</div><div class="pali-line">Saddhāya gharā nikkhamma,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp2.11:3.4"><div class="vi-line"><span class="seg-id">snp2.11:3.4</span> Hãy trở thành người chấm dứt khổ đau.</div><div class="pali-line">dukkhassantakaro bhava.</div></div><div class="seg seg-verse" id="seg-snp2.11:4.1"><div class="vi-line"><span class="seg-id">snp2.11:4.1</span> Hãy thân cận những bạn lành,</div><div class="pali-line">Mitte bhajassu kalyāṇe,</div></div><div class="seg seg-verse" id="seg-snp2.11:4.2"><div class="vi-line"><span class="seg-id">snp2.11:4.2</span> Chọn trú xứ nằm ngồi xa vắng;</div><div class="pali-line">pantañca sayanāsanaṁ;</div></div><div class="seg seg-verse" id="seg-snp2.11:4.3"><div class="vi-line"><span class="seg-id">snp2.11:4.3</span> Nơi viễn ly, ít tiếng ồn ào,</div><div class="pali-line">Vivittaṁ appanigghosaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp2.11:4.4"><div class="vi-line"><span class="seg-id">snp2.11:4.4</span> Và hãy biết tiết độ trong ăn uống.</div><div class="pali-line">mattaññū hohi bhojane.</div></div><div class="seg seg-verse" id="seg-snp2.11:5.1"><div class="vi-line"><span class="seg-id">snp2.11:5.1</span> Đối với y phục và đồ khất thực,</div><div class="pali-line">Cīvare piṇḍapāte ca,</div></div><div class="seg seg-verse" id="seg-snp2.11:5.2"><div class="vi-line"><span class="seg-id">snp2.11:5.2</span> Vật dụng cùng chỗ nằm ngồi;</div><div class="pali-line">paccaye sayanāsane;</div></div><div class="seg seg-verse" id="seg-snp2.11:5.3"><div class="vi-line"><span class="seg-id">snp2.11:5.3</span> Chớ khởi lòng tham ái nơi những thứ ấy,</div><div class="pali-line">Etesu taṇhaṁ mākāsi,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp2.11:5.4"><div class="vi-line"><span class="seg-id">snp2.11:5.4</span> Chớ trở lại thế gian này nữa.</div><div class="pali-line">mā lokaṁ punarāgami.</div></div><div class="seg seg-verse" id="seg-snp2.11:6.1"><div class="vi-line"><span class="seg-id">snp2.11:6.1</span> Hãy chế ngự trong Giới bổn,</div><div class="pali-line">Saṁvuto pātimokkhasmiṁ,</div></div><div class="seg seg-verse" id="seg-snp2.11:6.2"><div class="vi-line"><span class="seg-id">snp2.11:6.2</span> Và phòng hộ năm căn;</div><div class="pali-line">indriyesu ca pañcasu;</div></div><div class="seg seg-verse" id="seg-snp2.11:6.3"><div class="vi-line"><span class="seg-id">snp2.11:6.3</span> Hãy thường an trú niệm thân,</div><div class="pali-line">Sati kāyagatā tyatthu,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp2.11:6.4"><div class="vi-line"><span class="seg-id">snp2.11:6.4</span> Hãy sống với nhiều tâm nhàm chán.</div><div class="pali-line">nibbidābahulo bhava.</div></div><div class="seg seg-verse" id="seg-snp2.11:7.1"><div class="vi-line"><span class="seg-id">snp2.11:7.1</span> Hãy tránh xa những tướng,</div><div class="pali-line">Nimittaṁ parivajjehi,</div></div><div class="seg seg-verse" id="seg-snp2.11:7.2"><div class="vi-line"><span class="seg-id">snp2.11:7.2</span> Khả ái, gắn liền với tham dục;</div><div class="pali-line">subhaṁ rāgūpasañhitaṁ;</div></div><div class="seg seg-verse" id="seg-snp2.11:7.3"><div class="vi-line"><span class="seg-id">snp2.11:7.3</span> Hãy tu tập tâm quán bất tịnh,</div><div class="pali-line">Asubhāya cittaṁ bhāvehi,</div><div class="diff-note"><strong>Đối chiếu (snp2.11:7.3):</strong> Đối chiếu HT. Thích Minh Châu: Tu tập tâm bất tịnh, — Tránh hiểu lầm sang &#x27;cái tâm ô uế&#x27;; nguyên văn &#x27;asubhāya cittaṁ bhāvehi&#x27; là tu tập tâm trên đề mục quán bất tịnh.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp2.11:7.4"><div class="vi-line"><span class="seg-id">snp2.11:7.4</span> Nhất tâm và khéo định tĩnh.</div><div class="pali-line">ekaggaṁ susamāhitaṁ.</div></div><div class="seg seg-verse" id="seg-snp2.11:8.1"><div class="vi-line"><span class="seg-id">snp2.11:8.1</span> Và hãy tu tập pháp vô tướng,</div><div class="pali-line">Animittañca bhāvehi,</div></div><div class="seg seg-verse" id="seg-snp2.11:8.2"><div class="vi-line"><span class="seg-id">snp2.11:8.2</span> Hãy nhổ bỏ kiêu mạn tùy miên;</div><div class="pali-line">Mānānusayamujjaha;</div></div><div class="seg seg-verse" id="seg-snp2.11:8.3"><div class="vi-line"><span class="seg-id">snp2.11:8.3</span> Nhờ thấu suốt và đoạn trừ kiêu mạn,</div><div class="pali-line">Tato mānābhisamayā,</div><div class="phil-note"><strong>Ngữ văn học (snp2.11:8.3):</strong> mānābhisamayā (māna + abhisamaya) trong ngữ cảnh Sutta Nipāta mang nghĩa thấu suốt bản chất kiêu mạn để đoạn trừ triệt để nó (Pj II 343: mānassa pahānābhisamayā).</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp2.11:8.4"><div class="vi-line"><span class="seg-id">snp2.11:8.4</span> Con sẽ sống đời an tịnh.”</div><div class="pali-line">Upasanto carissatī”ti.</div></div><div class="seg seg-para" id="seg-snp2.11:9.1"><div class="vi-line"><span class="seg-id">snp2.11:9.1</span> Như vậy, Thế Tôn thường xuyên giáo giới Tôn giả Rāhula bằng những bài kệ này.</div><div class="pali-line">Itthaṁ sudaṁ bhagavā āyasmantaṁ rāhulaṁ imāhi gāthāhi abhiṇhaṁ ovadatīti.</div></div><div class="seg seg-para" id="seg-snp2.11:9.2"><div class="vi-line"><span class="seg-id">snp2.11:9.2</span> Kinh Rāhula thứ mười một.</div><div class="pali-line">Rāhulasuttaṁ ekādasamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SNP.html">Mục lục</a> · <a class="nav-link" href="snp2.10_Song_Ngu_Pali_Viet.html">&larr; Snp 2.10</a> · <a class="nav-link" href="snp2.12_Song_Ngu_Pali_Viet.html">Snp 2.12 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>2.11. Kinh Ràhula</h2><p>- **Mã kinh:** `SNP 2.11` (*Rāhulasutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Tập (Suttanipāta)<br>- **Phẩm / Chương:** Chương 2: Tiểu Phẩm (Cūḷavagga)<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SNP 2.11 — *Rāhulasutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/05_Kinh_Tap_snp/snp2.11_Rahulasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/snp2.11](https://suttacentral.net/snp2.11)</p><p>---</p><p>Thế Tôn:</p><p>&gt; 335. Thường chung sống người hiền,<br>&gt; Thầy có khinh miệt không?<br>&gt; Người cầm đuốc loài Người,<br>&gt; Ðược thầy tôn trọng không?</p><p>Ràhula:</p><p>&gt; 336. Thường chung sống người hiền,<br>&gt; Con không có khinh miệt.<br>&gt; Người cầm đuốc loài Người,<br>&gt; Thường được con tôn trọng.</p><p>Thế Tôn:</p><p>&gt; 337. Bỏ năm dục trưởng dưỡng,<br>&gt; Khả ái và đẹp ý,<br>&gt; Với lòng tin xuất gia,<br>&gt; Hãy trở thành con người,<br>&gt; Làm chấm dứt khổ đau.<br>&gt;<br>&gt; 338. Thân cận với bạn lành,<br>&gt; Sống trú xứ xa vắng,<br>&gt; Viễn ly không ồn ào,<br>&gt; Hãy tiết độ ăn uống<br>&gt;<br>&gt; 339. Y áo, đồ khất thực,<br>&gt; Vật dụng và sàng tọa,<br>&gt; Chớ có tham ái chúng,<br>&gt; Chớ trở lui đời này.<br>&gt;<br>&gt; 330. Chế ngự trong giới bổn,<br>&gt; Phòng hộ trong năm căn,<br>&gt; Hãy tu tập niệm thân,<br>&gt; Sống với nhiều nhàm chán.<br>&gt;<br>&gt; 341. Hãy từ bỏ tịnh tướng,<br>&gt; Hệ lụy với tham ái,<br>&gt; Tu tập tâm bất tịnh,<br>&gt; Nhất tâm, khéo định tĩnh.<br>&gt;<br>&gt; 342. Hãy tu tập vô tướng,<br>&gt; Bỏ đi, mạn tùy miên,<br>&gt; Do nhiếp phục kiêu mạn,<br>&gt; Ngươi sẽ sống an tịnh.</p><p>Như vậy, Thế Tôn thường giáo giới Tôn giả *Ràhula* với những bài kệ này.</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb15-kt2.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb15-kt2.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

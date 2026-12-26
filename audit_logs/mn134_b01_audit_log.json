@@ -1,0 +1,400 @@
+{
+  "batch_id": "mn134_b01",
+  "phase": "phase3_13",
+  "sha256_final": "fee244026a6bccc68d32d4f40fa4ce14dd6966f0b5f437f7b521455bf3fa19f9",
+  "final_sha256": "fee244026a6bccc68d32d4f40fa4ce14dd6966f0b5f437f7b521455bf3fa19f9",
+  "gate1_warnings_reviewed": [],
+  "gate1_warning_resolutions": [],
+  "gate1_warnings_resolved": [],
+  "summary": {
+    "total_findings": 15,
+    "high_findings": 0,
+    "medium_findings": 4,
+    "low_findings": 11,
+    "accepted": 6,
+    "modified": 6,
+    "rejected": 3,
+    "gate1_warnings_reviewed": 0,
+    "gate1_warnings_resolved": 0,
+    "philological_notes_count": 9,
+    "segments_total": 122,
+    "segments_modified": 11,
+    "final_sha256": "fee244026a6bccc68d32d4f40fa4ce14dd6966f0b5f437f7b521455bf3fa19f9",
+    "final_sha256_short12": "fee244026a6b",
+    "modified_segment_ids": [
+      "mn134:3.3",
+      "mn134:3.7",
+      "mn134:3.15",
+      "mn134:5.19",
+      "mn134:6.4",
+      "mn134:7.3",
+      "mn134:7.7",
+      "mn134:7.15",
+      "mn134:14.3",
+      "mn134:14.7",
+      "mn134:14.15"
+    ],
+    "quote_balance": {
+      "double_curly": "15/15",
+      "single_curly": "11/11",
+      "parens": "2/2",
+      "dq_diff": 0,
+      "dq_min_depth": 0,
+      "dq_max_depth": 2,
+      "dq_end_depth": 0,
+      "sq_diff": 0,
+      "sq_min_depth": 0,
+      "sq_max_depth": 2,
+      "sq_end_depth": 0,
+      "paren_diff": 0,
+      "paren_min_depth": 0,
+      "paren_max_depth": 1,
+      "paren_end_depth": 0,
+      "straight_quotes": 0,
+      "guillemets": 0,
+      "nesting_errors": 0,
+      "em_dash_vi": 0,
+      "em_dash_pali": 1,
+      "pe_pali": 7,
+      "pe_vi": 0,
+      "ellipsis_vi": 7,
+      "ellipsis_pali": 14,
+      "ascii_ellipsis": 0,
+      "u00d0": 0,
+      "non_nfc": 0,
+      "hidden_chars": 0,
+      "double_spaces": 0,
+      "bad_dialect": 0,
+      "html": 0,
+      "utm_source": 0,
+      "square_brackets": 0,
+      "ai_cliche": 0
+    },
+    "verse_3_vs_7_vs_14_mismatches": 0
+  },
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "finding_id": "R1-01",
+      "seg_id": "mn134:3.15",
+      "affected_segs": [
+        "mn134:3.15"
+      ],
+      "source": "R1",
+      "severity": "MEDIUM",
+      "category": "punctuation_quotes",
+      "pali_evidence": "Ekamidaṁ ... “ ... ‘Atītaṁ ... Taṁ ve bhaddekarattoti, santo ācikkhate munī’ti.",
+      "issue": "Vi phạm lồng ngoặc cong luân phiên LIFO: mn134:2.11 mở ngoặc kép “ (cấp 1), mn134:3.1 mở ngoặc đơn ‘ (cấp 2), nhưng mn134:3.15 lại mở ngoặc đơn ‘Nhất Dạ Hiền Giả’ (cấp 3) trùng dấu với cấp 2 (ngăn xếp “‘‘). Đối chiếu đoạn song song mn134:5.19 lại luân phiên đúng “ → ‘ → “ → ‘Nhất Dạ Hiền Giả’.",
+      "decision": "ACCEPTED",
+      "rationale": "Khắc phục triệt để lỗi lồng ngoặc LIFO: mn134:2.11 mở “ (cấp 1), mn134:3.1 mở ‘ (cấp 2), nên trích dẫn danh xưng iti tại mn134:3.15 buộc luân phiên sang “Nhất Dạ Hiền Giả” (cấp 3) — song hành đúng cấu trúc với mn134:5.19 (“ → ‘ → “ → ‘Nhất Dạ Hiền Giả’). (Chỉnh wording mệnh đề đồng bộ với R1-11.)",
+      "before": "Vị ấy gọi là ‘Nhất Dạ Hiền Giả’,",
+      "after": "Vị ấy gọi là “Nhất Dạ Hiền Giả”,"
+    },
+    {
+      "id": "R1-02",
+      "finding_id": "R1-02",
+      "seg_id": "mn134:3.7",
+      "affected_segs": [
+        "mn134:3.7"
+      ],
+      "source": "R1",
+      "severity": "MEDIUM",
+      "category": "syntax_meaning",
+      "pali_evidence": "Asaṁhīraṁ asaṅkuppaṁ, taṁ vidvā manubrūhaye.",
+      "issue": "Trong Pāli, asaṁhīraṁ (không thể bị lôi cuốn/cuốn trôi) và asaṅkuppaṁ (không thể bị lay động/lung lay) ở đối cách số ít, bổ nghĩa cho đại từ đối cách taṁ (điều ấy, ở 3.8), không bổ nghĩa cho chủ cách vidvā (bậc trí). Bản dịch “Không bị lôi cuốn, không bị lung lay, / bậc trí nên tu tập chính điều ấy.” đặt cụm tính từ ngay trước “bậc trí”, rất dễ gây hiểu nhầm cú pháp rằng đây là thuộc tính của chủ ngữ “bậc trí”; đồng thời làm nhẹ sắc thái khả năng (“không thể bị...”) của hai tính từ này.",
+      "decision": "MODIFIED",
+      "rationale": "Tiếp nhận đúng nhận định cú pháp: asaṁhīraṁ và asaṅkuppaṁ là hai tính từ đối cách số ít (khả năng/phải làm) bổ nghĩa cho đại từ đối cách taṁ (đối tượng của anubrūhaye), không bổ nghĩa cho chủ cách vidvā (bậc trí). Tuy nhiên điều chỉnh đề xuất của R1 (‘không thể lôi cuốn’ dễ hiểu lệch thành chủ động ‘không thể quyến rũ người khác’) bằng cách thêm ‘bị’: ‘Điều không thể bị lôi cuốn, không thể lung lay,’ — vừa khử dứt điểm mơ hồ quy chiếu nhờ danh từ neo ‘Điều’, vừa bảo toàn sắc thái khả năng, thể bị động và liên kết từ gốc với saṁhīrati (‘bị lôi cuốn’) ở 8-13.9–12.",
+      "before": "Không bị lôi cuốn, không bị lung lay,",
+      "after": "Điều không thể bị lôi cuốn, không thể lung lay,"
+    },
+    {
+      "id": "R1-03",
+      "finding_id": "R1-03",
+      "seg_id": "mn134:7.7",
+      "affected_segs": [
+        "mn134:7.7"
+      ],
+      "source": "R1",
+      "severity": "MEDIUM",
+      "category": "syntax_meaning",
+      "pali_evidence": "Asaṁhīraṁ asaṅkuppaṁ, taṁ vidvā manubrūhaye.",
+      "issue": "Lặp lại đúng lỗi cú pháp và sắc thái từ mn134:3.7: asaṁhīraṁ asaṅkuppaṁ (đối cách bổ nghĩa taṁ) dễ bị đọc nhầm sang bổ nghĩa cho “bậc trí” (vidvā, chủ cách), và thiếu sắc thái khả năng “không thể bị...”.",
+      "decision": "MODIFIED",
+      "rationale": "Sửa đồng bộ 100% với mn134:3.7 (R1-02): thêm danh từ neo ‘Điều’, giữ sắc thái khả năng và thể bị động ‘không thể bị lôi cuốn’ (asaṁhīraṁ) đi cùng ‘không thể lung lay’ (asaṅkuppaṁ), gắn rõ vào đối cách taṁ thay vì chủ cách vidvā.",
+      "before": "Không bị lôi cuốn, không bị lung lay,",
+      "after": "Điều không thể bị lôi cuốn, không thể lung lay,"
+    },
+    {
+      "id": "R1-04",
+      "finding_id": "R1-04",
+      "seg_id": "mn134:14.7",
+      "affected_segs": [
+        "mn134:14.7"
+      ],
+      "source": "R1",
+      "severity": "MEDIUM",
+      "category": "syntax_meaning",
+      "pali_evidence": "Asaṁhīraṁ asaṅkuppaṁ, taṁ vidvā manubrūhaye.",
+      "issue": "Lặp lại đúng lỗi cú pháp và sắc thái từ mn134:3.7 và 7.7: asaṁhīraṁ asaṅkuppaṁ (đối cách bổ nghĩa taṁ) dễ bị đọc nhầm sang bổ nghĩa cho “bậc trí” (vidvā, chủ cách), và thiếu sắc thái khả năng “không thể bị...”.",
+      "decision": "MODIFIED",
+      "rationale": "Sửa đồng bộ 100% với mn134:3.7 và 7.7 (R1-02, R1-03) nhằm bảo đảm tính nhất quán tuyệt đối giữa ba lần tụng kệ (đoạn 3, 7 và 14).",
+      "before": "Không bị lôi cuốn, không bị lung lay,",
+      "after": "Điều không thể bị lôi cuốn, không thể lung lay,"
+    },
+    {
+      "id": "R1-05",
+      "finding_id": "R1-05",
+      "seg_id": "mn134:0.2",
+      "affected_segs": [
+        "mn134:0.2"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "translation_convention",
+      "pali_evidence": "Lomasakaṅgiyabhaddekarattasutta",
+      "issue": "“Nhất Dạ Hiền Giả” là tên Việt truyền thống quen thuộc cho bhaddekaratta (có giữ nguyên Lomasakaṅgiyabhaddekarattasutta trong ngoặc), không sai quy chuẩn, song về từ nguyên bhadda + eka + ratta nghĩa đen gần hơn với “một đêm tốt đẹp/người có một đêm an lành”.",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên nhan đề truyền thống kinh điển ‘Kinh Lomasakaṅgiya Nhất Dạ Hiền Giả (Lomasakaṅgiyabhaddekarattasutta)’ để đồng bộ 100% với mn131_b01_final.json và tuân thủ quy định không chèn lời bình giải ngoài nguyên bản vào chính văn; nghĩa đen từ nguyên bhadda + eka + ratta được lưu trong philological_notes.",
+      "before": "Kinh Lomasakaṅgiya Nhất Dạ Hiền Giả (Lomasakaṅgiyabhaddekarattasutta)",
+      "after": "Kinh Lomasakaṅgiya Nhất Dạ Hiền Giả (Lomasakaṅgiyabhaddekarattasutta)"
+    },
+    {
+      "id": "R1-06",
+      "finding_id": "R1-06",
+      "seg_id": "mn134:1.2",
+      "affected_segs": [
+        "mn134:1.2",
+        "mn134:5.2"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "proper_noun_consistency",
+      "pali_evidence": "sāvatthiyaṁ viharati jetavane anāthapiṇḍikassa ārāme.",
+      "issue": "Anāthapiṇḍika chưa nằm trong bảng khóa cứng nên giữ chính tả Pāli có dấu là đúng quy tắc (2) trong từ điển; tuy nhiên đặt cạnh hai địa danh Hán-Việt quen thuộc “Xá-vệ” và “Kỳ Viên” tạo cảm giác hơi pha tạp hệ phiên âm (áp dụng cả ở mn134:5.2).",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên ‘Anāthapiṇḍika’ ở cả mn134:1.2 và 5.2 theo đúng Hiến pháp v1.1.0-LOCKED (quy tắc 2: nhân danh chưa thuộc bảng familiar_vietnamese_canonical thì bảo toàn chính tả Pāli đủ dấu phụ) và khớp 100% với TM chuẩn mn131:1.2 (‘Một thời, Thế Tôn trú tại Xá-vệ, ở Kỳ Viên, khu vườn của ông Anāthapiṇḍika.’). Đề xuất bổ sung ‘Cấp Cô Độc’ ở cấp dự án được ghi nhận riêng trong philological_notes.",
+      "before": "Một thời, Thế Tôn trú tại Xá-vệ, ở Kỳ Viên, khu vườn của ông Anāthapiṇḍika.",
+      "after": "Một thời, Thế Tôn trú tại Xá-vệ, ở Kỳ Viên, khu vườn của ông Anāthapiṇḍika."
+    },
+    {
+      "id": "R1-07",
+      "finding_id": "R1-07",
+      "seg_id": "mn134:1.3",
+      "affected_segs": [
+        "mn134:1.3",
+        "mn134:2.1",
+        "mn134:5.3",
+        "mn134:5.4"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "terminology_redundancy",
+      "pali_evidence": "sakkesu viharati kapilavatthusmiṁ nigrodhārāme.",
+      "issue": "Cụm “vườn Nigrodhārāma” lặp nhẹ nghĩa thành tố ārāma (= vườn) trong từ ghép Pāli (lặp lại ở mn134:2.1, 5.3, 5.4). Riêng ở 1.3 và 5.3 xác nhận sakkesu = “xứ Thích-ca” và kapilavatthusmiṁ = “Ca-tỳ-la-vệ” đều chuẩn xác, không nhầm địa danh hay Thiên chủ Đế-thích.",
+      "decision": "REJECTED",
+      "rationale": "Giữ nguyên ‘vườn Nigrodhārāma’ ở cả 4 vị trí (1.3, 2.1, 5.3, 5.4) để bảo toàn trọn vẹn địa danh Pāli đủ dấu phụ và khớp tiền lệ thống nhất của Trung Bộ Kinh đã duyệt (mn14:1.2, mn18:1.2, mn53:1.2, mn122:1.2). Xác nhận sakkesu = ‘xứ Thích-ca’ (tộc/quốc độ Sakya, tách bạch với Thiên chủ Đế-thích) và kapilavatthusmiṁ = ‘Ca-tỳ-la-vệ’ chuẩn xác.",
+      "before": "Lúc bấy giờ, Tôn giả Lomasakaṅgiya đang trú ở xứ Thích-ca, tại Ca-tỳ-la-vệ, trong vườn Nigrodhārāma.",
+      "after": "Lúc bấy giờ, Tôn giả Lomasakaṅgiya đang trú ở xứ Thích-ca, tại Ca-tỳ-la-vệ, trong vườn Nigrodhārāma."
+    },
+    {
+      "id": "R1-08",
+      "finding_id": "R1-08",
+      "seg_id": "mn134:3.3",
+      "affected_segs": [
+        "mn134:3.3"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "voice_nuance",
+      "pali_evidence": "Yadatītaṁ pahīnaṁ taṁ,",
+      "issue": "pahīnaṁ là quá khứ phân từ bị động (đã bị từ bỏ/đã dứt/đã bỏ lại phía sau); câu “Điều qua rồi đã bỏ lại,” thiếu dấu hiệu bị động nên có thể đọc lướt như chủ động (“điều qua rồi đã bỏ lại [thứ gì đó]”).",
+      "decision": "MODIFIED",
+      "rationale": "Tiếp nhận nhận xét về sắc thái bị động của quá khứ phân từ pahīnaṁ (pa + √hā = đã bị từ bỏ/bỏ lại), nhưng không dùng ‘đã lìa bỏ’ (vẫn mang sắc thái chủ động) hay ‘đã dứt hẳn’ (xa nghĩa gốc √hā và gợi sắc thái đoạn diệt phiền não đã bị loại ở MN 131). Thêm chữ ‘bị’ thành ‘Điều qua rồi đã bị bỏ lại,’ (7 âm tiết) để hiển lộ rõ thể bị động mà vẫn giữ mạch từ vựng ‘bỏ lại’.",
+      "before": "Điều qua rồi đã bỏ lại,",
+      "after": "Điều qua rồi đã bị bỏ lại,"
+    },
+    {
+      "id": "R1-09",
+      "finding_id": "R1-09",
+      "seg_id": "mn134:7.3",
+      "affected_segs": [
+        "mn134:7.3"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "voice_nuance",
+      "pali_evidence": "Yadatītaṁ pahīnaṁ taṁ,",
+      "issue": "Lặp lại sắc thái hơi mơ hồ chủ/bị động của pahīnaṁ từ mn134:3.3 (“đã bỏ lại”).",
+      "decision": "MODIFIED",
+      "rationale": "Sửa đồng bộ với mn134:3.3 (R1-08) để làm rõ thể bị động của quá khứ phân từ pahīnaṁ.",
+      "before": "Điều qua rồi đã bỏ lại,",
+      "after": "Điều qua rồi đã bị bỏ lại,"
+    },
+    {
+      "id": "R1-10",
+      "finding_id": "R1-10",
+      "seg_id": "mn134:14.3",
+      "affected_segs": [
+        "mn134:14.3"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "voice_nuance",
+      "pali_evidence": "Yadatītaṁ pahīnaṁ taṁ,",
+      "issue": "Lặp lại sắc thái hơi mơ hồ chủ/bị động của pahīnaṁ từ mn134:3.3 và 7.3 (“đã bỏ lại”).",
+      "decision": "MODIFIED",
+      "rationale": "Sửa đồng bộ với mn134:3.3 và 7.3 (R1-08, R1-09) để thống nhất cả ba lần tụng kệ (đoạn 3, 7, 14).",
+      "before": "Điều qua rồi đã bỏ lại,",
+      "after": "Điều qua rồi đã bị bỏ lại,"
+    },
+    {
+      "id": "R1-11",
+      "finding_id": "R1-11",
+      "seg_id": "mn134:3.15",
+      "affected_segs": [
+        "mn134:3.15"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "syntax_particle",
+      "pali_evidence": "Taṁ ve bhaddekarattoti, santo ācikkhate munī’ti.",
+      "issue": "Lược tiểu từ nhấn mạnh ve (“quả thật/chính”), đồng thời tách một vị ngữ duy nhất taṁ ... bhaddekarattoti ācikkhate thành hai động từ rời (“Vị ấy gọi là ..., / được bậc Mâu-ni an tịnh tuyên xưng”), khiến mệnh đề trước thiếu từ “được” và hơi trùng ý.",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp nhận hoàn toàn: khôi phục tiểu từ nhấn mạnh ve (‘Chính’) và xóa lỗi tách đôi vị ngữ thiếu từ ‘được’ (‘gọi là’ / ‘được ... tuyên xưng’) bằng ‘Chính vị ấy là “Nhất Dạ Hiền Giả”,’ (giữ ngoặc kép cấp 3 đã chỉnh ở R1-01 và giữ nguyên câu 3.16 tương ứng 1–1 theo Bilara).",
+      "before": "Vị ấy gọi là “Nhất Dạ Hiền Giả”,",
+      "after": "Chính vị ấy là “Nhất Dạ Hiền Giả”,"
+    },
+    {
+      "id": "R1-12",
+      "finding_id": "R1-12",
+      "seg_id": "mn134:5.19",
+      "affected_segs": [
+        "mn134:5.19"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "syntax_particle",
+      "pali_evidence": "Taṁ ve bhaddekarattoti, santo ācikkhate munī”ti.",
+      "issue": "Lặp lại việc lược ve và tách vị ngữ taṁ ... ācikkhate (“Vị ấy gọi là ... / được ... tuyên xưng”) như mn134:3.15. Riêng dấu ngoặc LIFO ở 5.19 đã luân phiên đúng cấp “ → ‘ → “ → ‘Nhất Dạ Hiền Giả’.",
+      "decision": "ACCEPTED",
+      "rationale": "Sửa câu đồng bộ với mn134:3.15 (R1-11), bảo toàn dấu ngoặc đơn cong ‘Nhất Dạ Hiền Giả’ đang luân phiên đúng cấp 4 (“ → ‘ → “ → ‘) tại mn134:5.19.",
+      "before": "Vị ấy gọi là ‘Nhất Dạ Hiền Giả’,",
+      "after": "Chính vị ấy là ‘Nhất Dạ Hiền Giả’,"
+    },
+    {
+      "id": "R1-13",
+      "finding_id": "R1-13",
+      "seg_id": "mn134:7.15",
+      "affected_segs": [
+        "mn134:7.15"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "syntax_particle",
+      "pali_evidence": "Taṁ ve bhaddekarattoti, santo ācikkhate muni.",
+      "issue": "Lặp lại việc lược ve và tách vị ngữ taṁ ... ācikkhate (“Vị ấy gọi là ... / được ... tuyên xưng”) như mn134:3.15. Riêng dấu ngoặc đơn ‘Nhất Dạ Hiền Giả’ ở 7.15 đang đúng cấp trong ngoặc kép cấp 1 mở tại 7.1.",
+      "decision": "ACCEPTED",
+      "rationale": "Sửa câu đồng bộ với mn134:3.15 (R1-11), bảo toàn dấu ngoặc đơn cong ‘Nhất Dạ Hiền Giả’ đang đúng cấp 2 trong ngoặc kép cấp 1 mở tại mn134:7.1.",
+      "before": "Vị ấy gọi là ‘Nhất Dạ Hiền Giả’,",
+      "after": "Chính vị ấy là ‘Nhất Dạ Hiền Giả’,"
+    },
+    {
+      "id": "R1-14",
+      "finding_id": "R1-14",
+      "seg_id": "mn134:14.15",
+      "affected_segs": [
+        "mn134:14.15"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "syntax_particle",
+      "pali_evidence": "Taṁ ve bhaddekarattoti, santo ācikkhate munī”ti.",
+      "issue": "Lặp lại việc lược ve và tách vị ngữ taṁ ... ācikkhate (“Vị ấy gọi là ... / được ... tuyên xưng”) như mn134:3.15 và 7.15. Riêng dấu ngoặc đơn ‘Nhất Dạ Hiền Giả’ ở 14.15 đang đúng cấp trong ngoặc kép cấp 1 đóng tại 14.16.",
+      "decision": "ACCEPTED",
+      "rationale": "Sửa câu đồng bộ với mn134:3.15 và 7.15 (R1-11, R1-13), bảo toàn dấu ngoặc đơn cong ‘Nhất Dạ Hiền Giả’ đang đúng cấp 2 trong ngoặc kép cấp 1 đóng tại mn134:14.16.",
+      "before": "Vị ấy gọi là ‘Nhất Dạ Hiền Giả’,",
+      "after": "Chính vị ấy là ‘Nhất Dạ Hiền Giả’,"
+    },
+    {
+      "id": "R1-15",
+      "finding_id": "R1-15",
+      "seg_id": "mn134:6.4",
+      "affected_segs": [
+        "mn134:6.4"
+      ],
+      "source": "R1",
+      "severity": "LOW",
+      "category": "idiom_nuance",
+      "pali_evidence": "aṭṭhiṁ katvā manasikatvā sabbacetasā samannāharitvā ohitasoto dhammaṁ suṇāti.",
+      "issue": "Thành ngữ aṭṭhiṁ katvā được dịch thoáng đúng nghĩa (không dịch sai nghĩa đen “khúc xương”) và manasikatvā = “tác ý” đúng khóa cứng; tuy nhiên chữ “hết lòng” trong “hết lòng coi trọng” hơi chồng ý với cụm “toàn tâm ý” (sabbacetasā) theo sau.",
+      "decision": "ACCEPTED",
+      "rationale": "Bỏ chữ ‘hết lòng’ bị chồng ý với cụm ‘toàn tâm ý’ (sabbacetasā) kế tiếp, giữ ‘coi trọng’ cho thành ngữ aṭṭhiṁ katvā (tránh dịch sai nghĩa đen ‘xương’) và bảo lưu khóa thuật ngữ ‘tác ý’ cho manasikatvā theo Hiến pháp v1.1.0-LOCKED.",
+      "before": "Này Tỷ-kheo, thiên tử Candana hết lòng coi trọng, tác ý, tập trung toàn tâm ý và lắng tai nghe Pháp.",
+      "after": "Này Tỷ-kheo, thiên tử Candana coi trọng, tác ý, tập trung toàn tâm ý và lắng tai nghe Pháp."
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "mn134:0.1–0.2 & 14.19 (R1-05)",
+      "note": "Chuẩn hóa nhan đề ‘Kinh Lomasakaṅgiya Nhất Dạ Hiền Giả (Lomasakaṅgiyabhaddekarattasutta)’ theo chính tả toàn dân ‘Nhất’, đủ dấu phụ Pāli và đồng bộ định dạng MN 131. Ghi nhận nghĩa đen từ nguyên bhadda + eka + ratta là ‘một đêm tốt lành / người có một đêm an lành’ ở phần chú thích học thuật, không chèn vào chính văn. Câu kết colophon 14.19 dịch trọn niṭṭhitaṁ catutthaṁ (‘bài kinh thứ tư, chấm dứt’ — thuộc Phẩm Phân Biệt / Vibhaṅgavagga)."
+    },
+    {
+      "seg_id": "mn134:1.2, 5.2 & 1.3, 2.1, 5.3, 5.4 (R1-06, R1-07)",
+      "note": "Giữ nguyên ‘Anāthapiṇḍika’ tuân thủ Hiến pháp v1.1.0-LOCKED quy tắc (2) và khớp TM chuẩn mn131:1.2 (nếu dự án muốn đồng bộ Hán-Việt sang ‘Cấp Cô Độc’, cần bổ sung vào proper_noun_canonical_map trước). Giữ trọn ‘vườn Nigrodhārāma’ theo tiền lệ thống nhất của Trung Bộ Kinh (mn14, mn18, mn53, mn122), dù thành tố ārāma tự thân đã mang nghĩa ‘vườn’. Khẳng định sakkesu = ‘xứ Thích-ca’ (bộ tộc/nước Sakya), tách biệt tuyệt đối với Thiên chủ Đế-thích (Sakka)."
+    },
+    {
+      "seg_id": "mn134:2.1, 2.6–2.10, 2.11 & 5.15",
+      "note": "Hiệu đính abhikkantāya rattiyā thành ‘khi đêm đã về khuya’ (tránh lỗi bản tham khảo ‘đêm vừa mãn’) và khôi phục số nhiều ‘những bài kệ’ cho bhaddekarattiyo gāthā xuyên suốt các lượt đối đáp. Áp dụng ‘cõi Đao Lợi’ cho tāvatiṁsā theo Hiến pháp, đồng thời bảo toàn dấu phụ Pāli cho Candana, Pāricchattaka và Paṇḍukambala (không dùng ‘Vô cấu bạch thạch’ vì paṇḍu mang nghĩa màu vàng nhạt/kem)."
+    },
+    {
+      "seg_id": "mn134:3.3, 7.3 & 14.3 (R1-08..R1-10)",
+      "note": "Tinh chỉnh pahīnaṁ từ ‘Điều qua rồi đã bỏ lại,’ (MN 131) thành ‘Điều qua rồi đã bị bỏ lại,’ (7 âm tiết) nhằm làm rõ thể bị động của quá khứ phân từ pa + √hā, triệt tiêu cách hiểu lướt chủ động, đồng thời tránh sắc thái ‘đoạn tận’ hoặc ‘dứt hẳn’ đi xa khỏi gốc từ √hā."
+    },
+    {
+      "seg_id": "mn134:3.7–3.8, 7.7–7.8 & 14.7–14.8 (R1-02..R1-04 — MEDIUM)",
+      "note": "Trong Pāli ‘Asaṁhīraṁ asaṅkuppaṁ, taṁ vidvā manubrūhaye.’, hai tính từ đối cách số ít asaṁhīraṁ và asaṅkuppaṁ bổ nghĩa cho đối cách taṁ (tân ngữ của anubrūhaye), tuyệt đối không bổ nghĩa cho chủ cách vidvā (‘bậc trí’). Sửa thành ‘Điều không thể bị lôi cuốn, không thể lung lay, / bậc trí nên tu tập chính điều ấy.’ — cải tiến rõ rệt so với đề xuất của R1 nhờ giữ chữ ‘bị’ tránh hiểu chủ động, giữ danh từ neo ‘Điều’ khử mơ hồ quy chiếu và bảo toàn liên kết từ gốc với saṁhīrati (‘bị lôi cuốn’) ở 8-13.9–12."
+    },
+    {
+      "seg_id": "mn134:3.15–3.16, 5.19–5.20, 7.15–7.16 & 14.15–14.16 (R1-01 — MEDIUM, R1-11..R1-14)",
+      "note": "Khắc phục triệt để lỗi lồng ngoặc LIFO tại mn134:3.15: chuỗi mở ngoặc là 2.11 “ (cấp 1) → 3.1 ‘ (cấp 2) → 3.15 “Nhất Dạ Hiền Giả” (cấp 3), trong khi 5.19 đúng cấp 4 (“ 5.3 → ‘ 5.15 → “ 5.17 → ‘Nhất Dạ Hiền Giả’ 5.19), và 7.15/14.15 đúng cấp 2 trong ngoặc kép 7.1–14.16. Khôi phục tiểu từ nhấn mạnh ve (‘Chính’) và xóa việc tách rời động từ thiếu ‘được’ bằng ‘Chính vị ấy là ...’ đi cùng ‘được bậc Mâu-ni an tịnh tuyên xưng.’ ở cả 4 vị trí."
+    },
+    {
+      "seg_id": "mn134:5.1, 5.3 & 5.28",
+      "note": "Ghi nhận 3 đính chính lỗi bản tham khảo Việt ngữ SC: phục hồi chữ ‘bát’ trong pattacīvaramādāya (‘mang theo y bát’, 5.1); sửa lỗi chép nhầm ‘tinh xá ông Anāthapiṇḍika’ tại Ca-tỳ-la-vệ thành đúng ‘vườn Nigrodhārāma’ (5.3); và loại chữ ‘bài kệ’ thêm ngoài nguyên văn ở lời thỉnh pháp bhaddekarattassa uddesañca vibhaṅgañca (5.28)."
+    },
+    {
+      "seg_id": "mn134:6.4–6.5 (R1-15)",
+      "note": "Tuân thủ khóa thuật ngữ Hiến pháp v1.1.0-LOCKED: manasikatvā = ‘tác ý’ (6.4) và sādhukaṁ manasi karohi = ‘khéo tác ý’ (6.5). Rút gọn thành ngữ aṭṭhiṁ katvā (tương đương artha-kṛ, không dịch sai nghĩa đen ‘xương’) từ ‘hết lòng coi trọng’ thành ‘coi trọng’ để tránh chồng ý với ‘toàn tâm ý’ (sabbacetasā) kế sau."
+    },
+    {
+      "seg_id": "mn134:5.18, 8-13.1–8-13.12 & hậu kiểm toàn lô",
+      "note": "Bảo toàn cấu trúc rút gọn 1–1 theo Bilara (‘…’ cho ‘…pe…’, không tự ý khai triển từ MN 131 và không để sót ‘pe’ trong bản Việt), đồng bộ hệ thuật ngữ biệt thuyết ‘truy tìm quá khứ’, ‘mong mỏi tương lai’, ‘bị lôi cuốn trong các pháp hiện tại’. Hậu kiểm 122/122 đoạn: 11 đoạn tinh chỉnh so với T1, ba bản kệ đoạn 3/7/14 khớp 100% nội dung (chỉ khác dấu ngoặc theo cấp lồng), DQ/SQ/PR đều diff=0, min=0, end=0, nest_errs=0."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "mn134:3.3, 7.3 & 14.3",
+      "minh_chau": "Quá khứ đã đoạn tận, [T1: Điều qua rồi đã bỏ lại,]",
+      "new_vi": "Điều qua rồi đã bị bỏ lại,",
+      "reason": "Điều chỉnh R1-08..R1-10 (L): hiển lộ rõ thể bị động của quá khứ phân từ pahīnaṁ (pa + √hā), tránh đọc lướt chủ động mà không đánh mất liên kết ‘bỏ lại’ từ MN 131."
+    },
+    {
+      "seg_id": "mn134:3.7, 7.7 & 14.7",
+      "minh_chau": "Không động, không rung chuyển, [T1: Không bị lôi cuốn, không bị lung lay, / TM cũ: Đến cảnh giới bất động, không thể lay chuyển,]",
+      "new_vi": "Điều không thể bị lôi cuốn, không thể lung lay,",
+      "reason": "Điều chỉnh R1-02..R1-04 (M): neo đối cách taṁ bằng ‘Điều’, khử mơ hồ bổ nghĩa sang ‘bậc trí’ (vidvā), giữ sắc thái khả năng (‘không thể’) + thể bị động (‘bị lôi cuốn’) và liên kết saṁhīrati ở 8-13.9–12."
+    },
+    {
+      "seg_id": "mn134:3.15, 5.19, 7.15 & 14.15",
+      "minh_chau": "Xứng gọi Nhứt dạ Hiền, [T1: Vị ấy gọi là ‘Nhất Dạ Hiền Giả’,]",
+      "new_vi": "Chính vị ấy là “Nhất Dạ Hiền Giả”, (3.15) / Chính vị ấy là ‘Nhất Dạ Hiền Giả’, (5.19, 7.15, 14.15)",
+      "reason": "Chấp nhận R1-01 (M) sửa LIFO cấp 3 tại 3.15 và R1-11..R1-14 (L) khôi phục tiểu từ nhấn mạnh ve (‘Chính’) cùng loại bỏ lỗi tách vị ngữ thiếu từ ‘được’."
+    },
+    {
+      "seg_id": "mn134:6.4",
+      "minh_chau": "sau khi chú tâm, sau khi tác ý, sau khi tập trung nội tâm, lóng tai nghe pháp [T1: hết lòng coi trọng, tác ý, tập trung toàn tâm ý và lắng tai nghe Pháp.]",
+      "new_vi": "Này Tỷ-kheo, thiên tử Candana coi trọng, tác ý, tập trung toàn tâm ý và lắng tai nghe Pháp.",
+      "reason": "Chấp nhận R1-15 (L): bỏ chữ ‘hết lòng’ chồng ý với ‘toàn tâm ý’ (sabbacetasā), giữ khóa cứng ‘tác ý’ cho manasikatvā."
+    }
+  ]
+}

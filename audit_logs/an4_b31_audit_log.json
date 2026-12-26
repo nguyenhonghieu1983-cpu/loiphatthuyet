@@ -1,0 +1,428 @@
+{
+  "batch_id": "an4_b31",
+  "phase": "phase5_06",
+  "sutta_range": "an4.180–an4.183",
+  "sutta_titles": [
+    "an4.180: Kinh Đại Giáo Pháp (Mahāpadesasutta) [đề nghị đồng bộ config.py:8788 từ Kinh Đại Thẩm Định]",
+    "an4.181: Kinh Người Chiến Sĩ (Yodhājīvasutta)",
+    "an4.182: Kinh Người Bảo Đảm (Pāṭibhogasutta)",
+    "an4.183: Kinh Điều Được Nghe (Sutasutta)"
+  ],
+  "segment_count": 177,
+  "final_sha256": "553a59df603aef0869e61fbfc14dd21498c9337c668e11a1f81a72ec07cad904",
+  "r1_summary": {
+    "total_findings": 15,
+    "by_severity": {
+      "HIGH": 0,
+      "MEDIUM": 2,
+      "LOW": 7,
+      "INFO": 6
+    },
+    "critical_focus": "0 lỗi HIGH; 2 mục MEDIUM gồm F01 (bất nhất mahāpadesa giữa :0.3/Uddāna và chánh văn an4.180) và F02 (pāhuneyyo/dakkhiṇeyyo/añjalikaraṇīyo tại an4.181:1.5); 7 tinh chỉnh LOW (F03–F09) và 6 ghi nhận INFO (F10–F15)."
+  },
+  "t2_summary": {
+    "verdict_counts": {
+      "ACCEPTED": 9,
+      "MODIFIED": 3,
+      "REJECTED": 3
+    },
+    "edited_segments_count": 43,
+    "edited_segments": [
+      "an4.180:0.3",
+      "an4.180:1.8",
+      "an4.180:2.6",
+      "an4.180:2.7",
+      "an4.180:3.5",
+      "an4.180:3.6",
+      "an4.180:4.6",
+      "an4.180:4.7",
+      "an4.180:5.6",
+      "an4.180:5.7",
+      "an4.180:6.6",
+      "an4.180:6.7",
+      "an4.180:7.6",
+      "an4.180:7.7",
+      "an4.180:8.6",
+      "an4.180:8.7",
+      "an4.180:9.6",
+      "an4.180:9.7",
+      "an4.180:10.4",
+      "an4.181:1.5",
+      "an4.181:3.2",
+      "an4.181:3.6",
+      "an4.181:4.2",
+      "an4.181:5.4",
+      "an4.182:1.2",
+      "an4.182:2.3",
+      "an4.182:2.5",
+      "an4.182:2.7",
+      "an4.182:2.9",
+      "an4.182:3.2",
+      "an4.183:2.3",
+      "an4.183:2.5",
+      "an4.183:2.7",
+      "an4.183:2.9",
+      "an4.183:4.1",
+      "an4.183:4.2",
+      "an4.183:5.1",
+      "an4.183:5.2",
+      "an4.183:6.1",
+      "an4.183:6.2",
+      "an4.183:7.1",
+      "an4.183:7.2",
+      "an4.183:8.1"
+    ],
+    "quote_balance": {
+      "double": "13/13",
+      "single": "25/25",
+      "by_sutta": {
+        "an4.180": {
+          "double": "5/5",
+          "single": "16/16",
+          "diff_double": 0,
+          "diff_single": 0
+        },
+        "an4.181": {
+          "double": "1/1",
+          "single": "4/4",
+          "diff_double": 0,
+          "diff_single": 0
+        },
+        "an4.182": {
+          "double": "1/1",
+          "single": "4/4",
+          "diff_double": 0,
+          "diff_single": 0
+        },
+        "an4.183": {
+          "double": "6/6",
+          "single": "1/1",
+          "diff_double": 0,
+          "diff_single": 0
+        }
+      }
+    },
+    "hygiene_clean": true,
+    "em_dash_balance": "0/0",
+    "config_sync_request": {
+      "file": "pali_translator_pipeline/config.py",
+      "line": 8788,
+      "sutta_id": "an4.180",
+      "old_title": "Kinh Đại Thẩm Định",
+      "new_title": "Kinh Đại Giáo Pháp"
+    },
+    "ms_variants_locked": [
+      "Sañcetaniyavagga",
+      "Mahāpadesasutta",
+      "Brāhmaṇavagga",
+      "Yodhājīvasutta",
+      "Pāṭibhogasutta",
+      "Sutasutta",
+      "otāriyamānāni vinaye sandassiyamānāni",
+      "pāhuneyyo / dakkhiṇeyyo",
+      "nesohamasmi",
+      "pāṭibhogo",
+      "abhāsato"
+    ]
+  },
+  "known_gate_false_positives": [],
+  "adjudications": [
+    {
+      "id": "F01",
+      "seg_id": "an4.180:0.3, 1.6, 2.1, 3.9, 5.10, 7.10, 9.10, 9.11, 10.4",
+      "severity": "MEDIUM",
+      "category": "terminology_inconsistency",
+      "verdict": "MODIFIED",
+      "reason": "Chấp thuận phát hiện bất nhất nội tại giữa tiêu đề/Uddāna (Đại Thẩm Định) và 7 vị trí chánh văn (Đại giáo pháp), nhưng không lập thuật ngữ mới (Đại Chuẩn Cứ/Đại Viện Dẫn) để bảo toàn đồng bộ liên Nikāya với bản đã khóa dn16_b06_final.json (dn16:4.5.0–4.11.14 dùng Đại giáo pháp), tm_matches.json và config.py:1494 (Tứ Đại Giáo Pháp). Chốt đồng bộ 100% trong an4.180 thành Kinh Đại Giáo Pháp (:0.3), Đại giáo pháp (7 đoạn chánh văn) và Niết-bàn cùng Đại Giáo Pháp. (:10.4). Đề nghị điều phối viên đồng bộ config.py:8788 từ Kinh Đại Thẩm Định thành Kinh Đại Giáo Pháp.",
+      "applied_segs": [
+        "an4.180:0.3",
+        "an4.180:10.4"
+      ],
+      "final_text": "Kinh Đại Giáo Pháp | Niết-bàn cùng Đại Giáo Pháp."
+    },
+    {
+      "id": "F02",
+      "seg_id": "an4.181:1.5",
+      "severity": "MEDIUM",
+      "category": "lexical_accuracy",
+      "verdict": "MODIFIED",
+      "reason": "Sửa dứt điểm lỗi nghĩa của pāhuneyyo (từ pāhuna = lễ vật/đón tiếp khách quý, không phải tôn kính), tinh chỉnh dakkhiṇeyyo (xứng đáng thọ nhận cúng phẩm dakkhiṇā, tránh sắc thái từ thiện của bố thí) và añjalikaraṇīyo (chắp tay kính lễ thay vì lễ bái); chốt đón tiếp tôn quý để đồng bộ trực tiếp với bản đã khóa an4_b06_final.json (an4.34:4.1) và iti_b13_final.json (iti90:4.1).",
+      "applied_segs": [
+        "an4.181:1.5"
+      ],
+      "final_text": "Cũng vậy, này các Tỷ-kheo, thành tựu bốn pháp này, vị Tỷ-kheo xứng đáng được cúng dường, xứng đáng được đón tiếp tôn quý, xứng đáng thọ nhận cúng phẩm, xứng đáng được chắp tay kính lễ, là ruộng phước vô thượng ở đời."
+    },
+    {
+      "id": "F03",
+      "seg_id": "an4.180:2.6–2.7, 3.5–3.6, 4.6–4.7, 5.6–5.7, 6.6–6.7, 7.6–7.7, 8.6–8.7, 9.6–9.7",
+      "severity": "LOW",
+      "category": "phrasing_calque",
+      "verdict": "ACCEPTED",
+      "reason": "Khắc phục lỗi dịch sát nghĩa đen (calque) của otāreti bằng cách đổi đối chiếu vào trong Kinh thành đối chiếu với Kinh trên toàn bộ 16 phân đoạn lặp lại trong an4.180, giữ nguyên vẹn hai phân từ hiện tại bị động otāriyamānāni vinaye sandassiyamānāni.",
+      "applied_segs": [
+        "an4.180:2.6",
+        "an4.180:2.7",
+        "an4.180:3.5",
+        "an4.180:3.6",
+        "an4.180:4.6",
+        "an4.180:4.7",
+        "an4.180:5.6",
+        "an4.180:5.7",
+        "an4.180:6.6",
+        "an4.180:6.7",
+        "an4.180:7.6",
+        "an4.180:7.7",
+        "an4.180:8.6",
+        "an4.180:8.7",
+        "an4.180:9.6",
+        "an4.180:9.7"
+      ],
+      "final_text": "Không tán đồng, không bác bỏ, sau khi khéo ghi nhớ các câu chữ ấy, cần đem đối chiếu với Kinh và kiểm chứng trong Luật."
+    },
+    {
+      "id": "F04",
+      "seg_id": "an4.180:0.2, 9.13, 10.1",
+      "severity": "LOW",
+      "category": "abhidhamma_gloss",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên 18. Phẩm Tư Tâm Sở và Tư Tâm Sở để bảo toàn tính thống nhất toàn Phẩm 18 (an4.171–4.179 ở an4_b29/b30), bản đã khóa sn12_b12_final.json (sn12.38–40) và config.py:8334/8779; tránh đổi lẻ một kinh cuối phẩm gây đứt gãy tên phẩm. Ghi nhận đầy đủ sắc thái nguyên nghĩa cetanā (tư/chủ ý/ý định) so với giải thích hậu kỳ tâm sở (cetasika) trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "18. Phẩm Tư Tâm Sở | Phẩm Tư Tâm Sở là phẩm thứ ba. | Tư Tâm Sở, Phân Tích, Koṭṭhika,"
+    },
+    {
+      "id": "F05",
+      "seg_id": "an4.181:2.2, 3.3–3.5, 4.2, 5.4",
+      "severity": "LOW",
+      "category": "punctuation_consistency",
+      "verdict": "ACCEPTED",
+      "reason": "Đồng nhất quy cách khoảng trắng quanh dấu lược … trong an4.181 bằng cách bỏ khoảng trắng trước dấu … tại an4.181:5.4 (cúng dường… là), khớp 100% với 2.2, 3.3–3.5 và 4.2.",
+      "applied_segs": [
+        "an4.181:5.4"
+      ],
+      "final_text": "Này các Tỷ-kheo, thành tựu bốn pháp này, vị Tỷ-kheo xứng đáng được cúng dường… là ruộng phước vô thượng ở đời.”"
+    },
+    {
+      "id": "F06",
+      "seg_id": "an4.181:4.2",
+      "severity": "LOW",
+      "category": "punctuation_consistency",
+      "verdict": "ACCEPTED",
+      "reason": "Đưa dấu chấm kết câu vào bên trong dấu ngoặc đơn cong đóng (khổ diệt.’) để thống nhất hoàn toàn với an4.181:3.2, 3.6, an4.180 và an4.183:2.9.",
+      "applied_segs": [
+        "an4.181:4.2"
+      ],
+      "final_text": "Ở đây, này các Tỷ-kheo, vị Tỷ-kheo như thật rõ biết: ‘Đây là khổ’… như thật rõ biết: ‘Đây là con đường đưa đến khổ diệt.’"
+    },
+    {
+      "id": "F07",
+      "seg_id": "an4.181:3.2, 3.6",
+      "severity": "LOW",
+      "category": "capitalization_consistency",
+      "verdict": "ACCEPTED",
+      "reason": "Viết hoa chữ cái đầu lời quán chiếu độc lập mở sau dấu hai chấm (‘Cái này...’) tại cả an4.181:3.2 và 3.6, đồng bộ với an4.181:4.2, an4.180:2.8, an4.182:2.2–2.8 và an4.183:2.2.",
+      "applied_segs": [
+        "an4.181:3.2",
+        "an4.181:3.6"
+      ],
+      "final_text": "Ở đây, này các Tỷ-kheo, phàm có sắc nào thuộc quá khứ, vị lai, hiện tại, hoặc nội hay ngoại, hoặc thô hay tế, hoặc liệt hay thắng, hoặc xa hay gần, tất cả sắc ấy, vị Tỷ-kheo như thật thấy với chánh trí tuệ như sau: ‘Cái này không phải của tôi, tôi không phải là cái này, cái này không phải tự ngã của tôi.’"
+    },
+    {
+      "id": "F08",
+      "seg_id": "an4.182:1.2, 2.3, 2.5, 2.7, 2.9, 3.2",
+      "severity": "LOW",
+      "category": "number_agreement",
+      "verdict": "ACCEPTED",
+      "reason": "Sửa chư Thiên (số nhiều) thành vị trời (số ít) ở cả 6 đoạn lặp lại của an4.182 để khớp số ít với nguyên bản Pāli devo trong chuỗi liệt kê samaṇo vā brāhmaṇo vā devo vā māro vā brahmā vā koci vā, đồng thời đồng bộ với bản đã khóa an4_b02_final.json (an4.8:1.3–4.1).",
+      "applied_segs": [
+        "an4.182:1.2",
+        "an4.182:2.3",
+        "an4.182:2.5",
+        "an4.182:2.7",
+        "an4.182:2.9",
+        "an4.182:3.2"
+      ],
+      "final_text": "dù là Sa-môn, Bà-la-môn, vị trời, Ma vương, Phạm thiên hay bất kỳ ai ở đời."
+    },
+    {
+      "id": "F09",
+      "seg_id": "an4.183:2.2–2.9",
+      "severity": "LOW",
+      "category": "quote_boundary_clarity",
+      "verdict": "ACCEPTED",
+      "reason": "Đóng rõ ranh giới lời trích lồng tương ứng tiểu từ -ti (diṭṭhanti, sutanti, mutanti, viññātanti) bằng cặp ngoặc kép cong lồng luân phiên “...” bên trong cặp ngoặc đơn cong ‘...’ tại 4 đoạn an4.183:2.3, 2.5, 2.7, 2.9, giữ cân bằng tuyệt đối 6/6 ngoặc kép và 1/1 ngoặc đơn trong kinh.",
+      "applied_segs": [
+        "an4.183:2.3",
+        "an4.183:2.5",
+        "an4.183:2.7",
+        "an4.183:2.9"
+      ],
+      "final_text": "“Tôi đã thấy như vậy”, thì do đó không có lỗi;"
+    },
+    {
+      "id": "F10",
+      "seg_id": "an4.180:1.1",
+      "severity": "INFO",
+      "category": "proper_noun_symmetry",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên trú tại Bhoganagara, tại điện thờ Ānanda. để đồng bộ với bản đã khóa dn16_b06_final.json (dn16:4.7.1) và dễ hiểu với độc giả hiện đại; ghi chú từ nguyên nagara (thành) và cetiya (chi-đề/thánh điện) trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "Một thời, Thế Tôn trú tại Bhoganagara, tại điện thờ Ānanda."
+    },
+    {
+      "id": "F11",
+      "seg_id": "an4.180:1.5, 1.9; an4.183:8.1",
+      "severity": "INFO",
+      "category": "verb_register",
+      "verdict": "MODIFIED",
+      "reason": "Giữ nguyên Thế Tôn thuyết giảng như sau: tại an4.180:1.5, 1.9 theo tm_matches.json đã khóa toàn dự án; đồng thời tinh chỉnh bhagavato bhāsitaṁ tại an4.183:8.1 từ lời thuyết giảng của Thế Tôn thành lời dạy của Thế Tôn để sát nghĩa hơn và khớp nguyên văn câu Vassakāra đã khóa tại dn16_b01_final.json (dn16:1.5.11).",
+      "applied_segs": [
+        "an4.183:8.1"
+      ],
+      "final_text": "Rồi đại thần Bà-la-môn nước Ma-kiệt-đà là Vassakāra hoan hỷ, tùy hỷ lời dạy của Thế Tôn, từ chỗ ngồi đứng dậy rồi ra đi."
+    },
+    {
+      "id": "F12",
+      "seg_id": "an4.180:1.4, 1.8",
+      "severity": "INFO",
+      "category": "minor_consistency",
+      "verdict": "ACCEPTED",
+      "reason": "Bỏ lượng từ vị tại an4.180:1.8 (các Tỷ-kheo ấy vâng đáp Thế Tôn.) để đồng bộ tuyệt đối với an4.180:1.4 cho cùng mệnh đề gốc te bhikkhū bhagavato paccassosuṁ.",
+      "applied_segs": [
+        "an4.180:1.8"
+      ],
+      "final_text": "“Thưa vâng, bạch Thế Tôn,” các Tỷ-kheo ấy vâng đáp Thế Tôn."
+    },
+    {
+      "id": "F13",
+      "seg_id": "an4.181:3.2, 3.6",
+      "severity": "INFO",
+      "category": "syntax_precision",
+      "verdict": "ACCEPTED",
+      "reason": "Điều chỉnh vế nesohamasmi (= na eso ahaṁ asmi) về đúng cấu trúc chủ ngữ ahaṁ (tôi không phải là cái này) tại cả an4.181:3.2 và 3.6, khớp với bản đã khóa mn109_b01_final.json (mn109:13.2) và mn140_b01_final.json (mn140:14.8).",
+      "applied_segs": [
+        "an4.181:3.2",
+        "an4.181:3.6"
+      ],
+      "final_text": "Ở đây, này các Tỷ-kheo, phàm có sắc nào thuộc quá khứ, vị lai, hiện tại, hoặc nội hay ngoại, hoặc thô hay tế, hoặc liệt hay thắng, hoặc xa hay gần, tất cả sắc ấy, vị Tỷ-kheo như thật thấy với chánh trí tuệ như sau: ‘Cái này không phải của tôi, tôi không phải là cái này, cái này không phải tự ngã của tôi.’"
+    },
+    {
+      "id": "F14",
+      "seg_id": "an4.181:1.3, 1.7, 4.1, 4.3",
+      "severity": "INFO",
+      "category": "nuance_note",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên bắn trúng đích khớp với dict_lookup.json và tm_matches.json (đồng bộ an3_b30_final.json an3.133:1.3–3.3), không sửa thân kinh; ghi chú đầy đủ các lớp nghĩa và thảo luận từ nguyên về akkhaṇavedhī (a-khaṇa / tia chớp) trong philological_notes.",
+      "applied_segs": [],
+      "final_text": "Ở đây, này các Tỷ-kheo, người chiến sĩ thiện xảo về thế đứng, là người bắn xa, bắn trúng đích và phá vỡ được khối lớn."
+    },
+    {
+      "id": "F15",
+      "seg_id": "an4.183:4.1–7.2",
+      "severity": "INFO",
+      "category": "phrasing_naturalness",
+      "verdict": "ACCEPTED",
+      "reason": "Chỉnh cú pháp cả 8 phân đoạn an4.183:4.1–7.2 sang đối với điều được ... nào, khi (không) nói ra mà ... giúp câu Việt mạch lạc, tự nhiên và bảo toàn trọn vẹn phân từ phủ định abhāsato cùng trật tự đối lập cực thiện/bất thiện.",
+      "applied_segs": [
+        "an4.183:4.1",
+        "an4.183:4.2",
+        "an4.183:5.1",
+        "an4.183:5.2",
+        "an4.183:6.1",
+        "an4.183:6.2",
+        "an4.183:7.1",
+        "an4.183:7.2"
+      ],
+      "final_text": "Còn này Bà-la-môn, đối với điều được thấy nào, khi không nói ra mà các pháp thiện suy giảm, các pháp bất thiện tăng trưởng, thì Ta nói nên nói điều được thấy như vậy."
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "an4.180:0.3, 1.6, 2.1, 3.9, 5.10, 7.10, 9.10, 9.11, 10.4",
+      "term": "mahāpadesa (Mahāpadesasutta)",
+      "note": "Từ nguyên mahā (lớn) + apadesa (sự chỉ ra, viện dẫn thẩm quyền/nguồn phát ngôn) nghĩa sát chữ là bốn Đại Viện Dẫn hoặc Đại Chuẩn Cứ (khắc phục lỗi dịch lệch nghĩa Căn Cứ Địa của bản HTMC tại AN 4.180). Tuy nhiên, để bảo toàn đồng bộ liên Nikāya với bản đã khóa dn16_b06_final.json (dn16:4.5.0–4.11.14), tm_matches.json và nhãn config.py:1494 (Tứ Đại Giáo Pháp), lô an4_b31 chốt thống nhất 100% trong bài là Kinh Đại Giáo Pháp (:0.3), Đại giáo pháp (7 đoạn chánh văn) và Niết-bàn cùng Đại Giáo Pháp. (:10.4). Lưu ý điều phối viên cập nhật config.py:8788 từ Kinh Đại Thẩm Định thành Kinh Đại Giáo Pháp (F01)."
+    },
+    {
+      "seg_id": "an4.180:0.2, 9.13, 10.1",
+      "term": "18. Sañcetaniyavagga / Cetanā",
+      "note": "Trong Pāli Nikāya sơ kỳ, cetanā/sañcetanā chỉ ý định, chủ ý hay sự tác thành ý hành (tư); thành tố Tâm Sở (cetasika) là lớp thuật ngữ phân loại của truyền thống Vi Diệu Pháp (Abhidhamma). Lô an4_b31 giữ nguyên 18. Phẩm Tư Tâm Sở và Tư Tâm Sở để bảo toàn nhất quán nội bộ Phẩm 18 (an4.171–4.179) cùng bản đã khóa sn12_b12_final.json (sn12.38–40) và config.py:8334/8779; tuyệt đối không đổi thành tác ý vì Hiến pháp v1.1.0 đã khóa cứng tác ý cho manasikāra (F04)."
+    },
+    {
+      "seg_id": "an4.180:1.1, 6.2, 7.2, 8.2, 9.2",
+      "term": "Bhoganagara / Ānandacetiya; āgatāgama / mātikādhara",
+      "note": "Giữ nguyên trú tại Bhoganagara, tại điện thờ Ānanda. đồng bộ với dn16_b06_final.json (dn16:4.7.1); ghi nhận thành tố nagara nghĩa là thành thị và cetiya là chi-đề/thánh điện tôn kính (không nhất thiết là đền thờ kín hậu kỳ) (F10). Ở công thức phẩm chất Trưởng lão (6.2–9.2), āgatāgamā dịch thông suốt giáo truyền và mātikādharā dịch trì Pháp yếu (các đề mục/cương yếu tóm tắt Pháp–Luật sơ kỳ, chưa đồng nhất với Mātikā của Abhidhamma)."
+    },
+    {
+      "seg_id": "an4.180:2.6–9.7",
+      "term": "sutte otāretabbāni / otāriyamānāni; vinaye sandassetabbāni / sandassiyamānāni",
+      "note": "Khôi phục đầy đủ cặp phân từ hiện tại bị động sutte otāriyamānāni vinaye sandassiyamānāni bị bản HTMC lược bỏ ở TTC 2–3 và 8–9; thay lối dịch sát nghĩa đen (calque) đối chiếu vào trong Kinh bằng kết hợp Việt ngữ tự nhiên đối chiếu với Kinh trên toàn bộ 16 phân đoạn (F03), giữ nguyên padabyañjanāni (các câu chữ) và niṭṭhaṁ gantabbaṁ (đi đến kết luận)."
+    },
+    {
+      "seg_id": "an4.180:2.9, 3.8, 4.9, 5.9, 6.9, 7.9, 8.9, 9.9, 9.12–10.4",
+      "term": "imassa bhikkhuno / tassa saṅghassa / tesaṁ therānaṁ / tassa therassa; Uddāna",
+      "note": "Bảo toàn toàn bộ hiệu đính chủ thể và số ít/nhiều so với bản HTMC: vị Tỷ-kheo này (2.9/3.8, số ít), Tăng đoàn ấy (4.9/5.9), các vị Trưởng lão ấy (6.9/7.9, số nhiều) và vị Trưởng lão ấy (8.9/9.9, số ít). Dòng kết tatiyo ghi nhận Phẩm 18 là phẩm thứ ba của bộ năm mươi thứ tư (Catutthapaṇṇāsaka); khôi phục trọn vẹn bài kệ tóm tắt 4 dòng Uddāna (10.0–10.4) điểm đủ 10 kinh an4.171–4.180."
+    },
+    {
+      "seg_id": "an4.181:1.5",
+      "term": "āhuneyyo pāhuneyyo dakkhiṇeyyo añjalikaraṇīyo anuttaraṁ puññakkhettaṁ lokassa",
+      "note": "Chuẩn hóa chính xác 4 đức tính bậc đáng cúng dường: āhuneyyo (xứng đáng được cúng dường, lễ vật mang đến từ xa), pāhuneyyo (từ pāhuna = lễ vật/sự đón tiếp khách quý → xứng đáng được đón tiếp tôn quý, khắc phục lỗi tôn kính của T1 và đồng bộ an4.34:4.1, iti90:4.1), dakkhiṇeyyo (từ dakkhiṇā = cúng phẩm tạo phước → xứng đáng thọ nhận cúng phẩm, tránh sắc thái ban phát của bố thí) và añjalikaraṇīyo (xứng đáng được chắp tay kính lễ, sát động tác añjali hơn lễ bái) (F02)."
+    },
+    {
+      "seg_id": "an4.181:1.3, 1.7, 4.1, 4.3, 5.2",
+      "term": "ṭhānakusalo / akkhaṇavedhī / mahantaṁ avijjākkhandhaṁ padāletā",
+      "note": "Dịch ṭhānakusalo là thiện xảo về thế đứng (ẩn dụ cho nền tảng giới hạnh vững chãi, sửa xạ trình của HTMC). Giữ akkhaṇavedhī là bắn trúng đích khớp dict_lookup.json và TM an3.133 (F14), đồng thời ghi nhận cách giải thích chú giải và học thuật hiện đại liên hệ a-khaṇa (bắn chuẩn xác không lỡ nhịp hoặc nhanh như tia chớp). Ở 5.2, khandha trong avijjākkhandhaṁ mang nghĩa khối/đống (đối xứng mahā kāya = khối lớn), không phải một trong Ngũ uẩn."
+    },
+    {
+      "seg_id": "an4.181:3.2, 3.6, 4.2, 5.4",
+      "term": "netaṁ mama, nesohamasmi, na meso attā",
+      "note": "Sửa vế nesohamasmi (= na eso ahaṁ asmi) về đúng chủ ngữ ahaṁ (tôi không phải là cái này), đồng bộ với mn109:13.2 và mn140:14.8 (F13). Chuẩn hóa viết hoa đầu lời quán chiếu (‘Cái này...’) sau dấu hai chấm (F07), đặt dấu chấm trong ngoặc tại 4.2 (‘...khổ diệt.’) (F06) và thống nhất khoảng trắng quanh dấu lược … tại 5.4 (F05)."
+    },
+    {
+      "seg_id": "an4.182:1.1–3.2",
+      "term": "pāṭibhogo / devo / pubbe attanā katāni ... dukkhavipākāni",
+      "note": "Chốt pāṭibhogo là người bảo đảm (bảo lãnh/surety), sửa lỗi dịch thành sự an toàn của bản HTMC. Sửa chư Thiên sang số ít vị trời ở cả 6 đoạn lặp để khớp ngữ pháp số ít với nguyên bản devo và đồng bộ an4.8:1.3–4.1 (F08), đồng thời loại bỏ từ Nhân bị HTMC tự thêm ngoài Pāli gốc. Tại 2.8, khôi phục trọn vẹn cụm pubbe attanā katāni (do chính mình đã tạo tác từ thuở trước) và dịch sát chuỗi tính từ saṅkilesikāni, ponobhavikāni, sadarāni, dukkhavipākāni, āyatiṁ jātijarāmaraṇikāni."
+    },
+    {
+      "seg_id": "an4.183:2.2–2.9, 4.1–7.2, 8.1",
+      "term": "diṭṭhaṁ sutaṁ mutaṁ viññātaṁ; abhāsato; bhagavato bhāsitaṁ",
+      "note": "Đồng bộ 4 phương thức nhận thức theo an4.23–24 đã khóa (điều được thấy, điều được nghe, điều được cảm nhận [mutaṁ: mùi, vị, xúc], điều được thức tri). Đặt dấu ngoặc kép lồng luân phiên đánh dấu rõ ranh giới tiểu từ -ti trong lời Vassakāra (2.3, 2.5, 2.7, 2.9) (F09). Trọng yếu nhất ở 4.2, 5.2, 6.2, 7.2: bảo toàn tuyệt đối phân từ hiện tại phủ định abhāsato (khi không nói ra) cùng trật tự mệnh đề gốc MS kusalā dhammā parihāyanti, akusalā dhammā abhivaḍḍhanti (khác cách diễn ý khẳng định ở HTMC/EN Sujato), và làm mượt cú pháp Việt (F15). Tại 8.1, chỉnh bhagavato bhāsitaṁ thành lời dạy của Thế Tôn khớp dn16:1.5.11 (F11)."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an4.180:0.3, 10.4",
+      "update": "Đổi Kinh Đại Thẩm Định → Kinh Đại Giáo Pháp (:0.3) và Niết-bàn cùng Đại Thẩm Định. → Niết-bàn cùng Đại Giáo Pháp. (:10.4) để đồng bộ 100% mahāpadesa giữa tiêu đề, 7 đoạn chánh văn (Đại giáo pháp), kệ Uddāna và dn16_b06_final.json; điều phối viên cần cập nhật config.py:8788 (F01 MODIFIED)."
+    },
+    {
+      "seg_id": "an4.180:1.8",
+      "update": "Đổi các vị Tỷ-kheo ấy → các Tỷ-kheo ấy để đồng bộ nguyên văn với an4.180:1.4 (F12 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.180:2.6–9.7 (16 đoạn)",
+      "update": "Đổi đối chiếu vào trong Kinh → đối chiếu với Kinh trên toàn bộ 16 đoạn lặp (F03 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.181:1.5",
+      "update": "Đổi xứng đáng được tôn kính, xứng đáng được bố thí, xứng đáng được chắp tay lễ bái → xứng đáng được đón tiếp tôn quý, xứng đáng thọ nhận cúng phẩm, xứng đáng được chắp tay kính lễ (sửa nghĩa pāhuneyyo/dakkhiṇeyyo/añjalikaraṇīyo, khớp an4.34:4.1 và iti90:4.1) (F02 MODIFIED)."
+    },
+    {
+      "seg_id": "an4.181:3.2, 3.6, 4.2, 5.4",
+      "update": "Đổi ‘cái này không phải của tôi, cái này không phải là tôi...’ → ‘Cái này không phải của tôi, tôi không phải là cái này...’ (F07, F13 ACCEPTED); đổi khổ diệt’. → khổ diệt.’ ở 4.2 (F06 ACCEPTED); bỏ khoảng trắng trước … tại 5.4 (F05 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.182:1.2, 2.3, 2.5, 2.7, 2.9, 3.2",
+      "update": "Đổi chư Thiên → vị trời khớp số ít của devo và đồng bộ an4.8:1.3–4.1 (F08 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.183:2.3, 2.5, 2.7, 2.9",
+      "update": "Bổ sung ngoặc kép lồng luân phiên và viết hoa đầu lời trích -ti: “Tôi đã thấy/nghe/cảm nhận/thức tri như vậy”, (F09 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.183:4.1–7.2",
+      "update": "Đổi khi (không) nói điều được ... nào mà → đối với điều được ... nào, khi (không) nói ra mà (giữ nguyên cực phủ định abhāsato) (F15 ACCEPTED)."
+    },
+    {
+      "seg_id": "an4.183:8.1",
+      "update": "Đổi lời thuyết giảng của Thế Tôn → lời dạy của Thế Tôn khớp dn16:1.5.11 (F11 MODIFIED)."
+    }
+  ]
+}

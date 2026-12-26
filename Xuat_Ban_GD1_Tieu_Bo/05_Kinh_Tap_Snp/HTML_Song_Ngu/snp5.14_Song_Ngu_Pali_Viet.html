@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snp 5.14 — Câu Hỏi Của Thanh Niên Udaya (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Snp 5.14 · Câu Hỏi Của Thanh Niên Udaya</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SNP.html">Mục lục</a> · <a class="nav-link" href="snp5.13_Song_Ngu_Pali_Viet.html">&larr; Snp 5.13</a> · <a class="nav-link" href="snp5.15_Song_Ngu_Pali_Viet.html">Snp 5.15 &rarr;</a></div>
+    <h1 class="doc-title">Snp 5.14 — Câu Hỏi Của Thanh Niên Udaya</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Udayamāṇavapucchā</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Tập (Sutta Nipāta) — Phẩm 5: Phẩm Đường Đến Bờ Kia (Pārāyanavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 35 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-snp5.14:0.1"><div class="vi-line"><span class="seg-id">snp5.14:0.1</span> Kinh Tập 5.14</div><div class="pali-line">Sutta Nipāta 5.14</div></div><div class="seg seg-h1" id="seg-snp5.14:0.2"><div class="vi-line"><span class="seg-id">snp5.14:0.2</span> Câu Hỏi Của Thanh Niên Udaya</div><div class="pali-line">Udayamāṇavapucchā</div></div><div class="seg seg-verse" id="seg-snp5.14:1.1"><div class="vi-line"><span class="seg-id">snp5.14:1.1</span> “Bậc hành thiền, không trần cấu, đang an tọa,</div><div class="pali-line">“Jhāyiṁ virajamāsīnaṁ,</div></div><div class="seg seg-para" id="seg-snp5.14:1.2"><div class="vi-line"><span class="seg-id">snp5.14:1.2</span> (Tôn giả Udaya thưa)</div><div class="pali-line">(iccāyasmā udayo)</div></div><div class="seg seg-verse" id="seg-snp5.14:1.3"><div class="vi-line"><span class="seg-id">snp5.14:1.3</span> Bậc đã làm xong việc cần làm, không còn lậu hoặc;</div><div class="pali-line">Katakiccaṁ anāsavaṁ;</div></div><div class="seg seg-verse" id="seg-snp5.14:1.4"><div class="vi-line"><span class="seg-id">snp5.14:1.4</span> Bậc đã đến bờ bên kia của tất cả các pháp,</div><div class="pali-line">Pāraguṁ sabbadhammānaṁ,</div><div class="diff-note"><strong>Đối chiếu (snp5.14:1.4):</strong> Đối chiếu HT. Thích Minh Châu: Về tất cả mọi pháp, ... Ðã đạt bờ bên kia, — Khôi phục đúng quan hệ sở hữu cách Pāraguṁ sabbadhammānaṁ (bờ bên kia của tất cả các pháp), thay vì gắn sabbadhammānaṁ vào câu hỏi (pañhena).</div></div><div class="seg seg-verse" id="seg-snp5.14:1.5"><div class="vi-line"><span class="seg-id">snp5.14:1.5</span> Con mang lòng mong cầu, tìm đến với câu hỏi;</div><div class="pali-line">Atthi pañhena āgamaṁ;</div><div class="phil-note"><strong>Ngữ văn học (snp5.14:1.5):</strong> ‘Atthi pañhena āgamaṁ’ là công thức mở đầu kinh điển xuyên suốt Pārāyanavagga (Snp 5.4, 5.14, 5.15, 5.16): ‘atthi’ không phải động từ ‘atthi’ (là/có) mà là dạng rút ngắn nguyên âm theo niêm luật của ‘atthī’ (Skt. arthin = người có nhu cầu, người mong cầu; Cūḷaniddesa: ‘atthiko icchanto’). Dịch thống nhất là ‘Con mang lòng mong cầu, tìm đến với câu hỏi’.</div></div><div class="seg seg-verse" id="seg-snp5.14:1.6"><div class="vi-line"><span class="seg-id">snp5.14:1.6</span> Xin Ngài tuyên thuyết chánh trí giải thoát,</div><div class="pali-line">Aññāvimokkhaṁ pabrūhi,</div><div class="phil-note"><strong>Ngữ văn học (snp5.14:1.6):</strong> ‘Aññāvimokkhaṁ ... avijjāya pabhedanaṁ’: ‘aññā’ (ā-√ñā) là chánh trí rốt ráo, cứu cánh trí chứng quả A-la-hán; ghép với ‘vimokkha’ (sự giải thoát) chỉ sự giải thoát bằng chánh trí đồng nhất với sự phá tan vô minh (‘avijjāya pabhedanaṁ’), trở thành câu hỏi hạt nhân cho hai khổ kệ đáp lời 2–3 của Thế Tôn.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp5.14:1.7"><div class="vi-line"><span class="seg-id">snp5.14:1.7</span> Sự phá tan vô minh.”</div><div class="pali-line">Avijjāya pabhedanaṁ”.</div></div><div class="seg seg-verse" id="seg-snp5.14:2.1"><div class="vi-line"><span class="seg-id">snp5.14:2.1</span> “Sự đoạn tận các dục tham,</div><div class="pali-line">“Pahānaṁ kāmacchandānaṁ,</div></div><div class="seg seg-para" id="seg-snp5.14:2.2"><div class="vi-line"><span class="seg-id">snp5.14:2.2</span> (Này Udaya, Thế Tôn đáp)</div><div class="pali-line">(udayāti bhagavā)</div></div><div class="seg seg-verse" id="seg-snp5.14:2.3"><div class="vi-line"><span class="seg-id">snp5.14:2.3</span> Cùng với các nỗi ưu não, cả hai thứ ấy;</div><div class="pali-line">Domanassāna cūbhayaṁ;</div><div class="diff-note"><strong>Đối chiếu (snp5.14:2.3):</strong> Đối chiếu HT. Thích Minh Châu: Ðoạn ước muốn, dục vọng, / Và cả hai loại ưu, — Hiệu đính cú pháp cūbhayaṁ (ca ubhayaṁ): &#x27;cả hai&#x27; chỉ cặp kāmacchandānaṁ (dục tham) và domanassānaṁ (ưu não), không phải &#x27;cả hai loại ưu&#x27;.</div></div><div class="seg seg-verse" id="seg-snp5.14:2.4"><div class="vi-line"><span class="seg-id">snp5.14:2.4</span> Và sự xua tan hôn trầm,</div><div class="pali-line">Thinassa ca panūdanaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp5.14:2.5"><div class="vi-line"><span class="seg-id">snp5.14:2.5</span> Sự ngăn chặn các tâm hối quá.</div><div class="pali-line">Kukkuccānaṁ nivāraṇaṁ.</div></div><div class="seg seg-verse" id="seg-snp5.14:3.1"><div class="vi-line"><span class="seg-id">snp5.14:3.1</span> Thanh tịnh trọn vẹn nhờ xả và niệm,</div><div class="pali-line">Upekkhāsatisaṁsuddhaṁ,</div><div class="phil-note"><strong>Ngữ văn học (snp5.14:3.1):</strong> ‘Upekkhāsatisaṁsuddhaṁ, dhammatakkapurejavaṁ’: vế đầu vang vọng trực tiếp công thức Tứ thiền kinh điển (‘upekkhāsatipārisuddhiṁ’ — thanh tịnh trọn vẹn nhờ xả và niệm), sau khi năm triền cái (kāmacchanda, domanassa, thina, kukkucca) đã được đoạn trừ ở khổ 2; vế sau (‘dhammatakkapurejavaṁ’ — có sự tư duy về Pháp đi trước) khẳng định sự hợp nhất giữa định thanh tịnh và trí quán pháp trong giải thoát sơ kỳ.</div></div><div class="seg seg-verse" id="seg-snp5.14:3.2"><div class="vi-line"><span class="seg-id">snp5.14:3.2</span> Có sự tư duy về Pháp đi trước;</div><div class="pali-line">dhammatakkapurejavaṁ;</div></div><div class="seg seg-verse" id="seg-snp5.14:3.3"><div class="vi-line"><span class="seg-id">snp5.14:3.3</span> Đó là chánh trí giải thoát mà Ta tuyên thuyết,</div><div class="pali-line">Aññāvimokkhaṁ pabrūmi,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp5.14:3.4"><div class="vi-line"><span class="seg-id">snp5.14:3.4</span> Chính là sự phá tan vô minh.”</div><div class="pali-line">avijjāya pabhedanaṁ”.</div></div><div class="seg seg-verse" id="seg-snp5.14:4.1"><div class="vi-line"><span class="seg-id">snp5.14:4.1</span> “Thế gian bị cái gì trói buộc,</div><div class="pali-line">“Kiṁsu saṁyojano loko,</div></div><div class="seg seg-verse" id="seg-snp5.14:4.2"><div class="vi-line"><span class="seg-id">snp5.14:4.2</span> Cái gì là sự vận hành của nó;</div><div class="pali-line">kiṁsu tassa vicāraṇaṁ;</div></div><div class="seg seg-verse" id="seg-snp5.14:4.3"><div class="vi-line"><span class="seg-id">snp5.14:4.3</span> Nhờ đoạn tận hoàn toàn cái gì,</div><div class="pali-line">Kissassa vippahānena,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp5.14:4.4"><div class="vi-line"><span class="seg-id">snp5.14:4.4</span> Mà được gọi là Niết-bàn?”</div><div class="pali-line">nibbānaṁ iti vuccati”.</div></div><div class="seg seg-verse" id="seg-snp5.14:5.1"><div class="vi-line"><span class="seg-id">snp5.14:5.1</span> “Thế gian bị hỷ trói buộc,</div><div class="pali-line">“Nandisaṁyojano loko,</div></div><div class="seg seg-verse" id="seg-snp5.14:5.2"><div class="vi-line"><span class="seg-id">snp5.14:5.2</span> Suy tầm là sự vận hành của nó;</div><div class="pali-line">vitakkassa vicāraṇaṁ;</div></div><div class="seg seg-verse" id="seg-snp5.14:5.3"><div class="vi-line"><span class="seg-id">snp5.14:5.3</span> Nhờ đoạn tận hoàn toàn khát ái,</div><div class="pali-line">Taṇhāya vippahānena,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp5.14:5.4"><div class="vi-line"><span class="seg-id">snp5.14:5.4</span> Mà được gọi là Niết-bàn.”</div><div class="pali-line">nibbānaṁ iti vuccati”.</div></div><div class="seg seg-verse" id="seg-snp5.14:6.1"><div class="vi-line"><span class="seg-id">snp5.14:6.1</span> “Với người sống chánh niệm như thế nào,</div><div class="pali-line">“Kathaṁ satassa carato,</div></div><div class="seg seg-verse" id="seg-snp5.14:6.2"><div class="vi-line"><span class="seg-id">snp5.14:6.2</span> Thì thức sẽ chấm dứt;</div><div class="pali-line">viññāṇaṁ uparujjhati;</div></div><div class="seg seg-verse" id="seg-snp5.14:6.3"><div class="vi-line"><span class="seg-id">snp5.14:6.3</span> Chúng con đến thỉnh hỏi Thế Tôn,</div><div class="pali-line">Bhagavantaṁ puṭṭhumāgamma,</div><div class="diff-note"><strong>Đối chiếu (snp5.14:6.3):</strong> Đối chiếu HT. Thích Minh Châu: Con đến hỏi Thế Tôn, — Phản ánh chính xác động từ ngôi thứ nhất số nhiều suṇoma ở câu 6.4 (Udaya đại diện hội chúng thỉnh hỏi Thế Tôn).</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp5.14:6.4"><div class="vi-line"><span class="seg-id">snp5.14:6.4</span> Xin được lắng nghe lời dạy của Ngài.”</div><div class="pali-line">taṁ suṇoma vaco tava”.</div></div><div class="seg seg-verse" id="seg-snp5.14:7.1"><div class="vi-line"><span class="seg-id">snp5.14:7.1</span> “Cả bên trong lẫn bên ngoài,</div><div class="pali-line">“Ajjhattañca bahiddhā ca,</div></div><div class="seg seg-verse" id="seg-snp5.14:7.2"><div class="vi-line"><span class="seg-id">snp5.14:7.2</span> Đối với người không hoan hỷ cảm thọ;</div><div class="pali-line">Vedanaṁ nābhinandato;</div></div><div class="seg seg-verse" id="seg-snp5.14:7.3"><div class="vi-line"><span class="seg-id">snp5.14:7.3</span> Với người sống chánh niệm như vậy,</div><div class="pali-line">Evaṁ satassa carato,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-snp5.14:7.4"><div class="vi-line"><span class="seg-id">snp5.14:7.4</span> Thức sẽ chấm dứt.”</div><div class="pali-line">Viññāṇaṁ uparujjhatī”ti.</div></div><div class="seg seg-para" id="seg-snp5.14:7.5"><div class="vi-line"><span class="seg-id">snp5.14:7.5</span> Câu hỏi của thanh niên Udaya thứ mười ba.</div><div class="pali-line">Udayamāṇavapucchā terasamā.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SNP.html">Mục lục</a> · <a class="nav-link" href="snp5.13_Song_Ngu_Pali_Viet.html">&larr; Snp 5.13</a> · <a class="nav-link" href="snp5.15_Song_Ngu_Pali_Viet.html">Snp 5.15 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>5.14. Câu hỏi của thanh niên Udaya</h2><p>- **Mã kinh:** `SNP 5.14` (*Udayamāṇavapucchā*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Tập (Suttanipāta)<br>- **Phẩm / Chương:** Chương 5: Phẩm Con Đường Đến Bờ Bên Kia (Pārāyanavagga)<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SNP 5.14 — *Udayamāṇavapucchā*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/05_Kinh_Tap_snp/snp5.14_Udayamanavapuccha.md)<br>- **Nguồn gốc:** [https://suttacentral.net/snp5.14](https://suttacentral.net/snp5.14)</p><p>---</p><p>Udaya:</p><p>&gt; 1105. Tôn giả U-da-ya:<br>&gt; Con đến với câu hỏi,<br>&gt; Về tất cả mọi pháp,<br>&gt; Ðể hỏi bậc tu thiền,<br>&gt; Bậc an tọa không bụi;<br>&gt; Trách nhiệm đã làm xong,<br>&gt; Bậc không có lậu hoặc,<br>&gt; Ðã đạt bờ bên kia,<br>&gt; Hãy nói trí giải thoát<br>&gt; Ðể phá hoại vô minh.</p><p>Thế Tôn:</p><p>&gt; 1106. Ðây lời Thế Tôn nói:<br>&gt; Hỡi này U-đa-ya,<br>&gt; Ðoạn ước muốn, dục vọng,<br>&gt; Và cả hai loại ưu,<br>&gt; Và trừ bỏ hôn trầm,<br>&gt; Ngăn chận mọi hối hận.<br>&gt;<br>&gt; 1107. Ta nói trí giải thoát,<br>&gt; Ðể phá hoại vô minh,<br>&gt; Thanh tịnh nhờ xả niệm,<br>&gt; Suy tư pháp đi trước.</p><p>Udaya:</p><p>&gt; 1108. Ðời cái gì trói buộc,<br>&gt; Cái gì, đời vận hành?<br>&gt; Do đoạn được cái gì,<br>&gt; Ðược gọi là Niết-bàn?</p><p>Thế Tôn:</p><p>&gt; 1109. Ðời bị hỷ trói buộc,<br>&gt; Suy tầm là sở hành,<br>&gt; Do đoạn được khát ái,<br>&gt; Ðược gọi là Niết-bàn.</p><p>Udaya:</p><p>&gt; 1110. Người sở hành chánh niệm,<br>&gt; Thức được diệt thế nào?<br>&gt; Con đến hỏi Thế Tôn,<br>&gt; Nghe lời Thế Tôn nói.</p><p>Thế Tôn:</p><p>&gt; 1111. Ai không có hoan hỷ,<br>&gt; Với nội và ngoại thọ,<br>&gt; Sở hành chánh niệm vậy,<br>&gt; Thức đạt được hoại diệt.</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb15-kt5.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb15-kt5.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

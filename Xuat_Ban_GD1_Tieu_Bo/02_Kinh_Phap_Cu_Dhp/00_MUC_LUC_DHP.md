@@ -1,0 +1,34 @@
+# MỤC LỤC: Kinh Pháp Cú (Dhammapada) — Trọn Bộ 26 Phẩm (423 Bài Kệ)
+
+- **Tổng số bài/phẩm:** `26`
+- **Tổng số phân đoạn Bilara khóa cứng 1–1:** `2,234`
+- **Bản Word trọn bộ:** `Dhp_Tron_Bo_Song_Ngu_Pali_Viet.docx` · `Dhp_Tron_Bo_Thuan_Viet.docx`
+
+| STT | Mã | Tên tiếng Việt | Tên Pāli gốc | Số đoạn | HTML Song ngữ | Word Song ngữ | Bilara JSON |
+|---:|---|---|---|---:|---|---|---|
+| 1 | `Dhp 1–20` | Phẩm 1: Phẩm Song Yếu | *Yamakavagga* | 108 | [Đọc HTML](HTML_Song_Ngu/dhp1-20_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/dhp1-20_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/dhp1-20_translation-vi-chuan.json) |
+| 2 | `Dhp 21–32` | Phẩm 2: Phẩm Không Phóng Dật | *Appamādavagga* | 63 | [Đọc HTML](HTML_Song_Ngu/dhp21-32_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/dhp21-32_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/dhp21-32_translation-vi-chuan.json) |
+| 3 | `Dhp 33–43` | Phẩm 3: Phẩm Tâm | *Cittavagga* | 57 | [Đọc HTML](HTML_Song_Ngu/dhp33-43_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/dhp33-43_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/dhp33-43_translation-vi-chuan.json) |
+| 4 | `Dhp 44–59` | Phẩm 4: Phẩm Hoa | *Pupphavagga* | 80 | [Đọc HTML](HTML_Song_Ngu/dhp44-59_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/dhp44-59_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/dhp44-59_translation-vi-chuan.json) |
+| 5 | `Dhp 60–75` | Phẩm 5: Phẩm Kẻ Ngu | *Bālavagga* | 87 | [Đọc HTML](HTML_Song_Ngu/dhp60-75_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/dhp60-75_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/dhp60-75_translation-vi-chuan.json) |
+| 6 | `Dhp 76–89` | Phẩm 6: Phẩm Bậc Hiền Trí | *Paṇḍitavagga* | 75 | [Đọc HTML](HTML_Song_Ngu/dhp76-89_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/dhp76-89_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/dhp76-89_translation-vi-chuan.json) |
+| 7 | `Dhp 90–99` | Phẩm 7: Phẩm A-la-hán | *Arahantavagga* | 58 | [Đọc HTML](HTML_Song_Ngu/dhp90-99_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/dhp90-99_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/dhp90-99_translation-vi-chuan.json) |
+| 8 | `Dhp 100–115` | Phẩm 8: Phẩm Ngàn | *Sahassavagga* | 86 | [Đọc HTML](HTML_Song_Ngu/dhp100-115_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/dhp100-115_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/dhp100-115_translation-vi-chuan.json) |
+| 9 | `Dhp 116–128` | Phẩm 9: Phẩm Ác | *Pāpavagga* | 72 | [Đọc HTML](HTML_Song_Ngu/dhp116-128_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/dhp116-128_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/dhp116-128_translation-vi-chuan.json) |
+| 10 | `Dhp 129–145` | Phẩm 10: Phẩm Hình Phạt | *Daṇḍavagga* | 85 | [Đọc HTML](HTML_Song_Ngu/dhp129-145_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/dhp129-145_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/dhp129-145_translation-vi-chuan.json) |
+| 11 | `Dhp 146–156` | Phẩm 11: Phẩm Già | *Jarāvagga* | 59 | [Đọc HTML](HTML_Song_Ngu/dhp146-156_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/dhp146-156_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/dhp146-156_translation-vi-chuan.json) |
+| 12 | `Dhp 157–166` | Phẩm 12: Phẩm Tự Ngã | *Attavagga* | 58 | [Đọc HTML](HTML_Song_Ngu/dhp157-166_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/dhp157-166_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/dhp157-166_translation-vi-chuan.json) |
+| 13 | `Dhp 167–178` | Phẩm 13: Phẩm Thế Gian | *Lokavagga* | 63 | [Đọc HTML](HTML_Song_Ngu/dhp167-178_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/dhp167-178_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/dhp167-178_translation-vi-chuan.json) |
+| 14 | `Dhp 179–196` | Phẩm 14: Phẩm Đức Phật | *Buddhavagga* | 88 | [Đọc HTML](HTML_Song_Ngu/dhp179-196_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/dhp179-196_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/dhp179-196_translation-vi-chuan.json) |
+| 15 | `Dhp 197–208` | Phẩm 15: Phẩm An Lạc | *Sukhavagga* | 63 | [Đọc HTML](HTML_Song_Ngu/dhp197-208_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/dhp197-208_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/dhp197-208_translation-vi-chuan.json) |
+| 16 | `Dhp 209–220` | Phẩm 16: Phẩm Hỷ Ái | *Piyavagga* | 61 | [Đọc HTML](HTML_Song_Ngu/dhp209-220_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/dhp209-220_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/dhp209-220_translation-vi-chuan.json) |
+| 17 | `Dhp 221–234` | Phẩm 17: Phẩm Phẫn Nộ | *Kodhavagga* | 70 | [Đọc HTML](HTML_Song_Ngu/dhp221-234_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/dhp221-234_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/dhp221-234_translation-vi-chuan.json) |
+| 18 | `Dhp 235–255` | Phẩm 18: Phẩm Cấu Uế | *Malavagga* | 104 | [Đọc HTML](HTML_Song_Ngu/dhp235-255_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/dhp235-255_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/dhp235-255_translation-vi-chuan.json) |
+| 19 | `Dhp 256–272` | Phẩm 19: Phẩm Pháp Trú | *Dhammaṭṭhavagga* | 84 | [Đọc HTML](HTML_Song_Ngu/dhp256-272_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/dhp256-272_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/dhp256-272_translation-vi-chuan.json) |
+| 20 | `Dhp 273–289` | Phẩm 20: Phẩm Đạo | *Maggavagga* | 86 | [Đọc HTML](HTML_Song_Ngu/dhp273-289_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/dhp273-289_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/dhp273-289_translation-vi-chuan.json) |
+| 21 | `Dhp 290–305` | Phẩm 21: Phẩm Tạp Lục | *Pakiṇṇakavagga* | 81 | [Đọc HTML](HTML_Song_Ngu/dhp290-305_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/dhp290-305_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/dhp290-305_translation-vi-chuan.json) |
+| 22 | `Dhp 306–319` | Phẩm 22: Phẩm Địa Ngục | *Nirayavagga* | 71 | [Đọc HTML](HTML_Song_Ngu/dhp306-319_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/dhp306-319_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/dhp306-319_translation-vi-chuan.json) |
+| 23 | `Dhp 320–333` | Phẩm 23: Phẩm Voi | *Nāgavagga* | 68 | [Đọc HTML](HTML_Song_Ngu/dhp320-333_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/dhp320-333_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/dhp320-333_translation-vi-chuan.json) |
+| 24 | `Dhp 334–359` | Phẩm 24: Phẩm Khát Ái | *Taṇhāvagga* | 124 | [Đọc HTML](HTML_Song_Ngu/dhp334-359_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/dhp334-359_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/dhp334-359_translation-vi-chuan.json) |
+| 25 | `Dhp 360–382` | Phẩm 25: Phẩm Tỷ-kheo | *Bhikkhuvagga* | 113 | [Đọc HTML](HTML_Song_Ngu/dhp360-382_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/dhp360-382_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/dhp360-382_translation-vi-chuan.json) |
+| 26 | `Dhp 383–423` | Phẩm 26: Phẩm Bà-la-môn | *Brāhmaṇavagga* | 270 | [Đọc HTML](HTML_Song_Ngu/dhp383-423_Song_Ngu_Pali_Viet.html) | [DOCX](Word_DOCX/dhp383-423_Song_Ngu_Pali_Viet.docx) | [JSON](Bilara_JSON/dhp383-423_translation-vi-chuan.json) |

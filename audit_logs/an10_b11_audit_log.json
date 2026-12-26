@@ -1,0 +1,248 @@
+{
+  "batch_id": "an10_b11",
+  "phase": "phase5_19",
+  "role": "T2_ADJUDICATOR_CLEAN_CONTEXT",
+  "uids": [
+    "an10.41",
+    "an10.42",
+    "an10.43",
+    "an10.44",
+    "an10.45"
+  ],
+  "sutta_range": "an10.41..an10.45",
+  "label": "AN 10.41–10.45 Phẩm 5 (Akkosavagga) 1/2 (128 đoạn)",
+  "segment_count": 128,
+  "t1_sha256": "f683eeac0507e02d48598342ea181ad228c5114f1ce234aaa94e5889a9ecb4d6",
+  "final_sha256": "00806ae5069424302ac5449128e19d589f98d85bddc5b28b73da78d1f0bc9709",
+  "gate1_note": "Gate 1 PASS (hard_errors=0, warnings=0, t1_sha256=f683eeac0507e02d48598342ea181ad228c5114f1ce234aaa94e5889a9ecb4d6).",
+  "gate1_warning_resolutions": [],
+  "r1_total_findings": 12,
+  "decision_counts": {
+    "ACCEPTED": 8,
+    "MODIFIED": 0,
+    "REJECTED": 4
+  },
+  "edited_segments_count": 7,
+  "adjudications": [
+    {
+      "id": "F01",
+      "key": "an10.45:5.1",
+      "severity": "H",
+      "category": "accuracy_semantics",
+      "decision": "ACCEPTED",
+      "rationale": "Kiểm chứng từ điển DPD (dpdict.net) xác nhận động từ pattheti có hai nghĩa: (1) mong cầu/ước muốn (được en_sujato.json dùng theo lối dịch mặt chữ \"longs for\") và (2) mưu đồ hãm hại/muốn giết (\"plots against; wishes to kill\"; chú giải ghi antaraṁ passitvā ghātetuṁ icchati). Trong bối cảnh tranh đoạt hậu cung (song song Luật Pācittiya 83) và hệ quả nghi kỵ ngay sau đó ở an10.45:5.2–5.4 (\"Tesaṁ evaṁ hoti: ... Siyā nu kho pabbajitassa kamman’ti\"), chỉ nghĩa 2 mới hợp logic. Bản HTMC (\"cha giết con, hay con muốn giết cha\") bất đối xứng và thu hẹp vế đầu thành hành động đã hoàn tất. Chấp thuận \"rắp tâm mưu hại\" cho cả hai vế vì đối xứng, diễn đạt rõ ý đồ mà không suy diễn thành đã giết.",
+      "applied_change": "an10.45:5.1: \"hoặc cha mong cầu con, hoặc con mong cầu cha.\" → \"hoặc cha rắp tâm mưu hại con, hoặc con rắp tâm mưu hại cha.\""
+    },
+    {
+      "id": "F02",
+      "key": "an10.45:2.1",
+      "severity": "M",
+      "category": "syntax_punctuation",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận hoàn toàn: mệnh đề tiếp theo (an10.45:2.2 \"sā tena gabbhaṁ gaṇhāti\") không có trợ từ kết trích \"ti\" trong nguyên bản Pāli. Dấu hai chấm cuối câu ở MS Bilara là dấu câu dị biệt; đổi sang dấu chấm phù hợp cú pháp trần thuật tiếng Việt, khớp en_sujato.json và HTMC.",
+      "applied_change": "an10.45:2.1: \"...rồi không nhớ:\" → \"...rồi không nhớ.\""
+    },
+    {
+      "id": "F03",
+      "key": "an10.45:2.2",
+      "severity": "M",
+      "category": "syntax_punctuation",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận đồng bộ với F02: lược bỏ cặp ngoặc đơn cong ‘...’ vốn chỉ do chép dấu câu dị biệt của MS Bilara dù không có \"ti\", trả câu về lời trần thuật tự nhiên khớp en_sujato.json (\"She gets pregnant from that.\") và HTMC. Tổng ngoặc đơn cong toàn lô vẫn cân bằng tuyệt đối (21 cặp ‘ ’).",
+      "applied_change": "an10.45:2.2: \"‘Nàng do việc ấy mà mang thai.’\" → \"Nàng do việc ấy mà mang thai.\""
+    },
+    {
+      "id": "F04",
+      "key": "an10.44:2.1",
+      "severity": "L",
+      "category": "style_readability",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận lược bỏ \"thì\" và \"rồi\" lặp thừa trong cấu trúc điều kiện/thời gian, giúp câu gọn chắc và trang nghiêm mà vẫn bảo toàn trọn vẹn nghĩa của paccavekkhitvā ... upaṭṭhāpetvā ... codetabbo.",
+      "applied_change": "an10.44:2.1: \"...người khác thì sau khi quán sát lại năm pháp nơi tự thân và an lập năm pháp nơi tự thân, rồi mới nên...\" → \"...người khác, sau khi quán sát lại năm pháp nơi tự thân và an lập năm pháp nơi tự thân, mới nên...\""
+    },
+    {
+      "id": "F05",
+      "key": "an10.44:7.8",
+      "severity": "L",
+      "category": "style_readability",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận đồng bộ cấu trúc với F04 ở câu kết bài kinh, đồng thời giữ nguyên chỉ từ \"này\" (ime).",
+      "applied_change": "an10.44:7.8: \"...người khác thì sau khi quán sát lại năm pháp này nơi tự thân và an lập năm pháp này nơi tự thân, rồi mới nên...\" → \"...người khác, sau khi quán sát lại năm pháp này nơi tự thân và an lập năm pháp này nơi tự thân, mới nên...\""
+    },
+    {
+      "id": "F06",
+      "key": "an10.44:5.2",
+      "severity": "L",
+      "category": "terminology_faithfulness",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ đề xuất đổi \"chánh kiến\" sang \"trí kiến\" để giữ đồng bộ 100% với lô liền kề an10_b10 (an10.33–36:1.5/.6, quyết định T2 R1-17) đã chốt nguyên công thức \"khéo thông suốt bằng chánh kiến\" cho diṭṭhiyā suppaṭividdhā, phù hợp biến thể được duyệt trong Từ điển chuẩn v1.1.0-LOCKED (mục ditthi) và bản HTMC. Ghi nhận trong philological_notes rằng Pāli không có tiền tố sammā- và lô an10_b04 (an10.17–18) từng dùng \"bằng trí kiến\".",
+      "applied_change": "Giữ nguyên \"khéo thông suốt bằng chánh kiến\" tại an10.44:5.2."
+    },
+    {
+      "id": "F07",
+      "key": "an10.44:5.4",
+      "severity": "L",
+      "category": "terminology_faithfulness",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ đồng bộ với F06 để giữ thống nhất nguyên công thức diṭṭhiyā suppaṭividdhā trong cùng bài kinh an10.44 và với lô an10_b10.",
+      "applied_change": "Giữ nguyên \"không khéo thông suốt bằng chánh kiến\" tại an10.44:5.4."
+    },
+    {
+      "id": "F08",
+      "key": "an10.43:1.4",
+      "severity": "L",
+      "category": "terminology_clarity",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ đổi \"tội còn dư tàn / tội không dư tàn\" để bảo toàn hệ thuật ngữ Luật tạng truyền thống và đồng bộ với đoạn song song trong cùng Tăng Chi Bộ đã nghiệm thu tại an1_b04 (an1.152-159:1.1 và an1.162-169:1.1 đều dùng \"dư tàn\" cùng \"thô trọng\" cho duṭṭhulla). Ghi rõ nghĩa Luật tạng (\"còn dư phần/tư cách tu sĩ để phục hồi\" đối lập \"không còn dư phần\") trong philological_notes.",
+      "applied_change": "Giữ nguyên \"tội còn dư tàn / tội không dư tàn\" tại an10.43:1.4."
+    },
+    {
+      "id": "F09",
+      "key": "an10.41:0.1",
+      "severity": "I",
+      "category": "metadata_header",
+      "decision": "ACCEPTED",
+      "rationale": "Xác nhận giữ nguyên \"Tăng Chi Bộ 10\" tại cả năm phân đoạn :0.1 (an10.41–45:0.1) đúng chuẩn khung mẫu tiêu đề bộ toàn dự án (như đã xác nhận ở an10_b10 R1-15); đồng thời khóa :0.2 = \"5. Phẩm Mắng Nhiếc\" và :0.3 khớp tuyệt đối config.py không ngoặc đơn.",
+      "applied_change": "Không sửa đổi; giữ nguyên \"Tăng Chi Bộ 10\" tại an10.41–45:0.1."
+    },
+    {
+      "id": "F10",
+      "key": "an10.44:1.5",
+      "severity": "I",
+      "category": "style_faithfulness",
+      "decision": "REJECTED",
+      "rationale": "Bác bỏ đổi sang \"Thế Tôn thuyết như sau:\" nhằm bảo toàn Bộ nhớ Dịch (TM) thống trị trong Tăng Chi Bộ: đối soát toàn bộ các lô AN đã nghiệm thu cho thấy 53/55 câu \"Bhagavā etadavoca:\" dùng \"Thế Tôn thuyết giảng như sau:\" (chỉ 2 câu dùng \"Thế Tôn nói như sau:\"), và tm_matches.json cũng khóa mẫu này.",
+      "applied_change": "Giữ nguyên \"Thế Tôn thuyết giảng như sau:\" tại an10.44:1.5."
+    },
+    {
+      "id": "F11",
+      "key": "an10.44:6.4",
+      "severity": "I",
+      "category": "punctuation",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận bổ sung dấu phẩy sau \"khi được hỏi\" để tách bạch rõ lời dẫn với câu hỏi trực tiếp đặt trong ngoặc đơn cong.",
+      "applied_change": "an10.44:6.4: \"...thì khi được hỏi ‘Nhưng này Tôn giả,...\" → \"...thì khi được hỏi, ‘Nhưng này Tôn giả,...\""
+    },
+    {
+      "id": "F12",
+      "key": "an10.45:9.1",
+      "severity": "I",
+      "category": "style_readability",
+      "decision": "ACCEPTED",
+      "rationale": "Chấp thuận lược chữ \"quay\" thừa (nivattāpeti = \"rút quân về\") và thêm cặp dấu phẩy tách mệnh đề phụ \"sau khi điều động quân đội đúng thời\" giúp câu dài sáng rõ, cân nhịp.",
+      "applied_change": "an10.45:9.1: \"nhà vua sau khi điều động quân đội đúng thời lại từ giữa đường cho rút quân quay về.\" → \"nhà vua, sau khi điều động quân đội đúng thời, lại từ giữa đường cho rút quân về.\""
+    }
+  ],
+  "edits_applied": [
+    {
+      "seg_id": "an10.44:2.1",
+      "finding_ids": [
+        "F04"
+      ],
+      "before": "“Này các Tỷ-kheo, vị Tỷ-kheo buộc tội muốn buộc tội người khác thì sau khi quán sát lại năm pháp nơi tự thân và an lập năm pháp nơi tự thân, rồi mới nên buộc tội người khác.",
+      "after": "“Này các Tỷ-kheo, vị Tỷ-kheo buộc tội muốn buộc tội người khác, sau khi quán sát lại năm pháp nơi tự thân và an lập năm pháp nơi tự thân, mới nên buộc tội người khác.",
+      "reason": "F04: lược từ nối lặp thừa \"thì ... rồi\" để câu gọn chắc, tự nhiên và khớp an10.44:7.8."
+    },
+    {
+      "seg_id": "an10.44:6.4",
+      "finding_ids": [
+        "F11"
+      ],
+      "before": "Này các Tỷ-kheo, nếu cả hai giới bổn Pātimokkha không được vị Tỷ-kheo nắm vững tường tận, không khéo phân tích, không khéo thông thạo, không khéo phân định từng điều luật và từng văn cú, thì khi được hỏi ‘Nhưng này Tôn giả, điều này được Thế Tôn thuyết ở đâu?’ vị ấy sẽ không thể trả lời được.",
+      "after": "Này các Tỷ-kheo, nếu cả hai giới bổn Pātimokkha không được vị Tỷ-kheo nắm vững tường tận, không khéo phân tích, không khéo thông thạo, không khéo phân định từng điều luật và từng văn cú, thì khi được hỏi, ‘Nhưng này Tôn giả, điều này được Thế Tôn thuyết ở đâu?’ vị ấy sẽ không thể trả lời được.",
+      "reason": "F11: bổ sung dấu phẩy ngắt trước câu hỏi trực tiếp trong ngoặc đơn cong."
+    },
+    {
+      "seg_id": "an10.44:7.8",
+      "finding_ids": [
+        "F05"
+      ],
+      "before": "Này các Tỷ-kheo, vị Tỷ-kheo buộc tội muốn buộc tội người khác thì sau khi quán sát lại năm pháp này nơi tự thân và an lập năm pháp này nơi tự thân, rồi mới nên buộc tội người khác.”",
+      "after": "Này các Tỷ-kheo, vị Tỷ-kheo buộc tội muốn buộc tội người khác, sau khi quán sát lại năm pháp này nơi tự thân và an lập năm pháp này nơi tự thân, mới nên buộc tội người khác.”",
+      "reason": "F05: đồng bộ cấu trúc với an10.44:2.1, lược \"thì ... rồi\" và giữ nguyên \"này\" (ime)."
+    },
+    {
+      "seg_id": "an10.45:2.1",
+      "finding_ids": [
+        "F02"
+      ],
+      "before": "Lại nữa, này các Tỷ-kheo, nhà vua nhiều công vụ, nhiều việc phải làm, sau khi ân ái với một người phụ nữ nào đó rồi không nhớ:",
+      "after": "Lại nữa, này các Tỷ-kheo, nhà vua nhiều công vụ, nhiều việc phải làm, sau khi ân ái với một người phụ nữ nào đó rồi không nhớ.",
+      "reason": "F02: thay dấu \":\" dị biệt của MS Bilara bằng dấu \".\" vì an10.45:2.2 không có trợ từ ti."
+    },
+    {
+      "seg_id": "an10.45:2.2",
+      "finding_ids": [
+        "F03"
+      ],
+      "before": "‘Nàng do việc ấy mà mang thai.’",
+      "after": "Nàng do việc ấy mà mang thai.",
+      "reason": "F03: bỏ cặp ngoặc đơn cong ‘...’ dị biệt của MS Bilara vì đây là lời trần thuật tiếp nối, không phải trích dẫn."
+    },
+    {
+      "seg_id": "an10.45:5.1",
+      "finding_ids": [
+        "F01"
+      ],
+      "before": "Lại nữa, này các Tỷ-kheo, trong hậu cung nhà vua, hoặc cha mong cầu con, hoặc con mong cầu cha.",
+      "after": "Lại nữa, này các Tỷ-kheo, trong hậu cung nhà vua, hoặc cha rắp tâm mưu hại con, hoặc con rắp tâm mưu hại cha.",
+      "reason": "F01: hiệu đính pattheti theo nghĩa 2 của DPD (\"plots against; wishes to kill\"; chú giải antaraṁ passitvā ghātetuṁ icchati), khớp logic nghi kỵ đổ lỗi ở an10.45:5.2–5.4 và sửa sự bất đối xứng trong HTMC."
+    },
+    {
+      "seg_id": "an10.45:9.1",
+      "finding_ids": [
+        "F12"
+      ],
+      "before": "Lại nữa, này các Tỷ-kheo, nhà vua sau khi điều động quân đội đúng thời lại từ giữa đường cho rút quân quay về.",
+      "after": "Lại nữa, này các Tỷ-kheo, nhà vua, sau khi điều động quân đội đúng thời, lại từ giữa đường cho rút quân về.",
+      "reason": "F12: bỏ chữ \"quay\" thừa trong \"rút quân quay về\" và thêm cặp dấu phẩy tách mệnh đề phụ cho rõ nhịp."
+    }
+  ],
+  "philological_notes": [
+    "Khóa cấu trúc Bilara 1–1 & chuẩn tiêu đề Phẩm 5 (an10.41–10.45; F09): Toàn bộ 128/128 khóa từ an10.41:0.1 đến an10.45:10.4 khớp 1–1 nguyên bản Mahāsaṅgīti; giữ cố định :0.1 = \"Tăng Chi Bộ 10\", :0.2 = \"5. Phẩm Mắng Nhiếc\", và cả 5 tiêu đề :0.3 khớp tuyệt đối config.py không ngoặc đơn. Khắc phục ký tự lỗi Unicode \"Ð\" (U+00D0) của HTMC tại tiêu đề an10.45.",
+    "Khôi phục triệt để tỉnh lược & sửa lỗi chép nhầm kinh nghiêm trọng trong HTMC (an10.41:1.3–1.4, an10.42:1.4–1.5, an10.43:1.4–1.5): HTMC tỉnh lược an10.41 và an10.42 thành \"…(như kinh 35)…\" (trượt số toàn phẩm 4), thậm chí chép nhầm nội dung 10 pháp của an10.42 vào an10.43. Bản cuối khôi phục trọn vẹn an10.41–42 (đồng bộ 100% với an10.37:1.3) và khôi phục đúng 5 cặp tội Luật tạng của Dutiyavivādamūlasutta ở an10.43.",
+    "Giải quyết dứt điểm từ đa nghĩa pattheti tại an10.45:5.1 (F01): Đối chiếu DPD (dpdict.net) xác nhận pattheti có hai nghĩa — (1) mong cầu/ước muốn (en_sujato.json dịch theo nghĩa này là \"longs for\") và (2) mưu đồ hãm hại/muốn giết (\"plots against; wishes to kill\", chú giải antaraṁ passitvā ghātetuṁ icchati). Ngữ cảnh cung đình song song Luật Pācittiya 83 và phản ứng nghi ngờ đổ lỗi cho vị xuất gia ở an10.45:5.2–5.4 xác nhận nghĩa 2. Dịch \"hoặc cha rắp tâm mưu hại con, hoặc con rắp tâm mưu hại cha\" vừa hợp logic, vừa đối xứng hai vế, vừa tránh lối dịch đã-giết bất đối xứng của HTMC.",
+    "Chuẩn hóa dấu câu dị biệt của MS Bilara tại an10.45:2.1–2.2 (F02, F03): Mệnh đề \"sā tena gabbhaṁ gaṇhāti\" trong Pāli không có trợ từ kết trích \"ti\", xác nhận đây là câu trần thuật tiếp nối thay vì nội dung bị quên trích dẫn. Đã đổi dấu \":\" cuối 2.1 thành \".\" và lược cặp ngoặc đơn cong ‘...’ ở 2.2 khớp en_sujato.json và HTMC.",
+    "Chuẩn hóa thuật ngữ tội Luật tạng sāvasesa/anavasesa (an10.43:1.4; F08): Giữ \"tội còn dư tàn / tội không dư tàn\" để bảo toàn tính truyền thống và thống nhất với đoạn song song trong cùng Tăng Chi Bộ tại an1_b04 (an1.152-159:1.1, an1.162-169:1.1: \"dư tàn\", \"thô trọng\"). Về nghĩa Luật tạng, \"dư tàn\" chỉ việc còn dư phần/tư cách tu sĩ để phục hồi (đối lập với \"không còn dư phần\").",
+    "Đồng bộ công thức diṭṭhiyā suppaṭividdhā với lô an10_b10 (an10.44:5.2, 5.4; F06, F07): Giữ nguyên \"khéo thông suốt bằng chánh kiến\" theo quyết định T2 R1-17 ở lô liền kề an10_b10 (an10.33–36:1.5/.6) và biến thể hợp lệ trong Từ điển chuẩn v1.1.0-LOCKED (mục ditthi). Lưu ý từ nguyên không có tiền tố sammā- (riêng lô an10_b04 an10.17–18 từng dùng \"bằng trí kiến\").",
+    "Hiệu đính phủ định, ngữ nghĩa và phạm vi mệnh đề ở an10.44 (F04, F05, F11): Giữ chuẩn appaṭimaṁsena = \"không thể chê trách\", āgamaṁ = \"kinh điển đã được truyền thừa\" (tránh lẫn A-hàm Hán tạng), mettacitto ... no dosantaro = \"tâm từ, không nói với tâm ôm sân hận bên trong\" (giữ dấu — cuối 7.6 đúng MS), làm rõ phạm vi phủ định \"No ce ...\" ở 2.6, 3.4, 5.4, 6.4; tinh gọn \"thì ... rồi\" (2.1, 7.8) và thêm dấu phẩy sau \"khi được hỏi,\" (6.4).",
+    "Bảo toàn công thức TM Tăng Chi Bộ cho \"Bhagavā etadavoca:\" (an10.44:1.5; F10): Đối soát toàn bộ lô AN đã nghiệm thu xác nhận 53/55 đoạn dùng \"Thế Tôn thuyết giảng như sau:\" (so với 2 đoạn dùng \"nói như sau:\") và tm_matches.json khóa đúng mẫu này. Các công thức mở đầu khác (an10.41:1.1, 10.44:1.1–1.4) đều khớp 100% TM.",
+    "Hiệu đính lỗi đảo ngược phủ định & chi tiết bị lược trong an10.45 (F12): Sửa lỗi nghiêm trọng của HTMC tại an10.45:9.1 (\"kāle\" = \"đúng thời\", không phải \"không đúng thời\" như mục 8) đồng thời tinh gọn \"rút quân về\" và thêm cặp dấu phẩy tách mệnh đề phụ; khôi phục an10.45:1.4, giữ đúng sắc thái \"bị thất lạc\" (nassati, 3.1), \"mật nghị nội bộ\" (abbhantarā guyhamantā, 4.1) và \"gây say đắm\" (rajanīyāni, 10.1).",
+    "Hậu kiểm vệ sinh & Hiến pháp: Chuẩn hóa đầy đủ dấu phụ Pāli MS (Upāli, Kusinārā, Baliharaṇa, Pātimokkha), nhất quán \"sinh\" (0 sanh/nhứt/Tỳ-kheo), cân bằng tuyệt đối 10/10 cặp “ ”, 21/21 cặp ‘ ’ và 1 dấu — đúng nguyên bản MS, 0 ký tự \"Ð\", 0 dấu vết máy sinh, 0 ngoặc đơn ở :0.3."
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an10.45:5.1",
+      "update": "Cập nhật từ T2 (F01 [H]): đổi \"mong cầu\" → \"rắp tâm mưu hại\" theo nghĩa 2 của DPD cho pattheti (\"plots against; wishes to kill\"; chú giải antaraṁ passitvā ghātetuṁ icchati), khớp an10.45:5.2–5.4 và sửa sự bất đối xứng của HTMC."
+    },
+    {
+      "seg_id": "an10.45:2.1, 2.2",
+      "update": "Cập nhật từ T2 (F02, F03 [M]): bỏ dấu \":\" dị biệt cuối 2.1 (đổi thành \".\") và bỏ cặp ngoặc đơn cong ‘...’ ở 2.2 do Pāli không có \"ti\"; khớp en_sujato.json và HTMC."
+    },
+    {
+      "seg_id": "an10.44:2.1, 6.4, 7.8; an10.45:9.1",
+      "update": "Cập nhật từ T2 (F04, F05, F11, F12): lược \"thì ... rồi\" (2.1, 7.8), thêm dấu phẩy sau \"khi được hỏi,\" (6.4), tinh gọn \"rút quân về\" và thêm cặp dấu phẩy tách mệnh đề phụ (9.1)."
+    },
+    {
+      "seg_id": "an10.43:1.4; an10.44:1.5, 5.2, 5.4",
+      "update": "Giữ nguyên từ T2 (F06–F08, F10): bảo toàn \"tội còn dư tàn / tội không dư tàn\" (khớp an1_b04), \"khéo thông suốt bằng chánh kiến\" (khớp an10_b10 R1-17) và \"Thế Tôn thuyết giảng như sau:\" (53/55 câu trong AN)."
+    },
+    {
+      "seg_id": "an10.41–45:0.1–0.3",
+      "update": "Xác nhận từ T2 (F09): giữ cố định :0.1 = \"Tăng Chi Bộ 10\", :0.2 = \"5. Phẩm Mắng Nhiếc\" và :0.3 khớp config.py không ngoặc đơn."
+    }
+  ],
+  "gate2_status": "PASS",
+  "gate2_report": {
+    "batch_id": "an10_b11",
+    "gate": 2,
+    "target_file": "g:\\My Drive\\Phật pháp\\Lời Phật thuyết\\Dich_Chuan_Pali_Viet\\batches\\an10_b11\\an10_b11_final.json",
+    "segment_count": 128,
+    "sha256": "00806ae5069424302ac5449128e19d589f98d85bddc5b28b73da78d1f0bc9709",
+    "passed": true,
+    "hard_error_count": 0,
+    "warning_count": 0,
+    "hard_errors": [],
+    "warnings": []
+  }
+}

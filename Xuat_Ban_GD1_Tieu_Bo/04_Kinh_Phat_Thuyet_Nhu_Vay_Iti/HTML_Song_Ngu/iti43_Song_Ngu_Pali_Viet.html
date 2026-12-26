@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iti 43 — Kinh Vô Sinh (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Iti 43 · Kinh Vô Sinh</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti42_Song_Ngu_Pali_Viet.html">&larr; Iti 42</a> · <a class="nav-link" href="iti44_Song_Ngu_Pali_Viet.html">Iti 44 &rarr;</a></div>
+    <h1 class="doc-title">Iti 43 — Kinh Vô Sinh</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Ajātasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Phật Thuyết Như Vậy (Itivuttaka) — Chương Hai Pháp (Dukanipāta) — Phẩm Thứ Hai (Dutiyavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 24 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-iti43:0.1"><div class="vi-line"><span class="seg-id">iti43:0.1</span> Kinh Phật Thuyết Như Vậy 43</div><div class="pali-line">Itivuttaka 43</div></div><div class="seg seg-para" id="seg-iti43:0.2"><div class="vi-line"><span class="seg-id">iti43:0.2</span> Chương Hai Pháp</div><div class="pali-line">Dukanipāta</div></div><div class="seg seg-para" id="seg-iti43:0.3"><div class="vi-line"><span class="seg-id">iti43:0.3</span> Phẩm Thứ Hai</div><div class="pali-line">Dutiyavagga</div></div><div class="seg seg-h1" id="seg-iti43:0.4"><div class="vi-line"><span class="seg-id">iti43:0.4</span> Kinh Vô Sinh</div><div class="pali-line">Ajātasutta</div></div><div class="seg seg-para" id="seg-iti43:1.1"><div class="vi-line"><span class="seg-id">iti43:1.1</span> Điều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, tôi đã nghe như vậy:</div><div class="pali-line">Vuttañhetaṁ bhagavatā vuttamarahatāti me sutaṁ:</div></div><div class="seg seg-para" id="seg-iti43:2.1"><div class="vi-line"><span class="seg-id">iti43:2.1</span> “Này các Tỷ-kheo, có cái không sinh, không trở thành, không do tạo tác, vô vi.</div><div class="pali-line">“Atthi, bhikkhave, ajātaṁ abhūtaṁ akataṁ asaṅkhataṁ.</div><div class="phil-note"><strong>Ngữ văn học (iti43:2.1):</strong> Ajātasutta (song song với Ud 8.3) là một trong những tuyên ngôn bản thể học sâu sắc nhất của Tạng Kinh về Niết-bàn: &#x27;Atthi, bhikkhave, ajātaṁ abhūtaṁ akataṁ asaṅkhataṁ.&#x27; Về ngữ văn học Pāli, động từ &#x27;atthi&#x27; (ngữ căn √as: có, tồn tại, hiện hữu) hoàn toàn khác với quá khứ phân từ &#x27;bhūta&#x27; / phủ định &#x27;abhūta&#x27; (ngữ căn √bhū, bhavati: trở thành, phát sinh thành hiện tượng hữu vi). Nếu dịch &#x27;abhūtaṁ&#x27; là &#x27;không hiện hữu&#x27; ngay sau &#x27;atthi&#x27; (&#x27;có&#x27;) sẽ tạo ra mệnh đề tự mâu thuẫn (&#x27;có cái không hiện hữu&#x27;) và dẫn đến ngộ nhận đoạn diệt/hư vô luận. Dịch chuẩn &#x27;không sinh (ajātaṁ), không trở thành (abhūtaṁ), không do tạo tác (akataṁ), vô vi (asaṅkhataṁ)&#x27; đối lập chặt chẽ với &#x27;cái có sinh (jātassa), cái trở thành (bhūtassa), cái do tạo tác (katassa), cái hữu vi (saṅkhatassa)&#x27; vừa bảo toàn tuyệt đối từ nguyên √as vs √bhū, vừa khẳng định sự tồn tại chân thực của cảnh giới xuất ly khỏi luân hồi.</div><div class="diff-note"><strong>Đối chiếu (iti43:2.1):</strong> Đối chiếu HT. Thích Minh Châu: Này các Tỷ-kheo, có hai cái không sanh, không hiện hữu, không tác thành, không làm ra. — Bỏ chữ &#x27;hai&#x27; không có trong Pāli và hiệu đính triệt để lỗi mâu thuẫn logic ở cả bản cũ lẫn TM cũ (&#x27;có cái không hiện hữu&#x27;): phân biệt rạch ròi &#x27;atthi&#x27; (√as = có/hiện hữu) với &#x27;abhūtaṁ / bhūtassa&#x27; (√bhū = không trở thành / cái trở thành), đồng thời chuẩn hóa &#x27;không do tạo tác&#x27; và &#x27;vô vi&#x27; xuyên suốt 2.1–2.3 và 3.1–3.2.</div></div><div class="seg seg-para" id="seg-iti43:2.2"><div class="vi-line"><span class="seg-id">iti43:2.2</span> Này các Tỷ-kheo, nếu không có cái không sinh, không trở thành, không do tạo tác, vô vi ấy, thì ở đây không thể hiển lộ sự xuất ly khỏi cái có sinh, cái trở thành, cái do tạo tác, cái hữu vi.</div><div class="pali-line">No cetaṁ, bhikkhave, abhavissa ajātaṁ abhūtaṁ akataṁ asaṅkhataṁ, nayidha jātassa bhūtassa katassa saṅkhatassa nissaraṇaṁ paññāyetha.</div></div><div class="seg seg-para" id="seg-iti43:2.3"><div class="vi-line"><span class="seg-id">iti43:2.3</span> Nhưng vì rằng, này các Tỷ-kheo, có cái không sinh, không trở thành, không do tạo tác, vô vi, nên sự xuất ly khỏi cái có sinh, cái trở thành, cái do tạo tác, cái hữu vi được hiển lộ.”</div><div class="pali-line">Yasmā ca kho, bhikkhave, atthi ajātaṁ abhūtaṁ akataṁ asaṅkhataṁ, tasmā jātassa bhūtassa katassa saṅkhatassa nissaraṇaṁ paññāyatī”ti.</div></div><div class="seg seg-para" id="seg-iti43:2.4"><div class="vi-line"><span class="seg-id">iti43:2.4</span> Thế Tôn đã nói lên ý nghĩa này.</div><div class="pali-line">Etamatthaṁ bhagavā avoca.</div></div><div class="seg seg-para" id="seg-iti43:2.5"><div class="vi-line"><span class="seg-id">iti43:2.5</span> Tại đây, điều này được nói đến như sau:</div><div class="pali-line">Tatthetaṁ iti vuccati:</div></div><div class="seg seg-verse" id="seg-iti43:3.1"><div class="vi-line"><span class="seg-id">iti43:3.1</span> “Cái có sinh, trở thành, đã khởi lên,</div><div class="pali-line">“Jātaṁ bhūtaṁ samuppannaṁ,</div></div><div class="seg seg-verse" id="seg-iti43:3.2"><div class="vi-line"><span class="seg-id">iti43:3.2</span> Cái do tạo tác, hữu vi, không thường hằng;</div><div class="pali-line">kataṁ saṅkhatamaddhuvaṁ;</div></div><div class="seg seg-verse" id="seg-iti43:3.3"><div class="vi-line"><span class="seg-id">iti43:3.3</span> Là khối kết tụ của già và chết,</div><div class="pali-line">Jarāmaraṇasaṅghāṭaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti43:3.4"><div class="vi-line"><span class="seg-id">iti43:3.4</span> Là ổ bệnh tật, mong manh dễ vỡ.</div><div class="pali-line">roganīḷaṁ pabhaṅguraṁ.</div></div><div class="seg seg-verse" id="seg-iti43:4.1"><div class="vi-line"><span class="seg-id">iti43:4.1</span> Sinh khởi từ thức ăn và sợi dây dẫn dắt,</div><div class="pali-line">Āhāranettippabhavaṁ,</div><div class="phil-note"><strong>Ngữ văn học (iti43:4.1):</strong> Hợp từ &#x27;Āhāranettippabhavaṁ&#x27; gồm &#x27;āhāra&#x27; (bốn loại thức ăn duy trì sinh tồn), &#x27;netti&#x27; (từ ngữ căn √nī: sợi dây dẫn dắt, mạch dẫn) và &#x27;pabhava&#x27; (nguồn sinh khởi). Chú giải Iti-a chiết tự theo kiểu phối hợp (dvanda trong bahubbīhi): &#x27;āhāro ca netti ca&#x27; (thức ăn và dây dẫn — chú giải đồng nhất &#x27;netti&#x27; với &#x27;taṇhā&#x27; / &#x27;bhavanetti&#x27;, sợi dây khát ái dẫn dắt vào các cõi hữu); một cách đọc thứ hai (tappurisa) hiểu là &#x27;sợi dây dẫn dắt về thức ăn&#x27;. Bản dịch chọn &#x27;Sinh khởi từ thức ăn và sợi dây dẫn dắt&#x27; để trung thành tuyệt đối với mặt chữ Pāli (không đưa từ bình giải &#x27;khát ái&#x27; vào chánh văn), đồng thời tránh sự hiểu nhầm nghĩa kỹ thuật hiện đại của cụm &#x27;dây dẫn&#x27;. Các dòng kế tiếp hội tụ loạt thuật ngữ Niết-bàn cổ kính: &#x27;nālaṁ&#x27; (na + alaṁ = không đáng), &#x27;atakkāvacaraṁ&#x27; (vượt ngoài phạm vi suy luận logic), &#x27;virajaṁ padaṁ&#x27; (cảnh giới không trần cấu), và &#x27;saṅkhārūpasamo sukho&#x27; (sự tịnh chỉ các hành, thật an lạc).</div><div class="diff-note"><strong>Đối chiếu (iti43:4.1):</strong> Đối chiếu HT. Thích Minh Châu: Nhờ đồ ăn nuôi dưỡng, / Nên mới được hiện hữu, — Khôi phục đủ hai thành tố &#x27;āhāra&#x27; (thức ăn) và &#x27;netti&#x27; (sợi dây dẫn dắt) mà bản cũ lược sót, đồng thời bỏ từ bình giải &#x27;khát ái&#x27; ở T1 ra khỏi chánh văn theo Anti-AI Rule 3 (chuyển giải thích Iti-a: netti = taṇhā vào chú thích ngữ văn).</div></div><div class="seg seg-verse" id="seg-iti43:4.2"><div class="vi-line"><span class="seg-id">iti43:4.2</span> Cái ấy không đáng để hoan hỷ ưa thích;</div><div class="pali-line">nālaṁ tadabhinandituṁ;</div></div><div class="seg seg-verse" id="seg-iti43:4.3"><div class="vi-line"><span class="seg-id">iti43:4.3</span> Sự xuất ly khỏi cái ấy thật an tịnh,</div><div class="pali-line">Tassa nissaraṇaṁ santaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti43:4.4"><div class="vi-line"><span class="seg-id">iti43:4.4</span> Vượt ngoài cảnh giới suy luận, thường hằng.</div><div class="pali-line">atakkāvacaraṁ dhuvaṁ.</div></div><div class="seg seg-verse" id="seg-iti43:5.1"><div class="vi-line"><span class="seg-id">iti43:5.1</span> Không sinh, không khởi lên,</div><div class="pali-line">Ajātaṁ asamuppannaṁ,</div></div><div class="seg seg-verse" id="seg-iti43:5.2"><div class="vi-line"><span class="seg-id">iti43:5.2</span> Là cảnh giới không sầu muộn, không trần cấu;</div><div class="pali-line">asokaṁ virajaṁ padaṁ;</div></div><div class="seg seg-verse" id="seg-iti43:5.3"><div class="vi-line"><span class="seg-id">iti43:5.3</span> Là sự đoạn diệt của các pháp khổ,</div><div class="pali-line">Nirodho dukkhadhammānaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-iti43:5.4"><div class="vi-line"><span class="seg-id">iti43:5.4</span> Là sự tịnh chỉ các hành, thật an lạc.”</div><div class="pali-line">saṅkhārūpasamo sukho”ti.</div></div><div class="seg seg-para" id="seg-iti43:6.1"><div class="vi-line"><span class="seg-id">iti43:6.1</span> Ý nghĩa này cũng được Thế Tôn nói đến, tôi đã nghe như vậy.</div><div class="pali-line">Ayampi attho vutto bhagavatā, iti me sutanti.</div></div><div class="seg seg-para" id="seg-iti43:6.2"><div class="vi-line"><span class="seg-id">iti43:6.2</span> Bài thứ sáu.</div><div class="pali-line">Chaṭṭhaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_ITI.html">Mục lục</a> · <a class="nav-link" href="iti42_Song_Ngu_Pali_Viet.html">&larr; Iti 42</a> · <a class="nav-link" href="iti44_Song_Ngu_Pali_Viet.html">Iti 44 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>Kinh 43. Phật Thuyết Như Vậy (43) — Ajātasutta</h2><p>- **Mã kinh:** `ITI 43` (*Ajātasutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Phật Thuyết Như Vậy (Itivuttaka)<br>- **Phẩm / Chương:** Chương Hai - Hai Pháp · Phẩm II<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [ITI 43 — *Ajātasutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/04_Kinh_Phat_Thuyet_Nhu_Vay_iti/iti43_Ajatasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/iti43](https://suttacentral.net/iti43)</p><p>---</p><p>Ðiều này đã được Thế Tôn nói đến, đã được bậc A-la-hán nói đến, và tôi đã được nghe:</p><p>Này các Tỷ-kheo, có hai cái không sanh, không hiện hữu, không tác thành, không làm ra. Này các Tỷ-kheo, nếu không có cái không sanh, không hiện hữu, không tác thành, không làm ra, thì ở đây không thể trình bày được sự xuất ly khỏi sanh, khỏi hiện hữu, khỏi tác thành, khỏi làm ra. Do vì, này các Tỷ-kheo, có cái không sanh, không hiện hữu, không tác thành, không làm ra, nên có thể trình bày được sự xuất ly khỏi sanh, khỏi hiện hữu, khỏi tác thành, khỏi làm ra.</p><p>Thế Tôn đã nói lên ý nghĩa này. Ở đây, điều này được nói đến.</p><p>&gt; Có cái sanh, hiện hữu,<br>&gt; Cái khởi lên làm ra,<br>&gt; Hữu vi không thường hằng,<br>&gt; Tác thành ra già chết,<br>&gt; Một ổ của bệnh hoạn,<br>&gt; Mỏng manh, giòn, dễ vỡ,<br>&gt; Nhờ đồ ăn nuôi dưỡng,<br>&gt; Nên mới được hiện hữu,<br>&gt; Vật ấy thật không đủ<br>&gt; Ðể hoan hỷ ưa thích,<br>&gt; Thật có cái xuất ly,<br>&gt; Ra khỏi được cái ấy,<br>&gt; Thật có vượt lý luận,<br>&gt; Thường hằng, không sanh khởi,<br>&gt; Không có cái khởi lên,<br>&gt; Con đường không cấu uế,<br>&gt; Không đưa đến sầu muộn,<br>&gt; Ðoạn diệt các pháp khổ,<br>&gt; Sự tịnh chỉ mọi hành,<br>&gt; An lạc thật tịnh lạc.</p><p>Ý nghĩa này đã được Thế Tôn nói đến và tôi đã được nghe.</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb14-ptnv1.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb14-ptnv1.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

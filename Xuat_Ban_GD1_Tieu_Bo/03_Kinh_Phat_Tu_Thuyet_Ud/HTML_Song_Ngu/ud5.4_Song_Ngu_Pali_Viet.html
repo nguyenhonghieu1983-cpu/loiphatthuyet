@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ud 5.4 — Kinh Các Đứa Trẻ (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>Ud 5.4 · Kinh Các Đứa Trẻ</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_UD.html">Mục lục</a> · <a class="nav-link" href="ud5.3_Song_Ngu_Pali_Viet.html">&larr; Ud 5.3</a> · <a class="nav-link" href="ud5.5_Song_Ngu_Pali_Viet.html">Ud 5.5 &rarr;</a></div>
+    <h1 class="doc-title">Ud 5.4 — Kinh Các Đứa Trẻ</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Kumārakasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tiểu Bộ Kinh (Khuddakanikāya) — Kinh Phật Tự Thuyết (Udāna) — Phẩm 5: Phẩm Soṇa (Soṇavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 20 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-ud5.4:0.1"><div class="vi-line"><span class="seg-id">ud5.4:0.1</span> Cảm Hứng Ngữ 5.4</div><div class="pali-line">Udāna 5.4</div></div><div class="seg seg-h1" id="seg-ud5.4:0.2"><div class="vi-line"><span class="seg-id">ud5.4:0.2</span> Kinh Các Đứa Trẻ</div><div class="pali-line">Kumārakasutta</div></div><div class="seg seg-para" id="seg-ud5.4:1.1"><div class="vi-line"><span class="seg-id">ud5.4:1.1</span> Tôi đã nghe như vầy:</div><div class="pali-line">Evaṁ me sutaṁ—</div></div><div class="seg seg-para" id="seg-ud5.4:1.2"><div class="vi-line"><span class="seg-id">ud5.4:1.2</span> Một thời, Thế Tôn trú tại Xá-vệ, ở Kỳ Viên, khu vườn của ông Anāthapiṇḍika.</div><div class="pali-line">ekaṁ samayaṁ bhagavā sāvatthiyaṁ viharati jetavane anāthapiṇḍikassa ārāme.</div></div><div class="seg seg-para" id="seg-ud5.4:1.3"><div class="vi-line"><span class="seg-id">ud5.4:1.3</span> Lúc bấy giờ, một nhóm đông trẻ nhỏ ở giữa Xá-vệ và Kỳ Viên đang hành hạ những con cá nhỏ.</div><div class="pali-line">Tena kho pana samayena sambahulā kumārakā antarā ca sāvatthiṁ antarā ca jetavanaṁ macchake bādhenti.</div></div><div class="seg seg-para" id="seg-ud5.4:2.1"><div class="vi-line"><span class="seg-id">ud5.4:2.1</span> Rồi vào buổi sáng, Thế Tôn đắp y, mang theo y bát, đi vào Xá-vệ để khất thực.</div><div class="pali-line">Atha kho bhagavā pubbaṇhasamayaṁ nivāsetvā pattacīvaramādāya sāvatthiṁ piṇḍāya pāvisi.</div></div><div class="seg seg-para" id="seg-ud5.4:2.2"><div class="vi-line"><span class="seg-id">ud5.4:2.2</span> Thế Tôn trông thấy nhóm đông trẻ nhỏ ấy ở giữa Xá-vệ và Kỳ Viên đang hành hạ những con cá nhỏ.</div><div class="pali-line">Addasā kho bhagavā te sambahule kumārake antarā ca sāvatthiṁ antarā ca jetavanaṁ macchake bādhente.</div></div><div class="seg seg-para" id="seg-ud5.4:2.3"><div class="vi-line"><span class="seg-id">ud5.4:2.3</span> Thấy vậy, Ngài đi đến chỗ những đứa trẻ ấy; sau khi đến, Ngài hỏi những đứa trẻ ấy:</div><div class="pali-line">Disvāna yena te kumārakā tenupasaṅkami; upasaṅkamitvā te kumārake etadavoca:</div></div><div class="seg seg-para" id="seg-ud5.4:2.4"><div class="vi-line"><span class="seg-id">ud5.4:2.4</span> “Này các trẻ nhỏ, các con có sợ đau khổ không? Đau khổ có phải là điều các con không ưa thích không?”</div><div class="pali-line">“bhāyatha vo, tumhe kumārakā, dukkhassa, appiyaṁ vo dukkhan”ti?</div></div><div class="seg seg-para" id="seg-ud5.4:2.5"><div class="vi-line"><span class="seg-id">ud5.4:2.5</span> “Thưa vâng, bạch Thế Tôn, chúng con sợ đau khổ, bạch Thế Tôn, chúng con không ưa thích đau khổ.”</div><div class="pali-line">“Evaṁ, bhante, bhāyāma mayaṁ, bhante, dukkhassa, appiyaṁ no dukkhan”ti.</div></div><div class="seg seg-para" id="seg-ud5.4:3.1"><div class="vi-line"><span class="seg-id">ud5.4:3.1</span> Rồi sau khi hiểu rõ ý nghĩa ấy, vào lúc bấy giờ Thế Tôn thốt lên lời cảm hứng này:</div><div class="pali-line">Atha kho bhagavā etamatthaṁ viditvā tāyaṁ velāyaṁ imaṁ udānaṁ udānesi:</div></div><div class="seg seg-verse" id="seg-ud5.4:4.1"><div class="vi-line"><span class="seg-id">ud5.4:4.1</span> “Nếu các con sợ đau khổ,</div><div class="pali-line">“Sace bhāyatha dukkhassa,</div><div class="diff-note"><strong>Đối chiếu (ud5.4:4.1):</strong> Đối chiếu HT. Thích Minh Châu: Nếu con không ưa khổ, / Dầu bất cứ chỗ nào, — Khôi phục đúng hai mệnh đề điều kiện nguyên bản Pāli &#x27;Sace bhāyatha dukkhassa&#x27; (Nếu các con sợ đau khổ) và &#x27;sace vo dukkhamappiyaṁ&#x27; (Nếu đau khổ là điều chẳng ưa); bản cũ bỏ vế sợ khổ và thêm câu &#x27;Dầu bất cứ chỗ nào&#x27; không có trong gốc.</div></div><div class="seg seg-verse" id="seg-ud5.4:4.2"><div class="vi-line"><span class="seg-id">ud5.4:4.2</span> Nếu khổ là điều chẳng ưa;</div><div class="pali-line">sace vo dukkhamappiyaṁ;</div></div><div class="seg seg-verse" id="seg-ud5.4:4.3"><div class="vi-line"><span class="seg-id">ud5.4:4.3</span> Chớ nên làm các ác nghiệp,</div><div class="pali-line">Mākattha pāpakaṁ kammaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-ud5.4:4.4"><div class="vi-line"><span class="seg-id">ud5.4:4.4</span> Dẫu công khai hay chốn kín.</div><div class="pali-line">āvi vā yadi vā raho.</div></div><div class="seg seg-verse" id="seg-ud5.4:5.1"><div class="vi-line"><span class="seg-id">ud5.4:5.1</span> Còn nếu như các ác nghiệp,</div><div class="pali-line">Sace ca pāpakaṁ kammaṁ,</div></div><div class="seg seg-verse" id="seg-ud5.4:5.2"><div class="vi-line"><span class="seg-id">ud5.4:5.2</span> Sẽ làm hay đang tạo ra;</div><div class="pali-line">karissatha karotha vā;</div></div><div class="seg seg-verse" id="seg-ud5.4:5.3"><div class="vi-line"><span class="seg-id">ud5.4:5.3</span> Các con chẳng thoát khổ đau,</div><div class="pali-line">Na vo dukkhā pamutyatthi,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-ud5.4:5.4"><div class="vi-line"><span class="seg-id">ud5.4:5.4</span> Dẫu bay vút lên trốn chạy.”</div><div class="pali-line">upeccapi palāyatan”ti.</div><div class="phil-note"><strong>Ngữ văn học (ud5.4:5.4):</strong> upeccapi palāyataṁ: Chú giải Udāna (Paramatthadīpanī) giải thích &#x27;upecca&#x27; tương đương &#x27;uppatitvā&#x27; (&#x27;bay vút lên không trung&#x27;), đi cùng phân từ &#x27;palāyataṁ&#x27; (thuộc cách số nhiều đồng vị với &#x27;vo&#x27;) nhấn mạnh không thể trốn chạy khỏi khổ quả của ác nghiệp.</div></div><div class="seg seg-para" id="seg-ud5.4:5.5"><div class="vi-line"><span class="seg-id">ud5.4:5.5</span> Bài kinh thứ tư.</div><div class="pali-line">Catutthaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_UD.html">Mục lục</a> · <a class="nav-link" href="ud5.3_Song_Ngu_Pali_Viet.html">&larr; Ud 5.3</a> · <a class="nav-link" href="ud5.5_Song_Ngu_Pali_Viet.html">Ud 5.5 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>5.4. Kinh Phật Tự Thuyết 5.4 (Ud 50)</h2><p>- **Mã kinh:** `UD 5.4` (*Kumārakasutta*)<br>- **Bộ kinh:** Tiểu Bộ Kinh (*Khuddakanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** Kinh Phật Tự Thuyết (Udāna)<br>- **Phẩm / Chương:** Chương 5: Phẩm Trưởng lão Soṇa (Soṇavagga)<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [UD 5.4 — *Kumārakasutta*](../../../Pali_Goc/Markdown_AI/05_Tieu_Bo_KN/03_Kinh_Phat_Tu_Thuyet_ud/ud5.4_Kumarakasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/ud5.4](https://suttacentral.net/ud5.4)</p><p>---</p><p>Như vầy tôi nghe:</p><p>Một thời Thế Tôn trú ở *Sàvatthi*, tại *Jetavana*, ngôi vườn ông *Anàthapindika*. Lúc bấy giờ, nhiều thiếu niên giữa *Sàvatthi*và *Jetavana*, đang hành hạ các con cá. Rồi Thế Tôn vào buổi sáng đắp y, cầm bát đi vào *Sàvatthi* để khất thực. Thế Tôn thấy nhiều thiếu niên giữa *Sàvatthi*và *Jetavana* đang hành hạ các con cá, thấy vậy đi đến các thiếu niên ấy, sau khi đến nói với chúng:</p><p>- Này các Thiếu niên, các Em có sợ đau khổ không? Các Em không ưa thích khổ phải không?&quot;.</p><p>- Thưa vâng, bạch Thế Tôn, chúng con sợ đau khổ. Chúng con không ưa thích khổ.</p><p>Rồi Thế Tôn sau khi hiểu biết ý nghĩa này, ngay trong lúc ấy, nói lên lời cảm hứng này:</p><p>&gt; *4. Nếu con không ưa khổ,*<br>&gt; *Dầu bất cứ chỗ nào,*<br>&gt; *Chớ làm các nghiệp ác,*<br>&gt; *Trước mặt hay sau lưng*<br>&gt; *Nếu Con làm, sẽ làm,*<br>&gt; *Các nghiệp ác, bất thiện,*<br>&gt; *Con không giải thoát khổ,*<br>&gt; *Dầu nhảy vọt và chạy.*</p><p>---</p><p>&gt; Việt dịch: Hòa thượng Thích Minh Châu. *Đại Tạng Kinh Việt Nam — Tiểu Bộ Kinh (Tập I)*, Viện Nghiên Cứu Phật Học Việt Nam ấn hành.</p><p>&gt; Nguồn bản điện tử: BuddhaSasana ([budsas.org/uni/u-kinh-tieubo1/tb13-ptt2.htm](https://www.budsas.org/uni/u-kinh-tieubo1/tb13-ptt2.htm)).</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,454 @@
+{
+  "batch_id": "an3_b28",
+  "phase": "T2_ADJUDICATION",
+  "sutta_range": "AN 3.123-3.127",
+  "sutta_titles": [
+    "Kusinārasutta",
+    "Bhaṇḍanasutta",
+    "Gotamakacetiyasutta",
+    "Bharaṇḍukālāmasutta",
+    "Hatthakasutta"
+  ],
+  "segment_count": 167,
+  "final_sha256": "e73ea6bfa196653e00fa0f97518cad41a8a806319f836264283bb071ef9b0e84",
+  "r1_summary": {
+    "total_findings": 23,
+    "by_severity": {
+      "HIGH": 0,
+      "MEDIUM": 2,
+      "LOW": 14,
+      "INFO": 7
+    },
+    "critical_focus": "Ngữ vực đại từ xưng hô 'vo, bhikkhave' (an3.125:2.5), xóa nhân quả dư 'chính vì…mà' (an3.127:3.12), thống nhất tiêu đề Bhaṇḍanasutta (an3.124:0.3) và dấu chấm trong ngoặc đơn đóng, kiểm tra tách bạch upādāna/ajjhosanna (an3.123:3.5/5.5), khóa số 'sahassī lokadhātu' (an3.125:3.3), bảo toàn TM liên lô, và xác minh phủ định vắt dòng kệ an3.127:4.1–4.2."
+  },
+  "t2_summary": {
+    "verdict_counts": {
+      "ACCEPTED": 18,
+      "MODIFIED": 3,
+      "REJECTED": 2
+    },
+    "edited_segments_count": 34,
+    "edited_segments": [
+      "an3.123:2.4",
+      "an3.123:2.5",
+      "an3.123:3.2",
+      "an3.123:3.4",
+      "an3.123:3.5",
+      "an3.123:4.4",
+      "an3.123:4.5",
+      "an3.123:5.2",
+      "an3.123:5.4",
+      "an3.123:5.5",
+      "an3.124:0.3",
+      "an3.124:1.4",
+      "an3.124:1.6",
+      "an3.124:1.7",
+      "an3.124:1.9",
+      "an3.124:1.12",
+      "an3.124:2.4",
+      "an3.124:2.6",
+      "an3.124:2.7",
+      "an3.124:2.9",
+      "an3.124:2.12",
+      "an3.125:2.4",
+      "an3.125:2.5",
+      "an3.125:2.6",
+      "an3.126:3.3",
+      "an3.127:1.4",
+      "an3.127:1.5",
+      "an3.127:3.1",
+      "an3.127:3.2",
+      "an3.127:3.3",
+      "an3.127:3.4",
+      "an3.127:3.5",
+      "an3.127:3.12",
+      "an3.127:4.2"
+    ],
+    "quote_balance": {
+      "double": "29/29",
+      "single": "10/10",
+      "nesting_errors": 0
+    },
+    "hygiene_clean": true,
+    "em_dash_balance": "4/4",
+    "ms_variants_locked": [
+      "Kusināravagga",
+      "Kusinārā",
+      "Baliharaṇa",
+      "Bhaṇḍanasutta",
+      "Gotamaka",
+      "Bharaṇḍu Kālāma",
+      "Mahānāma",
+      "Hatthaka",
+      "Anāthapiṇḍika",
+      "Aviha",
+      "sahassī lokadhātu (an3.125:3.3 -> một ngàn thế giới)"
+    ]
+  },
+  "known_gate_false_positives": [
+    {
+      "check": "NEGATION_REVIEW",
+      "seg_id": "an3.127:4.1",
+      "reason": "Phủ định đơn vắt dòng trong thi kệ (enjambment): tiền tố phủ định 'Nā-' của 'Nāhaṁ' nằm ở dòng an3.127:4.1 ('Nāhaṁ bhagavato dassanassa,'), còn động từ bị phủ định và trạng từ thời gian nằm ở dòng an3.127:4.2 ('Tittimajjhagā kudācanaṁ;'). Bản dịch Việt đặt tự nhiên câu chủ đề lên 4.1 ('Việc diện kiến Thế Tôn,') và chuyển phủ định sang 4.2 ('Con chưa từng thỏa mãn;'), khiến regex kiểm tra từng dòng đơn lẻ ở Gate 1 cảnh báo dương tính giả."
+    }
+  ],
+  "adjudications": [
+    {
+      "id": "R1-01",
+      "seg_id": "an3.125:2.5",
+      "severity": "MEDIUM",
+      "category": "pronoun_register",
+      "verdict": "ACCEPTED",
+      "reason": "Sửa 'các Thầy' thành 'các ông' (ngôi Thế Tôn xưng hô với chư Tỷ-kheo khi gốc là 'vo, bhikkhave'), đúng kính ngữ tiếng Việt và khớp tuyệt đối chuẩn toàn kho (679 lượt 'các ông' trên toàn bộ bản đã chốt, 29 lượt trong AN, 0 'các Thầy'; đồng bộ 'vo' = 'các ông' ở an3_b23).",
+      "applied_segs": [
+        "an3.125:2.5"
+      ],
+      "final_text": "Và điều này thật vừa đủ cho các ông, này các Tỷ-kheo, để bằng lòng, vừa đủ để hoan hỷ, vừa đủ để hân hoan:"
+    },
+    {
+      "id": "R1-02",
+      "seg_id": "an3.127:3.12",
+      "severity": "MEDIUM",
+      "category": "semantics_causality",
+      "verdict": "ACCEPTED",
+      "reason": "Bỏ cấu trúc nhân quả dư 'chính vì…mà' không có trong nguyên bản Pāli 'Imesaṁ kho ahaṁ, bhante, tiṇṇaṁ dhammānaṁ atitto appaṭivāno kālaṅkatoti'; chuyển về chỉ trạng thái tâm khi lâm chung, nhất quán hoàn toàn với an3.127:3.7, 3.9–3.11. Giữ mở ngoặc kép tới cuối kệ an3.127:5.4 theo đúng Mahāsaṅgīti.",
+      "applied_segs": [
+        "an3.127:3.12"
+      ],
+      "final_text": "Bạch Thế Tôn, con đã mệnh chung khi chưa thỏa mãn, không chán ngán chính ba pháp này."
+    },
+    {
+      "id": "R1-03",
+      "seg_id": "an3.123:1.5",
+      "severity": "LOW",
+      "category": "literalness_style",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên 'Thế Tôn thuyết giảng như sau:' tại an3.123:1.5 và an3.125:1.5 để bảo toàn đồng bộ tuyệt đối với tm_matches.json và quy ước toàn kho (140 lượt 'Thế Tôn thuyết giảng như sau:' so với 27 lượt 'nói').",
+      "applied_segs": [],
+      "final_text": "Thế Tôn thuyết giảng như sau:"
+    },
+    {
+      "id": "R1-04",
+      "seg_id": "an3.123:2.4",
+      "severity": "LOW",
+      "category": "literalness_consistency",
+      "verdict": "MODIFIED",
+      "reason": "Giữ khuôn 'đắp y, cầm y bát' theo tm_matches.json và đa số toàn kho (48 lượt so với 8 lượt 'cầm bát và y'); đồng thời tiếp thu hai hiệu chỉnh nhỏ: thêm 'của' ('con trai của gia chủ ấy') đồng bộ 2.2/2.5/4.2/4.5 và thêm 'ngồi' ('chỗ ngồi đã soạn sẵn' cho āsane) ở cả an3.123:2.4 và 4.4.",
+      "applied_segs": [
+        "an3.123:2.4",
+        "an3.123:4.4"
+      ],
+      "final_text": "Sau khi đêm ấy đã qua, vào buổi sáng vị ấy đắp y, cầm y bát, đi đến nhà của gia chủ ấy hay con trai của gia chủ ấy; sau khi đến, ngồi xuống chỗ ngồi đã soạn sẵn."
+    },
+    {
+      "id": "R1-05",
+      "seg_id": "an3.123:2.5",
+      "severity": "LOW",
+      "category": "nuance",
+      "verdict": "MODIFIED",
+      "reason": "Bổ sung sắc thái 'ân cần' của sampavāreti nhưng vẫn giữ chữ 'dâng' ('tự tay ân cần dâng mời') để bảo toàn ngữ vực cung kính khi gia chủ cúng dường vị Tỷ-kheo (không đổi sang 'mời mọc' đời thường); đồng thời bỏ chữ 'sẽ' dư trong mệnh đề nguyện vọng ở an3.123:3.4 và 5.4.",
+      "applied_segs": [
+        "an3.123:2.5",
+        "an3.123:3.2",
+        "an3.123:3.4",
+        "an3.123:4.5",
+        "an3.123:5.2",
+        "an3.123:5.4"
+      ],
+      "final_text": "Gia chủ ấy hay con trai của gia chủ ấy tự tay ân cần dâng mời và làm cho vị ấy thỏa mãn với các món ăn thượng vị loại cứng và loại mềm."
+    },
+    {
+      "id": "R1-06",
+      "seg_id": "an3.123:3.5",
+      "severity": "LOW",
+      "category": "terminology_nuance",
+      "verdict": "ACCEPTED",
+      "reason": "Đổi 'tham dính, mê đắm, chấp trước' thành 'dính mắc, mê đắm, đắm chìm' (và dạng phủ định tương ứng ở an3.123:5.5) để bám sát ngữ căn gathita (dính mắc) và ajjhosanna (adhi+ava+√sad = đắm chìm), đồng thời tránh chồng lấn với thuật ngữ khóa cứng upādāna ('chấp trước') trong Từ điển chuẩn v1.1.0-LOCKED.",
+      "applied_segs": [
+        "an3.123:3.5",
+        "an3.123:5.5"
+      ],
+      "final_text": "Vị ấy thọ dụng món ăn khất thực ấy với tâm dính mắc, mê đắm, đắm chìm, không thấy sự nguy hại, không có trí tuệ thấy sự xuất ly."
+    },
+    {
+      "id": "R1-07",
+      "seg_id": "an3.124:0.3",
+      "severity": "LOW",
+      "category": "internal_consistency",
+      "verdict": "ACCEPTED",
+      "reason": "Đổi tiêu đề Bhaṇḍanasutta từ 'Kinh Tranh Luận' thành 'Kinh Tranh Cãi' để thống nhất với chuỗi từ bên trong kinh tại an3.124:1.1 và 1.10 (bhaṇḍanajātā = tranh cãi, kalahajātā = xung đột, vivādāpannā = sa vào tranh luận).",
+      "applied_segs": [
+        "an3.124:0.3"
+      ],
+      "final_text": "Kinh Tranh Cãi"
+    },
+    {
+      "id": "R1-08",
+      "seg_id": "an3.124:1.4",
+      "severity": "LOW",
+      "category": "register_style",
+      "verdict": "ACCEPTED",
+      "reason": "Đổi đại từ 'Họ / họ' thành 'Các vị ấy / các vị ấy' trên toàn bộ 8 đoạn quy chiếu 'te āyasmanto' (an3.124:1.4, 1.6, 1.7, 1.9, 2.4, 2.6, 2.7, 2.9) để đồng điệu trang nghiêm với 'các tôn giả ấy' ở 1.3 và 2.3.",
+      "applied_segs": [
+        "an3.124:1.4",
+        "an3.124:1.6",
+        "an3.124:1.7",
+        "an3.124:1.9",
+        "an3.124:2.4",
+        "an3.124:2.6",
+        "an3.124:2.7",
+        "an3.124:2.9"
+      ],
+      "final_text": "Các vị ấy đã từ bỏ ba pháp nào?"
+    },
+    {
+      "id": "R1-09",
+      "seg_id": "an3.124:1.9",
+      "severity": "LOW",
+      "category": "punctuation_consistency",
+      "verdict": "ACCEPTED",
+      "reason": "Thống nhất quy tắc đặt dấu chấm kết câu TRONG dấu ngoặc đơn đóng (’ → .’ / .’”) trên toàn lô để khớp chuẩn xuất bản tiếng Việt hiện đại, khớp an3.127:3.6, các ngoặc kép trong lô, các dấu cảm thán an3.123:3.2/3.4/5.2/5.4 và xu hướng chủ đạo liên lô (an3_b20–b24: 35 trong / 8 ngoài).",
+      "applied_segs": [
+        "an3.124:1.9",
+        "an3.124:1.12",
+        "an3.124:2.9",
+        "an3.124:2.12",
+        "an3.125:2.6"
+      ],
+      "final_text": "các vị ấy đã làm cho ba pháp này tăng trưởng nhiều.’"
+    },
+    {
+      "id": "R1-10",
+      "seg_id": "an3.125:2.4",
+      "severity": "LOW",
+      "category": "fluency_register",
+      "verdict": "ACCEPTED",
+      "reason": "Tinh chỉnh cấu trúc 'đối với Ta là người thuyết Pháp...' thành 'khi Ta thuyết Pháp...' và thể hiện rõ sở hữu 'mayhaṁ' bằng 'lời giáo giới của Ta', giúp câu văn gọn sáng, giữ ngữ vực trang nghiêm khi Thế Tôn tự xưng.",
+      "applied_segs": [
+        "an3.125:2.4"
+      ],
+      "final_text": "Vì vậy, này các Tỷ-kheo, khi Ta thuyết Pháp với thắng trí, không phải không có thắng trí; thuyết Pháp có nhân duyên, không phải không có nhân duyên; thuyết Pháp có sự hiển nghiệm, không phải không có sự hiển nghiệm, thì lời giáo giới của Ta cần phải được vâng theo, lời huấn dạy cần phải được thực hành."
+    },
+    {
+      "id": "R1-11",
+      "seg_id": "an3.126:3.3",
+      "severity": "LOW",
+      "category": "fluency_conciseness",
+      "verdict": "ACCEPTED",
+      "reason": "Bỏ chữ 'có' dư trước chỉ định ngữ 'vị Bharaṇḍu Kālāma này' để bám gọn và tự nhiên nguyên bản 'Ayaṁ, bhante, bharaṇḍu kālāmo'.",
+      "applied_segs": [
+        "an3.126:3.3"
+      ],
+      "final_text": "Bạch Thế Tôn, vị Bharaṇḍu Kālāma này vốn là bạn đồng tu Phạm hạnh thuở trước của Thế Tôn."
+    },
+    {
+      "id": "R1-12",
+      "seg_id": "an3.126:3.8",
+      "severity": "LOW",
+      "category": "pronoun_register",
+      "verdict": "REJECTED",
+      "reason": "Giữ nguyên khuôn cố định 'Bạch Thế Tôn, nay Thế Tôn hãy làm điều gì Ngài nghĩ là hợp thời.”' theo tm_matches.json và 6 bản dịch song song đã khóa trong kho (bảo đảm nhất quán toàn bộ kinh tạng).",
+      "applied_segs": [],
+      "final_text": "Bạch Thế Tôn, nay Thế Tôn hãy làm điều gì Ngài nghĩ là hợp thời.”"
+    },
+    {
+      "id": "R1-13",
+      "seg_id": "an3.127:1.5",
+      "severity": "LOW",
+      "category": "punctuation",
+      "verdict": "ACCEPTED",
+      "reason": "Bỏ dấu phẩy cuối an3.127:1.5 sau 'Hatthaka' để không cắt rời chủ ngữ khỏi vị ngữ 'nghĩ rằng:' ở an3.127:1.6.",
+      "applied_segs": [
+        "an3.127:1.5"
+      ],
+      "final_text": "cũng vậy, thiên tử Hatthaka"
+    },
+    {
+      "id": "R1-14",
+      "seg_id": "an3.127:3.1",
+      "severity": "LOW",
+      "category": "pronoun_register",
+      "verdict": "ACCEPTED",
+      "reason": "Đổi 'ngươi' sang 'ông' khi Thế Tôn trò chuyện ân cần với thiên tử Hatthaka (bậc Bất lai cõi Aviha), đồng bộ ngữ vực kính trọng và hài hòa với 'các ông' ở an3.125:2.5.",
+      "applied_segs": [
+        "an3.127:3.1"
+      ],
+      "final_text": "“Này Hatthaka, những pháp nào trước kia khi ông còn làm người từng được duy trì, hiện nay những pháp ấy có còn được duy trì nơi ông không?”"
+    },
+    {
+      "id": "R1-15",
+      "seg_id": "an3.127:3.1",
+      "severity": "LOW",
+      "category": "semantics_precision",
+      "verdict": "MODIFIED",
+      "reason": "Bỏ chữ 'thực hành' làm hẹp nghĩa 'pavattino' tại an3.127:3.1–3.3 (vì 3.4–3.6 bao gồm cả việc có hội chúng vây quanh nghe Pháp); chọn 'được duy trì' thay vì 'hiện hành' (tránh sắc thái hành chính) và bổ sung 'nơi ông' / 'nơi con' ở vế sau cho sát đại từ sở hữu/dự cách 'te/me' của Pāli.",
+      "applied_segs": [
+        "an3.127:3.1",
+        "an3.127:3.2",
+        "an3.127:3.3"
+      ],
+      "final_text": "“Này Hatthaka, những pháp nào trước kia khi ông còn làm người từng được duy trì, hiện nay những pháp ấy có còn được duy trì nơi ông không?”"
+    },
+    {
+      "id": "R1-16",
+      "seg_id": "an3.127:3.4",
+      "severity": "LOW",
+      "category": "fluency_orthography",
+      "verdict": "ACCEPTED",
+      "reason": "Chuyển cấu trúc bị động dịch máy 'sống được vây quanh bởi' sang 'luôn có ... vây quanh' tại an3.127:3.4 và 3.5; đồng thời chuẩn hóa gạch nối 'Tỷ-kheo-ni' theo đa số toàn kho (326 lượt 'Tỷ-kheo-ni' so với 28 lượt 'Tỷ-kheo ni').",
+      "applied_segs": [
+        "an3.127:3.4",
+        "an3.127:3.5"
+      ],
+      "final_text": "Bạch Thế Tôn, ví như hiện nay Thế Tôn luôn có các Tỷ-kheo, Tỷ-kheo-ni, nam cư sĩ, nữ cư sĩ, các vua chúa, các đại thần của vua, các ngoại đạo, các đệ tử ngoại đạo vây quanh;"
+    },
+    {
+      "id": "R1-17",
+      "seg_id": "an3.123:3.6",
+      "severity": "INFO",
+      "category": "style_observation",
+      "verdict": "ACCEPTED",
+      "reason": "Ghi nhận và giữ nguyên ba chữ 'cũng' tại an3.123:3.6 và 5.6 để phản ánh trung thành ba tiểu từ '-pi' trong nguyên bản Pāli.",
+      "applied_segs": [],
+      "final_text": "Tại đó, vị ấy cũng suy tầm về dục, cũng suy tầm về sân, cũng suy tầm về hại."
+    },
+    {
+      "id": "R1-18",
+      "seg_id": "an3.125:3.3",
+      "severity": "INFO",
+      "category": "number_verification",
+      "verdict": "ACCEPTED",
+      "reason": "Xác nhận khóa chính xác 'sahassī lokadhātu' = 'một ngàn thế giới' (1.000, không có tiền tố 'dasa-'), phân biệt rạch ròi với 'dasasahassī lokadhātu' (10.000) trong Từ điển chuẩn.",
+      "applied_segs": [],
+      "final_text": "Và khi lời giải thuyết này đang được nói lên, một ngàn thế giới đều rung động."
+    },
+    {
+      "id": "R1-19",
+      "seg_id": "an3.126:1.2",
+      "severity": "INFO",
+      "category": "proper_noun_style",
+      "verdict": "ACCEPTED",
+      "reason": "Xác nhận 'mahānāmo sakko' dịch chuẩn 'Mahānāma họ Thích' (dòng Sākya, không nhầm sang Thiên chủ Đế-thích); giữ nguyên câu bám sát 'assosi ... kira'.",
+      "applied_segs": [],
+      "final_text": "Mahānāma họ Thích nghe tin rằng: “Nghe nói Thế Tôn đã đến Ca-tỳ-la-vệ.”"
+    },
+    {
+      "id": "R1-20",
+      "seg_id": "an3.127:1.1",
+      "severity": "INFO",
+      "category": "diacritics_glossary_audit",
+      "verdict": "ACCEPTED",
+      "reason": "Xác nhận toàn lô 167 đoạn đạt chuẩn dấu phụ MS ('Kusinārā', 'Baliharaṇa', 'Gotamaka', 'Bharaṇḍu', 'Kālāma', 'Mahānāma', 'Hatthaka', 'Anāthapiṇḍika', 'Aviha', 'Gotama') và bảng tên Việt quen thuộc khóa cứng ('Tỳ-xá-ly', 'Kiều-tát-la', 'Ca-tỳ-la-vệ', 'Xá-vệ', 'Kỳ Viên').",
+      "applied_segs": [],
+      "final_text": "Một thời, Thế Tôn trú tại Xá-vệ, ở Kỳ Viên, khu vườn của ông Anāthapiṇḍika."
+    },
+    {
+      "id": "R1-21",
+      "seg_id": "an3.127:1.4",
+      "severity": "INFO",
+      "category": "simile_nuance",
+      "verdict": "ACCEPTED",
+      "reason": "Giữ hình ảnh tự nhiên 'thấm xuống, lún xuống' cho bơ trong/dầu trên cát, và bỏ chữ 'thể' ('không đọng lại được') để phân biệt động từ trần thuật 'na saṇṭhāti' với 'na sakkoti saṇṭhātuṁ' ở an3.127:1.3 và 1.6.",
+      "applied_segs": [
+        "an3.127:1.4"
+      ],
+      "final_text": "Ví như bơ trong hay dầu đổ xuống cát cứ thấm xuống, lún xuống, không đọng lại được;"
+    },
+    {
+      "id": "R1-22",
+      "seg_id": "an3.127:4.1",
+      "severity": "INFO",
+      "category": "negation_verse_verification",
+      "verdict": "ACCEPTED",
+      "reason": "Xác nhận phủ định đơn vắt dòng 'Nāhaṁ ... Tittimajjhagā kudācanaṁ' (4.1–4.2) và thứ tự saṅgha trước saddhamma (4.3–4.4) khớp Pāli; chỉnh an3.127:4.2 thành 'Con chưa từng thỏa mãn;' (đủ 5 âm tiết, sát thì bất định ajjhagā và trạng từ kudācanaṁ hơn 'chẳng hề'). Cảnh báo NEGATION_REVIEW ở an3.127:4.1 được giải trình trong known_gate_false_positives.",
+      "applied_segs": [
+        "an3.127:4.2"
+      ],
+      "final_text": "Việc diện kiến Thế Tôn, / Con chưa từng thỏa mãn;"
+    },
+    {
+      "id": "R1-23",
+      "seg_id": "an3.124:1.1",
+      "severity": "INFO",
+      "category": "locked_term_verification",
+      "verdict": "ACCEPTED",
+      "reason": "Xác nhận thuật ngữ khóa cứng manasikāra ('manasi kātumpi' / 'manasi kātuṁ' tại an3.124:1.1, 1.10, 2.1, 2.10) dịch đúng là 'tác ý', không nhầm sang 'tùy niệm' (anussati); giữ nguyên hình ảnh 'đả thương nhau bằng binh khí miệng lưỡi'.",
+      "applied_segs": [],
+      "final_text": "“Tại phương hướng nào, này các Tỷ-kheo, các Tỷ-kheo sống tranh cãi, xung đột, sa vào tranh luận, đả thương nhau bằng binh khí miệng lưỡi, ngay cả tác ý đến phương hướng ấy, này các Tỷ-kheo, Ta cũng không cảm thấy thoải mái, huống chi là đi đến đó."
+    }
+  ],
+  "philological_notes": [
+    {
+      "seg_id": "an3.123:2.5",
+      "term": "sahatthā santappeti sampavāreti",
+      "note": "Trong công thức thiết đãi thực phẩm (lặp 6 lần ở an3.123:2.5, 3.2, 3.4, 4.5, 5.2, 5.4), sampavāreti diễn tả sự mời mọc ân cần, ép mời dùng thêm cho trọn vẹn. T2 chọn 'tự tay ân cần dâng mời' để vừa giữ sắc thái sampavāreti vừa giữ kính ngữ cúng dường 'dâng' của gia chủ với Tỷ-kheo; bỏ 'sẽ' dư trong thể nguyện vọng ở 3.4 và 5.4."
+    },
+    {
+      "seg_id": "an3.123:3.5",
+      "term": "gathito mucchito ajjhosanno",
+      "note": "T2 hiệu đính chuỗi ba tính từ tâm thái thọ thực (và dạng phủ định an3.123:5.5) thành 'dính mắc, mê đắm, đắm chìm', phân biệt rõ ajjhosanna (adhi+ava+√sad = chìm sâu, đắm chìm) với nhóm từ khóa cứng upādāna ('thủ / chấp thủ / chấp trước')."
+    },
+    {
+      "seg_id": "an3.124:0.3",
+      "term": "Bhaṇḍanasutta / bhaṇḍanajātā kalahajātā vivādāpannā",
+      "note": "Đổi tiêu đề thành 'Kinh Tranh Cãi' để khớp chính xác thứ tự từ vựng bên trong kinh tại an3.124:1.1 và 1.10 (bhaṇḍana = tranh cãi; kalaha = xung đột; vivāda = tranh luận)."
+    },
+    {
+      "seg_id": "an3.124:1.1",
+      "term": "manasi kātumpi / pageva gantuṁ",
+      "note": "Giữ chặt thuật ngữ khóa cứng manasikāra = 'tác ý' tại cả bốn lượt (1.1, 1.10, 2.1, 2.10), phân biệt rạch ròi với anussati ('tùy niệm'); phục hồi động từ 'đi đến đó' (pageva gantuṁ) bị lược ở bản cũ HTMC."
+    },
+    {
+      "seg_id": "an3.125:2.4",
+      "term": "abhiññāya / sanidānaṁ / sappāṭihāriyaṁ & 'vo, bhikkhave'",
+      "note": "Giữ 'thắng trí', 'nhân duyên' và 'có sự hiển nghiệm' (tránh nhầm sappāṭihāriya sang iddhi = thần thông); ở 2.5 đổi 'các Thầy' → 'các ông' (679 lượt toàn kho, 29 lượt AN) để chuẩn xác ngôi Thế Tôn giáo giới đệ tử; ở 2.6 giữ đúng 'Pháp được khéo thuyết' (bỏ chữ 'được Thế Tôn' chêm thêm ngoài gốc)."
+    },
+    {
+      "seg_id": "an3.125:3.3",
+      "term": "sahassī lokadhātu",
+      "note": "Nguyên bản Mahāsaṅgīti dùng sahassī (1.000, không có tiền tố dasa-), khác với dasasahassī lokadhātu (10.000) trong Từ điển chuẩn. Khóa cứng 'một ngàn thế giới'."
+    },
+    {
+      "seg_id": "an3.126:1.2",
+      "term": "Mahānāmo sakko & Bharaṇḍu Kālāma",
+      "note": "Bảo toàn dấu phụ MS cho Bharaṇḍu Kālāma và Mahānāma (sửa lỗi chính tả bản số hóa HTMC), dùng 'họ Thích' cho sakko (Sākya) để tránh nhầm Thiên chủ Đế-thích, và dùng tên Việt khóa cứng 'Kiều-tát-la', 'Ca-tỳ-la-vệ'. Bỏ 'đảnh lễ' không có trong MS ở an3.126:5.1."
+    },
+    {
+      "seg_id": "an3.127:2.2",
+      "term": "oḷārikaṁ attabhāvaṁ & pavattino dhammā",
+      "note": "Sửa nghĩa sai 'thô xấu' của HTMC thành 'tự thể thô đặc' (đối lập thân chư Thiên vi tế). Tại an3.127:3.1–3.3, bỏ 'thực hành' thu hẹp nghĩa 'pavattino' (vì 3.4–3.6 gồm cả việc có hội chúng vây quanh nghe Pháp), giữ 'được duy trì' và thêm 'nơi ông/nơi con' ứng với te/me."
+    },
+    {
+      "seg_id": "an3.127:3.12",
+      "term": "atitto appaṭivāno kālaṅkato",
+      "note": "Loại bỏ cấu trúc nhân quả dư 'chính vì…mà' để không diễn giải sai thành Hatthaka chết do chưa thỏa mãn ba pháp; đồng thời giữ dấu ngoặc kép mở đến hết bài kệ an3.127:5.4 theo đúng dấu câu Mahāsaṅgīti."
+    },
+    {
+      "seg_id": "an3.127:4.1",
+      "term": "Nāhaṁ ... Tittimajjhagā kudācanaṁ & Hatthako avihaṁ gato",
+      "note": "Phủ định đơn vắt dòng na ... kudācanaṁ ('chưa từng / chẳng bao giờ'; ajjhagā là dạng bất định ngôi 3 số ít dùng với chủ ngữ ahaṁ trong thi kệ Pāli). Chỉnh 4.2 thành 'Con chưa từng thỏa mãn;' bảo toàn nhịp ngũ ngôn 4.1–5.3; giữ tên cõi MS 'cõi Aviha' (thay 'vô phiền thiên' ở bản cũ). Ghi nhận 5.4 có 8 âm tiết do chứa hai tên riêng Hatthaka và Aviha."
+    }
+  ],
+  "diff_notes_updates": [
+    {
+      "seg_id": "an3.123:2.4-2.5, 3.2, 3.4-3.5, 4.4-4.5, 5.2, 5.4-5.5",
+      "update": "Giữ khuôn TM 'đắp y, cầm y bát', thêm 'của' và 'ngồi' (2.4, 4.4); tinh chỉnh 'ân cần dâng mời' (giữ 'dâng') và bỏ 'sẽ' dư trong thể nguyện vọng (2.5, 3.2, 3.4, 4.5, 5.2, 5.4); đổi 'tham dính, mê đắm, chấp trước' → 'dính mắc, mê đắm, đắm chìm' tránh chồng lấn upādāna (3.5, 5.5). Giữ TM 'Thế Tôn thuyết giảng như sau:' (1.5)."
+    },
+    {
+      "seg_id": "an3.124:0.3, 1.4, 1.6-1.7, 1.9, 1.12, 2.4, 2.6-2.7, 2.9, 2.12",
+      "update": "Đổi tiêu đề Bhaṇḍanasutta từ 'Kinh Tranh Luận' → 'Kinh Tranh Cãi'; đồng bộ 'Các vị ấy/các vị ấy' (8 đoạn) khớp 'các tôn giả ấy'; chuyển dấu chấm kết câu vào trong ngoặc đơn đóng (1.9, 1.12, 2.9, 2.12)."
+    },
+    {
+      "seg_id": "an3.125:2.4-2.6",
+      "update": "Làm mượt cú pháp 2.4 ('khi Ta thuyết Pháp… lời giáo giới của Ta'); đổi 'các Thầy' → 'các ông' (2.5, khớp 679 lượt toàn kho); chuyển dấu chấm vào trong ngoặc đơn đóng (2.6). Giữ khóa 'một ngàn thế giới' (3.3) và TM 1.5."
+    },
+    {
+      "seg_id": "an3.126:3.3",
+      "update": "Bỏ chữ 'có' dư trước 'vị Bharaṇḍu Kālāma này'. Giữ TM cố định tại an3.126:3.8."
+    },
+    {
+      "seg_id": "an3.127:1.4-1.5, 3.1-3.5, 3.12, 4.2",
+      "update": "Bỏ 'thể' ở 'không đọng lại được' (1.4); bỏ phẩy sau 'Hatthaka' (1.5); đổi 'ngươi' → 'ông', bỏ 'thực hành' giữ 'được duy trì', thêm 'nơi ông/nơi con' (3.1–3.3); đổi bị động sang 'luôn có… vây quanh' và chuẩn hóa 'Tỷ-kheo-ni' (3.4–3.5); bỏ nhân quả dư 'chính vì…mà' (3.12); tinh chỉnh câu kệ 4.2 'Con chưa từng thỏa mãn;' (5 âm tiết)."
+    }
+  ]
+}
