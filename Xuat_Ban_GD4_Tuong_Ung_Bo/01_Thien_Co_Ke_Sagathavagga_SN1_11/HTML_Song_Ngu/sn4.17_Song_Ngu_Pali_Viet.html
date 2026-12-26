@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 4.17 — Kinh Sáu Xúc Xứ (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 4.17 · Kinh Sáu Xúc Xứ</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn4.16_Song_Ngu_Pali_Viet.html">&larr; SN 4.16</a> · <a class="nav-link" href="sn4.18_Song_Ngu_Pali_Viet.html">SN 4.18 &rarr;</a></div>
+    <h1 class="doc-title">SN 4.17 — Kinh Sáu Xúc Xứ</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Chaphassāyatanasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Có Kệ (Sagāthavagga) — Tương Ưng Ác Ma (Mārasaṁyutta) — Phẩm 2: Phẩm Thứ Hai (Dutiyavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 25 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn4.17:0.1"><div class="vi-line"><span class="seg-id">sn4.17:0.1</span> Tương Ưng Bộ Kinh 4.17</div><div class="pali-line">Saṁyutta Nikāya 4.17</div></div><div class="seg seg-para" id="seg-sn4.17:0.2"><div class="vi-line"><span class="seg-id">sn4.17:0.2</span> 2. Phẩm Thứ Hai (Dutiyavagga)</div><div class="pali-line">2. Dutiyavagga</div><div class="diff-note"><strong>Đối chiếu (sn4.17:0.2):</strong> Ghi chú đối chiếu: Bám sát nguyên bản Mahāsaṅgīti ‘2. Dutiyavagga’ (khác EN Sujato ghi ‘2. Rule’), đồng nhất với sn4_b03 (sn4.11–4.16) trên toàn bộ sn4.17:0.2–sn4.20:0.2.</div></div><div class="seg seg-h1" id="seg-sn4.17:0.3"><div class="vi-line"><span class="seg-id">sn4.17:0.3</span> Kinh Sáu Xúc Xứ (Chaphassāyatanasutta)</div><div class="pali-line">Chaphassāyatanasutta</div><div class="diff-note"><strong>Đối chiếu (sn4.17:0.3):</strong> Ghi chú đối chiếu: Khôi phục đầy đủ nghĩa ‘Chaphassāyatana’ = ‘sáu xúc xứ’ (bản HTMC rút gọn còn ‘Xứ’) và giữ nguyên tên kinh Pāli MS.</div></div><div class="seg seg-para" id="seg-sn4.17:1.1"><div class="vi-line"><span class="seg-id">sn4.17:1.1</span> Một thời, Thế Tôn trú tại Tỳ-xá-ly, trong Đại Lâm, tại giảng đường Trùng Các (Kūṭāgārasālā).</div><div class="pali-line">Ekaṁ samayaṁ bhagavā vesāliyaṁ viharati mahāvane kūṭāgārasālāyaṁ.</div><div class="diff-note"><strong>Đối chiếu (sn4.17:1.1):</strong> Ghi chú đối chiếu: Loại bỏ ký tự lỗi Unicode ETH (U+00D0), thống nhất địa danh ‘Tỳ-xá-ly’ cho ‘Vesālī’ theo Hiến pháp và giữ nguyên dấu phụ MS ‘Kūṭāgārasālā’.</div></div><div class="seg seg-para" id="seg-sn4.17:1.2"><div class="vi-line"><span class="seg-id">sn4.17:1.2</span> Lúc bấy giờ, Thế Tôn đang giảng giải, khích lệ, làm cho phấn khởi và làm cho hoan hỷ các Tỷ-kheo bằng bài Pháp thoại liên quan đến sáu xúc xứ.</div><div class="pali-line">Tena kho pana samayena bhagavā channaṁ phassāyatanānaṁ upādāya bhikkhūnaṁ dhammiyā kathāya sandasseti samādapeti samuttejeti sampahaṁseti.</div><div class="diff-note"><strong>Đối chiếu (sn4.17:1.2):</strong> Ghi chú đối chiếu: Phục hồi đầy đủ 4 động từ (bổ sung ‘sandasseti’ = giảng giải bị lược trong HTMC) tại cả 1.2 và 2.2; ghi nhận dị bản chính tả MS ‘sappahaṁseti’ tại 2.2 (= sampahaṁseti). Đồng nhất thuật ngữ khóa ‘sáu xúc xứ’ và ‘tác ý’ tại 1.3, 2.3.</div></div><div class="seg seg-para" id="seg-sn4.17:1.3"><div class="vi-line"><span class="seg-id">sn4.17:1.3</span> Và các vị Tỷ-kheo ấy hết lòng chú trọng, chuyên tâm tác ý, tập trung trọn vẹn tâm tư, lắng tai nghe Pháp.</div><div class="pali-line">Te ca bhikkhū aṭṭhiṁ katvā manasi katvā sabbacetasā samannāharitvā ohitasotā dhammaṁ suṇanti.</div></div><div class="seg seg-para" id="seg-sn4.17:2.1"><div class="vi-line"><span class="seg-id">sn4.17:2.1</span> Rồi Ma vương Ác ma nghĩ như sau:</div><div class="pali-line">Atha kho mārassa pāpimato etadahosi:</div></div><div class="seg seg-para" id="seg-sn4.17:2.2"><div class="vi-line"><span class="seg-id">sn4.17:2.2</span> “Sa-môn Gotama này đang giảng giải, khích lệ, làm cho phấn khởi và làm cho hoan hỷ các Tỷ-kheo bằng bài Pháp thoại liên quan đến sáu xúc xứ.</div><div class="pali-line">“ayaṁ kho samaṇo gotamo channaṁ phassāyatanānaṁ upādāya bhikkhūnaṁ dhammiyā kathāya sandasseti samādapeti samuttejeti sappahaṁseti.</div></div><div class="seg seg-para" id="seg-sn4.17:2.3"><div class="vi-line"><span class="seg-id">sn4.17:2.3</span> Và các vị Tỷ-kheo ấy hết lòng chú trọng, chuyên tâm tác ý, tập trung trọn vẹn tâm tư, lắng tai nghe Pháp.</div><div class="pali-line">Te ca bhikkhū aṭṭhiṁ katvā manasi katvā sabbacetasā samannāharitvā ohitasotā dhammaṁ suṇanti.</div></div><div class="seg seg-para" id="seg-sn4.17:2.4"><div class="vi-line"><span class="seg-id">sn4.17:2.4</span> Vậy ta hãy đi đến chỗ Sa-môn Gotama để làm mờ mắt các vị Tỷ-kheo ấy.”</div><div class="pali-line">Yannūnāhaṁ yena samaṇo gotamo tenupasaṅkameyyaṁ vicakkhukammāyā”ti.</div><div class="diff-note"><strong>Đối chiếu (sn4.17:2.4):</strong> Ghi chú đối chiếu: Tinh chỉnh [TM] (‘đại chúng’ -&gt; ‘các vị Tỷ-kheo ấy’) để khớp ngữ cảnh ‘te ca bhikkhū’ (không có từ ‘parisā’ trong SN 4.17), đồng nhất với sn4.16:2.4.</div></div><div class="seg seg-para" id="seg-sn4.17:2.5"><div class="vi-line"><span class="seg-id">sn4.17:2.5</span> Rồi Ma vương Ác ma đi đến chỗ Thế Tôn; sau khi đến, ở không xa Thế Tôn, Ác ma tạo ra một tiếng động lớn, kinh khiếp, rùng rợn, đến nỗi tưởng chừng như mặt đất bị nứt vỡ. Rồi một vị Tỷ-kheo nói với một vị Tỷ-kheo khác:</div><div class="pali-line">Atha kho māro pāpimā yena bhagavā tenupasaṅkami; upasaṅkamitvā bhagavato avidūre mahantaṁ bhayabheravaṁ saddamakāsi, apissudaṁ pathavī maññe undrīyati. Atha kho aññataro bhikkhu aññataraṁ bhikkhuṁ etadavoca:</div><div class="diff-note"><strong>Đối chiếu (sn4.17:2.5):</strong> Ghi chú đối chiếu: R1-09 (MODIFIED): thay đại từ khẩu ngữ ‘hắn’ bằng ‘Ác ma’, giữ ‘ở không xa’ (không thêm ‘đứng’).</div></div><div class="seg seg-para" id="seg-sn4.17:2.6"><div class="vi-line"><span class="seg-id">sn4.17:2.6</span> “Này Tỷ-kheo, này Tỷ-kheo, dường như mặt đất này đang nứt vỡ.”</div><div class="pali-line">“bhikkhu bhikkhu, esā pathavī maññe undrīyatī”ti.</div></div><div class="seg seg-para" id="seg-sn4.17:2.7"><div class="vi-line"><span class="seg-id">sn4.17:2.7</span> Nghe nói vậy, Thế Tôn bảo vị Tỷ-kheo ấy:</div><div class="pali-line">Evaṁ vutte, bhagavā taṁ bhikkhuṁ etadavoca:</div></div><div class="seg seg-para" id="seg-sn4.17:2.8"><div class="vi-line"><span class="seg-id">sn4.17:2.8</span> “Này Tỷ-kheo, đó chẳng phải mặt đất nứt vỡ.</div><div class="pali-line">“nesā, bhikkhu, pathavī undrīyati.</div></div><div class="seg seg-para" id="seg-sn4.17:2.9"><div class="vi-line"><span class="seg-id">sn4.17:2.9</span> Đó là Ma vương Ác ma đến để làm mờ mắt các ông.”</div><div class="pali-line">Māro eso pāpimā tumhākaṁ vicakkhukammāya āgato”ti.</div></div><div class="seg seg-para" id="seg-sn4.17:2.10"><div class="vi-line"><span class="seg-id">sn4.17:2.10</span> Rồi Thế Tôn, biết rằng: “Đây là Ma vương Ác ma”, liền nói với Ma vương Ác ma bằng bài kệ:</div><div class="pali-line">Atha kho bhagavā “māro ayaṁ pāpimā” iti viditvā māraṁ pāpimantaṁ gāthāya ajjhabhāsi:</div></div><div class="seg seg-verse" id="seg-sn4.17:3.1"><div class="vi-line"><span class="seg-id">sn4.17:3.1</span> “Các sắc, tiếng, vị, hương,</div><div class="pali-line">“Rūpā saddā rasā gandhā,</div></div><div class="seg seg-verse" id="seg-sn4.17:3.2"><div class="vi-line"><span class="seg-id">sn4.17:3.2</span> hết thảy xúc và pháp;</div><div class="pali-line">phassā dhammā ca kevalā;</div></div><div class="seg seg-verse" id="seg-sn4.17:3.3"><div class="vi-line"><span class="seg-id">sn4.17:3.3</span> đây là mồi thế gian kinh khiếp,</div><div class="pali-line">Etaṁ lokāmisaṁ ghoraṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn4.17:3.4"><div class="vi-line"><span class="seg-id">sn4.17:3.4</span> nơi ấy thế gian đắm mê muội.</div><div class="pali-line">ettha loko vimucchito.</div></div><div class="seg seg-verse" id="seg-sn4.17:4.1"><div class="vi-line"><span class="seg-id">sn4.17:4.1</span> Vượt qua hẳn điều ấy,</div><div class="pali-line">Etañca samatikkamma,</div></div><div class="seg seg-verse" id="seg-sn4.17:4.2"><div class="vi-line"><span class="seg-id">sn4.17:4.2</span> đệ tử Phật chánh niệm;</div><div class="pali-line">sato buddhassa sāvako;</div></div><div class="seg seg-verse" id="seg-sn4.17:4.3"><div class="vi-line"><span class="seg-id">sn4.17:4.3</span> vượt khỏi cõi Ma vương,</div><div class="pali-line">Māradheyyaṁ atikkamma,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn4.17:4.4"><div class="vi-line"><span class="seg-id">sn4.17:4.4</span> chói sáng như mặt trời.”</div><div class="pali-line">ādiccova virocatī”ti.</div></div><div class="seg seg-para" id="seg-sn4.17:5.1"><div class="vi-line"><span class="seg-id">sn4.17:5.1</span> Rồi Ma vương Ác ma nghĩ rằng: “Thế Tôn biết ta, bậc Thiện Thệ biết ta”, đau khổ, ưu sầu, liền biến mất ngay tại chỗ ấy.</div><div class="pali-line">Atha kho māro pāpimā …pe… tatthevantaradhāyīti.</div><div class="diff-note"><strong>Đối chiếu (sn4.17:5.1):</strong> Ghi chú đối chiếu: Phục hồi đầy đủ công thức lặp ‘…pe…’ theo nguyên văn tại sn4.18:5.1 và sn4.20:5.1 (bỏ dạng rút gọn trong [TM]).</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn4.16_Song_Ngu_Pali_Viet.html">&larr; SN 4.16</a> · <a class="nav-link" href="sn4.18_Song_Ngu_Pali_Viet.html">SN 4.18 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>4.17. Xứ</h2><p>- **Mã kinh:** `SN 4.17` (*Chaphassāyatanasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 4 — Mārasaṁyutta<br>- **Phẩm / Chương:** II: Phẩm Thứ Hai<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 4.17 — *Chaphassāyatanasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN04/sn4.17_Chaphassayatanasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn4.17/vi/minh_chau](https://suttacentral.net/sn4.17/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Một thời Thế Tôn trú ở *Vesālī* (Tỳ-xá-ly), Ðại Lâm, chỗ Trùng Các giảng đường.</p><p>`[Vi-n 2]` Lúc bấy giờ, Thế Tôn đang thuyết pháp cho các Tỷ-kheo về sáu xúc xứ, khích lệ, làm cho phấn khởi, làm cho hoan hỷ. Và các vị Tỷ-kheo ấy hết sức chú tâm, hết sức chú ý, tập trung mọi tư tưởng, lóng tai nghe pháp.</p><p>`[Vi-n 3]` Rồi Ác ma suy nghĩ: “Sa-môn *Gotama* này đang thuyết pháp cho các Tỷ—kheo về sáu xúc xứ, khích lệ, làm cho phấn khởi, làm cho hoan hỷ. Và các Tỷ-kheo ấy hết sức chú tâm, hết sức chú ý, tập trung mọi tâm tư, lắng tai nghe pháp. Vậy ta hãy đi đến Sa-môn *Gotama* và làm mờ mắt các Tỷ-kheo ấy”.</p><p>`[Vi-n 4]` Rồi Ác ma đi đến Thế Tôn; sau khi đến, Ác ma hét lên một tiếng to lớn, khủng khiếp, dễ sợ, như đất bị nứt vỡ.</p><p>`[Vi-n 5]` Rồi một Tỷ-kheo nói với một Tỷ-kheo khác:</p><p>—Này Tỷ-kheo, Tỷ-kheo, hình như quả đất này bị nứt vỡ.</p><p>`[Vi-n 6]` Khi nghe nói vậy, Thế Tôn nói với Tỷ-kheo ấy:</p><p>—Này Tỷ-kheo, không phải đất nứt vỡ. Ðó là Ác ma đi đến để làm mờ mắt các Ông.</p><p>`[Vi-n 7]` Rồi Thế Tôn biết được: “Ðây là Ác ma”, liền nói bài kệ cho Ác ma:</p><p>&gt; Sắc, thanh, vị và hương,<br>&gt; Cùng toàn bộ xúc, pháp,<br>&gt; Là thế vật rùng rợn,<br>&gt; Làm mê loạn ở đời.<br>&gt; Ðệ tử bậc Chánh Giác,<br>&gt; Chánh niệm, vượt khỏi chúng,<br>&gt; Vượt thế lực Ác ma,<br>&gt; Như mặt trời sáng chói.</p><p>`[Vi-n 8]` Rồi Ác ma biết được: “Thế Tôn đã biết ta … ”, liền biến mất tại chỗ ấy.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 2.10 — Kinh Sūriya (Nhật Thiên tử) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 2.10 · Kinh Sūriya (Nhật Thiên tử)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn2.9_Song_Ngu_Pali_Viet.html">&larr; SN 2.9</a> · <a class="nav-link" href="sn2.11_Song_Ngu_Pali_Viet.html">SN 2.11 &rarr;</a></div>
+    <h1 class="doc-title">SN 2.10 — Kinh Sūriya (Nhật Thiên tử)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Sūriyasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Có Kệ (Sagāthavagga) — Tương Ưng Thiên Tử (Devaputtasaṁyutta) — Phẩm 1: Phẩm Thứ Nhất (Paṭhamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 35 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn2.10:0.1"><div class="vi-line"><span class="seg-id">sn2.10:0.1</span> Tương Ưng Bộ Kinh 2.10</div><div class="pali-line">Saṁyutta Nikāya 2.10</div></div><div class="seg seg-para" id="seg-sn2.10:0.2"><div class="vi-line"><span class="seg-id">sn2.10:0.2</span> 1. Phẩm Thứ Nhất (Paṭhamavagga)</div><div class="pali-line">1. Paṭhamavagga</div></div><div class="seg seg-h1" id="seg-sn2.10:0.3"><div class="vi-line"><span class="seg-id">sn2.10:0.3</span> Kinh Sūriya (Sūriyasutta)</div><div class="pali-line">Sūriyasutta</div></div><div class="seg seg-para" id="seg-sn2.10:1.1"><div class="vi-line"><span class="seg-id">sn2.10:1.1</span> Nhân duyên tại Xá-vệ.</div><div class="pali-line">Sāvatthinidānaṁ.</div></div><div class="seg seg-para" id="seg-sn2.10:1.2"><div class="vi-line"><span class="seg-id">sn2.10:1.2</span> Lúc bấy giờ, Thiên tử Sūriya bị chúa A-tu-la Rāhu bắt giữ.</div><div class="pali-line">Tena kho pana samayena sūriyo devaputto rāhunā asurindena gahito hoti.</div></div><div class="seg seg-para" id="seg-sn2.10:1.3"><div class="vi-line"><span class="seg-id">sn2.10:1.3</span> Rồi Thiên tử Sūriya, tùy niệm đến Thế Tôn, ngay trong lúc ấy đã nói bài kệ này:</div><div class="pali-line">Atha kho sūriyo devaputto bhagavantaṁ anussaramāno tāyaṁ velāyaṁ imaṁ gāthaṁ abhāsi:</div></div><div class="seg seg-verse" id="seg-sn2.10:2.1"><div class="vi-line"><span class="seg-id">sn2.10:2.1</span> “Xin đảnh lễ Ngài, Đức Phật, bậc Anh hùng,</div><div class="pali-line">“Namo te buddha vīratthu,</div></div><div class="seg seg-verse" id="seg-sn2.10:2.2"><div class="vi-line"><span class="seg-id">sn2.10:2.2</span> Ngài đã hoàn toàn giải thoát về mọi phương diện;</div><div class="pali-line">vippamuttosi sabbadhi;</div></div><div class="seg seg-verse" id="seg-sn2.10:2.3"><div class="vi-line"><span class="seg-id">sn2.10:2.3</span> con đã rơi vào cảnh chật hẹp ngặt nghèo,</div><div class="pali-line">Sambādhapaṭipannosmi,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn2.10:2.4"><div class="vi-line"><span class="seg-id">sn2.10:2.4</span> hãy là nơi nương tựa cho con trong cảnh ấy.”</div><div class="pali-line">tassa me saraṇaṁ bhavā”ti.</div></div><div class="seg seg-para" id="seg-sn2.10:3.1"><div class="vi-line"><span class="seg-id">sn2.10:3.1</span> Rồi Thế Tôn, nhân vì Thiên tử Sūriya, đã dùng những bài kệ nói với chúa A-tu-la Rāhu:</div><div class="pali-line">Atha kho bhagavā sūriyaṁ devaputtaṁ ārabbha rāhuṁ asurindaṁ gāthāhi ajjhabhāsi:</div></div><div class="seg seg-verse" id="seg-sn2.10:4.1"><div class="vi-line"><span class="seg-id">sn2.10:4.1</span> “Như Lai, bậc A-la-hán,</div><div class="pali-line">“Tathāgataṁ arahantaṁ,</div></div><div class="seg seg-verse" id="seg-sn2.10:4.2"><div class="vi-line"><span class="seg-id">sn2.10:4.2</span> Sūriya đã đến nương tựa;</div><div class="pali-line">sūriyo saraṇaṁ gato;</div></div><div class="seg seg-verse" id="seg-sn2.10:4.3"><div class="vi-line"><span class="seg-id">sn2.10:4.3</span> này Rāhu, hãy thả Sūriya ra,</div><div class="pali-line">Rāhu sūriyaṁ pamuñcassu,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn2.10:4.4"><div class="vi-line"><span class="seg-id">sn2.10:4.4</span> chư Phật là những bậc thương xót thế gian.</div><div class="pali-line">buddhā lokānukampakā.</div></div><div class="seg seg-verse" id="seg-sn2.10:5.1"><div class="vi-line"><span class="seg-id">sn2.10:5.1</span> Vị đem lại ánh sáng giữa bóng tối mù mịt,</div><div class="pali-line">Yo andhakāre tamasi pabhaṅkaro,</div><div class="diff-note"><strong>Đối chiếu (sn2.10:5.1):</strong> Ghi chú đối chiếu: Bài kệ độc nhất chỉ có ở SN 2.10 (không có ở SN 2.9). Hiệu đính 4 điểm trọng yếu trong HTMC: (1) khôi phục đúng thứ tự 4 câu MS 5.1→5.2→5.3→5.4 (HTMC đảo 5.3 lên đầu); (2) ở 5.3 phân từ &#x27;caram&#x27; (theo Spk giải &#x27;carantaṁ&#x27; chỉ Sūriya đang đi giữa hư không, khớp Sujato), không phải Rāhu (&#x27;Ông đi giữa hư không&#x27;); (3) ở 5.2 dịch sát &#x27;uggatejo&#x27; = uy lực mãnh liệt (bỏ diễn giải &#x27;lò lửa cháy nóng&#x27; và bỏ câu thêm &#x27;Này Rāhu, Ta nói:&#x27;); (4) ở 5.4 dịch đúng &#x27;pajaṁ mamaṁ&#x27; = &#x27;con của Ta&#x27; (không thu hẹp/lệch thành &#x27;bà con của Ta&#x27;). Bảo toàn đủ 2 lần gọi hô cách &#x27;này Rāhu,&#x27; (5.3, 5.4) và từ phủ định &#x27;chớ&#x27; (&#x27;Mā&#x27; ở 5.3).</div></div><div class="seg seg-verse" id="seg-sn2.10:5.2"><div class="vi-line"><span class="seg-id">sn2.10:5.2</span> vị chiếu sáng rực rỡ, có vầng tròn đầy oai quang mãnh liệt;</div><div class="pali-line">Verocano maṇḍalī uggatejo;</div><div class="diff-note"><strong>Đối chiếu (sn2.10:5.2):</strong> Ghi chú đối chiếu: R1-03 (MODIFIED): bỏ &#x27;đĩa tròn&#x27; đời thường và &#x27;uy lực&#x27; trừu tượng; dùng &#x27;vị&#x27; khớp 5.1/5.3 và &#x27;có vầng tròn&#x27; giữ hậu tố sở hữu &#x27;-ī&#x27; (đối chiếu dn32:4.2).</div></div><div class="seg seg-verse" id="seg-sn2.10:5.3"><div class="vi-line"><span class="seg-id">sn2.10:5.3</span> này Rāhu, chớ nuốt vị ấy khi đang đi giữa hư không;</div><div class="pali-line">Mā rāhu gilī caramantalikkhe,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn2.10:5.4"><div class="vi-line"><span class="seg-id">sn2.10:5.4</span> này Rāhu, hãy thả con của Ta là Sūriya ra.”</div><div class="pali-line">Pajaṁ mamaṁ rāhu pamuñca sūriyan”ti.</div></div><div class="seg seg-para" id="seg-sn2.10:6.1"><div class="vi-line"><span class="seg-id">sn2.10:6.1</span> Rồi chúa A-tu-la Rāhu, sau khi thả Thiên tử Sūriya, với dáng vẻ vội vã đi đến chỗ chúa A-tu-la Vepacitti; sau khi đến, lòng kinh hãi, lông tóc dựng đứng, bèn đứng sang một bên.</div><div class="pali-line">Atha kho rāhu asurindo sūriyaṁ devaputtaṁ muñcitvā taramānarūpo yena vepacitti asurindo tenupasaṅkami; upasaṅkamitvā saṁviggo lomahaṭṭhajāto ekamantaṁ aṭṭhāsi.</div></div><div class="seg seg-para" id="seg-sn2.10:6.2"><div class="vi-line"><span class="seg-id">sn2.10:6.2</span> Chúa A-tu-la Vepacitti bèn dùng bài kệ nói với chúa A-tu-la Rāhu đang đứng sang một bên:</div><div class="pali-line">Ekamantaṁ ṭhitaṁ kho rāhuṁ asurindaṁ vepacitti asurindo gāthāya ajjhabhāsi:</div></div><div class="seg seg-verse" id="seg-sn2.10:7.1"><div class="vi-line"><span class="seg-id">sn2.10:7.1</span> “Vì sao như đang vội vã,</div><div class="pali-line">“Kiṁ nu santaramānova,</div></div><div class="seg seg-verse" id="seg-sn2.10:7.2"><div class="vi-line"><span class="seg-id">sn2.10:7.2</span> này Rāhu, ngươi thả Sūriya ra?</div><div class="pali-line">rāhu sūriyaṁ pamuñcasi;</div></div><div class="seg seg-verse" id="seg-sn2.10:7.3"><div class="vi-line"><span class="seg-id">sn2.10:7.3</span> Đến đây với dáng vẻ kinh hãi,</div><div class="pali-line">Saṁviggarūpo āgamma,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn2.10:7.4"><div class="vi-line"><span class="seg-id">sn2.10:7.4</span> vì sao ngươi đứng như kẻ khiếp sợ vậy?”</div><div class="pali-line">kiṁ nu bhītova tiṭṭhasī”ti.</div></div><div class="seg seg-verse" id="seg-sn2.10:8.1"><div class="vi-line"><span class="seg-id">sn2.10:8.1</span> “Đầu ta sẽ nứt làm bảy mảnh,</div><div class="pali-line">“Sattadhā me phale muddhā,</div></div><div class="seg seg-verse" id="seg-sn2.10:8.2"><div class="vi-line"><span class="seg-id">sn2.10:8.2</span> sống cũng chẳng được an lạc;</div><div class="pali-line">jīvanto na sukhaṁ labhe;</div></div><div class="seg seg-verse" id="seg-sn2.10:8.3"><div class="vi-line"><span class="seg-id">sn2.10:8.3</span> lời kệ của Đức Phật đã được xướng tụng lên ta,</div><div class="pali-line">Buddhagāthābhigītomhi,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn2.10:8.4"><div class="vi-line"><span class="seg-id">sn2.10:8.4</span> nếu ta không thả Sūriya ra.”</div><div class="pali-line">no ce muñceyya sūriyan”ti.</div></div><div class="seg seg-para" id="seg-sn2.10:8.5"><div class="vi-line"><span class="seg-id">sn2.10:8.5</span> Phẩm thứ nhất.</div><div class="pali-line">Paṭhamo vaggo.</div><div class="diff-note"><strong>Đối chiếu (sn2.10:8.5):</strong> Ghi chú đối chiếu: Khôi phục trọn vẹn phần kết Phẩm 1 và kệ Uddāna (6 phân đoạn sn2.10:8.5–9.4) vốn bị cả HTMC lẫn Sujato bỏ trống. Giữ nguyên nhãn [TM] &#x27;Kệ tóm tắt phẩm này:&#x27; khớp sn1.50:14.0, giữ chính xác phép đếm 2 (dve) + 6 + 2 = 10 (dasa) kinh và đồng bộ 100% chính tả Pāli MS với nhan đề các kinh đã khóa ở lô sn2_b01 (Kassapa, Māgha, Māgadha, Dāmali, Kāmada, Pañcālacaṇḍa, Tāyana) cùng hai kinh lô sn2_b02 (Candima, Sūriya).</div></div><div class="seg seg-para" id="seg-sn2.10:9.0"><div class="vi-line"><span class="seg-id">sn2.10:9.0</span> Kệ tóm tắt phẩm này:</div><div class="pali-line">Tassuddānaṁ</div></div><div class="seg seg-verse" id="seg-sn2.10:9.1"><div class="vi-line"><span class="seg-id">sn2.10:9.1</span> Hai kinh Kassapa cùng Māgha,</div><div class="pali-line">Dve kassapā ca māgho ca,</div></div><div class="seg seg-verse" id="seg-sn2.10:9.2"><div class="vi-line"><span class="seg-id">sn2.10:9.2</span> Māgadha, Dāmali, Kāmada;</div><div class="pali-line">Māgadho dāmali kāmado;</div></div><div class="seg seg-verse" id="seg-sn2.10:9.3"><div class="vi-line"><span class="seg-id">sn2.10:9.3</span> Pañcālacaṇḍa và Tāyana,</div><div class="pali-line">Pañcālacaṇḍo tāyano,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn2.10:9.4"><div class="vi-line"><span class="seg-id">sn2.10:9.4</span> cùng Candima, Sūriya: tất cả là mười kinh.</div><div class="pali-line">Candimasūriyena te dasāti.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn2.9_Song_Ngu_Pali_Viet.html">&larr; SN 2.9</a> · <a class="nav-link" href="sn2.11_Song_Ngu_Pali_Viet.html">SN 2.11 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>2.10. Suriya: (Nhật Thiên tử)</h2><p>- **Mã kinh:** `SN 2.10` (*Sūriyasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 2 — Devaputtasaṁyutta<br>- **Phẩm / Chương:** I: Phẩm Thứ Nhất<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 2.10 — *Sūriyasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN02/sn2.10_Suriyasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn2.10/vi/minh_chau](https://suttacentral.net/sn2.10/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Lúc bấy giờ, Thiên tử Suriya bị *Rāhu*, vua A-tu-la bắt. Rồi Thiên tử Suriya tưởng niệm đến Thế Tôn, trong lúc ấy nói lên bài kệ này:</p><p>`[Vi-n 2]`</p><p>&gt; Ðảnh lễ đấng Giác Ngộ,<br>&gt; Bậc Anh Hùng muôn thuở,<br>&gt; Ngài là bậc Giải Thoát,<br>&gt; Thoát ly thật viên mãn,<br>&gt; Còn con bị trói buộc,<br>&gt; Hãy cho con quy ngưỡng.</p><p>`[Vi-n 3]` Rồi Thế Tôn, vì Thiên tử Suriya, nói lên bài kệ này cho *Rāhu*, vua A-tu-la:</p><p>&gt; Suriya đã quy y,<br>&gt; Như Lai bậc La-hán,<br>&gt; *Rāhu*, hãy thả nó,<br>&gt; Vì chư Phật thương đời.<br>&gt; Ông đi giữa hư không,<br>&gt; Chớ nuốt Suriya,<br>&gt; Trong thế giới tối tăm,<br>&gt; Ðã đem lại ánh sáng,<br>&gt; Là mặt trời sáng chói,<br>&gt; Là dĩa tròn hực đỏ,<br>&gt; Là lò lửa cháy nóng,<br>&gt; Là bà con của Ta.<br>&gt; Này *Rāhu*, Ta nói:<br>&gt; Hãy thả Suriya.</p><p>`[Vi-n 4]` Rồi *Rāhu*, vua A-tu-la, giải thoát cho Thiên tử Suriya. Như bị hốt hoảng, *Rāhu* đi đến Vepacitti, vua A-tu-la run sợ, lông tóc dựng ngược và đứng một bên. Và Vepacitti, vua A-tu-la, nói lên bài kệ cho *Rāhu*, vua A-tu-la, đang đứng một bên:</p><p>`[Vi-n 5]`</p><p>&gt; Vì sao, như hốt hoảng,<br>&gt; *Rāhu*, thả Suriya,<br>&gt; Ông đến, lòng run sợ,<br>&gt; Ông đứng, tâm kinh hoàng?<br>&gt;<br>&gt; —Ðầu con bể thành bảy,<br>&gt; Ðời con không hạnh phúc,<br>&gt; Với lời kệ đức Phật,<br>&gt; Nếu không thả Suriya .</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

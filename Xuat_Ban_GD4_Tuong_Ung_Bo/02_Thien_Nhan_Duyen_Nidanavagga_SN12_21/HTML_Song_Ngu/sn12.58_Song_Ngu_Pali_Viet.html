@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 12.58 — Kinh Danh Sắc (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 12.58 · Kinh Danh Sắc</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP2_THIEN_NHAN_DUYEN.html">Mục lục</a> · <a class="nav-link" href="sn12.57_Song_Ngu_Pali_Viet.html">&larr; SN 12.57</a> · <a class="nav-link" href="sn12.59_Song_Ngu_Pali_Viet.html">SN 12.59 &rarr;</a></div>
+    <h1 class="doc-title">SN 12.58 — Kinh Danh Sắc</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Nāmarūpasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Nhân Duyên (Nidānavagga) — Tương Ưng Nhân Duyên (Nidānasaṁyutta) — Phẩm 6: Phẩm Khổ (Dukkhavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 21 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn12.58:0.1"><div class="vi-line"><span class="seg-id">sn12.58:0.1</span> Tương Ưng Bộ 12.58</div><div class="pali-line">Saṁyutta Nikāya 12.58</div></div><div class="seg seg-para" id="seg-sn12.58:0.2"><div class="vi-line"><span class="seg-id">sn12.58:0.2</span> Phẩm 6: Phẩm Khổ (Dukkhavagga)</div><div class="pali-line">6. Dukkhavagga</div><div class="diff-note"><strong>Đối chiếu (sn12.58:0.2):</strong> Ghi chú đối chiếu: Khóa cứng theo SN_VAGGA_NAMES và nguyên bản Pāli Mahāsaṅgīti (Dukkhavagga = Phẩm Khổ), hiệu đính dị bản Rukkhavagga (Phẩm Cây) trong bản HTMC. Áp dụng đồng nhất cho sn12.59:0.2 và sn12.60:0.2.</div></div><div class="seg seg-h1" id="seg-sn12.58:0.3"><div class="vi-line"><span class="seg-id">sn12.58:0.3</span> Kinh Danh Sắc</div><div class="pali-line">Nāmarūpasutta</div></div><div class="seg seg-para" id="seg-sn12.58:1.1"><div class="vi-line"><span class="seg-id">sn12.58:1.1</span> Trú tại Xá-vệ.</div><div class="pali-line">Sāvatthiyaṁ viharati.</div><div class="diff-note"><strong>Đối chiếu (sn12.58:1.1):</strong> Ghi chú đối chiếu: Khớp TM và proper_noun_canonical_map v1.1.0-LOCKED (Sāvatthī = Xá-vệ). Đồng bộ cho sn12.59:1.1.</div></div><div class="seg seg-para" id="seg-sn12.58:1.2"><div class="vi-line"><span class="seg-id">sn12.58:1.2</span> “Này các Tỷ-kheo, đối với người sống quán sát vị ngọt nơi các pháp đưa đến kiết sử, có sự giáng nhập của danh sắc.</div><div class="pali-line">“Saṁyojaniyesu, bhikkhave, dhammesu assādānupassino viharato nāmarūpassa avakkanti hoti.</div><div class="diff-note"><strong>Đối chiếu (sn12.58:1.2):</strong> Ghi chú đối chiếu: Phân biệt rõ tính từ -iya trong saṁyojaniyesu dhammesu (&#x27;các pháp đưa đến kiết sử&#x27;, tức đối tượng thuận lợi cho kiết sử phát sinh, không phải bản thân kiết sử), giữ đúng sắc thái avakkanti (&#x27;sự giáng nhập&#x27;, phân biệt với uppāda/samudaya &#x27;sinh khởi&#x27;), thay phương ngữ dạng phương ngữ cũ bằng &#x27;sinh&#x27; và dùng ngoặc kép cong mở đầu bài.</div></div><div class="seg seg-para" id="seg-sn12.58:1.3"><div class="vi-line"><span class="seg-id">sn12.58:1.3</span> Do duyên danh sắc mà có sáu xứ …</div><div class="pali-line">Nāmarūpapaccayā saḷāyatanaṁ …pe…</div></div><div class="seg seg-para" id="seg-sn12.58:1.4"><div class="vi-line"><span class="seg-id">sn12.58:1.4</span> như vậy là sự tập khởi của toàn bộ khổ uẩn này.</div><div class="pali-line">evametassa kevalassa dukkhakkhandhassa samudayo hoti.</div></div><div class="seg seg-para" id="seg-sn12.58:2.1"><div class="vi-line"><span class="seg-id">sn12.58:2.1</span> Này các Tỷ-kheo, ví như có một cây lớn.</div><div class="pali-line">Seyyathāpi, bhikkhave, mahārukkho.</div></div><div class="seg seg-para" id="seg-sn12.58:2.2"><div class="vi-line"><span class="seg-id">sn12.58:2.2</span> Những rễ nào của cây ấy đâm xuống dưới và những rễ nào đâm ngang ra, tất cả đều đưa nhựa sống lên trên.</div><div class="pali-line">Tassa yāni ceva mūlāni adhogamāni, yāni ca tiriyaṅgamāni, sabbāni tāni uddhaṁ ojaṁ abhiharanti.</div></div><div class="seg seg-para" id="seg-sn12.58:2.3"><div class="vi-line"><span class="seg-id">sn12.58:2.3</span> Như vậy, này các Tỷ-kheo, cây lớn ấy lấy đó làm thức ăn, lấy đó làm nguồn nuôi dưỡng, có thể đứng vững lâu dài, suốt một thời gian dài.</div><div class="pali-line">Evañhi so, bhikkhave, mahārukkho tadāhāro tadupādāno ciraṁ dīghamaddhānaṁ tiṭṭheyya.</div><div class="diff-note"><strong>Đối chiếu (sn12.58:2.3):</strong> Ghi chú đối chiếu: Dịch sát hình ảnh ẩn dụ tadāhāro tadupādāno (&#x27;lấy đó làm thức ăn, lấy đó làm nhiên liệu&#x27;, gắn trực tiếp với nghĩa gốc của upādāna) và giữ song hành ciraṁ dīghamaddhānaṁ. Đồng bộ cho sn12.60:4.3.</div></div><div class="seg seg-para" id="seg-sn12.58:2.4"><div class="vi-line"><span class="seg-id">sn12.58:2.4</span> Cũng vậy, này các Tỷ-kheo, đối với người sống quán sát vị ngọt nơi các pháp đưa đến kiết sử, có sự giáng nhập của danh sắc …</div><div class="pali-line">Evameva kho, bhikkhave, saṁyojaniyesu dhammesu assādānupassino viharato nāmarūpassa avakkanti hoti …pe….</div></div><div class="seg seg-para" id="seg-sn12.58:3.1"><div class="vi-line"><span class="seg-id">sn12.58:3.1</span> Này các Tỷ-kheo, đối với người sống quán sát sự nguy hại nơi các pháp đưa đến kiết sử, không có sự giáng nhập của danh sắc.</div><div class="pali-line">Saṁyojaniyesu, bhikkhave, dhammesu ādīnavānupassino viharato nāmarūpassa avakkanti na hoti.</div><div class="diff-note"><strong>Đối chiếu (sn12.58:3.1):</strong> Ghi chú đối chiếu: Dịch chuẩn ādīnava (&#x27;sự nguy hại&#x27;), saṁyojaniyesu dhammesu (&#x27;các pháp đưa đến kiết sử&#x27;) và avakkanti (&#x27;sự giáng nhập&#x27;). Đồng bộ ở sn12.58:4.4 và sn12.59:3.1, 4.4.</div></div><div class="seg seg-para" id="seg-sn12.58:3.2"><div class="vi-line"><span class="seg-id">sn12.58:3.2</span> Do danh sắc đoạn diệt mà sáu xứ đoạn diệt …</div><div class="pali-line">Nāmarūpanirodhā saḷāyatananirodho …pe…</div></div><div class="seg seg-para" id="seg-sn12.58:3.3"><div class="vi-line"><span class="seg-id">sn12.58:3.3</span> như vậy là sự đoạn diệt của toàn bộ khổ uẩn này.</div><div class="pali-line">evametassa kevalassa dukkhakkhandhassa nirodho hoti.</div></div><div class="seg seg-para" id="seg-sn12.58:4.1"><div class="vi-line"><span class="seg-id">sn12.58:4.1</span> Này các Tỷ-kheo, ví như có một cây lớn.</div><div class="pali-line">Seyyathāpi, bhikkhave, mahārukkho.</div></div><div class="seg seg-para" id="seg-sn12.58:4.2"><div class="vi-line"><span class="seg-id">sn12.58:4.2</span> Bấy giờ có một người cầm cuốc và giỏ đi đến …</div><div class="pali-line">Atha puriso āgaccheyya kuddālapiṭakaṁ ādāya …pe…</div></div><div class="seg seg-para" id="seg-sn12.58:4.3"><div class="vi-line"><span class="seg-id">sn12.58:4.3</span> không còn tính chất sinh khởi trong tương lai.</div><div class="pali-line">āyatiṁ anuppādadhammo.</div><div class="diff-note"><strong>Đối chiếu (sn12.58:4.3):</strong> Ghi chú đối chiếu: Bám sát phần lược …pe… của nguyên bản Mahāsaṅgīti (không tự ý khai triển phần đã lược như bản EN Sujato) và dịch đúng anuppādadhammo (&#x27;không còn tính chất sinh khởi lại&#x27;, thay vì &#x27;không thể sống lại được&#x27;). Đồng bộ ở sn12.59:4.3.</div></div><div class="seg seg-para" id="seg-sn12.58:4.4"><div class="vi-line"><span class="seg-id">sn12.58:4.4</span> Cũng vậy, này các Tỷ-kheo, đối với người sống quán sát sự nguy hại nơi các pháp đưa đến kiết sử, không có sự giáng nhập của danh sắc.</div><div class="pali-line">Evameva kho, bhikkhave, saṁyojaniyesu dhammesu ādīnavānupassino viharato nāmarūpassa avakkanti na hoti.</div></div><div class="seg seg-para" id="seg-sn12.58:4.5"><div class="vi-line"><span class="seg-id">sn12.58:4.5</span> Do danh sắc đoạn diệt mà sáu xứ đoạn diệt …</div><div class="pali-line">Nāmarūpanirodhā saḷāyatananirodho …pe…</div></div><div class="seg seg-para" id="seg-sn12.58:4.6"><div class="vi-line"><span class="seg-id">sn12.58:4.6</span> như vậy là sự đoạn diệt của toàn bộ khổ uẩn này.”</div><div class="pali-line">evametassa kevalassa dukkhakkhandhassa nirodho hotī”ti.</div><div class="diff-note"><strong>Đối chiếu (sn12.58:4.6):</strong> Ghi chú đối chiếu: Hiệu đính bản TM sn12.58:4.6 (&#x27;như vậy là sự đoạn diệt của toàn bộ khối khổ này.’”&#x27;) do lệch ngữ cảnh: nguyên bản sn12.58 không có trích dẫn lồng đơn (‘) nên bỏ dấu ’ để cân bằng ngoặc kép (dq=0, sq=0), đồng thời thống nhất dukkhakkhandhassa = &#x27;khổ uẩn này&#x27; khớp TM 1.4 và 3.3. Áp dụng tương tự cho sn12.59:4.6.</div></div><div class="seg seg-para" id="seg-sn12.58:4.7"><div class="vi-line"><span class="seg-id">sn12.58:4.7</span> Kinh thứ tám.</div><div class="pali-line">Aṭṭhamaṁ.</div><div class="diff-note"><strong>Đối chiếu (sn12.58:4.7):</strong> Ghi chú đối chiếu: Khôi phục dòng kết kinh theo nguyên bản Mahāsaṅgīti. Tương tự khôi phục Navamaṁ (&#x27;Kinh thứ chín.&#x27;) ở sn12.59:4.7 và Dasamaṁ (&#x27;Kinh thứ mười.&#x27;) ở sn12.60:6.14.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP2_THIEN_NHAN_DUYEN.html">Mục lục</a> · <a class="nav-link" href="sn12.57_Song_Ngu_Pali_Viet.html">&larr; SN 12.57</a> · <a class="nav-link" href="sn12.59_Song_Ngu_Pali_Viet.html">SN 12.59 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>12.58. Danh Sắc: Nāmarūpa</h2><p>- **Mã kinh:** `SN 12.58` (*Nāmarūpasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 12 — Nidānasaṁyutta<br>- **Phẩm / Chương:** VI: Phẩm Cây: Rukkhavagga<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 12.58 — *Nāmarūpasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN12/sn12.58_Namarupasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn12.58/vi/minh_chau](https://suttacentral.net/sn12.58/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Trú ở *Sāvatthī*.</p><p>`[Vi-n 2]` —Này các Tỷ-kheo, ai sống thấy vị ngọt trong các pháp kiết sử, danh sắc được sanh khởi. Do duyên danh sắc, sáu xứ sanh khởi… (như trên)… Như vậy là toàn bộ khổ uẩn này tập khởi.</p><p>`[Vi-n 3]` Này các Tỷ-kheo, ví như một cây lớn, các rễ của cây ấy đâm thẳng xuống dưới và đâm ngang ra, tất cả rễ ấy đem lên nhựa sống. Như vậy, này các Tỷ-kheo, cây lớn ấy được nuôi dưỡng như vậy, được tiếp tế như vậy, có thể được đứng vững trong một thời gian dài.</p><p>`[Vi-n 4]` Cũng vậy, này các Tỷ-kheo, ai sống thấy vị ngọt trong các pháp kiết sử, danh sắc được sanh khởi… (như trên)…</p><p>`[Vi-n 5]` Này các Tỷ-kheo, ai sống thấy sự tai hại trong các pháp kiết sử, danh sắc không có sanh khởi. Do danh sắc diệt nên sáu xứ diệt… (như trên)… Như vậy là toàn bộ khổ uẩn này đoạn diệt.</p><p>`[Vi-n 6]` Này các Tỷ-kheo, ví như một cây lớn, có một người đến, cầm cái cuốc và cái giỏ… (như trên)… Trong tương lai không thể sống lại được.</p><p>`[Vi-n 7]` Cũng vậy, này các Tỷ-kheo, ai sống thấy sự tai hại trong các pháp kiết sử, danh sắc không có sanh khởi. Do danh sắc diệt nên sáu xứ diệt… (như trên)… Như vậy là toàn bộ khổ uẩn này đoạn diệt.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

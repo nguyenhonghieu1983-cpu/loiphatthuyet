@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 35.28 — Kinh Bốc Cháy (Ādittasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 35.28 · Kinh Bốc Cháy (Ādittasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn35.27_Song_Ngu_Pali_Viet.html">&larr; SN 35.27</a> · <a class="nav-link" href="sn35.29_Song_Ngu_Pali_Viet.html">SN 35.29 &rarr;</a></div>
+    <h1 class="doc-title">SN 35.28 — Kinh Bốc Cháy (Ādittasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Ādittasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Sáu Xứ (Saḷāyatanavagga) — Tương Ưng Sáu Xứ (Saḷāyatanasaṁyutta) — Phẩm 3: Phẩm Tất Cả (Sabbavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 24 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn35.28:0.1"><div class="vi-line"><span class="seg-id">sn35.28:0.1</span> Tương Ưng Bộ 35.28</div><div class="pali-line">Saṁyutta Nikāya 35.28</div></div><div class="seg seg-para" id="seg-sn35.28:0.2"><div class="vi-line"><span class="seg-id">sn35.28:0.2</span> 3. Phẩm Tất Cả</div><div class="pali-line">3. Sabbavagga</div></div><div class="seg seg-h1" id="seg-sn35.28:0.3"><div class="vi-line"><span class="seg-id">sn35.28:0.3</span> Kinh Bốc Cháy (Ādittasutta)</div><div class="pali-line">Ādittasutta</div></div><div class="seg seg-para" id="seg-sn35.28:1.1"><div class="vi-line"><span class="seg-id">sn35.28:1.1</span> Một thời, Thế Tôn trú ở Gayā, tại Gayāsīsa, cùng với một ngàn Tỷ-kheo.</div><div class="pali-line">Ekaṁ samayaṁ bhagavā gayāyaṁ viharati gayāsīse saddhiṁ bhikkhusahassena.</div><div class="diff-note"><strong>Đối chiếu (sn35.28:1.1):</strong> Đối chiếu HT. Thích Minh Châu: Một thời Thế Tôn trú ở Gàya, tại Gàyasiisa cùng với một ngàn Tỷ-kheo. — Chuẩn hóa dấu phụ địa danh Pāli Mahāsaṅgīti: &#x27;Gayā&#x27; (thay &#x27;Gàya&#x27;) và &#x27;Gayāsīsa&#x27; (thay &#x27;Gàyasiisa&#x27;); bảo toàn chính xác số lượng &#x27;một ngàn Tỷ-kheo&#x27; (bhikkhusahassena = 1.000) ở cả sn35.28:1.1 và 2.3.</div></div><div class="seg seg-para" id="seg-sn35.28:1.2"><div class="vi-line"><span class="seg-id">sn35.28:1.2</span> Tại đó, Thế Tôn gọi các Tỷ-kheo:</div><div class="pali-line">Tatra kho bhagavā bhikkhū āmantesi:</div></div><div class="seg seg-para" id="seg-sn35.28:1.3"><div class="vi-line"><span class="seg-id">sn35.28:1.3</span> “Tất cả, này các Tỷ-kheo, đều đang bốc cháy.</div><div class="pali-line">“sabbaṁ, bhikkhave, ādittaṁ.</div></div><div class="seg seg-para" id="seg-sn35.28:1.4"><div class="vi-line"><span class="seg-id">sn35.28:1.4</span> Và này các Tỷ-kheo, tất cả những gì đang bốc cháy?</div><div class="pali-line">Kiñca, bhikkhave, sabbaṁ ādittaṁ?</div></div><div class="seg seg-para" id="seg-sn35.28:1.5"><div class="vi-line"><span class="seg-id">sn35.28:1.5</span> Mắt, này các Tỷ-kheo, đang bốc cháy, các sắc đang bốc cháy, nhãn thức đang bốc cháy, nhãn xúc đang bốc cháy. Do duyên nhãn xúc sinh khởi cảm thọ gì, lạc, khổ hay bất khổ bất lạc, cảm thọ ấy cũng đang bốc cháy.</div><div class="pali-line">Cakkhu, bhikkhave, ādittaṁ, rūpā ādittā, cakkhuviññāṇaṁ ādittaṁ, cakkhusamphasso āditto. Yampidaṁ cakkhusamphassapaccayā uppajjati vedayitaṁ sukhaṁ vā dukkhaṁ vā adukkhamasukhaṁ vā tampi ādittaṁ.</div><div class="diff-note"><strong>Đối chiếu (sn35.28:1.5):</strong> Đối chiếu HT. Thích Minh Châu: Mắt, này các Tỷ-kheo, bị bốc cháy … cảm thọ ấy bị bốc cháy. — Chỉnh tự nhiên sang &#x27;đang bốc cháy&#x27; (ādittaṁ) và khôi phục trợ từ nhấn mạnh &#x27;cũng&#x27; (tampi); sửa phương ngữ dạng phương ngữ cũ bằng &#x27;sinh&#x27; ở sn35.28:1.7, 1.10, 1.13, 1.17; giữ đúng chủ ngữ &#x27;Ta nói:&#x27; (vadāmi) và bỏ chữ &#x27;Đ&#x27; lỗi mã (U+00D0) ở 1.14.</div></div><div class="seg seg-para" id="seg-sn35.28:1.6"><div class="vi-line"><span class="seg-id">sn35.28:1.6</span> Đang bốc cháy bởi cái gì?</div><div class="pali-line">Kena ādittaṁ?</div></div><div class="seg seg-para" id="seg-sn35.28:1.7"><div class="vi-line"><span class="seg-id">sn35.28:1.7</span> Ta nói: ‘Bốc cháy bởi lửa tham, lửa sân, lửa si; bốc cháy bởi sinh, già, chết, sầu, bi, khổ, ưu, não’. …v.v…</div><div class="pali-line">‘Rāgagginā, dosagginā, mohagginā ādittaṁ, jātiyā jarāya maraṇena sokehi paridevehi dukkhehi domanassehi upāyāsehi ādittan’ti vadāmi …pe…</div></div><div class="seg seg-para" id="seg-sn35.28:1.8"><div class="vi-line"><span class="seg-id">sn35.28:1.8</span> lưỡi đang bốc cháy, các vị đang bốc cháy, thiệt thức đang bốc cháy, thiệt xúc đang bốc cháy. Do duyên thiệt xúc sinh khởi cảm thọ gì, lạc, khổ hay bất khổ bất lạc, cảm thọ ấy cũng đang bốc cháy.</div><div class="pali-line">jivhā ādittā, rasā ādittā, jivhāviññāṇaṁ ādittaṁ, jivhāsamphasso āditto. Yampidaṁ jivhāsamphassapaccayā uppajjati vedayitaṁ sukhaṁ vā dukkhaṁ vā adukkhamasukhaṁ vā tampi ādittaṁ.</div></div><div class="seg seg-para" id="seg-sn35.28:1.9"><div class="vi-line"><span class="seg-id">sn35.28:1.9</span> Đang bốc cháy bởi cái gì?</div><div class="pali-line">Kena ādittaṁ?</div></div><div class="seg seg-para" id="seg-sn35.28:1.10"><div class="vi-line"><span class="seg-id">sn35.28:1.10</span> Ta nói: ‘Bốc cháy bởi lửa tham, lửa sân, lửa si; bốc cháy bởi sinh, già, chết, sầu, bi, khổ, ưu, não’. …v.v…</div><div class="pali-line">‘Rāgagginā, dosagginā, mohagginā ādittaṁ, jātiyā jarāya maraṇena sokehi paridevehi dukkhehi domanassehi upāyāsehi ādittan’ti vadāmi …pe…</div></div><div class="seg seg-para" id="seg-sn35.28:1.11"><div class="vi-line"><span class="seg-id">sn35.28:1.11</span> ý đang bốc cháy, các pháp đang bốc cháy, ý thức đang bốc cháy, ý xúc đang bốc cháy. Do duyên ý xúc sinh khởi cảm thọ gì, lạc, khổ hay bất khổ bất lạc, cảm thọ ấy cũng đang bốc cháy.</div><div class="pali-line">mano āditto, dhammā ādittā, manoviññāṇaṁ ādittaṁ, manosamphasso āditto. Yampidaṁ manosamphassapaccayā uppajjati vedayitaṁ sukhaṁ vā dukkhaṁ vā adukkhamasukhaṁ vā tampi ādittaṁ.</div></div><div class="seg seg-para" id="seg-sn35.28:1.12"><div class="vi-line"><span class="seg-id">sn35.28:1.12</span> Đang bốc cháy bởi cái gì?</div><div class="pali-line">Kena ādittaṁ?</div></div><div class="seg seg-para" id="seg-sn35.28:1.13"><div class="vi-line"><span class="seg-id">sn35.28:1.13</span> Ta nói: ‘Bốc cháy bởi lửa tham, lửa sân, lửa si; bốc cháy bởi sinh, già, chết, sầu, bi, khổ, ưu, não’.</div><div class="pali-line">‘Rāgagginā, dosagginā, mohagginā ādittaṁ, jātiyā jarāya maraṇena sokehi paridevehi dukkhehi domanassehi upāyāsehi ādittan’ti vadāmi.</div></div><div class="seg seg-para" id="seg-sn35.28:1.14"><div class="vi-line"><span class="seg-id">sn35.28:1.14</span> Thấy vậy, này các Tỷ-kheo, vị đa văn Thánh đệ tử cũng nhàm chán đối với mắt, cũng nhàm chán đối với các sắc, cũng nhàm chán đối với nhãn thức, cũng nhàm chán đối với nhãn xúc; do duyên nhãn xúc sinh khởi cảm thọ gì, lạc, khổ hay bất khổ bất lạc, vị ấy cũng nhàm chán đối với cảm thọ ấy …v.v…</div><div class="pali-line">Evaṁ passaṁ, bhikkhave, sutavā ariyasāvako cakkhusmimpi nibbindati, rūpesupi nibbindati, cakkhuviññāṇepi nibbindati, cakkhusamphassepi nibbindati, yampidaṁ cakkhusamphassapaccayā uppajjati vedayitaṁ sukhaṁ vā dukkhaṁ vā adukkhamasukhaṁ vā tasmimpi nibbindati …pe…</div></div><div class="seg seg-para" id="seg-sn35.28:1.15"><div class="vi-line"><span class="seg-id">sn35.28:1.15</span> do duyên ý xúc sinh khởi cảm thọ gì, lạc, khổ hay bất khổ bất lạc, vị ấy cũng nhàm chán đối với cảm thọ ấy.</div><div class="pali-line">yampidaṁ manosamphassapaccayā uppajjati vedayitaṁ sukhaṁ vā dukkhaṁ vā adukkhamasukhaṁ vā tasmimpi nibbindati.</div></div><div class="seg seg-para" id="seg-sn35.28:1.16"><div class="vi-line"><span class="seg-id">sn35.28:1.16</span> Do nhàm chán nên ly tham; do ly tham nên giải thoát; khi đã giải thoát, khởi lên trí biết rằng: ‘Đã giải thoát’.</div><div class="pali-line">Nibbindaṁ virajjati; virāgā vimuccati; vimuttasmiṁ vimuttamiti ñāṇaṁ hoti.</div><div class="diff-note"><strong>Đối chiếu (sn35.28:1.16):</strong> Đối chiếu HT. Thích Minh Châu: … khởi lên trí hiểu biết rằng: “Ta đã giải thoát”. — Nguyên bản MS chỉ có &#x27;vimuttamiti&#x27; (không có đại từ ngôi thứ nhất &#x27;ahaṁ&#x27;/&#x27;asmi&#x27;), dịch sát là &#x27;‘Đã giải thoát.’&#x27;; kế thừa TM ở sn35.28:1.17, 2.1 và dùng ngoặc cong chuẩn ‘…’ / “…” cân bằng diff=0/0.</div></div><div class="seg seg-para" id="seg-sn35.28:1.17"><div class="vi-line"><span class="seg-id">sn35.28:1.17</span> ‘Sinh đã tận, phạm hạnh đã thành, việc cần làm đã làm, không còn trở lui trạng thái này nữa’, vị ấy tuệ tri như vậy.”</div><div class="pali-line">‘Khīṇā jāti, vusitaṁ brahmacariyaṁ, kataṁ karaṇīyaṁ, nāparaṁ itthattāyā’ti pajānātī”ti.</div></div><div class="seg seg-para" id="seg-sn35.28:2.1"><div class="vi-line"><span class="seg-id">sn35.28:2.1</span> Thế Tôn đã thuyết như vậy.</div><div class="pali-line">Idamavoca bhagavā.</div></div><div class="seg seg-para" id="seg-sn35.28:2.2"><div class="vi-line"><span class="seg-id">sn35.28:2.2</span> Các Tỷ-kheo ấy hoan hỷ, tán thán lời Thế Tôn thuyết.</div><div class="pali-line">Attamanā te bhikkhū bhagavato bhāsitaṁ abhinanduṁ.</div></div><div class="seg seg-para" id="seg-sn35.28:2.3"><div class="vi-line"><span class="seg-id">sn35.28:2.3</span> Và trong khi bài thuyết giải này được tuyên thuyết, tâm của một ngàn Tỷ-kheo ấy, do không chấp thủ, được giải thoát khỏi các lậu hoặc.</div><div class="pali-line">Imasmiñca pana veyyākaraṇasmiṁ bhaññamāne tassa bhikkhusahassassa anupādāya āsavehi cittāni vimucciṁsūti.</div><div class="diff-note"><strong>Đối chiếu (sn35.28:2.3):</strong> Đối chiếu HT. Thích Minh Châu: Và trong khi lời giải đáp này được nói lên, tâm của một ngàn Tỷ-kheo ấy được giải thoát khỏi các lậu hoặc, không có chấp thủ. — Sửa &#x27;lời giải đáp&#x27; thành &#x27;bài thuyết giải này&#x27; sát nghĩa &#x27;veyyākaraṇasmiṁ&#x27; (vì trong kinh không có câu hỏi trước đó); giữ rõ quan hệ nhân quả &#x27;do không chấp thủ&#x27; (anupādāya).</div></div><div class="seg seg-para" id="seg-sn35.28:2.4"><div class="vi-line"><span class="seg-id">sn35.28:2.4</span> Bài thứ sáu.</div><div class="pali-line">Chaṭṭhaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn35.27_Song_Ngu_Pali_Viet.html">&larr; SN 35.27</a> · <a class="nav-link" href="sn35.29_Song_Ngu_Pali_Viet.html">SN 35.29 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>35.28. Bị Bốc Cháy</h2><p>- **Mã kinh:** `SN 35.28` (*Ādittasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 35 — Saḷāyatanasaṁyutta<br>- **Phẩm / Chương:** III: Phẩm Tất Cả<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 35.28 — *Ādittasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN35/sn35.28_Adittasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn35.28/vi/minh_chau](https://suttacentral.net/sn35.28/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Một thời Thế Tôn trú ở Gàya, tại Gàyasiisa cùng với một ngàn Tỷ-kheo.</p><p>`[Vi-n 2]` Tại đấy, Thế Tôn gọi các Tỷ-kheo:</p><p>—Tất cả, này các Tỷ-kheo, đều bị bốc cháy. Và này các Tỷ-kheo, tất cả cái gì đều bị bốc cháy?</p><p>`[Vi-n 3-5.]` Mắt, này các Tỷ-kheo, bị bốc cháy. Các sắc bị bốc cháy. Nhãn thức bị bốc cháy. Nhãn xúc bị bốc cháy. Do duyên nhãn xúc khởi lên cảm thọ gì, lạc, khổ hay bất khổ bất lạc; cảm thọ ấy bị bốc cháy. Bị bốc cháy bởi cái gì? Bị bốc cháy bởi lửa tham, lửa sân, lửa si. Ta nói rằng bị bốc cháy bởi sanh, già, chết, sầu, bi, khổ, ưu, não … Tai … Mũi …</p><p>`[Vi-n 6-7.]` Lưỡi bị bốc cháy. Các vị bị bốc cháy. Thiệt thức bị bốc cháy. Thiệt xúc bị bốc cháy. Do duyên thiệt xúc khởi lên cảm thọ gì, lạc, khổ hay bất khổ bất lạc; cảm thọ ấy bị bốc cháy. Bị bốc cháy bởi cái gì? Bị bốc cháy bởi lửa tham, lửa sân, lửa si. Ta nói rằng bị bốc cháy bởi sanh, già, chết, sầu, bi, khổ, ưu, não … Thân …</p><p>`[Vi-n 8]` Ý bị bốc cháy. Các pháp bị bốc cháy. Ý thức bị bốc cháy. Ý xúc bị bốc cháy. Do duyên ý xúc khởi lên cảm thọ gì, lạc, khổ, hay bất khổ bất lạc; cảm thọ ấy bị bốc cháy. Bị bốc cháy bởi cái gì? Bị bốc cháy bởi lửa tham, lửa sân, lửa si. Ta nói rằng bị bốc cháy bởi sanh, già, chết, sầu, bi, khổ, ưu, não.</p><p>`[Vi-n 9]` Thấy vậy, này các Tỷ-kheo, vị Ða văn Thánh đệ tử nhàm chán đối với mắt, nhàm chán đối với các sắc, nhàm chán đối với nhãn thức, nhàm chán đối với nhãn xúc. Do duyên nhãn xúc khởi lên cảm thọ gì, lạc, khổ, hay bất khổ bất lạc; vị ấy nhàm chán đối với cảm thọ ấy … đối với tai … đối với mũi … đối với lưỡi … đối với thân … nhàm chán đối với ý, nhàm chán đối với các pháp, nhàm chán đối với ý thức, nhàm chán đối với ý xúc. Do duyên ý xúc khởi lên cảm thọ gì, lạc, khổ hay bất khổ bất lạc; vị ấy nhàm chán đối với cảm thọ ấy. Do nhàm chán nên vị ấy ly tham. Do ly tham nên vị ấy được giải thoát. Trong sự giải thoát, khởi lên trí hiểu biết rằng: “Ta đã giải thoát”. Vị ấy biết rõ: “Sanh đã tận, Phạm hạnh đã thành, những việc nên làm đã làm, không còn trở lui với trạng thái này nữa”.</p><p>`[Vi-n 10]` Thế Tôn thuyết như vậy. Các Tỷ-kheo ấy hoan hỷ, tín thọ lời Thế Tôn dạy.</p><p>`[Vi-n 11]` Và trong khi lời giải đáp này được nói lên, tâm của một ngàn Tỷ-kheo ấy được giải thoát khỏi các lậu hoặc, không có chấp thủ.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 56.43 — Kinh Đại Nhiệt Não (Mahāpariḷāhasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 56.43 · Kinh Đại Nhiệt Não (Mahāpariḷāhasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn56.42_Song_Ngu_Pali_Viet.html">&larr; SN 56.42</a> · <a class="nav-link" href="sn56.44_Song_Ngu_Pali_Viet.html">SN 56.44 &rarr;</a></div>
+    <h1 class="doc-title">SN 56.43 — Kinh Đại Nhiệt Não (Mahāpariḷāhasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Mahāpariḷāhasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Đại Phẩm (Mahāvagga) — Tương Ưng Sự Thật (Saccasaṁyutta) — Phẩm 5: Phẩm Vực Thẳm (Papātavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 27 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn56.43:0.1"><div class="vi-line"><span class="seg-id">sn56.43:0.1</span> Tương Ưng Bộ 56.43</div><div class="pali-line">Saṁyutta Nikāya 56.43</div></div><div class="seg seg-para" id="seg-sn56.43:0.2"><div class="vi-line"><span class="seg-id">sn56.43:0.2</span> 5. Phẩm Vực Thẳm</div><div class="pali-line">5. Papātavagga</div></div><div class="seg seg-h1" id="seg-sn56.43:0.3"><div class="vi-line"><span class="seg-id">sn56.43:0.3</span> Kinh Đại Nhiệt Não (Mahāpariḷāhasutta)</div><div class="pali-line">Mahāpariḷāhasutta</div></div><div class="seg seg-para" id="seg-sn56.43:1.1"><div class="vi-line"><span class="seg-id">sn56.43:1.1</span> “Này các Tỷ-kheo, có một địa ngục tên là Đại Nhiệt Não (Mahāpariḷāha).</div><div class="pali-line">“Atthi, bhikkhave, mahāpariḷāho nāma nirayo.</div><div class="diff-note"><strong>Đối chiếu (sn56.43:1.1):</strong> Ghi chú đối chiếu: </div></div><div class="seg seg-para" id="seg-sn56.43:1.2"><div class="vi-line"><span class="seg-id">sn56.43:1.2</span> Tại đó, phàm thấy sắc gì bằng mắt, chỉ thấy sắc bất khả lạc, không phải khả lạc; chỉ thấy sắc bất khả ái, không phải khả ái; chỉ thấy sắc bất khả ý, không phải khả ý.</div><div class="pali-line">Tattha yaṁ kiñci cakkhunā rūpaṁ passati, aniṭṭharūpaññeva passati no iṭṭharūpaṁ; akantarūpaññeva passati no kantarūpaṁ; amanāparūpaññeva passati no manāparūpaṁ.</div><div class="diff-note"><strong>Đối chiếu (sn56.43:1.2):</strong> Ghi chú đối chiếu: </div></div><div class="seg seg-para" id="seg-sn56.43:1.3"><div class="vi-line"><span class="seg-id">sn56.43:1.3</span> Phàm nghe tiếng gì bằng tai …</div><div class="pali-line">Yaṁ kiñci sotena saddaṁ suṇāti …pe…</div><div class="diff-note"><strong>Đối chiếu (sn56.43:1.3):</strong> Ghi chú đối chiếu: R1-07 ACCEPTED: thống nhất ký hiệu lược &#x27;…pe…&#x27; -&gt; &#x27;…&#x27; (bỏ &#x27;…v.v…&#x27;).</div></div><div class="seg seg-para" id="seg-sn56.43:1.4"><div class="vi-line"><span class="seg-id">sn56.43:1.4</span> phàm tiếp xúc với xúc trần gì bằng thân …</div><div class="pali-line">yaṁ kiñci kāyena phoṭṭhabbaṁ phusati …pe…</div><div class="diff-note"><strong>Đối chiếu (sn56.43:1.4):</strong> Ghi chú đối chiếu: R1-06 ACCEPTED &amp; R1-07 ACCEPTED: hạ chữ &#x27;phàm&#x27;, đổi &#x27;tiếp chạm xúc trần gì&#x27; -&gt; &#x27;tiếp xúc với xúc trần gì&#x27;, và &#x27;…v.v…&#x27; -&gt; &#x27;…&#x27;.</div></div><div class="seg seg-para" id="seg-sn56.43:1.5"><div class="vi-line"><span class="seg-id">sn56.43:1.5</span> phàm nhận thức pháp gì bằng ý, chỉ nhận thức pháp bất khả lạc, không phải khả lạc; chỉ nhận thức pháp bất khả ái, không phải khả ái; chỉ nhận thức pháp bất khả ý, không phải khả ý.”</div><div class="pali-line">yaṁ kiñci manasā dhammaṁ vijānāti, aniṭṭharūpaññeva vijānāti no iṭṭharūpaṁ; akantarūpaññeva vijānāti no kantarūpaṁ; amanāparūpaññeva vijānāti no manāparūpan”ti.</div></div><div class="seg seg-para" id="seg-sn56.43:2.1"><div class="vi-line"><span class="seg-id">sn56.43:2.1</span> Khi Thế Tôn nói như vậy, một vị Tỷ-kheo bạch Thế Tôn:</div><div class="pali-line">Evaṁ vutte, aññataro bhikkhu bhagavantaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-sn56.43:2.2"><div class="vi-line"><span class="seg-id">sn56.43:2.2</span> “Bạch Thế Tôn, nhiệt não ấy thật lớn! Bạch Thế Tôn, nhiệt não ấy thật vô cùng lớn!</div><div class="pali-line">“mahā vata so, bhante, pariḷāho, sumahā vata so, bhante, pariḷāho.</div><div class="diff-note"><strong>Đối chiếu (sn56.43:2.2):</strong> Ghi chú đối chiếu: </div></div><div class="seg seg-para" id="seg-sn56.43:2.3"><div class="vi-line"><span class="seg-id">sn56.43:2.3</span> Bạch Thế Tôn, có nhiệt não nào khác lớn hơn và đáng sợ hơn nhiệt não ấy chăng?”</div><div class="pali-line">Atthi nu kho, bhante, etamhā pariḷāhā añño pariḷāho mahantataro ceva bhayānakataro cā”ti?</div></div><div class="seg seg-para" id="seg-sn56.43:2.4"><div class="vi-line"><span class="seg-id">sn56.43:2.4</span> “Này Tỷ-kheo, có nhiệt não khác lớn hơn và đáng sợ hơn nhiệt não ấy.”</div><div class="pali-line">“Atthi kho, bhikkhu, etamhā pariḷāhā añño pariḷāho mahantataro ca bhayānakataro cā”ti.</div></div><div class="seg seg-para" id="seg-sn56.43:3.1"><div class="vi-line"><span class="seg-id">sn56.43:3.1</span> “Bạch Thế Tôn, thế nào là nhiệt não khác lớn hơn và đáng sợ hơn nhiệt não ấy?”</div><div class="pali-line">“Katamo pana, bhante, etamhā pariḷāhā añño pariḷāho mahantataro ca bhayānakataro cā”ti?</div></div><div class="seg seg-para" id="seg-sn56.43:3.2"><div class="vi-line"><span class="seg-id">sn56.43:3.2</span> “Này các Tỷ-kheo, phàm có những Sa-môn hay Bà-la-môn nào không như thật rõ biết ‘Đây là Khổ’ …</div><div class="pali-line">“Ye hi keci, bhikkhave, samaṇā vā brāhmaṇā vā ‘idaṁ dukkhan’ti yathābhūtaṁ nappajānanti …pe…</div></div><div class="seg seg-para" id="seg-sn56.43:3.3"><div class="vi-line"><span class="seg-id">sn56.43:3.3</span> không như thật rõ biết ‘Đây là Con đường đưa đến Khổ diệt’, họ vui thích trong các hành đưa đến sinh …</div><div class="pali-line">‘ayaṁ dukkhanirodhagāminī paṭipadā’ti yathābhūtaṁ nappajānanti, te jātisaṁvattanikesu saṅkhāresu abhiramanti …pe…</div></div><div class="seg seg-para" id="seg-sn56.43:3.4"><div class="vi-line"><span class="seg-id">sn56.43:3.4</span> vì vui thích … nên tạo tác …</div><div class="pali-line">abhiratā …pe… abhisaṅkharonti …pe…</div></div><div class="seg seg-para" id="seg-sn56.43:3.5"><div class="vi-line"><span class="seg-id">sn56.43:3.5</span> sau khi tạo tác, họ cũng bị thiêu đốt bởi nhiệt não của sinh, cũng bị thiêu đốt bởi nhiệt não của già, cũng bị thiêu đốt bởi nhiệt não của chết, cũng bị thiêu đốt bởi nhiệt não của sầu, bi, khổ, ưu, não.</div><div class="pali-line">abhisaṅkharitvā jātipariḷāhenapi pariḍayhanti, jarāpariḷāhenapi pariḍayhanti, maraṇapariḷāhenapi pariḍayhanti, sokaparidevadukkhadomanassupāyāsapariḷāhenapi pariḍayhanti.</div></div><div class="seg seg-para" id="seg-sn56.43:3.6"><div class="vi-line"><span class="seg-id">sn56.43:3.6</span> Họ không được giải thoát khỏi sinh, già, chết, sầu, bi, khổ, ưu, não.</div><div class="pali-line">Te na parimuccanti jātiyā jarāya maraṇena sokehi paridevehi dukkhehi domanassehi upāyāsehi.</div></div><div class="seg seg-para" id="seg-sn56.43:3.7"><div class="vi-line"><span class="seg-id">sn56.43:3.7</span> Ta nói: ‘Họ không được giải thoát khỏi khổ đau’.</div><div class="pali-line">‘Na parimuccanti dukkhasmā’ti vadāmi.</div></div><div class="seg seg-para" id="seg-sn56.43:4.1"><div class="vi-line"><span class="seg-id">sn56.43:4.1</span> Nhưng này các Tỷ-kheo, phàm có những Sa-môn hay Bà-la-môn nào như thật rõ biết ‘Đây là Khổ’ … như thật rõ biết ‘Đây là Con đường đưa đến Khổ diệt’.</div><div class="pali-line">Ye ca kho keci, bhikkhave, samaṇā vā brāhmaṇā vā ‘idaṁ dukkhan’ti yathābhūtaṁ pajānanti …pe… ‘ayaṁ dukkhanirodhagāminī paṭipadā’ti yathābhūtaṁ pajānanti.</div></div><div class="seg seg-para" id="seg-sn56.43:4.2"><div class="vi-line"><span class="seg-id">sn56.43:4.2</span> Họ không vui thích trong các hành đưa đến sinh …</div><div class="pali-line">Te jātisaṁvattanikesu saṅkhāresu nābhiramanti …pe…</div></div><div class="seg seg-para" id="seg-sn56.43:4.3"><div class="vi-line"><span class="seg-id">sn56.43:4.3</span> vì không vui thích … nên không tạo tác …</div><div class="pali-line">anabhiratā …pe… nābhisaṅkharonti …pe…</div></div><div class="seg seg-para" id="seg-sn56.43:4.4"><div class="vi-line"><span class="seg-id">sn56.43:4.4</span> vì không tạo tác, họ cũng không bị thiêu đốt bởi nhiệt não của sinh, cũng không bị thiêu đốt bởi nhiệt não của già, cũng không bị thiêu đốt bởi nhiệt não của chết, cũng không bị thiêu đốt bởi nhiệt não của sầu, bi, khổ, ưu, não.</div><div class="pali-line">anabhisaṅkharitvā jātipariḷāhenapi na pariḍayhanti, jarāpariḷāhenapi na pariḍayhanti, maraṇapariḷāhenapi na pariḍayhanti, sokaparidevadukkhadomanassupāyāsapariḷāhenapi na pariḍayhanti.</div></div><div class="seg seg-para" id="seg-sn56.43:4.5"><div class="vi-line"><span class="seg-id">sn56.43:4.5</span> Họ được giải thoát khỏi sinh, già, chết, sầu, bi, khổ, ưu, não.</div><div class="pali-line">Te parimuccanti jātiyā jarāya maraṇena sokehi paridevehi dukkhehi domanassehi upāyāsehi.</div></div><div class="seg seg-para" id="seg-sn56.43:4.6"><div class="vi-line"><span class="seg-id">sn56.43:4.6</span> Ta nói: ‘Họ được giải thoát khỏi khổ đau’.</div><div class="pali-line">‘Parimuccanti dukkhasmā’ti vadāmi.</div></div><div class="seg seg-para" id="seg-sn56.43:5.1"><div class="vi-line"><span class="seg-id">sn56.43:5.1</span> Do vậy, này các Tỷ-kheo, cần phải nỗ lực: ‘Đây là Khổ’ … cần phải nỗ lực: ‘Đây là Con đường đưa đến Khổ diệt’.”</div><div class="pali-line">Tasmātiha, bhikkhave, ‘idaṁ dukkhan’ti yogo karaṇīyo …pe… ‘ayaṁ dukkhanirodhagāminī paṭipadā’ti yogo karaṇīyo”ti.</div></div><div class="seg seg-para" id="seg-sn56.43:5.2"><div class="vi-line"><span class="seg-id">sn56.43:5.2</span> Kinh thứ ba.</div><div class="pali-line">Tatiyaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn56.42_Song_Ngu_Pali_Viet.html">&larr; SN 56.42</a> · <a class="nav-link" href="sn56.44_Song_Ngu_Pali_Viet.html">SN 56.44 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>56.43. Nhiệt Não</h2><p>- **Mã kinh:** `SN 56.43` (*Mahāpariḷāhasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 56 — Saccasaṁyutta<br>- **Phẩm / Chương:** V: Phẩm Vực Thẳm<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 56.43 — *Mahāpariḷāhasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN56/sn56.43_Mahaparilahasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn56.43/vi/minh_chau](https://suttacentral.net/sn56.43/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` …</p><p>`[Vi-n 2]` —Này các Tỷ-kheo, có một địa ngục tên là Ðại nhiệt não, tại đấy con mắt thấy sắc gì, chỉ thấy bất khả lạc sắc, không phải khả lạc sắc, chỉ thấy bất khả hỷ sắc, không phải khả hỷ sắc, chỉ thấy bất khả ý sắc, không phải khả ý sắc. Tai có nghe tiếng gì … mũi có ngửi hương gì … lưỡi có nếm vị gì … thân có cảm xúc gì … ý có nhận thức pháp gì, chỉ nhận thức bất khả lạc pháp, không phải khả lạc pháp, chỉ nhận thức bất khả hỷ pháp, không phải khả hỷ pháp, chỉ nhận thức bất khả ý pháp, không phải khả ý pháp.</p><p>`[Vi-n 3]` Khi nghe nói vậy, một Tỷ-kheo bạch Thế Tôn:</p><p>—Bạch Thế Tôn, thật lớn thay, nhiệt não ấy! Bạch Thế Tôn, thật khéo to lớn thay, nhiệt não ấy! Bạch Thế Tôn, không biết có nhiệt não nào khác nữa, còn lớn hơn, còn đáng sợ hãi hơn nhiệt não ấy?</p><p>—Này Tỷ-kheo, có nhiệt não khác còn đáng sợ hãi hơn nhiệt não ấy.</p><p>—Bạch Thế Tôn, nhiệt não khác ấy như thế nào, còn lớn hơn, và đáng sợ hãi hơn nhiệt não ấy?</p><p>`[Vi-n 4-6.]` … (như đoạn số 4,5,6 của kinh trước, có một thay đổi trong kinh trước, có nói: “Họ rơi vào vực thẳm sanh, vực thẳm già, vực thẳm chết, vực thẳm sầu, bi, khổ, ưu, não”. Còn kinh này nói: ” Họ bị đốt cháy trong nhiệt não sanh … già … chết … sầu, bi, khổ, ưu, não ” với những thay đổi cần thiết khác).</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

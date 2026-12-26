@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 9.6 — Kinh Anuruddha (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 9.6 · Kinh Anuruddha</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn9.5_Song_Ngu_Pali_Viet.html">&larr; SN 9.5</a> · <a class="nav-link" href="sn9.7_Song_Ngu_Pali_Viet.html">SN 9.7 &rarr;</a></div>
+    <h1 class="doc-title">SN 9.6 — Kinh Anuruddha</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Anuruddhasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Có Kệ (Sagāthavagga) — Tương Ưng Rừng (Vanasaṁyutta) — Phẩm 1: Phẩm Rừng (Vanavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 29 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn9.6:0.1"><div class="vi-line"><span class="seg-id">sn9.6:0.1</span> Tương Ưng Bộ Kinh 9.6</div><div class="pali-line">Saṁyutta Nikāya 9.6</div></div><div class="seg seg-para" id="seg-sn9.6:0.2"><div class="vi-line"><span class="seg-id">sn9.6:0.2</span> 1. Phẩm Rừng (Vanavagga)</div><div class="pali-line">1. Vanavagga</div></div><div class="seg seg-h1" id="seg-sn9.6:0.3"><div class="vi-line"><span class="seg-id">sn9.6:0.3</span> Kinh Anuruddha (Anuruddhasutta)</div><div class="pali-line">Anuruddhasutta</div></div><div class="seg seg-para" id="seg-sn9.6:1.1"><div class="vi-line"><span class="seg-id">sn9.6:1.1</span> Một thời, Tôn giả Anuruddha trú tại xứ Kiều-tát-la, trong một khu rừng rậm nọ.</div><div class="pali-line">Ekaṁ samayaṁ āyasmā anuruddho kosalesu viharati aññatarasmiṁ vanasaṇḍe.</div><div class="diff-note"><strong>Đối chiếu (sn9.6:1.1):</strong> Ghi chú đối chiếu: R1-05 (ACCEPTED)</div></div><div class="seg seg-para" id="seg-sn9.6:1.2"><div class="vi-line"><span class="seg-id">sn9.6:1.2</span> Bấy giờ, có một vị Thiên nữ thuộc cõi Đao Lợi (Tāvatiṁsa) tên là Jālinī, là người vợ thuở trước của Tôn giả Anuruddha, đi đến chỗ Tôn giả Anuruddha đang ở; sau khi đến, vị Thiên nữ nói với Tôn giả Anuruddha bằng bài kệ:</div><div class="pali-line">Atha kho aññatarā tāvatiṁsakāyikā devatā jālinī nāma āyasmato anuruddhassa purāṇadutiyikā yenāyasmā anuruddho tenupasaṅkami; upasaṅkamitvā āyasmantaṁ anuruddhaṁ gāthāya ajjhabhāsi:</div><div class="diff-note"><strong>Đối chiếu (sn9.6:1.2):</strong> Ghi chú đối chiếu: R1-17 (ACCEPTED)</div></div><div class="seg seg-verse" id="seg-sn9.6:2.1"><div class="vi-line"><span class="seg-id">sn9.6:2.1</span> “Hãy hướng tâm ông về nơi ấy,</div><div class="pali-line">“Tattha cittaṁ paṇidhehi,</div></div><div class="seg seg-verse" id="seg-sn9.6:2.2"><div class="vi-line"><span class="seg-id">sn9.6:2.2</span> Chốn trước kia ông từng cư trú:</div><div class="pali-line">yattha te vusitaṁ pure;</div></div><div class="seg seg-verse" id="seg-sn9.6:2.3"><div class="vi-line"><span class="seg-id">sn9.6:2.3</span> Giữa chư Thiên ở cõi Đao Lợi,</div><div class="pali-line">Tāvatiṁsesu devesu,</div></div><div class="seg seg-verse" id="seg-sn9.6:2.4"><div class="vi-line"><span class="seg-id">sn9.6:2.4</span> Nơi mọi dục lạc đều thành tựu;</div><div class="pali-line">sabbakāmasamiddhisu;</div></div><div class="seg seg-verse" id="seg-sn9.6:2.5"><div class="vi-line"><span class="seg-id">sn9.6:2.5</span> Được tôn vinh, được vây quanh</div><div class="pali-line">Purakkhato parivuto,</div><div class="diff-note"><strong>Đối chiếu (sn9.6:2.5):</strong> Ghi chú đối chiếu: R1-18 (ACCEPTED)</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn9.6:2.6"><div class="vi-line"><span class="seg-id">sn9.6:2.6</span> Trong vòng Thiên nữ, ông tỏa sáng.”</div><div class="pali-line">devakaññāhi sobhasī”ti.</div><div class="diff-note"><strong>Đối chiếu (sn9.6:2.6):</strong> Ghi chú đối chiếu: R1-18 (ACCEPTED)</div></div><div class="seg seg-verse" id="seg-sn9.6:3.1"><div class="vi-line"><span class="seg-id">sn9.6:3.1</span> “Bất hạnh thay các vị Thiên nữ,</div><div class="pali-line">“Duggatā devakaññāyo,</div></div><div class="seg seg-verse" id="seg-sn9.6:3.2"><div class="vi-line"><span class="seg-id">sn9.6:3.2</span> Vẫn mắc kẹt trong thân hiện hữu;</div><div class="pali-line">sakkāyasmiṁ patiṭṭhitā;</div><div class="diff-note"><strong>Đối chiếu (sn9.6:3.2):</strong> Ghi chú đối chiếu: Phân biệt chính xác sakkāya (&#x27;thân hiện hữu&#x27; / &#x27;hữu thân&#x27;) với sakkāyadiṭṭhi (&#x27;thân kiến&#x27;).</div></div><div class="seg seg-verse" id="seg-sn9.6:3.3"><div class="vi-line"><span class="seg-id">sn9.6:3.3</span> Và bất hạnh thay các chúng sinh,</div><div class="pali-line">Te cāpi duggatā sattā,</div><div class="diff-note"><strong>Đối chiếu (sn9.6:3.3):</strong> Ghi chú đối chiếu: Hiệu đính lỗi dịch nhầm sattā (&#x27;các chúng sinh&#x27;, danh cách số nhiều của satta) thành động từ &#x27;họ sinh&#x27; ở HTMC; chuẩn hóa chính tả toàn dân &#x27;sinh&#x27;.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn9.6:3.4"><div class="vi-line"><span class="seg-id">sn9.6:3.4</span> Bị các Thiên nữ mong cầu đến.”</div><div class="pali-line">devakaññāhi patthitā”ti.</div><div class="diff-note"><strong>Đối chiếu (sn9.6:3.4):</strong> Ghi chú đối chiếu: Giữ cấu trúc bị động với công cụ cách số nhiều devakaññāhi + quá khứ phân từ patthitā (&#x27;bị các Thiên nữ mong cầu đến&#x27;); ghi nhận EN Sujato dịch theo nghĩa chủ động &#x27;attached to divine maidens&#x27;.</div></div><div class="seg seg-verse" id="seg-sn9.6:4.1"><div class="vi-line"><span class="seg-id">sn9.6:4.1</span> “Họ chẳng biết được niềm hạnh phúc,</div><div class="pali-line">“Na te sukhaṁ pajānanti,</div></div><div class="seg seg-verse" id="seg-sn9.6:4.2"><div class="vi-line"><span class="seg-id">sn9.6:4.2</span> Những ai không thấy vườn Hoan Hỷ (Nandana);</div><div class="pali-line">ye na passanti nandanaṁ;</div><div class="diff-note"><strong>Đối chiếu (sn9.6:4.2):</strong> Ghi chú đối chiếu: R1-19 (ACCEPTED)</div></div><div class="seg seg-verse" id="seg-sn9.6:4.3"><div class="vi-line"><span class="seg-id">sn9.6:4.3</span> Chỗ ở của chư Thiên tôn quý,</div><div class="pali-line">Āvāsaṁ naradevānaṁ,</div><div class="diff-note"><strong>Đối chiếu (sn9.6:4.3):</strong> Ghi chú đối chiếu: R1-04 (ACCEPTED)</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn9.6:4.4"><div class="vi-line"><span class="seg-id">sn9.6:4.4</span> Của chư Thiên Ba Mươi lừng danh.”</div><div class="pali-line">tidasānaṁ yasassinan”ti.</div></div><div class="seg seg-verse" id="seg-sn9.6:5.1"><div class="vi-line"><span class="seg-id">sn9.6:5.1</span> “Này kẻ ngu, ngươi không hiểu rõ,</div><div class="pali-line">“Na tvaṁ bāle vijānāsi,</div></div><div class="seg seg-verse" id="seg-sn9.6:5.2"><div class="vi-line"><span class="seg-id">sn9.6:5.2</span> Lời của các bậc A-la-hán là thế nào:</div><div class="pali-line">yathā arahataṁ vaco;</div><div class="diff-note"><strong>Đối chiếu (sn9.6:5.2):</strong> Ghi chú đối chiếu: Kế thừa nguyên văn TM cho các dòng sn9.6:5.2, 5.3, 5.5, 6.3, 6.4; đồng thời chuẩn hóa gạch nối A-la-hán (HTMC viết &#x27;La-hán&#x27;), loại bỏ nhãn người nói &#x27;(*Anuruddha*):&#x27; không có trong MS Pāli, giữ nguyên thứ tự dòng 1–1 ở sn9.6:6.1–6.2 (EN Sujato đảo dòng) và chuẩn hóa &#x27;sinh&#x27; thay vì dạng cũ của &#x27;sinh&#x27; ở toàn bộ đoạn kệ.</div></div><div class="seg seg-verse" id="seg-sn9.6:5.3"><div class="vi-line"><span class="seg-id">sn9.6:5.3</span> Các hành thảy đều vô thường,</div><div class="pali-line">Aniccā sabbasaṅkhārā,</div></div><div class="seg seg-verse" id="seg-sn9.6:5.4"><div class="vi-line"><span class="seg-id">sn9.6:5.4</span> Có bản chất sinh rồi lại diệt;</div><div class="pali-line">uppādavayadhammino;</div></div><div class="seg seg-verse" id="seg-sn9.6:5.5"><div class="vi-line"><span class="seg-id">sn9.6:5.5</span> Sinh khởi rồi diệt mất,</div><div class="pali-line">Uppajjitvā nirujjhanti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn9.6:5.6"><div class="vi-line"><span class="seg-id">sn9.6:5.6</span> Sự lắng dịu chúng thật an lạc.</div><div class="pali-line">tesaṁ vūpasamo sukho.</div><div class="diff-note"><strong>Đối chiếu (sn9.6:5.6):</strong> Ghi chú đối chiếu: Dịch sát nghĩa vūpasamo (&#x27;sự lắng dịu / an tịnh / chấm dứt&#x27;) thay vì &#x27;nhiếp chúng&#x27;.</div></div><div class="seg seg-verse" id="seg-sn9.6:6.1"><div class="vi-line"><span class="seg-id">sn9.6:6.1</span> Nay không còn chỗ ở nữa đâu,</div><div class="pali-line">Natthi dāni punāvāso,</div></div><div class="seg seg-verse" id="seg-sn9.6:6.2"><div class="vi-line"><span class="seg-id">sn9.6:6.2</span> Nơi chúng chư Thiên, này Jālinī;</div><div class="pali-line">devakāyasmi jālini;</div></div><div class="seg seg-verse" id="seg-sn9.6:6.3"><div class="vi-line"><span class="seg-id">sn9.6:6.3</span> Vòng luân hồi sinh đã tận,</div><div class="pali-line">Vikkhīṇo jātisaṁsāro,</div><div class="diff-note"><strong>Đối chiếu (sn9.6:6.3):</strong> Ghi chú đối chiếu: R1-21 (ACCEPTED)</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn9.6:6.4"><div class="vi-line"><span class="seg-id">sn9.6:6.4</span> Nay không còn tái sinh nữa.”</div><div class="pali-line">natthi dāni punabbhavo”ti.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn9.5_Song_Ngu_Pali_Viet.html">&larr; SN 9.5</a> · <a class="nav-link" href="sn9.7_Song_Ngu_Pali_Viet.html">SN 9.7 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>9.6. Anuruddha.</h2><p>- **Mã kinh:** `SN 9.6` (*Anuruddhasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 9 — Vanasaṁyutta<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 9.6 — *Anuruddhasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN09/sn9.6_Anuruddhasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn9.6/vi/minh_chau](https://suttacentral.net/sn9.6/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Một thời Tôn giả *Anuruddha* trú ở giữa dân chúng *Kosala*, tại một khu rừng.</p><p>`[Vi-n 2]` Rồi một Thiên nữ ở chúng *Tāvatiṁsa*, tên là Jàlinii, đời trước là vợ của Tôn giả *Anuruddha*, đi đến Tôn giả *Anuruddha*.</p><p>`[Vi-n 3]` Sau khi đến, vị ấy nói lên bài kệ với Tôn giả *Anuruddha*:</p><p>&gt; Hãy hướng tâm tư Ông,<br>&gt; Vào đời trước của Ông,<br>&gt; Giữa Tam thập tam thiên,<br>&gt; Mọi ái dục thành tựu,<br>&gt; Và Ông được chói sáng,<br>&gt; Giữa Thiên nữ đoanh vây.<br>&gt;<br>&gt; Bất hạnh thay Thiên nữ,<br>&gt; Họ kiên trú thân kiến,<br>&gt; Cũng bất hạnh, họ sanh,<br>&gt; Bị Thiên nữ chinh phục.<br>&gt;<br>&gt; Họ chưa biết hạnh phúc,<br>&gt; Chưa thấy Dandana,<br>&gt; Trú xứ các Thiền nhơn,<br>&gt; Danh xưng giới Tam thập.<br>&gt;<br>&gt; `[Vi-n 6]` (*Anuruddha*):<br>&gt; Kẻ ngu, Bà không biết,<br>&gt; Lời nói bậc La-hán,<br>&gt; Mọi hành là vô thường,<br>&gt; Phải chịu luật sanh diệt,<br>&gt; Chúng sanh rồi chúng diệt,<br>&gt; Nhiếp chúng là an lạc.<br>&gt; Hiện nay đối với ta,<br>&gt; Không còn chỗ trú xứ,<br>&gt; Trên cảnh giới chư Thiên,<br>&gt; Ôi này Jàlinì!<br>&gt; Ðường sanh tử đứt đoạn,<br>&gt; Nay tái sanh không còn.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 11.6 — Kinh Tổ Chim (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 11.6 · Kinh Tổ Chim</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn11.5_Song_Ngu_Pali_Viet.html">&larr; SN 11.5</a> · <a class="nav-link" href="sn11.7_Song_Ngu_Pali_Viet.html">SN 11.7 &rarr;</a></div>
+    <h1 class="doc-title">SN 11.6 — Kinh Tổ Chim</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Kulāvakasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Có Kệ (Sagāthavagga) — Tương Ưng Thiên Chủ Đế-thích (Sakkasaṁyutta) — Phẩm 1: Phẩm Thứ Nhất (Paṭhamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 17 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn11.6:0.1"><div class="vi-line"><span class="seg-id">sn11.6:0.1</span> Tương Ưng Bộ Kinh 11.6</div><div class="pali-line">Saṁyutta Nikāya 11.6</div></div><div class="seg seg-para" id="seg-sn11.6:0.2"><div class="vi-line"><span class="seg-id">sn11.6:0.2</span> 1. Phẩm Thứ Nhất</div><div class="pali-line">1. Paṭhamavagga</div></div><div class="seg seg-h1" id="seg-sn11.6:0.3"><div class="vi-line"><span class="seg-id">sn11.6:0.3</span> Kinh Tổ Chim (Kulāvaka)</div><div class="pali-line">Kulāvakasutta</div></div><div class="seg seg-para" id="seg-sn11.6:1.1"><div class="vi-line"><span class="seg-id">sn11.6:1.1</span> Tại Xá-vệ.</div><div class="pali-line">Sāvatthiyaṁ.</div></div><div class="seg seg-para" id="seg-sn11.6:1.2"><div class="vi-line"><span class="seg-id">sn11.6:1.2</span> “Thuở xưa, này các Tỷ-kheo, cuộc chiến giữa chư Thiên và các A-tu-la đã được dàn bày.</div><div class="pali-line">“Bhūtapubbaṁ, bhikkhave, devāsurasaṅgāmo samupabyūḷho ahosi.</div></div><div class="seg seg-para" id="seg-sn11.6:1.3"><div class="vi-line"><span class="seg-id">sn11.6:1.3</span> Trong cuộc chiến ấy, này các Tỷ-kheo, các A-tu-la chiến thắng, chư Thiên thất bại.</div><div class="pali-line">Tasmiṁ kho pana, bhikkhave, saṅgāme asurā jiniṁsu, devā parājiniṁsu.</div></div><div class="seg seg-para" id="seg-sn11.6:1.4"><div class="vi-line"><span class="seg-id">sn11.6:1.4</span> Thất bại rồi, này các Tỷ-kheo, chư Thiên liền tháo lui hướng về phương Bắc, còn các A-tu-la cứ đuổi theo họ.</div><div class="pali-line">Parājitā ca kho, bhikkhave, devā apāyaṁsveva uttarenamukhā, abhiyaṁsveva ne asurā.</div></div><div class="seg seg-para" id="seg-sn11.6:1.5"><div class="vi-line"><span class="seg-id">sn11.6:1.5</span> Rồi, này các Tỷ-kheo, Thiên chủ Đế-thích nói bài kệ với người đánh xe Mātali:</div><div class="pali-line">Atha kho, bhikkhave, sakko devānamindo mātali saṅgāhakaṁ gāthāya ajjhabhāsi:</div></div><div class="seg seg-verse" id="seg-sn11.6:2.1"><div class="vi-line"><span class="seg-id">sn11.6:2.1</span> ‘Này Mātali, những tổ chim nơi cây bông gòn Simbali,</div><div class="pali-line">‘Kulāvakā mātali simbalismiṁ,</div><div class="diff-note"><strong>Đối chiếu (sn11.6:2.1):</strong> Đối chiếu HT. Thích Minh Châu: Giữa các cây bông gòn. — Bảo toàn tên riêng `Simbali` và ở T2 bỏ chữ `rừng` tự thêm không có `vana` trong nguyên bản MS `simbalismiṁ`.</div></div><div class="seg seg-verse" id="seg-sn11.6:2.2"><div class="vi-line"><span class="seg-id">sn11.6:2.2</span> hãy lái mũi càng xe tránh chúng đi;</div><div class="pali-line">Īsāmukhena parivajjayassu;</div></div><div class="seg seg-verse" id="seg-sn11.6:2.3"><div class="vi-line"><span class="seg-id">sn11.6:2.3</span> chúng ta thà bỏ mạng sống dưới tay các A-tu-la,</div><div class="pali-line">Kāmaṁ cajāma asuresu pāṇaṁ,</div><div class="diff-note"><strong>Đối chiếu (sn11.6:2.3):</strong> Đối chiếu HT. Thích Minh Châu: Thà trao mạng sống ta, — Hiệu đính ngôi 1 số nhiều `cajāma` (&#x27;chúng ta&#x27;) và ở T2 chỉnh sở cách `asuresu pāṇaṁ` thành `dưới tay các A-tu-la,`.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn11.6:2.4"><div class="vi-line"><span class="seg-id">sn11.6:2.4</span> chớ để những con chim này mất tổ.’</div><div class="pali-line">Māyime dijā vikulāvakā ahesun’ti.</div></div><div class="seg seg-para" id="seg-sn11.6:3.1"><div class="vi-line"><span class="seg-id">sn11.6:3.1</span> ‘Vâng, thưa Ngài,’ này các Tỷ-kheo, người đánh xe Mātali vâng đáp Thiên chủ Đế-thích, liền quay cỗ xe thắng 1.000 tuấn mã trở lại.</div><div class="pali-line">‘Evaṁ, bhaddantavā’ti kho, bhikkhave, mātali saṅgāhako sakkassa devānamindassa paṭissutvā sahassayuttaṁ ājaññarathaṁ paccudāvattesi.</div><div class="phil-note"><strong>Ngữ văn học (sn11.6:3.1):</strong> `paccudāvattesi` là quá khứ bất định ngôi 3 số ít thể sai khiến ngoại động (&#x27;cho cỗ xe quay ngược lại&#x27;), khắc phục triệt để lỗi hiểu thành nội động từ ở T1; chuẩn hóa lời đáp `bhaddantavā` thành `‘Vâng, thưa Ngài,’` theo `sn11_b01`, bảo toàn `1.000 tuấn mã` (`sahassayutto ājaññaratho`) ở `3.1, 3.3` và đúng chủ thể `devā asurehi saṅgāmessanti` ở `3.4`.</div><div class="diff-note"><strong>Đối chiếu (sn11.6:3.1):</strong> Đối chiếu HT. Thích Minh Châu: liền quay cỗ xe ... trở lui — T2 khắc phục lỗi HIGH của T1 (`quay trở lại cỗ xe`), khôi phục ngoại động từ sai khiến `paccudāvattesi` và chuẩn hóa `‘Vâng, thưa Ngài,’` theo `sn11_b01`.</div></div><div class="seg seg-para" id="seg-sn11.6:3.2"><div class="vi-line"><span class="seg-id">sn11.6:3.2</span> Rồi, này các Tỷ-kheo, các A-tu-la khởi ý nghĩ này:</div><div class="pali-line">Atha kho, bhikkhave, asurānaṁ etadahosi:</div></div><div class="seg seg-para" id="seg-sn11.6:3.3"><div class="vi-line"><span class="seg-id">sn11.6:3.3</span> ‘Nay cỗ xe thắng 1.000 tuấn mã của Thiên chủ Đế-thích đã quay trở lại rồi.</div><div class="pali-line">‘paccudāvatto kho dāni sakkassa devānamindassa sahassayutto ājaññaratho.</div><div class="diff-note"><strong>Đối chiếu (sn11.6:3.3):</strong> Đối chiếu HT. Thích Minh Châu: “Nay cỗ xe có ngàn con tuấn mã kéo của Thiên chủ Sakka đã trở lui. — Bảo toàn trọn vẹn cụm `sahassayutto ājaññaratho` (“1.000 tuấn mã”) có trong MS Pāli (bản EN Sujato lược chi tiết `1.000 tuấn mã` ở câu này); thống nhất danh xưng `Thiên chủ Đế-thích` theo Hiến pháp v1.1.0-LOCKED.</div></div><div class="seg seg-para" id="seg-sn11.6:3.4"><div class="vi-line"><span class="seg-id">sn11.6:3.4</span> Hẳn chư Thiên lại sắp giao chiến với các A-tu-la lần thứ hai!’ Hoảng sợ, họ liền rút thẳng vào thành trì của loài A-tu-la.</div><div class="pali-line">Dutiyampi kho devā asurehi saṅgāmessantī’ti bhītā asurapurameva pāvisiṁsu.</div><div class="diff-note"><strong>Đối chiếu (sn11.6:3.4):</strong> Đối chiếu HT. Thích Minh Châu: Lần thứ hai, chư Thiên sẽ tiến đánh các A-tu-la”. — Giữ đúng chủ thể trong MS Pāli `devā asurehi saṅgāmessanti` (chư Thiên giao chiến với các A-tu-la; bản EN Sujato đảo ngược chủ thể thành “titans will have to fight the gods”).</div></div><div class="seg seg-para" id="seg-sn11.6:3.5"><div class="vi-line"><span class="seg-id">sn11.6:3.5</span> Như vậy, này các Tỷ-kheo, chiến thắng của Thiên chủ Đế-thích đã thành tựu nhờ đúng pháp.”</div><div class="pali-line">Iti kho, bhikkhave, sakkassa devānamindassa dhammena jayo ahosī”ti.</div><div class="phil-note"><strong>Ngữ văn học (sn11.6:3.5):</strong> Trạng từ công cụ cách `dhammena` (NCPED: `according to what is right; justly`) được chỉnh thành `nhờ đúng pháp.` thay cho `nhờ theo Chánh pháp`, vừa khử lặp giới từ vừa đồng bộ với `dhammikā` (`đúng pháp`) ở `sn11.10:1.5`, phân biệt với `saddhamma` (`Chánh pháp`).</div><div class="diff-note"><strong>Đối chiếu (sn11.6:3.5):</strong> Đối chiếu HT. Thích Minh Châu: chiến thắng của Sakka là nhờ theo Chánh pháp — Thống nhất `Thiên chủ Đế-thích` theo Hiến pháp v1.1.0-LOCKED và ở T2 sửa `nhờ theo Chánh pháp` thành `nhờ đúng pháp.` sát `dhammena`.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn11.5_Song_Ngu_Pali_Viet.html">&larr; SN 11.5</a> · <a class="nav-link" href="sn11.7_Song_Ngu_Pali_Viet.html">SN 11.7 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>11.6. Tổ Chim</h2><p>- **Mã kinh:** `SN 11.6` (*Kulāvakasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 11 — Sakkasaṁyutta<br>- **Phẩm / Chương:** I: Phẩm Thứ Nhất<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 11.6 — *Kulāvakasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN11/sn11.6_Kulavakasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn11.6/vi/minh_chau](https://suttacentral.net/sn11.6/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Nhân duyên ở *Sāvatthi*.</p><p>`[Vi-n 2]` —Thuở xưa, này các Tỷ-kheo, giữa chư Thiên và các A-tu-la, xảy ra cuộc chiến rất ác liệt.</p><p>`[Vi-n 3]` Này các Tỷ-kheo, trong cuộc chiến ấy, các A-tu-la thắng trận, chư Thiên bại trận.</p><p>`[Vi-n 4]` Này các Tỷ-kheo, chư Thiên bại trận thời lui về phương Bắc, còn các A-tu-la đuổi theo họ.</p><p>`[Vi-n 5]` Rồi này các Tỷ-kheo, Thiên chủ Sakka nói lên bài kệ với người đánh xe *Mātali*:</p><p>&gt; Hỡi này *Mātali*,<br>&gt; Hãy giữ cho gọng xe,<br>&gt; Tránh khỏi các tổ chim,<br>&gt; Giữa các cây bông gòn.<br>&gt; Thà trao mạng sống ta,<br>&gt; Cho các A-tu-la,<br>&gt; Còn hơn khiến các chim,<br>&gt; Trở thành không tổ ấm.</p><p>`[Vi-n 6]` “—Thưa vâng, Tôn giả”.</p><p>Này các Tỷ-kheo, người đánh xe *Mātali* vâng đáp Thiên chủ Sakka, liền đánh xe trở lui, cỗ xe có ngàn con tuấn mã kéo.</p><p>`[Vi-n 7]` Rồi này các Tỷ-kheo, các A-tu-la suy nghĩ: “Nay cỗ xe có ngàn con tuấn mã kéo của Thiên chủ Sakka đã trở lui. Lần thứ hai, chư Thiên sẽ tiến đánh các A-tu-la”. Nghĩ vậy, họ sợ hãi lui vào trong thành phố A-tu-la.</p><p>`[Vi-n 8]` Như vậy, này các Tỷ-kheo, Thiên chủ Sakka lại thắng trận, nhờ theo Chánh pháp.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

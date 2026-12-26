@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 35.71 — Kinh Sáu Xúc Xứ Thứ Nhất (Paṭhamachaphassāyatanasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 35.71 · Kinh Sáu Xúc Xứ Thứ Nhất (Paṭhamachaphassāyatanasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn35.70_Song_Ngu_Pali_Viet.html">&larr; SN 35.70</a> · <a class="nav-link" href="sn35.72_Song_Ngu_Pali_Viet.html">SN 35.72 &rarr;</a></div>
+    <h1 class="doc-title">SN 35.71 — Kinh Sáu Xúc Xứ Thứ Nhất (Paṭhamachaphassāyatanasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Paṭhamachaphassāyatanasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Sáu Xứ (Saḷāyatanavagga) — Tương Ưng Sáu Xứ (Saḷāyatanasaṁyutta) — Phẩm 7: Phẩm Migajāla (Migajālavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 22 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn35.71:0.1"><div class="vi-line"><span class="seg-id">sn35.71:0.1</span> Tương Ưng Bộ 35.71</div><div class="pali-line">Saṁyutta Nikāya 35.71</div></div><div class="seg seg-para" id="seg-sn35.71:0.2"><div class="vi-line"><span class="seg-id">sn35.71:0.2</span> 7. Phẩm Migajāla</div><div class="pali-line">7. Migajālavagga</div><div class="diff-note"><strong>Đối chiếu (sn35.71:0.2):</strong> Đối chiếu HT. Thích Minh Châu: II: Phẩm Migajāla / III: Phẩm Bệnh — Khóa cứng dòng tên phẩm theo Bilara MS và config.py: &#x27;7. Phẩm Migajāla&#x27; (sn35.71–73) và &#x27;8. Phẩm Bệnh&#x27; (sn35.74–75).</div></div><div class="seg seg-h1" id="seg-sn35.71:0.3"><div class="vi-line"><span class="seg-id">sn35.71:0.3</span> Kinh Sáu Xúc Xứ Thứ Nhất (Paṭhamachaphassāyatanasutta)</div><div class="pali-line">Paṭhamachaphassāyatanasutta</div><div class="diff-note"><strong>Đối chiếu (sn35.71:0.3):</strong> Đối chiếu HT. Thích Minh Châu: Sáu Xúc Xứ (1), (2), (3) / Bệnh (1), (2) — Đồng bộ cả 5 tiêu đề 0.3 theo config.py kèm tên Pāli chuẩn Mahāsaṅgīti đủ dấu phụ.</div></div><div class="seg seg-para" id="seg-sn35.71:1.1"><div class="vi-line"><span class="seg-id">sn35.71:1.1</span> “Này các Tỷ-kheo, bất cứ vị Tỷ-kheo nào không như thật biết rõ sự tập khởi, sự chấm dứt, vị ngọt, sự nguy hại và sự xuất ly của sáu xúc xứ,</div><div class="pali-line">“Yo hi koci, bhikkhave, bhikkhu channaṁ phassāyatanānaṁ samudayañca atthaṅgamañca assādañca ādīnavañca nissaraṇañca yathābhūtaṁ nappajānāti.</div><div class="diff-note"><strong>Đối chiếu (sn35.71:1.1):</strong> Đối chiếu HT. Thích Minh Châu: sự tập khởi, sự đoạn diệt, vị ngọt, sự nguy hiểm, sự xuất ly của sáu xúc xứ — Chuẩn hóa thuật ngữ: &#x27;atthaṅgama&#x27; dịch &#x27;sự chấm dứt&#x27; (phân biệt với &#x27;nirodha&#x27; = đoạn diệt), &#x27;ādīnava&#x27; dịch &#x27;sự nguy hại&#x27; (đồng bộ với SN 35.13–14 trong sn35_b02); giữ khóa cứng Hiến pháp &#x27;chaphassāyatana&#x27; = &#x27;sáu xúc xứ&#x27;. Áp dụng thống nhất tại sn35.71:1.1, 2.3; sn35.72:1.1, 2.3; sn35.73:1.1, 2.3.</div></div><div class="seg seg-para" id="seg-sn35.71:1.2"><div class="vi-line"><span class="seg-id">sn35.71:1.2</span> vị ấy chưa thành tựu phạm hạnh, vị ấy còn ở xa Pháp và Luật này.”</div><div class="pali-line">Avusitaṁ tena brahmacariyaṁ, ārakā so imasmā dhammavinayā”ti.</div></div><div class="seg seg-para" id="seg-sn35.71:2.1"><div class="vi-line"><span class="seg-id">sn35.71:2.1</span> Khi Thế Tôn nói như vậy, một vị Tỷ-kheo bạch Thế Tôn:</div><div class="pali-line">Evaṁ vutte, aññataro bhikkhu bhagavantaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-sn35.71:2.2"><div class="vi-line"><span class="seg-id">sn35.71:2.2</span> “Ở đây, bạch Thế Tôn, con đã ngã lòng.</div><div class="pali-line">“etthāhaṁ, bhante, anassasaṁ.</div><div class="diff-note"><strong>Đối chiếu (sn35.71:2.2):</strong> Đối chiếu HT. Thích Minh Châu: con đã thất vọng (anassàsim) — Bỏ chú giải ngoặc tròn &#x27;(anassàsim)&#x27; mang dấu phụ lỗi (dấu huyền) trong lời thoại chánh kinh; đồng thời tại sn35.72:2.2 và sn35.73:2.2 khôi phục sắc thái nhấn mạnh &#x27;panassasaṁ&#x27; (&#x27;đã thất vọng, thật sự thất vọng&#x27;) mà bản Minh Châu lược mất.</div></div><div class="seg seg-para" id="seg-sn35.71:2.3"><div class="vi-line"><span class="seg-id">sn35.71:2.3</span> Vì rằng, bạch Thế Tôn, con không như thật biết rõ sự tập khởi, sự chấm dứt, vị ngọt, sự nguy hại và sự xuất ly của sáu xúc xứ.”</div><div class="pali-line">Ahañhi, bhante, channaṁ phassāyatanānaṁ samudayañca atthaṅgamañca assādañca ādīnavañca nissaraṇañca yathābhūtaṁ nappajānāmī”ti.</div></div><div class="seg seg-para" id="seg-sn35.71:3.1"><div class="vi-line"><span class="seg-id">sn35.71:3.1</span> “Này Tỷ-kheo, ông nghĩ thế nào,</div><div class="pali-line">“Taṁ kiṁ maññasi, bhikkhu,</div></div><div class="seg seg-para" id="seg-sn35.71:3.2"><div class="vi-line"><span class="seg-id">sn35.71:3.2</span> ông có quán thấy mắt là ‘cái này là của tôi, cái này là tôi, cái này là tự ngã của tôi’ chăng?”</div><div class="pali-line">cakkhuṁ ‘etaṁ mama, esohamasmi, eso me attā’ti samanupassasī”ti?</div></div><div class="seg seg-para" id="seg-sn35.71:4.1"><div class="vi-line"><span class="seg-id">sn35.71:4.1</span> “Thưa không, bạch Thế Tôn.”</div><div class="pali-line">“No hetaṁ, bhante”.</div></div><div class="seg seg-para" id="seg-sn35.71:5.1"><div class="vi-line"><span class="seg-id">sn35.71:5.1</span> “Lành thay, này Tỷ-kheo! Và ở đây, này Tỷ-kheo, đối với mắt, ông sẽ như thật khéo thấy rõ điều ấy với chánh trí tuệ là: ‘cái này không phải của tôi, cái này không phải là tôi, cái này không phải tự ngã của tôi’.</div><div class="pali-line">“Sādhu, bhikkhu, ettha ca te, bhikkhu, cakkhu ‘netaṁ mama, nesohamasmi, na meso attā’ti evametaṁ yathābhūtaṁ sammappaññāya sudiṭṭhaṁ bhavissati.</div><div class="diff-note"><strong>Đối chiếu (sn35.71:5.1):</strong> Đối chiếu HT. Thích Minh Châu: do Ông như thật thấy con mắt với chánh trí tuệ ... như vậy là khéo thấy (lược bỏ thì tương lai; lược câu hỏi lưỡi ở 5.3) — Khôi phục thì tương lai &#x27;sudiṭṭhaṁ bhavissati&#x27; (&#x27;sẽ được ông như thật khéo thấy rõ&#x27;), khôi phục câu hỏi về lưỡi (&#x27;jivhaṁ&#x27;) khớp 1–1 MS ở sn35.71:5.3–7.1 (thay vì lược thành &#x27;… lưỡi … thân …&#x27;), và thay toàn bộ &#x27;…pe…&#x27; thành &#x27;…v.v…&#x27;. Đặt dấu chấm/phẩy khung ngoài ngoặc đóng (&#x27;‘…’.&#x27;, &#x27;“Thưa không, bạch Thế Tôn”.&#x27;).</div></div><div class="seg seg-para" id="seg-sn35.71:5.2"><div class="vi-line"><span class="seg-id">sn35.71:5.2</span> Chính đây là sự chấm dứt khổ đau …v.v…</div><div class="pali-line">Esevanto dukkhassa …pe…</div></div><div class="seg seg-para" id="seg-sn35.71:5.3"><div class="vi-line"><span class="seg-id">sn35.71:5.3</span> ông có quán thấy lưỡi là ‘cái này là của tôi, cái này là tôi, cái này là tự ngã của tôi’ chăng?”</div><div class="pali-line">jivhaṁ ‘etaṁ mama, esohamasmi, eso me attā’ti samanupassasī”ti?</div></div><div class="seg seg-para" id="seg-sn35.71:6.1"><div class="vi-line"><span class="seg-id">sn35.71:6.1</span> “Thưa không, bạch Thế Tôn.”</div><div class="pali-line">“No hetaṁ, bhante”.</div></div><div class="seg seg-para" id="seg-sn35.71:7.1"><div class="vi-line"><span class="seg-id">sn35.71:7.1</span> “Lành thay, này Tỷ-kheo! Và ở đây, này Tỷ-kheo, đối với lưỡi, ông sẽ như thật khéo thấy rõ điều ấy với chánh trí tuệ là: ‘cái này không phải của tôi, cái này không phải là tôi, cái này không phải tự ngã của tôi’.</div><div class="pali-line">“Sādhu, bhikkhu, ettha ca te, bhikkhu, jivhā ‘netaṁ mama, nesohamasmi, na meso attā’ti evametaṁ yathābhūtaṁ sammappaññāya sudiṭṭhaṁ bhavissati.</div></div><div class="seg seg-para" id="seg-sn35.71:7.2"><div class="vi-line"><span class="seg-id">sn35.71:7.2</span> Chính đây là sự chấm dứt khổ đau …v.v…</div><div class="pali-line">Esevanto dukkhassa …pe…</div></div><div class="seg seg-para" id="seg-sn35.71:7.3"><div class="vi-line"><span class="seg-id">sn35.71:7.3</span> ông có quán thấy ý là ‘cái này là của tôi, cái này là tôi, cái này là tự ngã của tôi’ chăng?”</div><div class="pali-line">manaṁ ‘etaṁ mama, esohamasmi, eso me attā’ti samanupassasī”ti?</div></div><div class="seg seg-para" id="seg-sn35.71:8.1"><div class="vi-line"><span class="seg-id">sn35.71:8.1</span> “Thưa không, bạch Thế Tôn.”</div><div class="pali-line">“No hetaṁ, bhante”.</div></div><div class="seg seg-para" id="seg-sn35.71:9.1"><div class="vi-line"><span class="seg-id">sn35.71:9.1</span> “Lành thay, này Tỷ-kheo! Và ở đây, này Tỷ-kheo, đối với ý, ông sẽ như thật khéo thấy rõ điều ấy với chánh trí tuệ là: ‘cái này không phải của tôi, cái này không phải là tôi, cái này không phải tự ngã của tôi’.</div><div class="pali-line">“Sādhu, bhikkhu, ettha ca te, bhikkhu, mano ‘netaṁ mama, nesohamasmi, na meso attā’ti evametaṁ yathābhūtaṁ sammappaññāya sudiṭṭhaṁ bhavissati.</div></div><div class="seg seg-para" id="seg-sn35.71:9.2"><div class="vi-line"><span class="seg-id">sn35.71:9.2</span> Chính đây là sự chấm dứt khổ đau.”</div><div class="pali-line">Esevanto dukkhassā”ti.</div></div><div class="seg seg-para" id="seg-sn35.71:9.3"><div class="vi-line"><span class="seg-id">sn35.71:9.3</span> Bài thứ chín.</div><div class="pali-line">Navamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn35.70_Song_Ngu_Pali_Viet.html">&larr; SN 35.70</a> · <a class="nav-link" href="sn35.72_Song_Ngu_Pali_Viet.html">SN 35.72 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>35.71. Sáu Xúc Xứ (1)</h2><p>- **Mã kinh:** `SN 35.71` (*Paṭhamachaphassāyatanasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 35 — Saḷāyatanasaṁyutta<br>- **Phẩm / Chương:** II: Phẩm Migajāla<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 35.71 — *Paṭhamachaphassāyatanasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN35/sn35.71_Pathamachaphassayatanasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn35.71/vi/minh_chau](https://suttacentral.net/sn35.71/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` …</p><p>`[Vi-n 2]` —Tỷ-kheo nào, này các Tỷ-kheo, không như thật biết rõ sự tập khởi, sự đoạn diệt, vị ngọt, sự nguy hiểm, sự xuất ly của sáu xúc xứ; vị ấy không thành tựu Phạm hạnh, còn đứng xa Pháp và Luật này.</p><p>`[Vi-n 3]` Ðược nghe nói vậy, một Tỷ-kheo bạch Thế Tôn:</p><p>—Ở đây, bạch Thế Tôn, con đã thất vọng (anassàsim). Bạch Thế Tôn, con không như thật biết rõ sự tập khởi, sự đoạn diệt, vị ngọt, sự nguy hiểm và sự xuất ly của sáu xúc xứ.</p><p>`[Vi-n 4-6.]` —Ông nghĩ thế nào, này Tỷ-kheo? Ông có quán con mắt: “Cái này là của tôi, cái này là tôi, cái này là tự ngã của tôi”?</p><p>—Thưa không, bạch Thế Tôn.</p><p>—Lành thay, này Tỷ-kheo. Ở đây, này Tỷ-kheo, do Ông như thật thấy con mắt với chánh trí tuệ: “Cái này không phải của tôi, cái này không phải là tôi, cái này không phải tự ngã của tôi”; như vậy là khéo thấy. Ðây là khổ được đoạn tận … tai … mũi …</p><p>`[Vi-n 7-8.]` … lưỡi … thân …</p><p>`[Vi-n 9]` Ông nghĩ thế nào, này Tỷ-kheo? Ông có quán ý: “Cái này là của tôi, cái này là tôi, cái này là tự ngã của tôi”?</p><p>—Thưa không, bạch Thế Tôn.</p><p>—Lành thay, này Tỷ-kheo. Ở đây, này Tỷ-kheo, do Ông như thật thấy ý với chánh trí tuệ: “Cái này không phải của tôi, cái này không phải là tôi, cái này không phải tự ngã của tôi”; như vậy là khéo thấy. Ðây là khổ được đoạn tận.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 14.22 — Kinh Lấy Biếng Nhác Làm Gốc (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 14.22 · Kinh Lấy Biếng Nhác Làm Gốc</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP2_THIEN_NHAN_DUYEN.html">Mục lục</a> · <a class="nav-link" href="sn14.21_Song_Ngu_Pali_Viet.html">&larr; SN 14.21</a> · <a class="nav-link" href="sn14.23_Song_Ngu_Pali_Viet.html">SN 14.23 &rarr;</a></div>
+    <h1 class="doc-title">SN 14.22 — Kinh Lấy Biếng Nhác Làm Gốc</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Kusītamūlakasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Nhân Duyên (Nidānavagga) — Tương Ưng Giới (Dhātusaṁyutta) — Phẩm 2: Phẩm Thứ Hai (Dutiyavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 26 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn14.22:0.1"><div class="vi-line"><span class="seg-id">sn14.22:0.1</span> Tương Ưng Bộ 14.22</div><div class="pali-line">Saṁyutta Nikāya 14.22</div></div><div class="seg seg-para" id="seg-sn14.22:0.2"><div class="vi-line"><span class="seg-id">sn14.22:0.2</span> Phẩm 2: Phẩm Thứ Hai (Dutiyavagga)</div><div class="pali-line">2. Dutiyavagga</div></div><div class="seg seg-h1" id="seg-sn14.22:0.3"><div class="vi-line"><span class="seg-id">sn14.22:0.3</span> Kinh Lấy Biếng Nhác Làm Gốc</div><div class="pali-line">Kusītamūlakasutta</div></div><div class="seg seg-para" id="seg-sn14.22:1.1"><div class="vi-line"><span class="seg-id">sn14.22:1.1</span> Trú tại Xá-vệ.</div><div class="pali-line">Sāvatthiyaṁ viharati.</div></div><div class="seg seg-para" id="seg-sn14.22:1.2"><div class="vi-line"><span class="seg-id">sn14.22:1.2</span> “Này các Tỷ-kheo, chính tùy theo giới mà các chúng sinh hòa hợp và hội tụ.</div><div class="pali-line">“Dhātusova, bhikkhave, sattā saṁsandanti samenti.</div></div><div class="seg seg-para" id="seg-sn14.22:1.3"><div class="vi-line"><span class="seg-id">sn14.22:1.3</span> Người biếng nhác hòa hợp và hội tụ với người biếng nhác;</div><div class="pali-line">Kusītā kusītehi saddhiṁ saṁsandanti samenti;</div></div><div class="seg seg-para" id="seg-sn14.22:1.4"><div class="vi-line"><span class="seg-id">sn14.22:1.4</span> người thất niệm hòa hợp và hội tụ với người thất niệm;</div><div class="pali-line">muṭṭhassatino muṭṭhassatīhi saddhiṁ saṁsandanti samenti;</div></div><div class="seg seg-para" id="seg-sn14.22:1.5"><div class="vi-line"><span class="seg-id">sn14.22:1.5</span> người kém trí tuệ hòa hợp và hội tụ với người kém trí tuệ;</div><div class="pali-line">duppaññā duppaññehi saddhiṁ saṁsandanti samenti;</div></div><div class="seg seg-para" id="seg-sn14.22:1.6"><div class="vi-line"><span class="seg-id">sn14.22:1.6</span> người khởi phát tinh tấn hòa hợp và hội tụ với người khởi phát tinh tấn;</div><div class="pali-line">āraddhavīriyā āraddhavīriyehi saddhiṁ saṁsandanti samenti;</div></div><div class="seg seg-para" id="seg-sn14.22:1.7"><div class="vi-line"><span class="seg-id">sn14.22:1.7</span> người an trú niệm hòa hợp và hội tụ với người an trú niệm; người có trí tuệ hòa hợp và hội tụ với người có trí tuệ.” …</div><div class="pali-line">upaṭṭhitassatino upaṭṭhitassatīhi saddhiṁ saṁsandanti samenti; paññavanto paññavantehi saddhiṁ saṁsandanti samentī”ti …pe….</div></div><div class="seg seg-para" id="seg-sn14.22:1.8"><div class="vi-line"><span class="seg-id">sn14.22:1.8</span> Kinh thứ mười hai.</div><div class="pali-line">Dvādasamaṁ.</div></div><div class="seg seg-para" id="seg-sn14.22:1.9"><div class="vi-line"><span class="seg-id">sn14.22:1.9</span> (Ở tất cả các phần đều cần trình bày đầy đủ về thời quá khứ, tương lai và hiện tại.)</div><div class="pali-line">(Sabbattha atītānāgatapaccuppannaṁ kātabbaṁ.)</div><div class="diff-note"><strong>Đối chiếu (sn14.22:1.9):</strong> Đối chiếu HT. Thích Minh Châu: (không dịch ghi chú mở rộng ba thời cuối SN 14.22) — Bảo toàn trọn vẹn chỉ dẫn biên tập trong ngoặc đơn của nguyên bản Bilara Mahāsaṅgīti.</div></div><div class="seg seg-para" id="seg-sn14.22:1.10"><div class="vi-line"><span class="seg-id">sn14.22:1.10</span> Phẩm Thứ Hai.</div><div class="pali-line">Dutiyo vaggo.</div></div><div class="seg seg-para" id="seg-sn14.22:2.0"><div class="vi-line"><span class="seg-id">sn14.22:2.0</span> Kệ tóm tắt phẩm này:</div><div class="pali-line">Tassuddānaṁ</div></div><div class="seg seg-verse" id="seg-sn14.22:2.1"><div class="vi-line"><span class="seg-id">sn14.22:2.1</span> Kinh Bảy Giới, bài Có Nhân Duyên,</div><div class="pali-line">Sattimā sanidānañca,</div><div class="diff-note"><strong>Đối chiếu (sn14.22:2.1):</strong> Đối chiếu HT. Thích Minh Châu: (không dịch kệ tóm tắt kết Phẩm 2) — Dịch đầy đủ kệ tóm tắt uddāna (14.22:2.0 kế thừa TM; 2.1–4.4 đều nhịp 7 chữ mỗi dòng). Ghi nhận Sattimā là câu mở đầu của SN 14.11 (Sattadhātusutta), phản ánh đúng phép đếm 7 bài đầu + ba nhóm năm (5+4+3+2+1=15) = 22 bài (bāvīsati). Đính chính lỗi tra cứu tự động của dict_lookup.json: vuttaṁ/vuttā ở 4.1 và 4.3 là quá khứ phân từ của √vac (&#x27;được thuyết&#x27;), không phải vutta (&#x27;gieo trồng/cạo tóc&#x27;).</div></div><div class="seg seg-verse" id="seg-sn14.22:2.2"><div class="vi-line"><span class="seg-id">sn14.22:2.2</span> Và bài kinh tại ngôi Nhà Gạch;</div><div class="pali-line">giñjakāvasathena ca;</div></div><div class="seg seg-verse" id="seg-sn14.22:2.3"><div class="vi-line"><span class="seg-id">sn14.22:2.3</span> Thắng Giải Thấp Kém, bài Kinh Hành,</div><div class="pali-line">Hīnādhimutti caṅkamaṁ,</div><div class="diff-note"><strong>Đối chiếu (sn14.22:2.3):</strong> Đối chiếu HT. Thích Minh Châu: (không dịch kệ uddāna) — T2 thống nhất Title Case toàn bộ tên kinh trong kệ uddāna theo F02, tránh nhầm ‘Kinh hành’ với danh từ ‘kinh’ (sutta).</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn14.22:2.4"><div class="vi-line"><span class="seg-id">sn14.22:2.4</span> Có Kệ, Bất Tín là thứ bảy.</div><div class="pali-line">sagāthā assaddhasattamaṁ.</div><div class="diff-note"><strong>Đối chiếu (sn14.22:2.4):</strong> Đối chiếu HT. Thích Minh Châu: (không dịch kệ uddāna) — T2 áp dụng F03 đổi ‘là bài bảy’ → ‘là thứ bảy.’ (trang nghiêm, sát nghĩa sattamaṁ) và đồng bộ Title Case theo F02.</div></div><div class="seg seg-verse" id="seg-sn14.22:3.1"><div class="vi-line"><span class="seg-id">sn14.22:3.1</span> Bất Tín Làm Gốc có năm bài,</div><div class="pali-line">Assaddhamūlakā pañca,</div><div class="diff-note"><strong>Đối chiếu (sn14.22:3.1):</strong> Đối chiếu HT. Thích Minh Châu: (không dịch kệ uddāna) — T2 nhân rộng quy tắc Title Case từ F02 cho tên nhóm kinh ‘Assaddhamūlakā’ khớp nhan đề 14.18:0.3.</div></div><div class="seg seg-verse" id="seg-sn14.22:3.2"><div class="vi-line"><span class="seg-id">sn14.22:3.2</span> Vô Tàm Làm Gốc có bốn bài;</div><div class="pali-line">Cattāro ahirikamūlakā;</div><div class="diff-note"><strong>Đối chiếu (sn14.22:3.2):</strong> Đối chiếu HT. Thích Minh Châu: (không dịch kệ uddāna) — T2 nhân rộng quy tắc Title Case từ F02 cho tên nhóm kinh ‘Ahirikamūlakā’ khớp nhan đề 14.19:0.3.</div></div><div class="seg seg-verse" id="seg-sn14.22:3.3"><div class="vi-line"><span class="seg-id">sn14.22:3.3</span> Vô Quý Làm Gốc có ba bài,</div><div class="pali-line">Anottappamūlakā tīṇi,</div><div class="diff-note"><strong>Đối chiếu (sn14.22:3.3):</strong> Đối chiếu HT. Thích Minh Châu: (không dịch kệ uddāna) — T2 nhân rộng quy tắc Title Case từ F02 cho tên nhóm kinh ‘Anottappamūlakā’ khớp nhan đề 14.20:0.3.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn14.22:3.4"><div class="vi-line"><span class="seg-id">sn14.22:3.4</span> Và Ít Nghe gồm hai bài kinh.</div><div class="pali-line">Duve appassutena ca.</div><div class="diff-note"><strong>Đối chiếu (sn14.22:3.4):</strong> Đối chiếu HT. Thích Minh Châu: (không dịch kệ uddāna) — T2 nhân rộng quy tắc Title Case từ F02 (khắc phục chữ viết hoa lẻ ‘Ít nghe’ ở T1).</div></div><div class="seg seg-verse" id="seg-sn14.22:4.1"><div class="vi-line"><span class="seg-id">sn14.22:4.1</span> Biếng Nhác được thuyết chỉ một bài,</div><div class="pali-line">Kusītaṁ ekakaṁ vuttaṁ,</div><div class="diff-note"><strong>Đối chiếu (sn14.22:4.1):</strong> Đối chiếu HT. Thích Minh Châu: (không dịch kệ uddāna) — T2 nhân rộng quy tắc Title Case từ F02 cho tên kinh ‘Kusītaṁ’ (giữ nguyên ‘được thuyết’ đính chính lỗi dict_lookup).</div></div><div class="seg seg-verse" id="seg-sn14.22:4.2"><div class="vi-line"><span class="seg-id">sn14.22:4.2</span> Các bài kinh gồm ba nhóm năm;</div><div class="pali-line">Suttantā tīṇi pañcakā;</div></div><div class="seg seg-verse" id="seg-sn14.22:4.3"><div class="vi-line"><span class="seg-id">sn14.22:4.3</span> Hai mươi hai kinh đã được thuyết,</div><div class="pali-line">Bāvīsati vuttā suttā,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn14.22:4.4"><div class="vi-line"><span class="seg-id">sn14.22:4.4</span> Đó được gọi là Phẩm Thứ Hai.</div><div class="pali-line">Dutiyo vaggo pavuccatīti.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP2_THIEN_NHAN_DUYEN.html">Mục lục</a> · <a class="nav-link" href="sn14.21_Song_Ngu_Pali_Viet.html">&larr; SN 14.21</a> · <a class="nav-link" href="sn14.23_Song_Ngu_Pali_Viet.html">SN 14.23 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>14.22. Biếng Nhác: Kusītamūlaka</h2><p>- **Mã kinh:** `SN 14.22` (*Kusītamūlakasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 14 — Dhātusaṁyutta<br>- **Phẩm / Chương:** II: Phẩm Thứ Hai<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 14.22 — *Kusītamūlakasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN14/sn14.22_Kusitamulakasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn14.22/vi/minh_chau](https://suttacentral.net/sn14.22/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Trú ở *Sāvatthī*.</p><p>`[Vi-n 2]` —Này các Tỷ-kheo, tùy thuộc theo giới, các chúng sanh cùng hòa hợp, cùng đi với nhau.</p><p>Kẻ biếng nhác cùng hòa hợp, cùng đi với kẻ biếng nhác. Kẻ thất niệm… với kẻ thất niệm. Kẻ ác tuệ… với kẻ ác tuệ. Kẻ tinh cần… với kẻ tinh cần. Kẻ trì niệm… với kẻ trì niệm. Kẻ có trí tuệ cùng hòa hợp, cùng đi với kẻ có trí tuệ.</p><p>`[Vi-n 3-5]` … thời quá khứ… thời vị lai… thời hiện tại.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 10.2 — Kinh Dạ-xoa Sakkanāmaka (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 10.2 · Kinh Dạ-xoa Sakkanāmaka</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn10.1_Song_Ngu_Pali_Viet.html">&larr; SN 10.1</a> · <a class="nav-link" href="sn10.3_Song_Ngu_Pali_Viet.html">SN 10.3 &rarr;</a></div>
+    <h1 class="doc-title">SN 10.2 — Kinh Dạ-xoa Sakkanāmaka</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Sakkanāmasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Có Kệ (Sagāthavagga) — Tương Ưng Dạ-xoa (Yakkhasaṁyutta) — Phẩm 1: Phẩm Indaka (Indakavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 17 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn10.2:0.1"><div class="vi-line"><span class="seg-id">sn10.2:0.1</span> Tương Ưng Bộ Kinh 10.2</div><div class="pali-line">Saṁyutta Nikāya 10.2</div></div><div class="seg seg-para" id="seg-sn10.2:0.2"><div class="vi-line"><span class="seg-id">sn10.2:0.2</span> 1. Phẩm Indaka</div><div class="pali-line">1. Indakavagga</div></div><div class="seg seg-h1" id="seg-sn10.2:0.3"><div class="vi-line"><span class="seg-id">sn10.2:0.3</span> Kinh Sakkanāma</div><div class="pali-line">Sakkanāmasutta</div></div><div class="seg seg-para" id="seg-sn10.2:1.1"><div class="vi-line"><span class="seg-id">sn10.2:1.1</span> Một thời, Thế Tôn trú tại thành Vương Xá, trên núi Linh Thứu (Gijjhakūṭa).</div><div class="pali-line">Ekaṁ samayaṁ bhagavā rājagahe viharati gijjhakūṭe pabbate.</div></div><div class="seg seg-para" id="seg-sn10.2:1.2"><div class="vi-line"><span class="seg-id">sn10.2:1.2</span> Bấy giờ, một Dạ-xoa tên là Sakka đi đến chỗ Thế Tôn; sau khi đến, y nói với Thế Tôn bằng bài kệ:</div><div class="pali-line">Atha kho sakkanāmako yakkho yena bhagavā tenupasaṅkami; upasaṅkamitvā bhagavantaṁ gāthāya ajjhabhāsi:</div></div><div class="seg seg-verse" id="seg-sn10.2:2.1"><div class="vi-line"><span class="seg-id">sn10.2:2.1</span> “Với người đã đoạn tận mọi trói buộc,</div><div class="pali-line">“Sabbaganthappahīnassa,</div></div><div class="seg seg-verse" id="seg-sn10.2:2.2"><div class="vi-line"><span class="seg-id">sn10.2:2.2</span> đã hoàn toàn giải thoát như ngài;</div><div class="pali-line">vippamuttassa te sato;</div></div><div class="seg seg-verse" id="seg-sn10.2:2.3"><div class="vi-line"><span class="seg-id">sn10.2:2.3</span> Thật không tốt đẹp gì đối với vị Sa-môn,</div><div class="pali-line">Samaṇassa na taṁ sādhu,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn10.2:2.4"><div class="vi-line"><span class="seg-id">sn10.2:2.4</span> khi giáo hóa người khác.”</div><div class="pali-line">yadaññamanusāsasī”ti.</div></div><div class="seg seg-verse" id="seg-sn10.2:3.1"><div class="vi-line"><span class="seg-id">sn10.2:3.1</span> “Dù vì bất cứ lý do nào,</div><div class="pali-line">“Yena kenaci vaṇṇena,</div></div><div class="seg seg-verse" id="seg-sn10.2:3.2"><div class="vi-line"><span class="seg-id">sn10.2:3.2</span> mà sự chung sống thân cận sinh khởi, này Sakka;</div><div class="pali-line">saṁvāso sakka jāyati;</div></div><div class="seg seg-verse" id="seg-sn10.2:3.3"><div class="vi-line"><span class="seg-id">sn10.2:3.3</span> Bậc có trí không nên đối với điều ấy,</div><div class="pali-line">Na taṁ arahati sappañño,</div><div class="phil-note"><strong>Ngữ văn học (sn10.2:3.3):</strong> Cú pháp trọng điểm ‘Na taṁ arahati sappañño, manasā anukampituṁ’: đại từ ‘taṁ’ ở đối cách (tân ngữ của ‘anukampituṁ’, chỉ sự chung sống ‘saṁvāso’/điều ấy), không phải dụng cách ‘tena’ (‘vì thế’). Giữ một phủ định duy nhất theo MS (không tự thêm phủ định kép như Sujato) và thống nhất ‘manasā’ thành ‘tâm’ ở cả 3.4 lẫn 4.1.</div><div class="diff-note"><strong>Đối chiếu (sn10.2:3.3):</strong> Đối chiếu HT. Thích Minh Châu: Không một lý do nào, / Xứng đáng bậc trí tuệ, / Với lòng từ lân mẫn, — Cập nhật đối cách ‘taṁ’ (‘đối với điều ấy’ thay ‘vì thế’) và đồng nhất ‘manasā’ = ‘tâm’ với sn10.2:4.1 (‘Nếu với tâm thanh tịnh,’).</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn10.2:3.4"><div class="vi-line"><span class="seg-id">sn10.2:3.4</span> mà khởi lòng lân mẫn trong tâm.</div><div class="pali-line">manasā anukampituṁ.</div></div><div class="seg seg-verse" id="seg-sn10.2:4.1"><div class="vi-line"><span class="seg-id">sn10.2:4.1</span> Nếu với tâm thanh tịnh,</div><div class="pali-line">Manasā ce pasannena,</div></div><div class="seg seg-verse" id="seg-sn10.2:4.2"><div class="vi-line"><span class="seg-id">sn10.2:4.2</span> mà giáo hóa người khác;</div><div class="pali-line">yadaññamanusāsati;</div></div><div class="seg seg-verse" id="seg-sn10.2:4.3"><div class="vi-line"><span class="seg-id">sn10.2:4.3</span> Thì không bị trói buộc bởi điều ấy,</div><div class="pali-line">Na tena hoti saṁyutto,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn10.2:4.4"><div class="vi-line"><span class="seg-id">sn10.2:4.4</span> tức lòng lân mẫn và sự từ ái.”</div><div class="pali-line">yānukampā anuddayā”ti.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn10.1_Song_Ngu_Pali_Viet.html">&larr; SN 10.1</a> · <a class="nav-link" href="sn10.3_Song_Ngu_Pali_Viet.html">SN 10.3 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>10.2. Sakka</h2><p>- **Mã kinh:** `SN 10.2` (*Sakkanāmasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 10 — Yakkhasaṁyutta<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 10.2 — *Sakkanāmasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN10/sn10.2_Sakkanamasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn10.2/vi/minh_chau](https://suttacentral.net/sn10.2/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Một thời, Thế Tôn trú ở *Rājagaha* (Vương Xá) trên núi Gijjhakuuta (Linh Thứu).</p><p>`[Vi-n 2]` Rồi Dạ-xoa tên Sakka đi đến Thế Tôn, sau khi đến nói lên những bài kệ với Thế Tôn:</p><p>&gt; Thật không tốt lành gì,<br>&gt; Một Sa-môn như Ngài,<br>&gt; Ðã đoạn mọi triền phược,<br>&gt; Ðã sống chơn giải thoát,<br>&gt; Lại tiếp tục giảng dạy,<br>&gt; Những kẻ khác tu học.<br>&gt;<br>&gt; Này Dạ-xoa Sakka,<br>&gt; Dầu vì lý do gì,<br>&gt; Loài Người sống chung nhau,<br>&gt; Không một lý do nào,<br>&gt; Xứng đáng bậc trí tuệ,<br>&gt; Với lòng từ lân mẫn,<br>&gt; Nếu với tâm tín thành,<br>&gt; Giảng dạy những người khác,<br>&gt; Do vậy không hệ lụy,<br>&gt; Vì lòng từ lân mẫn.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

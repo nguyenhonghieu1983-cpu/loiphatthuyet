@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 20.2 — Kinh Đầu Móng Tay (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 20.2 · Kinh Đầu Móng Tay</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP2_THIEN_NHAN_DUYEN.html">Mục lục</a> · <a class="nav-link" href="sn20.1_Song_Ngu_Pali_Viet.html">&larr; SN 20.1</a> · <a class="nav-link" href="sn20.3_Song_Ngu_Pali_Viet.html">SN 20.3 &rarr;</a></div>
+    <h1 class="doc-title">SN 20.2 — Kinh Đầu Móng Tay</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Nakhasikhasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Nhân Duyên (Nidānavagga) — Tương Ưng Ví Dụ (Opammasaṁyutta) — Phẩm 1: Phẩm Ví Dụ (Opammavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 16 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn20.2:0.1"><div class="vi-line"><span class="seg-id">sn20.2:0.1</span> Tương Ưng Bộ 20.2</div><div class="pali-line">Saṁyutta Nikāya 20.2</div></div><div class="seg seg-para" id="seg-sn20.2:0.2"><div class="vi-line"><span class="seg-id">sn20.2:0.2</span> Phẩm 1: Phẩm Ví Dụ (Opammavagga)</div><div class="pali-line">1. Opammavagga</div></div><div class="seg seg-h1" id="seg-sn20.2:0.3"><div class="vi-line"><span class="seg-id">sn20.2:0.3</span> Kinh Đầu Móng Tay</div><div class="pali-line">Nakhasikhasutta</div></div><div class="seg seg-para" id="seg-sn20.2:1.1"><div class="vi-line"><span class="seg-id">sn20.2:1.1</span> Trú tại Xá-vệ.</div><div class="pali-line">Sāvatthiyaṁ viharati.</div></div><div class="seg seg-para" id="seg-sn20.2:1.2"><div class="vi-line"><span class="seg-id">sn20.2:1.2</span> Rồi Thế Tôn đặt một chút bụi đất nhỏ lên đầu móng tay và gọi các Tỷ-kheo:</div><div class="pali-line">Atha kho bhagavā parittaṁ nakhasikhāyaṁ paṁsuṁ āropetvā bhikkhū āmantesi:</div></div><div class="seg seg-para" id="seg-sn20.2:1.3"><div class="vi-line"><span class="seg-id">sn20.2:1.3</span> “Này các Tỷ-kheo, các ông nghĩ thế nào,</div><div class="pali-line">“Taṁ kiṁ maññatha, bhikkhave,</div></div><div class="seg seg-para" id="seg-sn20.2:1.4"><div class="vi-line"><span class="seg-id">sn20.2:1.4</span> cái nào nhiều hơn: chút bụi đất nhỏ mà Ta đã đặt lên đầu móng tay này, hay quả đất lớn này?”</div><div class="pali-line">katamaṁ nu kho bahutaraṁ, yo cāyaṁ mayā paritto nakhasikhāyaṁ paṁsu āropito yā cāyaṁ mahāpathavī”ti?</div></div><div class="seg seg-para" id="seg-sn20.2:1.5"><div class="vi-line"><span class="seg-id">sn20.2:1.5</span> “Bạch Thế Tôn, cái này nhiều hơn, tức là quả đất lớn này.</div><div class="pali-line">“Etadeva, bhante, bahutaraṁ yadidaṁ mahāpathavī.</div></div><div class="seg seg-para" id="seg-sn20.2:1.6"><div class="vi-line"><span class="seg-id">sn20.2:1.6</span> Chút bụi đất nhỏ mà Thế Tôn đặt lên đầu móng tay này thật không đáng kể.</div><div class="pali-line">Appamattakoyaṁ bhagavatā paritto nakhasikhāyaṁ paṁsu āropito.</div></div><div class="seg seg-para" id="seg-sn20.2:1.7"><div class="vi-line"><span class="seg-id">sn20.2:1.7</span> Khi đem so sánh với quả đất lớn, chút bụi đất nhỏ mà Thế Tôn đặt lên đầu móng tay không thể đi đến tính đếm, không thể đi đến so sánh, không thể đi đến một phần nhỏ nào cả.”</div><div class="pali-line">Saṅkhampi na upeti upanidhimpi na upeti kalabhāgampi na upeti mahāpathaviṁ upanidhāya bhagavatā paritto nakhasikhāyaṁ paṁsu āropito”ti.</div><div class="diff-note"><strong>Đối chiếu (sn20.2:1.7):</strong> Đối chiếu HT. Thích Minh Châu: Không thể đi đến ước tính, không thể đi đến so sánh, không thể đi đến một vi phần, khi so sánh quả đất lớn với chút đất mà Thế Tôn lấy trên đầu móng tay. — Dịch chuẩn &#x27;saṅkhā&#x27; (tính đếm), &#x27;kalabhāga&#x27; (một phần nhỏ) và đảo đúng hướng đối chiếu của &#x27;mahāpathaviṁ upanidhāya&#x27; (đem so sánh [bụi đất] với quả đất lớn); chuẩn hóa dạng phương ngữ cũ bằng &#x27;sinh&#x27; tại sn20.2:1.8–1.9.</div></div><div class="seg seg-para" id="seg-sn20.2:1.8"><div class="vi-line"><span class="seg-id">sn20.2:1.8</span> “Cũng vậy, này các Tỷ-kheo, ít ỏi thay là những chúng sinh được tái sinh trong loài người;</div><div class="pali-line">“Evameva kho, bhikkhave, appakā te sattā ye manussesu paccājāyanti;</div></div><div class="seg seg-para" id="seg-sn20.2:1.9"><div class="vi-line"><span class="seg-id">sn20.2:1.9</span> trái lại, nhiều hơn hẳn là những chúng sinh tái sinh ngoài loài người.</div><div class="pali-line">atha kho eteyeva bahutarā sattā ye aññatra manussehi paccājāyanti.</div></div><div class="seg seg-para" id="seg-sn20.2:1.10"><div class="vi-line"><span class="seg-id">sn20.2:1.10</span> Do vậy, này các Tỷ-kheo, cần phải học tập như sau:</div><div class="pali-line">Tasmātiha, bhikkhave, evaṁ sikkhitabbaṁ:</div></div><div class="seg seg-para" id="seg-sn20.2:1.11"><div class="vi-line"><span class="seg-id">sn20.2:1.11</span> ‘Chúng ta sẽ sống không phóng dật.’</div><div class="pali-line">‘appamattā viharissāmā’ti.</div></div><div class="seg seg-para" id="seg-sn20.2:1.12"><div class="vi-line"><span class="seg-id">sn20.2:1.12</span> Này các Tỷ-kheo, các ông cần phải học tập như vậy.”</div><div class="pali-line">Evañhi vo, bhikkhave, sikkhitabban”ti.</div></div><div class="seg seg-para" id="seg-sn20.2:1.13"><div class="vi-line"><span class="seg-id">sn20.2:1.13</span> Thứ hai.</div><div class="pali-line">Dutiyaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP2_THIEN_NHAN_DUYEN.html">Mục lục</a> · <a class="nav-link" href="sn20.1_Song_Ngu_Pali_Viet.html">&larr; SN 20.1</a> · <a class="nav-link" href="sn20.3_Song_Ngu_Pali_Viet.html">SN 20.3 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>20.2. Ðầu Ngón Tay</h2><p>- **Mã kinh:** `SN 20.2` (*Nakhasikhasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 20 — Opammasaṁyutta<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 20.2 — *Nakhasikhasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN20/sn20.2_Nakhasikhasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn20.2/vi/minh_chau](https://suttacentral.net/sn20.2/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` … Trú ở *Sāvatthi*.</p><p>`[Vi-n 2]` Rồi Thế Tôn lấy một ít đất trên đầu móng tay và nói với các Tỷ-kheo:</p><p>`[Vi-n 3]` —Này các Tỷ-kheo, các Ông nghĩ thế nào? Cái gì nhiều hơn, chút đất này Ta lấy trên đầu móng tay, hay quả đất lớn này?</p><p>`[Vi-n 4]` —Cái này, bạch Thế Tôn, là nhiều hơn, tức là quả đất lớn này và ít hơn là chút đất mà Thế Tôn lấy trên đầu móng tay. Không thể đi đến ước tính, không thể đi đến so sánh, không thể đi đến một vi phần, khi so sánh quả đất lớn với chút đất mà Thế Tôn lấy trên đầu móng tay.</p><p>`[Vi-n 5]` —Cũng vậy, này các Tỷ-kheo, rất ít là chúng sanh được tái sanh làm người! Còn rất nhiều là những chúng sanh phải tái sanh ra ngoài loài Người!</p><p>`[Vi-n 6]` Do vậy, này các Tỷ-kheo, các Ông cần phải học tập như sau: “Chúng tôi sẽ sống không phóng dật”.</p><p>Như vậy, này các Tỷ-kheo, các Ông cần phải học tập.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

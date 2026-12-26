@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 51.32 — Kinh Như Lai (Tathāgatasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 51.32 · Kinh Như Lai (Tathāgatasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn51.31_Song_Ngu_Pali_Viet.html">&larr; SN 51.31</a> · <a class="nav-link" href="sn51.33-44_Song_Ngu_Pali_Viet.html">SN 51.33–44 &rarr;</a></div>
+    <h1 class="doc-title">SN 51.32 — Kinh Như Lai (Tathāgatasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Tathāgatasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Đại Phẩm (Mahāvagga) — Tương Ưng Như Ý Túc (Iddhipādasaṁyutta) — Phẩm 3: Phẩm Quả Cầu Sắt (Ayoguḷavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 36 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn51.32:0.1"><div class="vi-line"><span class="seg-id">sn51.32:0.1</span> Tương Ưng Bộ 51.32</div><div class="pali-line">Saṁyutta Nikāya 51.32</div></div><div class="seg seg-para" id="seg-sn51.32:0.2"><div class="vi-line"><span class="seg-id">sn51.32:0.2</span> 3. Phẩm Quả Cầu Sắt</div><div class="pali-line">3. Ayoguḷavagga</div></div><div class="seg seg-h1" id="seg-sn51.32:0.3"><div class="vi-line"><span class="seg-id">sn51.32:0.3</span> Kinh Như Lai (Tathāgatasutta)</div><div class="pali-line">Tathāgatasutta</div></div><div class="seg seg-para" id="seg-sn51.32:1.1"><div class="vi-line"><span class="seg-id">sn51.32:1.1</span> Tại đó, Thế Tôn gọi các Tỷ-kheo:</div><div class="pali-line">Tatra kho bhagavā bhikkhū āmantesi:</div></div><div class="seg seg-para" id="seg-sn51.32:1.2"><div class="vi-line"><span class="seg-id">sn51.32:1.2</span> “Này các Tỷ-kheo, các ông nghĩ thế nào,</div><div class="pali-line">“Taṁ kiṁ maññatha, bhikkhave,</div></div><div class="seg seg-para" id="seg-sn51.32:1.3"><div class="vi-line"><span class="seg-id">sn51.32:1.3</span> do tu tập, do làm cho sung mãn những pháp nào mà Như Lai có đại thần lực như vậy, có đại uy lực như vậy?”</div><div class="pali-line">katamesaṁ dhammānaṁ bhāvitattā bahulīkatattā tathāgato evaṁmahiddhiko evaṁmahānubhāvo”ti?</div></div><div class="seg seg-para" id="seg-sn51.32:2.1"><div class="vi-line"><span class="seg-id">sn51.32:2.1</span> “Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”</div><div class="pali-line">“Bhagavaṁmūlakā no, bhante, dhammā …pe…</div><div class="diff-note"><strong>Đối chiếu (sn51.32:2.1):</strong> Ghi chú đối chiếu: Hiệu đính dấu ngoặc kép từ MS gốc: ấn bản Mahāsaṅgīti mở ngoặc &#x27;“&#x27; ở đầu câu thỉnh cầu nhưng thiếu ngoặc đóng &#x27;”&#x27; trước lời Thế Tôn đáp ở 2.2 (tổng dq=3/2). Đã bổ sung ngoặc đóng &#x27;”&#x27; cuối 2.1 để đạt cân bằng diff=0/0 (3/3). Đồng thời khôi phục toàn bộ kinh SN 51.32 (bản cũ HT. Thích Minh Châu lược gọn bằng ghi chú &#x27;Giống như kinh 31&#x27;).</div></div><div class="seg seg-para" id="seg-sn51.32:2.2"><div class="vi-line"><span class="seg-id">sn51.32:2.2</span> “Này các Tỷ-kheo, chính do tu tập, do làm cho sung mãn bốn như ý túc mà Như Lai có đại thần lực như vậy, có đại uy lực như vậy.</div><div class="pali-line">“catunnaṁ kho, bhikkhave, iddhipādānaṁ bhāvitattā bahulīkatattā tathāgato evaṁmahiddhiko evaṁmahānubhāvo.</div></div><div class="seg seg-para" id="seg-sn51.32:3.1"><div class="vi-line"><span class="seg-id">sn51.32:3.1</span> Thế nào là bốn?</div><div class="pali-line">Katamesaṁ catunnaṁ?</div></div><div class="seg seg-para" id="seg-sn51.32:3.2"><div class="vi-line"><span class="seg-id">sn51.32:3.2</span> Ở đây, này các Tỷ-kheo, Như Lai tu tập như ý túc thành tựu dục định và tinh cần hành—</div><div class="pali-line">Idha, bhikkhave, tathāgato chandasamādhippadhānasaṅkhārasamannāgataṁ iddhipādaṁ bhāveti—</div><div class="diff-note"><strong>Đối chiếu (sn51.32:3.2):</strong> Ghi chú đối chiếu: Bám sát nguyên bản Pāli dùng chủ ngữ &#x27;tathāgato&#x27; (Như Lai); lưu ý bản EN Sujato tham chiếu ở đoạn này ghi nhầm là &#x27;a mendicant&#x27;. Ở các đoạn 3.4, 3.8, 3.13, 3.17 dùng đại từ tôn kính &#x27;Ngài&#x27; thay cho &#x27;vị ấy&#x27; của chuỗi TM tự động vốn sao chép từ SN 51.31.</div></div><div class="seg seg-para" id="seg-sn51.32:3.3"><div class="vi-line"><span class="seg-id">sn51.32:3.3</span> nghĩ rằng: như vậy, dục của Ta sẽ không quá chùng xuống, cũng sẽ không quá căng thẳng, cũng sẽ không co rút bên trong, cũng sẽ không tán loạn ra bên ngoài.</div><div class="pali-line">iti me chando na ca atilīno bhavissati, na ca atippaggahito bhavissati, na ca ajjhattaṁ saṅkhitto bhavissati, na ca bahiddhā vikkhitto bhavissati.</div></div><div class="seg seg-para" id="seg-sn51.32:3.4"><div class="vi-line"><span class="seg-id">sn51.32:3.4</span> Và Ngài an trú với tưởng trước sau—</div><div class="pali-line">Pacchāpuresaññī ca viharati—</div></div><div class="seg seg-para" id="seg-sn51.32:3.5"><div class="vi-line"><span class="seg-id">sn51.32:3.5</span> trước thế nào thì sau thế ấy, sau thế nào thì trước thế ấy;</div><div class="pali-line">yathā pure tathā pacchā, yathā pacchā tathā pure;</div></div><div class="seg seg-para" id="seg-sn51.32:3.6"><div class="vi-line"><span class="seg-id">sn51.32:3.6</span> dưới thế nào thì trên thế ấy, trên thế nào thì dưới thế ấy;</div><div class="pali-line">yathā adho tathā uddhaṁ, yathā uddhaṁ tathā adho;</div></div><div class="seg seg-para" id="seg-sn51.32:3.7"><div class="vi-line"><span class="seg-id">sn51.32:3.7</span> ban ngày thế nào thì ban đêm thế ấy, ban đêm thế nào thì ban ngày thế ấy.</div><div class="pali-line">yathā divā tathā rattiṁ, yathā rattiṁ tathā divā.</div></div><div class="seg seg-para" id="seg-sn51.32:3.8"><div class="vi-line"><span class="seg-id">sn51.32:3.8</span> Như vậy, với tâm rộng mở không bị che lấp, Ngài tu tập tâm chói sáng.</div><div class="pali-line">Iti vivaṭena cetasā apariyonaddhena sappabhāsaṁ cittaṁ bhāveti.</div></div><div class="seg seg-para" id="seg-sn51.32:3.9"><div class="vi-line"><span class="seg-id">sn51.32:3.9</span> Tinh tấn định …</div><div class="pali-line">Vīriyasamādhi …pe…</div></div><div class="seg seg-para" id="seg-sn51.32:3.10"><div class="vi-line"><span class="seg-id">sn51.32:3.10</span> tâm định …</div><div class="pali-line">cittasamādhi …</div></div><div class="seg seg-para" id="seg-sn51.32:3.11"><div class="vi-line"><span class="seg-id">sn51.32:3.11</span> tu tập như ý túc thành tựu thẩm sát định và tinh cần hành—</div><div class="pali-line">vīmaṁsāsamādhippadhānasaṅkhārasamannāgataṁ iddhipādaṁ bhāveti—</div></div><div class="seg seg-para" id="seg-sn51.32:3.12"><div class="vi-line"><span class="seg-id">sn51.32:3.12</span> nghĩ rằng: như vậy, sự thẩm sát của Ta sẽ không quá chùng xuống, cũng sẽ không quá căng thẳng, cũng sẽ không co rút bên trong, cũng sẽ không tán loạn ra bên ngoài.</div><div class="pali-line">iti me vīmaṁsā na ca atilīnā bhavissati, na ca atipaggahitā bhavissati, na ca ajjhattaṁ saṅkhittā bhavissati, na ca bahiddhā vikkhittā bhavissati.</div><div class="diff-note"><strong>Đối chiếu (sn51.32:3.12):</strong> Ghi chú đối chiếu: Ghi nhận dị bản chính tả nhỏ trong MS: ghi &#x27;atipaggahitā&#x27; (một &#x27;p&#x27;) thay vì dạng hai &#x27;pp&#x27; (&#x27;atippaggahito&#x27; ở 3.3 và &#x27;atippaggahitā&#x27; ở SN 51.31:3.12); nghĩa vẫn là &#x27;quá căng thẳng&#x27;. Không có &#x27;…pe…&#x27; cuối câu nên đoạn 3.13–3.17 được trình bày trọn vẹn đúng theo MS.</div></div><div class="seg seg-para" id="seg-sn51.32:3.13"><div class="vi-line"><span class="seg-id">sn51.32:3.13</span> Và Ngài an trú với tưởng trước sau—</div><div class="pali-line">Pacchāpuresaññī ca viharati—</div></div><div class="seg seg-para" id="seg-sn51.32:3.14"><div class="vi-line"><span class="seg-id">sn51.32:3.14</span> trước thế nào thì sau thế ấy, sau thế nào thì trước thế ấy;</div><div class="pali-line">yathā pure tathā pacchā, yathā pacchā tathā pure;</div></div><div class="seg seg-para" id="seg-sn51.32:3.15"><div class="vi-line"><span class="seg-id">sn51.32:3.15</span> dưới thế nào thì trên thế ấy, trên thế nào thì dưới thế ấy;</div><div class="pali-line">yathā adho tathā uddhaṁ, yathā uddhaṁ tathā adho;</div></div><div class="seg seg-para" id="seg-sn51.32:3.16"><div class="vi-line"><span class="seg-id">sn51.32:3.16</span> ban ngày thế nào thì ban đêm thế ấy, ban đêm thế nào thì ban ngày thế ấy.</div><div class="pali-line">yathā divā tathā rattiṁ, yathā rattiṁ tathā divā.</div></div><div class="seg seg-para" id="seg-sn51.32:3.17"><div class="vi-line"><span class="seg-id">sn51.32:3.17</span> Như vậy, với tâm rộng mở không bị che lấp, Ngài tu tập tâm chói sáng.</div><div class="pali-line">Iti vivaṭena cetasā apariyonaddhena sappabhāsaṁ cittaṁ bhāveti.</div></div><div class="seg seg-para" id="seg-sn51.32:3.18"><div class="vi-line"><span class="seg-id">sn51.32:3.18</span> Này các Tỷ-kheo, chính do tu tập, do làm cho sung mãn bốn như ý túc này mà Như Lai có đại thần lực như vậy, có đại uy lực như vậy.</div><div class="pali-line">Imesaṁ kho, bhikkhave, catunnaṁ iddhipādānaṁ bhāvitattā bahulīkatattā tathāgato evaṁmahiddhiko evaṁmahānubhāvo.</div></div><div class="seg seg-para" id="seg-sn51.32:4.1"><div class="vi-line"><span class="seg-id">sn51.32:4.1</span> Và này các Tỷ-kheo, do tu tập, do làm cho sung mãn bốn như ý túc này mà Như Lai thực hiện nhiều loại thần thông—từ một hóa thành nhiều … dùng thân làm chủ cho đến tận cõi Phạm thiên.</div><div class="pali-line">Imesañca pana, bhikkhave, catunnaṁ iddhipādānaṁ bhāvitattā bahulīkatattā tathāgato anekavihitaṁ iddhividhaṁ paccanubhoti—ekopi hutvā bahudhā hoti …pe… yāva brahmalokāpi kāyena vasaṁ vatteti.</div></div><div class="seg seg-para" id="seg-sn51.32:4.2"><div class="vi-line"><span class="seg-id">sn51.32:4.2</span> Và này các Tỷ-kheo, do tu tập, do làm cho sung mãn bốn như ý túc này mà Như Lai, nhờ đoạn tận các lậu hoặc, ngay trong hiện tại tự mình với thắng trí chứng ngộ, chứng đạt và an trú vô lậu tâm giải thoát và tuệ giải thoát.”</div><div class="pali-line">Imesañca pana, bhikkhave, catunnaṁ iddhipādānaṁ bhāvitattā bahulīkatattā tathāgato āsavānaṁ khayā anāsavaṁ cetovimuttiṁ paññāvimuttiṁ diṭṭheva dhamme sayaṁ abhiññā sacchikatvā upasampajja viharatī”ti.</div></div><div class="seg seg-para" id="seg-sn51.32:4.3"><div class="vi-line"><span class="seg-id">sn51.32:4.3</span> Thứ mười hai.</div><div class="pali-line">Dvādasamaṁ.</div></div><div class="seg seg-para" id="seg-sn51.32:4.4"><div class="vi-line"><span class="seg-id">sn51.32:4.4</span> (Cả sáu thắng trí cũng cần được trình bày đầy đủ.)</div><div class="pali-line">(Chapi abhiññāyo vitthāretabbā.)</div><div class="diff-note"><strong>Đối chiếu (sn51.32:4.4):</strong> Ghi chú đối chiếu: </div></div><div class="seg seg-para" id="seg-sn51.32:4.5"><div class="vi-line"><span class="seg-id">sn51.32:4.5</span> Phẩm Quả Cầu Sắt là phẩm thứ ba.</div><div class="pali-line">Ayoguḷavaggo tatiyo.</div></div><div class="seg seg-para" id="seg-sn51.32:5.0"><div class="vi-line"><span class="seg-id">sn51.32:5.0</span> Kệ tóm tắt phẩm này:</div><div class="pali-line">Tassuddānaṁ</div></div><div class="seg seg-verse" id="seg-sn51.32:5.1"><div class="vi-line"><span class="seg-id">sn51.32:5.1</span> Con Đường, Quả Cầu Sắt, Tỷ-kheo,</div><div class="pali-line">Maggo ayoguḷo bhikkhu,</div><div class="diff-note"><strong>Đối chiếu (sn51.32:5.1):</strong> Ghi chú đối chiếu: Dịch trọn bài kệ tóm tắt (uddāna) của Phẩm 3 Ayoguḷavagga, đồng bộ tên gọi các bài kinh với bảng tiêu đề khóa cứng phase4_21_headers.json (sn51_b05 và sn51_b06).</div></div><div class="seg seg-verse" id="seg-sn51.32:5.2"><div class="vi-line"><span class="seg-id">sn51.32:5.2</span> Thanh Tịnh, cùng với hai kinh Quả;</div><div class="pali-line">suddhikañcāpi dve phalā;</div></div><div class="seg seg-verse" id="seg-sn51.32:5.3"><div class="vi-line"><span class="seg-id">sn51.32:5.3</span> Hai kinh Ānanda, hai Tỷ-kheo,</div><div class="pali-line">Dve cānandā duve bhikkhū,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn51.32:5.4"><div class="vi-line"><span class="seg-id">sn51.32:5.4</span> Mục-kiền-liên và Như Lai.</div><div class="pali-line">moggallāno tathāgatoti.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn51.31_Song_Ngu_Pali_Viet.html">&larr; SN 51.31</a> · <a class="nav-link" href="sn51.33-44_Song_Ngu_Pali_Viet.html">SN 51.33–44 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>51.32. Như Lai</h2><p>- **Mã kinh:** `SN 51.32` (*Tathāgatasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 51 — Iddhipādasaṁyutta<br>- **Phẩm / Chương:** III: Phẩm Thứ Ba<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 51.32 — *Tathāgatasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN51/sn51.32_Tathagatasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn51.32/vi/minh_chau](https://suttacentral.net/sn51.32/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` …</p><p>`[Vi-n 2]` Ở đây, Thế Tôn gọi các Tỷ-kheo:</p><p>(Giống như kinh 31. Chỉ khác, đây là Như Lai)</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh and Aminah Borg-Luck.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

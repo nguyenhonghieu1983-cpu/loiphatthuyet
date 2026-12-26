@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 3.7 — Kinh Xử Kiện (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 3.7 · Kinh Xử Kiện</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn3.6_Song_Ngu_Pali_Viet.html">&larr; SN 3.6</a> · <a class="nav-link" href="sn3.8_Song_Ngu_Pali_Viet.html">SN 3.8 &rarr;</a></div>
+    <h1 class="doc-title">SN 3.7 — Kinh Xử Kiện</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Aḍḍakaraṇasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Có Kệ (Sagāthavagga) — Tương Ưng Kosala (Kosalasaṁyutta) — Phẩm 1: Phẩm Thứ Nhất (Paṭhamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 18 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn3.7:0.1"><div class="vi-line"><span class="seg-id">sn3.7:0.1</span> Tương Ưng Bộ Kinh 3.7</div><div class="pali-line">Saṁyutta Nikāya 3.7</div></div><div class="seg seg-para" id="seg-sn3.7:0.2"><div class="vi-line"><span class="seg-id">sn3.7:0.2</span> 1. Phẩm Thứ Nhất (Paṭhamavagga)</div><div class="pali-line">1. Paṭhamavagga</div></div><div class="seg seg-h1" id="seg-sn3.7:0.3"><div class="vi-line"><span class="seg-id">sn3.7:0.3</span> Kinh Xử Kiện (Aḍḍakaraṇasutta)</div><div class="pali-line">Aḍḍakaraṇasutta</div></div><div class="seg seg-para" id="seg-sn3.7:1.1"><div class="vi-line"><span class="seg-id">sn3.7:1.1</span> Nhân duyên tại Xá-vệ.</div><div class="pali-line">Sāvatthinidānaṁ.</div></div><div class="seg seg-para" id="seg-sn3.7:1.2"><div class="vi-line"><span class="seg-id">sn3.7:1.2</span> Ngồi xuống một bên, vua Pasenadi xứ Kiều-tát-la bạch Thế Tôn:</div><div class="pali-line">Ekamantaṁ nisinno kho rājā pasenadi kosalo bhagavantaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-sn3.7:1.3"><div class="vi-line"><span class="seg-id">sn3.7:1.3</span> “Bạch Thế Tôn, ở đây, khi con ngồi nơi công đường xét xử, con thấy cả những nhà đại phú Sát-đế-lỵ, những nhà đại phú Bà-la-môn, lẫn những nhà đại phú gia chủ giàu sang, có tiền của lớn, có tài sản lớn, có nhiều vàng và bạc, có nhiều tài vật và đồ dùng, có nhiều tiền của và ngũ cốc, lại vì nhân các dục, vì duyên các dục, vì cớ các dục mà cố ý nói dối.</div><div class="pali-line">“idhāhaṁ, bhante, aḍḍakaraṇe nisinno passāmi khattiyamahāsālepi brāhmaṇamahāsālepi gahapatimahāsālepi aḍḍhe mahaddhane mahābhoge pahūtajātarūparajate pahūtavittūpakaraṇe pahūtadhanadhaññe kāmahetu kāmanidānaṁ kāmādhikaraṇaṁ sampajānamusā bhāsante.</div><div class="diff-note"><strong>Đối chiếu (sn3.7:1.3):</strong> Ghi chú đối chiếu: Hiệu đính &#x27;pháp đường&#x27; (HTMC, dễ nhầm dhammasabhā) thành &#x27;công đường xét xử&#x27; cho aḍḍakaraṇe. Tại 2.2 khôi phục trọn vẹn chuỗi tính từ giàu sang/tài sản bị Sujato lược bớt.</div></div><div class="seg seg-para" id="seg-sn3.7:1.4"><div class="vi-line"><span class="seg-id">sn3.7:1.4</span> Bạch Thế Tôn, khi ấy con nghĩ như sau:</div><div class="pali-line">Tassa mayhaṁ, bhante, etadahosi:</div></div><div class="seg seg-para" id="seg-sn3.7:1.5"><div class="vi-line"><span class="seg-id">sn3.7:1.5</span> ‘Nay đã đủ rồi việc xử kiện đối với ta; nay vị hiền diện sẽ được biết đến qua việc xử kiện.’”</div><div class="pali-line">‘alaṁ dāni me aḍḍakaraṇena, bhadramukho dāni aḍḍakaraṇena paññāyissatī’”ti.</div><div class="diff-note"><strong>Đối chiếu (sn3.7:1.5):</strong> Ghi chú đối chiếu: R1-001 MEDIUM (ACCEPTED): sửa thì tương lai bị động cho ‘paññāyissati’ và đổi ‘nhờ’ → ‘qua’ trung tính hóa ‘aḍḍakaraṇena’.</div></div><div class="seg seg-para" id="seg-sn3.7:2.1"><div class="vi-line"><span class="seg-id">sn3.7:2.1</span> “Đúng là như vậy, thưa Đại vương! Đúng là như vậy, thưa Đại vương!</div><div class="pali-line">“Evametaṁ, mahārāja, evametaṁ, mahārāja.</div></div><div class="seg seg-para" id="seg-sn3.7:2.2"><div class="vi-line"><span class="seg-id">sn3.7:2.2</span> Ngay cả những nhà đại phú Sát-đế-lỵ, những nhà đại phú Bà-la-môn, những nhà đại phú gia chủ ấy, thưa Đại vương, giàu sang, có tiền của lớn, có tài sản lớn, có nhiều vàng và bạc, có nhiều tài vật và đồ dùng, có nhiều tiền của và ngũ cốc, vì nhân các dục, vì duyên các dục, vì cớ các dục mà cố ý nói dối;</div><div class="pali-line">Yepi te, mahārāja, khattiyamahāsālā brāhmaṇamahāsālā gahapatimahāsālā aḍḍhā mahaddhanā mahābhogā pahūtajātarūparajatā pahūtavittūpakaraṇā pahūtadhanadhaññā kāmahetu kāmanidānaṁ kāmādhikaraṇaṁ sampajānamusā bhāsanti;</div></div><div class="seg seg-para" id="seg-sn3.7:2.3"><div class="vi-line"><span class="seg-id">sn3.7:2.3</span> điều ấy sẽ đưa đến bất lợi và đau khổ lâu dài cho họ.”</div><div class="pali-line">tesaṁ taṁ bhavissati dīgharattaṁ ahitāya dukkhāyā”ti.</div></div><div class="seg seg-para" id="seg-sn3.7:2.4"><div class="vi-line"><span class="seg-id">sn3.7:2.4</span> Thế Tôn đã thuyết như vậy. Sau khi nói như vậy, bậc Thiện Thệ, bậc Đạo Sư lại nói thêm rằng:</div><div class="pali-line">Idamavoca …pe…</div></div><div class="seg seg-verse" id="seg-sn3.7:3.1"><div class="vi-line"><span class="seg-id">sn3.7:3.1</span> “Đắm say trong tài sản dục lạc,</div><div class="pali-line">“Sārattā kāmabhogesu,</div></div><div class="seg seg-verse" id="seg-sn3.7:3.2"><div class="vi-line"><span class="seg-id">sn3.7:3.2</span> tham lam, mê muội nơi các dục;</div><div class="pali-line">giddhā kāmesu mucchitā;</div></div><div class="seg seg-verse" id="seg-sn3.7:3.3"><div class="vi-line"><span class="seg-id">sn3.7:3.3</span> họ không nhận biết sự phạm quá giới hạn,</div><div class="pali-line">Atisāraṁ na bujjhanti,</div></div><div class="seg seg-verse" id="seg-sn3.7:3.4"><div class="vi-line"><span class="seg-id">sn3.7:3.4</span> như loài cá chẳng hay chiếc lờ đã giăng.</div><div class="pali-line">macchā khippaṁva oḍḍitaṁ;</div><div class="diff-note"><strong>Đối chiếu (sn3.7:3.4):</strong> Ghi chú đối chiếu: Hiệu đính trọng yếu: khippaṁ (biến thể/nhị hợp của khipa, dụng cụ bắt cá đan bằng nan hình phễu) + va (iva) được bổ nghĩa bởi phân từ oḍḍitaṁ (đã giăng sẵn), song song tuyệt đối với kūṭaṁva oḍḍitaṁ ở sn3.6:3.4. Sujato dịch nhầm thành trạng từ &#x27;swiftly&#x27; (đồng âm khippa &lt; Skt kṣipra).</div></div><div class="seg seg-verse" id="seg-sn3.7:3.5"><div class="vi-line"><span class="seg-id">sn3.7:3.5</span> Về sau đối với họ thật cay đắng,</div><div class="pali-line">Pacchāsaṁ kaṭukaṁ hoti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn3.7:3.6"><div class="vi-line"><span class="seg-id">sn3.7:3.6</span> vì quả báo của việc ấy thật xấu ác.”</div><div class="pali-line">vipāko hissa pāpako”ti.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn3.6_Song_Ngu_Pali_Viet.html">&larr; SN 3.6</a> · <a class="nav-link" href="sn3.8_Song_Ngu_Pali_Viet.html">SN 3.8 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>3.7. Xử Kiện</h2><p>- **Mã kinh:** `SN 3.7` (*Aḍḍakaraṇasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 3 — Kosalasaṁyutta<br>- **Phẩm / Chương:** I: Phẩm Thứ Nhất<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 3.7 — *Aḍḍakaraṇasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN03/sn3.7_Addakaranasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn3.7/vi/minh_chau](https://suttacentral.net/sn3.7/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Ngồi xuống một bên, vua *Pasenadi* nước *Kosala* bạch Thế Tôn:</p><p>`[Vi-n 2]` —Ở đây, bạch Thế Tôn, con ngồi trong pháp đường (để xử kiện), con thấy chính các vị Sát-đế-lỵ đại phú, các Bà-la-môn đại phú, các gia chủ đại phú, phú hào, có tiền của lớn, có tài sản lớn, có nhiều vàng và bạc, có nhiều tài sản vật dụng, có nhiều tiền của, ngũ cốc; vì nhân các dục, vì duyên các dục, vì nguyên nhân các dục, đã dụng ý nói lời vọng ngôn. Bạch Thế Tôn, con suy nghĩ như sau: “Nay ta đã chán ngấy xử kiện. Nay hãy để cho vị hiền diện (bhadramukha) được có danh tiếng nhờ tài xử kiện.”</p><p>`[Vi-n 3]` —Thưa Ðại vương, các vị Sát-đế-lỵ đại phú, các vị Bà-la-môn đại phú, các vị gia chủ đại phú, phú hào có tiền của lớn, có tài sản lớn, có nhiều vàng và bạc, có nhiều tài sản vật dụng, có nhiều tiền của, ngũ cốc; vì nhân các dục, vì duyên các dục, vì nhân duyên các dục, đã dụng ý nói lên lời vọng ngôn. Do vậy họ sẽ gánh chịu bất lợi, đau khổ trong một thời gian dài.</p><p>`[Vi-n 4]`</p><p>&gt; Loài Người bị đắm say,<br>&gt; Trong tài sản, trong dục,<br>&gt; Họ tham lam, điên dại,<br>&gt; Trong các dục ở đời.<br>&gt; Không ý thức rõ ràng,<br>&gt; Ðã quá độ say mê,<br>&gt; Chẳng khác gì con cá,<br>&gt; Không thấy đặt bẫy sập.<br>&gt; Về sau họ khổ đau,<br>&gt; Chịu quả báo ác nghiệp.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

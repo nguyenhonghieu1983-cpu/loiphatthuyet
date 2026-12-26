@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 22.118 — Kinh Được Vấn Hỏi (Paripucchitasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 22.118 · Kinh Được Vấn Hỏi (Paripucchitasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP3_THIEN_UAN.html">Mục lục</a> · <a class="nav-link" href="sn22.117_Song_Ngu_Pali_Viet.html">&larr; SN 22.117</a> · <a class="nav-link" href="sn22.119_Song_Ngu_Pali_Viet.html">SN 22.119 &rarr;</a></div>
+    <h1 class="doc-title">SN 22.118 — Kinh Được Vấn Hỏi (Paripucchitasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Paripucchitasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Uẩn (Khandhavagga) — Tương Ưng Uẩn (Khandhasaṁyutta) — Phẩm 12: Phẩm Vị Thuyết Pháp (Dhammakathikavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 19 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn22.118:0.1"><div class="vi-line"><span class="seg-id">sn22.118:0.1</span> Tương Ưng Bộ 22.118</div><div class="pali-line">Saṁyutta Nikāya 22.118</div></div><div class="seg seg-para" id="seg-sn22.118:0.2"><div class="vi-line"><span class="seg-id">sn22.118:0.2</span> 12. Phẩm Vị Thuyết Pháp</div><div class="pali-line">12. Dhammakathikavagga</div></div><div class="seg seg-h1" id="seg-sn22.118:0.3"><div class="vi-line"><span class="seg-id">sn22.118:0.3</span> Kinh Được Vấn Hỏi (Paripucchitasutta)</div><div class="pali-line">Paripucchitasutta</div><div class="phil-note"><strong>Ngữ văn học (sn22.118:0.3):</strong> HTMC đặt nhầm tên cả SN 22.118 lẫn 22.119 là ‘Giải Thoát’. Bản chuẩn khôi phục nhan đề Mahāsaṅgīti ‘Paripucchitasutta’ / ‘Dutiyaparipucchitasutta’. T2 hiệu đính ‘Được Chất Vấn’ -&gt; ‘Được Vấn Hỏi’ (động từ ‘paripucchati’ = hỏi kỹ, ân cần kiểm chứng chánh kiến; phân biệt bị động quá khứ phân từ ‘paripucchita’ ở đây với danh từ tác thể ‘paripucchitā’ = ‘thưa hỏi’ tại DN 30/MN 135).</div><div class="diff-note"><strong>Đối chiếu (sn22.118:0.3):</strong> Đối chiếu HT. Thích Minh Châu: 22.118. Giải Thoát — Khôi phục đúng nhan đề Mahāsaṅgīti bị HTMC ghi nhầm thành ‘Giải Thoát’. (T2 hiệu đính theo R1-03: ‘Được Chất Vấn’ -&gt; ‘Được Vấn Hỏi’ sát nghĩa paripucchita; cần đồng bộ config.py.)</div></div><div class="seg seg-para" id="seg-sn22.118:1.1"><div class="vi-line"><span class="seg-id">sn22.118:1.1</span> Nhân duyên tại Xá-vệ.</div><div class="pali-line">Sāvatthinidānaṁ.</div></div><div class="seg seg-para" id="seg-sn22.118:1.2"><div class="vi-line"><span class="seg-id">sn22.118:1.2</span> “Này các Tỷ-kheo, các ông nghĩ thế nào,</div><div class="pali-line">“Taṁ kiṁ maññatha, bhikkhave,</div></div><div class="seg seg-para" id="seg-sn22.118:1.3"><div class="vi-line"><span class="seg-id">sn22.118:1.3</span> các ông có quán sắc là ‘Cái này là của tôi, tôi là cái này, cái này là tự ngã của tôi’ không?”</div><div class="pali-line">rūpaṁ ‘etaṁ mama, esohamasmi, eso me attā’ti samanupassathā”ti?</div></div><div class="seg seg-para" id="seg-sn22.118:1.4"><div class="vi-line"><span class="seg-id">sn22.118:1.4</span> “Thưa không, bạch Thế Tôn.”</div><div class="pali-line">“No hetaṁ, bhante”.</div></div><div class="seg seg-para" id="seg-sn22.118:1.5"><div class="vi-line"><span class="seg-id">sn22.118:1.5</span> “Lành thay, này các Tỷ-kheo.</div><div class="pali-line">“Sādhu, bhikkhave.</div></div><div class="seg seg-para" id="seg-sn22.118:1.6"><div class="vi-line"><span class="seg-id">sn22.118:1.6</span> Này các Tỷ-kheo, sắc cần được thấy đúng như thật với chánh trí tuệ như sau: ‘Cái này không phải của tôi, tôi không phải cái này, cái này không phải tự ngã của tôi’.</div><div class="pali-line">Rūpaṁ, bhikkhave, ‘netaṁ mama, nesohamasmi, na meso attā’ti evametaṁ yathābhūtaṁ sammappaññāya daṭṭhabbaṁ.</div></div><div class="seg seg-para" id="seg-sn22.118:1.7"><div class="vi-line"><span class="seg-id">sn22.118:1.7</span> Các ông có quán thọ …</div><div class="pali-line">Vedanaṁ …</div></div><div class="seg seg-para" id="seg-sn22.118:1.8"><div class="vi-line"><span class="seg-id">sn22.118:1.8</span> tưởng …</div><div class="pali-line">saññaṁ …</div></div><div class="seg seg-para" id="seg-sn22.118:1.9"><div class="vi-line"><span class="seg-id">sn22.118:1.9</span> các hành …</div><div class="pali-line">saṅkhāre …</div></div><div class="seg seg-para" id="seg-sn22.118:1.10"><div class="vi-line"><span class="seg-id">sn22.118:1.10</span> thức là ‘Cái này là của tôi, tôi là cái này, cái này là tự ngã của tôi’ không?”</div><div class="pali-line">viññāṇaṁ ‘etaṁ mama, esohamasmi, eso me attā’ti samanupassathā”ti?</div></div><div class="seg seg-para" id="seg-sn22.118:1.11"><div class="vi-line"><span class="seg-id">sn22.118:1.11</span> “Thưa không, bạch Thế Tôn.”</div><div class="pali-line">“No hetaṁ, bhante”.</div></div><div class="seg seg-para" id="seg-sn22.118:1.12"><div class="vi-line"><span class="seg-id">sn22.118:1.12</span> “Lành thay, này các Tỷ-kheo.</div><div class="pali-line">“Sādhu, bhikkhave.</div></div><div class="seg seg-para" id="seg-sn22.118:1.13"><div class="vi-line"><span class="seg-id">sn22.118:1.13</span> Này các Tỷ-kheo, thức cần được thấy đúng như thật với chánh trí tuệ như sau: ‘Cái này không phải của tôi, tôi không phải cái này, cái này không phải tự ngã của tôi’ …</div><div class="pali-line">Viññāṇaṁ, bhikkhave, ‘netaṁ mama, nesohamasmi, na meso attā’ti evametaṁ yathābhūtaṁ sammappaññāya daṭṭhabbaṁ …pe…</div></div><div class="seg seg-para" id="seg-sn22.118:1.14"><div class="vi-line"><span class="seg-id">sn22.118:1.14</span> thấy vậy …</div><div class="pali-line">evaṁ passaṁ …pe…</div><div class="diff-note"><strong>Đối chiếu (sn22.118:1.14):</strong> Đối chiếu HT. Thích Minh Châu: Do thấy vậy, này các Tỷ-kheo, — T2 theo R1-11: hạ viết thường đầu đoạn khớp nguyên bản MS; bỏ ‘này các Tỷ-kheo’ vốn không có trong Pāli MS sn22.118:1.14.</div></div><div class="seg seg-para" id="seg-sn22.118:1.15"><div class="vi-line"><span class="seg-id">sn22.118:1.15</span> ‘… không còn trở lui trạng thái này nữa’, vị ấy tuệ tri như vậy.”</div><div class="pali-line">nāparaṁ itthattāyāti pajānātī”ti.</div><div class="phil-note"><strong>Ngữ văn học (sn22.118:1.15):</strong> Quy ước ‘nāparaṁ itthattāyāti pajānāti’: giữ nguyên văn TM chuẩn toàn kho ‘‘… không còn trở lui trạng thái này nữa’, vị ấy tuệ tri như vậy.”’ (khớp DN 2, 10, 11, 12, 15 và tm_matches.json) tại cả 118:1.15 và 119:1.15. Dấu ‘… mở đầu biểu thị phần công thức giải thoát bị rút gọn bởi ‘…pe…’ ở đoạn 1.14 ngay trước đó.</div><div class="diff-note"><strong>Đối chiếu (sn22.118:1.15):</strong> Đối chiếu HT. Thích Minh Châu: vị ấy biết rõ: ” … không còn trở lui trạng thái này nữa”. — Sửa dấu ngoặc kép ngược hướng của HTMC, giữ nguyên văn TM chuẩn toàn kho (T2 bác bỏ đề xuất sửa của R1-13 để bảo toàn nhất quán liên bộ kinh).</div></div><div class="seg seg-para" id="seg-sn22.118:1.16"><div class="vi-line"><span class="seg-id">sn22.118:1.16</span> Bài thứ sáu.</div><div class="pali-line">Chaṭṭhaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP3_THIEN_UAN.html">Mục lục</a> · <a class="nav-link" href="sn22.117_Song_Ngu_Pali_Viet.html">&larr; SN 22.117</a> · <a class="nav-link" href="sn22.119_Song_Ngu_Pali_Viet.html">SN 22.119 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>22.118. Giải Thoát</h2><p>- **Mã kinh:** `SN 22.118` (*Paripucchitasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 22 — Khandhasaṁyutta<br>- **Phẩm / Chương:** II: Phẩm Thuyết Pháp<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 22.118 — *Paripucchitasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN22/sn22.118_Paripucchitasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn22.118/vi/minh_chau](https://suttacentral.net/sn22.118/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Nhân duyên ở *Sāvatthi*.</p><p>`[Vi-n 2]` —Các Ông nghĩ thế nào, này các Tỷ-kheo? Các Ông có quán sắc: “Cái này là của tôi, cái này là tôi, cái này là tự ngã của tôi”?</p><p>—Thưa không, bạch Thế Tôn.</p><p>—Lành thay! Này các Tỷ-kheo, các Ông cần phải như thật quán với chánh trí tuệ: “Cái này không phải của tôi, cái này không phải là tôi, cái này không phải tự ngã của tôi”.</p><p>`[Vi-n 3-5.]` … thọ … tưởng … các hành …</p><p>`[Vi-n 6]` … các Ông có quán thức: “Cái này là của tôi, cái này là tôi, cái này là tự ngã của tôi”?</p><p>—Thưa không, bạch Thế Tôn.</p><p>—Lành thay! Này các Tỷ-kheo, các Ông phải như thật quán thức với chánh trí tuệ: “Cái này không phải của tôi, cái này không phải là tôi, cái này không phải tự ngã của tôi”.</p><p>`[Vi-n 7]` Do thấy vậy, này các Tỷ-kheo, vị ấy biết rõ: ” … không còn trở lui trạng thái này nữa”.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

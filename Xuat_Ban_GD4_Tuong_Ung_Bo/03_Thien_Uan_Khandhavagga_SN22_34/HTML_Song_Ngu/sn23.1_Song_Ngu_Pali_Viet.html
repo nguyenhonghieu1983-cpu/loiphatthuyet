@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 23.1 — Kinh Ma Vương (Mārasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 23.1 · Kinh Ma Vương (Mārasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP3_THIEN_UAN.html">Mục lục</a> · <a class="nav-link" href="sn22.159_Song_Ngu_Pali_Viet.html">&larr; SN 22.159</a> · <a class="nav-link" href="sn23.2_Song_Ngu_Pali_Viet.html">SN 23.2 &rarr;</a></div>
+    <h1 class="doc-title">SN 23.1 — Kinh Ma Vương (Mārasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Mārasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Uẩn (Khandhavagga) — Tương Ưng Rādha (Rādhasaṁyutta) — Phẩm 1: Phẩm Ma Vương Thứ Nhất (Paṭhamamāravagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 28 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn23.1:0.1"><div class="vi-line"><span class="seg-id">sn23.1:0.1</span> Tương Ưng Bộ 23.1</div><div class="pali-line">Saṁyutta Nikāya 23.1</div></div><div class="seg seg-para" id="seg-sn23.1:0.2"><div class="vi-line"><span class="seg-id">sn23.1:0.2</span> 1. Phẩm Ma Vương Thứ Nhất</div><div class="pali-line">1. Paṭhamamāravagga</div><div class="diff-note"><strong>Đối chiếu (sn23.1:0.2):</strong> Đối chiếu HT. Thích Minh Châu: I: Phẩm Thứ Nhất — Khôi phục thành tố &#x27;māra&#x27; bị bản cũ lược bỏ theo MS Paṭhamamāravagga và khóa chuẩn &#x27;Māra&#x27; = &#x27;Ma vương&#x27; theo Hiến pháp v1.1.0-LOCKED (R1-04 ACCEPTED); đồng bộ cả 10 bài sn23.1–sn23.10, kết phẩm sn23.10:1.13 và làm chuẩn cho sn23_b02/b03.</div></div><div class="seg seg-h1" id="seg-sn23.1:0.3"><div class="vi-line"><span class="seg-id">sn23.1:0.3</span> Kinh Ma Vương (Mārasutta)</div><div class="pali-line">Mārasutta</div><div class="diff-note"><strong>Đối chiếu (sn23.1:0.3):</strong> Đối chiếu HT. Thích Minh Châu: 23.1. Māra / 23.2. Chúng Sinh / 23.3. Sợi Dây Tái Sinh / 23.4. Sở Biến Tri / 23.5. Sa Môn / 23.6. Sa Môn / 23.7. Bậc Dự Lưu / 23.8. Bậc A-La-Hán / 23.9. Dục Tham / 23.10. Dục Tham — Chuẩn hóa đầu đề song chiếu kèm tên kinh Pāli đủ dấu phụ Mahāsaṅgīti, tẩy phương ngữ dạng cũ của &#x27;sinh&#x27; → &#x27;sinh&#x27;, gạch nối &#x27;Sa-môn&#x27;/&#x27;A-la-hán&#x27;, thống nhất &#x27;liễu tri&#x27; (sn22.23), &#x27;Ma vương&#x27; (R1-04), &#x27;hữu&#x27; (R1-07) và &#x27;Thứ Hai&#x27; cho Dutiya- thay &#x27;(2)&#x27; (R1-17).</div></div><div class="seg seg-para" id="seg-sn23.1:1.1"><div class="vi-line"><span class="seg-id">sn23.1:1.1</span> Nhân duyên tại Xá-vệ.</div><div class="pali-line">Sāvatthinidānaṁ.</div></div><div class="seg seg-para" id="seg-sn23.1:1.2"><div class="vi-line"><span class="seg-id">sn23.1:1.2</span> Rồi Tôn giả Rādha đi đến chỗ Thế Tôn; sau khi đến, đảnh lễ Thế Tôn rồi ngồi xuống một bên. Ngồi xuống một bên, Tôn giả Rādha bạch Thế Tôn:</div><div class="pali-line">Atha kho āyasmā rādho yena bhagavā tenupasaṅkami; upasaṅkamitvā bhagavantaṁ abhivādetvā ekamantaṁ nisīdi. Ekamantaṁ nisinno kho āyasmā rādho bhagavantaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-sn23.1:2.1"><div class="vi-line"><span class="seg-id">sn23.1:2.1</span> “‘Ma vương, Ma vương’, bạch Thế Tôn, người ta nói như vậy.</div><div class="pali-line">“‘Māro, māro’ti, bhante, vuccati.</div></div><div class="seg seg-para" id="seg-sn23.1:2.2"><div class="vi-line"><span class="seg-id">sn23.1:2.2</span> Bạch Thế Tôn, cho đến như thế nào thì gọi là Ma vương?”</div><div class="pali-line">Kittāvatā nu kho, bhante, māro”ti?</div></div><div class="seg seg-para" id="seg-sn23.1:2.3"><div class="vi-line"><span class="seg-id">sn23.1:2.3</span> “Này Rādha, khi có sắc thì có thể có Ma vương, hoặc kẻ giết, hoặc kẻ phải chết.</div><div class="pali-line">“Rūpe kho, rādha, sati māro vā assa māretā vā yo vā pana mīyati.</div><div class="diff-note"><strong>Đối chiếu (sn23.1:2.3):</strong> Đối chiếu HT. Thích Minh Châu: —Nếu có sắc, này Rādha, thời có chết (Māra) hay có sát giả (Màretà), hay có sự chết (Miiyati). — Phục hồi sắc thái nguyện cách assa (&#x27;có thể có&#x27;), giữ rõ chơi chữ ngữ căn √mar giữa māro / māretā / mīyati, sửa lỗi bản cũ dịch động từ hiện tại mīyati thành danh từ &#x27;sự chết&#x27; và sửa lỗi gõ sai dấu phụ &#x27;Màretà&#x27;, &#x27;Miiyati&#x27;; đồng thời bỏ dấu Hán-Việt tối nghĩa &#x27;tự tánh&#x27; (aghabhūta -&gt; &#x27;bản chất tai họa&#x27;) và &#x27;chơn chánh&#x27; -&gt; &#x27;chân chánh&#x27; ở sn23.1:2.4–2.5, 2.9–2.11.</div></div><div class="seg seg-para" id="seg-sn23.1:2.4"><div class="vi-line"><span class="seg-id">sn23.1:2.4</span> Do đó, này Rādha, ông hãy thấy sắc là Ma vương, hãy thấy là kẻ giết, hãy thấy là thứ phải chết, hãy thấy là bệnh tật, hãy thấy là ung nhọt, hãy thấy là mũi tên, hãy thấy là tai họa, hãy thấy là khối tai họa.</div><div class="pali-line">Tasmātiha tvaṁ, rādha, rūpaṁ māroti passa, māretāti passa, mīyatīti passa, rogoti passa, gaṇḍoti passa, sallanti passa, aghanti passa, aghabhūtanti passa.</div></div><div class="seg seg-para" id="seg-sn23.1:2.5"><div class="vi-line"><span class="seg-id">sn23.1:2.5</span> Những ai thấy nó như vậy là thấy chân chánh.</div><div class="pali-line">Ye naṁ evaṁ passanti te sammā passanti.</div></div><div class="seg seg-para" id="seg-sn23.1:2.6"><div class="vi-line"><span class="seg-id">sn23.1:2.6</span> Khi có thọ …</div><div class="pali-line">Vedanāya sati …</div></div><div class="seg seg-para" id="seg-sn23.1:2.7"><div class="vi-line"><span class="seg-id">sn23.1:2.7</span> khi có tưởng …</div><div class="pali-line">saññāya sati …</div></div><div class="seg seg-para" id="seg-sn23.1:2.8"><div class="vi-line"><span class="seg-id">sn23.1:2.8</span> khi có các hành …</div><div class="pali-line">saṅkhāresu sati …</div></div><div class="seg seg-para" id="seg-sn23.1:2.9"><div class="vi-line"><span class="seg-id">sn23.1:2.9</span> khi có thức thì có thể có Ma vương, hoặc kẻ giết, hoặc kẻ phải chết.</div><div class="pali-line">viññāṇe sati māro vā assa māretā vā yo vā pana mīyati.</div></div><div class="seg seg-para" id="seg-sn23.1:2.10"><div class="vi-line"><span class="seg-id">sn23.1:2.10</span> Do đó, này Rādha, ông hãy thấy thức là Ma vương, hãy thấy là kẻ giết, hãy thấy là thứ phải chết, hãy thấy là bệnh tật, hãy thấy là ung nhọt, hãy thấy là mũi tên, hãy thấy là tai họa, hãy thấy là khối tai họa.</div><div class="pali-line">Tasmātiha tvaṁ, rādha, viññāṇaṁ māroti passa, māretāti passa, mīyatīti passa, rogoti passa, gaṇḍoti passa, sallanti passa, aghanti passa, aghabhūtanti passa.</div></div><div class="seg seg-para" id="seg-sn23.1:2.11"><div class="vi-line"><span class="seg-id">sn23.1:2.11</span> Những ai thấy nó như vậy là thấy chân chánh.”</div><div class="pali-line">Ye naṁ evaṁ passanti, te sammā passantī”ti.</div></div><div class="seg seg-para" id="seg-sn23.1:3.1"><div class="vi-line"><span class="seg-id">sn23.1:3.1</span> “Nhưng bạch Thế Tôn, sự thấy chân chánh có mục đích gì?”</div><div class="pali-line">“Sammādassanaṁ pana, bhante, kimatthiyan”ti?</div><div class="diff-note"><strong>Đối chiếu (sn23.1:3.1):</strong> Đối chiếu HT. Thích Minh Châu: —Bạch Thế Tôn, chánh quán với mục đích gì? — Giữ liên kết trực tiếp giữa động từ sammā passanti (&#x27;thấy chân chánh&#x27; ở 2.5, 2.11) và danh từ sammādassanaṁ (&#x27;sự thấy chân chánh&#x27; ở 3.1, 3.2), tránh nhầm với sammādiṭṭhi.</div></div><div class="seg seg-para" id="seg-sn23.1:3.2"><div class="vi-line"><span class="seg-id">sn23.1:3.2</span> “Này Rādha, sự thấy chân chánh có mục đích là nhàm chán.”</div><div class="pali-line">“Sammādassanaṁ kho, rādha, nibbidatthaṁ”.</div></div><div class="seg seg-para" id="seg-sn23.1:3.3"><div class="vi-line"><span class="seg-id">sn23.1:3.3</span> “Nhưng bạch Thế Tôn, nhàm chán có mục đích gì?”</div><div class="pali-line">“Nibbidā pana, bhante, kimatthiyā”ti?</div></div><div class="seg seg-para" id="seg-sn23.1:3.4"><div class="vi-line"><span class="seg-id">sn23.1:3.4</span> “Này Rādha, nhàm chán có mục đích là ly tham.”</div><div class="pali-line">“Nibbidā kho, rādha, virāgatthā”.</div></div><div class="seg seg-para" id="seg-sn23.1:3.5"><div class="vi-line"><span class="seg-id">sn23.1:3.5</span> “Nhưng bạch Thế Tôn, ly tham có mục đích gì?”</div><div class="pali-line">“Virāgo pana, bhante, kimatthiyo”ti?</div></div><div class="seg seg-para" id="seg-sn23.1:3.6"><div class="vi-line"><span class="seg-id">sn23.1:3.6</span> “Này Rādha, ly tham có mục đích là giải thoát.”</div><div class="pali-line">“Virāgo kho, rādha, vimuttattho”.</div></div><div class="seg seg-para" id="seg-sn23.1:3.7"><div class="vi-line"><span class="seg-id">sn23.1:3.7</span> “Nhưng bạch Thế Tôn, giải thoát có mục đích gì?”</div><div class="pali-line">“Vimutti pana, bhante, kimatthiyā”ti?</div></div><div class="seg seg-para" id="seg-sn23.1:3.8"><div class="vi-line"><span class="seg-id">sn23.1:3.8</span> “Này Rādha, giải thoát có mục đích là Niết-bàn.”</div><div class="pali-line">“Vimutti kho, rādha, nibbānatthā”.</div></div><div class="seg seg-para" id="seg-sn23.1:3.9"><div class="vi-line"><span class="seg-id">sn23.1:3.9</span> “Nhưng bạch Thế Tôn, Niết-bàn có mục đích gì?”</div><div class="pali-line">“Nibbānaṁ pana, bhante, kimatthiyan”ti?</div></div><div class="seg seg-para" id="seg-sn23.1:3.10"><div class="vi-line"><span class="seg-id">sn23.1:3.10</span> “Này Rādha, ông đã vượt quá câu hỏi; ông không thể nắm bắt được điểm tận cùng của câu hỏi.</div><div class="pali-line">“Accayāsi, rādha, pañhaṁ, nāsakkhi pañhassa pariyantaṁ gahetuṁ.</div></div><div class="seg seg-para" id="seg-sn23.1:3.11"><div class="vi-line"><span class="seg-id">sn23.1:3.11</span> Bởi lẽ, này Rādha, Phạm hạnh được sống với Niết-bàn làm chỗ thể nhập, hướng về Niết-bàn, và lấy Niết-bàn làm cứu cánh.”</div><div class="pali-line">Nibbānogadhañhi, rādha, brahmacariyaṁ vussati, nibbānaparāyanaṁ nibbānapariyosānan”ti.</div></div><div class="seg seg-para" id="seg-sn23.1:3.12"><div class="vi-line"><span class="seg-id">sn23.1:3.12</span> Bài thứ nhất.</div><div class="pali-line">Paṭhamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP3_THIEN_UAN.html">Mục lục</a> · <a class="nav-link" href="sn22.159_Song_Ngu_Pali_Viet.html">&larr; SN 22.159</a> · <a class="nav-link" href="sn23.2_Song_Ngu_Pali_Viet.html">SN 23.2 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>23.1. Māra</h2><p>- **Mã kinh:** `SN 23.1` (*Mārasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 23 — Rādhasaṁyutta<br>- **Phẩm / Chương:** I: Phẩm Thứ Nhất<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 23.1 — *Mārasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN23/sn23.1_Marasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn23.1/vi/minh_chau](https://suttacentral.net/sn23.1/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Nhân duyên ở *Sāvatthi*.</p><p>`[Vi-n 2]` Rồi Tôn giả *Rādha* đi đến Thế Tôn; sau khi đến, đảnh lễ Thế Tôn rồi ngồi xuống một bên.</p><p>`[Vi-n 3]` Ngồi xuống một bên, Tôn giả *Rādha* bạch Thế Tôn:</p><p>: “*Māra*, *Māra*”, bạch Thế Tôn, được nói đến như vậy. Cho đến như thế nào, bạch Thế Tôn, được gọi là *Māra*?</p><p>`[Vi-n 4]` —Nếu có sắc, này *Rādha*, thời có chết (*Māra*) hay có sát giả (Màretà), hay có sự chết (Miiyati). Do vậy, này *Rādha*, Ông hãy thấy sắc là sự chết, hãy thấy là sát giả, hãy thấy là bị chết, hãy thấy là bệnh, hãy thấy là ung nhọt, hãy thấy là mũi tên, hãy thấy là bất hạnh, hãy thấy tự tánh là bất hạnh. Những ai thấy sắc như vậy là thấy chơn chánh.</p><p>`[Vi-n 5-7.]` … Thọ … tưởng … các hành …</p><p>`[Vi-n 8]` Nếu có thức, này *Rādha*, thời có chết, hay có sát giả, hay có bị chết. Do vậy, này *Rādha*, Ông hãy thấy thức là sự chết, hãy thấy là sát giả, hãy thấy là bị chết, hãy thấy là bệnh hoạn, hãy thấy là ung nhọt, hãy thấy là mũi tên, hãy thấy là bất hạnh, hãy thấy tự tánh là bất hạnh. Những ai thấy thức như vậy là thấy chơn chánh.</p><p>`[Vi-n 9]` —Bạch Thế Tôn, chánh quán với mục đích gì?</p><p>—Chánh quán, này *Rādha*, với mục đích nhàm chán.</p><p>`[Vi-n 10]` —Bạch Thế Tôn, nhàm chán với mục đích gì?</p><p>—Nhàm chán, này *Rādha*, với mục đích ly tham.</p><p>`[Vi-n 11]` —Bạch Thế Tôn, ly tham với mục đích gì?</p><p>—Ly tham, này *Rādha*, với mục đích được giải thoát.</p><p>`[Vi-n 12]` —Bạch Thế Tôn, giải thoát với mục đích gì?</p><p>—Giải thoát, này *Rādha*, với mục đích Niết-bàn.</p><p>`[Vi-n 13]` —Bạch Thế Tôn, Niết-bàn với mục đích gì?</p><p>—Này *Rādha*, Ông đi quá xa với câu hỏi này, không thế nắm được giới hạn của câu hỏi. Nhập vào Niết-bàn, này *Rādha*, là sự thực hành Phạm hạnh; Niết-bàn là mục tiêu cuối cùng; Niết-bàn là cứu cánh.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

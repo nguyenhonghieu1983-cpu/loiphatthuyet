@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 4.13 — Kinh Mảnh Đá Vụn (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 4.13 · Kinh Mảnh Đá Vụn</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn4.12_Song_Ngu_Pali_Viet.html">&larr; SN 4.12</a> · <a class="nav-link" href="sn4.14_Song_Ngu_Pali_Viet.html">SN 4.14 &rarr;</a></div>
+    <h1 class="doc-title">SN 4.13 — Kinh Mảnh Đá Vụn</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Sakalikasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Có Kệ (Sagāthavagga) — Tương Ưng Ác Ma (Mārasaṁyutta) — Phẩm 2: Phẩm Thứ Hai (Dutiyavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 27 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn4.13:0.1"><div class="vi-line"><span class="seg-id">sn4.13:0.1</span> Tương Ưng Bộ Kinh 4.13</div><div class="pali-line">Saṁyutta Nikāya 4.13</div></div><div class="seg seg-para" id="seg-sn4.13:0.2"><div class="vi-line"><span class="seg-id">sn4.13:0.2</span> 2. Phẩm Thứ Hai (Dutiyavagga)</div><div class="pali-line">2. Dutiyavagga</div></div><div class="seg seg-h1" id="seg-sn4.13:0.3"><div class="vi-line"><span class="seg-id">sn4.13:0.3</span> Kinh Mảnh Vụn (Sakalikasutta)</div><div class="pali-line">Sakalikasutta</div><div class="diff-note"><strong>Đối chiếu (sn4.13:0.3):</strong> Ghi chú đối chiếu: Khắc phục ETH ‘Đ’ trong HTMC, giữ đúng tên kinh Pāli MS ‘Sakalikasutta’ và không thêm chữ ‘wooden’ (gỗ) như bản EN Sujato tại sn4.13:1.3.</div></div><div class="seg seg-para" id="seg-sn4.13:1.1"><div class="vi-line"><span class="seg-id">sn4.13:1.1</span> Tôi đã nghe như vầy:</div><div class="pali-line">Evaṁ me sutaṁ—</div></div><div class="seg seg-para" id="seg-sn4.13:1.2"><div class="vi-line"><span class="seg-id">sn4.13:1.2</span> Một thời, Thế Tôn trú tại thành Vương Xá, ở Vườn Nai Maddakucchi.</div><div class="pali-line">ekaṁ samayaṁ bhagavā rājagahe viharati maddakucchismiṁ migadāye.</div></div><div class="seg seg-para" id="seg-sn4.13:1.3"><div class="vi-line"><span class="seg-id">sn4.13:1.3</span> Lúc bấy giờ, chân của Thế Tôn bị một mảnh vụn làm tổn thương,</div><div class="pali-line">Tena kho pana samayena bhagavato pādo sakalikāya khato hoti,</div></div><div class="seg seg-para" id="seg-sn4.13:1.4"><div class="vi-line"><span class="seg-id">sn4.13:1.4</span> nơi Thế Tôn khởi lên những cảm thọ thuộc về thân rất dữ dội, đau đớn, gay gắt, khốc liệt, buốt nhức, khó chịu, không vừa ý.</div><div class="pali-line">bhusā sudaṁ bhagavato vedanā vattanti sārīrikā dukkhā tibbā kharā kaṭukā asātā amanāpā.</div><div class="diff-note"><strong>Đối chiếu (sn4.13:1.4):</strong> Ghi chú đối chiếu: Sửa lỗi thuật ngữ khóa nghiêm trọng của HTMC (‘cảm xúc’ bị cấm đối với ‘vedanā’ -&gt; bắt buộc dùng ‘cảm thọ’) và phục hồi đầy đủ 8 tính từ miêu tả cảm thọ.</div></div><div class="seg seg-para" id="seg-sn4.13:1.5"><div class="vi-line"><span class="seg-id">sn4.13:1.5</span> Thế Tôn giữ chánh niệm, tỉnh giác, kham nhẫn chịu đựng những cảm thọ ấy mà không hề nao núng.</div><div class="pali-line">Tā sudaṁ bhagavā sato sampajāno adhivāseti avihaññamāno.</div><div class="diff-note"><strong>Đối chiếu (sn4.13:1.5):</strong> Ghi chú đối chiếu: R1-14 (ACCEPTED): phân biệt ‘avihaññamāno’ với ‘apetasoko’ (3.2).</div></div><div class="seg seg-para" id="seg-sn4.13:1.6"><div class="vi-line"><span class="seg-id">sn4.13:1.6</span> Rồi Thế Tôn trải chiếc y tăng-già-lê gấp làm bốn, nằm nghiêng bên phải theo thế sư tử, đặt chân này chồng lên chân kia, giữ chánh niệm, tỉnh giác.</div><div class="pali-line">Atha kho bhagavā catugguṇaṁ saṅghāṭiṁ paññapetvā dakkhiṇena passena sīhaseyyaṁ kappesi pāde pādaṁ accādhāya sato sampajāno.</div><div class="diff-note"><strong>Đối chiếu (sn4.13:1.6):</strong> Ghi chú đối chiếu: Phục hồi trọn vẹn câu mô tả Thế Tôn trải y gấp bốn nằm thế sư tử bị thiếu hoàn toàn trong bản số hóa HTMC.</div></div><div class="seg seg-para" id="seg-sn4.13:1.7"><div class="vi-line"><span class="seg-id">sn4.13:1.7</span> Rồi Ma vương Ác ma đi đến chỗ Thế Tôn; sau khi đến, liền nói kệ với Thế Tôn:</div><div class="pali-line">Atha kho māro pāpimā yena bhagavā tenupasaṅkami; upasaṅkamitvā bhagavantaṁ gāthāya ajjhabhāsi:</div></div><div class="seg seg-verse" id="seg-sn4.13:2.1"><div class="vi-line"><span class="seg-id">sn4.13:2.1</span> “Ông nằm đây vì uể oải hay vì say sưa thi phú?</div><div class="pali-line">“Mandiyā nu kho sesi udāhu kāveyyamatto,</div></div><div class="seg seg-verse" id="seg-sn4.13:2.2"><div class="vi-line"><span class="seg-id">sn4.13:2.2</span> Phải chăng ông không có nhiều mục đích?</div><div class="pali-line">Atthā nu te sampacurā na santi;</div><div class="diff-note"><strong>Đối chiếu (sn4.13:2.2):</strong> Ghi chú đối chiếu: ‘atthā’ = mục đích (đối ứng trực tiếp với ‘atthaṁ samecca’ ở 3.2), ‘sampacurā’ = nhiều/dồi dào; giữ nguyên từ phủ định ‘na santi’ (‘không có’).</div></div><div class="seg seg-verse" id="seg-sn4.13:2.3"><div class="vi-line"><span class="seg-id">sn4.13:2.3</span> Một mình nơi chỗ nằm ngồi vắng lặng,</div><div class="pali-line">Eko vivitte sayanāsanamhi,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn4.13:2.4"><div class="vi-line"><span class="seg-id">sn4.13:2.4</span> mặt đầy vẻ buồn ngủ, sao lại nằm ngủ như thế này?”</div><div class="pali-line">Niddāmukho kimidaṁ soppase vā”ti.</div><div class="diff-note"><strong>Đối chiếu (sn4.13:2.4):</strong> Ghi chú đối chiếu: R1-15 (ACCEPTED): sát sắc thái ‘niddāmukho’ (nặng trĩu cơn ngủ).</div></div><div class="seg seg-verse" id="seg-sn4.13:3.1"><div class="vi-line"><span class="seg-id">sn4.13:3.1</span> “Ta nằm đây chẳng vì uể oải, cũng chẳng vì say sưa thi phú;</div><div class="pali-line">“Na mandiyā sayāmi nāpi kāveyyamatto,</div></div><div class="seg seg-verse" id="seg-sn4.13:3.2"><div class="vi-line"><span class="seg-id">sn4.13:3.2</span> đã đạt mục đích, Ta hoàn toàn thoát khỏi sầu muộn.</div><div class="pali-line">Atthaṁ sameccāhamapetasoko;</div></div><div class="seg seg-verse" id="seg-sn4.13:3.3"><div class="vi-line"><span class="seg-id">sn4.13:3.3</span> Một mình nơi chỗ nằm ngồi vắng lặng,</div><div class="pali-line">Eko vivitte sayanāsanamhi,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn4.13:3.4"><div class="vi-line"><span class="seg-id">sn4.13:3.4</span> Ta nằm nghỉ với lòng thương xót tất cả chúng sinh.</div><div class="pali-line">Sayāmahaṁ sabbabhūtānukampī.</div><div class="diff-note"><strong>Đối chiếu (sn4.13:3.4):</strong> Ghi chú đối chiếu: Chuẩn hóa chính tả toàn dân ‘chúng sinh’ (thay vì dạng cũ của ‘sinh’) và dịch đúng ‘sabbabhūtānukampī’ ở cả 3.4 và 5.4.</div></div><div class="seg seg-verse" id="seg-sn4.13:4.1"><div class="vi-line"><span class="seg-id">sn4.13:4.1</span> Ngay cả những ai có mũi tên đâm vào ngực,</div><div class="pali-line">Yesampi sallaṁ urasi paviṭṭhaṁ,</div></div><div class="seg seg-verse" id="seg-sn4.13:4.2"><div class="vi-line"><span class="seg-id">sn4.13:4.2</span> từng hồi làm quặn thắt trái tim,</div><div class="pali-line">Muhuṁ muhuṁ hadayaṁ vedhamānaṁ;</div><div class="phil-note"><strong>Ngữ văn học (sn4.13:4.2):</strong> Hình thái học ‘vedhamānaṁ’ thuộc ngữ căn √vyath (run rẩy, rung động, quặn thắt, nhói lên). T2 chọn ‘từng hồi làm quặn thắt trái tim,’ (R1-16) để bám sát ngữ căn √vyath mà vẫn hài hòa với hình ảnh mũi tên đâm vào ngực (4.1), ghi nhận cách đọc của Chú giải Spk đồng hóa với √vyadh (‘vijjhamānaṁ’ = đâm xuyên, được Bodhi và Sujato theo).</div><div class="diff-note"><strong>Đối chiếu (sn4.13:4.2):</strong> Ghi chú đối chiếu: R1-16 (ACCEPTED): bám sát ngữ căn √vyath của ‘vedhamānaṁ’; lưu vết chú giải ‘vijjhamānaṁ’.</div></div><div class="seg seg-verse" id="seg-sn4.13:4.3"><div class="vi-line"><span class="seg-id">sn4.13:4.3</span> dẫu mang mũi tên ấy, ở đây họ vẫn tìm được giấc ngủ;</div><div class="pali-line">Tepīdha soppaṁ labhare sasallā,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn4.13:4.4"><div class="vi-line"><span class="seg-id">sn4.13:4.4</span> vậy lẽ nào Ta, chẳng còn mũi tên, lại không ngủ?</div><div class="pali-line">Tasmā ahaṁ na supe vītasallo.</div><div class="phil-note"><strong>Ngữ văn học (sn4.13:4.4):</strong> Nguyên bản Bilara Mahāsaṅgīti (MS) in câu trần thuật phủ định có dấu chấm: “Tasmā ahaṁ na supe vītasallo.” (nghĩa chữ: “Vì vậy Ta, người chẳng còn mũi tên, không ngủ.”). Cách đọc nghĩa chữ tạo mâu thuẫn ngữ cảnh với câu 4.3 (người còn mũi tên vẫn ngủ được) và câu kết 5.4 (“Tasmā supe sabbabhūtānukampī” — bởi vậy Ta nằm ngủ). Giới dịch thuật (HT. Thích Minh Châu, Bhikkhu Bodhi, Bhikkhu Sujato) đều đọc thành câu hỏi tu từ, đối chiếu dị bản nghi vấn ‘kasmā’ (thay ‘tasmā’) trong truyền bản/chú giải. T2 giữ cách đọc tu từ (‘vậy lẽ nào Ta, chẳng còn mũi tên, lại không ngủ?’) và hiệu đính ‘vītasallo’ thành ‘chẳng còn mũi tên’ (tránh thêm nghĩa chủ động ‘đã nhổ’), đáp ứng đầy đủ R1-01 HIGH.</div><div class="diff-note"><strong>Đối chiếu (sn4.13:4.4):</strong> Ghi chú đối chiếu: R1-01 HIGH (ACCEPTED): chỉnh ‘vītasallo’ sát nghĩa, giữ câu hỏi tu từ và ghi chú đầy đủ điểm khó MS ‘Tasmā ahaṁ na supe vītasallo.’ đối chiếu ‘kasmā’.</div></div><div class="seg seg-verse" id="seg-sn4.13:5.1"><div class="vi-line"><span class="seg-id">sn4.13:5.1</span> Khi thức Ta chẳng nghi ngại, khi ngủ cũng chẳng sợ hãi;</div><div class="pali-line">Jaggaṁ na saṅke napi bhemi sottuṁ,</div></div><div class="seg seg-verse" id="seg-sn4.13:5.2"><div class="vi-line"><span class="seg-id">sn4.13:5.2</span> ngày và đêm chẳng hề làm Ta day dứt.</div><div class="pali-line">Rattindivā nānutapanti māmaṁ;</div></div><div class="seg seg-verse" id="seg-sn4.13:5.3"><div class="vi-line"><span class="seg-id">sn4.13:5.3</span> Ta chẳng thấy sự suy giảm nào ở bất cứ đâu trên đời,</div><div class="pali-line">Hāniṁ na passāmi kuhiñci loke,</div><div class="diff-note"><strong>Đối chiếu (sn4.13:5.3):</strong> Ghi chú đối chiếu: Hiệu đính ‘hāniṁ’ = sự suy giảm/tổn giảm (decline/loss), không phải ‘tai hại’.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn4.13:5.4"><div class="vi-line"><span class="seg-id">sn4.13:5.4</span> bởi vậy Ta nằm ngủ với lòng thương xót tất cả chúng sinh.”</div><div class="pali-line">Tasmā supe sabbabhūtānukampī”ti.</div><div class="diff-note"><strong>Đối chiếu (sn4.13:5.4):</strong> Ghi chú đối chiếu: R1-03 MEDIUM (ACCEPTED): khôi phục mạch lặp √sup (‘ngủ’) tách biệt với √sī (‘nằm’).</div></div><div class="seg seg-para" id="seg-sn4.13:6.1"><div class="vi-line"><span class="seg-id">sn4.13:6.1</span> Rồi Ma vương Ác ma nghĩ rằng: “Thế Tôn đã biết ta, bậc Thiện Thệ đã biết ta”, buồn khổ, sầu muộn, liền biến mất ngay tại chỗ ấy.</div><div class="pali-line">Atha kho māro pāpimā “jānāti maṁ bhagavā, jānāti maṁ sugato”ti dukkhī dummano tatthevantaradhāyīti.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn4.12_Song_Ngu_Pali_Viet.html">&larr; SN 4.12</a> · <a class="nav-link" href="sn4.14_Song_Ngu_Pali_Viet.html">SN 4.14 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>4.13. Phiến Ðá</h2><p>- **Mã kinh:** `SN 4.13` (*Sakalikasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 4 — Mārasaṁyutta<br>- **Phẩm / Chương:** II: Phẩm Thứ Hai<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 4.13 — *Sakalikasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN04/sn4.13_Sakalikasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn4.13/vi/minh_chau](https://suttacentral.net/sn4.13/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Như vầy tôi nghe.</p><p>Một thời Thế Tôn ở *Rājagaha* (Vương Xá), tại Maddakucchi, vườn Nai (Migadaya).</p><p>`[Vi-n 2]` Lúc bấy giờ, chân Thế Tôn bị phiến đá gây thương tích. Thế Tôn cảm xúc khốc liệt, toàn thân đau đớn, nhói đau, đau nhức mãnh liệt, không thích thú, không vừa ý. Và Thế Tôn chánh niệm tỉnh giác, nhẫn chịu không để tâm tư buồn nản.</p><p>`[Vi-n 3]` Rồi Ác ma đi đến Thế Tôn; sau khi đến, nói lên bài kệ này với Thế Tôn:</p><p>&gt; Sao Ngài uể oải nằm,<br>&gt; Hay tìm thơ, tìm vận,<br>&gt; Phải chăng việc sai biệt,<br>&gt; Không chờ đợi Ngài làm,<br>&gt; Phải một mình cô độc,<br>&gt; Trên ghế giường nằm, ngồi,<br>&gt; Với gương mặt ngái ngủ,<br>&gt; Sao Ngài ngủ như vậy?<br>&gt;<br>&gt; Ta không uể oải nằm,<br>&gt; Không tìm thơ, tìm vận,<br>&gt; Mục đích Ta đã đạt,<br>&gt; Ðâu có sầu muộn gì!<br>&gt; Ta nằm ngồi một mình,<br>&gt; Trên ghế giường vắng lặng,<br>&gt; Yên tĩnh Ta nằm nghỉ,<br>&gt; Tâm từ, thương chúng sanh.<br>&gt; Những kẻ, ngực bị đâm,<br>&gt; Hổn hển tim dồn dập,<br>&gt; Vẫn tìm được giấc ngủ,<br>&gt; Dầu bị thương tích nặng.<br>&gt; Sao Ta lại không ngủ,<br>&gt; Khi không bị thương tích,<br>&gt; Khi thức không âu lo,<br>&gt; Khi ngủ chẳng sợ hãi,<br>&gt; Ngày đêm không khởi lên,<br>&gt; Phiền não bận lòng Ta?<br>&gt; Ta không thấy tai hại,<br>&gt; Một chỗ nào trên đời,<br>&gt; Do vậy, Ta nằm nghỉ,<br>&gt; Tâm từ, thương chúng sanh.</p><p>`[Vi-n 5]` Rồi Ác ma biết được: ” Thế Tôn đã biết ta, Thiện Thệ đã biết ta”, buồn khổ, thất vọng liền biến mất tại chỗ ấy.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

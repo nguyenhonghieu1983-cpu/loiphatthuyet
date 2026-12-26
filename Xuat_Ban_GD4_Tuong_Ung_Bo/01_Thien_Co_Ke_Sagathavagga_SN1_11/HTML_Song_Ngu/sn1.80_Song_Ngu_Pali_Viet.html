@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 1.80 — Kinh Ngọn Đèn (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 1.80 · Kinh Ngọn Đèn</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn1.79_Song_Ngu_Pali_Viet.html">&larr; SN 1.79</a> · <a class="nav-link" href="sn1.81_Song_Ngu_Pali_Viet.html">SN 1.81 &rarr;</a></div>
+    <h1 class="doc-title">SN 1.80 — Kinh Ngọn Đèn</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Pajjotasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Có Kệ (Sagāthavagga) — Tương Ưng Chư Thiên (Devatāsaṁyutta) — Phẩm 8: Phẩm Đoạn Trừ (Chetvāvagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 19 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn1.80:0.1"><div class="vi-line"><span class="seg-id">sn1.80:0.1</span> Tương Ưng Bộ Kinh 1.80</div><div class="pali-line">Saṁyutta Nikāya 1.80</div></div><div class="seg seg-para" id="seg-sn1.80:0.2"><div class="vi-line"><span class="seg-id">sn1.80:0.2</span> 8. Phẩm Đoạn Trừ (Chetvāvagga)</div><div class="pali-line">8. Chetvāvagga</div></div><div class="seg seg-h1" id="seg-sn1.80:0.3"><div class="vi-line"><span class="seg-id">sn1.80:0.3</span> Kinh Ngọn Đèn (Pajjotasutta)</div><div class="pali-line">Pajjotasutta</div></div><div class="seg seg-verse" id="seg-sn1.80:1.1"><div class="vi-line"><span class="seg-id">sn1.80:1.1</span> “Cái gì là ngọn đèn ở trên đời,</div><div class="pali-line">“Kiṁsu lokasmi pajjoto,</div></div><div class="seg seg-verse" id="seg-sn1.80:1.2"><div class="vi-line"><span class="seg-id">sn1.80:1.2</span> cái gì tỉnh thức ở trên đời?</div><div class="pali-line">kiṁsu lokasmi jāgaro;</div></div><div class="seg seg-verse" id="seg-sn1.80:1.3"><div class="vi-line"><span class="seg-id">sn1.80:1.3</span> Cái gì đồng hành trong công việc của người sinh sống,</div><div class="pali-line">Kiṁsu kamme sajīvānaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn1.80:1.4"><div class="vi-line"><span class="seg-id">sn1.80:1.4</span> đâu là lối đi của người ấy?</div><div class="pali-line">kimassa iriyāpatho.</div></div><div class="seg seg-verse" id="seg-sn1.80:2.1"><div class="vi-line"><span class="seg-id">sn1.80:2.1</span> Cái gì nuôi dưỡng cả kẻ biếng nhác lẫn người siêng năng,</div><div class="pali-line">Kiṁsu alasaṁ analasañca,</div></div><div class="seg seg-verse" id="seg-sn1.80:2.2"><div class="vi-line"><span class="seg-id">sn1.80:2.2</span> như mẹ nuôi nấng con thơ?</div><div class="pali-line">Mātā puttaṁva posati;</div></div><div class="seg seg-verse" id="seg-sn1.80:2.3"><div class="vi-line"><span class="seg-id">sn1.80:2.3</span> Các loài sinh vật nương nhờ vào điều gì để sống,</div><div class="pali-line">Kiṁ bhūtā upajīvanti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn1.80:2.4"><div class="vi-line"><span class="seg-id">sn1.80:2.4</span> tức những loài hữu tình sống dựa trên mặt đất?”</div><div class="pali-line">Ye pāṇā pathavissitā”ti.</div></div><div class="seg seg-verse" id="seg-sn1.80:3.1"><div class="vi-line"><span class="seg-id">sn1.80:3.1</span> “Trí tuệ là ngọn đèn ở trên đời,</div><div class="pali-line">“Paññā lokasmi pajjoto,</div></div><div class="seg seg-verse" id="seg-sn1.80:3.2"><div class="vi-line"><span class="seg-id">sn1.80:3.2</span> chánh niệm tỉnh thức ở trên đời;</div><div class="pali-line">sati lokasmi jāgaro;</div></div><div class="seg seg-verse" id="seg-sn1.80:3.3"><div class="vi-line"><span class="seg-id">sn1.80:3.3</span> Đàn bò đồng hành trong công việc của người sinh sống,</div><div class="pali-line">Gāvo kamme sajīvānaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn1.80:3.4"><div class="vi-line"><span class="seg-id">sn1.80:3.4</span> đường cày là lối đi của người ấy.</div><div class="pali-line">sītassa iriyāpatho.</div></div><div class="seg seg-verse" id="seg-sn1.80:4.1"><div class="vi-line"><span class="seg-id">sn1.80:4.1</span> Cơn mưa nuôi dưỡng cả kẻ biếng nhác lẫn người siêng năng,</div><div class="pali-line">Vuṭṭhi alasaṁ analasañca,</div></div><div class="seg seg-verse" id="seg-sn1.80:4.2"><div class="vi-line"><span class="seg-id">sn1.80:4.2</span> như mẹ nuôi nấng con thơ;</div><div class="pali-line">Mātā puttaṁva posati;</div></div><div class="seg seg-verse" id="seg-sn1.80:4.3"><div class="vi-line"><span class="seg-id">sn1.80:4.3</span> Các loài sinh vật nương nhờ vào cơn mưa để sống,</div><div class="pali-line">Vuṭṭhiṁ bhūtā upajīvanti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn1.80:4.4"><div class="vi-line"><span class="seg-id">sn1.80:4.4</span> tức những loài hữu tình sống dựa trên mặt đất.”</div><div class="pali-line">Ye pāṇā pathavissitā”ti.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn1.79_Song_Ngu_Pali_Viet.html">&larr; SN 1.79</a> · <a class="nav-link" href="sn1.81_Song_Ngu_Pali_Viet.html">SN 1.81 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>1.80. Chớp</h2><p>- **Mã kinh:** `SN 1.80` (*Pajjotasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 1 — Devatāsaṁyutta<br>- **Phẩm / Chương:** VIII: Phẩm Ðoạn<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 1.80 — *Pajjotasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN01/sn1.80_Pajjotasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn1.80/vi/minh_chau](https://suttacentral.net/sn1.80/vi/minh_chau)</p><p>---</p><p>&gt; —Vật gì chiếu sáng đời?<br>&gt; Vật gì thức tỉnh đời?<br>&gt; Ai cọng nghiệp với người?<br>&gt; Cử chỉ chúng là gì?<br>&gt; Ai nuôi kẻ nhác, siêng,<br>&gt; Như mẹ nuôi con cái?<br>&gt; Hữu tình gì trì mạng,<br>&gt; Y cứ vào địa đại?<br>&gt; —Trí tuệ chiếu sáng đời,<br>&gt; Chánh niệm thức tỉnh đời,<br>&gt; Bò cọng nghiệp với người,<br>&gt; Ðường cày là con đường.<br>&gt; Mưa nuôi kẻ nhác, siêng,<br>&gt; Như mẹ nuôi con cái.<br>&gt; Mưa trì mạng chúng sanh,<br>&gt; Y cứ vào địa đại.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

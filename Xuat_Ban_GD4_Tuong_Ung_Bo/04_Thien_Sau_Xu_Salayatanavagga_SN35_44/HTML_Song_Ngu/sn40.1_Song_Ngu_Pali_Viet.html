@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 40.1 — Kinh Câu Hỏi Về Sơ Thiền (Paṭhamajhānapañhāsutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 40.1 · Kinh Câu Hỏi Về Sơ Thiền (Paṭhamajhānapañhāsutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn39.16_Song_Ngu_Pali_Viet.html">&larr; SN 39.16</a> · <a class="nav-link" href="sn40.2_Song_Ngu_Pali_Viet.html">SN 40.2 &rarr;</a></div>
+    <h1 class="doc-title">SN 40.1 — Kinh Câu Hỏi Về Sơ Thiền (Paṭhamajhānapañhāsutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Paṭhamajhānapañhāsutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Sáu Xứ (Saḷāyatanavagga) — Tương Ưng Mục-kiền-liên (Moggallānasaṁyutta) — Phẩm 1: Phẩm Mục-kiền-liên (Moggallānavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 24 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn40.1:0.1"><div class="vi-line"><span class="seg-id">sn40.1:0.1</span> Tương Ưng Bộ 40.1</div><div class="pali-line">Saṁyutta Nikāya 40.1</div></div><div class="seg seg-para" id="seg-sn40.1:0.2"><div class="vi-line"><span class="seg-id">sn40.1:0.2</span> 1. Phẩm Mục-kiền-liên</div><div class="pali-line">1. Moggallānavagga</div></div><div class="seg seg-h1" id="seg-sn40.1:0.3"><div class="vi-line"><span class="seg-id">sn40.1:0.3</span> Kinh Câu Hỏi Về Sơ Thiền (Paṭhamajhānapañhāsutta)</div><div class="pali-line">Paṭhamajhānapañhāsutta</div><div class="diff-note"><strong>Đối chiếu (sn40.1:0.3):</strong> Đối chiếu HT. Thích Minh Châu: 40.1. Với Tầm — R1-003 REJECTED: giữ nguyên nhan đề khóa cứng &#x27;Sơ Thiền&#x27; theo config.PHASE4_SUTTAS (TITLE_DIFFS=0); lưu góp ý đồng bộ cho đợt rà soát toàn cục.</div></div><div class="seg seg-para" id="seg-sn40.1:1.1"><div class="vi-line"><span class="seg-id">sn40.1:1.1</span> Một thời, Tôn giả Đại Mục-kiền-liên trú tại Xá-vệ, ở Kỳ Viên, tại vườn ông Cấp Cô Độc.</div><div class="pali-line">Ekaṁ samayaṁ āyasmā mahāmoggallāno sāvatthiyaṁ viharati jetavane anāthapiṇḍikassa ārāme.</div><div class="diff-note"><strong>Đối chiếu (sn40.1:1.1):</strong> Đối chiếu HT. Thích Minh Châu: Một thời Tôn giả Mahà Moggallāna trú ở Sāvatthi, Jetavana, tại vườn ông Anāthapiṇḍika. — Chuẩn hóa danh xưng và địa danh quen thuộc theo Hiến pháp Thuật ngữ v1.1.0: Đại Mục-kiền-liên, Xá-vệ, Kỳ Viên, vườn ông Cấp Cô Độc (sửa lỗi thiếu dấu phụ Sāvatthi và Mahà).</div></div><div class="seg seg-para" id="seg-sn40.1:1.2"><div class="vi-line"><span class="seg-id">sn40.1:1.2</span> Tại đó, Tôn giả Đại Mục-kiền-liên gọi các Tỷ-kheo:</div><div class="pali-line">Tatra kho āyasmā mahāmoggallāno bhikkhū āmantesi:</div></div><div class="seg seg-para" id="seg-sn40.1:1.3"><div class="vi-line"><span class="seg-id">sn40.1:1.3</span> “Này chư Hiền Tỷ-kheo.”</div><div class="pali-line">“āvuso bhikkhave”ti.</div></div><div class="seg seg-para" id="seg-sn40.1:1.4"><div class="vi-line"><span class="seg-id">sn40.1:1.4</span> “Thưa Hiền giả”, các Tỷ-kheo ấy vâng đáp Tôn giả Đại Mục-kiền-liên.</div><div class="pali-line">“Āvuso”ti kho te bhikkhū āyasmato mahāmoggallānassa paccassosuṁ.</div><div class="diff-note"><strong>Đối chiếu (sn40.1:1.4):</strong> Đối chiếu HT. Thích Minh Châu: “Thưa Hiền giả,” các Tỷ-kheo ấy đáp Tôn giả Mahà Moggallāna. — R1-004 ACCEPTED: chuyển dấu phẩy khung ra ngoài ngoặc đóng (&#x27;“Thưa Hiền giả”,&#x27;) đồng bộ nội bộ và với các lô SN Phase 4; giữ số ít vì các Tỷ-kheo đáp một vị Tôn giả.</div></div><div class="seg seg-para" id="seg-sn40.1:1.5"><div class="vi-line"><span class="seg-id">sn40.1:1.5</span> Tôn giả Đại Mục-kiền-liên nói như sau:</div><div class="pali-line">Āyasmā mahāmoggallāno etadavoca:</div></div><div class="seg seg-para" id="seg-sn40.1:2.1"><div class="vi-line"><span class="seg-id">sn40.1:2.1</span> “Này chư Hiền, ở đây, khi tôi ở nơi thanh vắng, sống độc cư thiền tịnh, trong tâm khởi lên suy tầm như sau:</div><div class="pali-line">“Idha mayhaṁ, āvuso, rahogatassa paṭisallīnassa evaṁ cetaso parivitakko udapādi:</div><div class="diff-note"><strong>Đối chiếu (sn40.1:2.1):</strong> Đối chiếu HT. Thích Minh Châu: trong khi tôi độc cư Thiền tịnh — Bổ sung nghĩa rahogatassa (ở nơi thanh vắng) bị lược trong bản HTMC; kế thừa nguyên văn bộ nhớ TM.</div></div><div class="seg seg-para" id="seg-sn40.1:2.2"><div class="vi-line"><span class="seg-id">sn40.1:2.2</span> ‘Thiền thứ nhất, Thiền thứ nhất’, được gọi như vậy.</div><div class="pali-line">‘paṭhamaṁ jhānaṁ, paṭhamaṁ jhānan’ti vuccati.</div></div><div class="seg seg-para" id="seg-sn40.1:2.3"><div class="vi-line"><span class="seg-id">sn40.1:2.3</span> Thế nào là Thiền thứ nhất?</div><div class="pali-line">Katamaṁ nu kho paṭhamaṁ jhānanti?</div></div><div class="seg seg-para" id="seg-sn40.1:2.4"><div class="vi-line"><span class="seg-id">sn40.1:2.4</span> Này chư Hiền, tôi liền nghĩ như sau:</div><div class="pali-line">Tassa mayhaṁ, āvuso, etadahosi:</div></div><div class="seg seg-para" id="seg-sn40.1:2.5"><div class="vi-line"><span class="seg-id">sn40.1:2.5</span> ‘Ở đây, vị Tỷ-kheo ly hẳn các dục, ly các pháp bất thiện, chứng đạt và an trú Thiền thứ nhất, có tầm, có tứ, hỷ lạc do viễn ly sinh.</div><div class="pali-line">‘idha bhikkhu vivicceva kāmehi vivicca akusalehi dhammehi savitakkaṁ savicāraṁ vivekajaṁ pītisukhaṁ paṭhamaṁ jhānaṁ upasampajja viharati.</div><div class="diff-note"><strong>Đối chiếu (sn40.1:2.5):</strong> Đối chiếu HT. Thích Minh Châu: ly dục, ly bất thiện pháp, chứng và trú Thiền thứ nhất, một trạng thái hỷ lạc do ly dục sinh, có tầm có tứ. — Chỉnh vivekajaṁ thành do viễn ly sinh (không tự thêm chữ dục), thể hiện chữ nhấn eva trong vivicceva (ly hẳn các dục), và chuẩn hóa chính tả toàn dân sinh thay sinh.</div></div><div class="seg seg-para" id="seg-sn40.1:2.6"><div class="vi-line"><span class="seg-id">sn40.1:2.6</span> Đây gọi là Thiền thứ nhất.’</div><div class="pali-line">Idaṁ vuccati paṭhamaṁ jhānan’ti.</div></div><div class="seg seg-para" id="seg-sn40.1:2.7"><div class="vi-line"><span class="seg-id">sn40.1:2.7</span> Thế rồi, này chư Hiền, tôi ly hẳn các dục, ly các pháp bất thiện, chứng đạt và an trú Thiền thứ nhất, có tầm, có tứ, hỷ lạc do viễn ly sinh.</div><div class="pali-line">So khvāhaṁ, āvuso, vivicceva kāmehi vivicca akusalehi dhammehi savitakkaṁ savicāraṁ vivekajaṁ pītisukhaṁ paṭhamaṁ jhānaṁ upasampajja viharāmi.</div></div><div class="seg seg-para" id="seg-sn40.1:2.8"><div class="vi-line"><span class="seg-id">sn40.1:2.8</span> Này chư Hiền, khi tôi an trú với sự an trú này, những tưởng và tác ý câu hữu với dục vẫn hiện khởi.</div><div class="pali-line">Tassa mayhaṁ, āvuso, iminā vihārena viharato kāmasahagatā saññāmanasikārā samudācaranti.</div><div class="diff-note"><strong>Đối chiếu (sn40.1:2.8):</strong> Đối chiếu HT. Thích Minh Châu: các tưởng câu hữu với dục (kàma) được tác ý và hiện hành (samudàcaranti). — Sửa lỗi ngữ pháp Pāli: saññāmanasikārā là danh từ ghép đẳng lập số nhiều chủ cách (những tưởng và tác ý), làm chủ ngữ của samudācaranti (vẫn hiện khởi), không phải bị động được tác ý; áp dụng thống nhất cho sn40.1..sn40.8.</div></div><div class="seg seg-para" id="seg-sn40.1:3.1"><div class="vi-line"><span class="seg-id">sn40.1:3.1</span> Bấy giờ, này chư Hiền, Thế Tôn dùng thần thông đi đến chỗ tôi và bảo:</div><div class="pali-line">Atha kho maṁ, āvuso, bhagavā iddhiyā upasaṅkamitvā etadavoca:</div></div><div class="seg seg-para" id="seg-sn40.1:3.2"><div class="vi-line"><span class="seg-id">sn40.1:3.2</span> ‘Này Mục-kiền-liên, này Mục-kiền-liên!</div><div class="pali-line">‘moggallāna, moggallāna.</div></div><div class="seg seg-para" id="seg-sn40.1:3.3"><div class="vi-line"><span class="seg-id">sn40.1:3.3</span> Này Bà-la-môn, chớ có phóng dật đối với Thiền thứ nhất; hãy đặt tâm vững vàng trong Thiền thứ nhất, hãy làm cho tâm nhất hướng trong Thiền thứ nhất, hãy định tâm trong Thiền thứ nhất.’</div><div class="pali-line">Mā, brāhmaṇa, paṭhamaṁ jhānaṁ pamādo, paṭhame jhāne cittaṁ saṇṭhapehi, paṭhame jhāne cittaṁ ekodiṁ karohi, paṭhame jhāne cittaṁ samādahā’ti.</div><div class="diff-note"><strong>Đối chiếu (sn40.1:3.3):</strong> Đối chiếu HT. Thích Minh Châu: Này Moggallāna, hãy đặt tâm vào Thiền thứ nhất! Hãy nhất tâm vào Thiền thứ nhất. — Phục hồi hô ngữ brāhmaṇa (này Bà-la-môn), phục hồi vế thứ ba bị sót (paṭhame jhāne cittaṁ samādahā: hãy định tâm trong Thiền thứ nhất), và đổi nhất thành nhất hướng/nhất.</div></div><div class="seg seg-para" id="seg-sn40.1:3.4"><div class="vi-line"><span class="seg-id">sn40.1:3.4</span> Thế rồi, này chư Hiền, sau một thời gian, tôi ly hẳn các dục, ly các pháp bất thiện, đã chứng đạt và an trú Thiền thứ nhất, có tầm, có tứ, hỷ lạc do viễn ly sinh.</div><div class="pali-line">So khvāhaṁ, āvuso, aparena samayena vivicceva kāmehi vivicca akusalehi dhammehi savitakkaṁ savicāraṁ vivekajaṁ pītisukhaṁ paṭhamaṁ jhānaṁ upasampajja vihāsiṁ.</div><div class="diff-note"><strong>Đối chiếu (sn40.1:3.4):</strong> Đối chiếu HT. Thích Minh Châu: trong một thời gian khác, tôi chứng và trú Thiền thứ nhất, một trạng thái hỷ lạc do ly dục sinh, có tầm có tứ. — Phục hồi cụm vivicceva kāmehi vivicca akusalehi dhammehi bị lược trong bản HTMC và giữ chuẩn viễn ly sinh.</div></div><div class="seg seg-para" id="seg-sn40.1:3.5"><div class="vi-line"><span class="seg-id">sn40.1:3.5</span> Này chư Hiền, nếu có ai nói một cách chân chánh rằng:</div><div class="pali-line">Yañhi taṁ, āvuso, sammā vadamāno vadeyya:</div></div><div class="seg seg-para" id="seg-sn40.1:3.6"><div class="vi-line"><span class="seg-id">sn40.1:3.6</span> ‘Vị đệ tử được bậc Đạo sư nâng đỡ đã đạt đến đại thắng trí’, thì nói một cách chân chánh, người ấy sẽ nói về tôi rằng:</div><div class="pali-line">‘satthārānuggahito sāvako mahābhiññataṁ patto’ti, mamaṁ taṁ sammā vadamāno vadeyya:</div><div class="diff-note"><strong>Đối chiếu (sn40.1:3.6):</strong> Đối chiếu HT. Thích Minh Châu: người ấy sẽ nói về tôi như sau: “Mahà Moggahàna là người đệ tử được bậc Đạo Sư hỗ trợ, chứng được đại thắng trí”. — Nguyên bản Pāli không có tên Mahāmoggallāna (và bản HTMC bị lỗi đánh máy Moggahàna), chỉ dùng đại từ mamaṁ (về tôi); sửa Đ (U+00D0) sang Đ và đổi chơn chánh thành chân chánh.</div></div><div class="seg seg-para" id="seg-sn40.1:3.7"><div class="vi-line"><span class="seg-id">sn40.1:3.7</span> ‘Vị đệ tử được bậc Đạo sư nâng đỡ đã đạt đến đại thắng trí’.”</div><div class="pali-line">‘satthārānuggahito sāvako mahābhiññataṁ patto’”ti.</div></div><div class="seg seg-para" id="seg-sn40.1:3.8"><div class="vi-line"><span class="seg-id">sn40.1:3.8</span> Thứ nhất.</div><div class="pali-line">Paṭhamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn39.16_Song_Ngu_Pali_Viet.html">&larr; SN 39.16</a> · <a class="nav-link" href="sn40.2_Song_Ngu_Pali_Viet.html">SN 40.2 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>40.1. Với Tầm</h2><p>- **Mã kinh:** `SN 40.1` (*Paṭhamajhānapañhāsutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 40 — Moggallānasaṁyutta<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 40.1 — *Paṭhamajhānapañhāsutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN40/sn40.1_Pathamajhanapanhasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn40.1/vi/minh_chau](https://suttacentral.net/sn40.1/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Một thời Tôn giả Mahà *Moggallāna* trú ở *Sāvatthi*, *Jetavana*, tại vườn ông *Anāthapiṇḍika*.</p><p>`[Vi-n 2]` Ở đấy, Tôn giả Mahà *Moggallāna* gọi các Tỷ-kheo:</p><p>—Này chư Hiền Tỷ-kheo.</p><p>—Thưa Hiền giả.</p><p>Các Tỷ-kheo ấy vâng đáp Tôn giả Mahà *Moggallāna*.</p><p>`[Vi-n 3]` Tôn giả Mahà *Moggallāna* nói như sau:</p><p>—Ở đây, này chư Hiền, trong khi tôi độc cư Thiền tịnh, tâm tưởng tư duy như sau được khởi lên nơi tôi: “Thiền thứ nhất, Thiền thứ nhất”, được gọi là như vậy. Thế nào là Thiền thứ nhất?</p><p>`[Vi-n 4]` —Này chư Hiền, tôi suy nghĩ như sau: “Ở đây, Tỷ-kheo ly dục, ly bất thiện pháp, chứng và trú Thiền thứ nhất, một trạng thái hỷ lạc do ly dục sanh, có tầm có tứ. Ðây gọi là Thiền thứ nhất.</p><p>`[Vi-n 5]` Rồi này chư Hiền, tôi ly dục, ly bất thiện pháp, chứng và trú Thiền thứ nhất một trạng thái hỷ lạc do ly dục sanh, có tầm có tứ. Này chư Hiền, do tôi trú với an trú này, các tưởng câu hữu với dục (kàma) được tác ý và hiện hành (samudàcaranti).</p><p>`[Vi-n 6]` Rồi này chư Hiền, Thế Tôn với thần thông đi đến tôi và nói: “Này *Moggallāna*, này *Moggallāna*, chớ có phóng dật Thiền thứ nhất. Này *Moggallāna*, hãy đặt tâm vào Thiền thứ nhất! Hãy nhứt tâm vào Thiền thứ nhất”.</p><p>`[Vi-n 7]` Rồi này chư Hiền, trong một thời gian khác, tôi chứng và trú Thiền thứ nhất, một trạng thái hỷ lạc do ly dục sanh, có tầm có tứ.</p><p>`[Vi-n 8]` Này chư Hiền, nếu ai nói một cách chơn chánh: “Vị đệ tử được bậc Ðạo Sư hỗ trợ, chứng được đại thắng trí”, người ấy sẽ nói về tôi như sau: “Mahà Moggahàna là người đệ tử được bậc Ðạo Sư hỗ trợ, chứng được đại thắng trí”.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

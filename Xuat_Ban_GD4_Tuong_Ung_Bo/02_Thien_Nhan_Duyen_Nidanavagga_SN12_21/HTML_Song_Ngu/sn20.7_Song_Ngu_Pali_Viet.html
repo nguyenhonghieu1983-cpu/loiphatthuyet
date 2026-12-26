@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 20.7 — Kinh Cái Chốt (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 20.7 · Kinh Cái Chốt</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP2_THIEN_NHAN_DUYEN.html">Mục lục</a> · <a class="nav-link" href="sn20.6_Song_Ngu_Pali_Viet.html">&larr; SN 20.6</a> · <a class="nav-link" href="sn20.8_Song_Ngu_Pali_Viet.html">SN 20.8 &rarr;</a></div>
+    <h1 class="doc-title">SN 20.7 — Kinh Cái Chốt</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Āṇisutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Nhân Duyên (Nidānavagga) — Tương Ưng Ví Dụ (Opammasaṁyutta) — Phẩm 1: Phẩm Ví Dụ (Opammavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 15 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn20.7:0.1"><div class="vi-line"><span class="seg-id">sn20.7:0.1</span> Tương Ưng Bộ 20.7</div><div class="pali-line">Saṁyutta Nikāya 20.7</div></div><div class="seg seg-para" id="seg-sn20.7:0.2"><div class="vi-line"><span class="seg-id">sn20.7:0.2</span> Phẩm 1: Phẩm Ví Dụ (Opammavagga)</div><div class="pali-line">1. Opammavagga</div></div><div class="seg seg-h1" id="seg-sn20.7:0.3"><div class="vi-line"><span class="seg-id">sn20.7:0.3</span> Kinh Cái Chốt</div><div class="pali-line">Āṇisutta</div></div><div class="seg seg-para" id="seg-sn20.7:1.1"><div class="vi-line"><span class="seg-id">sn20.7:1.1</span> Trú tại Xá-vệ.</div><div class="pali-line">Sāvatthiyaṁ viharati.</div></div><div class="seg seg-para" id="seg-sn20.7:1.2"><div class="vi-line"><span class="seg-id">sn20.7:1.2</span> “Thuở xưa, này các Tỷ-kheo, dân chúng Dasāraha có một chiếc trống gọi là Ānaka.</div><div class="pali-line">“Bhūtapubbaṁ, bhikkhave, dasārahānaṁ ānako nāma mudiṅgo ahosi.</div><div class="diff-note"><strong>Đối chiếu (sn20.7:1.2):</strong> Đối chiếu HT. Thích Minh Châu: dân chúng Dasàrahà có một cái trống tên là Anaka — Chuẩn hóa dấu phụ Pāli quốc tế cho danh từ riêng (Dasāraha, Ānaka) thay cho &#x27;Dasàrahà / Anaka&#x27; và không chèn thẻ HTML &lt;em&gt; của bản EN Sujato.</div></div><div class="seg seg-para" id="seg-sn20.7:1.3"><div class="vi-line"><span class="seg-id">sn20.7:1.3</span> Khi trống Ānaka bị nứt, dân chúng Dasāraha đóng vào một cái chốt khác.</div><div class="pali-line">Tassa dasārahā ānake ghaṭite aññaṁ āṇiṁ odahiṁsu.</div></div><div class="seg seg-para" id="seg-sn20.7:1.4"><div class="vi-line"><span class="seg-id">sn20.7:1.4</span> Này các Tỷ-kheo, đã đến một lúc mà phần thân trống gỗ cũ của chiếc trống Ānaka biến mất,</div><div class="pali-line">Ahu kho so, bhikkhave, samayo yaṁ ānakassa mudiṅgassa porāṇaṁ pokkharaphalakaṁ antaradhāyi.</div></div><div class="seg seg-para" id="seg-sn20.7:1.5"><div class="vi-line"><span class="seg-id">sn20.7:1.5</span> chỉ còn lại một khối gồm toàn những cái chốt mà thôi.</div><div class="pali-line">Āṇisaṅghāṭova avasissi.</div></div><div class="seg seg-para" id="seg-sn20.7:1.6"><div class="vi-line"><span class="seg-id">sn20.7:1.6</span> Cũng vậy, này các Tỷ-kheo, trong thời vị lai sẽ có những vị Tỷ-kheo, đối với những bài kinh do Như Lai thuyết, thâm sâu, nghĩa lý thâm sâu, xuất thế gian, tương ưng với tính không, khi các bài kinh ấy được tụng đọc, họ sẽ không muốn lắng nghe, sẽ không lóng tai nghe, sẽ không thiết lập tâm để liễu tri, và cũng không nghĩ rằng các pháp ấy đáng được học hỏi, đáng được thông thuộc.</div><div class="pali-line">Evameva kho, bhikkhave, bhavissanti bhikkhū anāgatamaddhānaṁ, ye te suttantā tathāgatabhāsitā gambhīrā gambhīratthā lokuttarā suññatappaṭisaṁyuttā, tesu bhaññamānesu na sussūsissanti na sotaṁ odahissanti na aññā cittaṁ upaṭṭhāpessanti na ca te dhamme uggahetabbaṁ pariyāpuṇitabbaṁ maññissanti.</div><div class="diff-note"><strong>Đối chiếu (sn20.7:1.6):</strong> Đối chiếu HT. Thích Minh Châu: liên hệ đến không, họ sẽ không nghe khi các kinh ấy được thuyết giảng; họ sẽ không lóng tai; họ sẽ không an trú chánh tri tâm, và họ sẽ không nghĩ rằng các pháp ấy cần phải học thuộc lòng, cần phải thấu đáo. — Giữ đúng thể khát vọng (desiderative) &#x27;sussūsissanti&#x27; = &#x27;muốn lắng nghe&#x27;, làm rõ &#x27;suññatappaṭisaṁyuttā&#x27; = &#x27;tương ưng với tính không&#x27;, &#x27;aññā cittaṁ upaṭṭhāpessanti&#x27; = &#x27;thiết lập tâm để liễu tri&#x27; và áp dụng đối xứng tại 2.1 và 2.4.</div></div><div class="seg seg-para" id="seg-sn20.7:2.1"><div class="vi-line"><span class="seg-id">sn20.7:2.1</span> Ngược lại, đối với những bài kinh do thi sĩ sáng tác, thuộc thể thi ca, chữ nghĩa hoa mỹ, ngôn từ bóng bẩy, thuộc ngoại đạo và do đệ tử thuyết, khi các bài kinh ấy được tụng đọc, họ sẽ muốn lắng nghe, sẽ lóng tai nghe, sẽ thiết lập tâm để liễu tri, và sẽ nghĩ rằng các pháp ấy đáng được học hỏi, đáng được thông thuộc.</div><div class="pali-line">Ye pana te suttantā kavikatā kāveyyā cittakkharā cittabyañjanā bāhirakā sāvakabhāsitā, tesu bhaññamānesu sussūsissanti, sotaṁ odahissanti, aññā cittaṁ upaṭṭhāpessanti, te ca dhamme uggahetabbaṁ pariyāpuṇitabbaṁ maññissanti.</div></div><div class="seg seg-para" id="seg-sn20.7:2.2"><div class="vi-line"><span class="seg-id">sn20.7:2.2</span> Như vậy, này các Tỷ-kheo, những bài kinh do Như Lai thuyết, thâm sâu, nghĩa lý thâm sâu, xuất thế gian, tương ưng với tính không ấy sẽ đi đến biến mất.</div><div class="pali-line">Evametesaṁ, bhikkhave, suttantānaṁ tathāgatabhāsitānaṁ gambhīrānaṁ gambhīratthānaṁ lokuttarānaṁ suññatappaṭisaṁyuttānaṁ antaradhānaṁ bhavissati.</div></div><div class="seg seg-para" id="seg-sn20.7:2.3"><div class="vi-line"><span class="seg-id">sn20.7:2.3</span> Do vậy, này các Tỷ-kheo, cần phải học tập như sau:</div><div class="pali-line">Tasmātiha, bhikkhave, evaṁ sikkhitabbaṁ:</div></div><div class="seg seg-para" id="seg-sn20.7:2.4"><div class="vi-line"><span class="seg-id">sn20.7:2.4</span> ‘Đối với những bài kinh do Như Lai thuyết, thâm sâu, nghĩa lý thâm sâu, xuất thế gian, tương ưng với tính không, khi các bài kinh ấy được tụng đọc, chúng ta sẽ muốn lắng nghe, sẽ lóng tai nghe, sẽ thiết lập tâm để liễu tri, và sẽ nghĩ rằng các pháp ấy đáng được học hỏi, đáng được thông thuộc.’</div><div class="pali-line">‘ye te suttantā tathāgatabhāsitā gambhīrā gambhīratthā lokuttarā suññatappaṭisaṁyuttā, tesu bhaññamānesu sussūsissāma, sotaṁ odahissāma, aññā cittaṁ upaṭṭhāpessāma, te ca dhamme uggahetabbaṁ pariyāpuṇitabbaṁ maññissāmā’ti.</div></div><div class="seg seg-para" id="seg-sn20.7:2.5"><div class="vi-line"><span class="seg-id">sn20.7:2.5</span> Này các Tỷ-kheo, các ông cần phải học tập như vậy.”</div><div class="pali-line">Evañhi vo, bhikkhave, sikkhitabban”ti.</div></div><div class="seg seg-para" id="seg-sn20.7:2.6"><div class="vi-line"><span class="seg-id">sn20.7:2.6</span> Thứ bảy.</div><div class="pali-line">Sattamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP2_THIEN_NHAN_DUYEN.html">Mục lục</a> · <a class="nav-link" href="sn20.6_Song_Ngu_Pali_Viet.html">&larr; SN 20.6</a> · <a class="nav-link" href="sn20.8_Song_Ngu_Pali_Viet.html">SN 20.8 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>20.7. Cái Chốt Trống</h2><p>- **Mã kinh:** `SN 20.7` (*Āṇisutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 20 — Opammasaṁyutta<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 20.7 — *Āṇisutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN20/sn20.7_Anisutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn20.7/vi/minh_chau](https://suttacentral.net/sn20.7/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` … Trú ở *Sāvatthi*.</p><p>`[Vi-n 2]` —Thuở xưa, này các Tỷ-kheo, dân chúng Dasàrahà có một cái trống tên là Anaka.</p><p>`[Vi-n 3]` Khi cái trống Anaka bắt đầu nứt ra, dân chúng Dasàrahà đóng vào một cái chốt khác. Cho đến một thời gian, này các Tỷ-kheo, cả cái thùng ván của trống Anaka biến mất và chỉ còn lại những cái chốt tụ tập lại.</p><p>`[Vi-n 4]` Cũng vậy, này các Tỷ-kheo, những Tỷ-kheo sẽ thành trong tương lai.</p><p>`[Vi-n 5]` Những bài kinh nào do Như Lai thuyết, thâm sâu, nghĩa lý thâm diệu, xuất thế gian, liên hệ đến không, họ sẽ không nghe khi các kinh ấy được thuyết giảng; họ sẽ không lóng tai; họ sẽ không an trú chánh tri tâm, và họ sẽ không nghĩ rằng các pháp ấy cần phải học thuộc lòng, cần phải thấu đáo.</p><p>`[Vi-n 6]` Còn những bài kinh nào do các thi sĩ làm, những bài thơ với những danh từ hoa mỹ, với những câu văn hoa mỹ, thuộc ngoại điển, do các đệ tử thuyết giảng, họ sẽ nghe khi các kinh ấy được thuyết giảng; họ sẽ lóng tai; họ sẽ an trú chánh tri tâm và họ sẽ nghĩ rằng, các pháp ấy cần phải học thuộc lòng, cần phải học thấu đáo. Như vậy, này các Tỷ-kheo, các kinh do Như Lai thuyết, thâm sâu, nghĩa lý thâm diệu, xuất thế gian, liên hệ đến không sẽ đi đến tiêu diệt.</p><p>`[Vi-n 7]` Do vậy, này các Tỷ-kheo, các Ông cần phải học tập như sau: “Những bài kinh nào do Như Lai thuyết giảng, thâm sâu, nghĩa lý thâm diệu, xuất thế gian, liên hệ đến không, chúng tôi sẽ nghe khi các kinh ấy được thuyết giảng; chúng tôi sẽ lóng tai; chúng tôi sẽ an trú chánh tri tâm. Và chúng tôi sẽ nghĩ rằng, các pháp ấy cần phải học thuộc lòng, cần phải học thấu đáo”.</p><p>Như vậy, này các Tỷ-kheo, các Ông cần phải học tập.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

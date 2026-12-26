@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 5.8 — Kinh Sīsupacālā (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 5.8 · Kinh Sīsupacālā</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn5.7_Song_Ngu_Pali_Viet.html">&larr; SN 5.7</a> · <a class="nav-link" href="sn5.9_Song_Ngu_Pali_Viet.html">SN 5.9 &rarr;</a></div>
+    <h1 class="doc-title">SN 5.8 — Kinh Sīsupacālā</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Sīsupacālāsutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Có Kệ (Sagāthavagga) — Tương Ưng Tỷ-kheo-ni (Bhikkhunīsaṁyutta) — Phẩm 1: Phẩm Tỷ-kheo-ni (Bhikkhunīvagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 28 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn5.8:0.1"><div class="vi-line"><span class="seg-id">sn5.8:0.1</span> Tương Ưng Bộ Kinh 5.8</div><div class="pali-line">Saṁyutta Nikāya 5.8</div></div><div class="seg seg-para" id="seg-sn5.8:0.2"><div class="vi-line"><span class="seg-id">sn5.8:0.2</span> 1. Phẩm Tỷ-kheo-ni (Bhikkhunīvagga)</div><div class="pali-line">1. Bhikkhunīvagga</div></div><div class="seg seg-h1" id="seg-sn5.8:0.3"><div class="vi-line"><span class="seg-id">sn5.8:0.3</span> Kinh Sīsupacālā (Sīsupacālāsutta)</div><div class="pali-line">Sīsupacālāsutta</div><div class="diff-note"><strong>Đối chiếu (sn5.8:0.3):</strong> Ghi chú đối chiếu: Hiệu đính chính tả số hóa HTMC ‘Sisupacàlà’ thành chuẩn MS ‘Sīsupacālā’ (ī dài, u ngắn, ā dài).</div></div><div class="seg seg-para" id="seg-sn5.8:1.1"><div class="vi-line"><span class="seg-id">sn5.8:1.1</span> Nhân duyên tại Xá-vệ.</div><div class="pali-line">Sāvatthinidānaṁ.</div></div><div class="seg seg-para" id="seg-sn5.8:1.2"><div class="vi-line"><span class="seg-id">sn5.8:1.2</span> Rồi Tỷ-kheo-ni Sīsupacālā vào buổi sáng đắp y …</div><div class="pali-line">Atha kho sīsupacālā bhikkhunī pubbaṇhasamayaṁ nivāsetvā …pe…</div></div><div class="seg seg-para" id="seg-sn5.8:1.3"><div class="vi-line"><span class="seg-id">sn5.8:1.3</span> ngồi dưới một gốc cây để an trú ban ngày.</div><div class="pali-line">aññatarasmiṁ rukkhamūle divāvihāraṁ nisīdi.</div><div class="diff-note"><strong>Đối chiếu (sn5.8:1.3):</strong> Ghi chú đối chiếu: R1-03 LOW (ACCEPTED): bỏ ‘và’ không có trong MS, đồng bộ R1-02.</div></div><div class="seg seg-para" id="seg-sn5.8:1.4"><div class="vi-line"><span class="seg-id">sn5.8:1.4</span> Rồi Ma vương Ác ma đi đến chỗ Tỷ-kheo-ni Sīsupacālā; sau khi đến, nói với Tỷ-kheo-ni Sīsupacālā rằng:</div><div class="pali-line">Atha kho māro pāpimā yena sīsupacālā bhikkhunī tenupasaṅkami; upasaṅkamitvā sīsupacālaṁ bhikkhuniṁ etadavoca:</div></div><div class="seg seg-para" id="seg-sn5.8:1.5"><div class="vi-line"><span class="seg-id">sn5.8:1.5</span> “Này Tỷ-kheo-ni, nàng tán thành giáo phái của ai?”</div><div class="pali-line">“kassa nu tvaṁ, bhikkhuni, pāsaṇḍaṁ rocesī”ti?</div><div class="diff-note"><strong>Đối chiếu (sn5.8:1.5):</strong> Ghi chú đối chiếu: Dịch ‘pāsaṇḍaṁ’ là ‘giáo phái’ (trung tính theo văn cảnh đối thoại) và ‘rocesi’ là ‘tán thành’; bỏ chữ ‘không’ thừa cuối câu khiến HTMC lệch nghĩa câu hỏi nghi vấn ‘kassa’ (của ai).</div></div><div class="seg seg-para" id="seg-sn5.8:1.6"><div class="vi-line"><span class="seg-id">sn5.8:1.6</span> “Này Hiền giả, ta không tán thành giáo phái của bất cứ ai.”</div><div class="pali-line">“Na khvāhaṁ, āvuso, kassaci pāsaṇḍaṁ rocemī”ti.</div></div><div class="seg seg-verse" id="seg-sn5.8:2.1"><div class="vi-line"><span class="seg-id">sn5.8:2.1</span> “Vì ai mà nàng cạo trọc đầu,</div><div class="pali-line">“Kaṁ nu uddissa muṇḍāsi,</div></div><div class="seg seg-verse" id="seg-sn5.8:2.2"><div class="vi-line"><span class="seg-id">sn5.8:2.2</span> trông giống như một nữ Sa-môn;</div><div class="pali-line">Samaṇī viya dissasi;</div></div><div class="seg seg-verse" id="seg-sn5.8:2.3"><div class="vi-line"><span class="seg-id">sn5.8:2.3</span> mà lại chẳng tán thành giáo phái nào,</div><div class="pali-line">Na ca rocesi pāsaṇḍaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn5.8:2.4"><div class="vi-line"><span class="seg-id">sn5.8:2.4</span> sao nàng sống như kẻ mê muội vậy?”</div><div class="pali-line">Kimiva carasi momūhā”ti.</div><div class="diff-note"><strong>Đối chiếu (sn5.8:2.4):</strong> Ghi chú đối chiếu: R1-07 LOW (MODIFIED): đổi ‘bước đi’ → ‘sống’ sát ‘carasi’ khi đang ngồi thiền; lược ‘lại’ tránh lặp với 2.3.</div></div><div class="seg seg-verse" id="seg-sn5.8:3.1"><div class="vi-line"><span class="seg-id">sn5.8:3.1</span> “Những kẻ theo các giáo phái bên ngoài giáo pháp này,</div><div class="pali-line">“Ito bahiddhā pāsaṇḍā,</div><div class="diff-note"><strong>Đối chiếu (sn5.8:3.1):</strong> Ghi chú đối chiếu: R1-01 MEDIUM (MODIFIED): làm rõ ‘ito bahiddhā’ đồng bộ dn10:1.30.5 &amp; dn21:2.7.3; bỏ ngoặc vuông ‘[…]’.</div></div><div class="seg seg-verse" id="seg-sn5.8:3.2"><div class="vi-line"><span class="seg-id">sn5.8:3.2</span> họ đặt niềm tin vào các kiến chấp;</div><div class="pali-line">diṭṭhīsu pasīdanti te;</div></div><div class="seg seg-verse" id="seg-sn5.8:3.3"><div class="vi-line"><span class="seg-id">sn5.8:3.3</span> ta không tán thành pháp của họ,</div><div class="pali-line">Na tesaṁ dhammaṁ rocemi,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn5.8:3.4"><div class="vi-line"><span class="seg-id">sn5.8:3.4</span> họ không thông hiểu Pháp.</div><div class="pali-line">te dhammassa akovidā.</div><div class="diff-note"><strong>Đối chiếu (sn5.8:3.4):</strong> Ghi chú đối chiếu: Sửa lỗi ngữ pháp trọng yếu trong HTMC: đại từ chủ cách số nhiều ‘te’ chỉ các giáo phái ngoại đạo (không phải ngôi thứ nhất ‘ta’), và ‘akovidā’ nghĩa là không thông hiểu Pháp.</div></div><div class="seg seg-verse" id="seg-sn5.8:4.1"><div class="vi-line"><span class="seg-id">sn5.8:4.1</span> Có vị sinh ra trong dòng họ Thích-ca,</div><div class="pali-line">Atthi sakyakule jāto,</div><div class="diff-note"><strong>Đối chiếu (sn5.8:4.1):</strong> Ghi chú đối chiếu: Áp dụng quy chuẩn ‘Thích-ca’ (Sakya), ‘sinh’ (thay dạng cũ của ‘sinh’), ‘Đ’ (thay ký tự lỗi ‘Đ’), và giữ ‘Đức Phật’ ở câu 4.2 đúng nơi gốc là ‘buddho’.</div></div><div class="seg seg-verse" id="seg-sn5.8:4.2"><div class="vi-line"><span class="seg-id">sn5.8:4.2</span> Đức Phật không có ai sánh bằng;</div><div class="pali-line">buddho appaṭipuggalo;</div></div><div class="seg seg-verse" id="seg-sn5.8:4.3"><div class="vi-line"><span class="seg-id">sn5.8:4.3</span> bậc chinh phục tất cả, đẩy lùi Ma vương,</div><div class="pali-line">Sabbābhibhū māranudo,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn5.8:4.4"><div class="vi-line"><span class="seg-id">sn5.8:4.4</span> ở khắp mọi nơi đều bất bại.</div><div class="pali-line">sabbatthamaparājito.</div></div><div class="seg seg-verse" id="seg-sn5.8:5.1"><div class="vi-line"><span class="seg-id">sn5.8:5.1</span> Ở khắp mọi nơi đều giải thoát, không dính mắc,</div><div class="pali-line">Sabbattha mutto asito,</div></div><div class="seg seg-verse" id="seg-sn5.8:5.2"><div class="vi-line"><span class="seg-id">sn5.8:5.2</span> Bậc Hữu nhãn nhìn thấy tất cả;</div><div class="pali-line">sabbaṁ passati cakkhumā;</div><div class="diff-note"><strong>Đối chiếu (sn5.8:5.2):</strong> Ghi chú đối chiếu: Dịch sát ‘cakkhumā’ là ‘Bậc Hữu nhãn’ (tránh lẫn với thuật ngữ khóa cứng ‘dhammacakkhu’ = Pháp nhãn như trong HTMC).</div></div><div class="seg seg-verse" id="seg-sn5.8:5.3"><div class="vi-line"><span class="seg-id">sn5.8:5.3</span> đã đạt đến sự diệt tận mọi nghiệp,</div><div class="pali-line">Sabbakammakkhayaṁ patto,</div><div class="diff-note"><strong>Đối chiếu (sn5.8:5.3):</strong> Ghi chú đối chiếu: Kế thừa chính xác cụm từ TM (hạ chữ đầu dòng cho liền mạch mệnh đề sau dấu chấm phẩy).</div></div><div class="seg seg-verse" id="seg-sn5.8:5.4"><div class="vi-line"><span class="seg-id">sn5.8:5.4</span> giải thoát khi sinh y đoạn tận;</div><div class="pali-line">vimutto upadhisaṅkhaye;</div><div class="diff-note"><strong>Đối chiếu (sn5.8:5.4):</strong> Ghi chú đối chiếu: Chuẩn hóa chính tả ‘sinh y’ (thay ‘sinh y’) và giữ đúng cấu trúc định vị cách ‘upadhisaṅkhaye’ (khi sinh y đoạn tận).</div></div><div class="seg seg-verse" id="seg-sn5.8:5.5"><div class="vi-line"><span class="seg-id">sn5.8:5.5</span> Thế Tôn ấy là bậc Đạo sư của ta,</div><div class="pali-line">So mayhaṁ bhagavā satthā,</div><div class="diff-note"><strong>Đối chiếu (sn5.8:5.5):</strong> Ghi chú đối chiếu: Tuân thủ khóa thuật ngữ ‘bhagavā’ = ‘Thế Tôn’ và sửa ký tự lỗi ‘Đ’.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn5.8:5.6"><div class="vi-line"><span class="seg-id">sn5.8:5.6</span> ta tán thành lời giáo huấn của Ngài.”</div><div class="pali-line">tassa rocemi sāsanan”ti.</div></div><div class="seg seg-para" id="seg-sn5.8:6.1"><div class="vi-line"><span class="seg-id">sn5.8:6.1</span> Rồi Ma vương Ác ma nghĩ rằng: “Tỷ-kheo-ni Sīsupacālā biết ta”, đau khổ, ưu sầu, liền biến mất ngay tại chỗ ấy.</div><div class="pali-line">Atha kho māro pāpimā “jānāti maṁ sīsupacālā bhikkhunī”ti dukkhī dummano tatthevantaradhāyīti.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn5.7_Song_Ngu_Pali_Viet.html">&larr; SN 5.7</a> · <a class="nav-link" href="sn5.9_Song_Ngu_Pali_Viet.html">SN 5.9 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>5.8. Sisupacàlà</h2><p>- **Mã kinh:** `SN 5.8` (*Sīsupacālāsutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 5 — Bhikkhunīsaṁyutta<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 5.8 — *Sīsupacālāsutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN05/sn5.8_Sisupacalasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn5.8/vi/minh_chau](https://suttacentral.net/sn5.8/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Tại *Sāvatthi*.</p><p>Tỷ-kheo-ni Sisupacàlà vào buổi sáng đắp y … rồi ngồi xuống một gốc cây để nghỉ ban ngày.</p><p>`[Vi-n 2]` Rồi Ác ma đi đến Tỷ-kheo-ni Sisupacàlà; sau khi đến, nói với Tỷ-kheo-ni Sisupacàlà:</p><p>—Này Tỷ-kheo-ni, Nàng thích thú tà giáo của ai không?</p><p>`[Vi-n 3]` —Này Hiền giả, ta không thích thú tà giáo của ai cả.</p><p>`[Vi-n 4]`</p><p>&gt; Vì ai Nàng trọc đầu,<br>&gt; Hiện tướng nữ Sa-môn?<br>&gt; Nàng không thích tà giáo,<br>&gt; Vậy nàng tu cho ai,<br>&gt; Này kẻ Ngu muội kia?<br>&gt;<br>&gt; Những kẻ tin tà kiến,<br>&gt; Thuộc ngoại đạo tà giáo.<br>&gt; Ta không thích pháp họ,<br>&gt; Ta không giỏi pháp họ!<br>&gt; Có dòng họ Thích-ca.<br>&gt; Ðản sanh Phật vô tỷ,<br>&gt; Ngài chinh phục tất cả,<br>&gt; Ngài đại phá chúng ma,<br>&gt; Tại mọi chỗ, mọi nơi,<br>&gt; Không ai chiến thắng Ngài.<br>&gt; Ngài giải thoát hoàn toàn,<br>&gt; Không bị gì triền phược.<br>&gt; Bậc Pháp nhãn thấy khắp;<br>&gt; Tất cả nghiệp đoạn diệt,<br>&gt; Giải thoát, diệt sanh y.<br>&gt; Thế Tôn, Ðạo Sư ta,<br>&gt; Ta thích giáo pháp Ngài.</p><p>`[Vi-n 6]` Rồi Ác ma biết được … liền biến mất tại chỗ ấy.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

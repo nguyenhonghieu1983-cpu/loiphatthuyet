@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 22.58 — Kinh Chánh Đẳng Giác (Sammāsambuddhasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 22.58 · Kinh Chánh Đẳng Giác (Sammāsambuddhasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP3_THIEN_UAN.html">Mục lục</a> · <a class="nav-link" href="sn22.57_Song_Ngu_Pali_Viet.html">&larr; SN 22.57</a> · <a class="nav-link" href="sn22.59_Song_Ngu_Pali_Viet.html">SN 22.59 &rarr;</a></div>
+    <h1 class="doc-title">SN 22.58 — Kinh Chánh Đẳng Giác (Sammāsambuddhasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Sammāsambuddhasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Uẩn (Khandhavagga) — Tương Ưng Uẩn (Khandhasaṁyutta) — Phẩm 6: Phẩm Tham Luyến (Upayavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 21 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn22.58:0.1"><div class="vi-line"><span class="seg-id">sn22.58:0.1</span> Tương Ưng Bộ 22.58</div><div class="pali-line">Saṁyutta Nikāya 22.58</div></div><div class="seg seg-para" id="seg-sn22.58:0.2"><div class="vi-line"><span class="seg-id">sn22.58:0.2</span> Phẩm 6: Phẩm Tham Luyến (Upayavagga)</div><div class="pali-line">6. Upayavagga</div></div><div class="seg seg-h1" id="seg-sn22.58:0.3"><div class="vi-line"><span class="seg-id">sn22.58:0.3</span> Kinh Chánh Đẳng Giác (Sammāsambuddhasutta)</div><div class="pali-line">Sammāsambuddhasutta</div></div><div class="seg seg-para" id="seg-sn22.58:1.1"><div class="vi-line"><span class="seg-id">sn22.58:1.1</span> Nhân duyên ở Xá-vệ.</div><div class="pali-line">Sāvatthinidānaṁ.</div></div><div class="seg seg-para" id="seg-sn22.58:1.2"><div class="vi-line"><span class="seg-id">sn22.58:1.2</span> “Này các Tỷ-kheo, Như Lai, bậc A-la-hán, bậc Chánh Đẳng Giác, do yếm ly, ly tham, đoạn diệt đối với sắc, giải thoát mà không chấp thủ, được gọi là bậc Chánh Đẳng Giác.</div><div class="pali-line">“Tathāgato, bhikkhave, arahaṁ sammāsambuddho rūpassa nibbidā virāgā nirodhā anupādā vimutto sammāsambuddhoti vuccati.</div></div><div class="seg seg-para" id="seg-sn22.58:1.3"><div class="vi-line"><span class="seg-id">sn22.58:1.3</span> Này các Tỷ-kheo, vị Tỷ-kheo giải thoát nhờ trí tuệ cũng do yếm ly, ly tham, đoạn diệt đối với sắc, giải thoát mà không chấp thủ, được gọi là vị giải thoát nhờ trí tuệ.</div><div class="pali-line">Bhikkhupi, bhikkhave, paññāvimutto rūpassa nibbidā virāgā nirodhā anupādā vimutto paññāvimuttoti vuccati.</div></div><div class="seg seg-para" id="seg-sn22.58:2.1"><div class="vi-line"><span class="seg-id">sn22.58:2.1</span> Này các Tỷ-kheo, Như Lai, bậc A-la-hán, bậc Chánh Đẳng Giác, do yếm ly, ly tham, đoạn diệt đối với thọ, giải thoát mà không chấp thủ, được gọi là bậc Chánh Đẳng Giác.</div><div class="pali-line">Tathāgato, bhikkhave, arahaṁ sammāsambuddho vedanāya nibbidā virāgā nirodhā anupādā vimutto sammāsambuddhoti vuccati.</div></div><div class="seg seg-para" id="seg-sn22.58:2.2"><div class="vi-line"><span class="seg-id">sn22.58:2.2</span> Này các Tỷ-kheo, vị Tỷ-kheo giải thoát nhờ trí tuệ cũng do yếm ly đối với thọ … được gọi là vị giải thoát nhờ trí tuệ.</div><div class="pali-line">Bhikkhupi, bhikkhave, paññāvimutto vedanāya nibbidā …pe… paññāvimuttoti vuccati.</div><div class="diff-note"><strong>Đối chiếu (sn22.58:2.2):</strong> Ghi chú đối chiếu: Khôi phục dịch 1–1 theo nguyên bản MS Pāli, bảo toàn dấu lược &#x27;…&#x27; tương ứng &#x27;…pe…&#x27;.</div></div><div class="seg seg-para" id="seg-sn22.58:3.1"><div class="vi-line"><span class="seg-id">sn22.58:3.1</span> Này các Tỷ-kheo, Như Lai, bậc A-la-hán, bậc Chánh Đẳng Giác, đối với tưởng …</div><div class="pali-line">Tathāgato, bhikkhave, arahaṁ sammāsambuddho saññāya …</div></div><div class="seg seg-para" id="seg-sn22.58:3.2"><div class="vi-line"><span class="seg-id">sn22.58:3.2</span> đối với các hành …</div><div class="pali-line">saṅkhārānaṁ …</div></div><div class="seg seg-para" id="seg-sn22.58:3.3"><div class="vi-line"><span class="seg-id">sn22.58:3.3</span> do yếm ly, ly tham, đoạn diệt đối với thức, giải thoát mà không chấp thủ, được gọi là bậc Chánh Đẳng Giác.</div><div class="pali-line">viññāṇassa nibbidā virāgā nirodhā anupādā vimutto sammāsambuddhoti vuccati.</div></div><div class="seg seg-para" id="seg-sn22.58:3.4"><div class="vi-line"><span class="seg-id">sn22.58:3.4</span> Này các Tỷ-kheo, vị Tỷ-kheo giải thoát nhờ trí tuệ cũng do yếm ly, ly tham, đoạn diệt đối với thức, giải thoát mà không chấp thủ, được gọi là vị giải thoát nhờ trí tuệ.</div><div class="pali-line">Bhikkhupi, bhikkhave, paññāvimutto viññāṇassa nibbidā virāgā nirodhā anupādā vimutto paññāvimuttoti vuccati.</div></div><div class="seg seg-para" id="seg-sn22.58:4.1"><div class="vi-line"><span class="seg-id">sn22.58:4.1</span> Vậy thì, này các Tỷ-kheo, có sự sai biệt gì, sự đặc thù gì, sự khác biệt gì giữa Như Lai, bậc A-la-hán, bậc Chánh Đẳng Giác với vị Tỷ-kheo giải thoát nhờ trí tuệ?”</div><div class="pali-line">Tatra kho, bhikkhave, ko viseso, ko adhippayāso, kiṁ nānākaraṇaṁ, tathāgatassa arahato sammāsambuddhassa paññāvimuttena bhikkhunā”ti?</div></div><div class="seg seg-para" id="seg-sn22.58:4.2"><div class="vi-line"><span class="seg-id">sn22.58:4.2</span> “Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn, lấy Thế Tôn làm người dẫn đường, lấy Thế Tôn làm nơi nương tựa. Lành thay, bạch Thế Tôn, mong sao ý nghĩa lời thuyết ấy được chính Thế Tôn giảng rõ. Sau khi nghe từ Thế Tôn, các Tỷ-kheo sẽ thọ trì.”</div><div class="pali-line">“Bhagavaṁmūlakā no, bhante, dhammā bhagavaṁnettikā bhagavaṁpaṭisaraṇā. Sādhu vata, bhante, bhagavantaññeva paṭibhātu etassa bhāsitassa attho. Bhagavato sutvā bhikkhū dhāressantī”ti.</div><div class="phil-note"><strong>Ngữ văn học (sn22.58:4.2):</strong> Giải trình cảnh báo mềm Gate 1 (NEGATION_REVIEW): từ ‘no’ ở đây KHÔNG phải phó từ phủ định ‘no’ (‘không’), mà là đại từ nhân xưng ngôi thứ nhất số nhiều vị trí lệ thuộc (enclitic gen./dat. pl. của ‘amha’/‘mayaṁ’, tương đương ‘amhākaṁ’ = ‘của chúng con’). T1 dịch ‘các pháp của chúng con’ là chính xác hoàn toàn.</div></div><div class="seg seg-para" id="seg-sn22.58:4.3"><div class="vi-line"><span class="seg-id">sn22.58:4.3</span> “Vậy thì, này các Tỷ-kheo, hãy lắng nghe và khéo tác ý, Ta sẽ thuyết giảng.”</div><div class="pali-line">“Tena hi, bhikkhave, suṇātha, sādhukaṁ manasi karotha, bhāsissāmī”ti.</div><div class="diff-note"><strong>Đối chiếu (sn22.58:4.3):</strong> Ghi chú đối chiếu: Kế thừa TM và chuẩn hóa theo Hiến pháp v1.1.0-LOCKED (manasikāra / manasi-karoti = tác ý).</div></div><div class="seg seg-para" id="seg-sn22.58:4.4"><div class="vi-line"><span class="seg-id">sn22.58:4.4</span> “Thưa vâng, bạch Thế Tôn,” các vị Tỷ-kheo ấy vâng đáp Thế Tôn.</div><div class="pali-line">“Evaṁ, bhante”ti kho te bhikkhū bhagavato paccassosuṁ.</div></div><div class="seg seg-para" id="seg-sn22.58:4.5"><div class="vi-line"><span class="seg-id">sn22.58:4.5</span> Thế Tôn thuyết giảng như sau:</div><div class="pali-line">Bhagavā etadavoca:</div></div><div class="seg seg-para" id="seg-sn22.58:5.1"><div class="vi-line"><span class="seg-id">sn22.58:5.1</span> “Này các Tỷ-kheo, Như Lai, bậc A-la-hán, bậc Chánh Đẳng Giác là bậc làm sinh khởi con đường chưa sinh khởi, là bậc tạo sinh con đường chưa từng phát sinh, là bậc tuyên thuyết con đường chưa từng được tuyên thuyết; Ngài là bậc biết đường, bậc thông hiểu đường, bậc thiện xảo về đường;</div><div class="pali-line">“Tathāgato, bhikkhave, arahaṁ sammāsambuddho anuppannassa maggassa uppādetā, asañjātassa maggassa sañjanetā, anakkhātassa maggassa akkhātā maggaññū, maggavidū, maggakovido;</div></div><div class="seg seg-para" id="seg-sn22.58:5.2"><div class="vi-line"><span class="seg-id">sn22.58:5.2</span> còn nay, này các Tỷ-kheo, các đệ tử sống nương theo con đường ấy, thành tựu nó sau Ngài.</div><div class="pali-line">maggānugā ca, bhikkhave, etarahi sāvakā viharanti pacchā samannāgatā.</div><div class="phil-note"><strong>Ngữ văn học (sn22.58:5.2):</strong> ‘pacchā’ (‘sau đó’) + quá khứ phân từ ‘samannāgatā’ (‘được thành tựu, có được’) đặt trong đối lập với 5.1 (‘Tathāgato ... uppādetā, sañjanetā, akkhātā’): chỉ các đệ tử hiện đang sống nương theo con đường và thành tựu con đường sau Như Lai. T2 tinh gọn thành ‘thành tựu nó sau Ngài.’ (F04 MODIFIED; đại từ ‘Ngài’ quy chiếu ‘Tathāgato’ ở 5.1).</div><div class="diff-note"><strong>Đối chiếu (sn22.58:5.2):</strong> Đối chiếu HT. Thích Minh Châu: (sống nương theo con đường ấy, thành tựu sau đó) — T2 chỉnh T1 (F04 MODIFIED): ‘thành tựu nó về sau.’ -&gt; ‘thành tựu nó sau Ngài.’ tránh nhầm thì tương lai.</div></div><div class="seg seg-para" id="seg-sn22.58:5.3"><div class="vi-line"><span class="seg-id">sn22.58:5.3</span> Này các Tỷ-kheo, đây là sự sai biệt, đây là sự đặc thù, đây là sự khác biệt giữa Như Lai, bậc A-la-hán, bậc Chánh Đẳng Giác với vị Tỷ-kheo giải thoát nhờ trí tuệ.”</div><div class="pali-line">Ayaṁ kho, bhikkhave, viseso, ayaṁ adhippayāso, idaṁ nānākaraṇaṁ tathāgatassa arahato sammāsambuddhassa paññāvimuttena bhikkhunā”ti.</div></div><div class="seg seg-para" id="seg-sn22.58:5.4"><div class="vi-line"><span class="seg-id">sn22.58:5.4</span> Thứ sáu.</div><div class="pali-line">Chaṭṭhaṁ.</div><div class="diff-note"><strong>Đối chiếu (sn22.58:5.4):</strong> Ghi chú đối chiếu: Khôi phục 1–1 dòng kết nguyên bản MS Pāli.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP3_THIEN_UAN.html">Mục lục</a> · <a class="nav-link" href="sn22.57_Song_Ngu_Pali_Viet.html">&larr; SN 22.57</a> · <a class="nav-link" href="sn22.59_Song_Ngu_Pali_Viet.html">SN 22.59 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>22.58. Chánh Ðẳng Giác</h2><p>- **Mã kinh:** `SN 22.58` (*Sammāsambuddhasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 22 — Khandhasaṁyutta<br>- **Phẩm / Chương:** I: Phẩm Tham Luyến<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 22.58 — *Sammāsambuddhasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN22/sn22.58_Sammasambuddhasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn22.58/vi/minh_chau](https://suttacentral.net/sn22.58/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1-2.]` Nhân duyên ở *Sāvatthi* …</p><p>`[Vi-n 3]` —Như Lai, này các Tỷ-kheo, là bậc A-la-hán, Chánh Ðẳng Giác, do yếm ly, ly tham, đoạn diệt sắc, được gọi là bậc Giải Thoát, không có chấp thủ, Chánh Ðẳng Giác. Còn vị Tỷ-kheo, này các Tỷ-kheo, được giải thoát nhờ trí tuệ, do yếm ly, ly tham, đoạn diệt sắc, được gọi là bậc Giải Thoát, không có chấp thủ, giải thoát nhờ trí tuệ.</p><p>`[Vi-n 4]` Như Lai, này các Tỷ-kheo, là bậc A-la-hán, Chánh Ðẳng Giác, do yếm ly, ly tham, đoạn diệt thọ, được gọi là bậc Giải Thoát, không có chấp thủ, Chánh Ðẳng Giác. Còn vị Tỷ-kheo, này các Tỷ-kheo, được giải thoát nhờ trí tuệ, do yếm ly, ly tham, đoạn diệt thọ, được gọi là bậc Giải Thoát, không có chấp thủ, giải thoát nhờ trí tuệ.</p><p>`[Vi-n 5-7.]` Như Lai, này các Tỷ-kheo, là bậc A-la-hán, Chánh Ðẳng Giác, do yếm ly, ly tham, đoạn diệt tưởng … đoạn diệt các hành … đoạn diệt thức, được gọi là bậc Giải Thoát, không có chấp thủ, Chánh Ðẳng Giác. Còn vị Tỷ-kheo, này các Tỷ-kheo, được giải thoát nhờ trí tuệ, do yếm ly, ly tham, đoạn diệt thức, được gọi là bậc Giải Thoát, không có chấp thủ, giải thoát nhờ trí tuệ.</p><p>`[Vi-n 8]` Ở đây, này các Tỷ-kheo, thế nào là sự sai biệt, thế nào là sự đặc thù, thế nào là sự sai khác giữa bậc Như Lai, A-la-hán, Chánh Ðẳng Giác, và bậc Tỷ-kheo được giải thoát nhờ trí tuệ?</p><p>`[Vi-n 9]` —Bạch Thế Tôn, đối với chúng con, các pháp lấy Thế Tôn làm căn bản, lấy Thế Tôn làm chỉ đạo, lấy Thế Tôn làm chỗ y chỉ. Lành thay, bạch Thế Tôn, nếu được Thế Tôn nói lên ý nghĩa của lời này. Sau khi nghe Thế Tôn, các Tỷ-kheo sẽ thọ trì!</p><p>—Vậy này các Tỷ-kheo, hãy nghe và khéo suy nghiệm, Ta sẽ nói:</p><p>—Thưa vâng, bạch Thế Tôn.</p><p>Các vị Tỷ-kheo ấy vâng đáp Thế Tôn.</p><p>`[Vi-n 10]` Thế Tôn nói như sau:</p><p>—Như Lai, này các Tỷ-kheo, là bậc A-la-hán, Chánh Ðẳng Giác, làm cho khởi lên con đường (trước kia) chưa khởi, là bậc đem lại con đường (trước kia) chưa được đem lại, là bậc tuyên thuyết con đường (trước kia) chưa được tuyên thuyết, bậc tri đạo, bậc ngộ đạo, bậc thuần thục về đạo. Còn nay, này các Tỷ-kheo, các vị đệ tử là những vị sống theo đạo, tiếp tục thành tựu (đạo).</p><p>`[Vi-n 11]` Này các Tỷ-kheo, đây là sự sai biệt, sự đặc thù, sự sai khác giữa Như Lai, bậc A-la-hán, Chánh Ðẳng Giác và bậc Tỷ-kheo được giải thoát nhờ trí tuệ.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

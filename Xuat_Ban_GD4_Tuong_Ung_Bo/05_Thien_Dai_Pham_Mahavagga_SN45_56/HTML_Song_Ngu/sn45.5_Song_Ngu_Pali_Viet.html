@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 45.5 — Kinh Với Mục Đích Gì (Kimatthiyasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 45.5 · Kinh Với Mục Đích Gì (Kimatthiyasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn45.4_Song_Ngu_Pali_Viet.html">&larr; SN 45.4</a> · <a class="nav-link" href="sn45.6_Song_Ngu_Pali_Viet.html">SN 45.6 &rarr;</a></div>
+    <h1 class="doc-title">SN 45.5 — Kinh Với Mục Đích Gì (Kimatthiyasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Kimatthiyasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Đại Phẩm (Mahāvagga) — Tương Ưng Đạo (Maggasaṁyutta) — Phẩm 1: Phẩm Vô Minh (Avijjāvagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 21 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn45.5:0.1"><div class="vi-line"><span class="seg-id">sn45.5:0.1</span> Tương Ưng Bộ 45.5</div><div class="pali-line">Saṁyutta Nikāya 45.5</div></div><div class="seg seg-para" id="seg-sn45.5:0.2"><div class="vi-line"><span class="seg-id">sn45.5:0.2</span> 1. Phẩm Vô Minh</div><div class="pali-line">1. Avijjāvagga</div></div><div class="seg seg-h1" id="seg-sn45.5:0.3"><div class="vi-line"><span class="seg-id">sn45.5:0.3</span> Kinh Với Mục Đích Gì (Kimatthiyasutta)</div><div class="pali-line">Kimatthiyasutta</div></div><div class="seg seg-para" id="seg-sn45.5:1.1"><div class="vi-line"><span class="seg-id">sn45.5:1.1</span> Nhân duyên tại Xá-vệ.</div><div class="pali-line">Sāvatthinidānaṁ.</div></div><div class="seg seg-para" id="seg-sn45.5:1.2"><div class="vi-line"><span class="seg-id">sn45.5:1.2</span> Rồi nhiều vị Tỷ-kheo đi đến chỗ Thế Tôn … ngồi xuống một bên. Ngồi xuống một bên rồi, các vị Tỷ-kheo ấy bạch Thế Tôn:</div><div class="pali-line">Atha kho sambahulā bhikkhū yena bhagavā tenupasaṅkamiṁsu …pe… ekamantaṁ nisīdiṁsu. Ekamantaṁ nisinnā kho te bhikkhū bhagavantaṁ etadavocuṁ:</div></div><div class="seg seg-para" id="seg-sn45.5:2.1"><div class="vi-line"><span class="seg-id">sn45.5:2.1</span> “Bạch Thế Tôn, ở đây các du sĩ ngoại đạo hỏi chúng con như sau:</div><div class="pali-line">“Idha no, bhante, aññatitthiyā paribbājakā amhe evaṁ pucchanti:</div></div><div class="seg seg-para" id="seg-sn45.5:2.2"><div class="vi-line"><span class="seg-id">sn45.5:2.2</span> ‘Này chư Hiền, sống phạm hạnh dưới Sa-môn Gotama vì mục đích gì?’</div><div class="pali-line">‘kimatthiyaṁ, āvuso, samaṇe gotame brahmacariyaṁ vussatī’ti?</div></div><div class="seg seg-para" id="seg-sn45.5:2.3"><div class="vi-line"><span class="seg-id">sn45.5:2.3</span> Khi bị hỏi như vậy, bạch Thế Tôn, chúng con trả lời cho các du sĩ ngoại đạo ấy như vầy:</div><div class="pali-line">Evaṁ puṭṭhā mayaṁ, bhante, tesaṁ aññatitthiyānaṁ paribbājakānaṁ evaṁ byākaroma:</div></div><div class="seg seg-para" id="seg-sn45.5:2.4"><div class="vi-line"><span class="seg-id">sn45.5:2.4</span> ‘Này chư Hiền, sống phạm hạnh dưới Thế Tôn là nhằm mục đích liễu tri khổ.’</div><div class="pali-line">‘dukkhassa kho, āvuso, pariññatthaṁ bhagavati brahmacariyaṁ vussatī’ti.</div><div class="diff-note"><strong>Đối chiếu (sn45.5:2.4):</strong> Ghi chú đối chiếu: MS Pāli ghi bhagavati (dưới Thế Tôn), trong khi HTMC ghi dưới Sa-môn Gotama; T1 trung thành với MS Pāli.</div></div><div class="seg seg-para" id="seg-sn45.5:2.5"><div class="vi-line"><span class="seg-id">sn45.5:2.5</span> Bạch Thế Tôn, khi bị hỏi như vậy mà trả lời như vậy, có phải chúng con đã nói đúng lời Thế Tôn dạy, không vu khống Thế Tôn bằng điều không thật, giải thích thuận theo Pháp, và không có lời chất vấn hay biện bác hợp Pháp nào rơi vào chỗ đáng bị khiển trách chăng?”</div><div class="pali-line">Kacci mayaṁ, bhante, evaṁ puṭṭhā evaṁ byākaramānā vuttavādino ceva bhagavato homa, na ca bhagavantaṁ abhūtena abbhācikkhāma, dhammassa cānudhammaṁ byākaroma, na ca koci sahadhammiko vādānuvādo gārayhaṁ ṭhānaṁ āgacchatī”ti?</div></div><div class="seg seg-para" id="seg-sn45.5:3.1"><div class="vi-line"><span class="seg-id">sn45.5:3.1</span> “Thật vậy, này các Tỷ-kheo, khi bị hỏi như vậy mà trả lời như vậy, các ông đã nói đúng lời Ta dạy, không vu khống Ta bằng điều không thật, giải thích thuận theo Pháp, và không có lời chất vấn hay biện bác hợp Pháp nào rơi vào chỗ đáng bị khiển trách.</div><div class="pali-line">“Taggha tumhe, bhikkhave, evaṁ puṭṭhā evaṁ byākaramānā vuttavādino ceva me hotha, na ca maṁ abhūtena abbhācikkhatha, dhammassa cānudhammaṁ byākarotha, na ca koci sahadhammiko vādānuvādo gārayhaṁ ṭhānaṁ āgacchati.</div></div><div class="seg seg-para" id="seg-sn45.5:3.2"><div class="vi-line"><span class="seg-id">sn45.5:3.2</span> Vì rằng sống phạm hạnh dưới Ta là nhằm mục đích liễu tri khổ.</div><div class="pali-line">Dukkhassa hi pariññatthaṁ mayi brahmacariyaṁ vussati.</div></div><div class="seg seg-para" id="seg-sn45.5:3.3"><div class="vi-line"><span class="seg-id">sn45.5:3.3</span> Nếu các du sĩ ngoại đạo hỏi các ông, này các Tỷ-kheo:</div><div class="pali-line">Sace vo, bhikkhave, aññatitthiyā paribbājakā evaṁ puccheyyuṁ:</div></div><div class="seg seg-para" id="seg-sn45.5:3.4"><div class="vi-line"><span class="seg-id">sn45.5:3.4</span> ‘Này chư Hiền, có con đường nào, có đạo lộ nào để liễu tri khổ ấy chăng?’, khi bị hỏi như vậy, này các Tỷ-kheo, các ông hãy trả lời cho các du sĩ ngoại đạo ấy như sau:</div><div class="pali-line">‘atthi panāvuso, maggo, atthi paṭipadā etassa dukkhassa pariññāyā’ti, evaṁ puṭṭhā tumhe, bhikkhave, tesaṁ aññatitthiyānaṁ paribbājakānaṁ evaṁ byākareyyātha:</div></div><div class="seg seg-para" id="seg-sn45.5:3.5"><div class="vi-line"><span class="seg-id">sn45.5:3.5</span> ‘Này chư Hiền, có con đường, có đạo lộ để liễu tri khổ ấy.’</div><div class="pali-line">‘atthi kho, āvuso, maggo, atthi paṭipadā etassa dukkhassa pariññāyā’ti.</div></div><div class="seg seg-para" id="seg-sn45.5:4.1"><div class="vi-line"><span class="seg-id">sn45.5:4.1</span> Và này các Tỷ-kheo, thế nào là con đường, thế nào là đạo lộ để liễu tri khổ ấy?</div><div class="pali-line">Katamo ca, bhikkhave, maggo, katamā paṭipadā etassa dukkhassa pariññāyāti?</div></div><div class="seg seg-para" id="seg-sn45.5:4.2"><div class="vi-line"><span class="seg-id">sn45.5:4.2</span> Chính là Thánh đạo Tám ngành này, tức là:</div><div class="pali-line">Ayameva ariyo aṭṭhaṅgiko maggo, seyyathidaṁ—</div></div><div class="seg seg-para" id="seg-sn45.5:4.3"><div class="vi-line"><span class="seg-id">sn45.5:4.3</span> chánh kiến … chánh định.</div><div class="pali-line">sammādiṭṭhi …pe… sammāsamādhi.</div></div><div class="seg seg-para" id="seg-sn45.5:4.4"><div class="vi-line"><span class="seg-id">sn45.5:4.4</span> Này các Tỷ-kheo, đây là con đường, đây là đạo lộ để liễu tri khổ ấy.</div><div class="pali-line">Ayaṁ, bhikkhave, maggo, ayaṁ paṭipadā etassa dukkhassa pariññāyāti.</div></div><div class="seg seg-para" id="seg-sn45.5:4.5"><div class="vi-line"><span class="seg-id">sn45.5:4.5</span> Khi bị hỏi như vậy, này các Tỷ-kheo, các ông hãy trả lời cho các du sĩ ngoại đạo ấy như vậy.”</div><div class="pali-line">Evaṁ puṭṭhā tumhe, bhikkhave, tesaṁ aññatitthiyānaṁ paribbājakānaṁ evaṁ byākareyyāthā”ti.</div></div><div class="seg seg-para" id="seg-sn45.5:4.6"><div class="vi-line"><span class="seg-id">sn45.5:4.6</span> Kinh thứ năm.</div><div class="pali-line">Pañcamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn45.4_Song_Ngu_Pali_Viet.html">&larr; SN 45.4</a> · <a class="nav-link" href="sn45.6_Song_Ngu_Pali_Viet.html">SN 45.6 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>45.5. Với Mục Ðích Gì?</h2><p>- **Mã kinh:** `SN 45.5` (*Kimatthiyasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 45 — Maggasaṁyutta<br>- **Phẩm / Chương:** I: Phẩm Vô Minh<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 45.5 — *Kimatthiyasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN45/sn45.5_Kimatthiyasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn45.5/vi/minh_chau](https://suttacentral.net/sn45.5/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Nhân duyên ở *Sāvatthi*.</p><p>`[Vi-n 2]` Rồi rất nhiều Tỷ-kheo đi đến Thế Tôn; sau khi đến, đảnh lễ Thế Tôn rồi ngồi xuống một bên.</p><p>`[Vi-n 3]` Ngồi một bên, các Tỷ-kheo ấy bạch Thế Tôn:</p><p>—Ở đây, bạch Thế Tôn, các du sĩ ngoại đạo đến hỏi chúng con: “Này chư Hiền, vì mục đích gì, Phạm hạnh được sống dưới Sa-môn *Gotama*?” Ðược hỏi vậy, bạch Thế Tôn, chúng con trả lời các du sĩ ngoại đạo ấy như sau: “Này chư Hiền, với mục đích liễu tri đau khổ, Phạm hạnh được sống dưới Sa-môn *Gotama*”. Ðược hỏi như vậy và trả lời như vậy, bạch Thế Tôn, có phải chúng con trả lời đúng với lời nói Thế Tôn, chúng con không xuyên tạc Thế Tôn với điều không thật, chúng con trả lời đúng pháp và thuận pháp, và những ai là vị đồng pháp, nói lời đúng pháp và thuận pháp, không có cơ hội để chỉ trích?</p><p>`[Vi-n 4]` —Này các Tỷ-kheo, các Ông được hỏi như vậy và trả lời như vậy là các Ông trả lời đúng với lời của Ta, các Ông không xuyên tạc Ta với điều không thật, các Ông trả lời đúng pháp và thuận pháp, và những ai là vị đồng pháp, nói lời đúng pháp và thuận pháp, không có cơ hội để chỉ trích. Này các Tỷ-kheo, do mục đích liễu tri đau khổ mà Phạm hạnh được sống dưới Ta. Này các Tỷ-kheo, nếu các du sĩ ngoại đạo hỏi các Ông: “Này Hiền giả, có con đường nào, có đạo lộ nào đưa đến liễu tri đau khổ này?” Ðược hỏi vậy, thời các Ông hãy trả lời cho các du sĩ ngoại đạo ấy như sau: “Này chư Hiền, có con đường, có đạo lộ đưa đến liễu tri đau khổ này”.</p><p>`[Vi-n 5]` Này các Tỷ-kheo, thế nào là con đường, thế nào là đạo lộ đưa đến liễu tri đau khổ? Ðây là con đường Thánh đạo Tám ngành, tức là chánh tri kiến, chánh tư duy, chánh ngữ, chánh nghiệp, chánh mạng, chánh tinh tấn, chánh niệm, chánh định. Này các Tỷ-kheo, đây là con đường, đây là đạo lộ đưa đến liễu tri sự đau khổ này.</p><p>`[Vi-n 6]` Ðược hỏi vậy, này các Tỷ-kheo, các Ông cần phải trả lời cho các du sĩ ngoại đạo ấy như vậy.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

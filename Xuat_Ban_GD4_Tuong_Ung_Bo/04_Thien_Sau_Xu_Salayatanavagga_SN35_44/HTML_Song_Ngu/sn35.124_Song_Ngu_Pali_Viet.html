@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 35.124 — Kinh Tỳ-xá-ly (Vesālīsutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 35.124 · Kinh Tỳ-xá-ly (Vesālīsutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn35.123_Song_Ngu_Pali_Viet.html">&larr; SN 35.123</a> · <a class="nav-link" href="sn35.125_Song_Ngu_Pali_Viet.html">SN 35.125 &rarr;</a></div>
+    <h1 class="doc-title">SN 35.124 — Kinh Tỳ-xá-ly (Vesālīsutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Vesālīsutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Sáu Xứ (Saḷāyatanavagga) — Tương Ưng Sáu Xứ (Saḷāyatanasaṁyutta) — Phẩm 13: Phẩm Gia Chủ (Gahapativagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 24 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn35.124:0.1"><div class="vi-line"><span class="seg-id">sn35.124:0.1</span> Tương Ưng Bộ 35.124</div><div class="pali-line">Saṁyutta Nikāya 35.124</div></div><div class="seg seg-para" id="seg-sn35.124:0.2"><div class="vi-line"><span class="seg-id">sn35.124:0.2</span> 13. Phẩm Gia Chủ</div><div class="pali-line">13. Gahapativagga</div><div class="diff-note"><strong>Đối chiếu (sn35.124:0.2):</strong> Đối chiếu HT. Thích Minh Châu: III: Phẩm Gia Chủ — Đồng bộ tên phẩm theo nguyên bản Bilara MS &#x27;13. Gahapativagga&#x27; thành &#x27;13. Phẩm Gia Chủ&#x27; trên cả 8 bài (sn35.124–131), đồng thời sửa ký tự lỗi &#x27;Đ&#x27; (U+00D0) thành &#x27;Đ&#x27; (U+0110) xuyên suốt lô.</div></div><div class="seg seg-h1" id="seg-sn35.124:0.3"><div class="vi-line"><span class="seg-id">sn35.124:0.3</span> Kinh Tỳ-xá-ly (Vesālīsutta)</div><div class="pali-line">Vesālīsutta</div><div class="diff-note"><strong>Đối chiếu (sn35.124:0.3):</strong> Đối chiếu HT. Thích Minh Châu: # 35.124. Vesālī / # 35.126. Nālanda / # 35.127. Bharadvāja / # 35.128. Sona / # 35.130. Haliddhaka — Chuẩn hóa tiêu đề 0.3 theo chính tả Mahāsaṅgīti và chỉ dẫn khóa (chỉ dùng ngoặc tròn ở 0.3): Kinh Tỳ-xá-ly (Vesālīsutta), Kinh Vajjī (Vajjīsutta), Kinh Nāḷanda (Nāḷandasutta), Kinh Bhāradvāja (Bhāradvājasutta), Kinh Soṇa (Soṇasutta), Kinh Ghosita (Ghositasutta), Kinh Hāliddikāni (Hāliddikānisutta), Kinh Nakulapitā (Nakulapitusutta).</div></div><div class="seg seg-para" id="seg-sn35.124:1.1"><div class="vi-line"><span class="seg-id">sn35.124:1.1</span> Một thời, Thế Tôn trú tại Tỳ-xá-ly, trong Đại Lâm, tại giảng đường Trùng Các.</div><div class="pali-line">Ekaṁ samayaṁ bhagavā vesāliyaṁ viharati mahāvane kūṭāgārasālāyaṁ.</div><div class="diff-note"><strong>Đối chiếu (sn35.124:1.1):</strong> Đối chiếu HT. Thích Minh Châu: ở tại Vesālī, rừng Đại Lâm, tại Trùng Các giảng đường — Chuẩn hóa địa danh &#x27;Vesālī&#x27; thành &#x27;Tỳ-xá-ly&#x27; theo Hiến pháp v1.1.0-LOCKED và lược &#x27;(Kūṭāgārasālā)&#x27; của TM để tuân thủ quy tắc 0 ngoặc tròn ngoài 0.3; tại 1.3–1.4 lược chú thích &#x27;(parinibbàyanti)&#x27; trong chính văn.</div></div><div class="seg seg-para" id="seg-sn35.124:1.2"><div class="vi-line"><span class="seg-id">sn35.124:1.2</span> Bấy giờ, gia chủ Ugga, người Tỳ-xá-ly, đi đến chỗ Thế Tôn; sau khi đến, ngồi xuống một bên. Ngồi xuống một bên, gia chủ Ugga, người Tỳ-xá-ly, bạch Thế Tôn:</div><div class="pali-line">Atha kho uggo gahapati vesāliko yena bhagavā tenupasaṅkami; upasaṅkamitvā ekamantaṁ nisīdi. Ekamantaṁ nisinno kho uggo gahapati vesāliko bhagavantaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-sn35.124:1.3"><div class="vi-line"><span class="seg-id">sn35.124:1.3</span> “Bạch Thế Tôn, do nhân gì, do duyên gì mà ở đây một số chúng sinh ngay trong hiện tại không hoàn toàn tịch tịnh?</div><div class="pali-line">“ko nu kho, bhante, hetu, ko paccayo yena m’idhekacce sattā diṭṭheva dhamme no parinibbāyanti?</div></div><div class="seg seg-para" id="seg-sn35.124:1.4"><div class="vi-line"><span class="seg-id">sn35.124:1.4</span> Bạch Thế Tôn, còn do nhân gì, do duyên gì mà ở đây một số chúng sinh ngay trong hiện tại được hoàn toàn tịch tịnh?”</div><div class="pali-line">Ko pana, bhante, hetu, ko paccayo yena m’idhekacce sattā diṭṭheva dhamme parinibbāyantī”ti?</div></div><div class="seg seg-para" id="seg-sn35.124:2.1"><div class="vi-line"><span class="seg-id">sn35.124:2.1</span> “Này gia chủ, có các sắc do mắt nhận biết, khả ái, khả lạc, khả ý, dễ mến, liên hệ đến dục, gây tham nhiễm.</div><div class="pali-line">“Santi kho, gahapati, cakkhuviññeyyā rūpā iṭṭhā kantā manāpā piyarūpā kāmūpasaṁhitā rajanīyā.</div><div class="diff-note"><strong>Đối chiếu (sn35.124:2.1):</strong> Đối chiếu HT. Thích Minh Châu: khả lạc, khả hỷ, khả ý, khả ái, liên hệ đến dục, hấp dẫn … (giống như kinh 118) — Khôi phục đầy đủ các phân đoạn bị HTMC lược gọn tại sn35.124 (2.1–2.7, 3.1–3.7) và sn35.131 (1.5–1.13, 2.1–2.9), chuẩn hóa thứ tự &#x27;iṭṭhā kantā manāpā piyarūpā kāmūpasaṁhitā rajanīyā&#x27; thành &#x27;khả ái, khả lạc, khả ý, dễ mến, liên hệ đến dục, gây tham nhiễm&#x27;, khôi phục cầu nối &#x27;jivhāviññeyyā rasā&#x27; và các dòng kết &#x27;Bài thứ nhất.&#x27;..&#x27;Bài thứ tám.&#x27;.</div></div><div class="seg seg-para" id="seg-sn35.124:2.2"><div class="vi-line"><span class="seg-id">sn35.124:2.2</span> Nếu một Tỷ-kheo hoan hỷ đón nhận, tán dương và bám giữ chấp trước vào chúng, thì do vị ấy hoan hỷ đón nhận, tán dương và bám giữ chấp trước vào chúng, thức của vị ấy nương tựa vào đó, lấy đó làm chấp thủ.</div><div class="pali-line">Tañce bhikkhu abhinandati abhivadati ajjhosāya tiṭṭhati. Tassa taṁ abhinandato abhivadato ajjhosāya tiṭṭhato tannissitaṁ viññāṇaṁ hoti tadupādānaṁ.</div><div class="diff-note"><strong>Đối chiếu (sn35.124:2.2):</strong> Đối chiếu HT. Thích Minh Châu: (lược bỏ) — Dịch khớp TM cho &#x27;abhinandati abhivadati ajjhosāya tiṭṭhati&#x27; (&#x27;hoan hỷ đón nhận, tán dương và bám giữ chấp trước vào chúng&#x27;) và giữ nguyên thuật ngữ khóa &#x27;thức&#x27; (&#x27;viññāṇaṁ&#x27;) và &#x27;chấp thủ&#x27; (&#x27;upādānaṁ&#x27;). Dị bản ngoặc đơn MS ở sn35.124 (sq=-4), 125 (-3), 126 (-3), 128 (-3), 131 (-4) phát sinh từ dấu lược âm U+2019 trong &#x27;m’idhekacce&#x27;; bản Việt cân bằng diff=0/0 cả 8 bài. Ghi nhận dấu chấm lạ giữa câu trong MS ở sn35.124:3.6 và dị bản &#x27;nābhinandato nābhivadato&#x27; ở sn35.131:2.8.</div></div><div class="seg seg-para" id="seg-sn35.124:2.3"><div class="vi-line"><span class="seg-id">sn35.124:2.3</span> Này gia chủ, Tỷ-kheo có chấp thủ thì không hoàn toàn tịch tịnh …v.v…</div><div class="pali-line">Saupādāno, gahapati, bhikkhu no parinibbāyati …pe…</div></div><div class="seg seg-para" id="seg-sn35.124:2.4"><div class="vi-line"><span class="seg-id">sn35.124:2.4</span> này gia chủ, có các vị do lưỡi nhận biết …v.v…</div><div class="pali-line">santi kho, gahapati, jivhāviññeyyā rasā …pe…</div></div><div class="seg seg-para" id="seg-sn35.124:2.5"><div class="vi-line"><span class="seg-id">sn35.124:2.5</span> này gia chủ, có các pháp do ý nhận biết, khả ái, khả lạc, khả ý, dễ mến, liên hệ đến dục, gây tham nhiễm.</div><div class="pali-line">santi kho, gahapati, manoviññeyyā dhammā iṭṭhā kantā manāpā piyarūpā kāmūpasaṁhitā rajanīyā.</div></div><div class="seg seg-para" id="seg-sn35.124:2.6"><div class="vi-line"><span class="seg-id">sn35.124:2.6</span> Nếu một Tỷ-kheo hoan hỷ đón nhận, tán dương và bám giữ chấp trước vào chúng, thì do vị ấy hoan hỷ đón nhận, tán dương và bám giữ chấp trước vào chúng, thức của vị ấy nương tựa vào đó, lấy đó làm chấp thủ.</div><div class="pali-line">Tañce bhikkhu abhinandati abhivadati ajjhosāya tiṭṭhati. Tassa taṁ abhinandato abhivadato ajjhosāya tiṭṭhato tannissitaṁ viññāṇaṁ hoti tadupādānaṁ.</div></div><div class="seg seg-para" id="seg-sn35.124:2.7"><div class="vi-line"><span class="seg-id">sn35.124:2.7</span> Này gia chủ, Tỷ-kheo có chấp thủ thì không hoàn toàn tịch tịnh.</div><div class="pali-line">Saupādāno, gahapati, bhikkhu no parinibbāyati.</div></div><div class="seg seg-para" id="seg-sn35.124:2.8"><div class="vi-line"><span class="seg-id">sn35.124:2.8</span> Này gia chủ, đây là nhân, đây là duyên mà ở đây một số chúng sinh ngay trong hiện tại không hoàn toàn tịch tịnh.</div><div class="pali-line">Ayaṁ kho, gahapati, hetu, ayaṁ paccayo yena m’idhekacce sattā diṭṭheva dhamme no parinibbāyanti.</div></div><div class="seg seg-para" id="seg-sn35.124:3.1"><div class="vi-line"><span class="seg-id">sn35.124:3.1</span> Nhưng này gia chủ, có các sắc do mắt nhận biết, khả ái, khả lạc, khả ý, dễ mến, liên hệ đến dục, gây tham nhiễm.</div><div class="pali-line">Santi ca kho, gahapati, cakkhuviññeyyā rūpā, iṭṭhā kantā manāpā piyarūpā kāmūpasaṁhitā rajanīyā.</div></div><div class="seg seg-para" id="seg-sn35.124:3.2"><div class="vi-line"><span class="seg-id">sn35.124:3.2</span> Nếu một Tỷ-kheo không hoan hỷ đón nhận, không tán dương và không bám giữ chấp trước vào chúng, thì do vị ấy không hoan hỷ đón nhận, không tán dương và không bám giữ chấp trước vào chúng, thức của vị ấy không nương tựa vào đó, không lấy đó làm chấp thủ.</div><div class="pali-line">Tañce bhikkhu nābhinandati nābhivadati nājjhosāya tiṭṭhati. Tassa taṁ anabhinandato anabhivadato anajjhosāya tiṭṭhato na tannissitaṁ viññāṇaṁ hoti, na tadupādānaṁ.</div></div><div class="seg seg-para" id="seg-sn35.124:3.3"><div class="vi-line"><span class="seg-id">sn35.124:3.3</span> Này gia chủ, Tỷ-kheo không có chấp thủ thì được hoàn toàn tịch tịnh …v.v…</div><div class="pali-line">Anupādāno, gahapati, bhikkhu parinibbāyati …pe…</div></div><div class="seg seg-para" id="seg-sn35.124:3.4"><div class="vi-line"><span class="seg-id">sn35.124:3.4</span> này gia chủ, có các vị do lưỡi nhận biết …v.v…</div><div class="pali-line">santi kho, gahapati, jivhāviññeyyā rasā …pe…</div></div><div class="seg seg-para" id="seg-sn35.124:3.5"><div class="vi-line"><span class="seg-id">sn35.124:3.5</span> này gia chủ, có các pháp do ý nhận biết, khả ái, khả lạc, khả ý, dễ mến, liên hệ đến dục, gây tham nhiễm.</div><div class="pali-line">santi kho, gahapati, manoviññeyyā dhammā iṭṭhā kantā manāpā piyarūpā kāmūpasaṁhitā rajanīyā.</div></div><div class="seg seg-para" id="seg-sn35.124:3.6"><div class="vi-line"><span class="seg-id">sn35.124:3.6</span> Nếu một Tỷ-kheo không hoan hỷ đón nhận, không tán dương và không bám giữ chấp trước vào chúng, thì do vị ấy không hoan hỷ đón nhận, không tán dương và không bám giữ chấp trước vào chúng, thức của vị ấy không nương tựa vào đó, không lấy đó làm chấp thủ.</div><div class="pali-line">Tañce bhikkhu nābhinandati nābhivadati nājjhosāya tiṭṭhati, tassa taṁ anabhinandato anabhivadato anajjhosāya tiṭṭhato. Na tannissitaṁ viññāṇaṁ hoti, na tadupādānaṁ.</div></div><div class="seg seg-para" id="seg-sn35.124:3.7"><div class="vi-line"><span class="seg-id">sn35.124:3.7</span> Này gia chủ, Tỷ-kheo không có chấp thủ thì được hoàn toàn tịch tịnh.</div><div class="pali-line">Anupādāno, gahapati, bhikkhu parinibbāyati.</div></div><div class="seg seg-para" id="seg-sn35.124:3.8"><div class="vi-line"><span class="seg-id">sn35.124:3.8</span> Này gia chủ, đây là nhân, đây là duyên mà ở đây một số chúng sinh ngay trong hiện tại được hoàn toàn tịch tịnh.”</div><div class="pali-line">Ayaṁ kho, gahapati, hetu ayaṁ paccayo yena m’idhekacce sattā diṭṭheva dhamme parinibbāyantī”ti.</div></div><div class="seg seg-para" id="seg-sn35.124:3.9"><div class="vi-line"><span class="seg-id">sn35.124:3.9</span> Bài thứ nhất.</div><div class="pali-line">Paṭhamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn35.123_Song_Ngu_Pali_Viet.html">&larr; SN 35.123</a> · <a class="nav-link" href="sn35.125_Song_Ngu_Pali_Viet.html">SN 35.125 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>35.124. Vesālī</h2><p>- **Mã kinh:** `SN 35.124` (*Vesālīsutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 35 — Saḷāyatanasaṁyutta<br>- **Phẩm / Chương:** III: Phẩm Gia Chủ<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 35.124 — *Vesālīsutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN35/sn35.124_Vesalisutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn35.124/vi/minh_chau](https://suttacentral.net/sn35.124/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Một thời Thế Tôn ở tại *Vesālī*, rừng Ðại Lâm, tại Trùng Các giảng đường.</p><p>`[Vi-n 2]` Rồi gia chủ Ugga, người *Vesālī*, đi đến Thế Tôn …</p><p>`[Vi-n 3]` Ngồi xuống một bên, gia chủ Ugga, người *Vesālī*, bạch Thế Tôn:</p><p>—Bạch Thế Tôn, do nhân gì, do duyên gì, ở đây, một số loài hữu tình ngay trong hiện tại không được hoàn toàn tịch tịnh (parinibbàyanti). Bạch Thế Tôn, do nhân gì, do duyên gì, ở đây, một số loài hữu tình ngay trong hiện tại được hoàn toàn tịch tịnh?</p><p>`[Vi-n 4-9.]` —Này Gia chủ, có những sắc do mắt nhận thức khả lạc, khả hỷ, khả ý, khả ái, liên hệ đến dục, hấp dẫn … (giống như kinh 118) … Này Gia chủ, Tỷ-kheo có chấp thủ, không được hoàn toàn tịch tịnh …</p><p>`[Vi-n 10]` Này Gia chủ, đây là nhân, đây là duyên, do vậy, ở đây, một số các loài hữu tình ngay trong hiện tại không được hoàn toàn tịch tịnh.</p><p>`[Vi-n 11-16.]` Này Gia chủ, có những sắc do mắt nhận thức khả lạc, khả hỷ, khả ý, khả ái, liên hệ đến dục, hấp dẫn … (giống như kinh 118) … Này Gia chủ, Tỷ-kheo không có chấp thủ, được hoàn toàn tịch tịnh …</p><p>`[Vi-n 17]` Này Gia chủ, đây là nhân, đây là duyên, do vậy, ở đây, một số loài hữu tình ngay trong hiện tại được hoàn toàn tịch tịnh.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

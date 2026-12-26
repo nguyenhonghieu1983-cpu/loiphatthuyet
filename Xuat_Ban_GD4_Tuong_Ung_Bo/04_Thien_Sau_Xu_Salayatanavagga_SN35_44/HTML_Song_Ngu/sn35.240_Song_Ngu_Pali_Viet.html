@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 35.240 — Kinh Ví Dụ Con Rùa (Kummopamasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 35.240 · Kinh Ví Dụ Con Rùa (Kummopamasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn35.239_Song_Ngu_Pali_Viet.html">&larr; SN 35.239</a> · <a class="nav-link" href="sn35.241_Song_Ngu_Pali_Viet.html">SN 35.241 &rarr;</a></div>
+    <h1 class="doc-title">SN 35.240 — Kinh Ví Dụ Con Rùa (Kummopamasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Kummopamasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Sáu Xứ (Saḷāyatanavagga) — Tương Ưng Sáu Xứ (Saḷāyatanasaṁyutta) — Phẩm 19: Phẩm Rắn Độc (Āsīvisavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 31 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn35.240:0.1"><div class="vi-line"><span class="seg-id">sn35.240:0.1</span> Tương Ưng Bộ 35.240</div><div class="pali-line">Saṁyutta Nikāya 35.240</div></div><div class="seg seg-para" id="seg-sn35.240:0.2"><div class="vi-line"><span class="seg-id">sn35.240:0.2</span> 19. Phẩm Rắn Độc</div><div class="pali-line">19. Āsīvisavagga</div></div><div class="seg seg-h1" id="seg-sn35.240:0.3"><div class="vi-line"><span class="seg-id">sn35.240:0.3</span> Kinh Ví Dụ Con Rùa (Kummopamasutta)</div><div class="pali-line">Kummopamasutta</div></div><div class="seg seg-para" id="seg-sn35.240:1.1"><div class="vi-line"><span class="seg-id">sn35.240:1.1</span> “Thuở xưa, này các Tỷ-kheo, vào buổi chiều, một con rùa đi kiếm ăn dọc theo bờ sông.</div><div class="pali-line">“Bhūtapubbaṁ, bhikkhave, kummo kacchapo sāyanhasamayaṁ anunadītīre gocarapasuto ahosi.</div></div><div class="seg seg-para" id="seg-sn35.240:1.2"><div class="vi-line"><span class="seg-id">sn35.240:1.2</span> Này các Tỷ-kheo, cũng vào buổi chiều, một con chó rừng đi kiếm ăn dọc theo bờ sông.</div><div class="pali-line">Siṅgālopi kho, bhikkhave, sāyanhasamayaṁ anunadītīre gocarapasuto ahosi.</div></div><div class="seg seg-para" id="seg-sn35.240:1.3"><div class="vi-line"><span class="seg-id">sn35.240:1.3</span> Này các Tỷ-kheo, con rùa trông thấy con chó rừng đang đi kiếm ăn từ đằng xa.</div><div class="pali-line">Addasā kho, bhikkhave, kummo kacchapo siṅgālaṁ dūratova gocarapasutaṁ.</div></div><div class="seg seg-para" id="seg-sn35.240:1.4"><div class="vi-line"><span class="seg-id">sn35.240:1.4</span> Thấy vậy, nó thu rút các chi phần với cổ là thứ năm vào trong mai của mình, rồi nằm yên lặng, không bận tâm, bất động.</div><div class="pali-line">Disvāna soṇḍipañcamāni aṅgāni sake kapāle samodahitvā appossukko tuṇhībhūto saṅkasāyati.</div></div><div class="seg seg-para" id="seg-sn35.240:1.5"><div class="vi-line"><span class="seg-id">sn35.240:1.5</span> Này các Tỷ-kheo, con chó rừng cũng trông thấy con rùa đang đi kiếm ăn từ đằng xa.</div><div class="pali-line">Siṅgālopi kho, bhikkhave, addasa kummaṁ kacchapaṁ dūratova gocarapasutaṁ.</div></div><div class="seg seg-para" id="seg-sn35.240:1.6"><div class="vi-line"><span class="seg-id">sn35.240:1.6</span> Thấy vậy, nó tiến đến gần con rùa rồi đứng chờ sẵn:</div><div class="pali-line">Disvāna yena kummo kacchapo tenupasaṅkami; upasaṅkamitvā kummaṁ kacchapaṁ paccupaṭṭhito ahosi:</div></div><div class="seg seg-para" id="seg-sn35.240:1.7"><div class="vi-line"><span class="seg-id">sn35.240:1.7</span> ‘Khi nào con rùa này thò ra một chi nào trong các chi phần với cổ là thứ năm ấy, ta sẽ chộp lấy ngay tại đó, xé toạc ra mà ăn.’</div><div class="pali-line">‘yadāyaṁ kummo kacchapo soṇḍipañcamānaṁ aṅgānaṁ aññataraṁ vā aññataraṁ vā aṅgaṁ abhininnāmessati, tattheva naṁ gahetvā uddālitvā khādissāmī’ti.</div></div><div class="seg seg-para" id="seg-sn35.240:1.8"><div class="vi-line"><span class="seg-id">sn35.240:1.8</span> Nhưng này các Tỷ-kheo, khi con rùa không thò ra một chi nào trong các chi phần với cổ là thứ năm ấy, thì con chó rừng chán nản bỏ đi khỏi con rùa, không tìm được sơ hở.</div><div class="pali-line">Yadā kho, bhikkhave, kummo kacchapo soṇḍipañcamānaṁ aṅgānaṁ aññataraṁ vā aññataraṁ vā aṅgaṁ na abhininnāmi, atha siṅgālo kummamhā nibbijja pakkāmi, otāraṁ alabhamāno.</div></div><div class="seg seg-para" id="seg-sn35.240:2.1"><div class="vi-line"><span class="seg-id">sn35.240:2.1</span> Cũng vậy, này các Tỷ-kheo, Ác ma cũng thường xuyên không gián đoạn rình chực các ông:</div><div class="pali-line">Evameva kho, bhikkhave, tumhepi māro pāpimā satataṁ samitaṁ paccupaṭṭhito:</div></div><div class="seg seg-para" id="seg-sn35.240:2.2"><div class="vi-line"><span class="seg-id">sn35.240:2.2</span> ‘May ra ta có thể tìm được sơ hở của những người này nơi mắt …</div><div class="pali-line">‘appeva nāmāhaṁ imesaṁ cakkhuto vā otāraṁ labheyyaṁ …pe…</div></div><div class="seg seg-para" id="seg-sn35.240:2.3"><div class="vi-line"><span class="seg-id">sn35.240:2.3</span> tìm được sơ hở nơi lưỡi …</div><div class="pali-line">jivhāto vā otāraṁ labheyyaṁ …pe…</div></div><div class="seg seg-para" id="seg-sn35.240:2.4"><div class="vi-line"><span class="seg-id">sn35.240:2.4</span> tìm được sơ hở nơi ý.’</div><div class="pali-line">manato vā otāraṁ labheyyan’ti.</div></div><div class="seg seg-para" id="seg-sn35.240:2.5"><div class="vi-line"><span class="seg-id">sn35.240:2.5</span> Vì vậy, này các Tỷ-kheo, các ông hãy sống hộ trì các cửa căn.</div><div class="pali-line">Tasmātiha, bhikkhave, indriyesu guttadvārā viharatha.</div></div><div class="seg seg-para" id="seg-sn35.240:2.6"><div class="vi-line"><span class="seg-id">sn35.240:2.6</span> Khi mắt thấy sắc, đừng nắm giữ tướng chung, đừng nắm giữ tướng riêng.</div><div class="pali-line">Cakkhunā rūpaṁ disvā mā nimittaggāhino ahuvattha, mā anubyañjanaggāhino.</div></div><div class="seg seg-para" id="seg-sn35.240:2.7"><div class="vi-line"><span class="seg-id">sn35.240:2.7</span> Nếu sống không thu thúc nhãn căn thì do nguyên nhân nào mà tham và ưu, các ác bất thiện pháp có thể tràn ngập, các ông hãy thực hành thu thúc nguyên nhân ấy, hãy hộ trì nhãn căn, hãy đạt đến sự thu thúc nơi nhãn căn.</div><div class="pali-line">Yatvādhikaraṇamenaṁ cakkhundriyaṁ asaṁvutaṁ viharantaṁ abhijjhādomanassā pāpakā akusalā dhammā anvāssaveyyuṁ, tassa saṁvarāya paṭipajjatha, rakkhatha cakkhundriyaṁ, cakkhundriye saṁvaraṁ āpajjatha.</div></div><div class="seg seg-para" id="seg-sn35.240:2.8"><div class="vi-line"><span class="seg-id">sn35.240:2.8</span> Khi tai nghe tiếng …</div><div class="pali-line">Sotena saddaṁ sutvā …</div></div><div class="seg seg-para" id="seg-sn35.240:2.9"><div class="vi-line"><span class="seg-id">sn35.240:2.9</span> khi mũi ngửi hương …</div><div class="pali-line">ghānena gandhaṁ ghāyitvā …</div></div><div class="seg seg-para" id="seg-sn35.240:2.10"><div class="vi-line"><span class="seg-id">sn35.240:2.10</span> khi lưỡi nếm vị …</div><div class="pali-line">jivhāya rasaṁ sāyitvā …</div></div><div class="seg seg-para" id="seg-sn35.240:2.11"><div class="vi-line"><span class="seg-id">sn35.240:2.11</span> khi thân xúc chạm xúc trần …</div><div class="pali-line">kāyena phoṭṭhabbaṁ phusitvā …</div></div><div class="seg seg-para" id="seg-sn35.240:2.12"><div class="vi-line"><span class="seg-id">sn35.240:2.12</span> khi ý nhận thức pháp, đừng nắm giữ tướng chung, đừng nắm giữ tướng riêng.</div><div class="pali-line">manasā dhammaṁ viññāya mā nimittaggāhino ahuvattha, mā anubyañjanaggāhino.</div></div><div class="seg seg-para" id="seg-sn35.240:2.13"><div class="vi-line"><span class="seg-id">sn35.240:2.13</span> Nếu sống không thu thúc ý căn thì do nguyên nhân nào mà tham và ưu, các ác bất thiện pháp có thể tràn ngập, các ông hãy thực hành thu thúc nguyên nhân ấy, hãy hộ trì ý căn, hãy đạt đến sự thu thúc nơi ý căn.</div><div class="pali-line">Yatvādhikaraṇamenaṁ manindriyaṁ asaṁvutaṁ viharantaṁ abhijjhādomanassā pāpakā akusalā dhammā anvāssaveyyuṁ, tassa saṁvarāya paṭipajjatha, rakkhatha manindriyaṁ, manindriye saṁvaraṁ āpajjatha.</div></div><div class="seg seg-para" id="seg-sn35.240:2.14"><div class="vi-line"><span class="seg-id">sn35.240:2.14</span> Khi nào, này các Tỷ-kheo, các ông sống hộ trì các cửa căn, thì Ác ma cũng sẽ chán nản bỏ đi khỏi các ông vì không tìm được sơ hở—</div><div class="pali-line">Yato tumhe, bhikkhave, indriyesu guttadvārā viharissatha, atha tumhehipi māro pāpimā nibbijja pakkamissati, otāraṁ alabhamāno—</div></div><div class="seg seg-para" id="seg-sn35.240:2.15"><div class="vi-line"><span class="seg-id">sn35.240:2.15</span> như con chó rừng bỏ đi khỏi con rùa vậy.</div><div class="pali-line">kummamhāva siṅgāloti.</div></div><div class="seg seg-verse" id="seg-sn35.240:3.1"><div class="vi-line"><span class="seg-id">sn35.240:3.1</span> Như con rùa thu các chi vào mai của mình,</div><div class="pali-line">Kummova aṅgāni sake kapāle,</div></div><div class="seg seg-verse" id="seg-sn35.240:3.2"><div class="vi-line"><span class="seg-id">sn35.240:3.2</span> Vị Tỷ-kheo thu nhiếp các ý nghĩ trong tâm;</div><div class="pali-line">Samodahaṁ bhikkhu manovitakke;</div></div><div class="seg seg-verse" id="seg-sn35.240:3.3"><div class="vi-line"><span class="seg-id">sn35.240:3.3</span> Không nương tựa, chẳng làm hại ai khác,</div><div class="pali-line">Anissito aññamaheṭhayāno,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn35.240:3.4"><div class="vi-line"><span class="seg-id">sn35.240:3.4</span> Hoàn toàn tịch tịnh, chẳng chê trách một ai.”</div><div class="pali-line">Parinibbuto nūpavadeyya kañcī”ti.</div></div><div class="seg seg-para" id="seg-sn35.240:3.5"><div class="vi-line"><span class="seg-id">sn35.240:3.5</span> Kinh thứ ba.</div><div class="pali-line">Tatiyaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn35.239_Song_Ngu_Pali_Viet.html">&larr; SN 35.239</a> · <a class="nav-link" href="sn35.241_Song_Ngu_Pali_Viet.html">SN 35.241 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>35.240. Con Rùa</h2><p>- **Mã kinh:** `SN 35.240` (*Kummopamasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 35 — Saḷāyatanasaṁyutta<br>- **Phẩm / Chương:** IV: Phẩm Rắn Ðộc<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 35.240 — *Kummopamasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN35/sn35.240_Kummopamasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn35.240/vi/minh_chau](https://suttacentral.net/sn35.240/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1-2.]` …</p><p>`[Vi-n 3]` —Thuở xưa, này các Tỷ-kheo, có một con rùa, vào buổi chiều, đang đi kiếm mồi dọc theo bờ sông. Một con giả can, này các Tỷ-kheo, vào buổi chiều, cũng đi tìm mồi dọc theo bờ sông.</p><p>`[Vi-n 4]` Này các Tỷ-kheo, con rùa từ đàng xa trông thấy con giả can đang đi tìm mồi, thấy vậy liền rụt bốn chân và thứ năm là cổ vào trong mai rùa của mình và nằm bất động, im lặng.</p><p>`[Vi-n 5]` Này các Tỷ-kheo, con giả can từ đàng xa trông thấy con rùa, đi đến con rùa sau khi đến, đứng một bên và nghĩ rằng: “Khi nào con rùa này thò ra thân phần nào và cổ là thứ năm, ngay tại chỗ ấy, ta sẽ nắm lấy, bẻ gãy và ăn”.</p><p>`[Vi-n 6]` Nhưng, này các Tỷ-kheo, vì rằng con rùa không thò ra một thân phần nào và cổ là thứ năm, nên con giả can nhàm chán con rùa và bỏ đi, không nắm được cơ hội.</p><p>`[Vi-n 7]` Cũng vậy, này các Tỷ-kheo, Ác ma thường xuyên không gián đoạn, đứng trong tư thế rình mò các Ông với ý nghĩ: “Rất có thể ta nắm được cơ hội để bắt gặp từ con mắt … từ cái lưỡi … hay từ ý”.</p><p>`[Vi-n 8]` Do vậy, này các Tỷ-kheo, hãy sống hộ trì các căn. Khi mắt thấy sắc, không nắm giữ tướng chung, không nắm giữ tướng riêng. Những nguyên nhân gì khiến nhãn căn không được chế ngự, khiến tham ái, ưu bi, các ác bất thiện pháp khởi lên, hãy tự chế ngự những nguyên nhân ấy, hộ trì nhãn căn, thực hành hộ trì nhãn căn. Khi tai nghe tiếng … mũi ngửi mùi … lưỡi nếm vị … thân cảm xúc … ý nhận thức các pháp, không nắm giữ tướng chung, không nắm giữ tướng riêng. Những nguyên nhân gì khiến ý căn không được chế ngự, khiến tham ái, ưu bi, các ác bất thiện pháp khởi lên, hãy tự chế ngự những nguyên nhân ấy, hộ trì ý căn, thực hành hộ trì ý căn. Này các Tỷ-kheo, khi nào các Ông sống hộ trì các căn, thời Ác ma nhàm chán các Ông và sẽ bỏ đi, không nắm giữ được cơ hội, như con giả can đối với con rùa.</p><p>&gt; Như rùa dấu thân phần,<br>&gt; Trong mai rùa của nó.<br>&gt; Cũng vậy, vị Tỷ-kheo,<br>&gt; Thâu nhóm mọi tâm tư,<br>&gt; Không nương tựa một ai,<br>&gt; Không hại một người nào,<br>&gt; Hoàn toàn đạt tịch tịnh,<br>&gt; Không nói xấu một ai.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

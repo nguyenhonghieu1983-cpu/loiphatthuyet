@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 9.13 — Kinh Các Căn Phóng Túng (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 9.13 · Kinh Các Căn Phóng Túng</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn9.12_Song_Ngu_Pali_Viet.html">&larr; SN 9.12</a> · <a class="nav-link" href="sn9.14_Song_Ngu_Pali_Viet.html">SN 9.14 &rarr;</a></div>
+    <h1 class="doc-title">SN 9.13 — Kinh Các Căn Phóng Túng</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Pākatindriyasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Có Kệ (Sagāthavagga) — Tương Ưng Rừng (Vanasaṁyutta) — Phẩm 1: Phẩm Rừng (Vanavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 24 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn9.13:0.1"><div class="vi-line"><span class="seg-id">sn9.13:0.1</span> Tương Ưng Bộ Kinh 9.13</div><div class="pali-line">Saṁyutta Nikāya 9.13</div></div><div class="seg seg-para" id="seg-sn9.13:0.2"><div class="vi-line"><span class="seg-id">sn9.13:0.2</span> 1. Phẩm Rừng (Vanavagga)</div><div class="pali-line">1. Vanavagga</div></div><div class="seg seg-h1" id="seg-sn9.13:0.3"><div class="vi-line"><span class="seg-id">sn9.13:0.3</span> Kinh Các Căn Phóng Túng (Pākatindriyasutta)</div><div class="pali-line">Pākatindriyasutta</div></div><div class="seg seg-para" id="seg-sn9.13:1.1"><div class="vi-line"><span class="seg-id">sn9.13:1.1</span> Một thời, nhiều vị Tỷ-kheo trú tại xứ Kiều-tát-la, trong một khu rừng rậm nọ, sống cống cao, ngạo mạn, khinh suất, lắm miệng, nói năng bừa bãi, thất niệm, không tỉnh giác, không định tĩnh, tâm tán loạn, các căn phóng túng.</div><div class="pali-line">Ekaṁ samayaṁ sambahulā bhikkhū kosalesu viharanti aññatarasmiṁ vanasaṇḍe uddhatā unnaḷā capalā mukharā vikiṇṇavācā muṭṭhassatino asampajānā asamāhitā vibbhantacittā pākatindriyā.</div><div class="diff-note"><strong>Đối chiếu (sn9.13:1.1):</strong> Đối chiếu HT. Thích Minh Châu: rất nhiều Tỷ-kheo ... cống cao, ngạo mạn, ồn ào, lắm miệng, lắm lời — Sambahulā = nhiều (không phải &#x27;rất nhiều&#x27;); capalā = khinh suất/bốc đồng (không phải &#x27;ồn ào&#x27;); vikiṇṇavācā = nói năng bừa bãi/tản mác. Khôi phục đầy đủ 10 tính từ Pāli.</div></div><div class="seg seg-para" id="seg-sn9.13:1.2"><div class="vi-line"><span class="seg-id">sn9.13:1.2</span> Rồi vị Thiên trú tại khu rừng ấy, vì thương xót các vị Tỷ-kheo ấy, muốn điều lợi ích, muốn cảnh tỉnh các vị Tỷ-kheo ấy, bèn đi đến chỗ các vị Tỷ-kheo ấy; sau khi đến, liền nói với các vị Tỷ-kheo ấy bằng những bài kệ:</div><div class="pali-line">Atha kho yā tasmiṁ vanasaṇḍe adhivatthā devatā tesaṁ bhikkhūnaṁ anukampikā atthakāmā te bhikkhū saṁvejetukāmā yena te bhikkhū tenupasaṅkami; upasaṅkamitvā te bhikkhū gāthāhi ajjhabhāsi:</div><div class="diff-note"><strong>Đối chiếu (sn9.13:1.2):</strong> Đối chiếu HT. Thích Minh Châu: muốn hạnh phúc — Atthakāmā nghĩa là muốn điều lợi ích (welfare/benefit), khác với sukhakāma (muốn hạnh phúc).</div></div><div class="seg seg-verse" id="seg-sn9.13:2.1"><div class="vi-line"><span class="seg-id">sn9.13:2.1</span> “Thuở trước đã sống an lạc,</div><div class="pali-line">“Sukhajīvino pure āsuṁ,</div><div class="diff-note"><strong>Đối chiếu (sn9.13:2.1):</strong> Đối chiếu HT. Thích Minh Châu: (không ghi nhận sai lệch HTMC riêng; chỉnh từ bản T1) — Lược phó từ “thật” không có trong Sukhajīvino pure āsuṁ (R1 ACCEPTED).</div></div><div class="seg seg-verse" id="seg-sn9.13:2.2"><div class="vi-line"><span class="seg-id">sn9.13:2.2</span> các Tỷ-kheo, đệ tử của Gotama;</div><div class="pali-line">bhikkhū gotamasāvakā;</div><div class="diff-note"><strong>Đối chiếu (sn9.13:2.2):</strong> Đối chiếu HT. Thích Minh Châu: Chúng đệ tử Cù-đàm — Giữ chính tả Pāli &#x27;Gotama&#x27; theo danh sách proper_noun_canonical_map (v1.1.0-LOCKED) và kế thừa [TM].</div></div><div class="seg seg-verse" id="seg-sn9.13:2.3"><div class="vi-line"><span class="seg-id">sn9.13:2.3</span> không tham muốn khi tìm đồ khất thực,</div><div class="pali-line">Anicchā piṇḍamesanā,</div></div><div class="seg seg-verse" id="seg-sn9.13:2.4"><div class="vi-line"><span class="seg-id">sn9.13:2.4</span> không tham muốn đối với chỗ nằm ngồi;</div><div class="pali-line">anicchā sayanāsanaṁ;</div></div><div class="seg seg-verse" id="seg-sn9.13:2.5"><div class="vi-line"><span class="seg-id">sn9.13:2.5</span> nhờ biết rõ sự vô thường ở đời,</div><div class="pali-line">Loke aniccataṁ ñatvā,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn9.13:2.6"><div class="vi-line"><span class="seg-id">sn9.13:2.6</span> các vị ấy đã chấm dứt khổ đau.</div><div class="pali-line">dukkhassantaṁ akaṁsu te.</div></div><div class="seg seg-verse" id="seg-sn9.13:3.1"><div class="vi-line"><span class="seg-id">sn9.13:3.1</span> Nay tự khiến mình thành kẻ khó nuôi dưỡng,</div><div class="pali-line">Dupposaṁ katvā attānaṁ,</div><div class="diff-note"><strong>Đối chiếu (sn9.13:3.1):</strong> Đối chiếu HT. Thích Minh Châu: Nay tự làm ác hạnh — Hiệu đính lỗi dịch nghĩa: &#x27;dupposaṁ katvā attānaṁ&#x27; là tự khiến mình thành kẻ khó nuôi dưỡng/khó chăm sóc (du + posa), không phải &#x27;ác hạnh&#x27; (duccarita).</div></div><div class="seg seg-verse" id="seg-sn9.13:3.2"><div class="vi-line"><span class="seg-id">sn9.13:3.2</span> như những trưởng làng ở trong làng;</div><div class="pali-line">gāme gāmaṇikā viya;</div></div><div class="seg seg-verse" id="seg-sn9.13:3.3"><div class="vi-line"><span class="seg-id">sn9.13:3.3</span> ăn rồi lại ăn, rồi nằm dài,</div><div class="pali-line">Bhutvā bhutvā nipajjanti,</div><div class="diff-note"><strong>Đối chiếu (sn9.13:3.3):</strong> Đối chiếu HT. Thích Minh Châu: Họ ăn, ăn ngã gục — Nipajjanti nghĩa là nằm xuống/nằm dài, không phải &#x27;ngã gục&#x27;; kế thừa [TM].</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn9.13:3.4"><div class="vi-line"><span class="seg-id">sn9.13:3.4</span> say sưa mê muội trong nhà người khác.</div><div class="pali-line">parāgāresu mucchitā.</div><div class="diff-note"><strong>Đối chiếu (sn9.13:3.4):</strong> Đối chiếu HT. Thích Minh Châu: Thèm khát vật nhà người. — Parāgāresu là định sở cách số nhiều (&#x27;trong nhà người khác&#x27;); mucchitā là mê muội/bất tỉnh vì say sưa thụ hưởng, không phải &#x27;thèm khát vật&#x27;.</div></div><div class="seg seg-verse" id="seg-sn9.13:4.1"><div class="vi-line"><span class="seg-id">sn9.13:4.1</span> Chắp tay hướng về Tăng đoàn,</div><div class="pali-line">Saṅghassa añjaliṁ katvā,</div></div><div class="seg seg-verse" id="seg-sn9.13:4.2"><div class="vi-line"><span class="seg-id">sn9.13:4.2</span> con ở đây chỉ nói về một số vị;</div><div class="pali-line">idhekacce vadāmahaṁ;</div><div class="diff-note"><strong>Đối chiếu (sn9.13:4.2):</strong> Đối chiếu HT. Thích Minh Châu: Đảnh lễ một vài vị, — Hiệu đính lỗi đảo nghĩa nghiêm trọng: &#x27;idhekacce vadāmahaṁ&#x27; là &#x27;ở đây con chỉ nói về một số vị&#x27; (vị Thiên đảnh lễ Tăng đoàn ở 4.1, không phải đảnh lễ nhóm Tỷ-kheo phóng dật ở 4.3–4.4).</div></div><div class="seg seg-verse" id="seg-sn9.13:4.3"><div class="vi-line"><span class="seg-id">sn9.13:4.3</span> họ bị ruồng bỏ, không nơi nương tựa,</div><div class="pali-line">Apaviddhā anāthā te,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn9.13:4.4"><div class="vi-line"><span class="seg-id">sn9.13:4.4</span> họ cũng y như những người đã chết.</div><div class="pali-line">yathā petā tatheva te.</div><div class="diff-note"><strong>Đối chiếu (sn9.13:4.4):</strong> Đối chiếu HT. Thích Minh Châu: Họ sống như ngạ quỉ. — Bỏ cách nói giảm “những người đã khuất” và cụm khẩu ngữ “giống hệt như”, giữ âm hưởng trang nghiêm với “người đã chết” (R1 MODIFIED).</div></div><div class="seg seg-verse" id="seg-sn9.13:5.1"><div class="vi-line"><span class="seg-id">sn9.13:5.1</span> Những ai sống phóng dật,</div><div class="pali-line">Ye kho pamattā viharanti,</div></div><div class="seg seg-verse" id="seg-sn9.13:5.2"><div class="vi-line"><span class="seg-id">sn9.13:5.2</span> chính nhắm đến họ mà con nói lời này;</div><div class="pali-line">te me sandhāya bhāsitaṁ;</div></div><div class="seg seg-verse" id="seg-sn9.13:5.3"><div class="vi-line"><span class="seg-id">sn9.13:5.3</span> còn những ai sống không phóng dật,</div><div class="pali-line">Ye appamattā viharanti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn9.13:5.4"><div class="vi-line"><span class="seg-id">sn9.13:5.4</span> con xin đảnh lễ những vị ấy.”</div><div class="pali-line">namo tesaṁ karomahan”ti.</div></div><div class="seg seg-para" id="seg-sn9.13:6.1"><div class="vi-line"><span class="seg-id">sn9.13:6.1</span> Bấy giờ, các vị Tỷ-kheo ấy được vị Thiên ấy cảnh tỉnh, liền rúng động, sinh tâm cấp bách.</div><div class="pali-line">Atha kho te bhikkhū tāya devatāya saṁvejitā saṁvegamāpādunti.</div><div class="phil-note"><strong>Ngữ văn học (sn9.13:6.1):</strong> Cụm saṁvejitā saṁvegamāpāduṁ (và số ít tương ứng tại sn9.14:9.1: saṁvejito saṁvegamāpādi) diễn tả trạng thái bị đánh động mạnh dẫn tới kinh cảm và ý thức cấp bách tu tập. Thay cụm “tâm tỉnh thức mãnh liệt” (T1) bằng “được vị Thiên ấy cảnh tỉnh, liền rúng động, sinh tâm cấp bách.” nhằm bảo toàn cả sắc thái kinh cảm/rúng động lẫn ý thức cấp bách của saṁvega, đồng thời thống nhất với saṁvejetukāmā (1.2, 1.3) và cách dịch “sinh tâm cấp bách” ở sn9_b02.</div><div class="diff-note"><strong>Đối chiếu (sn9.13:6.1):</strong> Đối chiếu HT. Thích Minh Châu: (không ghi nhận sai lệch HTMC riêng; chỉnh thuật ngữ saṁvega từ bản T1) — Thay “tâm tỉnh thức mãnh liệt” để giữ đủ sắc thái rúng động kinh cảm và cấp bách của saṁvega, đồng bộ với sn9_b02 và 1.2 (R1 MODIFIED).</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn9.12_Song_Ngu_Pali_Viet.html">&larr; SN 9.12</a> · <a class="nav-link" href="sn9.14_Song_Ngu_Pali_Viet.html">SN 9.14 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>9.13. Không Chế Ngự Căn hay Nhiều Tỷ Kheo</h2><p>- **Mã kinh:** `SN 9.13` (*Pākatindriyasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 9 — Vanasaṁyutta<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 9.13 — *Pākatindriyasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN09/sn9.13_Pakatindriyasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn9.13/vi/minh_chau](https://suttacentral.net/sn9.13/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Một thời, rất nhiều Tỷ-kheo trú ở giữa dân chúng *Kosala*, tại một khu rừng nọ, cống cao, ngạo mạn, ồn ào, lắm miệng, lắm lời, thất niệm, không tỉnh giác, không định tĩnh, tâm tán loạn, các căn không chế ngự.</p><p>`[Vi-n 2]` Rồi một vị Thiên trú ở khu rừng ấy, vì lòng thương xót các Tỷ-kheo, muốn hạnh phúc, muốn cảnh giác, liền đi đến các Tỷ-kheo.</p><p>`[Vi-n 3]` Sau khi đến, vị Thiên ấy nói lên những bài kệ với các Tỷ-kheo:</p><p>&gt; Xưa sống thật an lạc,<br>&gt; Chúng đệ tử Cù-đàm,<br>&gt; Không tham tìm món ăn,<br>&gt; Không tham tìm chỗ trú,<br>&gt; Biết đời là vô thường,<br>&gt; Họ chấm dứt khổ đau.<br>&gt; Nay tự làm ác hạnh,<br>&gt; Như thôn trưởng trong làng,<br>&gt; Họ ăn, ăn ngã gục,<br>&gt; Thèm khát vật nhà người.<br>&gt; Con vái chào chúng Tăng,<br>&gt; Ðảnh lễ một vài vị,<br>&gt; Vất vưởng, không hướng dẫn.<br>&gt; Họ sống như ngạ quỉ.<br>&gt; Những ai sống phóng dật,<br>&gt; Vì họ, con nói lên,<br>&gt; Những ai không phóng dật,<br>&gt; Chân thành con đảnh lễ.</p><p>`[Vi-n 4]` Các Tỷ-kheo ấy, được vị Thiên ấy cảnh giác, tâm hết sức xúc động.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

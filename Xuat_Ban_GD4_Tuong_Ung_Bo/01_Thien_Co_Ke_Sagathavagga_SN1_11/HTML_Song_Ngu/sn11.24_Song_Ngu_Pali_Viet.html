@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 11.24 — Kinh Lỗi Lầm (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 11.24 · Kinh Lỗi Lầm</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn11.23_Song_Ngu_Pali_Viet.html">&larr; SN 11.23</a> · <a class="nav-link" href="sn11.25_Song_Ngu_Pali_Viet.html">SN 11.25 &rarr;</a></div>
+    <h1 class="doc-title">SN 11.24 — Kinh Lỗi Lầm</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Accayasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Có Kệ (Sagāthavagga) — Tương Ưng Thiên Chủ Đế-thích (Sakkasaṁyutta) — Phẩm 3: Phẩm Thứ Ba (Tatiyavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 24 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn11.24:0.1"><div class="vi-line"><span class="seg-id">sn11.24:0.1</span> Tương Ưng Bộ Kinh 11.24</div><div class="pali-line">Saṁyutta Nikāya 11.24</div></div><div class="seg seg-para" id="seg-sn11.24:0.2"><div class="vi-line"><span class="seg-id">sn11.24:0.2</span> 3. Phẩm Thứ Ba</div><div class="pali-line">3. Tatiyavagga</div></div><div class="seg seg-h1" id="seg-sn11.24:0.3"><div class="vi-line"><span class="seg-id">sn11.24:0.3</span> Kinh Lỗi Lầm</div><div class="pali-line">Accayasutta</div></div><div class="seg seg-para" id="seg-sn11.24:1.1"><div class="vi-line"><span class="seg-id">sn11.24:1.1</span> Tại Xá-vệ … trong khu vườn.</div><div class="pali-line">Sāvatthiyaṁ …pe… ārāme.</div></div><div class="seg seg-para" id="seg-sn11.24:1.2"><div class="vi-line"><span class="seg-id">sn11.24:1.2</span> Lúc bấy giờ, có hai vị Tỷ-kheo tranh cãi nhau.</div><div class="pali-line">Tena kho pana samayena dve bhikkhū sampayojesuṁ.</div></div><div class="seg seg-para" id="seg-sn11.24:1.3"><div class="vi-line"><span class="seg-id">sn11.24:1.3</span> Trong đó, một vị Tỷ-kheo đã phạm lỗi.</div><div class="pali-line">Tatreko bhikkhu accasarā.</div></div><div class="seg seg-para" id="seg-sn11.24:1.4"><div class="vi-line"><span class="seg-id">sn11.24:1.4</span> Rồi vị Tỷ-kheo ấy thú nhận lỗi lầm là lỗi lầm trước mặt vị Tỷ-kheo kia;</div><div class="pali-line">Atha kho so bhikkhu tassa bhikkhuno santike accayaṁ accayato deseti;</div><div class="phil-note"><strong>Ngữ văn học (sn11.24:1.4):</strong> Thống nhất cặp từ Giới luật &#x27;accayaṁ accayato deseti&#x27; -&gt; &#x27;thú nhận lỗi lầm là lỗi lầm&#x27; và &#x27;paṭiggaṇhāti&#x27; -&gt; &#x27;chấp nhận&#x27; trên cả 1.4, 1.5, 1.8, 2.2, 2.5, đồng thời đổi &#x27;kẻ khác&#x27; sang &#x27;người khác&#x27; để bỏ sắc thái khinh miệt (nhất là ở câu bậc trí 2.5). Câu 2.1 và 2.4 giữ mệnh đề phổ quát &#x27;hai hạng người ngu si / trí&#x27; đúng gốc &#x27;dveme bālā / paṇḍitā&#x27;.</div></div><div class="seg seg-para" id="seg-sn11.24:1.5"><div class="vi-line"><span class="seg-id">sn11.24:1.5</span> nhưng vị Tỷ-kheo kia không chấp nhận.</div><div class="pali-line">so bhikkhu nappaṭiggaṇhāti.</div></div><div class="seg seg-para" id="seg-sn11.24:1.6"><div class="vi-line"><span class="seg-id">sn11.24:1.6</span> Rồi nhiều vị Tỷ-kheo đi đến chỗ Thế Tôn; sau khi đến, các vị đảnh lễ Thế Tôn rồi ngồi xuống một bên. Ngồi xuống một bên, các vị Tỷ-kheo ấy bạch Thế Tôn:</div><div class="pali-line">Atha kho sambahulā bhikkhū yena bhagavā tenupasaṅkamiṁsu; upasaṅkamitvā bhagavantaṁ abhivādetvā ekamantaṁ nisīdiṁsu. Ekamantaṁ nisinnā kho te bhikkhū bhagavantaṁ etadavocuṁ:</div><div class="diff-note"><strong>Đối chiếu (sn11.24:1.6):</strong> Đối chiếu HT. Thích Minh Châu: Rồi Tỷ-kheo đi đến Thế Tôn — Kế thừa [TM]; khôi phục số lượng sambahulā (nhiều vị) bị sót.</div></div><div class="seg seg-para" id="seg-sn11.24:1.7"><div class="vi-line"><span class="seg-id">sn11.24:1.7</span> “Bạch Thế Tôn, ở đây có hai vị Tỷ-kheo tranh cãi nhau; trong đó, một vị Tỷ-kheo đã phạm lỗi.</div><div class="pali-line">“idha, bhante, dve bhikkhū sampayojesuṁ, tatreko bhikkhu accasarā.</div></div><div class="seg seg-para" id="seg-sn11.24:1.8"><div class="vi-line"><span class="seg-id">sn11.24:1.8</span> Rồi, bạch Thế Tôn, vị Tỷ-kheo ấy thú nhận lỗi lầm là lỗi lầm trước mặt vị Tỷ-kheo kia, nhưng vị Tỷ-kheo kia không chấp nhận.”</div><div class="pali-line">Atha kho so, bhante, bhikkhu tassa bhikkhuno santike accayaṁ accayato deseti, so bhikkhu nappaṭiggaṇhātī”ti.</div></div><div class="seg seg-para" id="seg-sn11.24:2.1"><div class="vi-line"><span class="seg-id">sn11.24:2.1</span> “Này các Tỷ-kheo, có hai hạng người ngu si.</div><div class="pali-line">“Dveme, bhikkhave, bālā.</div><div class="diff-note"><strong>Đối chiếu (sn11.24:2.1):</strong> Đối chiếu HT. Thích Minh Châu: hai Tỷ-kheo này là ngu si — Nguyên bản Pāli là mệnh đề phổ quát dveme, bhikkhave, bālā (hai kẻ ngu), không thu hẹp thành “hai Tỷ-kheo này”; áp dụng tương tự cho 2.3–2.6.</div></div><div class="seg seg-para" id="seg-sn11.24:2.2"><div class="vi-line"><span class="seg-id">sn11.24:2.2</span> Người không thấy lỗi lầm là lỗi lầm, và người không chấp nhận đúng pháp khi người khác thú nhận lỗi lầm —</div><div class="pali-line">Yo ca accayaṁ accayato na passati, yo ca accayaṁ desentassa yathādhammaṁ nappaṭiggaṇhāti—</div><div class="diff-note"><strong>Đối chiếu (sn11.24:2.2):</strong> Đối chiếu HT. Thích Minh Châu: (không thấy phạm tội ... không tiếp nhận) — T2 thống nhất &#x27;thú nhận&#x27; (deseti), &#x27;chấp nhận&#x27; (paṭiggaṇhāti) xuyên suốt SN 11.24 và thay &#x27;kẻ khác&#x27; thành &#x27;người khác&#x27; (áp dụng cả 1.4, 1.8, 2.5).</div></div><div class="seg seg-para" id="seg-sn11.24:2.3"><div class="vi-line"><span class="seg-id">sn11.24:2.3</span> đây, này các Tỷ-kheo, là hai hạng người ngu si.</div><div class="pali-line">ime kho, bhikkhave, dve bālā.</div></div><div class="seg seg-para" id="seg-sn11.24:2.4"><div class="vi-line"><span class="seg-id">sn11.24:2.4</span> Này các Tỷ-kheo, có hai hạng người trí.</div><div class="pali-line">Dveme, bhikkhave, paṇḍitā.</div></div><div class="seg seg-para" id="seg-sn11.24:2.5"><div class="vi-line"><span class="seg-id">sn11.24:2.5</span> Người thấy lỗi lầm là lỗi lầm, và người chấp nhận đúng pháp khi người khác thú nhận lỗi lầm —</div><div class="pali-line">Yo ca accayaṁ accayato passati, yo ca accayaṁ desentassa yathādhammaṁ paṭiggaṇhāti—</div><div class="diff-note"><strong>Đối chiếu (sn11.24:2.5):</strong> Đối chiếu HT. Thích Minh Châu: một vị thấy phạm tội — Khôi phục đầy đủ đối xứng accayaṁ accayato (lỗi lầm là lỗi lầm) bị rút gọn ở bản cũ.</div></div><div class="seg seg-para" id="seg-sn11.24:2.6"><div class="vi-line"><span class="seg-id">sn11.24:2.6</span> đây, này các Tỷ-kheo, là hai hạng người trí.</div><div class="pali-line">ime kho, bhikkhave, dve paṇḍitā.</div></div><div class="seg seg-para" id="seg-sn11.24:3.1"><div class="vi-line"><span class="seg-id">sn11.24:3.1</span> Thuở xưa, này các Tỷ-kheo, Thiên chủ Đế-thích khi khuyên giải chư Thiên cõi Đao Lợi tại hội trường Sudhammā, ngay lúc ấy đã nói lên bài kệ này:</div><div class="pali-line">Bhūtapubbaṁ, bhikkhave, sakko devānamindo sudhammāyaṁ sabhāyaṁ deve tāvatiṁse anunayamāno tāyaṁ velāyaṁ imaṁ gāthaṁ abhāsi:</div></div><div class="seg seg-verse" id="seg-sn11.24:4.1"><div class="vi-line"><span class="seg-id">sn11.24:4.1</span> ‘Hãy nhiếp phục cơn phẫn nộ của các vị,</div><div class="pali-line">‘Kodho vo vasamāyātu,</div></div><div class="seg seg-verse" id="seg-sn11.24:4.2"><div class="vi-line"><span class="seg-id">sn11.24:4.2</span> và chớ để tình bằng hữu suy tàn;</div><div class="pali-line">Mā ca mittehi vo jarā;</div></div><div class="seg seg-verse" id="seg-sn11.24:4.3"><div class="vi-line"><span class="seg-id">sn11.24:4.3</span> chớ chê trách người không đáng chê trách,</div><div class="pali-line">Agarahiyaṁ mā garahittha,</div></div><div class="seg seg-verse" id="seg-sn11.24:4.4"><div class="vi-line"><span class="seg-id">sn11.24:4.4</span> và chớ nói lời chia rẽ hai lưỡi;</div><div class="pali-line">Mā ca bhāsittha pesuṇaṁ;</div></div><div class="seg seg-verse" id="seg-sn11.24:4.5"><div class="vi-line"><span class="seg-id">sn11.24:4.5</span> vì phẫn nộ đè bẹp kẻ ác,</div><div class="pali-line">Atha pāpajanaṁ kodho,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn11.24:4.6"><div class="vi-line"><span class="seg-id">sn11.24:4.6</span> như ngọn núi nghiền nát vậy.’”</div><div class="pali-line">Pabbatovābhimaddatī’”ti.</div><div class="phil-note"><strong>Ngữ văn học (sn11.24:4.6):</strong> Câu kệ lặp lại ở sn11.24:4.5–4.6 và sn11.25:2.5–2.6 (&#x27;Atha pāpajanaṁ kodho, / pabbatovābhimaddatī&#x27;) được hiệu đính theo gốc &#x27;pabbato + iva + abhimaddati&#x27; = &#x27;đè bẹp kẻ ác, như ngọn núi nghiền nát vậy&#x27; (thay vì bản cũ &#x27;quăng người ác như đá rơi vực thẳm&#x27;). Ở sn11.25:2.2 hiệu đính &#x27;kujjhataṁ&#x27; = &#x27;với người đang giận&#x27;, và 2.4 dịch &#x27;paṭipadā&#x27; gọn đẹp thành &#x27;đạo hạnh&#x27;.</div><div class="diff-note"><strong>Đối chiếu (sn11.24:4.6):</strong> Đối chiếu HT. Thích Minh Châu: Phẫn nộ quăng người ác, Như đá rơi vực thẳm. — Hiệu đính hình ảnh ví dụ và động từ gốc Pāli pabbatovābhimaddati (pabbato + iva + abhimaddati = như ngọn núi nghiền nát), thay vì “quăng ... như đá rơi vực thẳm” (áp dụng tương tự ở sn11.25:2.6).</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn11.23_Song_Ngu_Pali_Viet.html">&larr; SN 11.23</a> · <a class="nav-link" href="sn11.25_Song_Ngu_Pali_Viet.html">SN 11.25 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>11.24. Tội Lỗi (hay Không Phẫn Nộ)</h2><p>- **Mã kinh:** `SN 11.24` (*Accayasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 11 — Sakkasaṁyutta<br>- **Phẩm / Chương:** III: Phẩm Thứ Ba (hay Sakka Năm Kinh).<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 11.24 — *Accayasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN11/sn11.24_Accayasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn11.24/vi/minh_chau](https://suttacentral.net/sn11.24/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Tại *Sāvatthi* … tại vườn ông Cấp Cô Ðộc.</p><p>`[Vi-n 2]` Lúc bấy giờ hai Tỷ-kheo cãi lộn nhau. Ở đây, một Tỷ-kheo phạm tội, Tỷ-kheo ấy phát lộ tội phạm là tội phạm trước mặt Tỷ-kheo kia. Tỷ-kheo ấy không chấp nhận.</p><p>`[Vi-n 3]` Rồi Tỷ-kheo đi đến Thế Tôn; sau khi đến, đảnh lễ Thế Tôn rồi ngồi xuống một bên. Ngồi xuống một bên, các Tỷ-kheo ấy bạch Thế Tôn:</p><p>`[Vi-n 4]` —Ở đây, bạch Thế Tôn, có hai Tỷ-kheo cãi lộn nhau. Một Tỷ-kheo phạm tội. Bạch Thế Tôn, Tỷ-kheo ấy phát lộ tội phạm là tội phạm trước mặt Tỷ-kheo kia. Tỷ-kheo ấy không chấp nhận.</p><p>`[Vi-n 5]` —Này các Tỷ-kheo, hai Tỷ-kheo này là ngu si: một vị không thấy phạm tội là phạm tội, một vị không chấp nhận phát lộ tội phạm đúng pháp. Này các Tỷ-kheo, hai vị Tỷ-kheo này là ngu si.</p><p>`[Vi-n 6]` Này các Tỷ-kheo, hai Tỷ-kheo này là sáng suốt, một vị thấy phạm tội, một vị chấp nhận phát lộ tội phạm đúng pháp. Này các Tỷ—kheo, hai Tỷ-kheo này là sáng suốt.</p><p>`[Vi-n 7]` Thuở xưa, này các Tỷ-kheo, Thiên chủ Sakka, để làm hòa dịu chư Thiên ở Tam thập tam thiên tại hội trường Sudhamma, ngay trong lúc ấy, nói lên bài kệ này:</p><p>&gt; Hãy nhiếp phục phẫn nộ,<br>&gt; Giữ tình bạn không phai,<br>&gt; Không đáng mắng, chớ mắng,<br>&gt; Không nên nói hai lưỡi,<br>&gt; Phẫn nộ quăng người ác,<br>&gt; Như đá rơi vực thẳm.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

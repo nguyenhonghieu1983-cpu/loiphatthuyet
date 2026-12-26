@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 54.6 — Kinh Ariṭṭha (Ariṭṭhasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 54.6 · Kinh Ariṭṭha (Ariṭṭhasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn54.5_Song_Ngu_Pali_Viet.html">&larr; SN 54.5</a> · <a class="nav-link" href="sn54.7_Song_Ngu_Pali_Viet.html">SN 54.7 &rarr;</a></div>
+    <h1 class="doc-title">SN 54.6 — Kinh Ariṭṭha (Ariṭṭhasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Ariṭṭhasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Đại Phẩm (Mahāvagga) — Tương Ưng Hơi Thở (Ānāpānasaṁyutta) — Phẩm 1: Phẩm Một Pháp (Ekadhammavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 24 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn54.6:0.1"><div class="vi-line"><span class="seg-id">sn54.6:0.1</span> Tương Ưng Bộ 54.6</div><div class="pali-line">Saṁyutta Nikāya 54.6</div></div><div class="seg seg-para" id="seg-sn54.6:0.2"><div class="vi-line"><span class="seg-id">sn54.6:0.2</span> 1. Phẩm Một Pháp</div><div class="pali-line">1. Ekadhammavagga</div></div><div class="seg seg-h1" id="seg-sn54.6:0.3"><div class="vi-line"><span class="seg-id">sn54.6:0.3</span> Kinh Ariṭṭha (Ariṭṭhasutta)</div><div class="pali-line">Ariṭṭhasutta</div></div><div class="seg seg-para" id="seg-sn54.6:1.1"><div class="vi-line"><span class="seg-id">sn54.6:1.1</span> Nhân duyên tại Xá-vệ.</div><div class="pali-line">Sāvatthinidānaṁ.</div></div><div class="seg seg-para" id="seg-sn54.6:1.2"><div class="vi-line"><span class="seg-id">sn54.6:1.2</span> Tại đó, Thế Tôn … thuyết giảng như sau:</div><div class="pali-line">Tatra kho bhagavā …pe… etadavoca:</div><div class="diff-note"><strong>Đối chiếu (sn54.6:1.2):</strong> Ghi chú đối chiếu: </div></div><div class="seg seg-para" id="seg-sn54.6:1.3"><div class="vi-line"><span class="seg-id">sn54.6:1.3</span> “Này các Tỷ-kheo, các ông có tu tập nhập tức xuất tức niệm không?”</div><div class="pali-line">“bhāvetha no tumhe bhikkhave, ānāpānassatin”ti?</div><div class="diff-note"><strong>Đối chiếu (sn54.6:1.3):</strong> Ghi chú đối chiếu: Pāli &#x27;bhāvetha no tumhe bhikkhave, ānāpānassatin&#x27;ti?&#x27; là câu nghi vấn (&#x27;các ông có tu tập ... không?&#x27;), hiệu đính lỗi bản tham chiếu HT. Thích Minh Châu dịch thành câu mệnh lệnh (&#x27;các Ông hãy tu tập&#x27;).</div></div><div class="seg seg-para" id="seg-sn54.6:1.4"><div class="vi-line"><span class="seg-id">sn54.6:1.4</span> Khi được nói vậy, Tôn giả Ariṭṭha bạch Thế Tôn như sau:</div><div class="pali-line">Evaṁ vutte, āyasmā ariṭṭho bhagavantaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-sn54.6:1.5"><div class="vi-line"><span class="seg-id">sn54.6:1.5</span> “Bạch Thế Tôn, con có tu tập nhập tức xuất tức niệm.”</div><div class="pali-line">“ahaṁ kho, bhante, bhāvemi ānāpānassatin”ti.</div></div><div class="seg seg-para" id="seg-sn54.6:1.6"><div class="vi-line"><span class="seg-id">sn54.6:1.6</span> “Này Ariṭṭha, vậy ông tu tập nhập tức xuất tức niệm như thế nào?”</div><div class="pali-line">“Yathā kathaṁ pana tvaṁ, ariṭṭha, bhāvesi ānāpānassatin”ti?</div></div><div class="seg seg-para" id="seg-sn54.6:1.7"><div class="vi-line"><span class="seg-id">sn54.6:1.7</span> “Bạch Thế Tôn, đối với các dục trong quá khứ, dục tham nơi con đã được đoạn trừ; đối với các dục trong tương lai, dục tham nơi con đã không còn; và đối với các pháp bên trong và bên ngoài, tưởng đối ngại nơi con đã được khéo loại trừ.</div><div class="pali-line">“Atītesu me, bhante, kāmesu kāmacchando pahīno, anāgatesu me kāmesu kāmacchando vigato, ajjhattabahiddhā ca me dhammesu paṭighasaññā suppaṭivinītā.</div><div class="diff-note"><strong>Đối chiếu (sn54.6:1.7):</strong> Ghi chú đối chiếu: Bỏ các chú thích Pāli gõ sai dấu (kàma, kàmacchanda, pàtighasanna) trong bản tham chiếu cũ; &#x27;vigato&#x27; dịch chuẩn bị động trạng thái &#x27;đã không còn&#x27;; &#x27;ajjhattabahiddhā ... dhammesu&#x27; dịch sát &#x27;các pháp bên trong và bên ngoài&#x27;.</div></div><div class="seg seg-para" id="seg-sn54.6:1.8"><div class="vi-line"><span class="seg-id">sn54.6:1.8</span> Như vậy, con sẽ chánh niệm thở vào, sẽ chánh niệm thở ra.</div><div class="pali-line">So satova assasissāmi, satova passasissāmi.</div><div class="diff-note"><strong>Đối chiếu (sn54.6:1.8):</strong> Ghi chú đối chiếu: Pāli dùng thì tương lai &#x27;assasissāmi / passasissāmi&#x27; (&#x27;sẽ thở vào / sẽ thở ra&#x27;), hiệu đính bản tham chiếu cũ dịch thì hiện tại.</div></div><div class="seg seg-para" id="seg-sn54.6:1.9"><div class="vi-line"><span class="seg-id">sn54.6:1.9</span> Bạch Thế Tôn, con tu tập nhập tức xuất tức niệm như vậy.”</div><div class="pali-line">Evaṁ khvāhaṁ, bhante, bhāvemi ānāpānassatin”ti.</div></div><div class="seg seg-para" id="seg-sn54.6:2.1"><div class="vi-line"><span class="seg-id">sn54.6:2.1</span> “Ta nói rằng: ‘Này Ariṭṭha, nhập tức xuất tức niệm ấy là có, không phải là không có.’</div><div class="pali-line">“‘Atthesā, ariṭṭha, ānāpānassati, nesā natthī’ti vadāmi.</div><div class="diff-note"><strong>Đối chiếu (sn54.6:2.1):</strong> Ghi chú đối chiếu: Hiệu đính lỗi dịch NGƯỢC NGHĨA nghiêm trọng trong bản số hóa HT. Thích Minh Châu (&#x27;nhưng Ta tuyên bố là không phải&#x27;). Pāli là &#x27;“‘Atthesā, ariṭṭha, ānāpānassati, nesā natthī’ti vadāmi.&#x27; = &#x27;“Ta nói rằng: ‘Này Ariṭṭha, đó đúng là nhập tức xuất tức niệm, không phải là không có.’&#x27; (atthi esā ... na esā natthi).</div></div><div class="seg seg-para" id="seg-sn54.6:2.2"><div class="vi-line"><span class="seg-id">sn54.6:2.2</span> Tuy nhiên, này Ariṭṭha, nhập tức xuất tức niệm được viên mãn chi tiết như thế nào,</div><div class="pali-line">Api ca, ariṭṭha, yathā ānāpānassati vitthārena paripuṇṇā hoti</div></div><div class="seg seg-para" id="seg-sn54.6:2.3"><div class="vi-line"><span class="seg-id">sn54.6:2.3</span> hãy lắng nghe và khéo tác ý điều ấy; Ta sẽ thuyết giảng.”</div><div class="pali-line">taṁ suṇāhi, sādhukaṁ manasi karohi; bhāsissāmī”ti.</div><div class="diff-note"><strong>Đối chiếu (sn54.6:2.3):</strong> Ghi chú đối chiếu: </div></div><div class="seg seg-para" id="seg-sn54.6:2.4"><div class="vi-line"><span class="seg-id">sn54.6:2.4</span> “Thưa vâng, bạch Thế Tôn”, Tôn giả Ariṭṭha vâng đáp Thế Tôn.</div><div class="pali-line">“Evaṁ, bhante”ti kho āyasmā ariṭṭho bhagavato paccassosi.</div></div><div class="seg seg-para" id="seg-sn54.6:2.5"><div class="vi-line"><span class="seg-id">sn54.6:2.5</span> Thế Tôn thuyết giảng như sau:</div><div class="pali-line">Bhagavā etadavoca:</div></div><div class="seg seg-para" id="seg-sn54.6:3.1"><div class="vi-line"><span class="seg-id">sn54.6:3.1</span> “Và này Ariṭṭha, nhập tức xuất tức niệm được viên mãn chi tiết như thế nào?</div><div class="pali-line">“Kathañca, ariṭṭha, ānāpānassati vitthārena paripuṇṇā hoti?</div></div><div class="seg seg-para" id="seg-sn54.6:3.2"><div class="vi-line"><span class="seg-id">sn54.6:3.2</span> Ở đây, này Ariṭṭha, vị Tỷ-kheo đi đến khu rừng, đi đến gốc cây, hay đi đến ngôi nhà trống, ngồi kiết già, giữ thân ngay thẳng và thiết lập chánh niệm trước mặt.</div><div class="pali-line">Idha, ariṭṭha, bhikkhu araññagato vā rukkhamūlagato vā suññāgāragato vā nisīdati pallaṅkaṁ ābhujitvā ujuṁ kāyaṁ paṇidhāya parimukhaṁ satiṁ upaṭṭhapetvā.</div></div><div class="seg seg-para" id="seg-sn54.6:3.3"><div class="vi-line"><span class="seg-id">sn54.6:3.3</span> Vị ấy chánh niệm thở vào, chánh niệm thở ra.</div><div class="pali-line">So satova assasati, satova passasati.</div></div><div class="seg seg-para" id="seg-sn54.6:3.4"><div class="vi-line"><span class="seg-id">sn54.6:3.4</span> Khi thở vào dài, vị ấy tuệ tri: ‘Tôi thở vào dài’ …</div><div class="pali-line">Dīghaṁ vā assasanto ‘dīghaṁ assasāmī’ti pajānāti …pe…</div></div><div class="seg seg-para" id="seg-sn54.6:3.5"><div class="vi-line"><span class="seg-id">sn54.6:3.5</span> vị ấy tập luyện: ‘Quán xả bỏ, tôi sẽ thở vào’; vị ấy tập luyện: ‘Quán xả bỏ, tôi sẽ thở ra’.</div><div class="pali-line">‘paṭinissaggānupassī assasissāmī’ti sikkhati, ‘paṭinissaggānupassī passasissāmī’ti sikkhati.</div></div><div class="seg seg-para" id="seg-sn54.6:3.6"><div class="vi-line"><span class="seg-id">sn54.6:3.6</span> Này Ariṭṭha, nhập tức xuất tức niệm được viên mãn chi tiết như vậy.”</div><div class="pali-line">Evaṁ kho, ariṭṭha, ānāpānassati vitthārena paripuṇṇā hotī”ti.</div><div class="diff-note"><strong>Đối chiếu (sn54.6:3.6):</strong> Ghi chú đối chiếu: Thống nhất &#x27;vitthārena paripuṇṇā hoti&#x27; -&gt; &#x27;được viên mãn chi tiết&#x27; ở cả 2.2, 3.1 và 3.6 (bản cũ tại 3.6 đổi lệch sang &#x27;được làm cho sung mãn&#x27;).</div></div><div class="seg seg-para" id="seg-sn54.6:3.7"><div class="vi-line"><span class="seg-id">sn54.6:3.7</span> Bài kinh thứ sáu.</div><div class="pali-line">Chaṭṭhaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn54.5_Song_Ngu_Pali_Viet.html">&larr; SN 54.5</a> · <a class="nav-link" href="sn54.7_Song_Ngu_Pali_Viet.html">SN 54.7 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>54.6. Ariṭṭha</h2><p>- **Mã kinh:** `SN 54.6` (*Ariṭṭhasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 54 — Ānāpānasaṁyutta<br>- **Phẩm / Chương:** I: Phẩm Một Pháp<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 54.6 — *Ariṭṭhasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN54/sn54.6_Aritthasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn54.6/vi/minh_chau](https://suttacentral.net/sn54.6/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1-2.]` Tại *Sāvatthi*. Tại đấy, Thế Tôn … nói như sau:</p><p>—Này các Tỷ-kheo, các Ông hãy tu tập niệm hơi thở vô, hơi thở ra.</p><p>`[Vi-n 3]` Khi được nói vậy, Tôn giả *Ariṭṭha* bạch Thế Tôn:</p><p>—Bạch Thế Tôn, con có tu tập niệm hơi thở vô, hơi thở ra.</p><p>—Này *Ariṭṭha*, Ông tu tập niệm hơi thở vô, hơi thở ra như thế nào?</p><p>`[Vi-n 4]` —Bạch Thế Tôn, đối với các dục (kàma) quá khứ, con đoạn trừ dục tham (kàmacchanda). Ðối với dục tương lai, con từ bỏ dục tham. Ðối ngại tưởng (pàtighasanna), đối với nội ngoại pháp, được khéo nhiếp phục nơi con. Chánh niệm, con thở vô. Chánh niệm, con thở ra. Như vậy, bạch Thế Tôn, con tu tập niệm hơi thở vô, hơi thở ra.</p><p>`[Vi-n 5]` —Ðây cũng là niệm hơi thở vô, hơi thở ra, này *Ariṭṭha*, nhưng Ta tuyên bố là không phải. Này *Ariṭṭha*, Ta sẽ nói cho Ông như thế nào là niệm hơi thở vô, hơi thở ra, được phát triển, được làm cho viên mãn. Hãy nghe và khéo tác ý, Ta sẽ nói.</p><p>—Thưa vâng, bạch Thế Tôn.</p><p>Tôn giả *Ariṭṭha* vâng đáp Thế Tôn.</p><p>`[Vi-n 6]` Thế Tôn nói như sau:</p><p>—Này *Ariṭṭha*, niệm hơi thở vô, hơi thở ra được phát triển, làm cho viên mãn như thế nào?</p><p>`[Vi-n 7-13.]` Ở đây, này *Ariṭṭha*, Tỷ-kheo đi đến khu rừng, hay đi đến gốc cây, hay đi đến căn nhà trống, ngồi kiết-già: … “Quán từ bỏ, tôi sẽ thở vô”, vị ấy tập. “Quán từ bỏ, tôi sẽ thở ra”, vị ấy tập.</p><p>`[Vi-n 14]` Như vậy, này *Ariṭṭha*, niệm hơi thở vô, hơi thở ra được phát triển, được làm cho sung mãn.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

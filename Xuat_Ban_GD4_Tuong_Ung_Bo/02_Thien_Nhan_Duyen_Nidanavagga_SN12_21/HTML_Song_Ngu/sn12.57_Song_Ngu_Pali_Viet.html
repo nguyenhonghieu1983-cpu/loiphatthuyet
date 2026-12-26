@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 12.57 — Kinh Cây Non (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 12.57 · Kinh Cây Non</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP2_THIEN_NHAN_DUYEN.html">Mục lục</a> · <a class="nav-link" href="sn12.56_Song_Ngu_Pali_Viet.html">&larr; SN 12.56</a> · <a class="nav-link" href="sn12.58_Song_Ngu_Pali_Viet.html">SN 12.58 &rarr;</a></div>
+    <h1 class="doc-title">SN 12.57 — Kinh Cây Non</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Taruṇarukkhasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Nhân Duyên (Nidānavagga) — Tương Ưng Nhân Duyên (Nidānasaṁyutta) — Phẩm 6: Phẩm Khổ (Dukkhavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 24 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn12.57:0.1"><div class="vi-line"><span class="seg-id">sn12.57:0.1</span> Tương Ưng Bộ 12.57</div><div class="pali-line">Saṁyutta Nikāya 12.57</div></div><div class="seg seg-para" id="seg-sn12.57:0.2"><div class="vi-line"><span class="seg-id">sn12.57:0.2</span> Phẩm 6: Phẩm Khổ (Dukkhavagga)</div><div class="pali-line">6. Dukkhavagga</div></div><div class="seg seg-h1" id="seg-sn12.57:0.3"><div class="vi-line"><span class="seg-id">sn12.57:0.3</span> Kinh Cây Non</div><div class="pali-line">Taruṇarukkhasutta</div></div><div class="seg seg-para" id="seg-sn12.57:1.1"><div class="vi-line"><span class="seg-id">sn12.57:1.1</span> Trú tại Xá-vệ.</div><div class="pali-line">Sāvatthiyaṁ viharati.</div></div><div class="seg seg-para" id="seg-sn12.57:1.2"><div class="vi-line"><span class="seg-id">sn12.57:1.2</span> “Này các Tỷ-kheo, đối với người sống quán thấy vị ngọt nơi các pháp đưa đến kiết sử, ái tăng trưởng.</div><div class="pali-line">“Saṁyojaniyesu, bhikkhave, dhammesu assādānupassino viharato taṇhā pavaḍḍhati.</div></div><div class="seg seg-para" id="seg-sn12.57:1.3"><div class="vi-line"><span class="seg-id">sn12.57:1.3</span> Do duyên ái mà có thủ …</div><div class="pali-line">Taṇhāpaccayā upādānaṁ …pe…</div></div><div class="seg seg-para" id="seg-sn12.57:1.4"><div class="vi-line"><span class="seg-id">sn12.57:1.4</span> như vậy là sự tập khởi của toàn bộ khổ uẩn này.</div><div class="pali-line">evametassa kevalassa dukkhakkhandhassa samudayo hoti.</div></div><div class="seg seg-para" id="seg-sn12.57:2.1"><div class="vi-line"><span class="seg-id">sn12.57:2.1</span> Này các Tỷ-kheo, ví như có một cây non.</div><div class="pali-line">Seyyathāpi, bhikkhave, taruṇo rukkho.</div></div><div class="seg seg-para" id="seg-sn12.57:2.2"><div class="vi-line"><span class="seg-id">sn12.57:2.2</span> Rồi có người thỉnh thoảng dọn sạch quanh rễ cây ấy, thỉnh thoảng đắp thêm đất, và thỉnh thoảng tưới thêm nước.</div><div class="pali-line">Tassa puriso kālena kālaṁ mūlāni palimajjeyya kālena kālaṁ paṁsuṁ dadeyya, kālena kālaṁ udakaṁ dadeyya.</div><div class="diff-note"><strong>Đối chiếu (sn12.57:2.2):</strong> Ghi chú đối chiếu: Sửa lỗi từ vựng rõ rệt trong bản HTMC: paṁsu nghĩa là &#x27;đất / bụi đất&#x27; (NCPED: soil; dust), không phải &#x27;phân&#x27; (gomaya/karīsa); hiệu đính palimajjeyya thành &#x27;dọn sạch quanh rễ&#x27; (parimajjati = lau/dọn/vuốt quanh gốc) thay vì &#x27;vun xới&#x27;.</div></div><div class="seg seg-para" id="seg-sn12.57:2.3"><div class="vi-line"><span class="seg-id">sn12.57:2.3</span> Như vậy, này các Tỷ-kheo, cây non ấy nhờ nguồn nuôi dưỡng ấy, nhờ chất tiếp dưỡng ấy sẽ đạt đến sự tăng trưởng, sinh trưởng và sung mãn.</div><div class="pali-line">Evañhi so, bhikkhave, taruṇo rukkho tadāhāro tadupādāno vuddhiṁ virūḷhiṁ vepullaṁ āpajjeyya.</div><div class="diff-note"><strong>Đối chiếu (sn12.57:2.3):</strong> Ghi chú đối chiếu: Dịch chuẩn bộ ba vuddhi (&#x27;tăng trưởng&#x27;), virūḷhi (&#x27;sinh trưởng&#x27;), vepulla (&#x27;sung mãn&#x27;, NCPED: full development; abundance) và chuẩn hóa chính tả &#x27;sinh trưởng&#x27;.</div></div><div class="seg seg-para" id="seg-sn12.57:2.4"><div class="vi-line"><span class="seg-id">sn12.57:2.4</span> Cũng vậy, này các Tỷ-kheo, đối với người sống quán thấy vị ngọt nơi các pháp đưa đến kiết sử, ái tăng trưởng.</div><div class="pali-line">Evameva kho, bhikkhave, saṁyojaniyesu dhammesu assādānupassino viharato taṇhā pavaḍḍhati.</div></div><div class="seg seg-para" id="seg-sn12.57:2.5"><div class="vi-line"><span class="seg-id">sn12.57:2.5</span> Do duyên ái mà có thủ …</div><div class="pali-line">Taṇhāpaccayā upādānaṁ …pe…</div></div><div class="seg seg-para" id="seg-sn12.57:2.6"><div class="vi-line"><span class="seg-id">sn12.57:2.6</span> như vậy là sự tập khởi của toàn bộ khổ uẩn này.</div><div class="pali-line">evametassa kevalassa dukkhakkhandhassa samudayo hoti.</div></div><div class="seg seg-para" id="seg-sn12.57:3.1"><div class="vi-line"><span class="seg-id">sn12.57:3.1</span> Này các Tỷ-kheo, đối với người sống quán thấy sự nguy hại nơi các pháp đưa đến kiết sử, ái đoạn diệt.</div><div class="pali-line">Saṁyojaniyesu, bhikkhave, dhammesu ādīnavānupassino viharato taṇhā nirujjhati.</div></div><div class="seg seg-para" id="seg-sn12.57:3.2"><div class="vi-line"><span class="seg-id">sn12.57:3.2</span> Do ái đoạn diệt mà thủ đoạn diệt …</div><div class="pali-line">Taṇhānirodhā upādānanirodho …pe…</div></div><div class="seg seg-para" id="seg-sn12.57:3.3"><div class="vi-line"><span class="seg-id">sn12.57:3.3</span> như vậy là sự đoạn diệt của toàn bộ khổ uẩn này.</div><div class="pali-line">evametassa kevalassa dukkhakkhandhassa nirodho hoti.</div></div><div class="seg seg-para" id="seg-sn12.57:4.1"><div class="vi-line"><span class="seg-id">sn12.57:4.1</span> Này các Tỷ-kheo, ví như có một cây non.</div><div class="pali-line">Seyyathāpi, bhikkhave, taruṇo rukkho.</div></div><div class="seg seg-para" id="seg-sn12.57:4.2"><div class="vi-line"><span class="seg-id">sn12.57:4.2</span> Rồi có một người đi đến, cầm theo cái cuốc và cái giỏ …</div><div class="pali-line">Atha puriso āgaccheyya kuddālapiṭakaṁ ādāya …pe…</div></div><div class="seg seg-para" id="seg-sn12.57:4.3"><div class="vi-line"><span class="seg-id">sn12.57:4.3</span> hay thả trôi theo dòng sông chảy xiết.</div><div class="pali-line">nadiyā vā sīghasotāya pavāheyya.</div></div><div class="seg seg-para" id="seg-sn12.57:4.4"><div class="vi-line"><span class="seg-id">sn12.57:4.4</span> Như vậy, này các Tỷ-kheo, cây non ấy sẽ bị chặt đứt tận gốc rễ, làm thành như gốc cây thốt nốt, bị làm cho không còn hiện hữu nữa, và không còn khả năng sinh khởi trong tương lai.</div><div class="pali-line">Evañhi so, bhikkhave, taruṇo rukkho ucchinnamūlo assa tālāvatthukato anabhāvaṅkato āyatiṁ anuppādadhammo.</div></div><div class="seg seg-para" id="seg-sn12.57:4.5"><div class="vi-line"><span class="seg-id">sn12.57:4.5</span> Cũng vậy, này các Tỷ-kheo, đối với người sống quán thấy sự nguy hại nơi các pháp đưa đến kiết sử, ái đoạn diệt.</div><div class="pali-line">Evameva kho, bhikkhave, saṁyojaniyesu dhammesu ādīnavānupassino viharato taṇhā nirujjhati.</div></div><div class="seg seg-para" id="seg-sn12.57:4.6"><div class="vi-line"><span class="seg-id">sn12.57:4.6</span> Do ái đoạn diệt mà thủ đoạn diệt …</div><div class="pali-line">Taṇhānirodhā upādānanirodho …pe…</div></div><div class="seg seg-para" id="seg-sn12.57:4.7"><div class="vi-line"><span class="seg-id">sn12.57:4.7</span> như vậy là sự đoạn diệt của toàn bộ khổ uẩn này.”</div><div class="pali-line">evametassa kevalassa dukkhakkhandhassa nirodho hotī”ti.</div></div><div class="seg seg-para" id="seg-sn12.57:4.8"><div class="vi-line"><span class="seg-id">sn12.57:4.8</span> Kinh thứ bảy.</div><div class="pali-line">Sattamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP2_THIEN_NHAN_DUYEN.html">Mục lục</a> · <a class="nav-link" href="sn12.56_Song_Ngu_Pali_Viet.html">&larr; SN 12.56</a> · <a class="nav-link" href="sn12.58_Song_Ngu_Pali_Viet.html">SN 12.58 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>12.57. Cây Non: Taruṇarukkha</h2><p>- **Mã kinh:** `SN 12.57` (*Taruṇarukkhasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 12 — Nidānasaṁyutta<br>- **Phẩm / Chương:** VI: Phẩm Cây: Rukkhavagga<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 12.57 — *Taruṇarukkhasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN12/sn12.57_Tarunarukkhasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn12.57/vi/minh_chau](https://suttacentral.net/sn12.57/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Trú ở *Sāvatthī*.</p><p>`[Vi-n 2]` —Này các Tỷ-kheo, ai sống thấy vị ngọt trong các pháp kiết sử, ái được tăng trưởng. Do duyên ái, thủ được sanh khởi… (như trên)… Như vậy là toàn bộ khổ uẩn này tập khởi.</p><p>`[Vi-n 3]` Này các Tỷ-kheo, ví như một cây non, có người thỉnh thoảng vun xới các rễ, thỉnh thoảng bỏ thêm phân, thỉnh thoảng tưới thêm nước. Này các Tỷ-kheo, cây non ấy được nuôi dưỡng như vậy, được tiếp tế như vậy, có thể lớn lên, tăng trưởng, lớn mạnh.</p><p>`[Vi-n 4]` Cũng vậy, này các Tỷ-kheo, ai sống thấy vị ngọt trong các pháp kiết sử, ái được tăng trưởng. Do duyên ái, thủ sanh khởi… (như trên)… Như vậy là toàn bộ khổ uẩn này tập khởi.</p><p>`[Vi-n 5]` Này các Tỷ-kheo, ai sống thấy sự nguy hiểm trong các pháp kiết sử, ái được đoạn diệt. Do ái diệt nên thủ diệt… (như trên)… Như vậy là toàn bộ khổ uẩn này đoạn diệt.</p><p>`[Vi-n 6]` Này các Tỷ-kheo, ví như một cây non, có người đến, cầm cái cuốc và cái giỏ. Người ấy chặt đứt rễ của cây ấy, sau khi chặt đứt, người ấy đào cái mương. Sau khi đào cái mương, người ấy nhổ lên các rễ lớn cho đến các rễ con và rễ phụ. Rồi người ấy chặt cây ấy thành từng khúc. Sau khi chặt từng khúc, người ấy bửa. Sau khi bửa, người ấy chẻ thành từng miếng nhỏ. Sau khi chẻ thành từng miếng nhỏ, người ấy phơi giữa gió và nắng. Sau khi phơi giữa nắng và gió, người ấy lấy lửa đốt. Sau khi lấy lửa đốt, người ấy vun thành đống tro. Sau khi vun thành đống tro, người ấy sàng tro ấy giữa gió lớn hay đổ tro ấy vào dòng nước mạnh cho nước cuốn đi. Như vậy, này các Tỷ-kheo, cây non ấy, rễ bị cắt đứt, làm thành như thân cây ta-la, làm cho không thể tái sanh, trong tương lai không thể sống lại được.</p><p>`[Vi-n 7]` Cũng vậy, này các Tỷ-kheo, ai sống thấy sự nguy hiểm trong các pháp kiết sử, ái được đoạn diệt. Do ái diệt nên thủ diệt… (như trên)… Như vậy là toàn bộ khổ uẩn này đoạn diệt.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

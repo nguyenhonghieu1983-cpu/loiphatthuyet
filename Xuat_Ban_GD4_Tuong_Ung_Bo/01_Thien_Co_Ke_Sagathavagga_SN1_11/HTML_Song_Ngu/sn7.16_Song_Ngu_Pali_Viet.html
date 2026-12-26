@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 7.16 — Kinh Paccanīka (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 7.16 · Kinh Paccanīka</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn7.15_Song_Ngu_Pali_Viet.html">&larr; SN 7.15</a> · <a class="nav-link" href="sn7.17_Song_Ngu_Pali_Viet.html">SN 7.17 &rarr;</a></div>
+    <h1 class="doc-title">SN 7.16 — Kinh Paccanīka</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Paccanīkasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Có Kệ (Sagāthavagga) — Tương Ưng Bà-la-môn (Brāhmaṇasaṁyutta) — Phẩm 2: Phẩm Cư Sĩ (Upāsakavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 22 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn7.16:0.1"><div class="vi-line"><span class="seg-id">sn7.16:0.1</span> Tương Ưng Bộ Kinh 7.16</div><div class="pali-line">Saṁyutta Nikāya 7.16</div></div><div class="seg seg-para" id="seg-sn7.16:0.2"><div class="vi-line"><span class="seg-id">sn7.16:0.2</span> 2. Phẩm Cư Sĩ (Upāsakavagga)</div><div class="pali-line">2. Upāsakavagga</div></div><div class="seg seg-h1" id="seg-sn7.16:0.3"><div class="vi-line"><span class="seg-id">sn7.16:0.3</span> Kinh Paccanīka (Paccanīkasutta)</div><div class="pali-line">Paccanīkasutta</div></div><div class="seg seg-para" id="seg-sn7.16:1.1"><div class="vi-line"><span class="seg-id">sn7.16:1.1</span> Nhân duyên tại Xá-vệ.</div><div class="pali-line">Sāvatthinidānaṁ.</div></div><div class="seg seg-para" id="seg-sn7.16:1.2"><div class="vi-line"><span class="seg-id">sn7.16:1.2</span> Lúc bấy giờ, tại Xá-vệ có một vị Bà-la-môn tên là Paccanīkasāta đang sinh sống.</div><div class="pali-line">Tena kho pana samayena paccanīkasāto nāma brāhmaṇo sāvatthiyaṁ paṭivasati.</div><div class="diff-note"><strong>Đối chiếu (sn7.16:1.2):</strong> Ghi chú đối chiếu: Giữ nguyên nhân danh Paccanīkasāta chuẩn MS (nghĩa đen: kẻ ưa chống đối / thích nói ngược, paccanīka + sāta), không thêm lời giải thích ngoài bản gốc Pāli như bản EN Sujato.</div></div><div class="seg seg-para" id="seg-sn7.16:1.3"><div class="vi-line"><span class="seg-id">sn7.16:1.3</span> Rồi Bà-la-môn Paccanīkasāta suy nghĩ như sau:</div><div class="pali-line">Atha kho paccanīkasātassa brāhmaṇassa etadahosi:</div></div><div class="seg seg-para" id="seg-sn7.16:1.4"><div class="vi-line"><span class="seg-id">sn7.16:1.4</span> “Hay là ta hãy đi đến chỗ Sa-môn Gotama.</div><div class="pali-line">“yannūnāhaṁ yena samaṇo gotamo tenupasaṅkameyyaṁ.</div></div><div class="seg seg-para" id="seg-sn7.16:1.5"><div class="vi-line"><span class="seg-id">sn7.16:1.5</span> Bất cứ điều gì Sa-môn Gotama nói ra, ta cũng đều sẽ phản bác lại.”</div><div class="pali-line">Yaṁ yadeva samaṇo gotamo bhāsissati taṁ tadevassāhaṁ paccanīkāssan”ti.</div></div><div class="seg seg-para" id="seg-sn7.16:1.6"><div class="vi-line"><span class="seg-id">sn7.16:1.6</span> Lúc bấy giờ, Thế Tôn đang đi kinh hành ngoài trời.</div><div class="pali-line">Tena kho pana samayena bhagavā abbhokāse caṅkamati.</div></div><div class="seg seg-para" id="seg-sn7.16:1.7"><div class="vi-line"><span class="seg-id">sn7.16:1.7</span> Rồi Bà-la-môn Paccanīkasāta đi đến chỗ Thế Tôn; khi đến nơi, ông nói với Thế Tôn đang đi kinh hành:</div><div class="pali-line">Atha kho paccanīkasāto brāhmaṇo yena bhagavā tenupasaṅkami; upasaṅkamitvā bhagavantaṁ caṅkamantaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-sn7.16:1.8"><div class="vi-line"><span class="seg-id">sn7.16:1.8</span> “Này Sa-môn, hãy thuyết Pháp đi.”</div><div class="pali-line">“bhaṇa samaṇadhamman”ti.</div><div class="diff-note"><strong>Đối chiếu (sn7.16:1.8):</strong> Ghi chú đối chiếu: R1-08 (REJECTED): giữ cách tách truyền thống &#x27;bhaṇa, samaṇa, dhammaṁ&#x27;; lưu chú cách ghép MS &#x27;samaṇadhamman&#x27;.</div></div><div class="seg seg-verse" id="seg-sn7.16:2.1"><div class="vi-line"><span class="seg-id">sn7.16:2.1</span> “Đối với kẻ ưa chống đối,</div><div class="pali-line">“Na paccanīkasātena,</div><div class="diff-note"><strong>Đối chiếu (sn7.16:2.1):</strong> Ghi chú đối chiếu: Hiệu đính triệt để sai lệch và phần thêm câu của HTMC (bản HTMC tự thêm ‘Không thuyết pháp với ông, Này Paccanìka!’ và ‘Làm sao nói tốt đẹp / Vị ấy nói tốt đẹp’ không hề có trong Pāli MS). Giữ đúng 8 dòng kệ MS và chơi chữ paccanīkasāta.</div></div><div class="seg seg-verse" id="seg-sn7.16:2.2"><div class="vi-line"><span class="seg-id">sn7.16:2.2</span> lời khéo nói không dễ hiểu;</div><div class="pali-line">suvijānaṁ subhāsitaṁ;</div></div><div class="seg seg-verse" id="seg-sn7.16:2.3"><div class="vi-line"><span class="seg-id">sn7.16:2.3</span> với người tâm ô nhiễm,</div><div class="pali-line">Upakkiliṭṭhacittena,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn7.16:2.4"><div class="vi-line"><span class="seg-id">sn7.16:2.4</span> và đầy tính hung hăng.</div><div class="pali-line">sārambhabahulena ca.</div></div><div class="seg seg-verse" id="seg-sn7.16:3.1"><div class="vi-line"><span class="seg-id">sn7.16:3.1</span> Còn ai trừ bỏ được tính hung hăng,</div><div class="pali-line">Yo ca vineyya sārambhaṁ,</div></div><div class="seg seg-verse" id="seg-sn7.16:3.2"><div class="vi-line"><span class="seg-id">sn7.16:3.2</span> và lòng bất tín nơi tâm,</div><div class="pali-line">appasādañca cetaso;</div></div><div class="seg seg-verse" id="seg-sn7.16:3.3"><div class="vi-line"><span class="seg-id">sn7.16:3.3</span> buông bỏ lòng hiềm hận,</div><div class="pali-line">Āghātaṁ paṭinissajja,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn7.16:3.4"><div class="vi-line"><span class="seg-id">sn7.16:3.4</span> người ấy mới hiểu được lời khéo nói.”</div><div class="pali-line">sa ve jaññā subhāsitan”ti.</div></div><div class="seg seg-para" id="seg-sn7.16:4.1"><div class="vi-line"><span class="seg-id">sn7.16:4.1</span> Khi được nghe nói vậy, Bà-la-môn Paccanīkasāta nói với Thế Tôn:</div><div class="pali-line">Evaṁ vutte, paccanīkasāto brāhmaṇo bhagavantaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-sn7.16:4.2"><div class="vi-line"><span class="seg-id">sn7.16:4.2</span> “Thật vi diệu thay, thưa Tôn giả Gotama! Thật vi diệu thay, thưa Tôn giả Gotama! …</div><div class="pali-line">“abhikkantaṁ, bho gotama, abhikkantaṁ, bho gotama …pe…</div><div class="diff-note"><strong>Đối chiếu (sn7.16:4.2):</strong> Ghi chú đối chiếu: R1-10 (ACCEPTED): thống nhất &#x27;…pe…&#x27; → &#x27;…&#x27; trên toàn lô sn7_b05 và các lô SN 7 trước (sn7.2–sn7.9).</div></div><div class="seg seg-para" id="seg-sn7.16:4.3"><div class="vi-line"><span class="seg-id">sn7.16:4.3</span> Mong Tôn giả Gotama nhận tôi làm người cư sĩ, quy y từ hôm nay cho đến trọn đời.”</div><div class="pali-line">upāsakaṁ maṁ bhavaṁ gotamo dhāretu ajjatagge pāṇupetaṁ saraṇaṁ gatan”ti.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn7.15_Song_Ngu_Pali_Viet.html">&larr; SN 7.15</a> · <a class="nav-link" href="sn7.17_Song_Ngu_Pali_Viet.html">SN 7.17 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>7.16. Paccaniika</h2><p>- **Mã kinh:** `SN 7.16` (*Paccanīkasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 7 — Brāhmaṇasaṁyutta<br>- **Phẩm / Chương:** II: Phẩm Cư Sĩ<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 7.16 — *Paccanīkasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN07/sn7.16_Paccanikasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn7.16/vi/minh_chau](https://suttacentral.net/sn7.16/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Nhân duyên ở *Sāvatthi*.</p><p>`[Vi-n 2]` Lúc bấy giờ Bà-la-môn tên là Paccaniikasàta ở tại *Sāvatthi*.</p><p>`[Vi-n 3]` Rồi Bà-la-môn Paccaniikasàta suy nghĩ như sau: “Ta hãy đi đến Sa-môn *Gotama*, và Sa-môn *Gotama* có nói điều gì, ta sẽ nói lời phản ngược lại”.</p><p>`[Vi-n 4]` Lúc bấy giờ Thế Tôn đang đi kinh hành ngoài trời.</p><p>`[Vi-n 5]` Rồi Ba-la-môn Paccaniikasàta đi đến Thế Tôn; sau khi đến, nói với Thế Tôn đang đi kinh hành:</p><p>—Này Sa-môn, hãy thuyết pháp.</p><p>&gt; Không thuyết pháp với ông,<br>&gt; Này Paccanìka!<br>&gt; Tâm ông thật ô uế,<br>&gt; Và đầy những thù hận,<br>&gt; Làm sao biết tốt đẹp,<br>&gt; Làm sao nói tốt đẹp!<br>&gt; Ai nhiếp phục thù hận,<br>&gt; Nhiếp phục tâm chống đối,<br>&gt; Từ bỏ mọi sân tâm,<br>&gt; Vị ấy biết tốt đẹp,<br>&gt; Vị ấy nói tốt đẹp.</p><p>`[Vi-n 7]` Khi được nghe nói vậy, Bà-la-môn Paccaniikasàta bạch Thế Tôn:</p><p>—Thật vi diệu thay, Tôn giả *Gotama*! … Mong Tôn giả *Gotama* nhận con làm đệ tử cư sĩ, từ nay cho đến mạng chung, con trọn đời quy ngưỡng!</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

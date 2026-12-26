@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 17.38-43 — Sáu Kinh Bắt Đầu Bằng Kinh Cha (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 17.38-43 · Sáu Kinh Bắt Đầu Bằng Kinh Cha</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP2_THIEN_NHAN_DUYEN.html">Mục lục</a> · <a class="nav-link" href="sn17.37_Song_Ngu_Pali_Viet.html">&larr; SN 17.37</a> · <a class="nav-link" href="sn18.1_Song_Ngu_Pali_Viet.html">SN 18.1 &rarr;</a></div>
+    <h1 class="doc-title">SN 17.38-43 — Sáu Kinh Bắt Đầu Bằng Kinh Cha</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Pitusuttādichakka</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Nhân Duyên (Nidānavagga) — Tương Ưng Lợi Đắc Cung Kính (Lābhasakkārasaṁyutta) — Phẩm 4: Phẩm Thứ Tư (Catutthavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 26 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn17.38-43:0.1"><div class="vi-line"><span class="seg-id">sn17.38-43:0.1</span> Tương Ưng Bộ 17.38–43</div><div class="pali-line">Saṁyutta Nikāya 17.38–43</div></div><div class="seg seg-para" id="seg-sn17.38-43:0.2"><div class="vi-line"><span class="seg-id">sn17.38-43:0.2</span> Phẩm 4: Phẩm Thứ Tư (Catutthavagga)</div><div class="pali-line">4. Catutthavagga</div></div><div class="seg seg-h1" id="seg-sn17.38-43:0.3"><div class="vi-line"><span class="seg-id">sn17.38-43:0.3</span> Sáu Kinh Bắt Đầu Bằng Kinh Cha</div><div class="pali-line">Pitusuttādichakka</div></div><div class="seg seg-para" id="seg-sn17.38-43:1.1"><div class="vi-line"><span class="seg-id">sn17.38-43:1.1</span> Trú tại Xá-vệ.</div><div class="pali-line">Sāvatthiyaṁ viharati.</div></div><div class="seg seg-para" id="seg-sn17.38-43:1.2"><div class="vi-line"><span class="seg-id">sn17.38-43:1.2</span> “Này các Tỷ-kheo, lợi đắc, cung kính và danh vọng thật khắc nghiệt, cay đắng, thô bạo, là chướng ngại cho sự chứng đạt an ổn vô thượng khỏi các ách phược.</div><div class="pali-line">“Dāruṇo, bhikkhave, lābhasakkārasiloko kaṭuko pharuso antarāyiko anuttarassa yogakkhemassa adhigamāya.</div></div><div class="seg seg-para" id="seg-sn17.38-43:1.3"><div class="vi-line"><span class="seg-id">sn17.38-43:1.3</span> Ở đây, này các Tỷ-kheo, lấy tâm quán biết tâm của một người nào đó, Ta rõ biết như sau:</div><div class="pali-line">Idhāhaṁ, bhikkhave, ekaccaṁ puggalaṁ evaṁ cetasā ceto paricca pajānāmi:</div></div><div class="seg seg-para" id="seg-sn17.38-43:1.4"><div class="vi-line"><span class="seg-id">sn17.38-43:1.4</span> ‘Vị Tôn giả này dẫu vì cha …</div><div class="pali-line">‘na cāyamāyasmā pitupi hetu …pe…</div><div class="diff-note"><strong>Đối chiếu (sn17.38-43:1.4):</strong> Đối chiếu HT. Thích Minh Châu: “Dầu cho vì người cha đáng kính … ”. / “Dầu cho vì người anh … ”. / “Dầu cho vì người chị … ”. / … — Cân bằng một cặp ngoặc đơn cong ‘…’ kéo dài từ 1.4 đến 1.10 khớp Bilara MS (sq=0); bỏ &#x27;đáng kính&#x27; (1.4) và không thêm &#x27;as in SN 17.37&#x27; như EN Sujato tại 1.5; giữ nghĩa bao quát cả lớn lẫn nhỏ của &#x27;bhātu&#x27; (&#x27;anh hay em trai&#x27;) và &#x27;bhaginī&#x27; (&#x27;chị hay em gái&#x27;).</div></div><div class="seg seg-para" id="seg-sn17.38-43:1.5"><div class="vi-line"><span class="seg-id">sn17.38-43:1.5</span> (Cần triển khai đầy đủ) …</div><div class="pali-line">(vitthāretabbaṁ) …</div></div><div class="seg seg-para" id="seg-sn17.38-43:1.6"><div class="vi-line"><span class="seg-id">sn17.38-43:1.6</span> dẫu vì anh hay em trai …</div><div class="pali-line">bhātupi hetu …</div></div><div class="seg seg-para" id="seg-sn17.38-43:1.7"><div class="vi-line"><span class="seg-id">sn17.38-43:1.7</span> dẫu vì chị hay em gái …</div><div class="pali-line">bhaginiyāpi hetu …</div></div><div class="seg seg-para" id="seg-sn17.38-43:1.8"><div class="vi-line"><span class="seg-id">sn17.38-43:1.8</span> dẫu vì con trai …</div><div class="pali-line">puttassapi hetu …</div></div><div class="seg seg-para" id="seg-sn17.38-43:1.9"><div class="vi-line"><span class="seg-id">sn17.38-43:1.9</span> dẫu vì con gái …</div><div class="pali-line">dhītuyāpi hetu …</div></div><div class="seg seg-para" id="seg-sn17.38-43:1.10"><div class="vi-line"><span class="seg-id">sn17.38-43:1.10</span> dẫu vì người vợ cũng không cố ý nói dối.’</div><div class="pali-line">pajāpatiyāpi hetu sampajānamusā bhāseyyā’ti.</div></div><div class="seg seg-para" id="seg-sn17.38-43:1.11"><div class="vi-line"><span class="seg-id">sn17.38-43:1.11</span> Thế rồi một thời gian sau, Ta thấy người ấy bị lợi đắc, cung kính và danh vọng áp đảo, tâm bị chiếm lĩnh, đang cố ý nói dối.</div><div class="pali-line">Tamenaṁ passāmi aparena samayena lābhasakkārasilokena abhibhūtaṁ pariyādiṇṇacittaṁ sampajānamusā bhāsantaṁ.</div></div><div class="seg seg-para" id="seg-sn17.38-43:1.12"><div class="vi-line"><span class="seg-id">sn17.38-43:1.12</span> Như vậy, này các Tỷ-kheo, lợi đắc, cung kính và danh vọng thật khắc nghiệt, cay đắng, thô bạo, là chướng ngại cho sự chứng đạt an ổn vô thượng khỏi các ách phược.</div><div class="pali-line">Evaṁ dāruṇo kho, bhikkhave, lābhasakkārasiloko kaṭuko pharuso antarāyiko anuttarassa yogakkhemassa adhigamāya.</div></div><div class="seg seg-para" id="seg-sn17.38-43:1.13"><div class="vi-line"><span class="seg-id">sn17.38-43:1.13</span> Do vậy, này các Tỷ-kheo, cần phải học tập như sau:</div><div class="pali-line">Tasmātiha, bhikkhave, evaṁ sikkhitabbaṁ:</div></div><div class="seg seg-para" id="seg-sn17.38-43:1.14"><div class="vi-line"><span class="seg-id">sn17.38-43:1.14</span> ‘Chúng ta sẽ từ bỏ lợi đắc, cung kính và danh vọng đã sinh khởi, và lợi đắc, cung kính và danh vọng đã sinh khởi sẽ không xâm chiếm và ngự trị trong tâm chúng ta.’</div><div class="pali-line">‘uppannaṁ lābhasakkārasilokaṁ pajahissāma, na ca no uppanno lābhasakkārasiloko cittaṁ pariyādāya ṭhassatī’ti.</div></div><div class="seg seg-para" id="seg-sn17.38-43:1.15"><div class="vi-line"><span class="seg-id">sn17.38-43:1.15</span> Này các Tỷ-kheo, các ông cần phải học tập như vậy.”</div><div class="pali-line">Evañhi vo, bhikkhave, sikkhitabban”ti.</div></div><div class="seg seg-para" id="seg-sn17.38-43:1.16"><div class="vi-line"><span class="seg-id">sn17.38-43:1.16</span> Kinh thứ mười ba.</div><div class="pali-line">Terasamaṁ.</div></div><div class="seg seg-para" id="seg-sn17.38-43:1.17"><div class="vi-line"><span class="seg-id">sn17.38-43:1.17</span> Phẩm thứ tư.</div><div class="pali-line">Catuttho vaggo.</div></div><div class="seg seg-para" id="seg-sn17.38-43:2.0"><div class="vi-line"><span class="seg-id">sn17.38-43:2.0</span> Kệ tóm tắt phẩm này:</div><div class="pali-line">Tassuddānaṁ</div><div class="diff-note"><strong>Đối chiếu (sn17.38-43:2.0):</strong> Đối chiếu HT. Thích Minh Châu: (bị lược bỏ toàn bộ kệ tóm tắt và dòng kết Tương Ưng trong bản số hóa HTMC) — Khôi phục trọn vẹn kệ tóm tắt Phẩm 4 (4 câu thất ngôn điểm đủ 13 kinh 31–43) và dòng kết Lābhasakkārasaṁyutta theo nguyên bản MS và quy chuẩn kết Samyutta của pipeline (sn16.13:6.7, config.py).</div></div><div class="seg seg-verse" id="seg-sn17.38-43:2.1"><div class="vi-line"><span class="seg-id">sn17.38-43:2.1</span> Chia rẽ, thiện căn và hai pháp,</div><div class="pali-line">Bhindi mūlaṁ duve dhammā,</div><div class="diff-note"><strong>Đối chiếu (sn17.38-43:2.1):</strong> Đối chiếu HT. Thích Minh Châu: (bị lược bỏ kệ tóm tắt trong bản số hóa HTMC) — T2 chấp thuận R1-07: đổi T1 &#x27;căn thiện&#x27; thành &#x27;thiện căn&#x27; đồng bộ với sn17.32:0.3 và sn17.32:1.3.</div></div><div class="seg seg-verse" id="seg-sn17.38-43:2.2"><div class="vi-line"><span class="seg-id">sn17.38-43:2.2</span> Rời đi, cỗ xe cùng người mẹ;</div><div class="pali-line">pakkantaṁ ratha mātari;</div><div class="diff-note"><strong>Đối chiếu (sn17.38-43:2.2):</strong> Đối chiếu HT. Thích Minh Châu: (bị lược bỏ kệ tóm tắt trong bản số hóa HTMC) — T2 chấp thuận R1-08: đổi T1 &#x27;cùng kinh mẹ;&#x27; thành &#x27;cùng người mẹ;&#x27; bỏ từ &#x27;kinh&#x27; thiếu nhất quán và đối xứng với &#x27;cùng người vợ.&#x27; ở :2.4.</div></div><div class="seg seg-verse" id="seg-sn17.38-43:2.3"><div class="vi-line"><span class="seg-id">sn17.38-43:2.3</span> Cha, anh em trai, chị em gái,</div><div class="pali-line">Pitā bhātā ca bhaginī,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn17.38-43:2.4"><div class="vi-line"><span class="seg-id">sn17.38-43:2.4</span> Con trai, con gái cùng người vợ.</div><div class="pali-line">putto dhītā pajāpatīti.</div></div><div class="seg seg-para" id="seg-sn17.38-43:2.5"><div class="vi-line"><span class="seg-id">sn17.38-43:2.5</span> Tương Ưng Lợi Đắc Cung Kính (Lābhasakkārasaṁyutta) đến đây là hoàn tất.</div><div class="pali-line">Lābhasakkārasaṁyuttaṁ samattaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP2_THIEN_NHAN_DUYEN.html">Mục lục</a> · <a class="nav-link" href="sn17.37_Song_Ngu_Pali_Viet.html">&larr; SN 17.37</a> · <a class="nav-link" href="sn18.1_Song_Ngu_Pali_Viet.html">SN 18.1 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>17.38–43. Cha, Anh, Chị, Con Trai, Con Gái, Vợ</h2><p>- **Mã kinh:** `SN 17.38-43` (*Pitusuttādichakka*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 17 — Lābhasakkārasaṁyutta<br>- **Phẩm / Chương:** IV: Phẩm Thứ Tư<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 17.38-43 — *Pitusuttādichakka*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN17/sn17.38-43_Pitusuttadichakka.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn17.38-43/vi/minh_chau](https://suttacentral.net/sn17.38-43/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` … Tại *Sāvatthi*.</p><p>`[Vi-n 2]` —Khổ lụy, này các Tỷ-kheo, là lợi đắc, cung kính, danh vọng; thật tà đắng cay, ác độc, là chướng ngại pháp cho sự chứng đắc vô thượng an ổn, khỏi các khổ ách.</p><p>`[Vi-n 3]` Ở đây, này các Tỷ-kheo, với tâm của Ta, Ta biết được tâm của một người như sau:</p><p>“Dầu cho vì người cha đáng kính … ”.</p><p>“Dầu cho vì người anh … ”.</p><p>“Dầu cho vì người chị … ”.</p><p>“Dầu cho vì con trai … ”.</p><p>“Dầu cho vì con gái … ”.</p><p>“Dầu cho vì người vợ, cũng không cố ý nói láo”. Nhưng trong một thời gian khác, Ta thấy người ấy bị lợi đắc, cung kính, danh vọng chi phối, tâm bị xâm chiếm đã cố ý nói láo.</p><p>`[Vi-n 4]` Như vậy, khổ lụy, này các Tỷ-kheo, là lợi đắc, cung kính, danh vọng; thật là đắng cay, ác độc, là chướng ngại pháp do sự chứng đắc vô thượng an ổn, khỏi các khổ ách.</p><p>`[Vi-n 5]` Do vậy, này các Tỷ-kheo, cần phải học tập như sau: “Ðối với các lợi đắc, cung kính, danh vọng đã đến, chúng ta hãy từ bỏ chúng. Ðối với các lợi đắc, cung kính, danh vọng chưa đến, chúng ta không để chúng xâm chiếm tâm và an trú”.</p><p>`[Vi-n 6]` Như vậy, này các Tỷ-kheo, các Ông cần phải học tập.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh and Aminah Borg-Luck.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

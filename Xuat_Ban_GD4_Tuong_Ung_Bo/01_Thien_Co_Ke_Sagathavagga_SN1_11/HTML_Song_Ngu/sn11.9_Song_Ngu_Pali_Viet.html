@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 11.9 — Kinh Các Đạo Sĩ Ở Rừng (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 11.9 · Kinh Các Đạo Sĩ Ở Rừng</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn11.8_Song_Ngu_Pali_Viet.html">&larr; SN 11.8</a> · <a class="nav-link" href="sn11.10_Song_Ngu_Pali_Viet.html">SN 11.10 &rarr;</a></div>
+    <h1 class="doc-title">SN 11.9 — Kinh Các Đạo Sĩ Ở Rừng</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Araññāyatanaisisutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Có Kệ (Sagāthavagga) — Tương Ưng Thiên Chủ Đế-thích (Sakkasaṁyutta) — Phẩm 1: Phẩm Thứ Nhất (Paṭhamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 18 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn11.9:0.1"><div class="vi-line"><span class="seg-id">sn11.9:0.1</span> Tương Ưng Bộ Kinh 11.9</div><div class="pali-line">Saṁyutta Nikāya 11.9</div></div><div class="seg seg-para" id="seg-sn11.9:0.2"><div class="vi-line"><span class="seg-id">sn11.9:0.2</span> 1. Phẩm Thứ Nhất</div><div class="pali-line">1. Paṭhamavagga</div></div><div class="seg seg-h1" id="seg-sn11.9:0.3"><div class="vi-line"><span class="seg-id">sn11.9:0.3</span> Kinh Các Đạo Sĩ Ở Rừng (Araññāyatanaisi)</div><div class="pali-line">Araññāyatanaisisutta</div></div><div class="seg seg-para" id="seg-sn11.9:1.1"><div class="vi-line"><span class="seg-id">sn11.9:1.1</span> Tại Xá-vệ.</div><div class="pali-line">Sāvatthiyaṁ.</div></div><div class="seg seg-para" id="seg-sn11.9:1.2"><div class="vi-line"><span class="seg-id">sn11.9:1.2</span> “Thuở xưa, này các Tỷ-kheo, có nhiều vị đạo sĩ có giới hạnh, có thiện pháp, cư trú trong các chòi lá nơi vùng rừng hoang.</div><div class="pali-line">“Bhūtapubbaṁ, bhikkhave, sambahulā isayo sīlavanto kalyāṇadhammā araññāyatane paṇṇakuṭīsu sammanti.</div></div><div class="seg seg-para" id="seg-sn11.9:1.3"><div class="vi-line"><span class="seg-id">sn11.9:1.3</span> Rồi, này các Tỷ-kheo, Thiên chủ Đế-thích và Vepacitti, vua các A-tu-la, đi đến chỗ các vị đạo sĩ có giới hạnh, có thiện pháp ấy.</div><div class="pali-line">Atha kho, bhikkhave, sakko ca devānamindo vepacitti ca asurindo yena te isayo sīlavanto kalyāṇadhammā tenupasaṅkamiṁsu.</div></div><div class="seg seg-para" id="seg-sn11.9:1.4"><div class="vi-line"><span class="seg-id">sn11.9:1.4</span> Rồi, này các Tỷ-kheo, Vepacitti, vua các A-tu-la, mang đôi dép nhiều lớp, đeo gươm, có lọng che trên đầu, bước vào am thất qua cửa chính, rồi xem thường, để các vị đạo sĩ có giới hạnh, có thiện pháp ấy sang một bên mà đi vượt qua.</div><div class="pali-line">Atha kho, bhikkhave, vepacitti asurindo paṭaliyo upāhanā ārohitvā khaggaṁ olaggetvā chattena dhāriyamānena aggadvārena assamaṁ pavisitvā te isayo sīlavante kalyāṇadhamme apabyāmato karitvā atikkami.</div><div class="diff-note"><strong>Đối chiếu (sn11.9:1.4):</strong> Đối chiếu HT. Thích Minh Châu: miệt thị và phạm thượng các vị ẩn sĩ trì giới, tánh hiền thiện ấy. — T2 thay cách dịch quá lịch sự ở T1 (`giữ khoảng cách`) bằng `xem thường, để các vị đạo sĩ có giới hạnh, có thiện pháp ấy sang một bên mà đi vượt qua.` đúng DPD/PED/Spk `apabyāmato karitvā`.</div></div><div class="seg seg-para" id="seg-sn11.9:1.5"><div class="vi-line"><span class="seg-id">sn11.9:1.5</span> Còn, này các Tỷ-kheo, Thiên chủ Đế-thích tháo đôi dép nhiều lớp, trao gươm cho người khác, hạ lọng xuống, bước vào am thất ngay qua lối cửa, rồi đứng ở cuối chiều gió, chắp tay cung kính đảnh lễ các vị đạo sĩ có giới hạnh, có thiện pháp ấy.</div><div class="pali-line">Atha kho, bhikkhave, sakko devānamindo paṭaliyo upāhanā orohitvā khaggaṁ aññesaṁ datvā chattaṁ apanāmetvā dvāreneva assamaṁ pavisitvā te isayo sīlavante kalyāṇadhamme anuvātaṁ pañjaliko namassamāno aṭṭhāsi.</div><div class="diff-note"><strong>Đối chiếu (sn11.9:1.5):</strong> Đối chiếu HT. Thích Minh Châu: đi vào am thất bằng cửa phụ, đứng phía sau các ẩn sĩ trì giới, tánh hiền thiện ấy, chấp tay vái chào. — Hiệu đính `dvāreneva` (T2 bỏ `ấy` -&gt; `ngay qua lối cửa`) và `anuvātaṁ` (T2 rõ nghĩa -&gt; `đứng ở cuối chiều gió`).</div></div><div class="seg seg-para" id="seg-sn11.9:1.6"><div class="vi-line"><span class="seg-id">sn11.9:1.6</span> Rồi, này các Tỷ-kheo, các vị đạo sĩ có giới hạnh, có thiện pháp ấy nói bài kệ với Thiên chủ Đế-thích:</div><div class="pali-line">Atha kho, bhikkhave, te isayo sīlavanto kalyāṇadhammā sakkaṁ devānamindaṁ gāthāya ajjhabhāsiṁsu:</div></div><div class="seg seg-verse" id="seg-sn11.9:2.1"><div class="vi-line"><span class="seg-id">sn11.9:2.1</span> ‘Mùi của các đạo sĩ tu tập lâu năm,</div><div class="pali-line">‘Gandho isīnaṁ ciradikkhitānaṁ,</div></div><div class="seg seg-verse" id="seg-sn11.9:2.2"><div class="vi-line"><span class="seg-id">sn11.9:2.2</span> thoát ra từ thân, bay theo làn gió;</div><div class="pali-line">Kāyā cuto gacchati mālutena;</div></div><div class="seg seg-verse" id="seg-sn11.9:2.3"><div class="vi-line"><span class="seg-id">sn11.9:2.3</span> hãy lùi ra khỏi chỗ này, hỡi vị ngàn mắt,</div><div class="pali-line">Ito paṭikkamma sahassanetta,</div><div class="diff-note"><strong>Đối chiếu (sn11.9:2.3):</strong> Đối chiếu HT. Thích Minh Châu: Từ đó thổi đến người. / Ôi vị có ngàn mắt, — Hiệu đính động từ `Ito paṭikkamma` là mệnh lệnh “hãy lùi ra khỏi chỗ này” (bản cũ dịch nhầm thành gió “từ đó thổi đến người”); bảo toàn chuẩn xác danh hiệu `sahassanetta` = “ngàn mắt”.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn11.9:2.4"><div class="vi-line"><span class="seg-id">sn11.9:2.4</span> mùi của các đạo sĩ vốn bất tịnh, này Thiên vương.’</div><div class="pali-line">Gandho isīnaṁ asuci devarājā’ti.</div><div class="diff-note"><strong>Đối chiếu (sn11.9:2.4):</strong> Đối chiếu HT. Thích Minh Châu: Mùi hương các ẩn sĩ, / Bất tịnh, này Thiên vương. — T2 thống nhất `gandho` = `mùi` (bỏ `hương` mâu thuẫn với `bất tịnh`) trên cả 4 dòng `2.1, 2.4, 3.1, 3.4` và ở `3.5` sửa `nơi đây` thành `bởi đối với điều ấy,` (`hi + ettha`).</div></div><div class="seg seg-verse" id="seg-sn11.9:3.1"><div class="vi-line"><span class="seg-id">sn11.9:3.1</span> ‘Mùi của các đạo sĩ tu tập lâu năm,</div><div class="pali-line">‘Gandho isīnaṁ ciradikkhitānaṁ,</div></div><div class="seg seg-verse" id="seg-sn11.9:3.2"><div class="vi-line"><span class="seg-id">sn11.9:3.2</span> thoát ra từ thân, cứ để bay theo làn gió;</div><div class="pali-line">Kāyā cuto gacchatu mālutena;</div></div><div class="seg seg-verse" id="seg-sn11.9:3.3"><div class="vi-line"><span class="seg-id">sn11.9:3.3</span> như vòng hoa muôn sắc đội trên đầu,</div><div class="pali-line">Sucitrapupphaṁ sirasmiṁva mālaṁ,</div></div><div class="seg seg-verse" id="seg-sn11.9:3.4"><div class="vi-line"><span class="seg-id">sn11.9:3.4</span> bạch các Ngài, chúng tôi mong ước mùi ấy;</div><div class="pali-line">Gandhaṁ etaṁ paṭikaṅkhāma bhante;</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn11.9:3.5"><div class="vi-line"><span class="seg-id">sn11.9:3.5</span> bởi đối với điều ấy, chư Thiên chẳng hề khởi tưởng ghê tởm.’”</div><div class="pali-line">Na hettha devā paṭikūlasaññino’”ti.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn11.8_Song_Ngu_Pali_Viet.html">&larr; SN 11.8</a> · <a class="nav-link" href="sn11.10_Song_Ngu_Pali_Viet.html">SN 11.10 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>11.9. Các Ẩn Sĩ Ở Rừng hay Hương</h2><p>- **Mã kinh:** `SN 11.9` (*Araññāyatanaisisutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 11 — Sakkasaṁyutta<br>- **Phẩm / Chương:** I: Phẩm Thứ Nhất<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 11.9 — *Araññāyatanaisisutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN11/sn11.9_Arannayatanaisisutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn11.9/vi/minh_chau](https://suttacentral.net/sn11.9/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Ở *Sāvatthi*.</p><p>`[Vi-n 2]` —Thuở xưa, này các Tỷ-kheo, có nhiều ẩn sĩ trì giới, tánh hiền thiện, sống cùng nhau trong những chòi lá trong rừng.</p><p>`[Vi-n 3]` Rồi này các Tỷ-kheo, Thiên chủ Sakka và Vepacitti, vua các A-tu-la, đi đến các vị ẩn sĩ trì giới, tánh hiền thiện ấy.</p><p>`[Vi-n 4]` Rồi này các Tỷ-kheo, Vepacitti, vua các A-tu-la, sau khi mang giày ống (hia), cầm đao kiếm, có lọng che, đi vào am thất bằng cửa chính, miệt thị và phạm thượng các vị ẩn sĩ trì giới, tánh hiền thiện ấy.</p><p>`[Vi-n 5]` Này các Tỷ-kheo, còn Thiên chủ Sakka thời cởi giày ống, giao kiếm cho người khác, xếp lọng, đi vào am thất bằng cửa phụ, đứng phía sau các ẩn sĩ trì giới, tánh hiền thiện ấy, chấp tay vái chào.</p><p>`[Vi-n 6]` Này các Tỷ-kheo, các vị ẩn sĩ trì giới, tánh hiền thiện ấy nói lên bài kệ với Thiên chủ Sakka:</p><p>&gt; Mùi hương các ẩn sĩ,<br>&gt; Ðã lâu ngày tu hành,<br>&gt; Xuất phát từ thân họ,<br>&gt; Ðược gió thổi mang đi,<br>&gt; Từ đó thổi đến người.<br>&gt; Ôi vị có ngàn mắt,<br>&gt; Mùi hương các ẩn sĩ,<br>&gt; Không được cho thanh tịnh,<br>&gt; Này vị vua chư Thiên.<br>&gt;<br>&gt; Mùi hương các ẩn sĩ,<br>&gt; Ðã lâu ngày tu hành,<br>&gt; Xuất phát từ thân họ,<br>&gt; Hãy được gió mang đi,<br>&gt; Như vòng hoa nhiều loại,<br>&gt; Ðược trang sức trên đầu.<br>&gt; Chư Tôn giả, chúng tôi,<br>&gt; Ước mong được hương ấy,<br>&gt; Không gì ở nơi đây,<br>&gt; Làm chư Thiên ghê tởm.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

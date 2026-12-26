@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 46.16 — Kinh Bị Bệnh Thứ Ba (Tatiyagilānasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 46.16 · Kinh Bị Bệnh Thứ Ba (Tatiyagilānasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn46.15_Song_Ngu_Pali_Viet.html">&larr; SN 46.15</a> · <a class="nav-link" href="sn46.17_Song_Ngu_Pali_Viet.html">SN 46.17 &rarr;</a></div>
+    <h1 class="doc-title">SN 46.16 — Kinh Bị Bệnh Thứ Ba (Tatiyagilānasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Tatiyagilānasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Đại Phẩm (Mahāvagga) — Tương Ưng Giác Chi (Bojjhaṅgasaṁyutta) — Phẩm 2: Phẩm Bệnh (Gilānavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 18 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn46.16:0.1"><div class="vi-line"><span class="seg-id">sn46.16:0.1</span> Tương Ưng Bộ 46.16</div><div class="pali-line">Saṁyutta Nikāya 46.16</div></div><div class="seg seg-para" id="seg-sn46.16:0.2"><div class="vi-line"><span class="seg-id">sn46.16:0.2</span> 2. Phẩm Bệnh</div><div class="pali-line">2. Gilānavagga</div></div><div class="seg seg-h1" id="seg-sn46.16:0.3"><div class="vi-line"><span class="seg-id">sn46.16:0.3</span> Kinh Bị Bệnh Thứ Ba (Tatiyagilānasutta)</div><div class="pali-line">Tatiyagilānasutta</div></div><div class="seg seg-para" id="seg-sn46.16:1.1"><div class="vi-line"><span class="seg-id">sn46.16:1.1</span> Một thời, Thế Tôn trú tại thành Vương Xá, trong Trúc Lâm, tại chỗ nuôi dưỡng loài sóc.</div><div class="pali-line">Ekaṁ samayaṁ bhagavā rājagahe viharati veḷuvane kalandakanivāpe.</div></div><div class="seg seg-para" id="seg-sn46.16:1.2"><div class="vi-line"><span class="seg-id">sn46.16:1.2</span> Lúc bấy giờ, Thế Tôn bị bệnh, đau đớn, lâm bệnh nặng.</div><div class="pali-line">Tena kho pana samayena bhagavā ābādhiko hoti dukkhito bāḷhagilāno.</div></div><div class="seg seg-para" id="seg-sn46.16:1.3"><div class="vi-line"><span class="seg-id">sn46.16:1.3</span> Rồi Tôn giả Mahācunda đi đến chỗ Thế Tôn; sau khi đến, đảnh lễ Thế Tôn rồi ngồi xuống một bên. Khi Tôn giả Mahācunda đã ngồi xuống một bên, Thế Tôn nói điều này:</div><div class="pali-line">Atha kho āyasmā mahācundo yena bhagavā tenupasaṅkami; upasaṅkamitvā bhagavantaṁ abhivādetvā ekamantaṁ nisīdi. Ekamantaṁ nisinnaṁ kho āyasmantaṁ mahācundaṁ bhagavā etadavoca:</div><div class="phil-note"><strong>Ngữ văn học (sn46.16:1.3):</strong> Hiệu đính thể động từ của quá khứ phân từ &#x27;nisinnaṁ&#x27; (R1-02): Trong &#x27;Ekamantaṁ nisinnaṁ kho āyasmantaṁ mahācundaṁ bhagavā etadavoca:&#x27;, &#x27;nisinnaṁ&#x27; (quá khứ phân từ của nisīdati, đối cách số ít giống đực bổ nghĩa cho āyasmantaṁ mahācundaṁ) diễn tả trạng thái đã ngồi yên vị một bên sau hành động &#x27;ekamantaṁ nisīdi&#x27; ở câu trước. T2 sửa &#x27;đang ngồi xuống&#x27; của T1 thành &#x27;Khi Tôn giả Mahācunda đã ngồi xuống một bên, Thế Tôn nói điều này:&#x27; để chính xác về ngữ pháp Pāli.</div><div class="diff-note"><strong>Đối chiếu (sn46.16:1.3):</strong> Đối chiếu HT. Thích Minh Châu: ngồi xuống một bên. Thế Tôn nói với Tôn giả Mahà Cunda đang ngồi xuống một bên: — R1-02 ACCEPTED.</div></div><div class="seg seg-para" id="seg-sn46.16:1.4"><div class="vi-line"><span class="seg-id">sn46.16:1.4</span> “Này Cunda, ông hãy thuyết lên các giác chi.”</div><div class="pali-line">“paṭibhantu taṁ, cunda, bojjhaṅgā”ti.</div><div class="phil-note"><strong>Ngữ văn học (sn46.16:1.4):</strong> Hiệu đính thành ngữ thỉnh thuyết &#x27;paṭibhantu taṁ&#x27; (R1-03): Nguyên bản MS &#x27;“paṭibhantu taṁ, cunda, bojjhaṅgā”ti.&#x27; không có danh từ &#x27;citte&#x27; (&#x27;tâm&#x27;); &#x27;paṭibhantu&#x27; (mệnh lệnh cách ngôi 3 số nhiều của paṭibhāti = hiện khởi sáng tỏ/ứng hiện) đi với đối cách &#x27;taṁ&#x27; là thành ngữ kinh điển để thỉnh mời vị Tỷ-kheo cất lời tuyên thuyết điều hiện khởi rõ ràng (Sāratthappakāsinī chú giải: &#x27;paṭibhantu tanti bhāsituṁ upaṭṭhahantu&#x27;). T2 bỏ chữ &#x27;tâm&#x27; dư và sửa thành &#x27;“Này Cunda, ông hãy thuyết lên các giác chi.”&#x27; để khớp liền mạch với việc Tôn giả Cunda cất lời thuyết ngay ở 2.1 và câu kết 3.1 &#x27;Idamavocāyasmā cundo.&#x27;</div><div class="diff-note"><strong>Đối chiếu (sn46.16:1.4):</strong> Đối chiếu HT. Thích Minh Châu: Này Cunda, hãy nói lên các giác chi. — R1-03 ACCEPTED.</div></div><div class="seg seg-para" id="seg-sn46.16:2.1"><div class="vi-line"><span class="seg-id">sn46.16:2.1</span> “Bạch Thế Tôn, bảy giác chi này do Thế Tôn khéo thuyết giảng, khi được tu tập, được làm cho sung mãn, sẽ đưa đến thắng trí, giác ngộ và Niết-bàn.</div><div class="pali-line">“Sattime, bhante, bojjhaṅgā bhagavatā sammadakkhātā bhāvitā bahulīkatā abhiññāya sambodhāya nibbānāya saṁvattanti.</div></div><div class="seg seg-para" id="seg-sn46.16:2.2"><div class="vi-line"><span class="seg-id">sn46.16:2.2</span> Thế nào là bảy?</div><div class="pali-line">Katame satta?</div></div><div class="seg seg-para" id="seg-sn46.16:2.3"><div class="vi-line"><span class="seg-id">sn46.16:2.3</span> Bạch Thế Tôn, niệm giác chi do Thế Tôn khéo thuyết giảng, khi được tu tập, được làm cho sung mãn, sẽ đưa đến thắng trí, giác ngộ và Niết-bàn … bạch Thế Tôn, xả giác chi do Thế Tôn khéo thuyết giảng, khi được tu tập, được làm cho sung mãn, sẽ đưa đến thắng trí, giác ngộ và Niết-bàn.</div><div class="pali-line">Satisambojjhaṅgo kho, bhante, bhagavatā sammadakkhāto bhāvito bahulīkato abhiññāya sambodhāya nibbānāya saṁvattati …pe… upekkhāsambojjhaṅgo kho, bhante, bhagavatā sammadakkhāto bhāvito bahulīkato abhiññāya sambodhāya nibbānāya saṁvattati.</div></div><div class="seg seg-para" id="seg-sn46.16:2.4"><div class="vi-line"><span class="seg-id">sn46.16:2.4</span> Bạch Thế Tôn, chính bảy giác chi này do Thế Tôn khéo thuyết giảng, khi được tu tập, được làm cho sung mãn, sẽ đưa đến thắng trí, giác ngộ và Niết-bàn.”</div><div class="pali-line">Ime kho, bhante, satta bojjhaṅgā bhagavatā sammadakkhātā bhāvitā bahulīkatā abhiññāya sambodhāya nibbānāya saṁvattantī”ti.</div></div><div class="seg seg-para" id="seg-sn46.16:2.5"><div class="vi-line"><span class="seg-id">sn46.16:2.5</span> “Quả thật, này Cunda, đó là các giác chi;</div><div class="pali-line">“Taggha, cunda, bojjhaṅgā;</div></div><div class="seg seg-para" id="seg-sn46.16:2.6"><div class="vi-line"><span class="seg-id">sn46.16:2.6</span> quả thật, này Cunda, đó là các giác chi.”</div><div class="pali-line">taggha, cunda, bojjhaṅgā”ti.</div></div><div class="seg seg-para" id="seg-sn46.16:3.1"><div class="vi-line"><span class="seg-id">sn46.16:3.1</span> Tôn giả Cunda đã thuyết như vậy.</div><div class="pali-line">Idamavocāyasmā cundo.</div></div><div class="seg seg-para" id="seg-sn46.16:3.2"><div class="vi-line"><span class="seg-id">sn46.16:3.2</span> Bậc Đạo Sư tán thành.</div><div class="pali-line">Samanuñño satthā ahosi.</div></div><div class="seg seg-para" id="seg-sn46.16:3.3"><div class="vi-line"><span class="seg-id">sn46.16:3.3</span> Và Thế Tôn đã bình phục khỏi cơn bệnh ấy.</div><div class="pali-line">Vuṭṭhahi ca bhagavā tamhā ābādhā.</div></div><div class="seg seg-para" id="seg-sn46.16:3.4"><div class="vi-line"><span class="seg-id">sn46.16:3.4</span> Và cơn bệnh ấy của Thế Tôn đã được đoạn trừ như vậy.</div><div class="pali-line">Tathāpahīno ca bhagavato so ābādho ahosīti.</div></div><div class="seg seg-para" id="seg-sn46.16:3.5"><div class="vi-line"><span class="seg-id">sn46.16:3.5</span> Thứ sáu.</div><div class="pali-line">Chaṭṭhaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn46.15_Song_Ngu_Pali_Viet.html">&larr; SN 46.15</a> · <a class="nav-link" href="sn46.17_Song_Ngu_Pali_Viet.html">SN 46.17 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>46.16. Bệnh (3)</h2><p>- **Mã kinh:** `SN 46.16` (*Tatiyagilānasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 46 — Bojjhaṅgasaṁyutta<br>- **Phẩm / Chương:** II: Phẩm Về Bệnh<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 46.16 — *Tatiyagilānasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN46/sn46.16_Tatiyagilanasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn46.16/vi/minh_chau](https://suttacentral.net/sn46.16/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Một thời Thế Tôn ở Vương Xá, rừng Trúc Lâm, tại chỗ nuôi dưỡng các con sóc.</p><p>`[Vi-n 2]` Lúc bấy giờ, Thế Tôn bị bệnh, khổ đau, bị trọng bệnh.</p><p>`[Vi-n 3]` Rồi Tôn giả Mahà *Cunda* đi đến Thế Tôn, sau khi đến, đảnh lễ Thế Tôn rồi ngồi xuống một bên.</p><p>`[Vi-n 4]` Thế Tôn nói với Tôn giả Mahà *Cunda* đang ngồi một bên:</p><p>—Này *Cunda*, hãy thuyết về giác chi.</p><p>`[Vi-n 5]` —Bạch Thế Tôn, có bảy giác chi này do Thế Tôn chơn chánh thuyết giảng, được tu tập, được làm cho sung mãn, đưa đến thắng trí, giác ngộ, Niết-bàn. Thế nào là bảy? Bạch Thế Tôn, niệm giác chi do Thế Tôn chơn chánh thuyết giảng, được tu tập, được làm cho sung mãn, đưa đến thắng trí, giác ngộ, Niết-bàn … Bạch Thế Tôn, xả giác chi do Thế Tôn chơn chánh thuyết giảng, được tu tập, được làm cho sung mãn, đưa đến thắng trí, giác ngộ, Niết-bàn. Bạch Thế Tôn, bảy giác chi này do Thế Tôn chơn chánh thuyết giảng, được tu tập, được làm cho sung mãn, đưa đến thắng trí, giác ngộ, Niết-bàn.</p><p>—Thật vậy, này *Cunda*, chúng là giác chi. Thật vậy, này *Cunda*, chúng là giác chi.</p><p>`[Vi-n 6]` Tôn giả Mahà *Cunda* thuyết như vậy, bậc Ðạo Sư chấp nhận. Và Thế Tôn thoát khỏi bệnh ấy. Bệnh ấy của Thế Tôn được đoạn tận như vậy. (Kinh Hán Tạng: Tăng, Ðại 2,73la)</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

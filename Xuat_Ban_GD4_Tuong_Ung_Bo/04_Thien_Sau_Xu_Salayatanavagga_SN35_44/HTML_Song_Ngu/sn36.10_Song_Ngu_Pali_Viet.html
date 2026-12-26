@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 36.10 — Kinh Căn Bản Là Xúc (Phassamūlakasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 36.10 · Kinh Căn Bản Là Xúc (Phassamūlakasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn36.9_Song_Ngu_Pali_Viet.html">&larr; SN 36.9</a> · <a class="nav-link" href="sn36.11_Song_Ngu_Pali_Viet.html">SN 36.11 &rarr;</a></div>
+    <h1 class="doc-title">SN 36.10 — Kinh Căn Bản Là Xúc (Phassamūlakasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Phassamūlakasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Sáu Xứ (Saḷāyatanavagga) — Tương Ưng Thọ (Vedanāsaṁyutta) — Phẩm 1: Phẩm Có Kệ (Sagāthāvagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 23 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn36.10:0.1"><div class="vi-line"><span class="seg-id">sn36.10:0.1</span> Tương Ưng Bộ 36.10</div><div class="pali-line">Saṁyutta Nikāya 36.10</div></div><div class="seg seg-para" id="seg-sn36.10:0.2"><div class="vi-line"><span class="seg-id">sn36.10:0.2</span> 1. Phẩm Có Kệ</div><div class="pali-line">1. Sagāthāvagga</div></div><div class="seg seg-h1" id="seg-sn36.10:0.3"><div class="vi-line"><span class="seg-id">sn36.10:0.3</span> Kinh Căn Bản Là Xúc (Phassamūlakasutta)</div><div class="pali-line">Phassamūlakasutta</div><div class="diff-note"><strong>Đối chiếu (sn36.10:0.3):</strong> Đối chiếu HT. Thích Minh Châu: 36.10. Căn Bản Của Xúc — Đồng bộ tiêu đề theo config.PHASE4_SUTTAS.</div></div><div class="seg seg-para" id="seg-sn36.10:1.1"><div class="vi-line"><span class="seg-id">sn36.10:1.1</span> “Này các Tỷ-kheo, ba cảm thọ này do xúc sinh, lấy xúc làm căn bản, lấy xúc làm nhân duyên, lấy xúc làm trợ duyên.</div><div class="pali-line">“Tisso imā, bhikkhave, vedanā phassajā phassamūlakā phassanidānā phassapaccayā.</div></div><div class="seg seg-para" id="seg-sn36.10:1.2"><div class="vi-line"><span class="seg-id">sn36.10:1.2</span> Thế nào là ba?</div><div class="pali-line">Katamā tisso?</div></div><div class="seg seg-para" id="seg-sn36.10:1.3"><div class="vi-line"><span class="seg-id">sn36.10:1.3</span> Lạc thọ, khổ thọ, bất khổ bất lạc thọ.</div><div class="pali-line">Sukhā vedanā, dukkhā vedanā, adukkhamasukhā vedanā.</div></div><div class="seg seg-para" id="seg-sn36.10:1.4"><div class="vi-line"><span class="seg-id">sn36.10:1.4</span> Này các Tỷ-kheo, do duyên xúc được cảm thọ là lạc, lạc thọ khởi lên.</div><div class="pali-line">Sukhavedaniyaṁ, bhikkhave, phassaṁ paṭicca uppajjati sukhā vedanā.</div></div><div class="seg seg-para" id="seg-sn36.10:1.5"><div class="vi-line"><span class="seg-id">sn36.10:1.5</span> Do sự đoạn diệt của chính xúc được cảm thọ là lạc ấy, cảm thọ tương ứng nào là lạc thọ khởi lên do duyên xúc được cảm thọ là lạc, thọ ấy đoạn diệt, thọ ấy tịnh chỉ.</div><div class="pali-line">Tasseva sukhavedaniyassa phassassa nirodhā, yaṁ tajjaṁ vedayitaṁ sukhavedaniyaṁ phassaṁ paṭicca uppannā sukhā vedanā, sā nirujjhati, sā vūpasammati.</div><div class="diff-note"><strong>Đối chiếu (sn36.10:1.5):</strong> Đối chiếu HT. Thích Minh Châu: Do sự đoạn diệt của xúc ấy được cảm thọ là lạc, lạc thọ ấy khởi lên do duyên xúc tương ứng được cảm thọ là lạc, lạc thọ ấy đoạn diệt, được tịnh chỉ. — Làm rõ cấu trúc yaṁ tajjaṁ vedayitaṁ ... sā nirujjhati, sā vūpasammati và giữ nhịp song đôi động từ gốc (áp dụng đồng bộ tại 1.7 và 1.9).</div></div><div class="seg seg-para" id="seg-sn36.10:1.6"><div class="vi-line"><span class="seg-id">sn36.10:1.6</span> Này các Tỷ-kheo, do duyên xúc được cảm thọ là khổ, khổ thọ khởi lên.</div><div class="pali-line">Dukkhavedaniyaṁ, bhikkhave, phassaṁ paṭicca uppajjati dukkhā vedanā.</div></div><div class="seg seg-para" id="seg-sn36.10:1.7"><div class="vi-line"><span class="seg-id">sn36.10:1.7</span> Do sự đoạn diệt của chính xúc được cảm thọ là khổ ấy, cảm thọ tương ứng nào là khổ thọ khởi lên do duyên xúc được cảm thọ là khổ, thọ ấy đoạn diệt, thọ ấy tịnh chỉ.</div><div class="pali-line">Tasseva dukkhavedaniyassa phassassa nirodhā, yaṁ tajjaṁ vedayitaṁ dukkhavedaniyaṁ phassaṁ paṭicca uppannā dukkhā vedanā, sā nirujjhati, sā vūpasammati.</div></div><div class="seg seg-para" id="seg-sn36.10:1.8"><div class="vi-line"><span class="seg-id">sn36.10:1.8</span> Này các Tỷ-kheo, do duyên xúc được cảm thọ là bất khổ bất lạc, bất khổ bất lạc thọ khởi lên.</div><div class="pali-line">Adukkhamasukhavedaniyaṁ, bhikkhave, phassaṁ paṭicca uppajjati adukkhamasukhā vedanā.</div></div><div class="seg seg-para" id="seg-sn36.10:1.9"><div class="vi-line"><span class="seg-id">sn36.10:1.9</span> Do sự đoạn diệt của chính xúc được cảm thọ là bất khổ bất lạc ấy, cảm thọ tương ứng nào là bất khổ bất lạc thọ khởi lên do duyên xúc được cảm thọ là bất khổ bất lạc, thọ ấy đoạn diệt, thọ ấy tịnh chỉ.</div><div class="pali-line">Tasseva adukkhamasukhavedaniyassa phassassa nirodhā, yaṁ tajjaṁ vedayitaṁ adukkhamasukhavedaniyaṁ phassaṁ paṭicca uppannā adukkhamasukhā vedanā, sā nirujjhati, sā vūpasammati.</div></div><div class="seg seg-para" id="seg-sn36.10:1.10"><div class="vi-line"><span class="seg-id">sn36.10:1.10</span> Ví như, này các Tỷ-kheo, do hai khúc gỗ cọ xát và giáp nhau, sức nóng sinh ra, ngọn lửa phát sinh. Do chính hai khúc gỗ ấy được tách rời và đặt riêng ra, sức nóng tương ứng ấy đoạn diệt, sức nóng ấy tịnh chỉ.</div><div class="pali-line">Seyyathāpi, bhikkhave, dvinnaṁ kaṭṭhānaṁ saṅghaṭṭanasamodhānā usmā jāyati, tejo abhinibbattati. Tesaṁyeva kaṭṭhānaṁ nānābhāvā vinikkhepā, yā tajjā usmā, sā nirujjhati, sā vūpasammati.</div><div class="diff-note"><strong>Đối chiếu (sn36.10:1.10):</strong> Đối chiếu HT. Thích Minh Châu: Khi hai khúc gỗ ấy bị phân ly tuyệt duyên, thời sức nóng khởi lên do duyên ấy được đoạn diệt, được tịnh chỉ. — R1-I03 REJECTED: sát thứ tự &#x27;saṅghaṭṭanasamodhānā&#x27; và giữ đúng &#x27;yā tajjā usmā&#x27; không thêm &#x27;ngọn lửa&#x27;.</div></div><div class="seg seg-para" id="seg-sn36.10:1.11"><div class="vi-line"><span class="seg-id">sn36.10:1.11</span> Cũng vậy, này các Tỷ-kheo, ba cảm thọ này do xúc sinh, lấy xúc làm căn bản, lấy xúc làm nhân duyên, lấy xúc làm trợ duyên.</div><div class="pali-line">Evameva kho, bhikkhave, imā tisso vedanā phassajā phassamūlakā phassanidānā phassapaccayā.</div></div><div class="seg seg-para" id="seg-sn36.10:1.12"><div class="vi-line"><span class="seg-id">sn36.10:1.12</span> Do duyên xúc tương ứng, các cảm thọ tương ứng khởi lên.</div><div class="pali-line">Tajjaṁ phassaṁ paṭicca tajjā vedanā uppajjanti.</div></div><div class="seg seg-para" id="seg-sn36.10:1.13"><div class="vi-line"><span class="seg-id">sn36.10:1.13</span> Do sự đoạn diệt của xúc tương ứng, các cảm thọ tương ứng đoạn diệt.”</div><div class="pali-line">Tajjassa phassassa nirodhā tajjā vedanā nirujjhantī”ti.</div></div><div class="seg seg-para" id="seg-sn36.10:1.14"><div class="vi-line"><span class="seg-id">sn36.10:1.14</span> Thứ mười.</div><div class="pali-line">Dasamaṁ.</div></div><div class="seg seg-para" id="seg-sn36.10:1.15"><div class="vi-line"><span class="seg-id">sn36.10:1.15</span> Phẩm Có Kệ là phẩm thứ nhất thuộc Tương Ưng Thọ.</div><div class="pali-line">Vedanāsaṁyuttassa sagāthāvaggo paṭhamo.</div></div><div class="seg seg-para" id="seg-sn36.10:2.0"><div class="vi-line"><span class="seg-id">sn36.10:2.0</span> Kệ tóm tắt phẩm này:</div><div class="pali-line">Tassuddānaṁ</div></div><div class="seg seg-verse" id="seg-sn36.10:2.1"><div class="vi-line"><span class="seg-id">sn36.10:2.1</span> Kinh Định, Kinh Lạc, với Đoạn Tận,</div><div class="pali-line">Samādhi sukhaṁ pahānena,</div></div><div class="seg seg-verse" id="seg-sn36.10:2.2"><div class="vi-line"><span class="seg-id">sn36.10:2.2</span> Kinh Vực Thẳm và Cần Phải Thấy;</div><div class="pali-line">pātālaṁ daṭṭhabbena ca;</div></div><div class="seg seg-verse" id="seg-sn36.10:2.3"><div class="vi-line"><span class="seg-id">sn36.10:2.3</span> Mũi Tên cùng hai kinh Nhà Bệnh,</div><div class="pali-line">Sallena ceva gelaññā,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn36.10:2.4"><div class="vi-line"><span class="seg-id">sn36.10:2.4</span> Vô Thường và Căn Bản Là Xúc.</div><div class="pali-line">anicca phassamūlakāti.</div><div class="diff-note"><strong>Đối chiếu (sn36.10:2.4):</strong> Ghi chú đối chiếu: Khôi phục trọn vẹn dòng kết phẩm (1.15) và bài kệ tóm tắt uddāna cuối Phẩm 1 Sagāthāvagga (2.0–2.4) bị lược bỏ trong bản HTMC; đủ 10 kinh từ Kinh Định đến Căn Bản Là Xúc (gelaññā = hai kinh Nhà Bệnh).</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn36.9_Song_Ngu_Pali_Viet.html">&larr; SN 36.9</a> · <a class="nav-link" href="sn36.11_Song_Ngu_Pali_Viet.html">SN 36.11 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>36.10. Căn Bản Của Xúc</h2><p>- **Mã kinh:** `SN 36.10` (*Phassamūlakasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 36 — Vedanāsaṁyutta<br>- **Phẩm / Chương:** Phần Một—Phẩm Có Kệ<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 36.10 — *Phassamūlakasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN36/sn36.10_Phassamulakasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn36.10/vi/minh_chau](https://suttacentral.net/sn36.10/vi/minh_chau)</p><p>---</p><p>S.iv,215`[Vi-n 1-2.]` …</p><p>`[Vi-n 3]` —Này các Tỷ-kheo, có ba thọ này do xúc sanh, lấy xúc làm căn bản, lấy xúc làm nhân duyên, lấy xúc làm trợ duyên.</p><p>`[Vi-n 4]` Thế nào là ba? Lạc thọ, khổ thọ, bất khổ bất lạc thọ.</p><p>`[Vi-n 5]` Do xúc được cảm thọ là lạc, này các Tỷ-kheo, lạc thọ sanh. Do sự đoạn diệt của xúc ấy được cảm thọ là lạc, lạc thọ ấy khởi lên do duyên xúc tương ứng được cảm thọ là lạc, lạc thọ ấy đoạn diệt, được tịnh chỉ.</p><p>`[Vi-n 6]` Do xúc được cảm thọ là khổ, này các Tỷ-kheo, khổ thọ sanh. Do sự đoạn diệt của xúc ấy được cảm thọ là khổ, khổ thọ ấy khởi lên do duyên xúc tương ứng được cảm thọ là khổ, khổ thọ ấy đoạn diệt, được tịnh chỉ.</p><p>`[Vi-n 7]` Do xúc được cảm thọ là bất khổ bất lạc, này các Tỷ-kheo, bất khổ bất lạc thọ sanh. Do sự đoạn diệt của xúc ấy được cảm thọ là bất khổ bất lạc, bất khổ bất lạc ấy khởi lên do duyên xúc tương ứng được cảm thọ là bất khổ bất lạc, bất khổ bất lạc thọ ấy đoạn diệt, được tịnh chỉ.</p><p>`[Vi-n 8]` Ví như, này các Tỷ-kheo, hai khúc gỗ cọ xát nhau, đem đến gần nhau, nên sức nóng sanh ra, lửa được hiện hữu. Khi hai khúc gỗ ấy bị phân ly tuyệt duyên, thời sức nóng khởi lên do duyên ấy được đoạn diệt, được tịnh chỉ.</p><p>`[Vi-n 9]` Cũng vậy, này các Tỷ-kheo, ba thọ này do xúc sanh, lấy xúc làm căn bản, lấy xúc làm nhân duyên, lấy xúc làm trợ duyên, do duyên xúc tương ứng, các thọ tương ứng, tương ứng, khởi lên. Do sự đoạn diệt của xúc tương ứng, tương ứng các thọ tương ứng, tương ứng được đoạn diệt.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 6.9 — Kinh Phạm Thiên Turū (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 6.9 · Kinh Phạm Thiên Turū</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn6.8_Song_Ngu_Pali_Viet.html">&larr; SN 6.8</a> · <a class="nav-link" href="sn6.10_Song_Ngu_Pali_Viet.html">SN 6.10 &rarr;</a></div>
+    <h1 class="doc-title">SN 6.9 — Kinh Phạm Thiên Turū</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Turūbrahmasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Có Kệ (Sagāthavagga) — Tương Ưng Phạm Thiên (Brahmasaṁyutta) — Phẩm 1: Phẩm Thứ Nhất (Paṭhamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 29 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn6.9:0.1"><div class="vi-line"><span class="seg-id">sn6.9:0.1</span> Tương Ưng Bộ Kinh 6.9</div><div class="pali-line">Saṁyutta Nikāya 6.9</div></div><div class="seg seg-para" id="seg-sn6.9:0.2"><div class="vi-line"><span class="seg-id">sn6.9:0.2</span> 1. Phẩm Thứ Nhất (Paṭhamavagga)</div><div class="pali-line">1. Paṭhamavagga</div></div><div class="seg seg-h1" id="seg-sn6.9:0.3"><div class="vi-line"><span class="seg-id">sn6.9:0.3</span> Kinh Phạm Thiên Turū (Turūbrahmasutta)</div><div class="pali-line">Turūbrahmasutta</div><div class="diff-note"><strong>Đối chiếu (sn6.9:0.3):</strong> Ghi chú đối chiếu: Giữ đúng chính tả Pāli Mahāsaṅgīti ‘Turū’ tại sn6.9:0.3, sn6.9:1.3, sn6.9:1.7 và sn6.10:11.4 (khác dị bản ‘Tudu’ ở HTMC và EN Sujato).</div></div><div class="seg seg-para" id="seg-sn6.9:1.1"><div class="vi-line"><span class="seg-id">sn6.9:1.1</span> Nhân duyên ở Xá-vệ.</div><div class="pali-line">Sāvatthinidānaṁ.</div></div><div class="seg seg-para" id="seg-sn6.9:1.2"><div class="vi-line"><span class="seg-id">sn6.9:1.2</span> Lúc bấy giờ, Tỷ-kheo Kokālika đang mắc bệnh, đau khổ, lâm trọng bệnh.</div><div class="pali-line">Tena kho pana samayena kokāliko bhikkhu ābādhiko hoti dukkhito bāḷhagilāno.</div></div><div class="seg seg-para" id="seg-sn6.9:1.3"><div class="vi-line"><span class="seg-id">sn6.9:1.3</span> Bấy giờ, khi đêm đã về khuya, Phạm thiên độc lập Turū với dung sắc thù thắng chói sáng toàn bộ Kỳ Viên, đi đến chỗ Tỷ-kheo Kokālika; sau khi đến, đứng trên hư không, liền nói với Tỷ-kheo Kokālika:</div><div class="pali-line">Atha kho turū paccekabrahmā abhikkantāya rattiyā abhikkantavaṇṇo kevalakappaṁ jetavanaṁ obhāsetvā yena kokāliko bhikkhu tenupasaṅkami; upasaṅkamitvā vehāsaṁ ṭhito kokālikaṁ bhikkhuṁ etadavoca:</div></div><div class="seg seg-para" id="seg-sn6.9:1.4"><div class="vi-line"><span class="seg-id">sn6.9:1.4</span> “Này Kokālika, hãy khởi tâm tịnh tín đối với Xá-lợi-phất và Mục-kiền-liên.</div><div class="pali-line">“pasādehi, kokālika, sāriputtamoggallānesu cittaṁ.</div><div class="diff-note"><strong>Đối chiếu (sn6.9:1.4):</strong> Ghi chú đối chiếu: Dịch chuẩn ‘pasādehi cittaṁ’ (từ pa+√sad) = ‘khởi tâm tịnh tín’ và giữ đúng ‘Mục-kiền-liên’ (hợp từ sāriputtamoggallānesu không có tiền tố ‘mahā-’, nhất quán với snp_b19_final.json).</div></div><div class="seg seg-para" id="seg-sn6.9:1.5"><div class="vi-line"><span class="seg-id">sn6.9:1.5</span> Xá-lợi-phất và Mục-kiền-liên là những vị hiền thiện.”</div><div class="pali-line">Pesalā sāriputtamoggallānā”ti.</div></div><div class="seg seg-para" id="seg-sn6.9:1.6"><div class="vi-line"><span class="seg-id">sn6.9:1.6</span> “Ông là ai, này Hiền giả?”</div><div class="pali-line">“Kosi tvaṁ, āvuso”ti?</div></div><div class="seg seg-para" id="seg-sn6.9:1.7"><div class="vi-line"><span class="seg-id">sn6.9:1.7</span> “Ta là Phạm thiên độc lập Turū.”</div><div class="pali-line">“Ahaṁ turū paccekabrahmā”ti.</div></div><div class="seg seg-para" id="seg-sn6.9:1.8"><div class="vi-line"><span class="seg-id">sn6.9:1.8</span> “Này Hiền giả, chẳng phải ông đã được Thế Tôn tuyên bố là bậc Bất lai rồi sao? Vậy sao nay ông lại đến đây?</div><div class="pali-line">“Nanu tvaṁ, āvuso, bhagavatā anāgāmī byākato, atha kiñcarahi idhāgato?</div><div class="diff-note"><strong>Đối chiếu (sn6.9:1.8):</strong> Ghi chú đối chiếu: R1-09 (ACCEPTED): tránh sắc thái tiên tri thành Phật của &#x27;thọ ký&#x27;, sát nghĩa &#x27;byākato&#x27;.</div></div><div class="seg seg-para" id="seg-sn6.9:1.9"><div class="vi-line"><span class="seg-id">sn6.9:1.9</span> Hãy xem việc này của ông lầm lạc đến chừng nào!”</div><div class="pali-line">Passa, yāvañca te idaṁ aparaddhan”ti.</div><div class="diff-note"><strong>Đối chiếu (sn6.9:1.9):</strong> Ghi chú đối chiếu: R1-10 (ACCEPTED): khôi phục đại từ chỉ định &#x27;idaṁ&#x27; (&#x27;việc này&#x27;).</div></div><div class="seg seg-verse" id="seg-sn6.9:2.1"><div class="vi-line"><span class="seg-id">sn6.9:2.1</span> “Phàm con người khi đã sinh ra,</div><div class="pali-line">“Purisassa hi jātassa,</div></div><div class="seg seg-verse" id="seg-sn6.9:2.2"><div class="vi-line"><span class="seg-id">sn6.9:2.2</span> Lưỡi búa liền sinh nơi cửa miệng;</div><div class="pali-line">kuṭhārī jāyate mukhe;</div></div><div class="seg seg-verse" id="seg-sn6.9:2.3"><div class="vi-line"><span class="seg-id">sn6.9:2.3</span> Dùng búa ấy tự chặt lấy mình,</div><div class="pali-line">Yāya chindati attānaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn6.9:2.4"><div class="vi-line"><span class="seg-id">sn6.9:2.4</span> Kẻ ngu khi thốt lời ác ngữ.</div><div class="pali-line">bālo dubbhāsitaṁ bhaṇaṁ.</div></div><div class="seg seg-verse" id="seg-sn6.9:3.1"><div class="vi-line"><span class="seg-id">sn6.9:3.1</span> Kẻ nào khen người đáng bị chê,</div><div class="pali-line">Yo nindiyaṁ pasaṁsati,</div></div><div class="seg seg-verse" id="seg-sn6.9:3.2"><div class="vi-line"><span class="seg-id">sn6.9:3.2</span> Hoặc lại chê người đáng được khen;</div><div class="pali-line">Taṁ vā nindati yo pasaṁsiyo;</div></div><div class="seg seg-verse" id="seg-sn6.9:3.3"><div class="vi-line"><span class="seg-id">sn6.9:3.3</span> Kẻ ấy tự rước họa bằng miệng,</div><div class="pali-line">Vicināti mukhena so kaliṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn6.9:3.4"><div class="vi-line"><span class="seg-id">sn6.9:3.4</span> Vì họa ấy chẳng hưởng an vui.</div><div class="pali-line">Kalinā tena sukhaṁ na vindati.</div></div><div class="seg seg-verse" id="seg-sn6.9:4.1"><div class="vi-line"><span class="seg-id">sn6.9:4.1</span> Nhỏ nhoi thay nỗi họa thua này,</div><div class="pali-line">Appamattako ayaṁ kali,</div></div><div class="seg seg-verse" id="seg-sn6.9:4.2"><div class="vi-line"><span class="seg-id">sn6.9:4.2</span> Khi đánh xúc xắc thua mất của;</div><div class="pali-line">Yo akkhesu dhanaparājayo;</div></div><div class="seg seg-verse" id="seg-sn6.9:4.3"><div class="vi-line"><span class="seg-id">sn6.9:4.3</span> Dẫu mất tất cả lẫn thân mình,</div><div class="pali-line">Sabbassāpi sahāpi attanā,</div><div class="diff-note"><strong>Đối chiếu (sn6.9:4.3):</strong> Ghi chú đối chiếu: Khôi phục chính xác bài kệ 5 dòng theo MS và TM (snp_b19_final.json); loại bỏ diễn giải lệch trong HTMC (‘Do tự mình gây nên cho tự ngã’, ‘chư Phật’ không có trong gốc Pāli); lưu ý dị bản so sánh ‘mahantataro’ (sn6.9:4.4) vs ‘mahantaro’ (sn6.10:9.4).</div></div><div class="seg seg-verse" id="seg-sn6.9:4.4"><div class="vi-line"><span class="seg-id">sn6.9:4.4</span> Chính họa này mới lớn hơn nhiều:</div><div class="pali-line">Ayameva mahantataro kali;</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn6.9:4.5"><div class="vi-line"><span class="seg-id">sn6.9:4.5</span> Khởi tâm sân hận đối với các bậc Thiện Thệ.</div><div class="pali-line">Yo sugatesu manaṁ padosaye.</div></div><div class="seg seg-verse" id="seg-sn6.9:5.1"><div class="vi-line"><span class="seg-id">sn6.9:5.1</span> Một trăm ngàn thời Nirabbuda,</div><div class="pali-line">Sataṁ sahassānaṁ nirabbudānaṁ,</div><div class="diff-note"><strong>Đối chiếu (sn6.9:5.1):</strong> Ghi chú đối chiếu: Bảo toàn trung thực mặt chữ Pāli MS và kế thừa nguyên vẹn TM (snp_b19_final.json), khôi phục tên đơn vị ‘Nirabbuda’ và ‘Abbuda’ bị HTMC lược bỏ và không áp đặt phép nhân diễn giải kiểu Sujato. Chú giải Spk/Mp hiểu cấu trúc này là 100.000 nirabbuda + 36 nirabbuda + 5 abbuda (= 100.036 nirabbuda và 5 abbuda).</div></div><div class="seg seg-verse" id="seg-sn6.9:5.2"><div class="vi-line"><span class="seg-id">sn6.9:5.2</span> Cùng ba mươi sáu và năm Abbuda;</div><div class="pali-line">Chattiṁsati pañca ca abbudāni;</div></div><div class="seg seg-verse" id="seg-sn6.9:5.3"><div class="vi-line"><span class="seg-id">sn6.9:5.3</span> Suốt chừng ấy lâu, kẻ phỉ báng bậc Thánh đọa địa ngục,</div><div class="pali-line">Yamariyagarahī nirayaṁ upeti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn6.9:5.4"><div class="vi-line"><span class="seg-id">sn6.9:5.4</span> Do hướng lời nói cùng ý ác.”</div><div class="pali-line">Vācaṁ manañca paṇidhāya pāpakan”ti.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn6.8_Song_Ngu_Pali_Viet.html">&larr; SN 6.8</a> · <a class="nav-link" href="sn6.10_Song_Ngu_Pali_Viet.html">SN 6.10 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>6.9. Tudubrahmà</h2><p>- **Mã kinh:** `SN 6.9` (*Turūbrahmasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 6 — Brahmasaṁyutta<br>- **Phẩm / Chương:** I: Phẩm Thứ Nhất<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 6.9 — *Turūbrahmasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN06/sn6.9_Turubrahmasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn6.9/vi/minh_chau](https://suttacentral.net/sn6.9/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Tại *Sāvatthi*.</p><p>`[Vi-n 2]` Lúc bấy giờ Tỷ-kheo *Kokālika* bị bệnh, đau đớn, bị trọng bệnh.</p><p>`[Vi-n 3]` Rồi Bích-chi Phạm thiên Tudu khi đêm đã gần mãn, với dung sắc thù thắng, chói sáng toàn vùng *Jetavana*, đi đến Tỷ-kheo *Kokālika*.</p><p>`[Vi-n 4]` Sau khi đến, vị ấy đứng trên hư không, và nói với Tỷ-kheo *Kokālika*:</p><p>—Này *Kokālika*, hãy đặt tin tưởng vào *Sāriputta* và *Moggallāna*. *Sāriputta* và *Moggallāna* thật là hòa nhã.</p><p>`[Vi-n 5]` —Ông là ai, này Hiền giả?</p><p>`[Vi-n 6]` —Ta là Bích-chi Phạm thiên Tudu.</p><p>`[Vi-n 7]` —Này Hiền giả, phải chăng Ông đã được Thế Tôn nói là đã chứng quả Bất lai. Vậy Ông đến ở đời này làm gì? Ông có thấy lỗi lầm của Ông như thế nào?</p><p>&gt; Phàm con người đã sanh,<br>&gt; Sanh với búa trong miệng,<br>&gt; Kẻ ngu khi nói bậy,<br>&gt; Tự chặt đứt lấy thân.<br>&gt; Ai khen kẻ làm bậy,<br>&gt; Ai chê người làm hay,<br>&gt; Tự nhen nhúm bất hạnh,<br>&gt; Do chính miệng của mình;<br>&gt; Chính do bất hạnh ấy,<br>&gt; Nên không được an lạc,<br>&gt; Nhỏ thay bất hạnh này,<br>&gt; Trong canh bạc rủi may,<br>&gt; Bị tan hoang tài sản,<br>&gt; Trong giờ phút đỏ đen!<br>&gt; Lớn hơn, sự bất hạnh,<br>&gt; Hơn mọi bất hạnh khác,<br>&gt; Do tự mình gây nên,<br>&gt; Cho tự ngã của mình!<br>&gt; Ai đối xử ác ý,<br>&gt; Với chư Phật, Thiện Thệ,<br>&gt; Phải trải qua thời gian,<br>&gt; Trăm ngàn, nhiều hơn nữa,<br>&gt; Ba mươi sáu và năm,<br>&gt; Trải thời gian thật dài.<br>&gt; Ai với lời và ý,<br>&gt; Phỉ báng bậc Hiền Thánh,<br>&gt; Dùng ác tâm chống đối,<br>&gt; Sẽ sa đọa địa ngục.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

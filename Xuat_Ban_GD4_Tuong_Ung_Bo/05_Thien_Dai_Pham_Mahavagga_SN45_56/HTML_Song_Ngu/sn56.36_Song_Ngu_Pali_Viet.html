@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 56.36 — Kinh Các Loài Hữu Tình (Pāṇasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 56.36 · Kinh Các Loài Hữu Tình (Pāṇasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn56.35_Song_Ngu_Pali_Viet.html">&larr; SN 56.35</a> · <a class="nav-link" href="sn56.37_Song_Ngu_Pali_Viet.html">SN 56.37 &rarr;</a></div>
+    <h1 class="doc-title">SN 56.36 — Kinh Các Loài Hữu Tình (Pāṇasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Pāṇasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Đại Phẩm (Mahāvagga) — Tương Ưng Sự Thật (Saccasaṁyutta) — Phẩm 4: Phẩm Rừng Sīsapā (Sīsapāvanavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 15 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn56.36:0.1"><div class="vi-line"><span class="seg-id">sn56.36:0.1</span> Tương Ưng Bộ 56.36</div><div class="pali-line">Saṁyutta Nikāya 56.36</div></div><div class="seg seg-para" id="seg-sn56.36:0.2"><div class="vi-line"><span class="seg-id">sn56.36:0.2</span> 4. Phẩm Rừng Sīsapā</div><div class="pali-line">4. Sīsapāvanavagga</div></div><div class="seg seg-h1" id="seg-sn56.36:0.3"><div class="vi-line"><span class="seg-id">sn56.36:0.3</span> Kinh Các Loài Hữu Tình (Pāṇasutta)</div><div class="pali-line">Pāṇasutta</div><div class="diff-note"><strong>Đối chiếu (sn56.36:0.3):</strong> Ghi chú đối chiếu: </div></div><div class="seg seg-para" id="seg-sn56.36:1.1"><div class="vi-line"><span class="seg-id">sn56.36:1.1</span> “Ví như, này các Tỷ-kheo, có một người chặt hết cỏ, củi, cành và lá trên cõi Diêm-phù-đề này rồi gom lại thành một đống;</div><div class="pali-line">“Seyyathāpi, bhikkhave, puriso yaṁ imasmiṁ jambudīpe tiṇakaṭṭhasākhāpalāsaṁ tacchetvā ekajjhaṁ saṁhareyya;</div></div><div class="seg seg-para" id="seg-sn56.36:1.2"><div class="vi-line"><span class="seg-id">sn56.36:1.2</span> sau khi gom lại thành một đống, người ấy làm thành những chiếc cọc nhọn.</div><div class="pali-line">ekajjhaṁ saṁharitvā sūlaṁ kareyya.</div></div><div class="seg seg-para" id="seg-sn56.36:1.3"><div class="vi-line"><span class="seg-id">sn56.36:1.3</span> Sau khi làm thành những chiếc cọc nhọn, người ấy đem các loài hữu tình lớn trong đại dương xiên lên những chiếc cọc nhọn lớn, đem các loài hữu tình cỡ vừa trong đại dương xiên lên những chiếc cọc nhọn cỡ vừa, đem các loài hữu tình nhỏ bé trong đại dương xiên lên những chiếc cọc nhọn nhỏ bé.</div><div class="pali-line">Sūlaṁ karitvā ye mahāsamudde mahantakā pāṇā te mahantakesu sūlesu āvuneyya, ye mahāsamudde majjhimakā pāṇā te majjhimakesu sūlesu āvuneyya, ye mahāsamudde sukhumakā pāṇā te sukhumakesu sūlesu āvuneyya.</div><div class="diff-note"><strong>Đối chiếu (sn56.36:1.3):</strong> Ghi chú đối chiếu: R1-12 ACCEPTED: sửa &#x27;majjhimakā&#x27; từ &#x27;bậc trung&#x27; thành &#x27;cỡ vừa&#x27; và sửa sn56.36:2.1 từ &#x27;đã cạn kiệt và dùng hết.&#x27; thành &#x27;đã cạn kiệt và hết sạch.&#x27;.</div></div><div class="seg seg-para" id="seg-sn56.36:1.4"><div class="vi-line"><span class="seg-id">sn56.36:1.4</span> Thế mà, này các Tỷ-kheo, các loài hữu tình to lớn trong đại dương vẫn chưa hết,</div><div class="pali-line">Apariyādinnā ca, bhikkhave, mahāsamudde oḷārikā pāṇā assu.</div></div><div class="seg seg-para" id="seg-sn56.36:2.1"><div class="vi-line"><span class="seg-id">sn56.36:2.1</span> thì toàn bộ cỏ, củi, cành và lá trên cõi Diêm-phù-đề này đã cạn kiệt và hết sạch.</div><div class="pali-line">Atha imasmiṁ jambudīpe tiṇakaṭṭhasākhāpalāsaṁ parikkhayaṁ pariyādānaṁ gaccheyya.</div></div><div class="seg seg-para" id="seg-sn56.36:2.2"><div class="vi-line"><span class="seg-id">sn56.36:2.2</span> Còn nhiều hơn thế nữa, này các Tỷ-kheo, là những loài hữu tình nhỏ bé trong đại dương, không dễ gì xiên được lên những chiếc cọc nhọn.</div><div class="pali-line">Ito bahutarā kho, bhikkhave, mahāsamudde sukhumakā pāṇā, ye na sukarā sūlesu āvunituṁ.</div></div><div class="seg seg-para" id="seg-sn56.36:2.3"><div class="vi-line"><span class="seg-id">sn56.36:2.3</span> Vì sao vậy?</div><div class="pali-line">Taṁ kissa hetu?</div></div><div class="seg seg-para" id="seg-sn56.36:2.4"><div class="vi-line"><span class="seg-id">sn56.36:2.4</span> Vì hình hài của chúng quá nhỏ bé, này các Tỷ-kheo.</div><div class="pali-line">Sukhumattā, bhikkhave, attabhāvassa.</div></div><div class="seg seg-para" id="seg-sn56.36:2.5"><div class="vi-line"><span class="seg-id">sn56.36:2.5</span> Lớn đến như vậy đấy, này các Tỷ-kheo, là đọa xứ.</div><div class="pali-line">Evaṁ mahā kho, bhikkhave, apāyo.</div></div><div class="seg seg-para" id="seg-sn56.36:2.6"><div class="vi-line"><span class="seg-id">sn56.36:2.6</span> Này các Tỷ-kheo, người thành tựu kiến, đã được giải thoát khỏi đọa xứ to lớn như vậy, như thật rõ biết ‘Đây là Khổ’ … như thật rõ biết ‘Đây là Con đường đưa đến Khổ diệt’.</div><div class="pali-line">Evaṁ mahantasmā kho, bhikkhave, apāyasmā parimutto diṭṭhisampanno puggalo ‘idaṁ dukkhan’ti yathābhūtaṁ pajānāti …pe… ‘ayaṁ dukkhanirodhagāminī paṭipadā’ti yathābhūtaṁ pajānāti.</div></div><div class="seg seg-para" id="seg-sn56.36:3.1"><div class="vi-line"><span class="seg-id">sn56.36:3.1</span> Do vậy, này các Tỷ-kheo, cần phải nỗ lực chuyên tâm: ‘Đây là Khổ’ … cần phải nỗ lực chuyên tâm: ‘Đây là Con đường đưa đến Khổ diệt’.”</div><div class="pali-line">Tasmātiha, bhikkhave, ‘idaṁ dukkhan’ti yogo karaṇīyo …pe… ‘ayaṁ dukkhanirodhagāminī paṭipadā’ti yogo karaṇīyo”ti.</div></div><div class="seg seg-para" id="seg-sn56.36:3.2"><div class="vi-line"><span class="seg-id">sn56.36:3.2</span> Kinh thứ sáu.</div><div class="pali-line">Chaṭṭhaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn56.35_Song_Ngu_Pali_Viet.html">&larr; SN 56.35</a> · <a class="nav-link" href="sn56.37_Song_Ngu_Pali_Viet.html">SN 56.37 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>56.36. Sanh Loại (Pànà)</h2><p>- **Mã kinh:** `SN 56.36` (*Pāṇasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 56 — Saccasaṁyutta<br>- **Phẩm / Chương:** IV: Phẩm Rừng<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 56.36 — *Pāṇasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN56/sn56.36_Panasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn56.36/vi/minh_chau](https://suttacentral.net/sn56.36/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` …</p><p>`[Vi-n 2]` —Ví như, này các Tỷ-kheo, một người trên cõi Diêm-phù-đề này chặt cỏ, cây, cành, lá và chất thành một đống. Chất thành một đống xong, vị ấy làm thành những cây gậy có vót nhọn (sulàm). Sau khi làm thành những cây có vót nhọn, vị ấy đâm những sanh loại lớn trong biển lớn với những cây gậy có vót nhọn lớn; vị ấy đâm những sanh loại bậc trung trong biển lớn với những cây gậy có vót nhọn bậc trung; vị ấy đâm những sanh loại nhỏ trong biển lớn với những cây gậy có vót nhọn bậc nhỏ. Này các Tỷ-kheo, các sinh loại to lớn trong biển lớn không có thể cạn sạch hết. Dầu rằng tất cả cỏ, cây, cành, lá ở cõi Diêm-phù-đề có thể đem ra dùng hết sạch. Nhưng còn nhiều hơn, này các Tỷ-kheo, là những sinh loại nhỏ trong biển lớn không dễ gì đâm chúng trên các gậy có vót nhọn. Vì sao?</p><p>`[Vi-n 3]` Này các Tỷ-kheo, vì cá thể (attabhàva) của chúng rất tế nhị. Lớn vậy, này các Tỷ-kheo, là đọa xứ. Và này các Tỷ-kheo, được thoát khỏi đọa xứ lớn ấy là người nào đã thành tựu chánh kiến, như thật rõ biết: “Ðây là Khổ” … như thật rõ biết: “Ðây là Con Ðường đưa đến Khổ diệt”.</p><p>`[Vi-n 4]` Do vậy, này các Tỷ-kheo, một sự cố gắng cần phải làm để rõ biết: “Ðây là Khổ” … một sự cố gắng cần phải làm để rõ biết: “Ðây là Con Ðường đưa đến Khổ diệt”.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

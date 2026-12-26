@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 22.125 — Kinh Kappa Thứ Hai (Dutiyakappasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 22.125 · Kinh Kappa Thứ Hai (Dutiyakappasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP3_THIEN_UAN.html">Mục lục</a> · <a class="nav-link" href="sn22.124_Song_Ngu_Pali_Viet.html">&larr; SN 22.124</a> · <a class="nav-link" href="sn22.126_Song_Ngu_Pali_Viet.html">SN 22.126 &rarr;</a></div>
+    <h1 class="doc-title">SN 22.125 — Kinh Kappa Thứ Hai (Dutiyakappasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Dutiyakappasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Uẩn (Khandhavagga) — Tương Ưng Uẩn (Khandhasaṁyutta) — Phẩm 12: Phẩm Vị Thuyết Pháp (Dhammakathikavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 19 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn22.125:0.1"><div class="vi-line"><span class="seg-id">sn22.125:0.1</span> Tương Ưng Bộ 22.125</div><div class="pali-line">Saṁyutta Nikāya 22.125</div></div><div class="seg seg-para" id="seg-sn22.125:0.2"><div class="vi-line"><span class="seg-id">sn22.125:0.2</span> 12. Phẩm Vị Thuyết Pháp</div><div class="pali-line">12. Dhammakathikavagga</div></div><div class="seg seg-h1" id="seg-sn22.125:0.3"><div class="vi-line"><span class="seg-id">sn22.125:0.3</span> Kinh Kappa Thứ Hai (Dutiyakappasutta)</div><div class="pali-line">Dutiyakappasutta</div></div><div class="seg seg-para" id="seg-sn22.125:1.1"><div class="vi-line"><span class="seg-id">sn22.125:1.1</span> Nhân duyên tại Xá-vệ.</div><div class="pali-line">Sāvatthinidānaṁ.</div></div><div class="seg seg-para" id="seg-sn22.125:1.2"><div class="vi-line"><span class="seg-id">sn22.125:1.2</span> Ngồi xuống một bên, Tôn giả Kappa bạch Thế Tôn:</div><div class="pali-line">Ekamantaṁ nisinno kho āyasmā kappo bhagavantaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-sn22.125:1.3"><div class="vi-line"><span class="seg-id">sn22.125:1.3</span> “Bạch Thế Tôn, do biết như thế nào, do thấy như thế nào mà trong thân có thức này và trong tất cả tướng bên ngoài, tâm ý lìa khỏi ngã chấp, ngã sở chấp và mạn, vượt qua các phân biệt kiêu mạn, được tịch tịnh và khéo giải thoát?”</div><div class="pali-line">“kathaṁ nu kho, bhante, jānato kathaṁ passato imasmiñca saviññāṇake kāye bahiddhā ca sabbanimittesu ahaṅkāramamaṅkāramānāpagataṁ mānasaṁ hoti vidhā samatikkantaṁ santaṁ suvimuttan”ti?</div><div class="phil-note"><strong>Ngữ văn học (sn22.125:1.3):</strong> Cặp song sinh Kappa Thứ Hai: ‘mānāpagataṁ mānasaṁ’ (&#x27;tâm ý lìa khỏi ... mạn&#x27;), danh từ số nhiều ‘vidhā’ (&#x27;các phân biệt kiêu mạn&#x27;, phân biệt ba loại kiêu mạn: bằng, hơn, thua), và cụm nhân quả ‘disvā anupādāvimutto hoti’ (&#x27;sau khi thấy đúng như thật ... vị ấy được giải thoát do không chấp thủ&#x27;, thay lối tách câu rời của bản cũ). Giữ nguyên dấu rút gọn …pe… tại sn22.125:2.1.</div><div class="diff-note"><strong>Đối chiếu (sn22.125:1.3):</strong> Đối chiếu HT. Thích Minh Châu: —Do biết như thế nào, thấy như thế nào, bạch Thế Tôn, đối với thân có thức này và đối với tất cả tướng ở ngoài, tâm ý không còn các tư tưởng ngã kiến, ngã sở kiến, ngã mạn, vượt qua kiêu mạn, tịch tịnh, khéo giải thoát? — Dịch chuẩn &#x27;mānāpagataṁ&#x27; (&#x27;lìa khỏi … mạn&#x27;) và số nhiều &#x27;vidhā&#x27; (&#x27;các phân biệt kiêu mạn&#x27;), đồng nhất tại sn22.125:2.6.</div></div><div class="seg seg-para" id="seg-sn22.125:2.1"><div class="vi-line"><span class="seg-id">sn22.125:2.1</span> “Này Kappa, phàm có sắc nào thuộc quá khứ, vị lai, hiện tại … đối với tất cả sắc ấy, sau khi thấy đúng như thật với chánh trí tuệ như sau: ‘Cái này không phải của tôi, cái này không phải là tôi, cái này không phải tự ngã của tôi’, vị ấy được giải thoát do không chấp thủ.</div><div class="pali-line">“Yaṁ kiñci, kappa, rūpaṁ atītānāgatapaccuppannaṁ …pe… sabbaṁ rūpaṁ ‘netaṁ mama, nesohamasmi, na meso attā’ti evametaṁ yathābhūtaṁ sammappaññāya disvā anupādāvimutto hoti.</div><div class="diff-note"><strong>Đối chiếu (sn22.125:2.1):</strong> Đối chiếu HT. Thích Minh Châu: —Phàm có sắc gì, này Kappa, thuộc quá khứ, vị lai, hiện tại … tất cả sắc, sau khi như thật quán với chánh trí tuệ là: “Cái này không phải của tôi, cái này không phải là tôi, cái này không phải tự ngã của tôi”, được giải thoát, không có chấp thủ. — Giữ đúng cấu trúc rút gọn …pe… của MS và diễn đạt chính xác mối liên hệ nhân quả &#x27;anupādāvimutto hoti&#x27; (&#x27;được giải thoát do không chấp thủ&#x27;), đồng bộ tại sn22.125:2.5. (T2 cập nhật theo R1-03/04: thêm &#x27;đối với&#x27;, đổi &#x27;như thật thấy&#x27; -&gt; &#x27;thấy đúng như thật&#x27;, viết hoa &#x27;‘Cái này...’&#x27;; lan tỏa đồng bộ cho sn22.125:2.5 (kèm R1-05 &#x27;hoặc ... hoặc ...&#x27;).)</div></div><div class="seg seg-para" id="seg-sn22.125:2.2"><div class="vi-line"><span class="seg-id">sn22.125:2.2</span> Phàm có thọ nào …</div><div class="pali-line">Yā kāci vedanā …</div></div><div class="seg seg-para" id="seg-sn22.125:2.3"><div class="vi-line"><span class="seg-id">sn22.125:2.3</span> phàm có tưởng nào …</div><div class="pali-line">yā kāci saññā …</div></div><div class="seg seg-para" id="seg-sn22.125:2.4"><div class="vi-line"><span class="seg-id">sn22.125:2.4</span> phàm có các hành nào …</div><div class="pali-line">ye keci saṅkhārā …</div></div><div class="seg seg-para" id="seg-sn22.125:2.5"><div class="vi-line"><span class="seg-id">sn22.125:2.5</span> phàm có thức nào thuộc quá khứ, vị lai, hiện tại, hoặc nội hoặc ngoại, hoặc thô hoặc tế, hoặc liệt hoặc thắng, hoặc xa hoặc gần, đối với tất cả thức ấy, sau khi thấy đúng như thật với chánh trí tuệ như sau: ‘Cái này không phải của tôi, cái này không phải là tôi, cái này không phải tự ngã của tôi’, vị ấy được giải thoát do không chấp thủ.</div><div class="pali-line">yaṁ kiñci viññāṇaṁ atītānāgatapaccuppannaṁ ajjhattaṁ vā bahiddhā vā oḷārikaṁ vā sukhumaṁ vā hīnaṁ vā paṇītaṁ vā yaṁ dūre santike vā, sabbaṁ viññāṇaṁ ‘netaṁ mama, nesohamasmi, na meso attā’ti evametaṁ yathābhūtaṁ sammappaññāya disvā anupādāvimutto hoti.</div><div class="diff-note"><strong>Đối chiếu (sn22.125:2.5):</strong> Đối chiếu HT. Thích Minh Châu: Phàm có thức gì … tất cả thức, sau khi như thật quán với chánh trí tuệ là: “Cái này không phải của tôi…” — T2 hiệu đính theo R1-03, R1-04 và R1-05: thêm &#x27;đối với&#x27;, đổi &#x27;thấy đúng như thật&#x27;, viết hoa &#x27;‘Cái này...’&#x27;, thống nhất &#x27;hoặc ... hoặc ...&#x27;.</div></div><div class="seg seg-para" id="seg-sn22.125:2.6"><div class="vi-line"><span class="seg-id">sn22.125:2.6</span> Này Kappa, do biết như vậy, do thấy như vậy mà trong thân có thức này và trong tất cả tướng bên ngoài, tâm ý lìa khỏi ngã chấp, ngã sở chấp và mạn, vượt qua các phân biệt kiêu mạn, được tịch tịnh và khéo giải thoát.”</div><div class="pali-line">Evaṁ kho, kappa, jānato evaṁ passato imasmiñca saviññāṇake kāye bahiddhā ca sabbanimittesu ahaṅkāramamaṅkāramānāpagataṁ mānasaṁ hoti vidhā samatikkantaṁ santaṁ suvimuttan”ti.</div></div><div class="seg seg-para" id="seg-sn22.125:2.7"><div class="vi-line"><span class="seg-id">sn22.125:2.7</span> Bài thứ mười ba.</div><div class="pali-line">Terasamaṁ.</div></div><div class="seg seg-para" id="seg-sn22.125:2.8"><div class="vi-line"><span class="seg-id">sn22.125:2.8</span> Phẩm Vị Thuyết Pháp là phẩm thứ hai.</div><div class="pali-line">Dhammakathikavaggo dutiyo.</div><div class="phil-note"><strong>Ngữ văn học (sn22.125:2.8):</strong> Khôi phục trọn câu kết phẩm 12 (‘Dhammakathikavaggo dutiyo.’ — phẩm thứ hai của Uparipaṇṇāsaka, tương ứng phẩm thứ 12 toàn SN 22) và kệ tóm tắt uddāna 4 dòng (sn22.125:3.0–3.4) bị lược bỏ trong cả bản tham khảo lẫn EN Sujato. Theo R1-10, chỉnh dòng 3.4 thành &#x27;Giới hạnh, Đa văn và hai bài Kappa.&#x27; khớp loại từ &#x27;hai bài Vấn đáp&#x27; ở 3.2; giữ &#x27;Kiết sử và Chấp thủ,&#x27; ở 3.3 cho nhịp thơ tự nhiên.</div><div class="diff-note"><strong>Đối chiếu (sn22.125:2.8):</strong> Đối chiếu HT. Thích Minh Châu: (bị lược bỏ) — Khôi phục toàn bộ câu kết phẩm 12 (phẩm thứ hai của Uparipaṇṇāsaka) và bài kệ tóm tắt uddāna 4 dòng (sn22.125:3.0–3.4) bị lược trong bản tham khảo và bản EN Sujato. (T2 cập nhật theo R1-10: chỉnh dòng kết kệ uddāna sn22.125:3.4 từ &#x27;Giới hạnh, Đa văn, và hai Kappa.&#x27; -&gt; &#x27;Giới hạnh, Đa văn và hai bài Kappa.&#x27; (khớp &#x27;hai bài Vấn đáp&#x27; ở 3.2).)</div></div><div class="seg seg-para" id="seg-sn22.125:3.0"><div class="vi-line"><span class="seg-id">sn22.125:3.0</span> Kệ tóm tắt phẩm này:</div><div class="pali-line">Tassuddānaṁ</div></div><div class="seg seg-verse" id="seg-sn22.125:3.1"><div class="vi-line"><span class="seg-id">sn22.125:3.1</span> Vô minh, Minh, hai Vị thuyết pháp,</div><div class="pali-line">Avijjā vijjā dve kathikā,</div></div><div class="seg seg-verse" id="seg-sn22.125:3.2"><div class="vi-line"><span class="seg-id">sn22.125:3.2</span> Trói buộc, hai bài Vấn đáp;</div><div class="pali-line">Bandhanā paripucchitā duve;</div></div><div class="seg seg-verse" id="seg-sn22.125:3.3"><div class="vi-line"><span class="seg-id">sn22.125:3.3</span> Kiết sử và Chấp thủ,</div><div class="pali-line">Saṁyojanaṁ upādānaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn22.125:3.4"><div class="vi-line"><span class="seg-id">sn22.125:3.4</span> Giới hạnh, Đa văn và hai bài Kappa.</div><div class="pali-line">Sīlaṁ sutavā dve ca kappenāti.</div><div class="diff-note"><strong>Đối chiếu (sn22.125:3.4):</strong> Đối chiếu HT. Thích Minh Châu: (bị lược bỏ) — T2 hiệu đính theo R1-10: &#x27;Giới hạnh, Đa văn và hai bài Kappa.&#x27; (thêm loại từ &#x27;bài&#x27; khớp 3.2 và bỏ dấu phẩy trước &#x27;và&#x27;).</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP3_THIEN_UAN.html">Mục lục</a> · <a class="nav-link" href="sn22.124_Song_Ngu_Pali_Viet.html">&larr; SN 22.124</a> · <a class="nav-link" href="sn22.126_Song_Ngu_Pali_Viet.html">SN 22.126 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>22.125. Kappa</h2><p>- **Mã kinh:** `SN 22.125` (*Dutiyakappasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 22 — Khandhasaṁyutta<br>- **Phẩm / Chương:** II: Phẩm Thuyết Pháp<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 22.125 — *Dutiyakappasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN22/sn22.125_Dutiyakappasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn22.125/vi/minh_chau](https://suttacentral.net/sn22.125/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Nhân duyên ở *Sāvatthi*.</p><p>`[Vi-n 2]` Ngồi xuống một bên, Tôn giả Kappa bạch Thế Tôn:</p><p>—Do biết như thế nào, thấy như thế nào, bạch Thế Tôn, đối với thân có thức này và đối với tất cả tướng ở ngoài, tâm ý không còn các tư tưởng ngã kiến, ngã sở kiến, ngã mạn, vượt qua kiêu mạn, tịch tịnh, khéo giải thoát?</p><p>`[Vi-n 3]` —Phàm có sắc gì, này Kappa, thuộc quá khứ, vị lai, hiện tại … tất cả sắc, sau khi như thật quán với chánh trí tuệ là: “Cái này không phải của tôi, cái này không phải là tôi, cái này không phải tự ngã của tôi”, được giải thoát, không có chấp thủ.</p><p>`[Vi-n 4-6.]` Phàm có thọ gì … tưởng … các hành …</p><p>`[Vi-n 7]` Phàm có thức gì, này Kappa, thuộc quá khứ, vị lai, hiện tại, hoặc nội hay ngoại, hoặc thô hay tế, hoặc liệt hay thắng, hoặc xa hay gần; tất cả thức, sau khi như thật quán với chánh trí tuệ là: “Cái này không phải của tôi, cái này không phải là tôi, cái này không phải tự ngã của tôi”, được giải thoát, không có chấp thủ.</p><p>`[Vi-n 8]` Do biết như vậy, thấy như vậy, này Kappa, đối với thân có thức này, và trong tất cả tướng ở ngoài, tâm ý không có các tư tưởng ngã kiến, ngã sở kiến, ngã mạn, vượt qua kiêu mạn, tịch tịnh, khéo giải thoát.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

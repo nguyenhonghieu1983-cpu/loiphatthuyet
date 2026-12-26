@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 8.12 — Kinh Vaṅgīsa (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 8.12 · Kinh Vaṅgīsa</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn8.11_Song_Ngu_Pali_Viet.html">&larr; SN 8.11</a> · <a class="nav-link" href="sn9.1_Song_Ngu_Pali_Viet.html">SN 9.1 &rarr;</a></div>
+    <h1 class="doc-title">SN 8.12 — Kinh Vaṅgīsa</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Vaṅgīsasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Có Kệ (Sagāthavagga) — Tương Ưng Vaṅgīsa (Vaṅgīsasaṁyutta) — Phẩm 1: Phẩm Vaṅgīsa (Vaṅgīsavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 34 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn8.12:0.1"><div class="vi-line"><span class="seg-id">sn8.12:0.1</span> Tương Ưng Bộ Kinh 8.12</div><div class="pali-line">Saṁyutta Nikāya 8.12</div></div><div class="seg seg-para" id="seg-sn8.12:0.2"><div class="vi-line"><span class="seg-id">sn8.12:0.2</span> 1. Phẩm Vaṅgīsa (Vaṅgīsavagga)</div><div class="pali-line">1. Vaṅgīsavagga</div></div><div class="seg seg-h1" id="seg-sn8.12:0.3"><div class="vi-line"><span class="seg-id">sn8.12:0.3</span> Kinh Vaṅgīsa (Vaṅgīsasutta)</div><div class="pali-line">Vaṅgīsasutta</div></div><div class="seg seg-para" id="seg-sn8.12:1.1"><div class="vi-line"><span class="seg-id">sn8.12:1.1</span> Một thời, Tôn giả Vaṅgīsa trú tại thành Xá-vệ, ở Kỳ Viên, trong khu vườn của ông Cấp Cô Độc.</div><div class="pali-line">Ekaṁ samayaṁ āyasmā vaṅgīso sāvatthiyaṁ viharati jetavane anāthapiṇḍikassa ārāme.</div><div class="diff-note"><strong>Đối chiếu (sn8.12:1.1):</strong> Ghi chú đối chiếu: Hiệu đính lỗi chủ thể nghiêm trọng trong HTMC: MS ghi rõ āyasmā vaṅgīso (Tôn giả Vaṅgīsa), không phải Thế Tôn. Thống nhất địa danh Xá-vệ, Kỳ Viên, Cấp Cô Độc.</div></div><div class="seg seg-para" id="seg-sn8.12:1.2"><div class="vi-line"><span class="seg-id">sn8.12:1.2</span> Lúc bấy giờ, Tôn giả Vaṅgīsa mới chứng quả A-la-hán chưa lâu, đang cảm thọ lạc giải thoát, ngay trong dịp ấy đã nói lên những bài kệ này:</div><div class="pali-line">Tena kho pana samayena āyasmā vaṅgīso aciraarahattappatto hutvā vimuttisukhaṁ paṭisaṁvedī tāyaṁ velāyaṁ imā gāthāyo abhāsi:</div></div><div class="seg seg-verse" id="seg-sn8.12:2.1"><div class="vi-line"><span class="seg-id">sn8.12:2.1</span> “Trước kia, chúng tôi say sưa thi ca, rong ruổi</div><div class="pali-line">“Kāveyyamattā vicarimha pubbe,</div><div class="diff-note"><strong>Đối chiếu (sn8.12:2.1):</strong> Ghi chú đối chiếu: R1-01 (ACCEPTED)</div></div><div class="seg seg-verse" id="seg-sn8.12:2.2"><div class="vi-line"><span class="seg-id">sn8.12:2.2</span> từ làng này sang làng khác, từ thành này sang thành khác;</div><div class="pali-line">Gāmā gāmaṁ purā puraṁ;</div><div class="diff-note"><strong>Đối chiếu (sn8.12:2.2):</strong> Ghi chú đối chiếu: Kế thừa mệnh đề TM (chuyển chữ cái đầu dòng sang thường để nối tiếp mạch câu với 2.1). Ở 2.4 thay phương ngữ &#x27;sinh khởi&#x27; bằng &#x27;phát sinh&#x27;.</div></div><div class="seg seg-verse" id="seg-sn8.12:2.3"><div class="vi-line"><span class="seg-id">sn8.12:2.3</span> rồi chúng tôi đã diện kiến bậc Chánh Giác,</div><div class="pali-line">Athaddasāma sambuddhaṁ,</div><div class="diff-note"><strong>Đối chiếu (sn8.12:2.3):</strong> Ghi chú đối chiếu: R1-01 (ACCEPTED)</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn8.12:2.4"><div class="vi-line"><span class="seg-id">sn8.12:2.4</span> lòng tin nơi chúng tôi đã phát sinh.</div><div class="pali-line">Saddhā no upapajjatha.</div><div class="phil-note"><strong>Ngữ văn học (sn8.12:2.4):</strong> Cảnh báo mềm NEGATION_REVIEW của Gate 1 bắt nhầm token ‘no’ trong ‘Saddhā no upapajjatha.’. Trong văn phạm Pāli, ‘no’ vừa có thể là tiểu từ phủ định/nhấn mạnh (na + u, thường đứng đầu câu như ‘no hetaṁ’), vừa là đại từ enclitic ngôi thứ nhất số nhiều (tặng/sở hữu cách của amha/mayaṁ = ‘nơi chúng tôi / cho chúng tôi’). Vị trí enclitic ngay sau chủ ngữ ‘Saddhā’ và mạch nối tiếp từ vicarimha (2.1), athaddasāma (2.3) sang xuất gia ở 3.1–3.4 khẳng định 100% nghĩa đại từ (‘lòng tin nơi chúng tôi đã phát sinh.’), khớp EN Sujato (‘and faith arose in us’).</div><div class="diff-note"><strong>Đối chiếu (sn8.12:2.4):</strong> Ghi chú đối chiếu: R1-01 (ACCEPTED); Gate1 NEGATION_REVIEW (RESOLVED_FALSE_POSITIVE)</div></div><div class="seg seg-verse" id="seg-sn8.12:3.1"><div class="vi-line"><span class="seg-id">sn8.12:3.1</span> Ngài đã thuyết Pháp cho ta,</div><div class="pali-line">So me dhammamadesesi,</div></div><div class="seg seg-verse" id="seg-sn8.12:3.2"><div class="vi-line"><span class="seg-id">sn8.12:3.2</span> về các uẩn, các xứ và các giới;</div><div class="pali-line">khandhāyatanadhātuyo;</div></div><div class="seg seg-verse" id="seg-sn8.12:3.3"><div class="vi-line"><span class="seg-id">sn8.12:3.3</span> sau khi nghe Pháp của Ngài,</div><div class="pali-line">Tassāhaṁ dhammaṁ sutvāna,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn8.12:3.4"><div class="vi-line"><span class="seg-id">sn8.12:3.4</span> ta đã xuất gia, sống không gia đình.</div><div class="pali-line">pabbajiṁ anagāriyaṁ.</div></div><div class="seg seg-verse" id="seg-sn8.12:4.1"><div class="vi-line"><span class="seg-id">sn8.12:4.1</span> Quả thật vì lợi ích cho số đông,</div><div class="pali-line">Bahunnaṁ vata atthāya,</div></div><div class="seg seg-verse" id="seg-sn8.12:4.2"><div class="vi-line"><span class="seg-id">sn8.12:4.2</span> bậc Mâu-ni đã chứng đắc Bồ-đề;</div><div class="pali-line">bodhiṁ ajjhagamā muni;</div></div><div class="seg seg-verse" id="seg-sn8.12:4.3"><div class="vi-line"><span class="seg-id">sn8.12:4.3</span> cho các Tỷ-kheo và Tỷ-kheo-ni,</div><div class="pali-line">Bhikkhūnaṁ bhikkhunīnañca,</div><div class="diff-note"><strong>Đối chiếu (sn8.12:4.3):</strong> Ghi chú đối chiếu: Dịch sát MS bhikkhūnaṁ bhikkhunīnañca = Tỷ-kheo và Tỷ-kheo-ni (thay &#x27;Tăng-Ni&#x27;), và hiệu đính niyāmagataddasā = thấy rõ đã đạt sự tất định; giữ gạch nối chuẩn &#x27;Bồ-đề&#x27; ở 4.2.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn8.12:4.4"><div class="vi-line"><span class="seg-id">sn8.12:4.4</span> những vị đã đạt và thấy rõ sự tất định.</div><div class="pali-line">ye niyāmagataddasā.</div><div class="diff-note"><strong>Đối chiếu (sn8.12:4.4):</strong> Ghi chú đối chiếu: R1-02 (ACCEPTED)</div></div><div class="seg seg-verse" id="seg-sn8.12:5.1"><div class="vi-line"><span class="seg-id">sn8.12:5.1</span> Quả thật, sự đến của ta lành thay,</div><div class="pali-line">Svāgataṁ vata me āsi,</div><div class="diff-note"><strong>Đối chiếu (sn8.12:5.1):</strong> Ghi chú đối chiếu: R1-11 (ACCEPTED)</div></div><div class="seg seg-verse" id="seg-sn8.12:5.2"><div class="vi-line"><span class="seg-id">sn8.12:5.2</span> trước hiện tiền Đức Phật của ta;</div><div class="pali-line">mama buddhassa santike;</div></div><div class="seg seg-verse" id="seg-sn8.12:5.3"><div class="vi-line"><span class="seg-id">sn8.12:5.3</span> Ba minh nay ta đã chứng đạt,</div><div class="pali-line">Tisso vijjā anuppattā,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn8.12:5.4"><div class="vi-line"><span class="seg-id">sn8.12:5.4</span> lời dạy của Đức Phật đã làm xong.</div><div class="pali-line">kataṁ buddhassa sāsanaṁ.</div></div><div class="seg seg-verse" id="seg-sn8.12:6.1"><div class="vi-line"><span class="seg-id">sn8.12:6.1</span> Ta biết rõ các đời quá khứ,</div><div class="pali-line">Pubbenivāsaṁ jānāmi,</div></div><div class="seg seg-verse" id="seg-sn8.12:6.2"><div class="vi-line"><span class="seg-id">sn8.12:6.2</span> thiên nhãn đã được thanh tịnh;</div><div class="pali-line">Dibbacakkhuṁ visodhitaṁ;</div></div><div class="seg seg-verse" id="seg-sn8.12:6.3"><div class="vi-line"><span class="seg-id">sn8.12:6.3</span> ta thành tựu Ba minh, đạt được thần thông,</div><div class="pali-line">Tevijjo iddhipattomhi,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn8.12:6.4"><div class="vi-line"><span class="seg-id">sn8.12:6.4</span> thiện xảo về tha tâm thông.”</div><div class="pali-line">Cetopariyāyakovido”ti.</div></div><div class="seg seg-para" id="seg-sn8.12:7.0"><div class="vi-line"><span class="seg-id">sn8.12:7.0</span> Kệ tóm tắt phẩm này:</div><div class="pali-line">Tassuddānaṁ</div><div class="diff-note"><strong>Đối chiếu (sn8.12:7.0):</strong> Ghi chú đối chiếu: Khôi phục trọn bộ uddāna 12 bài (sn8.12:7.0 kế thừa TM). Xác nhận pesalā atimaññanā ở 7.2 là 1 tên bài (SN 8.3), tránh đếm thành 13. Tránh bẫy dict_lookup.json ghi sai parosahassaṁ là &#x27;more than a hundred&#x27; (thực tế paro + sahassaṁ = hơn một ngàn, SN 8.8).</div></div><div class="seg seg-verse" id="seg-sn8.12:7.1"><div class="vi-line"><span class="seg-id">sn8.12:7.1</span> Bước Ra và Bất Lạc,</div><div class="pali-line">Nikkhantaṁ arati ceva,</div></div><div class="seg seg-verse" id="seg-sn8.12:7.2"><div class="vi-line"><span class="seg-id">sn8.12:7.2</span> Khinh Miệt Các Bậc Ôn Hòa;</div><div class="pali-line">pesalā atimaññanā;</div><div class="diff-note"><strong>Đối chiếu (sn8.12:7.2):</strong> Ghi chú đối chiếu: R1-12 (ACCEPTED)</div></div><div class="seg seg-verse" id="seg-sn8.12:7.3"><div class="vi-line"><span class="seg-id">sn8.12:7.3</span> Ānanda, Lời Khéo Nói,</div><div class="pali-line">Ānandena subhāsitā,</div></div><div class="seg seg-verse" id="seg-sn8.12:7.4"><div class="vi-line"><span class="seg-id">sn8.12:7.4</span> Xá-lợi-phất, Tự Tứ;</div><div class="pali-line">sāriputtapavāraṇā;</div></div><div class="seg seg-verse" id="seg-sn8.12:7.5"><div class="vi-line"><span class="seg-id">sn8.12:7.5</span> Hơn Một Ngàn, Koṇḍañña,</div><div class="pali-line">Parosahassaṁ koṇḍañño,</div></div><div class="seg seg-verse" id="seg-sn8.12:7.6"><div class="vi-line"><span class="seg-id">sn8.12:7.6</span> Mục-kiền-liên, Gaggarā,</div><div class="pali-line">moggallānena gaggarā;</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn8.12:7.7"><div class="vi-line"><span class="seg-id">sn8.12:7.7</span> cùng Vaṅgīsa là mười hai.</div><div class="pali-line">Vaṅgīsena dvādasāti.</div></div><div class="seg seg-para" id="seg-sn8.12:7.8"><div class="vi-line"><span class="seg-id">sn8.12:7.8</span> Tương Ưng Vaṅgīsa (Vaṅgīsasaṁyutta) kết thúc.</div><div class="pali-line">Vaṅgīsasaṁyuttaṁ samattaṁ.</div><div class="diff-note"><strong>Đối chiếu (sn8.12:7.8):</strong> Ghi chú đối chiếu: Khôi phục dòng kết Vaṅgīsasaṁyutta theo MS Pāli, thống nhất với quy ước dòng kết trong dự án.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn8.11_Song_Ngu_Pali_Viet.html">&larr; SN 8.11</a> · <a class="nav-link" href="sn9.1_Song_Ngu_Pali_Viet.html">SN 9.1 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>8.12. Vangìsa</h2><p>- **Mã kinh:** `SN 8.12` (*Vaṅgīsasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 8 — Vaṅgīsasaṁyutta<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 8.12 — *Vaṅgīsasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN08/sn8.12_Vangisasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn8.12/vi/minh_chau](https://suttacentral.net/sn8.12/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Một thời Thế Tôn trú ở *Sāvatthi*, *Jetavana* tại vườn ông *Anāthapiṇḍika* (Cấp Cô Ðộc).</p><p>`[Vi-n 2]` Lúc bấy giờ Tôn giả Vangìsa, chứng quả A-la-hán không bao lâu, thọ hưởng giải thoát lạc, ngay trong lúc ấy, nói lên những bài kệ này:</p><p>&gt; Thuở trước ta mê thơ,<br>&gt; Bộ hành khắp mọi nơi,<br>&gt; Từ làng này, thành này,<br>&gt; Qua làng khác, thành khác,<br>&gt; Ta thấy bậc Chánh Giác,<br>&gt; Tín thành ta sanh khởi.<br>&gt; Ngài thuyết pháp cho ta,<br>&gt; Về uẩn, xứ và giới,<br>&gt; Sau khi nghe Chánh pháp,<br>&gt; Ta bỏ nhà xuất gia.<br>&gt; Vì hạnh phúc số đông,<br>&gt; Vì thấy đạo hành đạo,<br>&gt; Cho Tỷ-kheo Tăng-Ni,<br>&gt; Bậc Mâu-ni giác ngộ,<br>&gt; Ngài đã chấp nhận con,<br>&gt; Ðược thành đạo với Ngài,<br>&gt; Con chứng đạt Ba minh,<br>&gt; Hành trì theo Phật dạy.<br>&gt; Con biết được đời trước,<br>&gt; Chứng thiên nhãn thanh tịnh,<br>&gt; Ba minh, thần thông lực,<br>&gt; Chứng đạt tha tâm thông.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

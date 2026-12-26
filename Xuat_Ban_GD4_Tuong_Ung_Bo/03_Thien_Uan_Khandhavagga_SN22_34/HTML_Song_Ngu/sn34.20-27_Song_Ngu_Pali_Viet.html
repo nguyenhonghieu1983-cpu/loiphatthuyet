@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 34.20–27 — Kinh Tám Bài Lấy Duy Trì Làm Gốc Về Xuất Định v.v. (Ṭhitimūlakavuṭṭhānasuttādiaṭṭhaka) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 34.20–27 · Kinh Tám Bài Lấy Duy Trì Làm Gốc Về Xuất Định v.v. (Ṭhitimūlakavuṭṭhānasuttādiaṭṭhaka)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP3_THIEN_UAN.html">Mục lục</a> · <a class="nav-link" href="sn34.19_Song_Ngu_Pali_Viet.html">&larr; SN 34.19</a> · <a class="nav-link" href="sn34.28-34_Song_Ngu_Pali_Viet.html">SN 34.28–34 &rarr;</a></div>
+    <h1 class="doc-title">SN 34.20–27 — Kinh Tám Bài Lấy Duy Trì Làm Gốc Về Xuất Định v.v. (Ṭhitimūlakavuṭṭhānasuttādiaṭṭhaka)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Ṭhitimūlakavuṭṭhānasuttādiaṭṭhaka</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Uẩn (Khandhavagga) — Tương Ưng Thiền (Jhānasaṁyutta) — Phẩm 1: Phẩm Thiền (Jhānavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 15 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn34.20-27:0.1"><div class="vi-line"><span class="seg-id">sn34.20-27:0.1</span> Tương Ưng Bộ 34.20–27</div><div class="pali-line">Saṁyutta Nikāya 34.20–27</div></div><div class="seg seg-para" id="seg-sn34.20-27:0.2"><div class="vi-line"><span class="seg-id">sn34.20-27:0.2</span> 1. Phẩm Thiền</div><div class="pali-line">1. Jhānavagga</div><div class="diff-note"><strong>Đối chiếu (sn34.20-27:0.2):</strong> Đối chiếu HT. Thích Minh Châu: (bị lược bỏ) — Khôi phục dòng tên phẩm &#x27;1. Phẩm Thiền&#x27; (1. Jhānavagga) khớp 1–1 Bilara MS và sn34_b01_final.json ở tất cả 8 tệp trong lô.</div></div><div class="seg seg-h1" id="seg-sn34.20-27:0.3"><div class="vi-line"><span class="seg-id">sn34.20-27:0.3</span> Kinh Tám Bài Lấy Duy Trì Làm Gốc Về Xuất Định v.v. (Ṭhitimūlakavuṭṭhānasuttādiaṭṭhaka)</div><div class="pali-line">Ṭhitimūlakavuṭṭhānasuttādiaṭṭhaka</div><div class="diff-note"><strong>Đối chiếu (sn34.20-27:0.3):</strong> Đối chiếu HT. Thích Minh Châu: Chỉ Trú—Xuất Khởi / Thuần Thục—Sở Duyên / Sở Duyên—Hành Cảnh / Sỏ Nguyện—Thận Trọng (34.46–49 &amp; 34.50–52) / Thận Trọng Và Kiên Trì / Kiên Trì Và Thích ứng — Đồng bộ 8 tiêu đề 0.3 theo config.py kèm tên Pāli đủ dấu phụ MS; sửa lỗi nhan đề nhầm trong bản Minh Châu ở sn34.46–49 (&#x27;Sỏ Nguyện—Thận Trọng&#x27; bị lặp từ sn34.50–52 và sai chính tả &#x27;Sỏ&#x27;, đúng là Hành Xứ—Sự Dẫn Tâm v.v.), sửa &#x27;34.40–45&#x27; thành 34.41–45, và thống nhất &#x27;Sự Sẵn Sàng&#x27;, &#x27;Sự Dẫn Tâm&#x27;, &#x27;Làm Điều Thích Hợp&#x27;.</div></div><div class="seg seg-para" id="seg-sn34.20-27:1.1"><div class="vi-line"><span class="seg-id">sn34.20-27:1.1</span> Nhân duyên tại Xá-vệ.</div><div class="pali-line">Sāvatthinidānaṁ.</div></div><div class="seg seg-para" id="seg-sn34.20-27:1.2"><div class="vi-line"><span class="seg-id">sn34.20-27:1.2</span> “Này các Tỷ-kheo, có bốn vị hành thiền này.</div><div class="pali-line">“Cattārome, bhikkhave, jhāyī.</div></div><div class="seg seg-para" id="seg-sn34.20-27:1.3"><div class="vi-line"><span class="seg-id">sn34.20-27:1.3</span> Thế nào là bốn?</div><div class="pali-line">Katame cattāro?</div></div><div class="seg seg-para" id="seg-sn34.20-27:1.4"><div class="vi-line"><span class="seg-id">sn34.20-27:1.4</span> Ở đây, này các Tỷ-kheo, có vị hành thiền thiện xảo về sự duy trì đối với định, nhưng không thiện xảo về xuất định đối với định.</div><div class="pali-line">Idha, bhikkhave, ekacco jhāyī samādhismiṁ ṭhitikusalo hoti, na samādhismiṁ vuṭṭhānakusalo.</div><div class="diff-note"><strong>Đối chiếu (sn34.20-27:1.4):</strong> Đối chiếu HT. Thích Minh Châu: thiện xảo về chỉ trú / xuất khởi / thuần thục / sở duyên / hành cảnh / sở nguyện ... trong Thiền định — Kế thừa 100% khóa chuẩn sn34_b01_final.json: samādhismiṁ = &#x27;đối với định&#x27;, ṭhiti = &#x27;sự duy trì&#x27;, vuṭṭhāna = &#x27;xuất định&#x27;, kallita = &#x27;sự sẵn sàng&#x27;, ārammaṇa = &#x27;sở duyên&#x27;, gocara = &#x27;hành xứ&#x27;, abhinīhāra = &#x27;sự dẫn tâm&#x27;, và giữ sắc thái ngữ pháp danh từ chỉ tác nhân (-kārī): &#x27;người thực hành cẩn trọng&#x27;, &#x27;người thực hành kiên trì liên tục&#x27;, &#x27;người thực hành điều thích hợp&#x27;.</div></div><div class="seg seg-para" id="seg-sn34.20-27:1.5"><div class="vi-line"><span class="seg-id">sn34.20-27:1.5</span> Lại ở đây, này các Tỷ-kheo, có vị hành thiền thiện xảo về xuất định đối với định, nhưng không thiện xảo về sự duy trì đối với định.</div><div class="pali-line">Idha pana, bhikkhave, ekacco jhāyī samādhismiṁ vuṭṭhānakusalo hoti, na samādhismiṁ ṭhitikusalo.</div></div><div class="seg seg-para" id="seg-sn34.20-27:1.6"><div class="vi-line"><span class="seg-id">sn34.20-27:1.6</span> Lại ở đây, này các Tỷ-kheo, có vị hành thiền không thiện xảo về sự duy trì đối với định, cũng không thiện xảo về xuất định đối với định.</div><div class="pali-line">Idha pana, bhikkhave, ekacco jhāyī neva samādhismiṁ ṭhitikusalo hoti, na ca samādhismiṁ vuṭṭhānakusalo.</div></div><div class="seg seg-para" id="seg-sn34.20-27:1.7"><div class="vi-line"><span class="seg-id">sn34.20-27:1.7</span> Lại ở đây, này các Tỷ-kheo, có vị hành thiền vừa thiện xảo về sự duy trì đối với định, vừa thiện xảo về xuất định đối với định.</div><div class="pali-line">Idha pana, bhikkhave, ekacco jhāyī samādhismiṁ ṭhitikusalo ca hoti, samādhismiṁ vuṭṭhānakusalo ca.</div></div><div class="seg seg-para" id="seg-sn34.20-27:1.8"><div class="vi-line"><span class="seg-id">sn34.20-27:1.8</span> Trong đó, này các Tỷ-kheo, vị hành thiền nào …</div><div class="pali-line">Tatra, bhikkhave, yvāyaṁ jhāyī …pe…</div><div class="diff-note"><strong>Đối chiếu (sn34.20-27:1.8):</strong> Đối chiếu HT. Thích Minh Châu: tối tôn, tối thắng, là bậc thượng thủ, bậc tối thượng, tối diệu — Thống nhất công thức tán thán 5 bậc (aggo ca seṭṭho ca mokkho ca uttamo ca pavaro ca) theo sn34_b01_final.json: &#x27;bậc tối thượng, bậc tối thắng, bậc dẫn đầu, bậc tối cao và bậc tôn quý&#x27; (mokkho = dị bản MS của pāmokkho = bậc dẫn đầu). Việt hóa &#x27;…pe…&#x27; thành &#x27;…&#x27; ở toàn bộ các đoạn lược giảng.</div></div><div class="seg seg-para" id="seg-sn34.20-27:1.9"><div class="vi-line"><span class="seg-id">sn34.20-27:1.9</span> bậc tối cao và bậc tôn quý.”</div><div class="pali-line">uttamo ca pavaro cā”ti.</div></div><div class="seg seg-para" id="seg-sn34.20-27:1.10"><div class="vi-line"><span class="seg-id">sn34.20-27:1.10</span> Bài thứ hai mươi.</div><div class="pali-line">Vīsatimaṁ.</div><div class="diff-note"><strong>Đối chiếu (sn34.20-27:1.10):</strong> Đối chiếu HT. Thích Minh Châu: (bị lược bỏ) — Khôi phục đầy đủ các dòng đánh số kết bài từ &#x27;Bài thứ hai mươi.&#x27; (Vīsatimaṁ) đến &#x27;Bài thứ năm mươi lăm.&#x27; (Pañcapaññāsamaṁ), các chỉ dẫn bổ sung (pūretabbāni / Vitthāretabbaṁ) và các nhãn nhóm gốc (Ṭhitimūlakaṁ .. Abhinīhāramūlakaṁ) khớp nguyên bản Bilara MS.</div></div><div class="seg seg-para" id="seg-sn34.20-27:1.11"><div class="vi-line"><span class="seg-id">sn34.20-27:1.11</span> (Như các phần lấy gốc trước, cần phải bổ sung đầy đủ tám bài kinh cho đến bài thứ hai mươi bảy là Kinh Lấy Sự Duy Trì Làm Gốc Về Làm Điều Thích Hợp.)</div><div class="pali-line">(Purimamūlakāni viya yāva sattavīsatimā ṭhitimūlakasappāyakārīsuttā aṭṭha suttāni pūretabbāni.)</div></div><div class="seg seg-para" id="seg-sn34.20-27:1.12"><div class="vi-line"><span class="seg-id">sn34.20-27:1.12</span> (Phần lấy sự duy trì làm gốc.)</div><div class="pali-line">(Ṭhitimūlakaṁ.)</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP3_THIEN_UAN.html">Mục lục</a> · <a class="nav-link" href="sn34.19_Song_Ngu_Pali_Viet.html">&larr; SN 34.19</a> · <a class="nav-link" href="sn34.28-34_Song_Ngu_Pali_Viet.html">SN 34.28–34 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>34.20–27. Chỉ Trú—Xuất Khởi (và các kinh tiếp)</h2><p>- **Mã kinh:** `SN 34.20-27` (*Ṭhitimūlakavuṭṭhānasuttādiaṭṭhaka*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 34 — Jhānasaṁyutta<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 34.20-27 — *Ṭhitimūlakavuṭṭhānasuttādiaṭṭhaka*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN34/sn34.20-27_Thitimulakavutthanasuttadiatthaka.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn34.20-27/vi/minh_chau](https://suttacentral.net/sn34.20-27/vi/minh_chau)</p><p>---</p><h3>34.20. Chỉ Trú—Xuất Khởi</h3><p>`[Vi-n 1-3.]` Nhân duyên ở *Sāvatthi* …</p><p>—Có bốn hạng tu Thiền này, này các Tỷ-kheo. Thế nào là bốn?</p><p>`[Vi-n 4]` Ở đây, này các Tỷ-kheo, có người tu Thiền, thiện xảo về chỉ trú trong Thiền định, nhưng không thiện xảo về xuất khởi trong Thiền định.</p><p>`[Vi-n 5]` Ở đây, này các Tỷ-kheo, có người tu Thiền, thiện xảo về xuất khởi trong Thiền định, nhưng không thiện xảo về chỉ trú trong Thiền định.</p><p>`[Vi-n 6]` Ở đây, này các Tỷ-kheo, có người tu Thiền, không thiện xảo về chỉ trú trong Thiền định, cũng không thiện xảo về xuất khởi trong Thiền định.</p><p>`[Vi-n 7]` Ở đây, này các Tỷ-kheo, có người tu Thiền, thiện xảo về chỉ trú trong Thiền định, và cũng thiện xảo về xuất khởi trong Thiền định.</p><p>`[Vi-n 8-9.]` Tại đây, này các Tỷ-kheo, vị tu Thiền thiện xảo về chỉ trú trong Thiền định và cũng thiện xảo về xuất khởi trong Thiền định. Trong bốn vị tu Thiền ấy, vị tu Thiền này là tối tôn, tối thắng, là bậc thượng thủ, bậc tối thượng, tối diệu.</p><h3>34.21–27. Thuần Thục Cho Ðến Thích ứng</h3><p>(Như kinh trên, chỉ thế vào “thuần thục, sở duyên, hành cảnh, sở nguyện, thận trọng, kiên trì, thích ứng trong chỉ trú”).</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

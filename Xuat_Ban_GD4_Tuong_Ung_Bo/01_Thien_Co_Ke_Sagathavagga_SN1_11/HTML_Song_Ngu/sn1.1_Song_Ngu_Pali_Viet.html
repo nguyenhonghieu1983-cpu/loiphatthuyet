@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 1.1 — Kinh Vượt Bộc Lưu (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 1.1 · Kinh Vượt Bộc Lưu</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn1.2_Song_Ngu_Pali_Viet.html">SN 1.2 &rarr;</a></div>
+    <h1 class="doc-title">SN 1.1 — Kinh Vượt Bộc Lưu</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Oghataraṇasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Có Kệ (Sagāthavagga) — Tương Ưng Chư Thiên (Devatāsaṁyutta) — Phẩm 1: Phẩm Cây Lau (Naḷavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 20 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn1.1:0.1"><div class="vi-line"><span class="seg-id">sn1.1:0.1</span> Tương Ưng Bộ Kinh 1.1</div><div class="pali-line">Saṁyutta Nikāya 1.1</div></div><div class="seg seg-para" id="seg-sn1.1:0.2"><div class="vi-line"><span class="seg-id">sn1.1:0.2</span> 1. Phẩm Cây Lau (Naḷavagga)</div><div class="pali-line">1. Naḷavagga</div></div><div class="seg seg-h1" id="seg-sn1.1:0.3"><div class="vi-line"><span class="seg-id">sn1.1:0.3</span> Kinh Vượt Bộc Lưu (Oghataraṇasutta)</div><div class="pali-line">Oghataraṇasutta</div></div><div class="seg seg-para" id="seg-sn1.1:1.1"><div class="vi-line"><span class="seg-id">sn1.1:1.1</span> Tôi đã nghe như vầy:</div><div class="pali-line">Evaṁ me sutaṁ—</div></div><div class="seg seg-para" id="seg-sn1.1:1.2"><div class="vi-line"><span class="seg-id">sn1.1:1.2</span> Một thời, Thế Tôn trú tại Xá-vệ, ở Kỳ Viên, khu vườn của ông Anāthapiṇḍika.</div><div class="pali-line">ekaṁ samayaṁ bhagavā sāvatthiyaṁ viharati jetavane anāthapiṇḍikassa ārāme.</div><div class="diff-note"><strong>Đối chiếu (sn1.1:1.2):</strong> Đối chiếu HT. Thích Minh Châu: tại vườn ông Anāthapiṇḍika (Cấp Cô Độc) — REJECTED R1-01: giữ ‘Anāthapiṇḍika’ khớp tiền lệ 160/164 lượt (97,6%) trong toàn kho *_final.json.</div></div><div class="seg seg-para" id="seg-sn1.1:1.3"><div class="vi-line"><span class="seg-id">sn1.1:1.3</span> Rồi khi đêm đã về khuya, có một vị Thiên dung sắc thù thắng, chiếu sáng toàn bộ Kỳ Viên, đi đến chỗ Thế Tôn; sau khi đến, đảnh lễ Thế Tôn rồi đứng sang một bên. Đứng sang một bên, vị Thiên ấy bạch Thế Tôn:</div><div class="pali-line">Atha kho aññatarā devatā abhikkantāya rattiyā abhikkantavaṇṇā kevalakappaṁ jetavanaṁ obhāsetvā yena bhagavā tenupasaṅkami; upasaṅkamitvā bhagavantaṁ abhivādetvā ekamantaṁ aṭṭhāsi. Ekamantaṁ ṭhitā kho sā devatā bhagavantaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-sn1.1:1.4"><div class="vi-line"><span class="seg-id">sn1.1:1.4</span> “Thưa bậc Tôn quý, làm sao Ngài đã vượt qua bộc lưu?”</div><div class="pali-line">“kathaṁ nu tvaṁ, mārisa, oghamatarī”ti?</div><div class="diff-note"><strong>Đối chiếu (sn1.1:1.4):</strong> Ghi chú đối chiếu: Xử lý nhất quán danh xưng mārisa (sn1.1:1.4, 1.6; sn1.2:2.1, 4.1) là &#x27;thưa Tôn giả&#x27; (lời xưng hô cung kính của chư Thiên đối với bậc đáng tôn kính, phân biệt với bhante = &#x27;bạch Thế Tôn&#x27; và đối xứng với āvuso = &#x27;này Hiền giả&#x27; khi Thế Tôn đáp lại). Sujato dịch đảo sắc thái (&#x27;Good fellow&#x27; / &#x27;respectable sir&#x27;). Ogha giữ thuật ngữ chuẩn &#x27;bộc lưu&#x27; (dòng lũ luân hồi/tứ bộc lưu).</div></div><div class="seg seg-para" id="seg-sn1.1:1.5"><div class="vi-line"><span class="seg-id">sn1.1:1.5</span> “Này Hiền giả, không đứng lại, không vùng vẫy, Ta đã vượt qua bộc lưu.”</div><div class="pali-line">“Appatiṭṭhaṁ khvāhaṁ, āvuso, anāyūhaṁ oghamatarin”ti.</div><div class="diff-note"><strong>Đối chiếu (sn1.1:1.5):</strong> Ghi chú đối chiếu: Hiệu đính anāyūhaṁ/āyūhāmi (cũng ở 1.6, 1.8, 1.9, 2.3): căn √yūh nghĩa là gắng sức, vùng vẫy, bơi chống dòng (chú giải: vāyamāmi), tương phản với santiṭṭhāmi (đứng lại). HTMC dịch &#x27;bước tới&#x27; làm mờ ẩn dụ dòng lũ ogha. Ở 1.8, nibbuyhāmi (thụ động nī+√vah) dịch chính xác là &#x27;bị cuốn trôi&#x27; thay vì &#x27;trôi giạt&#x27;.</div></div><div class="seg seg-para" id="seg-sn1.1:1.6"><div class="vi-line"><span class="seg-id">sn1.1:1.6</span> “Nhưng thưa bậc Tôn quý, bằng cách nào Ngài không đứng lại, không vùng vẫy mà đã vượt qua bộc lưu?”</div><div class="pali-line">“Yathākathaṁ pana tvaṁ, mārisa, appatiṭṭhaṁ anāyūhaṁ oghamatarī”ti?</div></div><div class="seg seg-para" id="seg-sn1.1:1.7"><div class="vi-line"><span class="seg-id">sn1.1:1.7</span> “Này Hiền giả, khi Ta đứng lại thì Ta chìm xuống;</div><div class="pali-line">“Yadāsvāhaṁ, āvuso, santiṭṭhāmi tadāssu saṁsīdāmi;</div></div><div class="seg seg-para" id="seg-sn1.1:1.8"><div class="vi-line"><span class="seg-id">sn1.1:1.8</span> này Hiền giả, khi Ta vùng vẫy thì Ta bị cuốn trôi.</div><div class="pali-line">yadāsvāhaṁ, āvuso, āyūhāmi tadāssu nibbuyhāmi.</div></div><div class="seg seg-para" id="seg-sn1.1:1.9"><div class="vi-line"><span class="seg-id">sn1.1:1.9</span> Này Hiền giả, như vậy là không đứng lại, không vùng vẫy, Ta đã vượt qua bộc lưu.”</div><div class="pali-line">Evaṁ khvāhaṁ, āvuso, appatiṭṭhaṁ anāyūhaṁ oghamatarin”ti.</div></div><div class="seg seg-verse" id="seg-sn1.1:2.1"><div class="vi-line"><span class="seg-id">sn1.1:2.1</span> “Thật lâu rồi ta mới thấy</div><div class="pali-line">“Cirassaṁ vata passāmi,</div></div><div class="seg seg-verse" id="seg-sn1.1:2.2"><div class="vi-line"><span class="seg-id">sn1.1:2.2</span> vị Bà-la-môn hoàn toàn tịch tịnh,</div><div class="pali-line">brāhmaṇaṁ parinibbutaṁ;</div><div class="diff-note"><strong>Đối chiếu (sn1.1:2.2):</strong> Ghi chú đối chiếu: Parinibbutaṁ có tiền tố pari- nhấn mạnh &#x27;hoàn toàn&#x27; (đã dập tắt trọn vẹn phiền não, kilesaparinibbāna), tránh dùng &#x27;viên tịch&#x27; dễ hiểu nhầm thành nhập diệt thân xác.</div></div><div class="seg seg-verse" id="seg-sn1.1:2.3"><div class="vi-line"><span class="seg-id">sn1.1:2.3</span> không đứng lại, không vùng vẫy,</div><div class="pali-line">Appatiṭṭhaṁ anāyūhaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn1.1:2.4"><div class="vi-line"><span class="seg-id">sn1.1:2.4</span> đã vượt qua ái nhiễm ở đời.”</div><div class="pali-line">tiṇṇaṁ loke visattikan”ti.</div></div><div class="seg seg-para" id="seg-sn1.1:3.1"><div class="vi-line"><span class="seg-id">sn1.1:3.1</span> Vị Thiên ấy đã nói như vậy.</div><div class="pali-line">Idamavoca sā devatā.</div></div><div class="seg seg-para" id="seg-sn1.1:3.2"><div class="vi-line"><span class="seg-id">sn1.1:3.2</span> Bậc Đạo Sư tán thành.</div><div class="pali-line">Samanuñño satthā ahosi.</div></div><div class="seg seg-para" id="seg-sn1.1:3.3"><div class="vi-line"><span class="seg-id">sn1.1:3.3</span> Rồi vị Thiên ấy nghĩ:</div><div class="pali-line">Atha kho sā devatā:</div></div><div class="seg seg-para" id="seg-sn1.1:3.4"><div class="vi-line"><span class="seg-id">sn1.1:3.4</span> “Bậc Đạo Sư tán thành ta”, bèn đảnh lễ Thế Tôn, đi vòng quanh giữ phía hữu hướng về Ngài, rồi biến mất ngay tại đó.</div><div class="pali-line">“samanuñño me satthā”ti bhagavantaṁ abhivādetvā padakkhiṇaṁ katvā tatthevantaradhāyīti.</div><div class="diff-note"><strong>Đối chiếu (sn1.1:3.4):</strong> Ghi chú đối chiếu: Giữ đúng danh hiệu satthā = &#x27;Bậc Đạo Sư&#x27; (HTMC đổi thành &#x27;Thế Tôn&#x27;) và làm rõ động tác đi vòng quanh (padakkhiṇaṁ katvā) thay vì chỉ ghi &#x27;thân phía hữu hướng về Ngài&#x27;.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn1.2_Song_Ngu_Pali_Viet.html">SN 1.2 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>1.1. Bộc Lưu</h2><p>- **Mã kinh:** `SN 1.1` (*Oghataraṇasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 1 — Devatāsaṁyutta<br>- **Phẩm / Chương:** I: Phẩm Cây Lau<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 1.1 — *Oghataraṇasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN01/sn1.1_Oghataranasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn1.1/vi/minh_chau](https://suttacentral.net/sn1.1/vi/minh_chau)</p><p>---</p><p>Như vầy tôi nghe.</p><p>Một thời Thế Tôn ở *Sāvatthi* (Xá-vệ), *Jetavana* (Thắng Lâm), tại vườn ông *Anāthapiṇḍika* (Cấp Cô Ðộc).</p><p>Rồi một vị Thiên, khi đêm đã gần tàn, với nhan sắc thù thắng chói sáng toàn vùng *Jetavana*, đi đến Thế Tôn, sau khi đến, đảnh lễ Thế Tôn rồi đứng một bên. Ðứng một bên, vị Thiên ấy bạch Thế Tôn:</p><p>—Thưa Tôn giả, làm sao Ngài vượt khỏi bộc lưu?</p><p>—Này Hiền giả, không đứng lại, không bước tới, Ta vượt khỏi bộc lưu.</p><p>—Thưa Tôn giả, làm sao không đứng lại, không bước tới, Ngài vượt khỏi bộc lưu?</p><p>—Này Hiền giả, khi Ta đứng lại, thời Ta chìm xuống. Này Hiền giả, khi Ta bước tới, thời Ta trôi giạt; do vậy, này Hiền giả, không đứng lại, không bước tới, Ta vượt khỏi bộc lưu.</p><p>&gt; Từ lâu, tôi mới thấy<br>&gt; Bà-la-môn tịch tịnh.<br>&gt; Không đứng, không bước tới,<br>&gt; Vượt chấp trước ở đời.</p><p>Vị Thiên ấy nói như vậy và bậc Ðạo Sư chấp nhận. Vị Thiên ấy biết được: “Thế Tôn đã chấp nhận ta”. Vị ấy đảnh lễ Thế Tôn, thân phía hữu hướng về Ngài, rồi biến mất tại chỗ.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

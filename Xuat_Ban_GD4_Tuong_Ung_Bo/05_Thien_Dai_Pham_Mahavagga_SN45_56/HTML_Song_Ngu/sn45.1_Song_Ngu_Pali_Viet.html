@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 45.1 — Kinh Vô Minh (Avijjāsutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 45.1 · Kinh Vô Minh (Avijjāsutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn45.2_Song_Ngu_Pali_Viet.html">SN 45.2 &rarr;</a></div>
+    <h1 class="doc-title">SN 45.1 — Kinh Vô Minh (Avijjāsutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Avijjāsutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Đại Phẩm (Mahāvagga) — Tương Ưng Đạo (Maggasaṁyutta) — Phẩm 1: Phẩm Vô Minh (Avijjāvagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 28 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn45.1:0.1"><div class="vi-line"><span class="seg-id">sn45.1:0.1</span> Tương Ưng Bộ 45.1</div><div class="pali-line">Saṁyutta Nikāya 45.1</div></div><div class="seg seg-para" id="seg-sn45.1:0.2"><div class="vi-line"><span class="seg-id">sn45.1:0.2</span> 1. Phẩm Vô Minh</div><div class="pali-line">1. Avijjāvagga</div></div><div class="seg seg-h1" id="seg-sn45.1:0.3"><div class="vi-line"><span class="seg-id">sn45.1:0.3</span> Kinh Vô Minh (Avijjāsutta)</div><div class="pali-line">Avijjāsutta</div></div><div class="seg seg-para" id="seg-sn45.1:1.1"><div class="vi-line"><span class="seg-id">sn45.1:1.1</span> Tôi đã nghe như vầy:</div><div class="pali-line">Evaṁ me sutaṁ—</div></div><div class="seg seg-para" id="seg-sn45.1:1.2"><div class="vi-line"><span class="seg-id">sn45.1:1.2</span> Một thời, Thế Tôn trú tại Xá-vệ, ở Kỳ Viên, khu vườn của ông Anāthapiṇḍika.</div><div class="pali-line">ekaṁ samayaṁ bhagavā sāvatthiyaṁ viharati jetavane anāthapiṇḍikassa ārāme.</div><div class="diff-note"><strong>Đối chiếu (sn45.1:1.2):</strong> Ghi chú đối chiếu: HTMC dùng Thắng Lâm và Cấp Cô Độc (tệp tham chiếu còn sót ký tự mã hóa lỗi dạng D gạch ngang). T1 chuẩn hóa theo Hiến pháp v1.1.0-LOCKED: Kỳ Viên, ông Anāthapiṇḍika.</div></div><div class="seg seg-para" id="seg-sn45.1:1.3"><div class="vi-line"><span class="seg-id">sn45.1:1.3</span> Tại đó, Thế Tôn gọi các Tỷ-kheo:</div><div class="pali-line">Tatra kho bhagavā bhikkhū āmantesi:</div></div><div class="seg seg-para" id="seg-sn45.1:1.4"><div class="vi-line"><span class="seg-id">sn45.1:1.4</span> “Này các Tỷ-kheo.”</div><div class="pali-line">“bhikkhavo”ti.</div></div><div class="seg seg-para" id="seg-sn45.1:1.5"><div class="vi-line"><span class="seg-id">sn45.1:1.5</span> “Bạch Thế Tôn”, các Tỷ-kheo ấy vâng đáp Thế Tôn.</div><div class="pali-line">“Bhadante”ti te bhikkhū bhagavato paccassosuṁ.</div></div><div class="seg seg-para" id="seg-sn45.1:1.6"><div class="vi-line"><span class="seg-id">sn45.1:1.6</span> Thế Tôn thuyết như sau:</div><div class="pali-line">Bhagavā etadavoca:</div></div><div class="seg seg-para" id="seg-sn45.1:2.1"><div class="vi-line"><span class="seg-id">sn45.1:2.1</span> “Này các Tỷ-kheo, vô minh dẫn đầu cho sự thành tựu các pháp bất thiện, theo sau liền là vô tàm và vô quý.</div><div class="pali-line">“Avijjā, bhikkhave, pubbaṅgamā akusalānaṁ dhammānaṁ samāpattiyā, anvadeva ahirikaṁ anottappaṁ.</div></div><div class="seg seg-para" id="seg-sn45.1:2.2"><div class="vi-line"><span class="seg-id">sn45.1:2.2</span> Này các Tỷ-kheo, đối với kẻ rơi vào vô minh, kẻ không hiểu biết, tà kiến sinh khởi;</div><div class="pali-line">Avijjāgatassa, bhikkhave, aviddasuno micchādiṭṭhi pahoti;</div></div><div class="seg seg-para" id="seg-sn45.1:2.3"><div class="vi-line"><span class="seg-id">sn45.1:2.3</span> đối với kẻ có tà kiến, tà tư duy sinh khởi;</div><div class="pali-line">micchādiṭṭhissa micchāsaṅkappo pahoti;</div></div><div class="seg seg-para" id="seg-sn45.1:2.4"><div class="vi-line"><span class="seg-id">sn45.1:2.4</span> đối với kẻ có tà tư duy, tà ngữ sinh khởi;</div><div class="pali-line">micchāsaṅkappassa micchāvācā pahoti;</div></div><div class="seg seg-para" id="seg-sn45.1:2.5"><div class="vi-line"><span class="seg-id">sn45.1:2.5</span> đối với kẻ có tà ngữ, tà nghiệp sinh khởi;</div><div class="pali-line">micchāvācassa micchākammanto pahoti;</div></div><div class="seg seg-para" id="seg-sn45.1:2.6"><div class="vi-line"><span class="seg-id">sn45.1:2.6</span> đối với kẻ có tà nghiệp, tà mạng sinh khởi;</div><div class="pali-line">micchākammantassa micchāājīvo pahoti;</div></div><div class="seg seg-para" id="seg-sn45.1:2.7"><div class="vi-line"><span class="seg-id">sn45.1:2.7</span> đối với kẻ có tà mạng, tà tinh tấn sinh khởi;</div><div class="pali-line">micchāājīvassa micchāvāyāmo pahoti;</div></div><div class="seg seg-para" id="seg-sn45.1:2.8"><div class="vi-line"><span class="seg-id">sn45.1:2.8</span> đối với kẻ có tà tinh tấn, tà niệm sinh khởi;</div><div class="pali-line">micchāvāyāmassa micchāsati pahoti;</div></div><div class="seg seg-para" id="seg-sn45.1:2.9"><div class="vi-line"><span class="seg-id">sn45.1:2.9</span> đối với kẻ có tà niệm, tà định sinh khởi.</div><div class="pali-line">micchāsatissa micchāsamādhi pahoti.</div></div><div class="seg seg-para" id="seg-sn45.1:3.1"><div class="vi-line"><span class="seg-id">sn45.1:3.1</span> Còn minh, này các Tỷ-kheo, dẫn đầu cho sự thành tựu các pháp thiện, theo sau liền là tàm và quý.</div><div class="pali-line">Vijjā ca kho, bhikkhave, pubbaṅgamā kusalānaṁ dhammānaṁ samāpattiyā, anvadeva hirottappaṁ.</div></div><div class="seg seg-para" id="seg-sn45.1:3.2"><div class="vi-line"><span class="seg-id">sn45.1:3.2</span> Này các Tỷ-kheo, đối với người đạt được minh, người có trí, chánh kiến sinh khởi;</div><div class="pali-line">Vijjāgatassa, bhikkhave, viddasuno sammādiṭṭhi pahoti;</div></div><div class="seg seg-para" id="seg-sn45.1:3.3"><div class="vi-line"><span class="seg-id">sn45.1:3.3</span> đối với người có chánh kiến, chánh tư duy sinh khởi;</div><div class="pali-line">sammādiṭṭhissa sammāsaṅkappo pahoti;</div></div><div class="seg seg-para" id="seg-sn45.1:3.4"><div class="vi-line"><span class="seg-id">sn45.1:3.4</span> đối với người có chánh tư duy, chánh ngữ sinh khởi;</div><div class="pali-line">sammāsaṅkappassa sammāvācā pahoti;</div></div><div class="seg seg-para" id="seg-sn45.1:3.5"><div class="vi-line"><span class="seg-id">sn45.1:3.5</span> đối với người có chánh ngữ, chánh nghiệp sinh khởi;</div><div class="pali-line">sammāvācassa sammākammanto pahoti;</div></div><div class="seg seg-para" id="seg-sn45.1:3.6"><div class="vi-line"><span class="seg-id">sn45.1:3.6</span> đối với người có chánh nghiệp, chánh mạng sinh khởi;</div><div class="pali-line">sammākammantassa sammāājīvo pahoti;</div></div><div class="seg seg-para" id="seg-sn45.1:3.7"><div class="vi-line"><span class="seg-id">sn45.1:3.7</span> đối với người có chánh mạng, chánh tinh tấn sinh khởi;</div><div class="pali-line">sammāājīvassa sammāvāyāmo pahoti;</div></div><div class="seg seg-para" id="seg-sn45.1:3.8"><div class="vi-line"><span class="seg-id">sn45.1:3.8</span> đối với người có chánh tinh tấn, chánh niệm sinh khởi;</div><div class="pali-line">sammāvāyāmassa sammāsati pahoti;</div></div><div class="seg seg-para" id="seg-sn45.1:3.9"><div class="vi-line"><span class="seg-id">sn45.1:3.9</span> đối với người có chánh niệm, chánh định sinh khởi.”</div><div class="pali-line">sammāsatissa sammāsamādhi pahotī”ti.</div></div><div class="seg seg-para" id="seg-sn45.1:3.10"><div class="vi-line"><span class="seg-id">sn45.1:3.10</span> Kinh thứ nhất.</div><div class="pali-line">Paṭhamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn45.2_Song_Ngu_Pali_Viet.html">SN 45.2 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>45.1. Vô Minh</h2><p>- **Mã kinh:** `SN 45.1` (*Avijjāsutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 45 — Maggasaṁyutta<br>- **Phẩm / Chương:** I: Phẩm Vô Minh<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 45.1 — *Avijjāsutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN45/sn45.1_Avijjasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn45.1/vi/minh_chau](https://suttacentral.net/sn45.1/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` . Như vầy tôi nghe.</p><p>Một thời, Thế Tôn trú ở *Sāvatthi* (Xá-vệ), tại Thắng Lâm, trong vườn ông *Anāthapiṇḍika* (Cấp Cô Ðộc).</p><p>`[Vi-n 2]` Lúc bấy giờ, Thế Tôn gọi các Tỷ-kheo: “Này các Tỷ-kheo”. “Thưa vâng, bạch Thế Tôn”.</p><p>Các Tỷ-kheo ấy vâng đáp Thế Tôn. Thế Tôn nói như sau:</p><p>`[Vi-n 3]` —Khi nào vô minh dẫn đầu, này các Tỷ-kheo, đưa đến sự thành tựu các pháp bất thiện, thời vô tàm, vô quý nối tiếp theo. Với kẻ bị vô minh chi phối, vô trí, này các Tỷ-kheo, tà kiến sanh. Ðối với kẻ có tà kiến, tà tư duy sanh. Ðối với kẻ có tà tư duy, tà ngữ sanh. Ðối với kẻ có tà ngữ, tà nghiệp sanh. Ðối với kẻ có tà nghiệp, tà mạng sanh. Ðối với kẻ có tà mạng, tà tinh tấn sanh. Ðối với kẻ có tà tinh tấn, tà niệm sanh. Ðối với kẻ có tà niệm, tà định sanh.</p><p>`[Vi-n 4]` Khi nào minh dẫn đầu, này các Tỷ-kheo, đưa đến sự thành tựu các thiện pháp, thời tàm và quý nối tiếp theo. Với kẻ được minh chi phối, có trí, này các Tỷ-kheo, chánh kiến sanh. Ðối với vị chánh kiến, chánh tư duy sanh. Ðối với vị chánh tư duy, chánh ngữ sanh. Ðối với vị chánh ngữ, chánh nghiệp sanh. Ðối với vị chánh nghiệp, chánh mạng sanh. Ðối với vị chánh mạng, chánh tinh tấn sanh. Ðối với vị chánh tinh tấn, chánh niệm sanh. Ðối với vị chánh niệm, chánh định sanh.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

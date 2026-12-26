@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 15.10 — Kinh Con Người (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 15.10 · Kinh Con Người</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP2_THIEN_NHAN_DUYEN.html">Mục lục</a> · <a class="nav-link" href="sn15.9_Song_Ngu_Pali_Viet.html">&larr; SN 15.9</a> · <a class="nav-link" href="sn15.11_Song_Ngu_Pali_Viet.html">SN 15.11 &rarr;</a></div>
+    <h1 class="doc-title">SN 15.10 — Kinh Con Người</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Puggalasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Nhân Duyên (Nidānavagga) — Tương Ưng Vô Thỉ (Anamataggasaṁyutta) — Phẩm 1: Phẩm Thứ Nhất (Paṭhamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 40 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn15.10:0.1"><div class="vi-line"><span class="seg-id">sn15.10:0.1</span> Tương Ưng Bộ 15.10</div><div class="pali-line">Saṁyutta Nikāya 15.10</div></div><div class="seg seg-para" id="seg-sn15.10:0.2"><div class="vi-line"><span class="seg-id">sn15.10:0.2</span> Phẩm 1: Phẩm Thứ Nhất (Paṭhamavagga)</div><div class="pali-line">1. Paṭhamavagga</div></div><div class="seg seg-h1" id="seg-sn15.10:0.3"><div class="vi-line"><span class="seg-id">sn15.10:0.3</span> Kinh Con Người</div><div class="pali-line">Puggalasutta</div></div><div class="seg seg-para" id="seg-sn15.10:1.1"><div class="vi-line"><span class="seg-id">sn15.10:1.1</span> Một thời, Thế Tôn trú tại thành Vương Xá, trên núi Linh Thứu (Gijjhakūṭa).</div><div class="pali-line">Ekaṁ samayaṁ bhagavā rājagahe viharati gijjhakūṭe pabbate.</div></div><div class="seg seg-para" id="seg-sn15.10:1.2"><div class="vi-line"><span class="seg-id">sn15.10:1.2</span> Tại đó, Thế Tôn gọi các Tỷ-kheo:</div><div class="pali-line">Tatra kho bhagavā bhikkhū āmantesi:</div></div><div class="seg seg-para" id="seg-sn15.10:1.3"><div class="vi-line"><span class="seg-id">sn15.10:1.3</span> “Này các Tỷ-kheo.”</div><div class="pali-line">“bhikkhavo”ti.</div></div><div class="seg seg-para" id="seg-sn15.10:1.4"><div class="vi-line"><span class="seg-id">sn15.10:1.4</span> “Bạch Thế Tôn,” các Tỷ-kheo ấy vâng đáp Thế Tôn.</div><div class="pali-line">“Bhadante”ti te bhikkhū bhagavato paccassosuṁ.</div></div><div class="seg seg-para" id="seg-sn15.10:1.5"><div class="vi-line"><span class="seg-id">sn15.10:1.5</span> Thế Tôn thuyết giảng như sau:</div><div class="pali-line">Bhagavā etadavoca:</div></div><div class="seg seg-para" id="seg-sn15.10:2.1"><div class="vi-line"><span class="seg-id">sn15.10:2.1</span> “Vòng luân hồi này, này các Tỷ-kheo, không thể biết được khởi đầu …</div><div class="pali-line">“Anamataggoyaṁ, bhikkhave, saṁsāro …pe…</div></div><div class="seg seg-para" id="seg-sn15.10:2.2"><div class="vi-line"><span class="seg-id">sn15.10:2.2</span> Này các Tỷ-kheo, bộ xương, chồng xương, đống xương của một người dong ruổi và luân chuyển suốt một kiếp có thể lớn bằng núi Vepulla này, nếu có người thu gom lại và phần đã gom lại không bị hủy hoại.</div><div class="pali-line">ekapuggalassa, bhikkhave, kappaṁ sandhāvato saṁsarato siyā evaṁ mahā aṭṭhikaṅkalo aṭṭhipuñjo aṭṭhirāsi yathāyaṁ vepullo pabbato, sace saṁhārako assa, sambhatañca na vinasseyya.</div><div class="diff-note"><strong>Đối chiếu (sn15.10:2.2):</strong> Đối chiếu HT. Thích Minh Châu: Các xương của một người, này các Tỷ-kheo, lưu chuyển luân hồi có thể lớn như một đồi xương, một chồng xương, một đống xương, như núi Vepulla này… — Khôi phục cụm &#x27;kappaṁ&#x27; (suốt một kiếp) bị bỏ sót trong văn xuôi của bản HTMC; giữ đúng ba danh từ aṭṭhikaṅkalo, aṭṭhipuñjo, aṭṭhirāsi và giữ nguyên tên núi Vepulla.</div></div><div class="seg seg-para" id="seg-sn15.10:2.3"><div class="vi-line"><span class="seg-id">sn15.10:2.3</span> Vì sao vậy?</div><div class="pali-line">Taṁ kissa hetu?</div></div><div class="seg seg-para" id="seg-sn15.10:2.4"><div class="vi-line"><span class="seg-id">sn15.10:2.4</span> Vòng luân hồi này, này các Tỷ-kheo, không thể biết được khởi đầu …</div><div class="pali-line">Anamataggoyaṁ, bhikkhave, saṁsāro …pe…</div></div><div class="seg seg-para" id="seg-sn15.10:2.5"><div class="vi-line"><span class="seg-id">sn15.10:2.5</span> vừa đủ để giải thoát.”</div><div class="pali-line">alaṁ vimuccitun”ti.</div></div><div class="seg seg-para" id="seg-sn15.10:3.1"><div class="vi-line"><span class="seg-id">sn15.10:3.1</span> Thế Tôn đã thuyết như vậy.</div><div class="pali-line">Idamavoca bhagavā.</div></div><div class="seg seg-para" id="seg-sn15.10:3.2"><div class="vi-line"><span class="seg-id">sn15.10:3.2</span> Thuyết xong điều ấy, bậc Thiện Thệ, bậc Đạo Sư lại nói thêm:</div><div class="pali-line">Idaṁ vatvāna sugato athāparaṁ etadavoca satthā:</div></div><div class="seg seg-verse" id="seg-sn15.10:4.1"><div class="vi-line"><span class="seg-id">sn15.10:4.1</span> “Một người trong một kiếp,</div><div class="pali-line">“Ekassekena kappena,</div></div><div class="seg seg-verse" id="seg-sn15.10:4.2"><div class="vi-line"><span class="seg-id">sn15.10:4.2</span> Xương cốt chất thành đống;</div><div class="pali-line">puggalassaṭṭhisañcayo;</div></div><div class="seg seg-verse" id="seg-sn15.10:4.3"><div class="vi-line"><span class="seg-id">sn15.10:4.3</span> Có thể lớn bằng núi,</div><div class="pali-line">Siyā pabbatasamo rāsi,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn15.10:4.4"><div class="vi-line"><span class="seg-id">sn15.10:4.4</span> Bậc Đại ẩn sĩ dạy.</div><div class="pali-line">iti vuttaṁ mahesinā.</div><div class="diff-note"><strong>Đối chiếu (sn15.10:4.4):</strong> Đối chiếu HT. Thích Minh Châu: Bậc Đạo Sư nói vậy. / Đống xương ấy được nói, / Sẽ vượt qua đau khổ, / Người ấy phải luân chuyển, Tối đa là bảy lần. — Kế thừa bài kệ TM với hai hiệu đính chính: &#x27;mahesinā&#x27; = Bậc Đại ẩn sĩ (không phải Đạo Sư) và &#x27;So&#x27; (5.1) quy chiếu về danh từ giống đực &#x27;rāsi&#x27; (đống xương, tinh chỉnh TM &#x27;Núi ấy&#x27;). Khôi phục đầy đủ dòng 7.1 theo khóa Bilara, khóa cứng &#x27;Thánh đạo Tám ngành&#x27; (6.5) và &#x27;bảy lần&#x27; (7.1).</div></div><div class="seg seg-verse" id="seg-sn15.10:5.1"><div class="vi-line"><span class="seg-id">sn15.10:5.1</span> Đống ấy được nêu tên,</div><div class="pali-line">So kho panāyaṁ akkhāto,</div><div class="diff-note"><strong>Đối chiếu (sn15.10:5.1):</strong> Đối chiếu HT. Thích Minh Châu: Đống xương ấy được nói, — T2 sửa ‘Đống ấy đã được nêu,’ thành ‘Đống ấy được nêu tên,’ làm rõ nghĩa định danh bị động của ‘akkhāto’.</div></div><div class="seg seg-verse" id="seg-sn15.10:5.2"><div class="vi-line"><span class="seg-id">sn15.10:5.2</span> Là đại sơn Vepulla;</div><div class="pali-line">vepullo pabbato mahā;</div></div><div class="seg seg-verse" id="seg-sn15.10:5.3"><div class="vi-line"><span class="seg-id">sn15.10:5.3</span> Phía Bắc núi Linh Thứu,</div><div class="pali-line">Uttaro gijjhakūṭassa,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn15.10:5.4"><div class="vi-line"><span class="seg-id">sn15.10:5.4</span> Sơn Thành Ma-kiệt-đà.</div><div class="pali-line">magadhānaṁ giribbaje.</div></div><div class="seg seg-verse" id="seg-sn15.10:6.1"><div class="vi-line"><span class="seg-id">sn15.10:6.1</span> Và khi các Thánh đế,</div><div class="pali-line">Yato ca ariyasaccāni,</div></div><div class="seg seg-verse" id="seg-sn15.10:6.2"><div class="vi-line"><span class="seg-id">sn15.10:6.2</span> Được thấy bằng chánh tuệ:</div><div class="pali-line">sammappaññāya passati;</div></div><div class="seg seg-verse" id="seg-sn15.10:6.3"><div class="vi-line"><span class="seg-id">sn15.10:6.3</span> Khổ và khổ tập khởi,</div><div class="pali-line">Dukkhaṁ dukkhasamuppādaṁ,</div></div><div class="seg seg-verse" id="seg-sn15.10:6.4"><div class="vi-line"><span class="seg-id">sn15.10:6.4</span> Cùng sự vượt qua khổ,</div><div class="pali-line">dukkhassa ca atikkamaṁ;</div></div><div class="seg seg-verse" id="seg-sn15.10:6.5"><div class="vi-line"><span class="seg-id">sn15.10:6.5</span> Và Thánh đạo Tám ngành,</div><div class="pali-line">Ariyaṁ caṭṭhaṅgikaṁ maggaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn15.10:6.6"><div class="vi-line"><span class="seg-id">sn15.10:6.6</span> Đưa đến khổ lắng dịu.</div><div class="pali-line">dukkhūpasamagāminaṁ.</div><div class="diff-note"><strong>Đối chiếu (sn15.10:6.6):</strong> Đối chiếu HT. Thích Minh Châu: Dẫn đến khổ tịnh chỉ. — T2 hiệu đính MEDIUM R1-01: đổi ‘Đưa đến khổ tịch diệt.’ thành ‘Đưa đến khổ lắng dịu.’ phân biệt rõ ‘upasama’ với ‘nirodha’, khớp tiền lệ iti103:4.6, 6.6.</div></div><div class="seg seg-verse" id="seg-sn15.10:7.1"><div class="vi-line"><span class="seg-id">sn15.10:7.1</span> Tối đa chỉ bảy lần,</div><div class="pali-line">Sa sattakkhattuṁparamaṁ,</div></div><div class="seg seg-verse" id="seg-sn15.10:7.2"><div class="vi-line"><span class="seg-id">sn15.10:7.2</span> Người ấy còn luân chuyển;</div><div class="pali-line">sandhāvitvāna puggalo;</div></div><div class="seg seg-verse" id="seg-sn15.10:7.3"><div class="vi-line"><span class="seg-id">sn15.10:7.3</span> Sẽ chấm dứt khổ đau,</div><div class="pali-line">Dukkhassantakaro hoti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn15.10:7.4"><div class="vi-line"><span class="seg-id">sn15.10:7.4</span> Nhờ diệt mọi kiết sử.”</div><div class="pali-line">sabbasaṁyojanakkhayā”ti.</div></div><div class="seg seg-para" id="seg-sn15.10:7.5"><div class="vi-line"><span class="seg-id">sn15.10:7.5</span> Kinh thứ mười.</div><div class="pali-line">Dasamaṁ.</div></div><div class="seg seg-para" id="seg-sn15.10:7.6"><div class="vi-line"><span class="seg-id">sn15.10:7.6</span> Phẩm thứ nhất.</div><div class="pali-line">Paṭhamo vaggo.</div></div><div class="seg seg-para" id="seg-sn15.10:8.0"><div class="vi-line"><span class="seg-id">sn15.10:8.0</span> Kệ tóm tắt phẩm này:</div><div class="pali-line">Tassuddānaṁ</div><div class="diff-note"><strong>Đối chiếu (sn15.10:8.0):</strong> Đối chiếu HT. Thích Minh Châu: (không dịch toàn bộ kệ tóm tắt phẩm) — Bổ sung trọn vẹn kết phẩm (7.5 Kinh thứ mười, 7.6 Phẩm thứ nhất) và 4 câu kệ uddāna (8.1–8.4) thể ngũ ngôn đối ứng đúng 10 bài kinh trong Paṭhamavagga.</div></div><div class="seg seg-verse" id="seg-sn15.10:8.1"><div class="vi-line"><span class="seg-id">sn15.10:8.1</span> Cỏ Củi và Quả Đất,</div><div class="pali-line">Tiṇakaṭṭhañca pathavī,</div></div><div class="seg seg-verse" id="seg-sn15.10:8.2"><div class="vi-line"><span class="seg-id">sn15.10:8.2</span> Nước Mắt, Sữa, Hòn Núi;</div><div class="pali-line">assu khīrañca pabbataṁ;</div></div><div class="seg seg-verse" id="seg-sn15.10:8.3"><div class="vi-line"><span class="seg-id">sn15.10:8.3</span> Cải, Đệ Tử, Sông Hằng,</div><div class="pali-line">Sāsapā sāvakā gaṅgā,</div><div class="diff-note"><strong>Đối chiếu (sn15.10:8.3):</strong> Đối chiếu HT. Thích Minh Châu: (không dịch toàn bộ kệ tóm tắt phẩm) — T2 sửa ‘Hạt Cải, Đệ Tử, Hằng,’ thành ‘Cải, Đệ Tử, Sông Hằng,’ giữ trọn địa danh Sông Hằng khớp sn15.8:0.3, 2.3 trong nhịp 5 chữ.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn15.10:8.4"><div class="vi-line"><span class="seg-id">sn15.10:8.4</span> Cây Gậy và Con Người.</div><div class="pali-line">daṇḍo ca puggalena cāti.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP2_THIEN_NHAN_DUYEN.html">Mục lục</a> · <a class="nav-link" href="sn15.9_Song_Ngu_Pali_Viet.html">&larr; SN 15.9</a> · <a class="nav-link" href="sn15.11_Song_Ngu_Pali_Viet.html">SN 15.11 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>15.10. Người</h2><p>- **Mã kinh:** `SN 15.10` (*Puggalasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 15 — Anamataggasaṁyutta<br>- **Phẩm / Chương:** I: Phẩm Thứ Nhất<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 15.10 — *Puggalasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN15/sn15.10_Puggalasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn15.10/vi/minh_chau](https://suttacentral.net/sn15.10/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` … Thế Tôn trú ở *Rājagaha* (Vương Xá), tại núi Gijjhakuuta (Linh Thứu).</p><p>`[Vi-n 2]` Tại đấy Thế Tôn …</p><p>`[Vi-n 3]` —Vô thỉ là luân hồi này, này các Tỷ-kheo …</p><p>`[Vi-n 4]` Các xương của một người, này các Tỷ-kheo, lưu chuyển luân hồi có thể lớn như một đồi xương, một chồng xương, một đống xương, như núi Vepulla này, nếu có người thâu lượm xương lại, gìn giữ chúng, không làm chúng hủy hoại.</p><p>`[Vi-n 5]` Vì sao? Vô thỉ là luân hồi này, này các Tỷ-kheo … là vừa đủ để giải thoát đối với tất cả các hành.</p><p>`[Vi-n 6]` Thế Tôn nói vậy, Thiện Thệ nói như vậy xong, bậc Ðạo Sư lại nói thêm:</p><p>&gt; Chồng chất như xương người,<br>&gt; Chỉ sống có một kiếp,<br>&gt; Chất đống bằng hòn núi,<br>&gt; Bậc Ðạo Sư nói vậy.<br>&gt;<br>&gt; Ðống xương ấy được nói,<br>&gt; Lớn như Vepulla,<br>&gt; Phía Bắc núi Linh Thứu,<br>&gt; Núi thành *Magadha*.<br>&gt;<br>&gt; Người thấy bốn sự thật,<br>&gt; Với chân chánh trí tuệ,<br>&gt; Khổ và khổ tập khởi,<br>&gt; Sẽ vượt qua đau khổ,<br>&gt; Con đường Thánh tám ngành,<br>&gt; Dẫn đến khổ tịnh chỉ.<br>&gt;<br>&gt; Người ấy phải luân chuyển,<br>&gt; Tối đa là bảy lần.<br>&gt; Là vị đoạn tận khổ,<br>&gt; Ðoạn diệt mọi kiết sử.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

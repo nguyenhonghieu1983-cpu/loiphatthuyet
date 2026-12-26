@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 47.18 — Kinh Phạm Thiên (Brahmasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 47.18 · Kinh Phạm Thiên (Brahmasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn47.17_Song_Ngu_Pali_Viet.html">&larr; SN 47.17</a> · <a class="nav-link" href="sn47.19_Song_Ngu_Pali_Viet.html">SN 47.19 &rarr;</a></div>
+    <h1 class="doc-title">SN 47.18 — Kinh Phạm Thiên (Brahmasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Brahmasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Đại Phẩm (Mahāvagga) — Tương Ưng Niệm Xứ (Satipaṭṭhānasaṁyutta) — Phẩm 2: Phẩm Nālandā (Nālandavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 29 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn47.18:0.1"><div class="vi-line"><span class="seg-id">sn47.18:0.1</span> Tương Ưng Bộ 47.18</div><div class="pali-line">Saṁyutta Nikāya 47.18</div></div><div class="seg seg-para" id="seg-sn47.18:0.2"><div class="vi-line"><span class="seg-id">sn47.18:0.2</span> 2. Phẩm Nālandā</div><div class="pali-line">2. Nālandavagga</div></div><div class="seg seg-h1" id="seg-sn47.18:0.3"><div class="vi-line"><span class="seg-id">sn47.18:0.3</span> Kinh Phạm Thiên (Brahmasutta)</div><div class="pali-line">Brahmasutta</div></div><div class="seg seg-para" id="seg-sn47.18:1.1"><div class="vi-line"><span class="seg-id">sn47.18:1.1</span> Một thời, khi mới giác ngộ, Thế Tôn trú tại Uruvelā, trên bờ sông Nerañjarā, dưới gốc Ajapālanigrodha.</div><div class="pali-line">Ekaṁ samayaṁ bhagavā uruvelāyaṁ viharati najjā nerañjarāya tīre ajapālanigrodhe paṭhamābhisambuddho.</div><div class="phil-note"><strong>Ngữ văn học (sn47.18:1.1):</strong> Khử lặp nghĩa danh xưng &#x27;Ajapālanigrodha&#x27; (R1-04 ACCEPTED): từ ghép Ajapālanigrodha gồm ajapāla (người chăn dê) + nigrodha (cây đa/cây bàng), nên cụm &#x27;cây đa Ajapālanigrodha&#x27; ở T1 lặp chữ. T2 đổi thành &#x27;dưới gốc Ajapālanigrodha.&#x27;, giữ đủ dấu phụ chuẩn MS (Uruvelā, Nerañjarā, Ajapālanigrodha) và không chèn ngoặc đơn bình chú vào chánh kinh.</div><div class="diff-note"><strong>Đối chiếu (sn47.18:1.1):</strong> Ghi chú đối chiếu: </div></div><div class="seg seg-para" id="seg-sn47.18:1.2"><div class="vi-line"><span class="seg-id">sn47.18:1.2</span> Rồi khi Thế Tôn đang sống độc cư thiền tịnh, trong tâm Ngài khởi lên suy tư như sau:</div><div class="pali-line">Atha kho bhagavato rahogatassa paṭisallīnassa evaṁ cetaso parivitakko udapādi:</div></div><div class="seg seg-para" id="seg-sn47.18:1.3"><div class="vi-line"><span class="seg-id">sn47.18:1.3</span> “Đây là con đường độc nhất để thanh tịnh chúng sinh, để vượt qua sầu bi, để chấm dứt khổ ưu, để chứng đạt chánh lý, để chứng ngộ Niết-bàn, tức là — bốn niệm xứ.</div><div class="pali-line">“ekāyanvāyaṁ maggo sattānaṁ visuddhiyā sokaparidevānaṁ samatikkamāya dukkhadomanassānaṁ atthaṅgamāya ñāyassa adhigamāya nibbānassa sacchikiriyāya, yadidaṁ—cattāro satipaṭṭhānā.</div><div class="diff-note"><strong>Đối chiếu (sn47.18:1.3):</strong> Ghi chú đối chiếu: </div></div><div class="seg seg-para" id="seg-sn47.18:2.1"><div class="vi-line"><span class="seg-id">sn47.18:2.1</span> Thế nào là bốn?</div><div class="pali-line">Katame cattāro?</div></div><div class="seg seg-para" id="seg-sn47.18:2.2"><div class="vi-line"><span class="seg-id">sn47.18:2.2</span> Hoặc vị Tỷ-kheo nên sống quán thân trên thân, nhiệt tâm, tỉnh giác, chánh niệm, nhiếp phục tham lam và ưu phiền ở đời;</div><div class="pali-line">Kāye vā bhikkhu kāyānupassī vihareyya ātāpī sampajāno satimā, vineyya loke abhijjhādomanassaṁ;</div><div class="diff-note"><strong>Đối chiếu (sn47.18:2.2):</strong> Ghi chú đối chiếu: </div></div><div class="seg seg-para" id="seg-sn47.18:2.3"><div class="vi-line"><span class="seg-id">sn47.18:2.3</span> hoặc vị Tỷ-kheo nên sống quán thọ trên các thọ …</div><div class="pali-line">vedanāsu vā bhikkhu …pe…</div></div><div class="seg seg-para" id="seg-sn47.18:2.4"><div class="vi-line"><span class="seg-id">sn47.18:2.4</span> hoặc vị Tỷ-kheo nên sống quán tâm trên tâm …</div><div class="pali-line">citte vā bhikkhu …pe…</div></div><div class="seg seg-para" id="seg-sn47.18:2.5"><div class="vi-line"><span class="seg-id">sn47.18:2.5</span> hoặc vị Tỷ-kheo nên sống quán pháp trên các pháp, nhiệt tâm, tỉnh giác, chánh niệm, nhiếp phục tham lam và ưu phiền ở đời.</div><div class="pali-line">dhammesu vā bhikkhu dhammānupassī vihareyya ātāpī sampajāno satimā, vineyya loke abhijjhādomanassaṁ.</div></div><div class="seg seg-para" id="seg-sn47.18:2.6"><div class="vi-line"><span class="seg-id">sn47.18:2.6</span> Đây là con đường độc nhất để thanh tịnh chúng sinh, để vượt qua sầu bi, để chấm dứt khổ ưu, để chứng đạt chánh lý, để chứng ngộ Niết-bàn, tức là — bốn niệm xứ.”</div><div class="pali-line">Ekāyanvāyaṁ maggo sattānaṁ visuddhiyā sokaparidevānaṁ samatikkamāya dukkhadomanassānaṁ atthaṅgamāya ñāyassa adhigamāya nibbānassa sacchikiriyāya, yadidaṁ—cattāro satipaṭṭhānā”ti.</div></div><div class="seg seg-para" id="seg-sn47.18:3.1"><div class="vi-line"><span class="seg-id">sn47.18:3.1</span> Rồi Phạm thiên Sahampati, với tâm của mình biết được điều suy tư nơi tâm Thế Tôn — ví như một lực sĩ duỗi cánh tay đang co lại, hay co cánh tay đang duỗi ra; cũng vậy, ngài biến mất khỏi cõi Phạm thiên và hiện ra trước mặt Thế Tôn.</div><div class="pali-line">Atha kho brahmā sahampati bhagavato cetasā cetoparivitakkamaññāya—seyyathāpi nāma balavā puriso samiñjitaṁ vā bāhaṁ pasāreyya, pasāritaṁ vā bāhaṁ samiñjeyya; evameva kho brahmaloke antarahito bhagavato purato pāturahosi.</div></div><div class="seg seg-para" id="seg-sn47.18:3.2"><div class="vi-line"><span class="seg-id">sn47.18:3.2</span> Rồi Phạm thiên Sahampati đắp thượng y một bên vai, chắp tay hướng về phía Thế Tôn và bạch Thế Tôn:</div><div class="pali-line">Atha kho brahmā sahampati ekaṁsaṁ uttarāsaṅgaṁ karitvā yena bhagavā tenañjaliṁ paṇāmetvā bhagavantaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-sn47.18:3.3"><div class="vi-line"><span class="seg-id">sn47.18:3.3</span> “Đúng là như vậy, bạch Thế Tôn! Đúng là như vậy, bạch Thiện Thệ!</div><div class="pali-line">“evametaṁ, bhagavā, evametaṁ, sugata.</div></div><div class="seg seg-para" id="seg-sn47.18:3.4"><div class="vi-line"><span class="seg-id">sn47.18:3.4</span> Bạch Thế Tôn, đây là con đường độc nhất để thanh tịnh chúng sinh, để vượt qua sầu bi, để chấm dứt khổ ưu, để chứng đạt chánh lý, để chứng ngộ Niết-bàn, tức là — bốn niệm xứ.</div><div class="pali-line">Ekāyanvāyaṁ, bhante, maggo sattānaṁ visuddhiyā sokaparidevānaṁ samatikkamāya dukkhadomanassānaṁ atthaṅgamāya ñāyassa adhigamāya nibbānassa sacchikiriyāya, yadidaṁ—cattāro satipaṭṭhānā.</div></div><div class="seg seg-para" id="seg-sn47.18:4.1"><div class="vi-line"><span class="seg-id">sn47.18:4.1</span> Thế nào là bốn?</div><div class="pali-line">Katame cattāro?</div></div><div class="seg seg-para" id="seg-sn47.18:4.2"><div class="vi-line"><span class="seg-id">sn47.18:4.2</span> Bạch Thế Tôn, hoặc vị Tỷ-kheo nên sống quán thân trên thân, nhiệt tâm, tỉnh giác, chánh niệm, nhiếp phục tham lam và ưu phiền ở đời;</div><div class="pali-line">Kāye vā, bhante, bhikkhu kāyānupassī vihareyya ātāpī sampajāno satimā, vineyya loke abhijjhādomanassaṁ;</div></div><div class="seg seg-para" id="seg-sn47.18:4.3"><div class="vi-line"><span class="seg-id">sn47.18:4.3</span> bạch Thế Tôn, hoặc vị Tỷ-kheo nên sống quán thọ trên các thọ …</div><div class="pali-line">vedanāsu vā, bhante, bhikkhu …pe…</div></div><div class="seg seg-para" id="seg-sn47.18:4.4"><div class="vi-line"><span class="seg-id">sn47.18:4.4</span> bạch Thế Tôn, hoặc vị Tỷ-kheo nên sống quán tâm trên tâm …</div><div class="pali-line">citte vā, bhante, bhikkhu …pe…</div></div><div class="seg seg-para" id="seg-sn47.18:4.5"><div class="vi-line"><span class="seg-id">sn47.18:4.5</span> bạch Thế Tôn, hoặc vị Tỷ-kheo nên sống quán pháp trên các pháp, nhiệt tâm, tỉnh giác, chánh niệm, nhiếp phục tham lam và ưu phiền ở đời.</div><div class="pali-line">dhammesu vā, bhante, bhikkhu dhammānupassī vihareyya ātāpī sampajāno satimā, vineyya loke abhijjhādomanassaṁ.</div></div><div class="seg seg-para" id="seg-sn47.18:4.6"><div class="vi-line"><span class="seg-id">sn47.18:4.6</span> Bạch Thế Tôn, đây là con đường độc nhất để thanh tịnh chúng sinh, để vượt qua sầu bi, để chấm dứt khổ ưu, để chứng đạt chánh lý, để chứng ngộ Niết-bàn, tức là — bốn niệm xứ.”</div><div class="pali-line">Ekāyanvāyaṁ, bhante, maggo sattānaṁ visuddhiyā sokaparidevānaṁ samatikkamāya dukkhadomanassānaṁ atthaṅgamāya ñāyassa adhigamāya nibbānassa sacchikiriyāya, yadidaṁ—cattāro satipaṭṭhānā”ti.</div></div><div class="seg seg-para" id="seg-sn47.18:5.1"><div class="vi-line"><span class="seg-id">sn47.18:5.1</span> Phạm thiên Sahampati đã nói như vậy.</div><div class="pali-line">Idamavoca brahmā sahampati.</div></div><div class="seg seg-para" id="seg-sn47.18:5.2"><div class="vi-line"><span class="seg-id">sn47.18:5.2</span> Nói xong, ngài lại nói tiếp như sau:</div><div class="pali-line">Idaṁ vatvā athāparaṁ etadavoca:</div></div><div class="seg seg-verse" id="seg-sn47.18:6.1"><div class="vi-line"><span class="seg-id">sn47.18:6.1</span> “Bậc thấy chỗ đoạn tận của sinh,</div><div class="pali-line">“Ekāyanaṁ jātikhayantadassī,</div><div class="diff-note"><strong>Đối chiếu (sn47.18:6.1):</strong> Ghi chú đối chiếu: </div></div><div class="seg seg-verse" id="seg-sn47.18:6.2"><div class="vi-line"><span class="seg-id">sn47.18:6.2</span> Thương tưởng lợi ích, thấu rõ đường độc nhất;</div><div class="pali-line">Maggaṁ pajānāti hitānukampī;</div></div><div class="seg seg-verse" id="seg-sn47.18:6.3"><div class="vi-line"><span class="seg-id">sn47.18:6.3</span> Bằng con đường này, thuở trước đã vượt qua,</div><div class="pali-line">Etena maggena tariṁsu pubbe,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn47.18:6.4"><div class="vi-line"><span class="seg-id">sn47.18:6.4</span> Sẽ vượt qua, và những ai đang vượt bộc lưu.”</div><div class="pali-line">Tarissanti ye ca taranti oghan”ti.</div></div><div class="seg seg-para" id="seg-sn47.18:6.5"><div class="vi-line"><span class="seg-id">sn47.18:6.5</span> Bài thứ tám.</div><div class="pali-line">Aṭṭhamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn47.17_Song_Ngu_Pali_Viet.html">&larr; SN 47.17</a> · <a class="nav-link" href="sn47.19_Song_Ngu_Pali_Viet.html">SN 47.19 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>47.18. Phạm Thiên</h2><p>- **Mã kinh:** `SN 47.18` (*Brahmasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 47 — Satipaṭṭhānasaṁyutta<br>- **Phẩm / Chương:** II: Phẩm Nālanda<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 47.18 — *Brahmasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN47/sn47.18_Brahmasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn47.18/vi/minh_chau](https://suttacentral.net/sn47.18/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Một thời Thế Tôn trú ở Uruvelà, trên bờ sông Neranjarà, tại cây bàng *ajapāla*, sau khi mới giác ngộ.</p><p>`[Vi-n 2]` Trong khi Thế Tôn độc cư Thiền tịnh, tâm niệm tư tưởng như sau được khởi lên: “Ðây là con đường độc nhất đưa đến thanh tịnh cho các chúng sanh, vượt qua sầu bi, chấm dứt khổ đau, chứng đạt chánh lý (nàya), chứng ngộ Niết-bàn. Tức là bốn niệm xứ”. Thế nào là bốn?</p><p>`[Vi-n 3]` —Này Tỷ-kheo, hãy trú, quán thân trên thân, nhiệt tâm, tỉnh giác, chánh niệm, nhiếp phục tham ưu ở đời … trú, quán thọ trên các thọ … trú, quán tâm trên tâm … trú, quán pháp trên các pháp, nhiệt tâm, tỉnh giác, chánh niệm, nhiếp phục tham ở đời. Ðây là con đường độc nhất đưa đến thanh tịnh cho các chúng sanh, vượt qua sầu bi, chấm dứt khổ ưu, chứng đạt chánh lý, chứng ngộ Niết-bàn. Tức là bốn niệm xứ.</p><p>`[Vi-n 4]` Rồi Phạm thiên Sahampati với tâm của mình biết được tâm ý Thế Tôn, ví như nhà lực sĩ duỗi cánh tay đang co lại, hay co lại cánh tay đang duỗi ra, cũng vậy, vị ấy biến mất ở Phạm thiên giới, hiện ra trước mặt Thế Tôn. Rồi Phạm thiên Sahampati đắp thượng y vào một bên vai, chấp tay hướng đến Thế Tôn và bạch Thế Tôn:</p><p>`[Vi-n 5]` —Như vậy là phải, bạch Thế Tôn! Như vậy là phải, bạch Thiện Thệ! Bạch Thế Tôn, đây là con đường độc nhất đưa đến thanh tịnh cho các chúng sanh, vượt qua sầu bi, chấm dứt khổ ưu, chứng đạt chánh lý, chứng ngộ Niết-bàn. Tức là bốn niệm xứ. Thế nào là bốn? Bạch Thế Tôn, Tỷ-kheo trú, quán thân trên thân, nhiệt tâm, tỉnh giác, chánh niệm, nhiếp phục tham ưu ở đời. Tỷ-kheo trú, quán thọ trên các cảm thọ … Tỷ-kheo trú, quán tâm trên tâm … Tỷ-kheo trú, quán pháp trên các pháp, nhiệt tâm, tỉnh giác, chánh niệm, nhiếp phục tham ưu ở đời. Bạch Thế Tôn, đây là con đường độc nhất đưa đến thanh tịnh cho các chúng sanh, vượt qua sầu bi, chấm dứt khổ ưu, chứng đạt chánh lý, chứng ngộ Niết-bàn. Tức là bốn niệm xứ.</p><p>`[Vi-n 6]` Phạm thiên Sahampati thuyết như vậy. Nói như vậy xong, Phạm thiên Sahampati lại nói thêm:</p><p>&gt; Thấy con đường độc nhất,<br>&gt; Ðưa đến đoạn tận sanh.<br>&gt; Bậc lân mẫn chúng sanh,<br>&gt; Biết được con đường ấy.<br>&gt; Chính với con đường này,<br>&gt; Trước đã từng vượt qua,<br>&gt; Tương lai sẽ vượt qua,<br>&gt; Nay vượt khỏi bộc lưu.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

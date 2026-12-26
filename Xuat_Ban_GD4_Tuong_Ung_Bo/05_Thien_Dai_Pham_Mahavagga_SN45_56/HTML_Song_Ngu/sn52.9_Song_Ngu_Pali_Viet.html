@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 52.9 — Kinh Rừng Ambapāli (Ambapālivanasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 52.9 · Kinh Rừng Ambapāli (Ambapālivanasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn52.8_Song_Ngu_Pali_Viet.html">&larr; SN 52.8</a> · <a class="nav-link" href="sn52.10_Song_Ngu_Pali_Viet.html">SN 52.10 &rarr;</a></div>
+    <h1 class="doc-title">SN 52.9 — Kinh Rừng Ambapāli (Ambapālivanasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Ambapālivanasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Đại Phẩm (Mahāvagga) — Tương Ưng Anuruddha (Anuruddhasaṁyutta) — Phẩm 1: Phẩm Độc Cư (Rahogatavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 18 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn52.9:0.1"><div class="vi-line"><span class="seg-id">sn52.9:0.1</span> Tương Ưng Bộ 52.9</div><div class="pali-line">Saṁyutta Nikāya 52.9</div></div><div class="seg seg-para" id="seg-sn52.9:0.2"><div class="vi-line"><span class="seg-id">sn52.9:0.2</span> 1. Phẩm Độc Cư</div><div class="pali-line">1. Rahogatavagga</div></div><div class="seg seg-h1" id="seg-sn52.9:0.3"><div class="vi-line"><span class="seg-id">sn52.9:0.3</span> Kinh Rừng Ambapāli (Ambapālivanasutta)</div><div class="pali-line">Ambapālivanasutta</div><div class="diff-note"><strong>Đối chiếu (sn52.9:0.3):</strong> Ghi chú đối chiếu: Chuẩn hóa chính tả Pāli đủ dấu phụ &#x27;Ambapāli&#x27; (khắc phục lỗi &#x27;Ambapàla&#x27; trong bản tham khảo cũ), cùng &#x27;Tỳ-xá-ly&#x27; (Vesālī) và &#x27;Xá-lợi-phất&#x27; (Sāriputta) theo bảng proper_noun_canonical_map.</div></div><div class="seg seg-para" id="seg-sn52.9:1.1"><div class="vi-line"><span class="seg-id">sn52.9:1.1</span> Một thời, Tôn giả Anuruddha và Tôn giả Xá-lợi-phất trú tại Tỳ-xá-ly, trong rừng Ambapāli.</div><div class="pali-line">Ekaṁ samayaṁ āyasmā ca anuruddho āyasmā ca sāriputto vesāliyaṁ viharanti ambapālivane.</div></div><div class="seg seg-para" id="seg-sn52.9:1.2"><div class="vi-line"><span class="seg-id">sn52.9:1.2</span> Rồi vào buổi chiều, Tôn giả Xá-lợi-phất xuất khỏi chỗ độc cư … ngồi xuống một bên, Tôn giả Xá-lợi-phất nói với Tôn giả Anuruddha:</div><div class="pali-line">Atha kho āyasmā sāriputto sāyanhasamayaṁ paṭisallānā vuṭṭhito …pe… ekamantaṁ nisinno kho āyasmā sāriputto āyasmantaṁ anuruddhaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-sn52.9:2.1"><div class="vi-line"><span class="seg-id">sn52.9:2.1</span> “Này Hiền giả Anuruddha, các căn của Hiền giả thật trong sáng, sắc mặt thanh tịnh và rạng rỡ.</div><div class="pali-line">“Vippasannāni kho te, āvuso anuruddha, indriyāni, parisuddho mukhavaṇṇo pariyodāto.</div><div class="diff-note"><strong>Đối chiếu (sn52.9:2.1):</strong> Ghi chú đối chiếu: Phân biệt xưng hô theo số: dùng &#x27;này Hiền giả&#x27; khi đối thoại 1-1 giữa Tôn giả Xá-lợi-phất và Tôn giả Anuruddha (sn52.9), và dùng &#x27;này chư Hiền&#x27; khi Tôn giả Anuruddha trả lời nhiều Tỷ-kheo (sn52.10–24).</div></div><div class="seg seg-para" id="seg-sn52.9:2.2"><div class="vi-line"><span class="seg-id">sn52.9:2.2</span> Hiện nay, Tôn giả Anuruddha thường xuyên sống với pháp trú nào?”</div><div class="pali-line">Katamenāyasmā anuruddho vihārena etarahi bahulaṁ viharatī”ti?</div></div><div class="seg seg-para" id="seg-sn52.9:2.3"><div class="vi-line"><span class="seg-id">sn52.9:2.3</span> “Này Hiền giả, hiện nay tôi thường xuyên sống với tâm khéo an trú trên bốn niệm xứ.</div><div class="pali-line">“Catūsu khvāhaṁ, āvuso, satipaṭṭhānesu suppatiṭṭhitacitto etarahi bahulaṁ viharāmi.</div></div><div class="seg seg-para" id="seg-sn52.9:2.4"><div class="vi-line"><span class="seg-id">sn52.9:2.4</span> Thế nào là bốn?</div><div class="pali-line">Katamesu catūsu?</div></div><div class="seg seg-para" id="seg-sn52.9:2.5"><div class="vi-line"><span class="seg-id">sn52.9:2.5</span> Ở đây, này Hiền giả, tôi sống quán thân nơi thân, nhiệt tâm, tỉnh giác, chánh niệm, nhiếp phục tham ưu ở đời;</div><div class="pali-line">Idhāhaṁ, āvuso, kāye kāyānupassī viharāmi ātāpī sampajāno satimā, vineyya loke abhijjhādomanassaṁ;</div><div class="diff-note"><strong>Đối chiếu (sn52.9:2.5):</strong> Ghi chú đối chiếu: Đồng bộ công thức bốn niệm xứ theo sn47_b01 (&#x27;sống quán thân nơi thân, nhiệt tâm, tỉnh giác, chánh niệm, nhiếp phục tham ưu ở đời&#x27;), giữ nguyên tỉnh lược &#x27;…&#x27; tại các đoạn …pe… khớp 1-1 nguyên bản Pāli và bảo toàn dấu &#x27;—&#x27; nối mệnh đề ở sn52.9:2.8, sn52.10:2.7, sn52.11:2.7.</div></div><div class="seg seg-para" id="seg-sn52.9:2.6"><div class="vi-line"><span class="seg-id">sn52.9:2.6</span> nơi các thọ …</div><div class="pali-line">vedanāsu …pe…</div></div><div class="seg seg-para" id="seg-sn52.9:2.7"><div class="vi-line"><span class="seg-id">sn52.9:2.7</span> nơi tâm …</div><div class="pali-line">citte …pe…</div></div><div class="seg seg-para" id="seg-sn52.9:2.8"><div class="vi-line"><span class="seg-id">sn52.9:2.8</span> sống quán pháp nơi các pháp, nhiệt tâm, tỉnh giác, chánh niệm, nhiếp phục tham ưu ở đời—</div><div class="pali-line">dhammesu dhammānupassī viharāmi ātāpī sampajāno satimā, vineyya loke abhijjhādomanassaṁ—</div></div><div class="seg seg-para" id="seg-sn52.9:2.9"><div class="vi-line"><span class="seg-id">sn52.9:2.9</span> này Hiền giả, hiện nay tôi thường xuyên sống với tâm khéo an trú trên bốn niệm xứ này.</div><div class="pali-line">imesu khvāhaṁ, āvuso, catūsu satipaṭṭhānesu suppatiṭṭhitacitto etarahi bahulaṁ viharāmi.</div></div><div class="seg seg-para" id="seg-sn52.9:2.10"><div class="vi-line"><span class="seg-id">sn52.9:2.10</span> Này Hiền giả, vị Tỷ-kheo nào là bậc A-la-hán, các lậu hoặc đã đoạn tận, tu hành thành mãn, việc nên làm đã làm, đã đặt gánh nặng xuống, đã đạt được mục đích chân chánh của mình, đã đoạn tận hoàn toàn các kiết sử về hữu, đã giải thoát nhờ chánh trí, vị ấy thường xuyên sống với tâm khéo an trú trên bốn niệm xứ này.”</div><div class="pali-line">Yo so, āvuso, bhikkhu arahaṁ khīṇāsavo vusitavā katakaraṇīyo ohitabhāro anuppattasadattho parikkhīṇabhavasaṁyojano sammadaññāvimutto, so imesu catūsu satipaṭṭhānesu suppatiṭṭhitacitto bahulaṁ viharatī”ti.</div><div class="diff-note"><strong>Đối chiếu (sn52.9:2.10):</strong> Ghi chú đối chiếu: Dịch vusitavā là &#x27;tu hành thành mãn&#x27; (đồng bộ sn47.4:4.1, không tự chêm danh từ Phạm hạnh); chuẩn hóa &#x27;Tỷ-kheo&#x27; và &#x27;bậc A-la-hán&#x27;.</div></div><div class="seg seg-para" id="seg-sn52.9:3.1"><div class="vi-line"><span class="seg-id">sn52.9:3.1</span> “Thật là lợi ích cho chúng tôi, này Hiền giả; thật là khéo đạt được cho chúng tôi, này Hiền giả,</div><div class="pali-line">“Lābhā vata no, āvuso, suladdhaṁ vata no, āvuso.</div><div class="phil-note"><strong>Ngữ văn học (sn52.9:3.1):</strong> Kiểm chứng cảnh báo Gate 1 (NEGATION_REVIEW): trong câu &#x27;Lābhā vata no, āvuso, suladdhaṁ vata no, āvuso.&#x27;, từ &#x27;no&#x27; là đại từ enclitic ngôi thứ nhất số nhiều (bằng amhākaṁ/asmākaṁ, &#x27;cho chúng tôi&#x27;), không phải tiểu từ phủ định. Đồng thời giữ cụm &#x27;lợi ích cho chúng tôi&#x27; theo 11 tiền lệ toàn dự án và ghi nhận nghĩa sát gốc của lābhā là &#x27;lợi đắc / điều may mắn&#x27;.</div></div><div class="seg seg-para" id="seg-sn52.9:3.2"><div class="vi-line"><span class="seg-id">sn52.9:3.2</span> khi chúng tôi ngay trước mặt được nghe Tôn giả Anuruddha tuyên thuyết lời như ngưu vương.”</div><div class="pali-line">Ye mayaṁ āyasmato anuruddhassa sammukhāva assumha āsabhiṁ vācaṁ bhāsamānassā”ti.</div><div class="phil-note"><strong>Ngữ văn học (sn52.9:3.2):</strong> Cú pháp và ẩn dụ &#x27;āsabhiṁ vācaṁ bhāsamānassa&#x27;: chỉnh lại trật tự tiếng Việt thành &#x27;khi chúng tôi ngay trước mặt được nghe Tôn giả Anuruddha tuyên thuyết lời như ngưu vương.&#x27; để làm rõ sở hữu cách āyasmato anuruddhassa ... bhāsamānassa (chính Tôn giả Anuruddha là người tuyên thuyết) và loại bỏ chữ &#x27;này&#x27; thừa; bảo toàn ẩn dụ cổ điển āsabhī vācā (&#x27;lời như ngưu vương&#x27;, tiếng nói hùng tráng của bậc giác ngộ).</div><div class="diff-note"><strong>Đối chiếu (sn52.9:3.2):</strong> Ghi chú đối chiếu: Giữ trọn ẩn dụ kinh điển &#x27;lời tuyên thuyết như ngưu vương&#x27; cho āsabhiṁ vācaṁ.</div></div><div class="seg seg-para" id="seg-sn52.9:3.3"><div class="vi-line"><span class="seg-id">sn52.9:3.3</span> Thứ chín.</div><div class="pali-line">Navamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn52.8_Song_Ngu_Pali_Viet.html">&larr; SN 52.8</a> · <a class="nav-link" href="sn52.10_Song_Ngu_Pali_Viet.html">SN 52.10 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>52.9. Tất Cả, hay Ambapàla</h2><p>- **Mã kinh:** `SN 52.9` (*Ambapālivanasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 52 — Anuruddhasaṁyutta<br>- **Phẩm / Chương:** I: Phẩm Ðộc Cư<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 52.9 — *Ambapālivanasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN52/sn52.9_Ambapalivanasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn52.9/vi/minh_chau](https://suttacentral.net/sn52.9/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Một thời Tôn giả *Anuruddha* và Tôn giả *Sāriputta* trú ở *Vesālī*, tại rừng Ambapàla.</p><p>`[Vi-n 2]` Rồi Tôn giả *Sāriputta*, vào buổi chiều, từ chỗ độc cư đứng dậy …</p><p>`[Vi-n 3]` Ngồi một bên, Tôn giả *Sāriputta* thưa với Tôn giả *Anuruddha*:</p><p>—Thưa Hiền giả *Anuruddha*, các căn của Hiền giả trong sáng, thanh tịnh, sắc mặt được sáng suốt. Tôn giả *Anuruddha* nay trú nhiều sự an trú gì?</p><p>—Thưa Hiền giả, nay tôi an trú nhiều với tâm khéo an trú trên bốn niệm xứ. Thế nào là bốn?</p><p>`[Vi-n 4]` Ở đây, thưa Hiền giả, tôi trú, quán thân trên thân … quán thọ trên các cảm thọ … quán tâm trên tâm … trú, quán pháp trên các pháp, nhiệt tâm, tỉnh giác, chánh niệm, nhiếp phục tham ưu ở đời. Thưa Hiền giả, nay tôi an trú nhiều với tâm khéo an trú trên bốn niệm xứ.</p><p>`[Vi-n 5]` Thưa Hiền giả, Tỷ-kheo nào là bậc A-la-hán, các lậu hoặc đã đoạn tận, Phạm hạnh đã thành, những việc nên làm đã làm, đã đặt gánh nặng xuống, mục đích đã đạt tới, hữu kiết sử đã đoạn tận, chánh trí, giải thoát; vị ấy an trú nhiều với tâm khéo an trú trên bốn niệm xứ này.</p><p>`[Vi-n 6]` —Thật lợi ích cho chúng tôi, thưa Hiền giả! Thật khéo lợi ích cho chúng tôi, thưa Hiền giả! Chúng tôi đối mặt với Tôn giả *Anuruddha*, đã được nghe tiếng nói như ngưu vương.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

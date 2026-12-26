@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 19.21 — Kinh Sa-di-ni Ác Hạnh (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 19.21 · Kinh Sa-di-ni Ác Hạnh</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP2_THIEN_NHAN_DUYEN.html">Mục lục</a> · <a class="nav-link" href="sn19.20_Song_Ngu_Pali_Viet.html">&larr; SN 19.20</a> · <a class="nav-link" href="sn20.1_Song_Ngu_Pali_Viet.html">SN 20.1 &rarr;</a></div>
+    <h1 class="doc-title">SN 19.21 — Kinh Sa-di-ni Ác Hạnh</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Pāpasāmaṇerīsutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Nhân Duyên (Nidānavagga) — Tương Ưng Lakkhaṇa (Lakkhaṇasaṁyutta) — Phẩm 2: Phẩm Thứ Hai (Dutiyavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 34 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn19.21:0.1"><div class="vi-line"><span class="seg-id">sn19.21:0.1</span> Tương Ưng Bộ 19.21</div><div class="pali-line">Saṁyutta Nikāya 19.21</div></div><div class="seg seg-para" id="seg-sn19.21:0.2"><div class="vi-line"><span class="seg-id">sn19.21:0.2</span> Phẩm 2: Phẩm Thứ Hai (Dutiyavagga)</div><div class="pali-line">2. Dutiyavagga</div></div><div class="seg seg-h1" id="seg-sn19.21:0.3"><div class="vi-line"><span class="seg-id">sn19.21:0.3</span> Kinh Sa-di-ni Ác Hạnh</div><div class="pali-line">Pāpasāmaṇerīsutta</div></div><div class="seg seg-para" id="seg-sn19.21:1.1"><div class="vi-line"><span class="seg-id">sn19.21:1.1</span> “Ở đây, này Hiền giả, khi tôi từ núi Gijjhakūṭa đi xuống, tôi thấy một Sa-di-ni đang đi giữa hư không.</div><div class="pali-line">“Idhāhaṁ, āvuso, gijjhakūṭā pabbatā orohanto addasaṁ sāmaṇeriṁ vehāsaṁ gacchantiṁ.</div></div><div class="seg seg-para" id="seg-sn19.21:1.2"><div class="vi-line"><span class="seg-id">sn19.21:1.2</span> Y tăng-già-lê của vị ấy cũng bốc cháy, cháy rực, rực lửa; bình bát cũng bốc cháy, cháy rực, rực lửa; dây lưng cũng bốc cháy, cháy rực, rực lửa; thân thể cũng bốc cháy, cháy rực, rực lửa.</div><div class="pali-line">Tassā saṅghāṭipi ādittā sampajjalitā sajotibhūtā, pattopi āditto sampajjalito sajotibhūto, kāyabandhanampi ādittaṁ sampajjalitaṁ sajotibhūtaṁ, kāyopi āditto sampajjalito sajotibhūto.</div></div><div class="seg seg-para" id="seg-sn19.21:1.3"><div class="vi-line"><span class="seg-id">sn19.21:1.3</span> Vị ấy kêu lên tiếng thét đau đớn.</div><div class="pali-line">Sā sudaṁ aṭṭassaraṁ karoti.</div></div><div class="seg seg-para" id="seg-sn19.21:1.4"><div class="vi-line"><span class="seg-id">sn19.21:1.4</span> Này Hiền giả, tôi liền nghĩ như sau:</div><div class="pali-line">Tassa mayhaṁ, āvuso, etadahosi:</div></div><div class="seg seg-para" id="seg-sn19.21:1.5"><div class="vi-line"><span class="seg-id">sn19.21:1.5</span> ‘Thật kỳ lạ thay! Thật hy hữu thay!</div><div class="pali-line">‘acchariyaṁ vata bho, abbhutaṁ vata bho.</div><div class="diff-note"><strong>Đối chiếu (sn19.21:1.5):</strong> Đối chiếu HT. Thích Minh Châu: Một kẻ có tên như vậy lại trở thành ... / Sống với nhau như thực nhãn ... / nhiều năm, nhiều trăm năm, nhiều ngàn năm, nhiều trăm ngàn năm ... quả thuần thục còn lại — Đồng bộ chính xác các hiệu đính từ sn19_b01 (sn19.1:3.6–4.8): sửa lỗi hiểu nhầm &#x27;nāma&#x27;/&#x27;bhavissati&#x27;, bỏ &#x27;với nhau&#x27;, dùng &#x27;chúng sinh&#x27; và &#x27;sự thọ đắc tự thân&#x27;, giữ chính xác 4 bậc số học (1/100/1.000/100.000 năm) và dịch chuẩn &#x27;vipākena&#x27;/&#x27;vipākāvasesena&#x27;.</div></div><div class="seg seg-para" id="seg-sn19.21:1.6"><div class="vi-line"><span class="seg-id">sn19.21:1.6</span> Lại thật có một chúng sinh như vậy sao!</div><div class="pali-line">Evarūpopi nāma satto bhavissati.</div></div><div class="seg seg-para" id="seg-sn19.21:1.7"><div class="vi-line"><span class="seg-id">sn19.21:1.7</span> Lại thật có một Dạ-xoa như vậy sao!</div><div class="pali-line">Evarūpopi nāma yakkho bhavissati.</div></div><div class="seg seg-para" id="seg-sn19.21:1.8"><div class="vi-line"><span class="seg-id">sn19.21:1.8</span> Lại thật có một sự thọ đắc tự thân như vậy sao!’”</div><div class="pali-line">Evarūpopi nāma attabhāvapaṭilābho bhavissatī’”ti.</div></div><div class="seg seg-para" id="seg-sn19.21:2.1"><div class="vi-line"><span class="seg-id">sn19.21:2.1</span> Rồi Thế Tôn gọi các Tỷ-kheo mà dạy rằng:</div><div class="pali-line">Atha kho bhagavā bhikkhū āmantesi:</div></div><div class="seg seg-para" id="seg-sn19.21:2.2"><div class="vi-line"><span class="seg-id">sn19.21:2.2</span> “Này các Tỷ-kheo, quả thật các đệ tử sống như bậc có mắt;</div><div class="pali-line">“cakkhubhūtā vata, bhikkhave, sāvakā viharanti;</div></div><div class="seg seg-para" id="seg-sn19.21:2.3"><div class="vi-line"><span class="seg-id">sn19.21:2.3</span> này các Tỷ-kheo, quả thật các đệ tử sống như bậc có trí, đến mức mà một đệ tử sẽ biết, sẽ thấy, hay sẽ tận mắt chứng thực điều như vậy.</div><div class="pali-line">ñāṇabhūtā vata, bhikkhave, sāvakā viharanti, yatra hi nāma sāvako evarūpaṁ ñassati vā dakkhati vā sakkhiṁ vā karissati.</div></div><div class="seg seg-para" id="seg-sn19.21:2.4"><div class="vi-line"><span class="seg-id">sn19.21:2.4</span> Này các Tỷ-kheo, trước đây Ta đã từng thấy vị Sa-di-ni ấy rồi.</div><div class="pali-line">Pubbeva me sā, bhikkhave, sāmaṇerī diṭṭhā ahosi.</div></div><div class="seg seg-para" id="seg-sn19.21:2.5"><div class="vi-line"><span class="seg-id">sn19.21:2.5</span> Tuy vậy, Ta đã không nói ra.</div><div class="pali-line">Api cāhaṁ na byākāsiṁ.</div></div><div class="seg seg-para" id="seg-sn19.21:2.6"><div class="vi-line"><span class="seg-id">sn19.21:2.6</span> Nếu Ta có nói ra điều ấy, những người khác sẽ không tin Ta.</div><div class="pali-line">Ahañcetaṁ byākareyyaṁ, pare ca me na saddaheyyuṁ.</div></div><div class="seg seg-para" id="seg-sn19.21:2.7"><div class="vi-line"><span class="seg-id">sn19.21:2.7</span> Những ai không tin Ta, điều ấy sẽ đưa đến bất lợi và đau khổ lâu dài cho họ.</div><div class="pali-line">Ye me na saddaheyyuṁ, tesaṁ taṁ assa dīgharattaṁ ahitāya dukkhāya.</div></div><div class="seg seg-para" id="seg-sn19.21:2.8"><div class="vi-line"><span class="seg-id">sn19.21:2.8</span> Này các Tỷ-kheo, vị Sa-di-ni ấy từng là một Sa-di-ni ác hạnh trong giáo pháp của bậc Chánh Đẳng Giác Kassapa.</div><div class="pali-line">Esā, bhikkhave, sāmaṇerī kassapassa sammāsambuddhassa pāvacane pāpasāmaṇerī ahosi.</div></div><div class="seg seg-para" id="seg-sn19.21:2.9"><div class="vi-line"><span class="seg-id">sn19.21:2.9</span> Do quả báo của nghiệp ấy, sau khi bị nung nấu trong địa ngục nhiều năm, nhiều trăm năm, nhiều ngàn năm, nhiều trăm ngàn năm, nay do phần quả báo còn sót lại của chính nghiệp ấy, vị ấy đang nếm trải sự thọ đắc tự thân như vậy.”</div><div class="pali-line">Sā tassa kammassa vipākena bahūni vassāni bahūni vassasatāni bahūni vassasahassāni bahūni vassasatasahassāni niraye paccitvā tasseva kammassa vipākāvasesena evarūpaṁ attabhāvapaṭilābhaṁ paṭisaṁvedayatī”ti.</div></div><div class="seg seg-para" id="seg-sn19.21:2.10"><div class="vi-line"><span class="seg-id">sn19.21:2.10</span> Kinh thứ mười một.</div><div class="pali-line">Ekādasamaṁ.</div></div><div class="seg seg-para" id="seg-sn19.21:2.11"><div class="vi-line"><span class="seg-id">sn19.21:2.11</span> Phẩm Thứ Hai.</div><div class="pali-line">Dutiyo vaggo.</div></div><div class="seg seg-para" id="seg-sn19.21:3.0"><div class="vi-line"><span class="seg-id">sn19.21:3.0</span> Kệ tóm tắt phẩm này:</div><div class="pali-line">Tassuddānaṁ</div></div><div class="seg seg-verse" id="seg-sn19.21:3.1"><div class="vi-line"><span class="seg-id">sn19.21:3.1</span> Chìm trong hố, chính kẻ thông dâm ấy,</div><div class="pali-line">Kūpe nimuggo hi so pāradāriko,</div><div class="diff-note"><strong>Đối chiếu (sn19.21:3.1):</strong> Đối chiếu HT. Thích Minh Châu: (bị lược bỏ hoàn toàn trong bản số hóa HTMC trên SuttaCentral) — Bổ sung trọn vẹn bài kệ tóm tắt 10 dòng cuối Phẩm 2 (Dutiyavagga) và dòng kết thúc Tương Ưng Lakkhaṇa theo nguyên bản Mahāsaṅgīti, phân biệt rõ &#x27;pāvacana&#x27; (giáo pháp) với &#x27;vinaya&#x27; (giáo luật ở 4.3) và dùng đúng gạch nối cho năm chúng xuất gia.</div></div><div class="seg seg-verse" id="seg-sn19.21:3.2"><div class="vi-line"><span class="seg-id">sn19.21:3.2</span> Ăn phân từng là Bà-la-môn ác;</div><div class="pali-line">Gūthakhādi ahu duṭṭhabrāhmaṇo;</div><div class="diff-note"><strong>Đối chiếu (sn19.21:3.2):</strong> Đối chiếu HT. Thích Minh Châu: (bị lược bỏ hoàn toàn trong bản số hóa HTMC trên SuttaCentral) — T2 chỉnh ‘Kẻ ăn phân là’ -&gt; ‘Ăn phân từng là’ để thống nhất ‘ahu’ = ‘từng là’ 4/4 dòng kệ (3.2–3.4, 3.6) và giữ chuẩn nhịp 8 tiếng.</div></div><div class="seg seg-verse" id="seg-sn19.21:3.3"><div class="vi-line"><span class="seg-id">sn19.21:3.3</span> Đàn bà không da từng là gian phụ,</div><div class="pali-line">Nicchavitthi aticārinī ahu,</div></div><div class="seg seg-verse" id="seg-sn19.21:3.4"><div class="vi-line"><span class="seg-id">sn19.21:3.4</span> Người xấu xí từng là nữ bói toán;</div><div class="pali-line">Maṅgulitthi ahu ikkhaṇitthikā;</div></div><div class="seg seg-verse" id="seg-sn19.21:3.5"><div class="vi-line"><span class="seg-id">sn19.21:3.5</span> Đầy than muội, đổ than lên người chung chồng,</div><div class="pali-line">Okilini sapattaṅgārokiri,</div><div class="diff-note"><strong>Đối chiếu (sn19.21:3.5):</strong> Đối chiếu HT. Thích Minh Châu: (bị lược bỏ hoàn toàn trong bản số hóa HTMC trên SuttaCentral) — T2 chỉnh ‘Đầy than hồng’ -&gt; ‘Đầy than muội’ để đồng bộ nghĩa ‘okilinī’ với sn19.15:0.3 và sn19.15:1.1.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn19.21:3.6"><div class="vi-line"><span class="seg-id">sn19.21:3.6</span> Kẻ đứt đầu từng là người đao phủ.</div><div class="pali-line">Sīsacchinno ahu coraghātako.</div></div><div class="seg seg-verse" id="seg-sn19.21:4.1"><div class="vi-line"><span class="seg-id">sn19.21:4.1</span> Tỷ-kheo, Tỷ-kheo-ni, Thức-xoa-ma-na,</div><div class="pali-line">Bhikkhu bhikkhunī sikkhamānā,</div></div><div class="seg seg-verse" id="seg-sn19.21:4.2"><div class="vi-line"><span class="seg-id">sn19.21:4.2</span> Sa-di cùng với Sa-di-ni nữa;</div><div class="pali-line">Sāmaṇero atha sāmaṇerikā;</div></div><div class="seg seg-verse" id="seg-sn19.21:4.3"><div class="vi-line"><span class="seg-id">sn19.21:4.3</span> Xuất gia trong giáo luật của Kassapa,</div><div class="pali-line">Kassapassa vinayasmiṁ pabbajjaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn19.21:4.4"><div class="vi-line"><span class="seg-id">sn19.21:4.4</span> Đã làm nghiệp ác ngay vào thời ấy.</div><div class="pali-line">Pāpakammaṁ kariṁsu tāvadeti.</div></div><div class="seg seg-para" id="seg-sn19.21:4.5"><div class="vi-line"><span class="seg-id">sn19.21:4.5</span> Tương Ưng Lakkhaṇa kết thúc.</div><div class="pali-line">Lakkhaṇasaṁyuttaṁ samattaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP2_THIEN_NHAN_DUYEN.html">Mục lục</a> · <a class="nav-link" href="sn19.20_Song_Ngu_Pali_Viet.html">&larr; SN 19.20</a> · <a class="nav-link" href="sn20.1_Song_Ngu_Pali_Viet.html">SN 20.1 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>19.21. Sa Di Ni</h2><p>- **Mã kinh:** `SN 19.21` (*Pāpasāmaṇerīsutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 19 — Lakkhaṇasaṁyutta<br>- **Phẩm / Chương:** II: Phẩm Thứ Hai<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 19.21 — *Pāpasāmaṇerīsutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN19/sn19.21_Papasamanerisutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn19.21/vi/minh_chau](https://suttacentral.net/sn19.21/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Ở đây, này Hiền giả, khi tôi từ núi Gijjhakùta bước xuống, tôi thấy một Sa-di-ni đi giữa hư không.</p><p>`[Vi-n 2]` Y tăng-già-lê (sanghàti) của vị này bị cháy đỏ, cháy đỏ rực, cháy đỏ ngọn. Bình bát cũng bị cháy đỏ, cháy đỏ rực, cháy đỏ ngọn. Cái nịt cũng bị cháy đỏ, cháy đỏ rực, cháy đỏ ngọn. Thân cũng bị cháy đỏ, cháy đỏ rực, cháy đỏ ngọn. Vị ấy thốt lên những tiếng kêu đau đớn.</p><p>`[Vi-n 3]` Này Hiền giả, tôi suy nghĩ như sau: “Thật vi diệu thay, thật hy hữu thay! Một kẻ có tên như vậy lại trở thành một chúng sanh như vậy. Một kẻ có tên như vậy trở thành một Dạ-xoa như vậy. Một kẻ có tên như vậy lại trở thành được một tự ngã như vậy”.</p><p>`[Vi-n 4]` Rồi Thế Tôn gọi các Tỷ-kheo:</p><p>—Sống với nhau như thực nhãn, này các Tỷ-kheo, là các đệ tử. Sống với nhau như thực trí, này các Tỷ-kheo, là các đệ tử. Vì rằng, một đệ tử sẽ biết, hay sẽ thấy, hay sẽ chứng thực như vậy.</p><p>`[Vi-n 5]` Xưa kia, này các Tỷ-kheo, Ta cũng thấy Sa-di-ni ấy, nhưng Ta không có nói. Nếu Ta có nói, các người khác cũng không tin Ta. Và những ai không tin Ta, những người ấy sẽ bị bất hạnh, đau khổ lâu dài.</p><p>`[Vi-n 6]` Vị Sa-di-ni ấy, này các Tỷ-kheo, là một ác Sa-di-ni trong thời bậc Chánh Ðẳng Giác *Kassapa* thuyết pháp. Do nghiệp của người đó thuần thục, sau khi bị nung nấu trong địa ngục nhiều năm, nhiều trăm năm, nhiều ngàn năm, nhiều trăm ngàn năm, và với quả thuần thục còn lại, người đó cảm thọ một tự ngã như vậy.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 14.19 — Kinh Lấy Vô Tàm Làm Gốc (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 14.19 · Kinh Lấy Vô Tàm Làm Gốc</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP2_THIEN_NHAN_DUYEN.html">Mục lục</a> · <a class="nav-link" href="sn14.18_Song_Ngu_Pali_Viet.html">&larr; SN 14.18</a> · <a class="nav-link" href="sn14.20_Song_Ngu_Pali_Viet.html">SN 14.20 &rarr;</a></div>
+    <h1 class="doc-title">SN 14.19 — Kinh Lấy Vô Tàm Làm Gốc</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Ahirikamūlakasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Nhân Duyên (Nidānavagga) — Tương Ưng Giới (Dhātusaṁyutta) — Phẩm 2: Phẩm Thứ Hai (Dutiyavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 10 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn14.19:0.1"><div class="vi-line"><span class="seg-id">sn14.19:0.1</span> Tương Ưng Bộ 14.19</div><div class="pali-line">Saṁyutta Nikāya 14.19</div></div><div class="seg seg-para" id="seg-sn14.19:0.2"><div class="vi-line"><span class="seg-id">sn14.19:0.2</span> Phẩm 2: Phẩm Thứ Hai (Dutiyavagga)</div><div class="pali-line">2. Dutiyavagga</div></div><div class="seg seg-h1" id="seg-sn14.19:0.3"><div class="vi-line"><span class="seg-id">sn14.19:0.3</span> Kinh Lấy Vô Tàm Làm Gốc</div><div class="pali-line">Ahirikamūlakasutta</div></div><div class="seg seg-para" id="seg-sn14.19:1.1"><div class="vi-line"><span class="seg-id">sn14.19:1.1</span> Trú tại Xá-vệ.</div><div class="pali-line">Sāvatthiyaṁ viharati.</div></div><div class="seg seg-para" id="seg-sn14.19:1.2"><div class="vi-line"><span class="seg-id">sn14.19:1.2</span> “Chính tùy theo giới …</div><div class="pali-line">“Dhātusova …pe…</div><div class="phil-note"><strong>Ngữ văn học (sn14.19:1.2):</strong> Bám sát nguyên bản rút gọn ‘“Dhātusova …pe…’ của Mahāsaṅgīti Bilara, không tự ý bổ sung ‘bhikkhave’ hay vị ngữ bị tỉnh lược.</div><div class="diff-note"><strong>Đối chiếu (sn14.19:1.2):</strong> Đối chiếu HT. Thích Minh Châu: —Này các Tỷ-kheo, tùy theo giới… — Bám sát nguyên bản rút gọn của Mahāsaṅgīti, không tự ý bổ sung bhikkhave hay động từ bị lược.</div></div><div class="seg seg-para" id="seg-sn14.19:1.3"><div class="vi-line"><span class="seg-id">sn14.19:1.3</span> người vô tàm hòa hợp và hội tụ với người vô tàm, người vô quý hòa hợp và hội tụ với người vô quý, người kém trí tuệ hòa hợp và hội tụ với người kém trí tuệ; người có tàm hòa hợp và hội tụ với người có tàm, người có quý hòa hợp và hội tụ với người có quý, người có trí tuệ hòa hợp và hội tụ với người có trí tuệ …</div><div class="pali-line">ahirikā ahirikehi saddhiṁ saṁsandanti samenti, anottappino anottappīhi saddhiṁ saṁsandanti samenti, duppaññā duppaññehi saddhiṁ saṁsandanti samenti; hirimanā hirimanehi saddhiṁ saṁsandanti samenti, ottappino ottappīhi saddhiṁ saṁsandanti samenti, paññavanto paññavantehi saddhiṁ saṁsandanti samenti …pe….</div></div><div class="seg seg-para" id="seg-sn14.19:2.1"><div class="vi-line"><span class="seg-id">sn14.19:2.1</span> Người vô tàm hòa hợp và hội tụ với người vô tàm, người ít nghe hòa hợp và hội tụ với người ít nghe, người kém trí tuệ hòa hợp và hội tụ với người kém trí tuệ; người có tàm hòa hợp và hội tụ với người có tàm, người nghe nhiều hòa hợp và hội tụ với người nghe nhiều, người có trí tuệ hòa hợp và hội tụ với người có trí tuệ …</div><div class="pali-line">Ahirikā ahirikehi saddhiṁ saṁsandanti samenti, appassutā appassutehi saddhiṁ saṁsandanti samenti, duppaññā duppaññehi saddhiṁ saṁsandanti samenti; hirimanā hirimanehi saddhiṁ saṁsandanti samenti, bahussutā bahussutehi saddhiṁ saṁsandanti samenti, paññavanto paññavantehi saddhiṁ saṁsandanti samenti …pe….</div></div><div class="seg seg-para" id="seg-sn14.19:3.1"><div class="vi-line"><span class="seg-id">sn14.19:3.1</span> Người vô tàm hòa hợp và hội tụ với người vô tàm, người biếng nhác hòa hợp và hội tụ với người biếng nhác, người kém trí tuệ hòa hợp và hội tụ với người kém trí tuệ; người có tàm hòa hợp và hội tụ với người có tàm, người khởi phát tinh tấn hòa hợp và hội tụ với người khởi phát tinh tấn, người có trí tuệ hòa hợp và hội tụ với người có trí tuệ …</div><div class="pali-line">Ahirikā ahirikehi saddhiṁ saṁsandanti samenti, kusītā kusītehi saddhiṁ saṁsandanti samenti, duppaññā duppaññehi saddhiṁ saṁsandanti samenti; hirimanā hirimanehi saddhiṁ saṁsandanti samenti, āraddhavīriyā āraddhavīriyehi saddhiṁ saṁsandanti samenti, paññavanto paññavantehi saddhiṁ saṁsandanti samenti …pe….</div></div><div class="seg seg-para" id="seg-sn14.19:4.1"><div class="vi-line"><span class="seg-id">sn14.19:4.1</span> Người vô tàm hòa hợp và hội tụ với người vô tàm, người thất niệm hòa hợp và hội tụ với người thất niệm, người kém trí tuệ hòa hợp và hội tụ với người kém trí tuệ; người có tàm hòa hợp và hội tụ với người có tàm, người an trú niệm hòa hợp và hội tụ với người an trú niệm, người có trí tuệ hòa hợp và hội tụ với người có trí tuệ.” …</div><div class="pali-line">Ahirikā ahirikehi saddhiṁ saṁsandanti samenti, muṭṭhassatino muṭṭhassatīhi saddhiṁ saṁsandanti samenti, duppaññā duppaññehi saddhiṁ saṁsandanti samenti; hirimanā hirimanehi saddhiṁ saṁsandanti samenti, upaṭṭhitassatino upaṭṭhitassatīhi saddhiṁ saṁsandanti samenti, paññavanto paññavantehi saddhiṁ saṁsandanti samentī”ti …pe….</div></div><div class="seg seg-para" id="seg-sn14.19:4.2"><div class="vi-line"><span class="seg-id">sn14.19:4.2</span> Kinh thứ chín.</div><div class="pali-line">Navamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP2_THIEN_NHAN_DUYEN.html">Mục lục</a> · <a class="nav-link" href="sn14.18_Song_Ngu_Pali_Viet.html">&larr; SN 14.18</a> · <a class="nav-link" href="sn14.20_Song_Ngu_Pali_Viet.html">SN 14.20 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>14.19. Căn Bản Không Biết Thẹn: Ahirikamūlaka</h2><p>- **Mã kinh:** `SN 14.19` (*Ahirikamūlakasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 14 — Dhātusaṁyutta<br>- **Phẩm / Chương:** II: Phẩm Thứ Hai<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 14.19 — *Ahirikamūlakasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN14/sn14.19_Ahirikamulakasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn14.19/vi/minh_chau](https://suttacentral.net/sn14.19/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Trú ở *Sāvatthī*.</p><h3>I</h3><p>`[Vi-n 2]` —Này các Tỷ-kheo, tùy theo giới…</p><p>Kẻ không biết thẹn cùng hòa hợp, cùng đi với kẻ không biết thẹn, Kẻ không biết sợ… với kẻ không biết sợ. Kẻ ác tuệ… với kẻ ác tuệ. Kẻ biết thẹn… với kẻ biết thẹn. Kẻ biết sợ… với kẻ biết sợ. Kẻ có trí tuệ cùng hòa hợp, cùng đi với kẻ có trí tuệ… thời quá khứ… thời vị lai… thời hiện tại.</p><h3>II</h3><p>`[Vi-n 3]` Kẻ không biết thẹn cùng hòa hợp, cùng đi với kẻ không biết thẹn. Kẻ ít nghe… với kẻ ít nghe. Kẻ ác tuệ… với kẻ ác tuệ. Kẻ biết thẹn… với kẻ biết thẹn. Kẻ nghe nhiều… với kẻ nghe nhiều. Kẻ có trí tuệ cùng hòa hợp, cùng đi với kẻ có trí tuệ.</p><h3>III</h3><p>`[Vi-n 4]` Kẻ không biết thẹn cùng hòa hợp, cùng đi với kẻ không biết thẹn. Kẻ biếng nhác… với kẻ biếng nhác. Kẻ ác tuệ… với kẻ ác tuệ. Kẻ biết thẹn… với kẻ biết thẹn. Kẻ tinh cần… với kẻ tinh cần. Kẻ trí tuệ cùng hòa hợp, cùng đi với kẻ có trí tuệ.</p><h3>IV</h3><p>`[Vi-n 5]` Kẻ không biết thẹn cùng hòa hợp, cùng đi với kẻ không biết thẹn. Kẻ thất niệm… với kẻ thất niệm. Kẻ ác tuệ… với kẻ ác tuệ. Kẻ biết thẹn… với kẻ biết thẹn. Kẻ trì niệm… với kẻ trì niệm. Kẻ có trí tuệ cùng hòa hợp, cùng đi với kẻ có trí tuệ.</p><p>`[Vi-n 6-8]` … thời quá khứ… thời vị lai… thời hiện tại.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Ayya Vimala.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

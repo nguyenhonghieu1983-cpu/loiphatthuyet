@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 47.42 — Kinh Tập Khởi (Samudayasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 47.42 · Kinh Tập Khởi (Samudayasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn47.41_Song_Ngu_Pali_Viet.html">&larr; SN 47.41</a> · <a class="nav-link" href="sn47.43_Song_Ngu_Pali_Viet.html">SN 47.43 &rarr;</a></div>
+    <h1 class="doc-title">SN 47.42 — Kinh Tập Khởi (Samudayasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Samudayasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Đại Phẩm (Mahāvagga) — Tương Ưng Niệm Xứ (Satipaṭṭhānasaṁyutta) — Phẩm 5: Phẩm Bất Tử (Amatavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 15 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn47.42:0.1"><div class="vi-line"><span class="seg-id">sn47.42:0.1</span> Tương Ưng Bộ 47.42</div><div class="pali-line">Saṁyutta Nikāya 47.42</div></div><div class="seg seg-para" id="seg-sn47.42:0.2"><div class="vi-line"><span class="seg-id">sn47.42:0.2</span> 5. Phẩm Bất Tử</div><div class="pali-line">5. Amatavagga</div></div><div class="seg seg-h1" id="seg-sn47.42:0.3"><div class="vi-line"><span class="seg-id">sn47.42:0.3</span> Kinh Tập Khởi (Samudayasutta)</div><div class="pali-line">Samudayasutta</div></div><div class="seg seg-para" id="seg-sn47.42:1.1"><div class="vi-line"><span class="seg-id">sn47.42:1.1</span> “Này các Tỷ-kheo, Ta sẽ thuyết về sự tập khởi và sự biến mất của bốn niệm xứ.</div><div class="pali-line">“Catunnaṁ, bhikkhave, satipaṭṭhānānaṁ samudayañca atthaṅgamañca desessāmi.</div></div><div class="seg seg-para" id="seg-sn47.42:1.2"><div class="vi-line"><span class="seg-id">sn47.42:1.2</span> Hãy lắng nghe điều đó.</div><div class="pali-line">Taṁ suṇātha.</div><div class="diff-note"><strong>Đối chiếu (sn47.42:1.2):</strong> Đối chiếu HT. Thích Minh Châu: Hãy lắng nghe. — R1-02 ACCEPTED; bổ sung tân ngữ chỉ thị &#x27;Taṁ&#x27; theo MS Pāli.</div></div><div class="seg seg-para" id="seg-sn47.42:1.3"><div class="vi-line"><span class="seg-id">sn47.42:1.3</span> Và này các Tỷ-kheo, thế nào là sự tập khởi của thân?</div><div class="pali-line">Ko ca, bhikkhave, kāyassa samudayo?</div></div><div class="seg seg-para" id="seg-sn47.42:1.4"><div class="vi-line"><span class="seg-id">sn47.42:1.4</span> Do thức ăn tập khởi nên thân tập khởi;</div><div class="pali-line">Āhārasamudayā kāyassa samudayo;</div><div class="diff-note"><strong>Đối chiếu (sn47.42:1.4):</strong> Ghi chú đối chiếu: Dịch āhāra là &#x27;thức ăn&#x27; theo truyền thống pháp số Nikāya của cố HT. Thích Minh Châu (chỉ bốn loại thức ăn duy trì hữu tình: đoàn thực, xúc thực, tư niệm thực, thức thực; không chỉ riêng vật thực thô).</div></div><div class="seg seg-para" id="seg-sn47.42:1.5"><div class="vi-line"><span class="seg-id">sn47.42:1.5</span> do thức ăn đoạn diệt nên thân biến mất.</div><div class="pali-line">āhāranirodhā kāyassa atthaṅgamo.</div></div><div class="seg seg-para" id="seg-sn47.42:1.6"><div class="vi-line"><span class="seg-id">sn47.42:1.6</span> Do xúc tập khởi nên các cảm thọ tập khởi;</div><div class="pali-line">Phassasamudayā vedanānaṁ samudayo;</div></div><div class="seg seg-para" id="seg-sn47.42:1.7"><div class="vi-line"><span class="seg-id">sn47.42:1.7</span> do xúc đoạn diệt nên các cảm thọ biến mất.</div><div class="pali-line">phassanirodhā vedanānaṁ atthaṅgamo.</div></div><div class="seg seg-para" id="seg-sn47.42:1.8"><div class="vi-line"><span class="seg-id">sn47.42:1.8</span> Do danh sắc tập khởi nên tâm tập khởi;</div><div class="pali-line">Nāmarūpasamudayā cittassa samudayo;</div></div><div class="seg seg-para" id="seg-sn47.42:1.9"><div class="vi-line"><span class="seg-id">sn47.42:1.9</span> do danh sắc đoạn diệt nên tâm biến mất.</div><div class="pali-line">nāmarūpanirodhā cittassa atthaṅgamo.</div></div><div class="seg seg-para" id="seg-sn47.42:1.10"><div class="vi-line"><span class="seg-id">sn47.42:1.10</span> Do tác ý tập khởi nên các pháp tập khởi;</div><div class="pali-line">Manasikārasamudayā dhammānaṁ samudayo;</div><div class="diff-note"><strong>Đối chiếu (sn47.42:1.10):</strong> Ghi chú đối chiếu: Khóa cứng manasikāra = &#x27;tác ý&#x27; theo Từ điển chuẩn v1.1.0-LOCKED, phân biệt rõ với anussati = &#x27;tùy niệm&#x27;.</div></div><div class="seg seg-para" id="seg-sn47.42:1.11"><div class="vi-line"><span class="seg-id">sn47.42:1.11</span> do tác ý đoạn diệt nên các pháp biến mất.”</div><div class="pali-line">manasikāranirodhā dhammānaṁ atthaṅgamo”ti.</div><div class="diff-note"><strong>Đối chiếu (sn47.42:1.11):</strong> Ghi chú đối chiếu: Bản tham chiếu tiếng Anh (Sujato) dịch nhầm manasikāranirodhā là &#x27;disappears&#x27;; nguyên bản MS Pāli dùng nirodhā (đoạn diệt) song song với 1.5, 1.7, 1.9, đối chiếu với atthaṅgamo (biến mất). Bản dịch Việt giữ chuẩn &#x27;đoạn diệt ... biến mất&#x27;.</div></div><div class="seg seg-para" id="seg-sn47.42:1.12"><div class="vi-line"><span class="seg-id">sn47.42:1.12</span> Kinh thứ hai.</div><div class="pali-line">Dutiyaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn47.41_Song_Ngu_Pali_Viet.html">&larr; SN 47.41</a> · <a class="nav-link" href="sn47.43_Song_Ngu_Pali_Viet.html">SN 47.43 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>47.42. Tập Khởi</h2><p>- **Mã kinh:** `SN 47.42` (*Samudayasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 47 — Satipaṭṭhānasaṁyutta<br>- **Phẩm / Chương:** V: Phẩm Bất Tử<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 47.42 — *Samudayasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN47/sn47.42_Samudayasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn47.42/vi/minh_chau](https://suttacentral.net/sn47.42/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` ..</p><p>`[Vi-n 2]` —Này các Tỷ-kheo, Ta sẽ thuyết cho các Ông về sự tập khởi và sự chấm dứt bốn niệm xứ. Hãy lắng nghe.</p><p>`[Vi-n 3]` Và này các Tỷ-kheo, thế nào là sự tập khởi của thân? Sự tập khởi của món ăn là sự tập khởi của thân. Sự đoạn diệt các món ăn là sự đoạn diệt của thân.</p><p>`[Vi-n 4]` Sự tập khởi của xúc là sự tập khởi của thọ. Sự đoạn diệt của xúc là sự chấm dứt của thọ.</p><p>`[Vi-n 5]` Sự tập khởi của danh sắc là sự tập khởi của tâm. Sự đoạn diệt của danh sắc là sự chấm dứt của tâm.</p><p>`[Vi-n 6]` Sự tập khởi của tác ý là sự tập khởi của các pháp. Sự đoạn diệt của tác ý là sự chấm dứt của các pháp.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

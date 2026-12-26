@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 44.4 — Kinh Xá-lợi-phất Và Koṭṭhika Thứ Hai (Dutiyasāriputtakoṭṭhikasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 44.4 · Kinh Xá-lợi-phất Và Koṭṭhika Thứ Hai (Dutiyasāriputtakoṭṭhikasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn44.3_Song_Ngu_Pali_Viet.html">&larr; SN 44.3</a> · <a class="nav-link" href="sn44.5_Song_Ngu_Pali_Viet.html">SN 44.5 &rarr;</a></div>
+    <h1 class="doc-title">SN 44.4 — Kinh Xá-lợi-phất Và Koṭṭhika Thứ Hai (Dutiyasāriputtakoṭṭhikasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Dutiyasāriputtakoṭṭhikasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Sáu Xứ (Saḷāyatanavagga) — Tương Ưng Không Tuyên Thuyết (Abyākatasaṁyutta) — Phẩm 1: Phẩm Không Tuyên Thuyết (Abyākatavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 28 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn44.4:0.1"><div class="vi-line"><span class="seg-id">sn44.4:0.1</span> Tương Ưng Bộ 44.4</div><div class="pali-line">Saṁyutta Nikāya 44.4</div></div><div class="seg seg-para" id="seg-sn44.4:0.2"><div class="vi-line"><span class="seg-id">sn44.4:0.2</span> 1. Phẩm Không Tuyên Thuyết</div><div class="pali-line">1. Abyākatavagga</div></div><div class="seg seg-h1" id="seg-sn44.4:0.3"><div class="vi-line"><span class="seg-id">sn44.4:0.3</span> Kinh Xá-lợi-phất Và Koṭṭhika Thứ Hai (Dutiyasāriputtakoṭṭhikasutta)</div><div class="pali-line">Dutiyasāriputtakoṭṭhikasutta</div></div><div class="seg seg-para" id="seg-sn44.4:1.1"><div class="vi-line"><span class="seg-id">sn44.4:1.1</span> Một thời, Tôn giả Xá-lợi-phất và Tôn giả Mahākoṭṭhika trú tại Ba-la-nại, ở Isipatana, trong Vườn Nai …</div><div class="pali-line">Ekaṁ samayaṁ āyasmā ca sāriputto, āyasmā ca mahākoṭṭhiko bārāṇasiyaṁ viharanti isipatane migadāye …pe…</div></div><div class="seg seg-para" id="seg-sn44.4:1.2"><div class="vi-line"><span class="seg-id">sn44.4:1.2</span> (Câu hỏi cũng giống như vậy.)</div><div class="pali-line">(sāyeva pucchā.)</div></div><div class="seg seg-para" id="seg-sn44.4:1.3"><div class="vi-line"><span class="seg-id">sn44.4:1.3</span> “Này Hiền giả, do nhân gì, do duyên gì mà điều này không được Thế Tôn tuyên bố?”</div><div class="pali-line">“Ko nu kho, āvuso, hetu, ko paccayo, yenetaṁ abyākataṁ bhagavatā”ti?</div><div class="diff-note"><strong>Đối chiếu (sn44.4:1.3):</strong> Ghi chú đối chiếu: Khôi phục đầy đủ cả hai vế nhân và duyên theo đúng nguyên bản MS.</div></div><div class="seg seg-para" id="seg-sn44.4:1.4"><div class="vi-line"><span class="seg-id">sn44.4:1.4</span> “Này Hiền giả, đối với người không biết, không thấy sắc như thật; không biết, không thấy sự tập khởi của sắc như thật; không biết, không thấy sự diệt của sắc như thật; không biết, không thấy con đường đưa đến sự diệt của sắc như thật, vị ấy cũng khởi lên ý nghĩ: ‘Như Lai tồn tại sau khi chết’;</div><div class="pali-line">“Rūpaṁ kho, āvuso, ajānato apassato yathābhūtaṁ, rūpasamudayaṁ ajānato apassato yathābhūtaṁ, rūpanirodhaṁ ajānato apassato yathābhūtaṁ, rūpanirodhagāminiṁ paṭipadaṁ ajānato apassato yathābhūtaṁ, ‘hoti tathāgato paraṁ maraṇā’tipissa hoti;</div></div><div class="seg seg-para" id="seg-sn44.4:1.5"><div class="vi-line"><span class="seg-id">sn44.4:1.5</span> vị ấy cũng khởi lên ý nghĩ: ‘Như Lai không tồn tại sau khi chết’;</div><div class="pali-line">‘na hoti tathāgato paraṁ maraṇā’tipissa hoti;</div></div><div class="seg seg-para" id="seg-sn44.4:1.6"><div class="vi-line"><span class="seg-id">sn44.4:1.6</span> vị ấy cũng khởi lên ý nghĩ: ‘Như Lai vừa tồn tại vừa không tồn tại sau khi chết’;</div><div class="pali-line">‘hoti ca na ca hoti tathāgato paraṁ maraṇā’tipissa hoti;</div></div><div class="seg seg-para" id="seg-sn44.4:1.7"><div class="vi-line"><span class="seg-id">sn44.4:1.7</span> vị ấy cũng khởi lên ý nghĩ: ‘Như Lai chẳng tồn tại cũng chẳng không tồn tại sau khi chết’.</div><div class="pali-line">‘neva hoti na na hoti tathāgato paraṁ maraṇā’tipissa hoti.</div></div><div class="seg seg-para" id="seg-sn44.4:1.8"><div class="vi-line"><span class="seg-id">sn44.4:1.8</span> Đối với thọ …</div><div class="pali-line">Vedanaṁ …pe…</div></div><div class="seg seg-para" id="seg-sn44.4:1.9"><div class="vi-line"><span class="seg-id">sn44.4:1.9</span> đối với tưởng …</div><div class="pali-line">saññaṁ …pe…</div></div><div class="seg seg-para" id="seg-sn44.4:1.10"><div class="vi-line"><span class="seg-id">sn44.4:1.10</span> đối với các hành …</div><div class="pali-line">saṅkhāre …pe…</div></div><div class="seg seg-para" id="seg-sn44.4:1.11"><div class="vi-line"><span class="seg-id">sn44.4:1.11</span> đối với người không biết, không thấy thức như thật; không biết, không thấy sự tập khởi của thức như thật; không biết, không thấy sự diệt của thức như thật; không biết, không thấy con đường đưa đến sự diệt của thức như thật, vị ấy cũng khởi lên ý nghĩ: ‘Như Lai tồn tại sau khi chết’;</div><div class="pali-line">viññāṇaṁ ajānato apassato yathābhūtaṁ, viññāṇasamudayaṁ ajānato apassato yathābhūtaṁ, viññāṇanirodhaṁ ajānato apassato yathābhūtaṁ, viññāṇanirodhagāminiṁ paṭipadaṁ ajānato apassato yathābhūtaṁ, ‘hoti tathāgato paraṁ maraṇā’tipissa hoti;</div></div><div class="seg seg-para" id="seg-sn44.4:1.12"><div class="vi-line"><span class="seg-id">sn44.4:1.12</span> vị ấy cũng khởi lên ý nghĩ: ‘Như Lai không tồn tại sau khi chết’;</div><div class="pali-line">‘na hoti tathāgato paraṁ maraṇā’tipissa hoti;</div></div><div class="seg seg-para" id="seg-sn44.4:1.13"><div class="vi-line"><span class="seg-id">sn44.4:1.13</span> vị ấy cũng khởi lên ý nghĩ: ‘Như Lai vừa tồn tại vừa không tồn tại sau khi chết’;</div><div class="pali-line">‘hoti ca na ca hoti tathāgato paraṁ maraṇā’tipissa hoti;</div></div><div class="seg seg-para" id="seg-sn44.4:1.14"><div class="vi-line"><span class="seg-id">sn44.4:1.14</span> vị ấy cũng khởi lên ý nghĩ: ‘Như Lai chẳng tồn tại cũng chẳng không tồn tại sau khi chết’.</div><div class="pali-line">‘neva hoti na na hoti tathāgato paraṁ maraṇā’”tipissa hoti.</div></div><div class="seg seg-para" id="seg-sn44.4:2.1"><div class="vi-line"><span class="seg-id">sn44.4:2.1</span> Này Hiền giả, còn đối với người biết, thấy sắc như thật; biết, thấy sự tập khởi của sắc như thật; biết, thấy sự diệt của sắc như thật; biết, thấy con đường đưa đến sự diệt của sắc như thật, vị ấy cũng không khởi lên ý nghĩ: ‘Như Lai tồn tại sau khi chết’ …</div><div class="pali-line">Rūpañca kho, āvuso, jānato passato yathābhūtaṁ, rūpasamudayaṁ jānato passato yathābhūtaṁ, rūpanirodhaṁ jānato passato yathābhūtaṁ, rūpanirodhagāminiṁ paṭipadaṁ jānato passato yathābhūtaṁ, ‘hoti tathāgato paraṁ maraṇā’tipissa na hoti …pe…</div></div><div class="seg seg-para" id="seg-sn44.4:2.2"><div class="vi-line"><span class="seg-id">sn44.4:2.2</span> vị ấy cũng không khởi lên ý nghĩ: ‘Như Lai chẳng tồn tại cũng chẳng không tồn tại sau khi chết’.</div><div class="pali-line">‘neva hoti na na hoti tathāgato paraṁ maraṇā’tipissa na hoti.</div></div><div class="seg seg-para" id="seg-sn44.4:2.3"><div class="vi-line"><span class="seg-id">sn44.4:2.3</span> Đối với thọ …</div><div class="pali-line">Vedanaṁ …pe…</div></div><div class="seg seg-para" id="seg-sn44.4:2.4"><div class="vi-line"><span class="seg-id">sn44.4:2.4</span> đối với tưởng …</div><div class="pali-line">saññaṁ …pe…</div></div><div class="seg seg-para" id="seg-sn44.4:2.5"><div class="vi-line"><span class="seg-id">sn44.4:2.5</span> đối với các hành …</div><div class="pali-line">saṅkhāre …pe…</div></div><div class="seg seg-para" id="seg-sn44.4:2.6"><div class="vi-line"><span class="seg-id">sn44.4:2.6</span> đối với người biết, thấy thức như thật; biết, thấy sự tập khởi của thức như thật; biết, thấy sự diệt của thức như thật; biết, thấy con đường đưa đến sự diệt của thức như thật, vị ấy cũng không khởi lên ý nghĩ: ‘Như Lai tồn tại sau khi chết’;</div><div class="pali-line">viññāṇaṁ jānato passato yathābhūtaṁ, viññāṇasamudayaṁ jānato passato yathābhūtaṁ, viññāṇanirodhaṁ jānato passato yathābhūtaṁ, viññāṇanirodhagāminiṁ paṭipadaṁ jānato passato yathābhūtaṁ, ‘hoti tathāgato paraṁ maraṇā’tipissa na hoti;</div></div><div class="seg seg-para" id="seg-sn44.4:2.7"><div class="vi-line"><span class="seg-id">sn44.4:2.7</span> vị ấy cũng không khởi lên ý nghĩ: ‘Như Lai không tồn tại sau khi chết’;</div><div class="pali-line">‘na hoti tathāgato paraṁ maraṇā’tipissa na hoti;</div></div><div class="seg seg-para" id="seg-sn44.4:2.8"><div class="vi-line"><span class="seg-id">sn44.4:2.8</span> vị ấy cũng không khởi lên ý nghĩ: ‘Như Lai vừa tồn tại vừa không tồn tại sau khi chết’;</div><div class="pali-line">‘hoti ca na ca hoti tathāgato paraṁ maraṇā’tipissa na hoti;</div></div><div class="seg seg-para" id="seg-sn44.4:2.9"><div class="vi-line"><span class="seg-id">sn44.4:2.9</span> vị ấy cũng không khởi lên ý nghĩ: ‘Như Lai chẳng tồn tại cũng chẳng không tồn tại sau khi chết’.</div><div class="pali-line">‘neva hoti na na hoti tathāgato paraṁ maraṇā’tipissa na hoti.</div></div><div class="seg seg-para" id="seg-sn44.4:2.10"><div class="vi-line"><span class="seg-id">sn44.4:2.10</span> Này Hiền giả, đây là nhân, đây là duyên mà điều này không được Thế Tôn tuyên bố.”</div><div class="pali-line">Ayaṁ kho, āvuso, hetu ayaṁ paccayo, yenetaṁ abyākataṁ bhagavatā”ti.</div></div><div class="seg seg-para" id="seg-sn44.4:2.11"><div class="vi-line"><span class="seg-id">sn44.4:2.11</span> Kinh thứ tư.</div><div class="pali-line">Catutthaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn44.3_Song_Ngu_Pali_Viet.html">&larr; SN 44.3</a> · <a class="nav-link" href="sn44.5_Song_Ngu_Pali_Viet.html">SN 44.5 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>44.4. Sāriputta—Kotthika (2) (hay Tập khởi)</h2><p>- **Mã kinh:** `SN 44.4` (*Dutiyasāriputtakoṭṭhikasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 44 — Abyākatasaṁyutta<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 44.4 — *Dutiyasāriputtakoṭṭhikasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN44/sn44.4_Dutiyasariputtakotthikasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn44.4/vi/minh_chau](https://suttacentral.net/sn44.4/vi/minh_chau)</p><p>---</p><p>S.iv,387`[Vi-n 1]` Một thời, Tôn giả *Sāriputta* và Tôn giả Mahà Kotthika trú ở Bàranasi (Ba-la-nại), tại *Isipatana*, chỗ vườn Nai …</p><p>`[Vi-n 2-7.]` —Thưa Hiền giả, do nhân gì Thế Tôn không trả lời câu hỏi ấy?</p><p>`[Vi-n 8]` —Thưa Hiền giả, do không như thật biết, như thật thấy sắc; do không như thật biết, như thật thấy sắc tập khởi; do không như thật biết, như thật thấy sắc đoạn diệt; do không như thật biết, như thật thấy con đường đưa đến sắc đoạn diệt nên mới có quan điểm rằng: “Như Lai có tồn tại sau khi chết. Hay Như Lai không có tồn tại sau khi chết. Hay Như Lai có tồn tại và không tồn tại sau khi chết. Hay Như Lai không tồn tại và không không tồn tại sau khi chết.”.</p><p>`[Vi-n 9-11.]` .. thọ … tưởng … các hành …</p><p>`[Vi-n 12]` Do không như thật biết, như thật thấy thức; do không như thật biết, như thật thấy thức tập khởi; do không như thật biết, như thật thấy thức đoạn diệt; do không như thật biết, như thật thấy con đường đưa đến thức đoạn diệt nên mới có quan điểm rằng: “Như Lai có tồn tại sau khi chết. Hay Như Lai không có tồn tại sau khi chết. Hay Như Lai có tồn tại và không có tồn tại sau khi chết. Hay Như Lai không tồn tại và không không tồn tại sau khi chết”.</p><p>`[Vi-n 13]` Do như thật biết, như thật thấy sắc; do như thật biết, như thật thấy sắc tập khởi; do như thật biết, như thật thấy sắc đoạn diệt; do như thật biết, như thật thấy con đường đưa đến sắc đoạn diệt nên không có quan điểm rằng: “Như Lai có tồn tại sau khi chết. Hay Như Lai không có tồn tại sau khi chết. Hay Như Lai có tồn tại và không có tồn tại sau khi chết. Hay Như Lai không tồn tại và không không tồn tại sau khi chết”.</p><p>`[Vi-n 14-16.]` .. thọ … tưởng … các hành …</p><p>`[Vi-n 17]` Do như thật biết, như thật thấy thức; do như thật biết, như thật thấy thức tập khởi; do như thật biết, như thật thấy thức đoạn diệt; do như thật biết, như thật thấy con đường đưa đến thức đoạn diệt nên không có quan điểm rằng: “Như Lai có tồn tại sau chết. Hay Như Lai không có tồn tại sau khi chết. Hay Như Lai có tồn tại và không tồn tại sau khi chết. Hay Như Lai không tồn tại và không không tồn tại sau khi chết”.</p><p>`[Vi-n 18]` Thưa Hiền giả, đây là nhân, đây là duyên, đây là lý do mà Thế Tôn không trả lời vấn đề ấy.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

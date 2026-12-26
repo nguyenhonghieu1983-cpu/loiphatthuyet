@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 22.93 — Kinh Dòng Sông (Nadīsutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 22.93 · Kinh Dòng Sông (Nadīsutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP3_THIEN_UAN.html">Mục lục</a> · <a class="nav-link" href="sn22.92_Song_Ngu_Pali_Viet.html">&larr; SN 22.92</a> · <a class="nav-link" href="sn22.94_Song_Ngu_Pali_Viet.html">SN 22.94 &rarr;</a></div>
+    <h1 class="doc-title">SN 22.93 — Kinh Dòng Sông (Nadīsutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Nadīsutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Uẩn (Khandhavagga) — Tương Ưng Uẩn (Khandhasaṁyutta) — Phẩm 10: Phẩm Bông Hoa (Pupphavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 28 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn22.93:0.1"><div class="vi-line"><span class="seg-id">sn22.93:0.1</span> Tương Ưng Bộ 22.93</div><div class="pali-line">Saṁyutta Nikāya 22.93</div></div><div class="seg seg-para" id="seg-sn22.93:0.2"><div class="vi-line"><span class="seg-id">sn22.93:0.2</span> 10. Phẩm Bông Hoa</div><div class="pali-line">10. Pupphavagga</div><div class="diff-note"><strong>Đối chiếu (sn22.93:0.2):</strong> Đối chiếu HT. Thích Minh Châu: V: Phẩm Hoa — Khóa đúng số thứ tự phẩm 10 theo Bilara Mahāsaṅgīti (sửa lại &#x27;V&#x27; trong bản HT. Thích Minh Châu) và dùng tên phẩm khóa liên lô &#x27;10. Phẩm Bông Hoa&#x27; (áp dụng cả sn22.94:0.2, sn22.95:0.2, sn22.96:0.2).</div></div><div class="seg seg-h1" id="seg-sn22.93:0.3"><div class="vi-line"><span class="seg-id">sn22.93:0.3</span> Kinh Dòng Sông (Nadīsutta)</div><div class="pali-line">Nadīsutta</div><div class="diff-note"><strong>Đối chiếu (sn22.93:0.3):</strong> Đối chiếu HT. Thích Minh Châu: 22.93. Dòng Sông — Thống nhất tiêu đề song chiếu kèm tên kinh Pāli chuẩn Mahāsaṅgīti; đồng bộ cho sn22.94:0.3 (bỏ phụ chú &#x27;(hay Tăng trưởng)&#x27; không có trong MS), sn22.95:0.3 (&#x27;Pheṇapiṇḍūpamasutta&#x27;), sn22.96:0.3 (&#x27;Gomayapiṇḍasutta&#x27;).</div></div><div class="seg seg-para" id="seg-sn22.93:1.1"><div class="vi-line"><span class="seg-id">sn22.93:1.1</span> Nhân duyên tại Xá-vệ.</div><div class="pali-line">Sāvatthinidānaṁ.</div></div><div class="seg seg-para" id="seg-sn22.93:1.2"><div class="vi-line"><span class="seg-id">sn22.93:1.2</span> “Ví như, này các Tỷ-kheo, có một con sông từ trên núi đổ xuống, cuốn trôi đi, chảy đi xa, dòng nước chảy xiết. Trên hai bờ con sông ấy, nếu cỏ lau kāsa mọc lên, chúng sẽ rủ xuống sông; nếu cỏ kusa mọc lên, chúng sẽ rủ xuống sông; nếu cỏ sậy pabbaja mọc lên, chúng sẽ rủ xuống sông; nếu cỏ hương bài bīraṇa mọc lên, chúng sẽ rủ xuống sông; nếu cây cối mọc lên, chúng sẽ rủ xuống sông. Nếu có người bị dòng nước con sông ấy cuốn trôi, có nắm lấy cỏ lau kāsa thì chúng cũng tan rã; do nhân duyên ấy, người ấy rơi vào tai ách khổ nạn. Có nắm lấy cỏ kusa, có nắm lấy cỏ sậy pabbaja, có nắm lấy cỏ hương bài bīraṇa, có nắm lấy cây cối thì chúng cũng tan rã; do nhân duyên ấy, người ấy rơi vào tai ách khổ nạn.</div><div class="pali-line">“Seyyathāpi, bhikkhave, nadī pabbateyyā ohārinī dūraṅgamā sīghasotā. Tassā ubhosu tīresu kāsā cepi jātā assu, te naṁ ajjholambeyyuṁ; kusā cepi jātā assu, te naṁ ajjholambeyyuṁ; pabbajā cepi jātā assu, te naṁ ajjholambeyyuṁ; bīraṇā cepi jātā assu, te naṁ ajjholambeyyuṁ; rukkhā cepi jātā assu, te naṁ ajjholambeyyuṁ. Tassā puriso sotena vuyhamāno kāse cepi gaṇheyya, te palujjeyyuṁ. So tatonidānaṁ anayabyasanaṁ āpajjeyya. Kuse cepi gaṇheyya, pabbaje cepi gaṇheyya, bīraṇe cepi gaṇheyya, rukkhe cepi gaṇheyya, te palujjeyyuṁ. So tatonidānaṁ anayabyasanaṁ āpajjeyya.</div><div class="phil-note"><strong>Ngữ văn học (sn22.93:1.2):</strong> Tên thực vật và động từ bờ sông: chuẩn hóa 4 loài theo MS gồm kāsa (cỏ lau), kusa (cỏ kusa), pabbaja (cỏ sậy), bīraṇa (cỏ hương bài / Andropogon muricatus, vetiver); sửa chính tả &#x27;rũ xuống&#x27; → &#x27;rủ xuống&#x27; và giữ thức nguyện vọng &#x27;sẽ rủ xuống sông&#x27; cho ajjholambeyyuṁ. Giữ &#x27;tan rã&#x27; cho palujjeyyuṁ để nối mạch từ nguyên trực tiếp với palujjati tại 1.5 và 1.11.</div><div class="diff-note"><strong>Đối chiếu (sn22.93:1.2):</strong> Đối chiếu HT. Thích Minh Châu: nếu cỏ lau kàsà mọc lên ... nếu các loại cỏ kàsà mọc lên ... nếu các loại lau babbakjà mọc lên ... nếu các loại cỏ bìranà mọc lên ... Nếu người ấy nắm lấy cỏ lau kàsà ... loại cỏ kàsà ... loại lau babbakjà ... các loại cây — Sửa 3 lỗi sai tên/dấu phụ thực vật trong bản cũ (kàsà lặp 2 lần thay vì kāsa/kusa; babbakjà thay vì pabbaja; bìranà thay vì bīraṇa) và bổ sung &#x27;bīraṇe cepi gaṇheyya&#x27; bị bản cũ bỏ sót ở vế nắm lấy cỏ. Đồng thời đổi &#x27;bựt đứt&#x27; thành &#x27;tan rã&#x27; (palujjati) để khớp đồng nhất với 1.5 và 1.11. [T2: sửa &#x27;rũ xuống&#x27;→&#x27;sẽ rủ xuống&#x27;, &#x27;cỏ bīraṇa&#x27;→&#x27;cỏ hương bài bīraṇa&#x27;, giữ &#x27;tan rã&#x27; đồng bộ palujjati ở 1.5/1.11.]</div></div><div class="seg seg-para" id="seg-sn22.93:1.3"><div class="vi-line"><span class="seg-id">sn22.93:1.3</span> Cũng vậy, này các Tỷ-kheo, kẻ phàm phu vô văn không thấy các bậc Thánh, không thuần thục pháp các bậc Thánh, không được huấn luyện trong pháp các bậc Thánh; không thấy các bậc Chân nhân, không thuần thục pháp các bậc Chân nhân, không được huấn luyện trong pháp các bậc Chân nhân,</div><div class="pali-line">Evameva kho, bhikkhave, assutavā puthujjano ariyānaṁ adassāvī ariyadhammassa akovido ariyadhamme avinīto, sappurisānaṁ adassāvī sappurisadhammassa akovido sappurisadhamme avinīto</div><div class="diff-note"><strong>Đối chiếu (sn22.93:1.3):</strong> Đối chiếu HT. Thích Minh Châu: không tu tập pháp các bậc Thánh ... không tu tập pháp các bậc Chân nhân — Dịch sát quá khứ phân từ avinīta (&#x27;không được huấn luyện&#x27;), phân biệt rõ với động từ tu tập (bhāveti); đồng thời chuẩn hóa &#x27;puthujjana&#x27; thành &#x27;kẻ phàm phu vô văn&#x27;.</div></div><div class="seg seg-para" id="seg-sn22.93:1.4"><div class="vi-line"><span class="seg-id">sn22.93:1.4</span> quán sắc là tự ngã, hoặc tự ngã có sắc, hoặc sắc ở trong tự ngã, hoặc tự ngã ở trong sắc.</div><div class="pali-line">rūpaṁ attato samanupassati, rūpavantaṁ vā attānaṁ; attani vā rūpaṁ, rūpasmiṁ vā attānaṁ.</div></div><div class="seg seg-para" id="seg-sn22.93:1.5"><div class="vi-line"><span class="seg-id">sn22.93:1.5</span> Sắc ấy của người ấy tan rã.</div><div class="pali-line">Tassa taṁ rūpaṁ palujjati.</div></div><div class="seg seg-para" id="seg-sn22.93:1.6"><div class="vi-line"><span class="seg-id">sn22.93:1.6</span> Do nhân duyên ấy, người ấy rơi vào tai ách khổ nạn.</div><div class="pali-line">So tatonidānaṁ anayabyasanaṁ āpajjati.</div></div><div class="seg seg-para" id="seg-sn22.93:1.7"><div class="vi-line"><span class="seg-id">sn22.93:1.7</span> Quán thọ …</div><div class="pali-line">Vedanaṁ …</div></div><div class="seg seg-para" id="seg-sn22.93:1.8"><div class="vi-line"><span class="seg-id">sn22.93:1.8</span> tưởng …</div><div class="pali-line">saññaṁ …</div></div><div class="seg seg-para" id="seg-sn22.93:1.9"><div class="vi-line"><span class="seg-id">sn22.93:1.9</span> các hành …</div><div class="pali-line">saṅkhāre …</div></div><div class="seg seg-para" id="seg-sn22.93:1.10"><div class="vi-line"><span class="seg-id">sn22.93:1.10</span> quán thức là tự ngã, hoặc tự ngã có thức, hoặc thức ở trong tự ngã, hoặc tự ngã ở trong thức.</div><div class="pali-line">viññāṇaṁ attato samanupassati, viññāṇavantaṁ vā attānaṁ; attani vā viññāṇaṁ, viññāṇasmiṁ vā attānaṁ.</div></div><div class="seg seg-para" id="seg-sn22.93:1.11"><div class="vi-line"><span class="seg-id">sn22.93:1.11</span> Thức ấy của người ấy tan rã.</div><div class="pali-line">Tassa taṁ viññāṇaṁ palujjati.</div></div><div class="seg seg-para" id="seg-sn22.93:1.12"><div class="vi-line"><span class="seg-id">sn22.93:1.12</span> Do nhân duyên ấy, người ấy rơi vào tai ách khổ nạn.</div><div class="pali-line">So tatonidānaṁ anayabyasanaṁ āpajjati.</div></div><div class="seg seg-para" id="seg-sn22.93:1.13"><div class="vi-line"><span class="seg-id">sn22.93:1.13</span> Này các Tỷ-kheo, các ông nghĩ thế nào?</div><div class="pali-line">Taṁ kiṁ maññatha, bhikkhave,</div></div><div class="seg seg-para" id="seg-sn22.93:1.14"><div class="vi-line"><span class="seg-id">sn22.93:1.14</span> Sắc là thường hay vô thường?”</div><div class="pali-line">rūpaṁ niccaṁ vā aniccaṁ vā”ti?</div></div><div class="seg seg-para" id="seg-sn22.93:1.15"><div class="vi-line"><span class="seg-id">sn22.93:1.15</span> “Bạch Thế Tôn, vô thường.”</div><div class="pali-line">“Aniccaṁ, bhante”.</div></div><div class="seg seg-para" id="seg-sn22.93:1.16"><div class="vi-line"><span class="seg-id">sn22.93:1.16</span> …</div><div class="pali-line">…pe…</div></div><div class="seg seg-para" id="seg-sn22.93:1.17"><div class="vi-line"><span class="seg-id">sn22.93:1.17</span> “Thọ …</div><div class="pali-line">“Vedanā …</div></div><div class="seg seg-para" id="seg-sn22.93:1.18"><div class="vi-line"><span class="seg-id">sn22.93:1.18</span> tưởng …</div><div class="pali-line">saññā …</div></div><div class="seg seg-para" id="seg-sn22.93:1.19"><div class="vi-line"><span class="seg-id">sn22.93:1.19</span> các hành …</div><div class="pali-line">saṅkhārā …</div></div><div class="seg seg-para" id="seg-sn22.93:1.20"><div class="vi-line"><span class="seg-id">sn22.93:1.20</span> thức là thường hay vô thường?”</div><div class="pali-line">viññāṇaṁ niccaṁ vā aniccaṁ vā”ti?</div></div><div class="seg seg-para" id="seg-sn22.93:1.21"><div class="vi-line"><span class="seg-id">sn22.93:1.21</span> “Bạch Thế Tôn, vô thường.”</div><div class="pali-line">“Aniccaṁ, bhante”.</div></div><div class="seg seg-para" id="seg-sn22.93:1.22"><div class="vi-line"><span class="seg-id">sn22.93:1.22</span> “Vì vậy, ở đây …</div><div class="pali-line">“Tasmātiha …pe…</div></div><div class="seg seg-para" id="seg-sn22.93:1.23"><div class="vi-line"><span class="seg-id">sn22.93:1.23</span> thấy như vậy …</div><div class="pali-line">evaṁ passaṁ …pe…</div></div><div class="seg seg-para" id="seg-sn22.93:1.24"><div class="vi-line"><span class="seg-id">sn22.93:1.24</span> ‘… không còn trở lui trạng thái này nữa’, vị ấy tuệ tri như vậy.”</div><div class="pali-line">nāparaṁ itthattāyāti pajānātī”ti.</div></div><div class="seg seg-para" id="seg-sn22.93:1.25"><div class="vi-line"><span class="seg-id">sn22.93:1.25</span> Bài thứ nhất.</div><div class="pali-line">Paṭhamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP3_THIEN_UAN.html">Mục lục</a> · <a class="nav-link" href="sn22.92_Song_Ngu_Pali_Viet.html">&larr; SN 22.92</a> · <a class="nav-link" href="sn22.94_Song_Ngu_Pali_Viet.html">SN 22.94 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>22.93. Dòng Sông</h2><p>- **Mã kinh:** `SN 22.93` (*Nadīsutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 22 — Khandhasaṁyutta<br>- **Phẩm / Chương:** V: Phẩm Hoa<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 22.93 — *Nadīsutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN22/sn22.93_Nadisutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn22.93/vi/minh_chau](https://suttacentral.net/sn22.93/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1-2.]` Nhân duyên ở *Sāvatthi* …</p><p>`[Vi-n 3]` —Ví như, này các Tỷ-kheo, một con sông từ núi cao chảy xuống, từ xa chảy đến, dòng nước chảy xiết. Trên hai bờ con sông ấy, nếu cỏ lau kàsà mọc lên, chúng từ bờ rũ xuống; nếu các loại cỏ kàsà mọc lên, chúng từ bờ rũ xuống; nếu các loại lau babbakjà mọc lên, chúng từ bờ rũ xuống; nếu các loại cỏ bìranà mọc lên, chúng từ bờ rũ xuống; nếu các loại cây mọc lên, chúng từ bờ rũ xuống.</p><p>`[Vi-n 4]` Và một người bị dòng nước của con sông ấy cuốn trôi, nếu người ấy nắm lấy cỏ lau kàsà, cỏ này có thể bựt đứt. Do nhân duyên ấy, người ấy bị rơi vào tai ách khổ nạn. Nếu người ấy nắm lấy loại cỏ kàsà, cỏ này có thể bựt đứt. Do nhân duyên ấy, người ấy bị rơi vào tai ách khổ nạn. Nếu người ấy nắm lấy loại lau babbakjà, cỏ này có thể bựt đứt. Do nhân duyên ấy, người ấy bị rơi vào tai ách khổ nạn. Nếu người ấy nắm lấy các loại cây, loại cây này có thể bựt đứt. Do nhân duyên ấy, người ấy bị rơi vào tai ách khổ nạn.</p><p>`[Vi-n 5]` Cũng vậy, này các Tỷ-kheo, kẻ vô văn phàm phu không thấy rõ các bậc Thánh, không thuần thục pháp các bậc Thánh, không tu tập pháp các bậc Thánh, không thấy rõ các bậc Chân nhân, không thuần thục pháp các bậc Chân nhân, không tu tập pháp các bậc Chân nhân, quán sắc như là tự ngã, hay tự ngã như là có sắc, hay sắc ở trong tự ngã, hay tự ngã ở trong sắc. Khi sắc ấy của người ấy bị bựt đứt, do nhân duyên ấy, người ấy bị rơi vào tai ách khổ nạn.</p><p>`[Vi-n 6-8.]` … quán thọ … quán tưởng … quán các hành …</p><p>`[Vi-n 9]` … quán thức như là tự ngã, hay tự ngã như là có thức, hay thức ở trong tự ngã, hay tự ngã ở trong thức. Thức ấy của người ấy bị bựt đứt, do nhân duyên ấy, người ấy rơi vào tai ách khổ nạn.</p><p>`[Vi-n 10]` Các Ông nghĩ thế nào, này các Tỷ-kheo, sắc là thường hay vô thường?</p><p>—Vô thường, bạch Thế Tôn.</p><p>`[Vi-n 11-14.]` —Thọ … Tưởng … Các hành … Thức là thường hay vô thường?</p><p>—Vô thường, bạch Thế Tôn.</p><p>`[Vi-n 15-16.]` Do vậy … Thấy vậy … ” … không còn trở lui trạng thái này nữa”. Vị ấy biết rõ như vậy.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

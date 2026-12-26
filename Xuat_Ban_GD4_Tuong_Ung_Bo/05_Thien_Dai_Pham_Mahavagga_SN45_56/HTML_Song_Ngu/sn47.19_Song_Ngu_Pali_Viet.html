@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 47.19 — Kinh Sedaka (Sedakasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 47.19 · Kinh Sedaka (Sedakasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn47.18_Song_Ngu_Pali_Viet.html">&larr; SN 47.18</a> · <a class="nav-link" href="sn47.20_Song_Ngu_Pali_Viet.html">SN 47.20 &rarr;</a></div>
+    <h1 class="doc-title">SN 47.19 — Kinh Sedaka (Sedakasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Sedakasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Đại Phẩm (Mahāvagga) — Tương Ưng Niệm Xứ (Satipaṭṭhānasaṁyutta) — Phẩm 2: Phẩm Nālandā (Nālandavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 29 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn47.19:0.1"><div class="vi-line"><span class="seg-id">sn47.19:0.1</span> Tương Ưng Bộ 47.19</div><div class="pali-line">Saṁyutta Nikāya 47.19</div></div><div class="seg seg-para" id="seg-sn47.19:0.2"><div class="vi-line"><span class="seg-id">sn47.19:0.2</span> 2. Phẩm Nālandā</div><div class="pali-line">2. Nālandavagga</div></div><div class="seg seg-h1" id="seg-sn47.19:0.3"><div class="vi-line"><span class="seg-id">sn47.19:0.3</span> Kinh Sedaka (Sedakasutta)</div><div class="pali-line">Sedakasutta</div></div><div class="seg seg-para" id="seg-sn47.19:1.1"><div class="vi-line"><span class="seg-id">sn47.19:1.1</span> Một thời, Thế Tôn trú giữa người Sumbhā, tại một thị trấn của người Sumbhā tên là Sedaka.</div><div class="pali-line">Ekaṁ samayaṁ bhagavā sumbhesu viharati sedakaṁ nāma sumbhānaṁ nigamo.</div><div class="diff-note"><strong>Đối chiếu (sn47.19:1.1):</strong> Ghi chú đối chiếu: </div></div><div class="seg seg-para" id="seg-sn47.19:1.2"><div class="vi-line"><span class="seg-id">sn47.19:1.2</span> Tại đó, Thế Tôn gọi các Tỷ-kheo:</div><div class="pali-line">Tatra kho bhagavā bhikkhū āmantesi:</div></div><div class="seg seg-para" id="seg-sn47.19:1.3"><div class="vi-line"><span class="seg-id">sn47.19:1.3</span> “Thuở xưa, này các Tỷ-kheo, một người biểu diễn xiếc tre thuộc dòng caṇḍāla, sau khi dựng lên cây tre biểu diễn, đã gọi người học trò Medakathālikā:</div><div class="pali-line">“bhūtapubbaṁ, bhikkhave, caṇḍālavaṁsiko caṇḍālavaṁsaṁ ussāpetvā medakathālikaṁ antevāsiṁ āmantesi:</div><div class="diff-note"><strong>Đối chiếu (sn47.19:1.3):</strong> Ghi chú đối chiếu: </div></div><div class="seg seg-para" id="seg-sn47.19:1.4"><div class="vi-line"><span class="seg-id">sn47.19:1.4</span> ‘Này trò Medakathālikā thân mến, hãy đến đây, leo lên cây tre và đứng trên vai thầy.’</div><div class="pali-line">‘ehi tvaṁ, samma medakathālike, caṇḍālavaṁsaṁ abhiruhitvā mama uparikhandhe tiṭṭhāhī’ti.</div></div><div class="seg seg-para" id="seg-sn47.19:1.5"><div class="vi-line"><span class="seg-id">sn47.19:1.5</span> ‘Thưa thầy, vâng,’ này các Tỷ-kheo, người học trò Medakathālikā vâng đáp người biểu diễn xiếc tre ấy, leo lên cây tre và đứng trên vai thầy mình.</div><div class="pali-line">‘Evaṁ, ācariyā’ti kho, bhikkhave, medakathālikā antevāsī caṇḍālavaṁsikassa paṭissutvā caṇḍālavaṁsaṁ abhiruhitvā ācariyassa uparikhandhe aṭṭhāsi.</div></div><div class="seg seg-para" id="seg-sn47.19:1.6"><div class="vi-line"><span class="seg-id">sn47.19:1.6</span> Rồi, này các Tỷ-kheo, người biểu diễn xiếc tre nói với người học trò Medakathālikā:</div><div class="pali-line">Atha kho, bhikkhave, caṇḍālavaṁsiko medakathālikaṁ antevāsiṁ etadavoca:</div></div><div class="seg seg-para" id="seg-sn47.19:1.7"><div class="vi-line"><span class="seg-id">sn47.19:1.7</span> ‘Này trò Medakathālikā thân mến, con hãy bảo hộ thầy, còn thầy sẽ bảo hộ con.</div><div class="pali-line">‘tvaṁ, samma medakathālike, mamaṁ rakkha, ahaṁ taṁ rakkhissāmi.</div></div><div class="seg seg-para" id="seg-sn47.19:1.8"><div class="vi-line"><span class="seg-id">sn47.19:1.8</span> Như vậy, nhờ giữ gìn cho nhau và bảo hộ lẫn nhau, thầy trò ta sẽ trình diễn các tiết mục, thu được lợi lộc và xuống khỏi cây tre một cách an toàn.’</div><div class="pali-line">Evaṁ mayaṁ aññamaññaṁ guttā aññamaññaṁ rakkhitā sippāni ceva dassessāma, lābhañca lacchāma, sotthinā ca caṇḍālavaṁsā orohissāmā’ti.</div><div class="diff-note"><strong>Đối chiếu (sn47.19:1.8):</strong> Ghi chú đối chiếu: </div></div><div class="seg seg-para" id="seg-sn47.19:1.9"><div class="vi-line"><span class="seg-id">sn47.19:1.9</span> Khi nghe nói như vậy, này các Tỷ-kheo, người học trò Medakathālikā nói với người biểu diễn xiếc tre:</div><div class="pali-line">Evaṁ vutte, bhikkhave, medakathālikā antevāsī caṇḍālavaṁsikaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-sn47.19:1.10"><div class="vi-line"><span class="seg-id">sn47.19:1.10</span> ‘Thưa thầy, việc này sẽ không phải như vậy đâu.</div><div class="pali-line">‘na kho panetaṁ, ācariya, evaṁ bhavissati.</div></div><div class="seg seg-para" id="seg-sn47.19:1.11"><div class="vi-line"><span class="seg-id">sn47.19:1.11</span> Thầy hãy bảo hộ chính mình, còn con sẽ bảo hộ chính mình.</div><div class="pali-line">Tvaṁ, ācariya, attānaṁ rakkha, ahaṁ attānaṁ rakkhissāmi.</div></div><div class="seg seg-para" id="seg-sn47.19:1.12"><div class="vi-line"><span class="seg-id">sn47.19:1.12</span> Như vậy, nhờ tự giữ gìn lấy mình và tự bảo hộ lấy mình, thầy trò ta sẽ trình diễn các tiết mục, thu được lợi lộc và xuống khỏi cây tre một cách an toàn.’”</div><div class="pali-line">Evaṁ mayaṁ attaguttā attarakkhitā sippāni ceva dassessāma, lābhañca lacchāma, sotthinā ca caṇḍālavaṁsā orohissāmā’”ti.</div></div><div class="seg seg-para" id="seg-sn47.19:2.1"><div class="vi-line"><span class="seg-id">sn47.19:2.1</span> “Đó là chánh lý trong trường hợp ấy,” Thế Tôn thuyết giảng, “đúng như lời người học trò Medakathālikā đã nói với thầy mình.</div><div class="pali-line">“So tattha ñāyo”ti bhagavā etadavoca, “yathā medakathālikā antevāsī ācariyaṁ avoca.</div></div><div class="seg seg-para" id="seg-sn47.19:2.2"><div class="vi-line"><span class="seg-id">sn47.19:2.2</span> Này các Tỷ-kheo, với tâm niệm ‘Ta sẽ bảo hộ chính mình’, niệm xứ cần phải được thực hành;</div><div class="pali-line">Attānaṁ, bhikkhave, rakkhissāmīti satipaṭṭhānaṁ sevitabbaṁ;</div><div class="diff-note"><strong>Đối chiếu (sn47.19:2.2):</strong> Ghi chú đối chiếu: </div></div><div class="seg seg-para" id="seg-sn47.19:2.3"><div class="vi-line"><span class="seg-id">sn47.19:2.3</span> với tâm niệm ‘Ta sẽ bảo hộ người khác’, niệm xứ cần phải được thực hành.</div><div class="pali-line">paraṁ rakkhissāmīti satipaṭṭhānaṁ sevitabbaṁ.</div></div><div class="seg seg-para" id="seg-sn47.19:2.4"><div class="vi-line"><span class="seg-id">sn47.19:2.4</span> Này các Tỷ-kheo, khi bảo hộ chính mình là bảo hộ người khác; khi bảo hộ người khác là bảo hộ chính mình.</div><div class="pali-line">Attānaṁ, bhikkhave, rakkhanto paraṁ rakkhati, paraṁ rakkhanto attānaṁ rakkhati.</div></div><div class="seg seg-para" id="seg-sn47.19:3.1"><div class="vi-line"><span class="seg-id">sn47.19:3.1</span> Và này các Tỷ-kheo, thế nào là khi bảo hộ chính mình thì bảo hộ người khác?</div><div class="pali-line">Kathañca, bhikkhave, attānaṁ rakkhanto paraṁ rakkhati?</div></div><div class="seg seg-para" id="seg-sn47.19:3.2"><div class="vi-line"><span class="seg-id">sn47.19:3.2</span> Do sự thường xuyên thực hành, do sự tu tập, do sự làm cho sung mãn —</div><div class="pali-line">Āsevanāya, bhāvanāya, bahulīkammena—</div></div><div class="seg seg-para" id="seg-sn47.19:3.3"><div class="vi-line"><span class="seg-id">sn47.19:3.3</span> như vậy đó, này các Tỷ-kheo, khi bảo hộ chính mình là bảo hộ người khác.</div><div class="pali-line">evaṁ kho, bhikkhave, attānaṁ rakkhanto paraṁ rakkhati.</div><div class="diff-note"><strong>Đối chiếu (sn47.19:3.3):</strong> Ghi chú đối chiếu: </div></div><div class="seg seg-para" id="seg-sn47.19:3.4"><div class="vi-line"><span class="seg-id">sn47.19:3.4</span> Và này các Tỷ-kheo, thế nào là khi bảo hộ người khác thì bảo hộ chính mình?</div><div class="pali-line">Kathañca, bhikkhave, paraṁ rakkhanto attānaṁ rakkhati?</div></div><div class="seg seg-para" id="seg-sn47.19:3.5"><div class="vi-line"><span class="seg-id">sn47.19:3.5</span> Do lòng nhẫn nại, do không làm hại, do tâm từ, do lòng thương tưởng —</div><div class="pali-line">Khantiyā, avihiṁsāya, mettacittatāya, anudayatāya—</div></div><div class="seg seg-para" id="seg-sn47.19:3.6"><div class="vi-line"><span class="seg-id">sn47.19:3.6</span> như vậy đó, này các Tỷ-kheo, khi bảo hộ người khác là bảo hộ chính mình.</div><div class="pali-line">evaṁ kho, bhikkhave, paraṁ rakkhanto attānaṁ rakkhati.</div></div><div class="seg seg-para" id="seg-sn47.19:3.7"><div class="vi-line"><span class="seg-id">sn47.19:3.7</span> Này các Tỷ-kheo, với tâm niệm ‘Ta sẽ bảo hộ chính mình’, niệm xứ cần phải được thực hành;</div><div class="pali-line">Attānaṁ, bhikkhave, rakkhissāmīti satipaṭṭhānaṁ sevitabbaṁ;</div></div><div class="seg seg-para" id="seg-sn47.19:3.8"><div class="vi-line"><span class="seg-id">sn47.19:3.8</span> với tâm niệm ‘Ta sẽ bảo hộ người khác’, niệm xứ cần phải được thực hành.</div><div class="pali-line">paraṁ rakkhissāmīti satipaṭṭhānaṁ sevitabbaṁ.</div></div><div class="seg seg-para" id="seg-sn47.19:3.9"><div class="vi-line"><span class="seg-id">sn47.19:3.9</span> Này các Tỷ-kheo, khi bảo hộ chính mình là bảo hộ người khác; khi bảo hộ người khác là bảo hộ chính mình.”</div><div class="pali-line">Attānaṁ, bhikkhave, rakkhanto paraṁ rakkhati, paraṁ rakkhanto attānaṁ rakkhatī”ti.</div></div><div class="seg seg-para" id="seg-sn47.19:3.10"><div class="vi-line"><span class="seg-id">sn47.19:3.10</span> Bài thứ chín.</div><div class="pali-line">Navamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn47.18_Song_Ngu_Pali_Viet.html">&larr; SN 47.18</a> · <a class="nav-link" href="sn47.20_Song_Ngu_Pali_Viet.html">SN 47.20 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>47.19. Sedaka, hay Ekantaka</h2><p>- **Mã kinh:** `SN 47.19` (*Sedakasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 47 — Satipaṭṭhānasaṁyutta<br>- **Phẩm / Chương:** II: Phẩm Nālanda<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 47.19 — *Sedakasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN47/sn47.19_Sedakasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn47.19/vi/minh_chau](https://suttacentral.net/sn47.19/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Một thời Thế Tôn trú ở giữa dân chúng Sumbha, tại Desakà, một thị trấn của dân chúng Sumbhà.</p><p>`[Vi-n 2]` Tại đấy, Thế Tôn gọi các Tỷ-kheo và bảo:</p><p>—Thuở trước, này các Tỷ-kheo, một người nhào lộn với cây tre, sau khi dựng lên một cây tre, liền bảo người đệ tử tên là Medakathàlikà: “Này Medakathàlikà, hãy đến, leo lên cây tre và đứng trên vai ta”: “Thưa thầy, vâng”. Này các Tỷ-kheo, đệ tử Medakathàlikà vâng đáp người nhào lộn trên cây tre, leo lên cây tre và đứng trên vai của thầy.</p><p>`[Vi-n 3]` Rồi này các Tỷ-kheo, người nhào lộn trên cây tre nói với đệ tử Medakathàlikà: “Này Medakathàlikà, Ông hộ trì cho ta và ta sẽ hộ trì cho Ông. Như vậy, chúng ta nhờ che chở cho nhau, nhờ hộ trì cho nhau, trình bày các tiết mục, thâu hoạch được lợi tức và leo xuống cây tre một cách an toàn”.</p><p>`[Vi-n 4]` Khi được nghe nói vậy, này các Tỷ-kheo, đệ tử Medakathàlikà nói với người nhào lộn trên cây tre: “Thưa thầy, không nên như vậy. Thưa thầy, nên như vầy: Thầy nên hộ trì tự ngã thầy và con sẽ hộ trì tự ngã con. Như vậy, chúng ta tự che chở cho mình, tự hộ trì cho mình, trình bày các tiết mục, thâu hoạch được lợi ích, và leo xuống cây tre một cách an toàn. Ðây là chánh lý (nàyo) cần phải làm”.</p><p>`[Vi-n 5]` Thế Tôn nói:</p><p>—Này các Tỷ-kheo, như đệ tử Medakathàlikà đã nói với thầy của ông ấy: “Tôi sẽ hộ trì cho mình”, tức là niệm xứ cần phải thực hành. Này các Tỷ-kheo, “Chúng ta sẽ hộ trì người khác”, tức là niệm xứ cần phải thực hành. Trong khi hộ trì cho mình, này các Tỷ-kheo, là hộ trì người khác. Trong khi hộ trì người khác, là hộ trì cho mình.</p><p>`[Vi-n 6]` Và này các Tỷ-kheo, thế nào trong khi hộ trì cho mình, là hộ trì người khác? Chính do sự thực hành (àsevanàya), do sự tu tập (bhàvanàya), do sự làm cho sung mãn. Như vậy, này các Tỷ-kheo, trong khi hộ trì cho mình, là hộ trì người khác.</p><p>`[Vi-n 7]` Và này các Tỷ-kheo, thế nào trong khi hộ trì người khác, là hộ trì cho mình? Chính do sự kham nhẫn, do sự vô hại, do lòng từ, do lòng ai mẫn. Như vậy, này các Tỷ-kheo, trong khi hộ trì người khác, là hộ trì cho mình.</p><p>`[Vi-n 8]` Này các Tỷ-kheo, “Tôi sẽ hộ trì cho mình”, tức là niệm xứ cần phải thực hành. Này các Tỷ-kheo, “Tôi sẽ hộ trì người khác”, tức là niệm xứ cần phải thực hành. Trong khi hộ trì cho mình, này các Tỷ-kheo, là hộ trì người khác. Trong khi hộ trì người khác, là hộ trì cho mình.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

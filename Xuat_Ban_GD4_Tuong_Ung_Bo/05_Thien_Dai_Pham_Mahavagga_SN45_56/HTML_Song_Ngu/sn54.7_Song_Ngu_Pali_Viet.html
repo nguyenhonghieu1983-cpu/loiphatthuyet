@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 54.7 — Kinh Đại Kappina (Mahākappinasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 54.7 · Kinh Đại Kappina (Mahākappinasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn54.6_Song_Ngu_Pali_Viet.html">&larr; SN 54.6</a> · <a class="nav-link" href="sn54.8_Song_Ngu_Pali_Viet.html">SN 54.8 &rarr;</a></div>
+    <h1 class="doc-title">SN 54.7 — Kinh Đại Kappina (Mahākappinasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Mahākappinasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Đại Phẩm (Mahāvagga) — Tương Ưng Hơi Thở (Ānāpānasaṁyutta) — Phẩm 1: Phẩm Một Pháp (Ekadhammavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 18 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn54.7:0.1"><div class="vi-line"><span class="seg-id">sn54.7:0.1</span> Tương Ưng Bộ 54.7</div><div class="pali-line">Saṁyutta Nikāya 54.7</div></div><div class="seg seg-para" id="seg-sn54.7:0.2"><div class="vi-line"><span class="seg-id">sn54.7:0.2</span> 1. Phẩm Một Pháp</div><div class="pali-line">1. Ekadhammavagga</div></div><div class="seg seg-h1" id="seg-sn54.7:0.3"><div class="vi-line"><span class="seg-id">sn54.7:0.3</span> Kinh Đại Kappina (Mahākappinasutta)</div><div class="pali-line">Mahākappinasutta</div></div><div class="seg seg-para" id="seg-sn54.7:1.1"><div class="vi-line"><span class="seg-id">sn54.7:1.1</span> Nhân duyên tại Xá-vệ.</div><div class="pali-line">Sāvatthinidānaṁ.</div></div><div class="seg seg-para" id="seg-sn54.7:1.2"><div class="vi-line"><span class="seg-id">sn54.7:1.2</span> Vào lúc bấy giờ, Tôn giả Đại Kappina đang ngồi kiết già không xa Thế Tôn, giữ thân ngay thẳng và thiết lập chánh niệm trước mặt.</div><div class="pali-line">Tena kho pana samayena āyasmā mahākappino bhagavato avidūre nisinno hoti pallaṅkaṁ ābhujitvā ujuṁ kāyaṁ paṇidhāya parimukhaṁ satiṁ upaṭṭhapetvā.</div><div class="diff-note"><strong>Đối chiếu (sn54.7:1.2):</strong> Ghi chú đối chiếu: Khôi phục &#x27;bhagavato&#x27; (&#x27;không xa Thế Tôn&#x27;) bị lược trong bản tham chiếu cũ; dùng nhất quán &#x27;Tôn giả Đại Kappina&#x27; khớp tiêu đề khóa cứng &#x27;Kinh Đại Kappina (Mahākappinasutta)&#x27;.</div></div><div class="seg seg-para" id="seg-sn54.7:1.3"><div class="vi-line"><span class="seg-id">sn54.7:1.3</span> Thế Tôn thấy Tôn giả Đại Kappina đang ngồi kiết già không xa, giữ thân ngay thẳng và thiết lập chánh niệm trước mặt.</div><div class="pali-line">Addasā kho bhagavā āyasmantaṁ mahākappinaṁ avidūre nisinnaṁ pallaṅkaṁ ābhujitvā ujuṁ kāyaṁ paṇidhāya parimukhaṁ satiṁ upaṭṭhapetvā.</div></div><div class="seg seg-para" id="seg-sn54.7:1.4"><div class="vi-line"><span class="seg-id">sn54.7:1.4</span> Thấy vậy, Thế Tôn bảo các Tỷ-kheo:</div><div class="pali-line">Disvāna bhikkhū āmantesi:</div></div><div class="seg seg-para" id="seg-sn54.7:2.1"><div class="vi-line"><span class="seg-id">sn54.7:2.1</span> “Này các Tỷ-kheo, các ông có thấy thân của vị Tỷ-kheo này có sự dao động hay rung động nào không?”</div><div class="pali-line">“Passatha no tumhe, bhikkhave, etassa bhikkhuno kāyassa iñjitattaṁ vā phanditattaṁ vā”ti?</div><div class="diff-note"><strong>Đối chiếu (sn54.7:2.1):</strong> Ghi chú đối chiếu: </div></div><div class="seg seg-para" id="seg-sn54.7:2.2"><div class="vi-line"><span class="seg-id">sn54.7:2.2</span> “Bạch Thế Tôn, mỗi khi chúng con thấy vị Tôn giả ấy ngồi giữa Tăng chúng hay ngồi một mình nơi thanh vắng, chúng con đều không thấy thân của vị Tôn giả ấy có sự dao động hay rung động.”</div><div class="pali-line">“Yadāpi mayaṁ, bhante, taṁ āyasmantaṁ passāma saṅghamajjhe vā nisinnaṁ ekaṁ vā raho nisinnaṁ, tadāpi mayaṁ tassa āyasmato na passāma kāyassa iñjitattaṁ vā phanditattaṁ vā”ti.</div></div><div class="seg seg-para" id="seg-sn54.7:3.1"><div class="vi-line"><span class="seg-id">sn54.7:3.1</span> “Này các Tỷ-kheo, do một loại định được tu tập, được làm cho sung mãn mà thân không có sự dao động hay rung động, tâm cũng không có sự dao động hay rung động; này các Tỷ-kheo, vị Tỷ-kheo ấy là người đạt được loại định ấy theo ý muốn, đạt được không khó khăn, đạt được không nhọc nhằn.</div><div class="pali-line">“Yassa, bhikkhave, samādhissa bhāvitattā bahulīkatattā neva kāyassa iñjitattaṁ vā hoti phanditattaṁ vā, na cittassa iñjitattaṁ vā hoti phanditattaṁ vā, tassa so, bhikkhave, bhikkhu samādhissa nikāmalābhī akicchalābhī akasiralābhī.</div><div class="diff-note"><strong>Đối chiếu (sn54.7:3.1):</strong> Ghi chú đối chiếu: Khôi phục đầy đủ cụm ba tính từ &#x27;nikāmalābhī akicchalābhī akasiralābhī&#x27; (&#x27;đạt được ... theo ý muốn, đạt được không khó khăn, đạt được không nhọc nhằn&#x27;); bản tham chiếu cũ bỏ sót &#x27;nikāmalābhī&#x27; và lệch cấu trúc mệnh đề &#x27;neva ... na ...&#x27; ở 3.1, 4.1, 5.4. Thống nhất &#x27;iñjitattaṁ vā phanditattaṁ vā&#x27; -&gt; &#x27;sự dao động hay rung động&#x27; xuyên suốt 2.1–5.4.</div></div><div class="seg seg-para" id="seg-sn54.7:3.2"><div class="vi-line"><span class="seg-id">sn54.7:3.2</span> Và này các Tỷ-kheo, do loại định nào được tu tập, được làm cho sung mãn mà thân không có sự dao động hay rung động, tâm cũng không có sự dao động hay rung động?</div><div class="pali-line">Katamassa ca, bhikkhave, samādhissa bhāvitattā bahulīkatattā neva kāyassa iñjitattaṁ vā hoti phanditattaṁ vā, na cittassa iñjitattaṁ vā hoti phanditattaṁ vā?</div></div><div class="seg seg-para" id="seg-sn54.7:4.1"><div class="vi-line"><span class="seg-id">sn54.7:4.1</span> Này các Tỷ-kheo, do định nhập tức xuất tức niệm được tu tập, được làm cho sung mãn mà thân không có sự dao động hay rung động, tâm cũng không có sự dao động hay rung động.</div><div class="pali-line">Ānāpānassatisamādhissa, bhikkhave, bhāvitattā bahulīkatattā neva kāyassa iñjitattaṁ vā hoti phanditattaṁ vā, na cittassa iñjitattaṁ vā hoti phanditattaṁ vā.</div></div><div class="seg seg-para" id="seg-sn54.7:4.2"><div class="vi-line"><span class="seg-id">sn54.7:4.2</span> Và này các Tỷ-kheo, định nhập tức xuất tức niệm được tu tập như thế nào, được làm cho sung mãn như thế nào thì thân không có sự dao động hay rung động, tâm cũng không có sự dao động hay rung động?</div><div class="pali-line">Kathaṁ bhāvite ca, bhikkhave, ānāpānassatisamādhimhi kathaṁ bahulīkate neva kāyassa iñjitattaṁ vā hoti phanditattaṁ vā, na cittassa iñjitattaṁ vā hoti phanditattaṁ vā?</div></div><div class="seg seg-para" id="seg-sn54.7:5.1"><div class="vi-line"><span class="seg-id">sn54.7:5.1</span> Ở đây, này các Tỷ-kheo, vị Tỷ-kheo đi đến khu rừng, đi đến gốc cây, hay đi đến ngôi nhà trống, ngồi kiết già, giữ thân ngay thẳng và thiết lập chánh niệm trước mặt.</div><div class="pali-line">Idha, bhikkhave, bhikkhu araññagato vā rukkhamūlagato vā suññāgāragato vā nisīdati pallaṅkaṁ ābhujitvā ujuṁ kāyaṁ paṇidhāya parimukhaṁ satiṁ upaṭṭhapetvā.</div></div><div class="seg seg-para" id="seg-sn54.7:5.2"><div class="vi-line"><span class="seg-id">sn54.7:5.2</span> Vị ấy chánh niệm thở vào, chánh niệm thở ra …</div><div class="pali-line">So satova assasati, satova passasati …pe…</div></div><div class="seg seg-para" id="seg-sn54.7:5.3"><div class="vi-line"><span class="seg-id">sn54.7:5.3</span> vị ấy tập luyện: ‘Quán xả bỏ, tôi sẽ thở vào’; vị ấy tập luyện: ‘Quán xả bỏ, tôi sẽ thở ra’.</div><div class="pali-line">‘paṭinissaggānupassī assasissāmī’ti sikkhati, ‘paṭinissaggānupassī passasissāmī’ti sikkhati.</div></div><div class="seg seg-para" id="seg-sn54.7:5.4"><div class="vi-line"><span class="seg-id">sn54.7:5.4</span> Này các Tỷ-kheo, định nhập tức xuất tức niệm được tu tập như vậy, được làm cho sung mãn như vậy thì thân không có sự dao động hay rung động, tâm cũng không có sự dao động hay rung động.”</div><div class="pali-line">Evaṁ bhāvite ca kho, bhikkhave, ānāpānassatisamādhimhi evaṁ bahulīkate neva kāyassa iñjitattaṁ vā hoti phanditattaṁ vā, na cittassa iñjitattaṁ vā hoti phanditattaṁ vā”ti.</div></div><div class="seg seg-para" id="seg-sn54.7:5.5"><div class="vi-line"><span class="seg-id">sn54.7:5.5</span> Bài kinh thứ bảy.</div><div class="pali-line">Sattamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn54.6_Song_Ngu_Pali_Viet.html">&larr; SN 54.6</a> · <a class="nav-link" href="sn54.8_Song_Ngu_Pali_Viet.html">SN 54.8 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>54.7. Kappina</h2><p>- **Mã kinh:** `SN 54.7` (*Mahākappinasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 54 — Ānāpānasaṁyutta<br>- **Phẩm / Chương:** I: Phẩm Một Pháp<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 54.7 — *Mahākappinasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN54/sn54.7_Mahakappinasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn54.7/vi/minh_chau](https://suttacentral.net/sn54.7/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1-2.]` Tại *Sāvatthi* …</p><p>`[Vi-n 3]` Lúc bấy giờ Tôn giả Mahà *Kappina* đang ngồi kiết-già, không xa bao nhiêu, thân thẳng, để niệm trước mặt.</p><p>`[Vi-n 4]` Thế Tôn thấy Tôn giả Mahà *Kappina* ngồi kiết-già, không xa bao nhiêu, thân thẳng, để niệm trước mặt. Thấy vậy, Ngài liền gọi các Tỷ-kheo:</p><p>—Này các Tỷ-kheo, các Ông có thấy Tỷ-kheo ấy, thân có rung động hay có dao động không?</p><p>`[Vi-n 5]` —Bạch Thế Tôn, chúng con thấy vị Tôn giả ấy ngồi giữa Tăng chúng hay ngồi một mình, độc cư; chúng con không thấy vị Tôn giả ấy thân bị rung động hay dao động.</p><p>`[Vi-n 6]` —Ðối với một vị có Thiền định như vậy, này các Tỷ-kheo, nhờ tu tập, nhờ làm cho sung mãn, nên thân vị ấy không rung động hay dao động, nên tâm vị ấy không rung động hay dao động. Ðối với vị Tỷ-kheo ấy, được định như vậy, không có khó khăn, không có gian nan, không có mệt nhọc.</p><p>`[Vi-n 7]` Và này các Tỷ-kheo, vị ấy tu tập, làm cho sung mãn định nào mà thân không rung động, không dao động, hay tâm không rung động, không dao động? Này các Tỷ-kheo, do vị ấy tu tập, làm cho sung mãn định niệm hơi thở vô, hơi thở ra, nên thân không rung động, không dao động, hoặc tâm không rung động hay không dao động.</p><p>`[Vi-n 8]` Và này các Tỷ-kheo, định niệm hơi thở vô, hơi thở ra tu tập như thế nào, làm cho sung mãn như thế nào mà thân không rung động hay không dao động, hoặc tâm không rung động hay không dao động?</p><p>`[Vi-n 9-15.]` Ở đây, này các Tỷ-kheo, vị ấy đi đến khu rừng, hay đi đến gốc cây, hay đi đến căn nhà trống, ngồi-kiết già … “Quán từ bỏ, tôi sẽ thở vô”, vị ấy tập, “Quán từ bỏ, tôi sẽ thở ra”, vị ấy tập.</p><p>`[Vi-n 16]` Nhờ tu tập như vậy, định niệm hơi thở vô, hơi thở ra, này các Tỷ-kheo, nhờ làm cho sung mãn như vậy nên thân không bị rung động hay không dao động, hoặc tâm không rung động hay không dao động.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

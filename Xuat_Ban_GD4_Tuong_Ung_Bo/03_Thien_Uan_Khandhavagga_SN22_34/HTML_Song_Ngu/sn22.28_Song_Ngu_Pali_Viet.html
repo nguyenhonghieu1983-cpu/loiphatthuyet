@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 22.28 — Kinh Vị Ngọt (3) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 22.28 · Kinh Vị Ngọt (3)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP3_THIEN_UAN.html">Mục lục</a> · <a class="nav-link" href="sn22.27_Song_Ngu_Pali_Viet.html">&larr; SN 22.27</a> · <a class="nav-link" href="sn22.29_Song_Ngu_Pali_Viet.html">SN 22.29 &rarr;</a></div>
+    <h1 class="doc-title">SN 22.28 — Kinh Vị Ngọt (3)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Tatiyaassādasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Uẩn (Khandhavagga) — Tương Ưng Uẩn (Khandhasaṁyutta) — Phẩm 3: Phẩm Gánh Nặng (Bhāravagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 25 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn22.28:0.1"><div class="vi-line"><span class="seg-id">sn22.28:0.1</span> Tương Ưng Bộ 22.28</div><div class="pali-line">Saṁyutta Nikāya 22.28</div></div><div class="seg seg-para" id="seg-sn22.28:0.2"><div class="vi-line"><span class="seg-id">sn22.28:0.2</span> Phẩm 3: Phẩm Gánh Nặng (Bhāravagga)</div><div class="pali-line">3. Bhāravagga</div></div><div class="seg seg-h1" id="seg-sn22.28:0.3"><div class="vi-line"><span class="seg-id">sn22.28:0.3</span> Kinh Vị Ngọt (3)</div><div class="pali-line">Tatiyaassādasutta</div></div><div class="seg seg-para" id="seg-sn22.28:1.1"><div class="vi-line"><span class="seg-id">sn22.28:1.1</span> Nhân duyên ở Xá-vệ.</div><div class="pali-line">Sāvatthinidānaṁ.</div></div><div class="seg seg-para" id="seg-sn22.28:1.2"><div class="vi-line"><span class="seg-id">sn22.28:1.2</span> “Này các Tỷ-kheo, nếu không có vị ngọt của sắc, thì chúng sinh đã không tham đắm nơi sắc.</div><div class="pali-line">“No cedaṁ, bhikkhave, rūpassa assādo abhavissa nayidaṁ sattā rūpasmiṁ sārajjeyyuṁ.</div></div><div class="seg seg-para" id="seg-sn22.28:1.3"><div class="vi-line"><span class="seg-id">sn22.28:1.3</span> Nhưng này các Tỷ-kheo, vì có vị ngọt của sắc, nên chúng sinh tham đắm nơi sắc.</div><div class="pali-line">Yasmā ca kho, bhikkhave, atthi rūpassa assādo, tasmā sattā rūpasmiṁ sārajjanti.</div></div><div class="seg seg-para" id="seg-sn22.28:1.4"><div class="vi-line"><span class="seg-id">sn22.28:1.4</span> Này các Tỷ-kheo, nếu không có sự nguy hại của sắc, thì chúng sinh đã không nhàm chán nơi sắc.</div><div class="pali-line">No cedaṁ, bhikkhave, rūpassa ādīnavo abhavissa nayidaṁ sattā rūpasmiṁ nibbindeyyuṁ.</div></div><div class="seg seg-para" id="seg-sn22.28:1.5"><div class="vi-line"><span class="seg-id">sn22.28:1.5</span> Nhưng này các Tỷ-kheo, vì có sự nguy hại của sắc, nên chúng sinh nhàm chán nơi sắc.</div><div class="pali-line">Yasmā ca kho, bhikkhave, atthi rūpassa ādīnavo, tasmā sattā rūpasmiṁ nibbindanti.</div></div><div class="seg seg-para" id="seg-sn22.28:1.6"><div class="vi-line"><span class="seg-id">sn22.28:1.6</span> Này các Tỷ-kheo, nếu không có sự xuất ly của sắc, thì chúng sinh đã không xuất ly khỏi sắc.</div><div class="pali-line">No cedaṁ, bhikkhave, rūpassa nissaraṇaṁ abhavissa nayidaṁ sattā rūpasmā nissareyyuṁ.</div></div><div class="seg seg-para" id="seg-sn22.28:1.7"><div class="vi-line"><span class="seg-id">sn22.28:1.7</span> Nhưng này các Tỷ-kheo, vì có sự xuất ly của sắc, nên chúng sinh xuất ly khỏi sắc.</div><div class="pali-line">Yasmā ca kho, bhikkhave, atthi rūpassa nissaraṇaṁ, tasmā sattā rūpasmā nissaranti.</div></div><div class="seg seg-para" id="seg-sn22.28:1.8"><div class="vi-line"><span class="seg-id">sn22.28:1.8</span> Này các Tỷ-kheo, nếu đối với thọ không có …</div><div class="pali-line">No cedaṁ, bhikkhave, vedanāya …pe…</div></div><div class="seg seg-para" id="seg-sn22.28:1.9"><div class="vi-line"><span class="seg-id">sn22.28:1.9</span> này các Tỷ-kheo, nếu đối với tưởng không có …</div><div class="pali-line">no cedaṁ, bhikkhave, saññāya …</div></div><div class="seg seg-para" id="seg-sn22.28:1.10"><div class="vi-line"><span class="seg-id">sn22.28:1.10</span> này các Tỷ-kheo, nếu không có sự xuất ly của các hành, thì chúng sinh đã không xuất ly khỏi các hành.</div><div class="pali-line">no cedaṁ, bhikkhave, saṅkhārānaṁ nissaraṇaṁ abhavissa, nayidaṁ sattā saṅkhārehi nissareyyuṁ.</div><div class="diff-note"><strong>Đối chiếu (sn22.28:1.10):</strong> Đối chiếu HT. Thích Minh Châu: Này các Tỷ-kheo, nếu không có vị ngọt của các hành … — Bám sát nguyên bản Mahāsaṅgīti tại sn22.28:1.10–1.11 chuyển thẳng sang &#x27;saṅkhārānaṁ nissaraṇaṁ&#x27; (sự xuất ly của các hành), khác với cách lược &#x27;vị ngọt của các hành&#x27; trong bản HT. Minh Châu.</div></div><div class="seg seg-para" id="seg-sn22.28:1.11"><div class="vi-line"><span class="seg-id">sn22.28:1.11</span> Nhưng này các Tỷ-kheo, vì có sự xuất ly của các hành, nên chúng sinh xuất ly khỏi các hành.</div><div class="pali-line">Yasmā ca kho, bhikkhave, atthi saṅkhārānaṁ nissaraṇaṁ, tasmā sattā saṅkhārehi nissaranti.</div></div><div class="seg seg-para" id="seg-sn22.28:1.12"><div class="vi-line"><span class="seg-id">sn22.28:1.12</span> Này các Tỷ-kheo, nếu không có vị ngọt của thức, thì chúng sinh đã không tham đắm nơi thức.</div><div class="pali-line">No cedaṁ, bhikkhave, viññāṇassa assādo abhavissa, nayidaṁ sattā viññāṇasmiṁ sārajjeyyuṁ.</div></div><div class="seg seg-para" id="seg-sn22.28:1.13"><div class="vi-line"><span class="seg-id">sn22.28:1.13</span> Nhưng này các Tỷ-kheo, vì có vị ngọt của thức, nên chúng sinh tham đắm nơi thức.</div><div class="pali-line">Yasmā ca kho, bhikkhave, atthi viññāṇassa assādo, tasmā sattā viññāṇasmiṁ sārajjanti.</div></div><div class="seg seg-para" id="seg-sn22.28:1.14"><div class="vi-line"><span class="seg-id">sn22.28:1.14</span> Này các Tỷ-kheo, nếu không có sự nguy hại của thức, thì chúng sinh đã không nhàm chán nơi thức.</div><div class="pali-line">No cedaṁ, bhikkhave, viññāṇassa ādīnavo abhavissa, nayidaṁ sattā viññāṇasmiṁ nibbindeyyuṁ.</div><div class="diff-note"><strong>Đối chiếu (sn22.28:1.14):</strong> Đối chiếu HT. Thích Minh Châu: nếu không có sự nguy hiểm của thức, thời các loài hữu tình không có xuất ly đối với thức. — Hiệu đính lỗi nghiêm trọng trong bản số hóa HT. Minh Châu (Vi-n 16) ghi nhầm &#x27;xuất ly&#x27; thay cho &#x27;yếm ly / nhàm chán&#x27; (Pāli: &#x27;nibbindeyyuṁ&#x27;); thống nhất dịch &#x27;nibbindanti&#x27; là &#x27;nhàm chán&#x27; để tách bạch rõ với &#x27;nissaranti&#x27; (xuất ly).</div></div><div class="seg seg-para" id="seg-sn22.28:1.15"><div class="vi-line"><span class="seg-id">sn22.28:1.15</span> Nhưng này các Tỷ-kheo, vì có sự nguy hại của thức, nên chúng sinh nhàm chán nơi thức.</div><div class="pali-line">Yasmā ca kho, bhikkhave, atthi viññāṇassa ādīnavo, tasmā sattā viññāṇasmiṁ nibbindanti.</div></div><div class="seg seg-para" id="seg-sn22.28:1.16"><div class="vi-line"><span class="seg-id">sn22.28:1.16</span> Này các Tỷ-kheo, nếu không có sự xuất ly của thức, thì chúng sinh đã không xuất ly khỏi thức.</div><div class="pali-line">No cedaṁ, bhikkhave, viññāṇassa nissaraṇaṁ abhavissa, nayidaṁ sattā viññāṇasmā nissareyyuṁ.</div></div><div class="seg seg-para" id="seg-sn22.28:1.17"><div class="vi-line"><span class="seg-id">sn22.28:1.17</span> Nhưng này các Tỷ-kheo, vì có sự xuất ly của thức, nên chúng sinh xuất ly khỏi thức.</div><div class="pali-line">Yasmā ca kho, bhikkhave, atthi viññāṇassa nissaraṇaṁ, tasmā sattā viññāṇasmā nissaranti.</div></div><div class="seg seg-para" id="seg-sn22.28:2.1"><div class="vi-line"><span class="seg-id">sn22.28:2.1</span> Này các Tỷ-kheo, cho đến khi nào chúng sinh chưa thắng tri như thật vị ngọt là vị ngọt, sự nguy hại là sự nguy hại, sự xuất ly là sự xuất ly của năm thủ uẩn này;</div><div class="pali-line">Yāvakīvañca, bhikkhave, sattā imesaṁ pañcannaṁ upādānakkhandhānaṁ assādañca assādato ādīnavañca ādīnavato nissaraṇañca nissaraṇato yathābhūtaṁ nābbhaññaṁsu;</div></div><div class="seg seg-para" id="seg-sn22.28:2.2"><div class="vi-line"><span class="seg-id">sn22.28:2.2</span> thì cho đến khi ấy, này các Tỷ-kheo, chúng sinh chưa xuất ly, thoát khỏi ràng buộc, giải thoát hoàn toàn khỏi thế giới gồm có chư Thiên, Ma vương, Phạm thiên, khỏi quần chúng gồm có Sa-môn, Bà-la-môn, chư Thiên và loài người, chưa sống với tâm không còn ranh giới.</div><div class="pali-line">neva tāva, bhikkhave, sattā sadevakā lokā samārakā sabrahmakā sassamaṇabrāhmaṇiyā pajāya sadevamanussāya nissaṭā visaṁyuttā vippamuttā vimariyādīkatena cetasā vihariṁsu.</div><div class="diff-note"><strong>Đối chiếu (sn22.28:2.2):</strong> Đối chiếu HT. Thích Minh Châu: với thế giới chư Thiên, Ma, Phạm thiên, với quần chúng Sa-môn, Bà-la-môn, với chư Thiên và loài Người, không thể sống xuất ly, thoát sự liên hệ, giải thoát, với tâm tự tại. — T2 chấp thuận F03 (MEDIUM): đưa cụm cách nguồn gốc ‘khỏi thế giới ..., khỏi quần chúng ...’ sát sau ‘giải thoát hoàn toàn’ và đặt ‘chưa sống với tâm không còn ranh giới’ cuối câu để rõ phạm vi phủ định ‘neva tāva’.</div></div><div class="seg seg-para" id="seg-sn22.28:2.3"><div class="vi-line"><span class="seg-id">sn22.28:2.3</span> Nhưng này các Tỷ-kheo, từ khi chúng sinh đã thắng tri như thật vị ngọt là vị ngọt, sự nguy hại là sự nguy hại, sự xuất ly là sự xuất ly của năm thủ uẩn này;</div><div class="pali-line">Yato ca kho, bhikkhave, sattā imesaṁ pañcannaṁ upādānakkhandhānaṁ assādañca assādato ādīnavañca ādīnavato nissaraṇañca nissaraṇato yathābhūtaṁ abbhaññaṁsu;</div></div><div class="seg seg-para" id="seg-sn22.28:2.4"><div class="vi-line"><span class="seg-id">sn22.28:2.4</span> khi ấy, này các Tỷ-kheo, chúng sinh xuất ly, thoát khỏi ràng buộc, giải thoát hoàn toàn khỏi thế giới gồm có chư Thiên, Ma vương, Phạm thiên, khỏi quần chúng gồm có Sa-môn, Bà-la-môn, chư Thiên và loài người, sống với tâm không còn ranh giới.”</div><div class="pali-line">atha, bhikkhave, sattā sadevakā lokā samārakā sabrahmakā sassamaṇabrāhmaṇiyā pajāya sadevamanussāya nissaṭā visaṁyuttā vippamuttā vimariyādīkatena cetasā viharanti”.</div><div class="diff-note"><strong>Đối chiếu (sn22.28:2.4):</strong> Đối chiếu HT. Thích Minh Châu: (câu khẳng định song song sn22.28:2.2) — T2 đồng bộ F03 (MEDIUM) từ sn22.28:2.2 sang sn22.28:2.4, giữ đối lập thì hiện tại ‘sống với tâm không còn ranh giới’ (viharanti) khớp sn14.33:4.1.</div></div><div class="seg seg-para" id="seg-sn22.28:2.5"><div class="vi-line"><span class="seg-id">sn22.28:2.5</span> Thứ bảy.</div><div class="pali-line">Sattamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP3_THIEN_UAN.html">Mục lục</a> · <a class="nav-link" href="sn22.27_Song_Ngu_Pali_Viet.html">&larr; SN 22.27</a> · <a class="nav-link" href="sn22.29_Song_Ngu_Pali_Viet.html">SN 22.29 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>22.28. Vị Ngọt</h2><p>- **Mã kinh:** `SN 22.28` (*Tatiyaassādasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 22 — Khandhasaṁyutta<br>- **Phẩm / Chương:** III: Phẩm Gánh Nặng<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 22.28 — *Tatiyaassādasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN22/sn22.28_Tatiyaassadasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn22.28/vi/minh_chau](https://suttacentral.net/sn22.28/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1-2.]` Nhân duyên tại *Sāvatthi* …</p><p>`[Vi-n 3]` —Này các Tỷ-kheo, nếu không có vị ngọt của sắc, thời các loài hữu tình không có tham đắm đối với sắc. Và vì rằng, này các Tỷ-kheo, có vị ngọt của sắc cho nên các loài hữu tình có tham đắm đối với sắc.</p><p>`[Vi-n 4]` —Này Tỷ-kheo, nếu không có sự nguy hiểm của sắc, thời các loài hữu tình không có yếm ly đối với sắc. Và vì rằng, này các Tỷ-kheo, có sự nguy hiểm của sắc cho nên các loài hữu tình có yếm ly đối với sắc.</p><p>`[Vi-n 5]` Này các Tỷ-kheo, nếu không có sự xuất ly đối với sắc, thời các loài hữu tình không có xuất ly đối với sắc. Và vì rằng, này các Tỷ-kheo, có sự xuất ly của sắc cho nên các loài hữu tình có sự xuất ly đối với sắc.</p><p>`[Vi-n 6-8.]` Này các Tỷ-kheo, nếu không có vị ngọt của thọ …</p><p>`[Vi-n 9-11.]` Này các Tỷ-kheo, nếu không có vị ngọt của tưởng …</p><p>`[Vi-n 12-14.]` Này các Tỷ-kheo, nếu không có vị ngọt của các hành …</p><p>`[Vi-n 15]` Này các Tỷ-kheo, nếu không có vị ngọt của thức, thời các loài hữu tình không có tham đắm đối với thức. Và vì rằng, này các Tỷ-kheo, có vị ngọt của thức cho nên các loài hữu tình có tham đắm đối với thức.</p><p>`[Vi-n 16]` Này các Tỷ-kheo, nếu không có sự nguy hiểm của thức, thời các loài hữu tình không có xuất ly đối với thức. Và vì rằng, này các Tỷ-kheo, có sự nguy hiểm đối với thức cho nên các loài hữu tình có yếm ly đối với thức.</p><p>`[Vi-n 17]` Này các Tỷ-kheo, nếu không có sự xuất ly đối với thức, thời các loài hữu tình không có xuất ly đối với thức. Và vì rằng, này các Tỷ-kheo, có sự xuất ly đối với thức cho nên các loài hữu tình có xuất ly đối với thức.</p><p>`[Vi-n 18]` Này các Tỷ-kheo, khi nào các loài hữu tình đối với năm thủ uẩn này không như thật thắng tri vị ngọt là vị ngọt, nguy hiểm là nguy hiểm, xuất ly là xuất ly, thời các loài hữu tình ấy, này các Tỷ-kheo, với thế giới chư Thiên, Ma, Phạm thiên, với quần chúng Sa-môn, Bà-la-môn, với chư Thiên và loài Người, không thể sống xuất ly, thoát sự liên hệ, giải thoát, với tâm tự tại.</p><p>`[Vi-n 19]` Và này các Tỷ-kheo, khi nào các loài hữu tình đối với năm thủ uẩn này, như thật thắng tri vị ngọt là vị ngọt, nguy hiểm là nguy hiểm, xuất ly là xuất ly, thời các loài hữu tình ấy, này các Tỷ-kheo, với thế giới chư Thiên, Ma, Phạm thiên, với quần chúng Sa-môn, Bà-la-môn, với chư Thiên và loài Người, có thể sống xuất ly, thoát sự liên hệ, giải thoát, với tâm tự tại.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

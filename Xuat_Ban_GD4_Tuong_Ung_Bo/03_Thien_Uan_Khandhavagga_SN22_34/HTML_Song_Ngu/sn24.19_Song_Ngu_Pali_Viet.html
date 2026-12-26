@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 24.19 — Kinh Gió (Vātasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 24.19 · Kinh Gió (Vātasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP3_THIEN_UAN.html">Mục lục</a> · <a class="nav-link" href="sn24.18_Song_Ngu_Pali_Viet.html">&larr; SN 24.18</a> · <a class="nav-link" href="sn24.20-35_Song_Ngu_Pali_Viet.html">SN 24.20–35 &rarr;</a></div>
+    <h1 class="doc-title">SN 24.19 — Kinh Gió (Vātasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Vātasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Uẩn (Khandhavagga) — Tương Ưng Kiến (Diṭṭhisaṁyutta) — Phẩm 2: Phẩm Đi Thứ Hai (Dutiyagamanavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 33 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn24.19:0.1"><div class="vi-line"><span class="seg-id">sn24.19:0.1</span> Tương Ưng Bộ 24.19</div><div class="pali-line">Saṁyutta Nikāya 24.19</div></div><div class="seg seg-para" id="seg-sn24.19:0.2"><div class="vi-line"><span class="seg-id">sn24.19:0.2</span> 2. Phẩm Đi Thứ Hai</div><div class="pali-line">2. Dutiyagamanavagga</div><div class="diff-note"><strong>Đối chiếu (sn24.19:0.2):</strong> Đối chiếu HT. Thích Minh Châu: II: Phẩm Trùng Thuyết (1) — Đồng bộ số thứ tự Ả Rập và tên phẩm theo Bilara MS và config.py (&#x27;2. Phẩm Đi Thứ Hai&#x27;) cho cả 11 tệp sn24.19–sn24.44.</div></div><div class="seg seg-h1" id="seg-sn24.19:0.3"><div class="vi-line"><span class="seg-id">sn24.19:0.3</span> Kinh Gió (Vātasutta)</div><div class="pali-line">Vātasutta</div><div class="diff-note"><strong>Đối chiếu (sn24.19:0.3):</strong> Đối chiếu HT. Thích Minh Châu: 24.20–35. Phi Hữu Phi Vô / 24.36 (khuyết tên) / 24.43. Thuần Lạc Và Thuần Khổ / 24.44. Chẳng Phải Khổ , Chẳng Phải Lạc — Chuẩn hóa đầu đề song chiếu tên Pāli đủ dấu phụ MS theo config.py; khôi phục tên bài sn24.36, sửa tên lệch sn24.20-35 và sn24.43 (Sukhadukkhīsutta không có &#x27;thuần&#x27;), tẩy khoảng trắng thừa trước dấu phẩy ở sn24.44.</div></div><div class="seg seg-para" id="seg-sn24.19:1.1"><div class="vi-line"><span class="seg-id">sn24.19:1.1</span> Nhân duyên tại Xá-vệ.</div><div class="pali-line">Sāvatthinidānaṁ.</div><div class="diff-note"><strong>Đối chiếu (sn24.19:1.1):</strong> Đối chiếu HT. Thích Minh Châu: (bị lược thành ghi chú tóm tắt 1 dòng) — Bản cũ HT. Thích Minh Châu rút gọn toàn bộ 11 bài thành các câu chỉ dẫn ngắn. T1 khôi phục đầy đủ toàn văn 1–1 theo nguyên bản Pāli Mahāsaṅgīti (bao gồm 17 dòng kệ tóm tắt uddāna sn24.44:4.0–7.6).</div></div><div class="seg seg-para" id="seg-sn24.19:1.2"><div class="vi-line"><span class="seg-id">sn24.19:1.2</span> “Này các Tỷ-kheo, khi có cái gì, do chấp thủ cái gì, do thiên chấp cái gì mà khởi lên kiến chấp như sau:</div><div class="pali-line">“Kismiṁ nu kho, bhikkhave, sati, kiṁ upādāya, kiṁ abhinivissa evaṁ diṭṭhi uppajjati:</div></div><div class="seg seg-para" id="seg-sn24.19:1.3"><div class="vi-line"><span class="seg-id">sn24.19:1.3</span> ‘Gió không thổi, sông không chảy, phụ nữ mang thai không sinh, mặt trăng và mặt trời không mọc cũng không lặn; đứng vững như trụ đá’?”</div><div class="pali-line">‘na vātā vāyanti, na najjo sandanti, na gabbhiniyo vijāyanti, na candimasūriyā udenti vā apenti vā, esikaṭṭhāyiṭṭhitā’”ti?</div><div class="phil-note"><strong>Ngữ văn học (sn24.19:1.3):</strong> Bảo toàn công thức đã khóa ở sn24_b01 (sn24.1:1.4), DN 2 và MN 76: &#x27;candimasūriyā&#x27; = &#x27;mặt trăng và mặt trời&#x27; (sửa lỗi EN Sujato &#x27;moon and stars&#x27;) và &#x27;esikaṭṭhāyiṭṭhitā&#x27; = &#x27;; đứng vững như trụ đá&#x27; áp chung cho cả 4 hiện tượng.</div><div class="diff-note"><strong>Đối chiếu (sn24.19:1.3):</strong> Đối chiếu HT. Thích Minh Châu: (bị lược bỏ) — Kế thừa chuẩn sn24.1:1.4: dùng &#x27;sinh&#x27;, dịch candimasūriyā là &#x27;mặt trăng và mặt trời&#x27; (sửa lỗi EN Sujato &#x27;moon and stars&#x27;), và dịch esikaṭṭhāyiṭṭhitā là &#x27;; đứng vững như trụ đá&#x27;. Áp dụng nhất quán tại 1.3, 2.2, 2.7, 3.5, 3.8, 3.15, 3.18.</div></div><div class="seg seg-para" id="seg-sn24.19:1.4"><div class="vi-line"><span class="seg-id">sn24.19:1.4</span> “Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”</div><div class="pali-line">“Bhagavaṁmūlakā no, bhante, dhammā …pe…</div><div class="phil-note"><strong>Ngữ văn học (sn24.19:1.4):</strong> Giải trình cả 4 cảnh báo giả NEGATION_REVIEW (sn24.19:1.4, 36:1.4, 37:1.4, 44:1.2): &#x27;no&#x27; là hình thái enclitic sở hữu/tặng cách của mayaṁ (= amhākaṁ, &#x27;của chúng con&#x27;), không phải từ phủ định. Đồng thời cả 4 tệp bị lệch ngoặc kép trong nguyên bản MS (19/36/44: dq=-1, 37: dq=+1) đã được cân bằng đạt 0/0 trên toàn bộ 11 tệp.</div><div class="diff-note"><strong>Đối chiếu (sn24.19:1.4):</strong> Đối chiếu HT. Thích Minh Châu: (bị lược bỏ) — Nguyên bản MS sn24.19 bị lệch ngoặc kép dq=-1 (thiếu &#x27;”&#x27; đóng ở 1.4, thiếu &#x27;“&#x27; mở ở 3.4 và 3.14, thiếu &#x27;‘/’&#x27; ở 3.5). Đóng &#x27;”&#x27; ở 1.4 theo TM, mở &#x27;“&#x27; ngay tại điểm đổi người nói &#x27;là pháp chịu sự biến hoại;&#x27; (vipariṇāmadhammaṁ) trong 3.3/3.13 thay vì lặp dấu &#x27;…&#x27;, và thêm &#x27;‘/’&#x27; trong 3.5 để đạt cân bằng 0/0.</div></div><div class="seg seg-para" id="seg-sn24.19:2.1"><div class="vi-line"><span class="seg-id">sn24.19:2.1</span> “Này các Tỷ-kheo, khi có sắc, do chấp thủ sắc, do thiên chấp sắc mà khởi lên kiến chấp như sau:</div><div class="pali-line">“Rūpe kho, bhikkhave, sati, rūpaṁ upādāya, rūpaṁ abhinivissa evaṁ diṭṭhi uppajjati:</div></div><div class="seg seg-para" id="seg-sn24.19:2.2"><div class="vi-line"><span class="seg-id">sn24.19:2.2</span> ‘Gió không thổi … đứng vững như trụ đá’.</div><div class="pali-line">‘na vātā vāyanti …pe… esikaṭṭhāyiṭṭhitā’ti.</div></div><div class="seg seg-para" id="seg-sn24.19:2.3"><div class="vi-line"><span class="seg-id">sn24.19:2.3</span> Khi có thọ …</div><div class="pali-line">Vedanāya sati …pe…</div></div><div class="seg seg-para" id="seg-sn24.19:2.4"><div class="vi-line"><span class="seg-id">sn24.19:2.4</span> khi có tưởng …</div><div class="pali-line">saññāya sati …pe…</div></div><div class="seg seg-para" id="seg-sn24.19:2.5"><div class="vi-line"><span class="seg-id">sn24.19:2.5</span> khi có các hành …</div><div class="pali-line">saṅkhāresu sati …</div></div><div class="seg seg-para" id="seg-sn24.19:2.6"><div class="vi-line"><span class="seg-id">sn24.19:2.6</span> khi có thức, do chấp thủ thức, do thiên chấp thức mà khởi lên kiến chấp như sau:</div><div class="pali-line">viññāṇe sati, viññāṇaṁ upādāya, viññāṇaṁ abhinivissa evaṁ diṭṭhi uppajjati:</div></div><div class="seg seg-para" id="seg-sn24.19:2.7"><div class="vi-line"><span class="seg-id">sn24.19:2.7</span> ‘Gió không thổi … đứng vững như trụ đá’.</div><div class="pali-line">‘na vātā vāyanti …pe… esikaṭṭhāyiṭṭhitā’ti.</div></div><div class="seg seg-para" id="seg-sn24.19:3.1"><div class="vi-line"><span class="seg-id">sn24.19:3.1</span> Này các Tỷ-kheo, các ông nghĩ thế nào?</div><div class="pali-line">Taṁ kiṁ maññatha, bhikkhave,</div></div><div class="seg seg-para" id="seg-sn24.19:3.2"><div class="vi-line"><span class="seg-id">sn24.19:3.2</span> Sắc là thường hay vô thường?”</div><div class="pali-line">rūpaṁ niccaṁ vā aniccaṁ vā”ti?</div></div><div class="seg seg-para" id="seg-sn24.19:3.3"><div class="vi-line"><span class="seg-id">sn24.19:3.3</span> “Là vô thường, bạch Thế Tôn.” … “… chịu sự biến hoại,</div><div class="pali-line">“Aniccaṁ, bhante” …pe… vipariṇāmadhammaṁ,</div><div class="phil-note"><strong>Ngữ văn học (sn24.19:3.3):</strong> Trên cả 7 đoạn (sn24.19:3.3, 3.13; sn24.36:3.3, 3.13; sn24.37:3.3; sn24.44:3.3, 3.13), &#x27;vipariṇāmadhammaṁ,&#x27; là tính ngữ thứ ba nối tiếp câu điều kiện lược &#x27;[Yaṁ panāniccaṁ dukkhaṁ]&#x27;. Thống nhất mẫu &#x27;“… chịu sự biến hoại,&#x27; + &#x27;nếu không chấp thủ cái ấy, liệu có khởi lên kiến chấp như sau:&#x27; khớp sn22.151:1.11, sn22.152:2.6 và sn24.1:3.13; đồng thời đổi &#x27;—&#x27; cuối sn24.19:3.4 (MS gốc có &#x27;—&#x27;) sang &#x27;:&#x27; và bỏ &#x27;chăng&#x27; trước &#x27;:&#x27; ở 37:3.3, 44:3.3, 44:3.13.</div><div class="diff-note"><strong>Đối chiếu (sn24.19:3.3):</strong> Đối chiếu HT. Thích Minh Châu: (bị lược bỏ) — T2 duyệt R1-05 (MODIFIED) + R1-06 + R1-07: đồng bộ &#x27;“… chịu sự biến hoại,&#x27; trên cả 7 đoạn (19:3.3, 3.13; 36:3.3, 3.13; 37:3.3; 44:3.3, 3.13) khớp sn22.151/152 và sn24.1:3.13; đổi &#x27;—&#x27; cuối 19:3.4 thành &#x27;:&#x27; và bỏ &#x27;chăng&#x27; trước &#x27;:&#x27; ở 37:3.3, 44:3.3, 44:3.13.</div></div><div class="seg seg-para" id="seg-sn24.19:3.4"><div class="vi-line"><span class="seg-id">sn24.19:3.4</span> nếu không chấp thủ cái ấy, liệu có khởi lên kiến chấp như sau:</div><div class="pali-line">api nu taṁ anupādāya evaṁ diṭṭhi uppajjeyya—</div></div><div class="seg seg-para" id="seg-sn24.19:3.5"><div class="vi-line"><span class="seg-id">sn24.19:3.5</span> ‘Gió không thổi … đứng vững như trụ đá’?”</div><div class="pali-line">na vātā vāyanti …pe… esikaṭṭhāyiṭṭhitā”ti?</div></div><div class="seg seg-para" id="seg-sn24.19:3.6"><div class="vi-line"><span class="seg-id">sn24.19:3.6</span> “Thưa không, bạch Thế Tôn.”</div><div class="pali-line">“No hetaṁ, bhante”.</div></div><div class="seg seg-para" id="seg-sn24.19:3.7"><div class="vi-line"><span class="seg-id">sn24.19:3.7</span> “Như vậy, này các Tỷ-kheo, khi có khổ, do chấp thủ khổ, do thiên chấp khổ mà khởi lên kiến chấp như sau:</div><div class="pali-line">“Iti kho, bhikkhave, dukkhe sati, dukkhaṁ upādāya, dukkhaṁ abhinivissa evaṁ diṭṭhi uppajjati:</div></div><div class="seg seg-para" id="seg-sn24.19:3.8"><div class="vi-line"><span class="seg-id">sn24.19:3.8</span> ‘Gió không thổi … đứng vững như trụ đá’.”</div><div class="pali-line">‘na vātā vāyanti …pe… esikaṭṭhāyiṭṭhitā’”ti.</div></div><div class="seg seg-para" id="seg-sn24.19:3.9"><div class="vi-line"><span class="seg-id">sn24.19:3.9</span> “Thọ …</div><div class="pali-line">“Vedanā …</div></div><div class="seg seg-para" id="seg-sn24.19:3.10"><div class="vi-line"><span class="seg-id">sn24.19:3.10</span> tưởng …</div><div class="pali-line">saññā …</div></div><div class="seg seg-para" id="seg-sn24.19:3.11"><div class="vi-line"><span class="seg-id">sn24.19:3.11</span> các hành …</div><div class="pali-line">saṅkhārā …</div></div><div class="seg seg-para" id="seg-sn24.19:3.12"><div class="vi-line"><span class="seg-id">sn24.19:3.12</span> thức là thường hay vô thường?”</div><div class="pali-line">viññāṇaṁ niccaṁ vā aniccaṁ vā”ti?</div></div><div class="seg seg-para" id="seg-sn24.19:3.13"><div class="vi-line"><span class="seg-id">sn24.19:3.13</span> “Là vô thường, bạch Thế Tôn.” … “… chịu sự biến hoại,</div><div class="pali-line">“Aniccaṁ, bhante” …pe… vipariṇāmadhammaṁ,</div></div><div class="seg seg-para" id="seg-sn24.19:3.14"><div class="vi-line"><span class="seg-id">sn24.19:3.14</span> nếu không chấp thủ cái ấy, liệu có khởi lên kiến chấp như sau:</div><div class="pali-line">api nu taṁ anupādāya evaṁ diṭṭhi uppajjeyya</div></div><div class="seg seg-para" id="seg-sn24.19:3.15"><div class="vi-line"><span class="seg-id">sn24.19:3.15</span> ‘Gió không thổi … đứng vững như trụ đá’?”</div><div class="pali-line">‘na vātā vāyanti …pe… esikaṭṭhāyiṭṭhitā’”ti?</div></div><div class="seg seg-para" id="seg-sn24.19:3.16"><div class="vi-line"><span class="seg-id">sn24.19:3.16</span> “Thưa không, bạch Thế Tôn.”</div><div class="pali-line">“No hetaṁ, bhante”.</div></div><div class="seg seg-para" id="seg-sn24.19:3.17"><div class="vi-line"><span class="seg-id">sn24.19:3.17</span> “Như vậy, này các Tỷ-kheo, khi có khổ, do chấp thủ khổ, do thiên chấp khổ mà có thể khởi lên kiến chấp như sau:</div><div class="pali-line">“Iti kho, bhikkhave, dukkhe sati, dukkhaṁ upādāya, dukkhaṁ abhinivissa evaṁ diṭṭhi uppajjeyya:</div><div class="diff-note"><strong>Đối chiếu (sn24.19:3.17):</strong> Đối chiếu HT. Thích Minh Châu: (bị lược bỏ) — T2 duyệt R1-11 (ACCEPTED): giữ sát nguyện cách MS &#x27;uppajjeyya&#x27; (&#x27;có thể khởi lên&#x27;) và bổ sung chú thích dị bản so với &#x27;uppajjati&#x27;.</div></div><div class="seg seg-para" id="seg-sn24.19:3.18"><div class="vi-line"><span class="seg-id">sn24.19:3.18</span> ‘Gió không thổi, sông không chảy, phụ nữ mang thai không sinh, mặt trăng và mặt trời không mọc cũng không lặn; đứng vững như trụ đá’.”</div><div class="pali-line">‘na vātā vāyanti, na najjo sandanti, na gabbhiniyo vijāyanti, na candimasūriyā udenti vā apenti vā, esikaṭṭhāyiṭṭhitā’”ti.</div></div><div class="seg seg-para" id="seg-sn24.19:3.19"><div class="vi-line"><span class="seg-id">sn24.19:3.19</span> Bài thứ nhất.</div><div class="pali-line">Paṭhamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP3_THIEN_UAN.html">Mục lục</a> · <a class="nav-link" href="sn24.18_Song_Ngu_Pali_Viet.html">&larr; SN 24.18</a> · <a class="nav-link" href="sn24.20-35_Song_Ngu_Pali_Viet.html">SN 24.20–35 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>24.19. Gió</h2><p>- **Mã kinh:** `SN 24.19` (*Vātasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 24 — Diṭṭhisaṁyutta<br>- **Phẩm / Chương:** II: Phẩm Trùng Thuyết (1)<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 24.19 — *Vātasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN24/sn24.19_Vatasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn24.19/vi/minh_chau](https://suttacentral.net/sn24.19/vi/minh_chau)</p><p>---</p><p>(Những kinh I, II trong phẩm này là giống như những kinh trong Chương Ba, Kiến Tương Ưng từ số I cho đến số XVIII).</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

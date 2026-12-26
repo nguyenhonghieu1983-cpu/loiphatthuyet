@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 22.64 — Kinh Đang Chấp Tưởng (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 22.64 · Kinh Đang Chấp Tưởng</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP3_THIEN_UAN.html">Mục lục</a> · <a class="nav-link" href="sn22.63_Song_Ngu_Pali_Viet.html">&larr; SN 22.63</a> · <a class="nav-link" href="sn22.65_Song_Ngu_Pali_Viet.html">SN 22.65 &rarr;</a></div>
+    <h1 class="doc-title">SN 22.64 — Kinh Đang Chấp Tưởng</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Maññamānasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Uẩn (Khandhavagga) — Tương Ưng Uẩn (Khandhasaṁyutta) — Phẩm 7: Phẩm A-la-hán (Arahantavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 30 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn22.64:0.1"><div class="vi-line"><span class="seg-id">sn22.64:0.1</span> Tương Ưng Bộ 22.64</div><div class="pali-line">Saṁyutta Nikāya 22.64</div></div><div class="seg seg-para" id="seg-sn22.64:0.2"><div class="vi-line"><span class="seg-id">sn22.64:0.2</span> Phẩm 7: Phẩm A-la-hán (Arahantavagga)</div><div class="pali-line">7. Arahantavagga</div></div><div class="seg seg-h1" id="seg-sn22.64:0.3"><div class="vi-line"><span class="seg-id">sn22.64:0.3</span> Kinh Đang Chấp Tưởng</div><div class="pali-line">Maññamānasutta</div><div class="diff-note"><strong>Đối chiếu (sn22.64:0.3):</strong> Đối chiếu HT. Thích Minh Châu: 22.64. Suy Tưởng — T2 chỉnh T1 (F01 MODIFIED): ‘Kinh Đang Suy Tưởng’ -&gt; ‘Kinh Đang Chấp Tưởng’ sát maññamāna; cần đồng bộ config.py dòng 4398.</div></div><div class="seg seg-para" id="seg-sn22.64:1.1"><div class="vi-line"><span class="seg-id">sn22.64:1.1</span> Nhân duyên tại Xá-vệ.</div><div class="pali-line">Sāvatthinidānaṁ.</div></div><div class="seg seg-para" id="seg-sn22.64:1.2"><div class="vi-line"><span class="seg-id">sn22.64:1.2</span> Rồi có một vị Tỷ-kheo … ngồi xuống một bên, vị Tỷ-kheo ấy bạch Thế Tôn:</div><div class="pali-line">Atha kho aññataro bhikkhu …pe… ekamantaṁ nisinno kho so bhikkhu bhagavantaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-sn22.64:1.3"><div class="vi-line"><span class="seg-id">sn22.64:1.3</span> “Lành thay, bạch Thế Tôn, xin Thế Tôn hãy thuyết Pháp vắn tắt cho con … sống nhiệt tâm, kiên quyết.”</div><div class="pali-line">“sādhu me, bhante, bhagavā saṅkhittena dhammaṁ desetu …pe… ātāpī pahitatto vihareyyan”ti.</div><div class="diff-note"><strong>Đối chiếu (sn22.64:1.3):</strong> Đối chiếu HT. Thích Minh Châu: —Bạch Thế Tôn, lành thay, Thế Tôn hãy thuyết pháp tóm tắt cho con … nhiệt tâm, tinh cần. — T2 chấp thuận F04 (MEDIUM): khôi phục động từ vihareyyaṁ (‘sống’) nằm ngoài dấu …pe… trong nguyên bản MS.</div></div><div class="seg seg-para" id="seg-sn22.64:1.4"><div class="vi-line"><span class="seg-id">sn22.64:1.4</span> “Này Tỷ-kheo, khi đang chấp tưởng thì bị Ma vương trói buộc;</div><div class="pali-line">“Maññamāno kho, bhikkhu, baddho mārassa;</div><div class="diff-note"><strong>Đối chiếu (sn22.64:1.4):</strong> Đối chiếu HT. Thích Minh Châu: —Ai suy tưởng, này Tỷ-kheo, người ấy bị Ma trói buộc. — T2 chỉnh T1 (F01 MODIFIED): thay ‘suy tưởng’ (dễ hiểu nhầm thành suy ngẫm trung tính) bằng ‘chấp tưởng’ (đồng bộ iti63:4.2).</div></div><div class="seg seg-para" id="seg-sn22.64:1.5"><div class="vi-line"><span class="seg-id">sn22.64:1.5</span> không chấp tưởng thì được giải thoát khỏi Ác ma.”</div><div class="pali-line">amaññamāno mutto pāpimato”ti.</div></div><div class="seg seg-para" id="seg-sn22.64:1.6"><div class="vi-line"><span class="seg-id">sn22.64:1.6</span> “Con đã hiểu, bạch Thế Tôn! Con đã hiểu, bạch Thiện Thệ!”</div><div class="pali-line">“Aññātaṁ, bhagavā, aññātaṁ, sugatā”ti.</div></div><div class="seg seg-para" id="seg-sn22.64:2.1"><div class="vi-line"><span class="seg-id">sn22.64:2.1</span> “Nhưng này Tỷ-kheo, ông hiểu ý nghĩa chi tiết như thế nào đối với lời Ta đã nói vắn tắt?”</div><div class="pali-line">“Yathā kathaṁ pana tvaṁ, bhikkhu, mayā saṅkhittena bhāsitassa vitthārena atthaṁ ājānāsī”ti?</div></div><div class="seg seg-para" id="seg-sn22.64:2.2"><div class="vi-line"><span class="seg-id">sn22.64:2.2</span> “Bạch Thế Tôn, khi đang chấp tưởng sắc thì bị Ma vương trói buộc;</div><div class="pali-line">“Rūpaṁ kho, bhante, maññamāno baddho mārassa;</div></div><div class="seg seg-para" id="seg-sn22.64:2.3"><div class="vi-line"><span class="seg-id">sn22.64:2.3</span> không chấp tưởng thì được giải thoát khỏi Ác ma.</div><div class="pali-line">amaññamāno mutto pāpimato.</div></div><div class="seg seg-para" id="seg-sn22.64:2.4"><div class="vi-line"><span class="seg-id">sn22.64:2.4</span> Thọ …</div><div class="pali-line">Vedanaṁ …</div></div><div class="seg seg-para" id="seg-sn22.64:2.5"><div class="vi-line"><span class="seg-id">sn22.64:2.5</span> tưởng …</div><div class="pali-line">saññaṁ …</div></div><div class="seg seg-para" id="seg-sn22.64:2.6"><div class="vi-line"><span class="seg-id">sn22.64:2.6</span> các hành …</div><div class="pali-line">saṅkhāre …</div></div><div class="seg seg-para" id="seg-sn22.64:2.7"><div class="vi-line"><span class="seg-id">sn22.64:2.7</span> khi đang chấp tưởng thức thì bị Ma vương trói buộc;</div><div class="pali-line">viññāṇaṁ maññamāno baddho mārassa;</div><div class="diff-note"><strong>Đối chiếu (sn22.64:2.7):</strong> Đối chiếu HT. Thích Minh Châu: Ai suy tưởng thức, người ấy bị Ma trói buộc. — T2 chỉnh T1 (F01 MODIFIED + F03 ACCEPTED): đổi ‘suy tưởng’ -&gt; ‘chấp tưởng’ và đưa tân ngữ ‘thức’ về sau động từ.</div></div><div class="seg seg-para" id="seg-sn22.64:2.8"><div class="vi-line"><span class="seg-id">sn22.64:2.8</span> không chấp tưởng thì được giải thoát khỏi Ác ma.</div><div class="pali-line">amaññamāno mutto pāpimato.</div></div><div class="seg seg-para" id="seg-sn22.64:2.9"><div class="vi-line"><span class="seg-id">sn22.64:2.9</span> Bạch Thế Tôn, con hiểu ý nghĩa chi tiết như vậy đối với lời vắn tắt này do Thế Tôn đã nói.”</div><div class="pali-line">Imassa khvāhaṁ, bhante, bhagavatā saṅkhittena bhāsitassa evaṁ vitthārena atthaṁ ājānāmī”ti.</div></div><div class="seg seg-para" id="seg-sn22.64:3.1"><div class="vi-line"><span class="seg-id">sn22.64:3.1</span> “Lành thay, lành thay, này Tỷ-kheo!</div><div class="pali-line">“Sādhu sādhu, bhikkhu.</div></div><div class="seg seg-para" id="seg-sn22.64:3.2"><div class="vi-line"><span class="seg-id">sn22.64:3.2</span> Này Tỷ-kheo, thật lành thay khi ông hiểu ý nghĩa chi tiết đối với lời Ta đã nói vắn tắt.</div><div class="pali-line">Sādhu kho tvaṁ, bhikkhu, mayā saṅkhittena bhāsitassa vitthārena atthaṁ ājānāsi.</div></div><div class="seg seg-para" id="seg-sn22.64:3.3"><div class="vi-line"><span class="seg-id">sn22.64:3.3</span> Này Tỷ-kheo, khi đang chấp tưởng sắc thì bị Ma vương trói buộc;</div><div class="pali-line">Rūpaṁ kho, bhikkhu, maññamāno baddho mārassa;</div></div><div class="seg seg-para" id="seg-sn22.64:3.4"><div class="vi-line"><span class="seg-id">sn22.64:3.4</span> không chấp tưởng thì được giải thoát khỏi Ác ma.</div><div class="pali-line">amaññamāno mutto pāpimato.</div></div><div class="seg seg-para" id="seg-sn22.64:3.5"><div class="vi-line"><span class="seg-id">sn22.64:3.5</span> Thọ …</div><div class="pali-line">Vedanaṁ …</div></div><div class="seg seg-para" id="seg-sn22.64:3.6"><div class="vi-line"><span class="seg-id">sn22.64:3.6</span> tưởng …</div><div class="pali-line">saññaṁ …</div></div><div class="seg seg-para" id="seg-sn22.64:3.7"><div class="vi-line"><span class="seg-id">sn22.64:3.7</span> các hành …</div><div class="pali-line">saṅkhāre …</div></div><div class="seg seg-para" id="seg-sn22.64:3.8"><div class="vi-line"><span class="seg-id">sn22.64:3.8</span> khi đang chấp tưởng thức thì bị Ma vương trói buộc;</div><div class="pali-line">viññāṇaṁ maññamāno baddho mārassa;</div><div class="diff-note"><strong>Đối chiếu (sn22.64:3.8):</strong> Đối chiếu HT. Thích Minh Châu: Ai suy tưởng thức, người ấy bị Ma trói buộc. — T2 chỉnh T1 (F01 MODIFIED + F03 ACCEPTED): đồng bộ từ sn22.64:2.7 sang sn22.64:3.8.</div></div><div class="seg seg-para" id="seg-sn22.64:3.9"><div class="vi-line"><span class="seg-id">sn22.64:3.9</span> không chấp tưởng thì được giải thoát khỏi Ác ma.</div><div class="pali-line">amaññamāno mutto pāpimato.</div></div><div class="seg seg-para" id="seg-sn22.64:3.10"><div class="vi-line"><span class="seg-id">sn22.64:3.10</span> Này Tỷ-kheo, ý nghĩa chi tiết đối với lời vắn tắt này do Ta đã nói cần phải được thấy như vậy.” …</div><div class="pali-line">Imassa kho, bhikkhu, mayā saṅkhittena bhāsitassa evaṁ vitthārena attho daṭṭhabbo”ti …pe…</div></div><div class="seg seg-para" id="seg-sn22.64:3.11"><div class="vi-line"><span class="seg-id">sn22.64:3.11</span> Và vị Tỷ-kheo ấy trở thành một trong các bậc A-la-hán.</div><div class="pali-line">aññataro ca pana so bhikkhu arahataṁ ahosīti.</div></div><div class="seg seg-para" id="seg-sn22.64:3.12"><div class="vi-line"><span class="seg-id">sn22.64:3.12</span> Thứ hai.</div><div class="pali-line">Dutiyaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP3_THIEN_UAN.html">Mục lục</a> · <a class="nav-link" href="sn22.63_Song_Ngu_Pali_Viet.html">&larr; SN 22.63</a> · <a class="nav-link" href="sn22.65_Song_Ngu_Pali_Viet.html">SN 22.65 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>22.64. Suy Tưởng</h2><p>- **Mã kinh:** `SN 22.64` (*Maññamānasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 22 — Khandhasaṁyutta<br>- **Phẩm / Chương:** II: Phẩm A-La-Hán<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 22.64 — *Maññamānasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN22/sn22.64_Mannamanasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn22.64/vi/minh_chau](https://suttacentral.net/sn22.64/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1-2.]` Nhân duyên ở *Sāvatthi* …</p><p>`[Vi-n 3]` Rồi một Tỷ-kheo … bạch Thế Tôn:</p><p>—Bạch Thế Tôn, lành thay, Thế Tôn hãy thuyết pháp tóm tắt cho con … nhiệt tâm, tinh cần.</p><p>`[Vi-n 4]` —Ai suy tưởng, này Tỷ-kheo, người ấy bị Ma trói buộc. Ai không suy tưởng, người ấy được giải thoát khỏi Ác ma.</p><p>—Bạch Thế Tôn, con đã hiểu. Bạch Thiện Thệ, con đã hiểu.</p><p>`[Vi-n 5]` —Như thế nào, này Tỷ-kheo, Ông hiểu một cách rộng rãi ý nghĩa lời Ta nói một cách vắn tắt:</p><p>`[Vi-n 6]` —Ai suy tưởng sắc, bạch Thế Tôn, người ấy bị Ma trói buộc. Ai không suy tưởng, người ấy được giải thoát khỏi Ác ma. Ai suy tưởng thọ … tưởng … hành … thức, người ấy bị Ma trói buộc. Ai không suy tưởng, người ấy được giải thoát khỏi Ác ma. Bạch Thế Tôn, lời nói vắn tắt này của Thế Tôn, con hiểu ý nghĩa một cách rộng rãi như vậy.</p><p>`[Vi-n 7]` —Lành thay, lành thay, này Tỷ-kheo! Lành thay, này Tỷ-kheo! Như vậy Ông hiểu một cách rộng rãi ý nghĩa lời nói vắn tắt này của Ta. Này Tỷ-kheo, ai suy tưởng sắc, người ấy bị Ma trói buộc. Ai không suy tưởng, người ấy được giải thoát khỏi Ác ma. Ai suy tưởng thọ … tưởng … các hành … Ai suy tưởng thức, người ấy bị Ma trói buộc. Ai không suy tưởng, người ấy được giải thoát khỏi Ác ma. Này Tỷ-kheo, lời nói vắn tắt này của Ta cần phải hiểu ý nghĩa một cách rộng rãi như vậy.</p><p>`[Vi-n 8-9.]` Rồi Tỷ-kheo ấy hoan hỷ, tín thọ lời Thế Tôn dạy … Vị Tỷ-kheo ấy trở thành một vị A-la-hán nữa.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

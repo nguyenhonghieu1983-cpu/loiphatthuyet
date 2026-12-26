@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 4.18 — Kinh Khất Thực (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 4.18 · Kinh Khất Thực</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn4.17_Song_Ngu_Pali_Viet.html">&larr; SN 4.17</a> · <a class="nav-link" href="sn4.19_Song_Ngu_Pali_Viet.html">SN 4.19 &rarr;</a></div>
+    <h1 class="doc-title">SN 4.18 — Kinh Khất Thực</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Piṇḍasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Có Kệ (Sagāthavagga) — Tương Ưng Ác Ma (Mārasaṁyutta) — Phẩm 2: Phẩm Thứ Hai (Dutiyavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 23 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn4.18:0.1"><div class="vi-line"><span class="seg-id">sn4.18:0.1</span> Tương Ưng Bộ Kinh 4.18</div><div class="pali-line">Saṁyutta Nikāya 4.18</div></div><div class="seg seg-para" id="seg-sn4.18:0.2"><div class="vi-line"><span class="seg-id">sn4.18:0.2</span> 2. Phẩm Thứ Hai (Dutiyavagga)</div><div class="pali-line">2. Dutiyavagga</div></div><div class="seg seg-h1" id="seg-sn4.18:0.3"><div class="vi-line"><span class="seg-id">sn4.18:0.3</span> Kinh Khất Thực (Piṇḍasutta)</div><div class="pali-line">Piṇḍasutta</div><div class="diff-note"><strong>Đối chiếu (sn4.18:0.3):</strong> Ghi chú đối chiếu: Loại bỏ ký tự lỗi Unicode ETH (U+00D0) và thống nhất tên kinh ‘Kinh Khất Thực’ đúng ngữ nghĩa ‘piṇḍa’ trong kinh.</div></div><div class="seg seg-para" id="seg-sn4.18:1.1"><div class="vi-line"><span class="seg-id">sn4.18:1.1</span> Một thời, Thế Tôn trú tại xứ Ma-kiệt-đà, ở làng Bà-la-môn Pañcasālā.</div><div class="pali-line">Ekaṁ samayaṁ bhagavā magadhesu viharati pañcasālāyaṁ brāhmaṇagāme.</div></div><div class="seg seg-para" id="seg-sn4.18:1.2"><div class="vi-line"><span class="seg-id">sn4.18:1.2</span> Lúc bấy giờ, tại làng Bà-la-môn Pañcasālā đang có lễ tặng vật đãi khách của các thiếu nữ.</div><div class="pali-line">Tena kho pana samayena pañcasālāyaṁ brāhmaṇagāme kumārikānaṁ pāhunakāni bhavanti.</div><div class="diff-note"><strong>Đối chiếu (sn4.18:1.2):</strong> Ghi chú đối chiếu: Bám sát giống cái ‘kumārikānaṁ’ (các thiếu nữ, không phải ‘nam nữ thanh niên’ ở HTMC) và nghĩa gốc ‘pāhunakāni’ (lễ vật/việc tiếp đãi khách).</div></div><div class="seg seg-para" id="seg-sn4.18:1.3"><div class="vi-line"><span class="seg-id">sn4.18:1.3</span> Rồi vào buổi sáng, Thế Tôn đắp y, cầm y bát đi vào làng Bà-la-môn Pañcasālā để khất thực.</div><div class="pali-line">Atha kho bhagavā pubbaṇhasamayaṁ nivāsetvā pattacīvaramādāya pañcasālaṁ brāhmaṇagāmaṁ piṇḍāya pāvisi.</div></div><div class="seg seg-para" id="seg-sn4.18:1.4"><div class="vi-line"><span class="seg-id">sn4.18:1.4</span> Lúc bấy giờ, các Bà-la-môn và gia chủ ở Pañcasālā bị Ma vương Ác ma ám nhập:</div><div class="pali-line">Tena kho pana samayena pañcasāleyyakā brāhmaṇagahapatikā mārena pāpimatā anvāviṭṭhā bhavanti:</div><div class="diff-note"><strong>Đối chiếu (sn4.18:1.4):</strong> Ghi chú đối chiếu: R1-11 (ACCEPTED): tránh sắc thái kỹ thuật của ‘xâm nhập’ cho ‘anvāviṭṭhā’.</div></div><div class="seg seg-para" id="seg-sn4.18:1.5"><div class="vi-line"><span class="seg-id">sn4.18:1.5</span> “Chớ để Sa-môn Gotama nhận được đồ ăn khất thực.”</div><div class="pali-line">“mā samaṇo gotamo piṇḍamalatthā”ti.</div></div><div class="seg seg-para" id="seg-sn4.18:2.1"><div class="vi-line"><span class="seg-id">sn4.18:2.1</span> Rồi Thế Tôn khi đi vào làng Bà-la-môn Pañcasālā để khất thực bình bát rửa sạch như thế nào, lúc quay trở về bình bát vẫn sạch nguyên như thế ấy.</div><div class="pali-line">Atha kho bhagavā yathādhotena pattena pañcasālaṁ brāhmaṇagāmaṁ piṇḍāya pāvisi tathādhotena pattena paṭikkami.</div><div class="diff-note"><strong>Đối chiếu (sn4.18:2.1):</strong> Ghi chú đối chiếu: R1-12 (MODIFIED): bỏ ‘đã’ lệch thì, làm mượt cú pháp và giữ ‘rửa sạch’ cho ‘dhota’.</div></div><div class="seg seg-para" id="seg-sn4.18:2.2"><div class="vi-line"><span class="seg-id">sn4.18:2.2</span> Rồi Ma vương Ác ma đi đến chỗ Thế Tôn; sau khi đến, liền nói với Thế Tôn:</div><div class="pali-line">Atha kho māro pāpimā yena bhagavā tenupasaṅkami; upasaṅkamitvā bhagavantaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-sn4.18:2.3"><div class="vi-line"><span class="seg-id">sn4.18:2.3</span> “Này Sa-môn, ông có nhận được đồ ăn khất thực không?”</div><div class="pali-line">“api tvaṁ, samaṇa, piṇḍamalatthā”ti?</div><div class="diff-note"><strong>Đối chiếu (sn4.18:2.3):</strong> Ghi chú đối chiếu: Chuẩn hóa đại từ ‘ông’ khớp cách xưng hô thiếu cung kính ‘tvaṁ, samaṇa’ của Ác ma trước khi đổi giọng giả cung kính ‘bhante/bhagavā’ ở 2.5–2.6.</div></div><div class="seg seg-para" id="seg-sn4.18:2.4"><div class="vi-line"><span class="seg-id">sn4.18:2.4</span> “Này Ác ma, có phải ngươi đã làm khiến Ta không nhận được đồ ăn khất thực không?”</div><div class="pali-line">“Tathā nu tvaṁ, pāpima, akāsi yathāhaṁ piṇḍaṁ na labheyyan”ti.</div></div><div class="seg seg-para" id="seg-sn4.18:2.5"><div class="vi-line"><span class="seg-id">sn4.18:2.5</span> “Vậy thì, bạch Thế Tôn, xin Thế Tôn hãy đi vào làng Bà-la-môn Pañcasālā để khất thực một lần thứ hai nữa.</div><div class="pali-line">“Tena hi, bhante, bhagavā dutiyampi pañcasālaṁ brāhmaṇagāmaṁ piṇḍāya pavisatu.</div></div><div class="seg seg-para" id="seg-sn4.18:2.6"><div class="vi-line"><span class="seg-id">sn4.18:2.6</span> Tôi sẽ làm sao để Thế Tôn nhận được đồ ăn khất thực.”</div><div class="pali-line">Tathāhaṁ karissāmi yathā bhagavā piṇḍaṁ lacchatī”ti.</div></div><div class="seg seg-verse" id="seg-sn4.18:3.1"><div class="vi-line"><span class="seg-id">sn4.18:3.1</span> “Ma vương đã tạo phi phước,</div><div class="pali-line">“Apuññaṁ pasavi māro,</div></div><div class="seg seg-verse" id="seg-sn4.18:3.2"><div class="vi-line"><span class="seg-id">sn4.18:3.2</span> xúc phạm đến đức Như Lai;</div><div class="pali-line">āsajja naṁ tathāgataṁ;</div></div><div class="seg seg-verse" id="seg-sn4.18:3.3"><div class="vi-line"><span class="seg-id">sn4.18:3.3</span> ngươi tưởng sao, này Ác ma,</div><div class="pali-line">Kiṁ nu maññasi pāpima,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn4.18:3.4"><div class="vi-line"><span class="seg-id">sn4.18:3.4</span> ‘ác nghiệp ta không trổ quả’ chăng?</div><div class="pali-line">na me pāpaṁ vipaccati.</div><div class="diff-note"><strong>Đối chiếu (sn4.18:3.4):</strong> Ghi chú đối chiếu: Khớp [TM] và sửa lỗi hiểu nhầm đại từ ‘me’ ở HTMC (‘hại Ta’); giữ dấu ngoặc đơn cong cân bằng ‘…’ diễn đạt ý nghĩ của Ác ma.</div></div><div class="seg seg-verse" id="seg-sn4.18:4.1"><div class="vi-line"><span class="seg-id">sn4.18:4.1</span> Vui thay, chúng ta sống,</div><div class="pali-line">Susukhaṁ vata jīvāma,</div></div><div class="seg seg-verse" id="seg-sn4.18:4.2"><div class="vi-line"><span class="seg-id">sn4.18:4.2</span> chẳng có chút vướng bận;</div><div class="pali-line">yesaṁ no natthi kiñcanaṁ;</div></div><div class="seg seg-verse" id="seg-sn4.18:4.3"><div class="vi-line"><span class="seg-id">sn4.18:4.3</span> sẽ lấy hỷ làm thức ăn,</div><div class="pali-line">Pītibhakkhā bhavissāma,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn4.18:4.4"><div class="vi-line"><span class="seg-id">sn4.18:4.4</span> như chư Thiên cõi Quang Âm.”</div><div class="pali-line">devā ābhassarā yathā”ti.</div><div class="diff-note"><strong>Đối chiếu (sn4.18:4.4):</strong> Ghi chú đối chiếu: Loại bỏ dòng lặp lỗi số hóa (‘Như chư Thiên Quang Âm’ bị chép đôi) và dòng thêm giải nghĩa ‘Có hào quang sáng chói’ không có trong Pāli MS; chuẩn hóa ‘cõi Quang Âm’ theo Hiến pháp.</div></div><div class="seg seg-para" id="seg-sn4.18:5.1"><div class="vi-line"><span class="seg-id">sn4.18:5.1</span> Rồi Ma vương Ác ma nghĩ rằng: “Thế Tôn biết ta, bậc Thiện Thệ biết ta”, đau khổ, ưu sầu, liền biến mất ngay tại chỗ ấy.</div><div class="pali-line">Atha kho māro pāpimā “jānāti maṁ bhagavā, jānāti maṁ sugato”ti dukkhī dummano tatthevantaradhāyīti.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn4.17_Song_Ngu_Pali_Viet.html">&larr; SN 4.17</a> · <a class="nav-link" href="sn4.19_Song_Ngu_Pali_Viet.html">SN 4.19 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>4.18. Ðoàn Thực</h2><p>- **Mã kinh:** `SN 4.18` (*Piṇḍasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 4 — Mārasaṁyutta<br>- **Phẩm / Chương:** II: Phẩm Thứ Hai<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 4.18 — *Piṇḍasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN04/sn4.18_Pindasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn4.18/vi/minh_chau](https://suttacentral.net/sn4.18/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Một thời Thế Tôn trú ở *Magadha*, tại làng Bà-la-môn tên là *Pañcasālā*.</p><p>`[Vi-n 2]` Lúc bấy giờ, tại làng Bà-la-môn tên là *Pañcasālā*, lễ trao đổi tặng vật giữa nam nữ thanh niên đang được xảy ra.</p><p>`[Vi-n 3]` Rồi Thế Tôn đắp y, vào buổi sáng, cầm y bát đi vào làng Bà-la—môn *Pañcasālā* để khất thực.</p><p>`[Vi-n 4]` Lúc bấy giờ, các Bà-la-môn gia chủ ở *Pañcasālā* bị Ác ma xâm nhập và quyết định: “Chớ để Sa-môn *Gotama* nhận được đồ ăn khất thực”.</p><p>`[Vi-n 5]` Rồi Thế Tôn đi vào làng Bà-la-môn tên *Pañcasālā* để khất thực với bình bát rửa sạch như thế nào, cũng đã trở về cùng với bình bát được rửa sạch như vậy.</p><p>`[Vi-n 6]` Rồi Ác ma đi đến Thế Tôn, sau khi đến nói với Thế Tôn:</p><p>—Này Sa-môn, Ngài có nhận được đồ ăn khất thực không?</p><p>`[Vi-n 7]` —Này Ác ma, có phải Ông làm cho Ta không nhận được đồ ăn khất thực?</p><p>`[Vi-n 8]` —Vâng bạch Thế Tôn, Thế Tôn hãy đi vào làng Bà-la-môn *Pañcasālā* một lần thứ hai nữa. Và tôi sẽ làm để Thế Tôn nhận được đồ ăn khất thực</p><p>&gt; Ác ma làm điều ác,<br>&gt; Ðể tấn công Như Lai,<br>&gt; Này Ác ma, vì sao,<br>&gt; Ông có thể nghĩ rằng,<br>&gt; Ðiều ác Ông hại Ta,<br>&gt; Sẽ không có kết quả.<br>&gt; Chúng ta sống sung sướng,<br>&gt; Những người không có gì,<br>&gt; Như chư Thiên Quang Âm,<br>&gt; Như chư Thiên Quang Âm,<br>&gt; Có hào quang sáng chói,<br>&gt; Lấy hỷ làm đồ ăn .</p><p>`[Vi-n 9]` Rồi Ác ma biết được: ” Thế Tôn đã biết ta … ”, liền biến mất tại chỗ ấy.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

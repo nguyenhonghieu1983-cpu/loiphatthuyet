@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 48.57 — Kinh Phạm Thiên Sahampati (Sahampatibrahmasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 48.57 · Kinh Phạm Thiên Sahampati (Sahampatibrahmasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn48.56_Song_Ngu_Pali_Viet.html">&larr; SN 48.56</a> · <a class="nav-link" href="sn48.58_Song_Ngu_Pali_Viet.html">SN 48.58 &rarr;</a></div>
+    <h1 class="doc-title">SN 48.57 — Kinh Phạm Thiên Sahampati (Sahampatibrahmasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Sahampatibrahmasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Đại Phẩm (Mahāvagga) — Tương Ưng Căn (Indriyasaṁyutta) — Phẩm 6: Phẩm Hang Heo Rừng (Sūkarakhatavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 29 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn48.57:0.1"><div class="vi-line"><span class="seg-id">sn48.57:0.1</span> Tương Ưng Bộ 48.57</div><div class="pali-line">Saṁyutta Nikāya 48.57</div></div><div class="seg seg-para" id="seg-sn48.57:0.2"><div class="vi-line"><span class="seg-id">sn48.57:0.2</span> 6. Phẩm Hang Heo Rừng</div><div class="pali-line">6. Sūkarakhatavagga</div></div><div class="seg seg-h1" id="seg-sn48.57:0.3"><div class="vi-line"><span class="seg-id">sn48.57:0.3</span> Kinh Phạm Thiên Sahampati (Sahampatibrahmasutta)</div><div class="pali-line">Sahampatibrahmasutta</div></div><div class="seg seg-para" id="seg-sn48.57:1.1"><div class="vi-line"><span class="seg-id">sn48.57:1.1</span> Một thời, khi mới giác ngộ, Thế Tôn trú tại Uruvelā, trên bờ sông Nerañjarā, dưới gốc Ajapālanigrodha.</div><div class="pali-line">Ekaṁ samayaṁ bhagavā uruvelāyaṁ viharati najjā nerañjarāya tīre ajapālanigrodhe paṭhamābhisambuddho.</div></div><div class="seg seg-para" id="seg-sn48.57:1.2"><div class="vi-line"><span class="seg-id">sn48.57:1.2</span> Rồi khi Thế Tôn đang sống độc cư thiền tịnh, trong tâm Ngài khởi lên suy tư như sau:</div><div class="pali-line">Atha kho bhagavato rahogatassa paṭisallīnassa evaṁ cetaso parivitakko udapādi:</div></div><div class="seg seg-para" id="seg-sn48.57:1.3"><div class="vi-line"><span class="seg-id">sn48.57:1.3</span> “Năm căn được tu tập, được làm cho sung mãn thì thể nhập vào bất tử, hướng về bất tử, lấy bất tử làm cứu cánh.</div><div class="pali-line">“pañcindriyāni bhāvitāni bahulīkatāni amatogadhāni honti amataparāyaṇāni amatapariyosānāni.</div></div><div class="seg seg-para" id="seg-sn48.57:1.4"><div class="vi-line"><span class="seg-id">sn48.57:1.4</span> Thế nào là năm?</div><div class="pali-line">Katamāni pañca?</div></div><div class="seg seg-para" id="seg-sn48.57:1.5"><div class="vi-line"><span class="seg-id">sn48.57:1.5</span> Tín căn được tu tập, được làm cho sung mãn thì thể nhập vào bất tử, hướng về bất tử, lấy bất tử làm cứu cánh.</div><div class="pali-line">Saddhindriyaṁ bhāvitaṁ bahulīkataṁ amatogadhaṁ hoti amataparāyaṇaṁ amatapariyosānaṁ.</div></div><div class="seg seg-para" id="seg-sn48.57:1.6"><div class="vi-line"><span class="seg-id">sn48.57:1.6</span> Tấn căn …</div><div class="pali-line">Vīriyindriyaṁ …pe…</div></div><div class="seg seg-para" id="seg-sn48.57:1.7"><div class="vi-line"><span class="seg-id">sn48.57:1.7</span> niệm căn …</div><div class="pali-line">satindriyaṁ …pe…</div></div><div class="seg seg-para" id="seg-sn48.57:1.8"><div class="vi-line"><span class="seg-id">sn48.57:1.8</span> định căn …</div><div class="pali-line">samādhindriyaṁ …pe…</div></div><div class="seg seg-para" id="seg-sn48.57:1.9"><div class="vi-line"><span class="seg-id">sn48.57:1.9</span> tuệ căn được tu tập, được làm cho sung mãn thì thể nhập vào bất tử, hướng về bất tử, lấy bất tử làm cứu cánh.</div><div class="pali-line">paññindriyaṁ bhāvitaṁ bahulīkataṁ amatogadhaṁ hoti amataparāyaṇaṁ amatapariyosānaṁ.</div></div><div class="seg seg-para" id="seg-sn48.57:1.10"><div class="vi-line"><span class="seg-id">sn48.57:1.10</span> Năm căn này được tu tập, được làm cho sung mãn thì thể nhập vào bất tử, hướng về bất tử, lấy bất tử làm cứu cánh.”</div><div class="pali-line">Imāni pañcindriyāni bhāvitāni bahulīkatāni amatogadhāni honti amataparāyaṇāni amatapariyosānānī”ti.</div></div><div class="seg seg-para" id="seg-sn48.57:2.1"><div class="vi-line"><span class="seg-id">sn48.57:2.1</span> Rồi Phạm thiên Sahampati, với tâm mình biết được tâm niệm suy tư của Thế Tôn—ví như người lực sĩ duỗi cánh tay đang co lại hay co cánh tay đang duỗi ra; cũng vậy, vị ấy biến mất khỏi cõi Phạm thiên và hiện ra trước mặt Thế Tôn.</div><div class="pali-line">Atha kho brahmā sahampati bhagavato cetasā cetoparivitakkamaññāya—seyyathāpi nāma balavā puriso samiñjitaṁ vā bāhaṁ pasāreyya, pasāritaṁ vā bāhaṁ samiñjeyya; evameva brahmaloke antarahito bhagavato purato pāturahosi.</div></div><div class="seg seg-para" id="seg-sn48.57:2.2"><div class="vi-line"><span class="seg-id">sn48.57:2.2</span> Rồi Phạm thiên Sahampati đắp thượng y một bên vai, chắp tay hướng về phía Thế Tôn và bạch Thế Tôn:</div><div class="pali-line">Atha kho brahmā sahampati ekaṁsaṁ uttarāsaṅgaṁ karitvā yena bhagavā tenañjaliṁ paṇāmetvā bhagavantaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-sn48.57:2.3"><div class="vi-line"><span class="seg-id">sn48.57:2.3</span> “Thật vậy, bạch Thế Tôn! Thật vậy, bạch Thiện Thệ!</div><div class="pali-line">“evametaṁ, bhagavā, evametaṁ sugata.</div></div><div class="seg seg-para" id="seg-sn48.57:2.4"><div class="vi-line"><span class="seg-id">sn48.57:2.4</span> Năm căn được tu tập, được làm cho sung mãn thì thể nhập vào bất tử, hướng về bất tử, lấy bất tử làm cứu cánh.</div><div class="pali-line">Pañcindriyāni bhāvitāni bahulīkatāni amatogadhāni honti amataparāyaṇāni amatapariyosānāni.</div></div><div class="seg seg-para" id="seg-sn48.57:2.5"><div class="vi-line"><span class="seg-id">sn48.57:2.5</span> Thế nào là năm?</div><div class="pali-line">Katamāni pañca?</div></div><div class="seg seg-para" id="seg-sn48.57:2.6"><div class="vi-line"><span class="seg-id">sn48.57:2.6</span> Tín căn được tu tập, được làm cho sung mãn thì thể nhập vào bất tử, hướng về bất tử, lấy bất tử làm cứu cánh … tuệ căn được tu tập, được làm cho sung mãn thì thể nhập vào bất tử, hướng về bất tử, lấy bất tử làm cứu cánh.</div><div class="pali-line">Saddhindriyaṁ bhāvitaṁ bahulīkataṁ amatogadhaṁ hoti amataparāyaṇaṁ amatapariyosānaṁ …pe… paññindriyaṁ bhāvitaṁ bahulīkataṁ amatogadhaṁ hoti amataparāyaṇaṁ amatapariyosānaṁ.</div></div><div class="seg seg-para" id="seg-sn48.57:2.7"><div class="vi-line"><span class="seg-id">sn48.57:2.7</span> Năm căn này được tu tập, được làm cho sung mãn thì thể nhập vào bất tử, hướng về bất tử, lấy bất tử làm cứu cánh.</div><div class="pali-line">Imāni pañcindriyāni bhāvitāni bahulīkatāni amatogadhāni honti amataparāyaṇāni amatapariyosānāni.</div></div><div class="seg seg-para" id="seg-sn48.57:3.1"><div class="vi-line"><span class="seg-id">sn48.57:3.1</span> Thuở xưa, bạch Thế Tôn, con đã sống đời Phạm hạnh dưới thời bậc Chánh Đẳng Giác Kassapa.</div><div class="pali-line">Bhūtapubbāhaṁ, bhante, kassape sammāsambuddhe brahmacariyaṁ acariṁ.</div></div><div class="seg seg-para" id="seg-sn48.57:3.2"><div class="vi-line"><span class="seg-id">sn48.57:3.2</span> Tại đó người ta biết đến con là:</div><div class="pali-line">Tatrapi maṁ evaṁ jānanti:</div></div><div class="seg seg-para" id="seg-sn48.57:3.3"><div class="vi-line"><span class="seg-id">sn48.57:3.3</span> ‘Tỷ-kheo Sahaka, Tỷ-kheo Sahaka’.</div><div class="pali-line">‘sahako bhikkhu, sahako bhikkhū’ti.</div></div><div class="seg seg-para" id="seg-sn48.57:3.4"><div class="vi-line"><span class="seg-id">sn48.57:3.4</span> Và con, bạch Thế Tôn, nhờ tu tập và làm cho sung mãn chính năm căn này, sau khi trừ bỏ dục tham nơi các dục, khi thân hoại mạng chung, con đã tái sinh vào thiện thú, cõi Phạm thiên.</div><div class="pali-line">So khvāhaṁ, bhante, imesaṁyeva pañcannaṁ indriyānaṁ bhāvitattā bahulīkatattā kāmesu kāmacchandaṁ virājetvā kāyassa bhedā paraṁ maraṇā sugatiṁ brahmalokaṁ upapanno.</div><div class="phil-note"><strong>Ngữ văn học (sn48.57:3.4):</strong> Cụm kāmesu kāmacchandaṁ virājetvā dùng bất định phân từ sai khiến virājetvā (vi-√raj + e) với tân ngữ kāmacchandaṁ (“dục tham”), nên sửa từ “ly tham dục vọng nơi các dục” thành “trừ bỏ dục tham nơi các dục” cho chuẩn ngữ pháp tiếng Việt và khớp khóa từ điển dục tham trong canonical_tm.json.</div><div class="diff-note"><strong>Đối chiếu (sn48.57:3.4):</strong> Ghi chú đối chiếu: </div></div><div class="seg seg-para" id="seg-sn48.57:3.5"><div class="vi-line"><span class="seg-id">sn48.57:3.5</span> Tại đó người ta biết đến con là:</div><div class="pali-line">Tatrapi maṁ evaṁ jānanti:</div></div><div class="seg seg-para" id="seg-sn48.57:3.6"><div class="vi-line"><span class="seg-id">sn48.57:3.6</span> ‘Phạm thiên Sahampati, Phạm thiên Sahampati’.</div><div class="pali-line">‘brahmā sahampati, brahmā sahampatī’ti.</div></div><div class="seg seg-para" id="seg-sn48.57:3.7"><div class="vi-line"><span class="seg-id">sn48.57:3.7</span> Thật vậy, bạch Thế Tôn! Thật vậy, bạch Thiện Thệ!</div><div class="pali-line">Evametaṁ, bhagavā, evametaṁ sugata.</div></div><div class="seg seg-para" id="seg-sn48.57:3.8"><div class="vi-line"><span class="seg-id">sn48.57:3.8</span> Con biết điều này, con thấy điều này: năm căn này được tu tập, được làm cho sung mãn thì thể nhập vào bất tử, hướng về bất tử, lấy bất tử làm cứu cánh.”</div><div class="pali-line">Ahametaṁ jānāmi, ahametaṁ passāmi yathā imāni pañcindriyāni bhāvitāni bahulīkatāni amatogadhāni honti amataparāyaṇāni amatapariyosānānī”ti.</div></div><div class="seg seg-para" id="seg-sn48.57:3.9"><div class="vi-line"><span class="seg-id">sn48.57:3.9</span> Kinh thứ bảy.</div><div class="pali-line">Sattamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn48.56_Song_Ngu_Pali_Viet.html">&larr; SN 48.56</a> · <a class="nav-link" href="sn48.58_Song_Ngu_Pali_Viet.html">SN 48.58 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>48.57. Phạm Thiên</h2><p>- **Mã kinh:** `SN 48.57` (*Sahampatibrahmasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 48 — Indriyasaṁyutta<br>- **Phẩm / Chương:** VI: Phẩm Thứ<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 48.57 — *Sahampatibrahmasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN48/sn48.57_Sahampatibrahmasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn48.57/vi/minh_chau](https://suttacentral.net/sn48.57/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Như vầy tôi nghe.</p><p>Một thời Thế Tôn trú ở Uruvela, trên bờ sông Neranjara, dưới cây bàng *Ajapāla*, khi vừa mới giác ngộ.</p><p>`[Vi-n 2]` Rồi Thế Tôn trong khi độc cư Thiền định, tâm tư suy tưởng sau đây được khởi lên: “Năm căn được tu tập, được làm sung mãn, thể nhập vào bất tử, lấy bất tử làm mục đích, lấy bất tử làm cứu cánh. Thế nào là năm? Tín căn được tu tập, được làm cho sung mãn, thể nhập vào bất tử, lấy bất tử làm mục đích, lấy bất tử làm cứu cánh. Tấn căn … Niệm căn … Ðịnh căn … Tuệ căn được tu tập, được làm cho sung mãn, thể nhập vào bất tử, lấy bất tử làm mục đích, lấy bất tử làm cứu cánh. Năm căn này được tu tập, được làm cho sung mãn, thể nhập vào bất tử, lấy bất tử làm mục đích, lấy bất tử làm cứu cánh”.</p><p>`[Vi-n 3]` Rồi Phạm thiên Sahampati với tâm của mình biết được tâm tư suy tưởng của Thế Tôn, ví như người lực sĩ duỗi bàn tay đang co lại, hay co lại bàn tay đang duỗi ra, cũng vậy, Phạm thiên biến mất ở Phạm thiên giới và hiện ra trước mặt Thế Tôn.</p><p>`[Vi-n 4]` Rồi Phạm thiên Sahampati, đắp thượng y vào một bên vai, chắp tay vái chào Thế Tôn và bạch Thế Tôn:</p><p>—Thưa vậy là phải, bạch Thế Tôn. Thưa vậy là phải, bạch Thiện Thệ. Năm căn được tu tập, được làm cho sung mãn, thể nhập vào bất tử, lấy bất tử làm mục đích, lấy bất tử làm cứu cánh. Thế nào là năm? Tín căn được tu tập, được làm cho sung mãn, thể nhập vào bất tử, lấy bất tử làm mục đích, lấy bất tử làm cứu cánh … Tuệ căn được tu tập, được làm cho sung mãn, thể nhập vào bất tử, lấy bất tử làm mục đích, lấy bất tử làm cứu cánh.</p><p>`[Vi-n 5]` Thuở xưa, bạch Thế Tôn, con sống Phạm hạnh trong thời ngài *Kassapa* Chánh đẳng Chánh giác. Tại đấy mọi người biết con là: “Tỷ-kheo Sahaka, Tỷ-kheo Sahaka”. Và con, bạch Thế Tôn, nhờ tu tập, nhờ làm cho sung mãn năm căn này, sau khi từ bỏ dục tham đối với các dục, sau khi thân hoại mạng chung, con được sanh lên thiện thú, Phạm thiên giới. Tại đấy, họ gọi con là: “Phạm thiên Sahampati, Phạm thiên Sahampati”.</p><p>`[Vi-n 6]` Như vậy là phải, bạch Thế Tôn. Như vậy là phải, bạch Thiện Thệ. Con biết như sau, con thấy như sau: “Năm căn này được tu tập, được làm cho sung mãn, thể nhập vào bất tử, lấy bất tử làm mục đích, lấy bất tử làm cứu cánh”.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

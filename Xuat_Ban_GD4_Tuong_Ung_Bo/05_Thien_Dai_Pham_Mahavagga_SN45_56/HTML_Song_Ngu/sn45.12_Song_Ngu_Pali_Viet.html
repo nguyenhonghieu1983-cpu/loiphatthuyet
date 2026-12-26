@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 45.12 — Kinh Trú Thứ Hai (Dutiyavihārasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 45.12 · Kinh Trú Thứ Hai (Dutiyavihārasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn45.11_Song_Ngu_Pali_Viet.html">&larr; SN 45.11</a> · <a class="nav-link" href="sn45.13_Song_Ngu_Pali_Viet.html">SN 45.13 &rarr;</a></div>
+    <h1 class="doc-title">SN 45.12 — Kinh Trú Thứ Hai (Dutiyavihārasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Dutiyavihārasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Đại Phẩm (Mahāvagga) — Tương Ưng Đạo (Maggasaṁyutta) — Phẩm 2: Phẩm Trú (Vihāravagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 27 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn45.12:0.1"><div class="vi-line"><span class="seg-id">sn45.12:0.1</span> Tương Ưng Bộ 45.12</div><div class="pali-line">Saṁyutta Nikāya 45.12</div></div><div class="seg seg-para" id="seg-sn45.12:0.2"><div class="vi-line"><span class="seg-id">sn45.12:0.2</span> 2. Phẩm Trú</div><div class="pali-line">2. Vihāravagga</div></div><div class="seg seg-h1" id="seg-sn45.12:0.3"><div class="vi-line"><span class="seg-id">sn45.12:0.3</span> Kinh Trú Thứ Hai (Dutiyavihārasutta)</div><div class="pali-line">Dutiyavihārasutta</div></div><div class="seg seg-para" id="seg-sn45.12:1.1"><div class="vi-line"><span class="seg-id">sn45.12:1.1</span> Nhân duyên tại Xá-vệ.</div><div class="pali-line">Sāvatthinidānaṁ.</div></div><div class="seg seg-para" id="seg-sn45.12:1.2"><div class="vi-line"><span class="seg-id">sn45.12:1.2</span> “Này các Tỷ-kheo, Ta muốn sống độc cư thiền tịnh trong ba tháng.</div><div class="pali-line">“Icchāmahaṁ, bhikkhave, temāsaṁ paṭisallīyituṁ.</div><div class="diff-note"><strong>Đối chiếu (sn45.12:1.2):</strong> Ghi chú đối chiếu: Phục hồi trọn vẹn các đoạn sn45.12:1.2–1.4 vốn bị HTMC lược gọn bằng dấu ba chấm.</div></div><div class="seg seg-para" id="seg-sn45.12:1.3"><div class="vi-line"><span class="seg-id">sn45.12:1.3</span> Không ai được đến gần Ta, ngoại trừ một người mang đồ ăn khất thực đến.”</div><div class="pali-line">Namhi kenaci upasaṅkamitabbo, aññatra ekena piṇḍapātanīhārakenā”ti.</div></div><div class="seg seg-para" id="seg-sn45.12:1.4"><div class="vi-line"><span class="seg-id">sn45.12:1.4</span> “Thưa vâng, bạch Thế Tôn”, các Tỷ-kheo ấy vâng đáp Thế Tôn, rồi không một ai đến gần Thế Tôn, ngoại trừ một người mang đồ ăn khất thực đến.</div><div class="pali-line">“Evaṁ, bhante”ti kho te bhikkhū bhagavato paṭissutvā nāssudha koci bhagavantaṁ upasaṅkamati, aññatra ekena piṇḍapātanīhārakena.</div></div><div class="seg seg-para" id="seg-sn45.12:2.1"><div class="vi-line"><span class="seg-id">sn45.12:2.1</span> Rồi khi ba tháng ấy trôi qua, Thế Tôn từ chỗ độc cư thiền tịnh đứng dậy và gọi các Tỷ-kheo:</div><div class="pali-line">Atha kho bhagavā tassa temāsassa accayena paṭisallānā vuṭṭhito bhikkhū āmantesi:</div></div><div class="seg seg-para" id="seg-sn45.12:2.2"><div class="vi-line"><span class="seg-id">sn45.12:2.2</span> “Này các Tỷ-kheo, Ta đã trú một phần trong sự an trú mà Ta từng trú khi mới giác ngộ hoàn toàn.</div><div class="pali-line">“yena svāhaṁ, bhikkhave, vihārena paṭhamābhisambuddho viharāmi, tassa padesena vihāsiṁ.</div></div><div class="seg seg-para" id="seg-sn45.12:2.3"><div class="vi-line"><span class="seg-id">sn45.12:2.3</span> Ta rõ biết như vậy:</div><div class="pali-line">So evaṁ pajānāmi:</div></div><div class="seg seg-para" id="seg-sn45.12:2.4"><div class="vi-line"><span class="seg-id">sn45.12:2.4</span> ‘Do duyên tà kiến cũng có cảm thọ;</div><div class="pali-line">‘micchādiṭṭhipaccayāpi vedayitaṁ;</div></div><div class="seg seg-para" id="seg-sn45.12:2.5"><div class="vi-line"><span class="seg-id">sn45.12:2.5</span> do duyên sự tịnh chỉ tà kiến cũng có cảm thọ;</div><div class="pali-line">micchādiṭṭhivūpasamapaccayāpi vedayitaṁ;</div></div><div class="seg seg-para" id="seg-sn45.12:2.6"><div class="vi-line"><span class="seg-id">sn45.12:2.6</span> do duyên chánh kiến cũng có cảm thọ;</div><div class="pali-line">sammādiṭṭhipaccayāpi vedayitaṁ;</div></div><div class="seg seg-para" id="seg-sn45.12:2.7"><div class="vi-line"><span class="seg-id">sn45.12:2.7</span> do duyên sự tịnh chỉ chánh kiến cũng có cảm thọ …</div><div class="pali-line">sammādiṭṭhivūpasamapaccayāpi vedayitaṁ …pe…</div></div><div class="seg seg-para" id="seg-sn45.12:2.8"><div class="vi-line"><span class="seg-id">sn45.12:2.8</span> do duyên tà định cũng có cảm thọ;</div><div class="pali-line">micchāsamādhipaccayāpi vedayitaṁ;</div></div><div class="seg seg-para" id="seg-sn45.12:2.9"><div class="vi-line"><span class="seg-id">sn45.12:2.9</span> do duyên sự tịnh chỉ tà định cũng có cảm thọ, do duyên chánh định cũng có cảm thọ;</div><div class="pali-line">micchāsamādhivūpasamapaccayāpi vedayitaṁ, sammāsamādhipaccayāpi vedayitaṁ;</div></div><div class="seg seg-para" id="seg-sn45.12:2.10"><div class="vi-line"><span class="seg-id">sn45.12:2.10</span> do duyên sự tịnh chỉ chánh định cũng có cảm thọ;</div><div class="pali-line">sammāsamādhivūpasamapaccayāpi vedayitaṁ;</div></div><div class="seg seg-para" id="seg-sn45.12:2.11"><div class="vi-line"><span class="seg-id">sn45.12:2.11</span> do duyên ước muốn cũng có cảm thọ;</div><div class="pali-line">chandapaccayāpi vedayitaṁ;</div></div><div class="seg seg-para" id="seg-sn45.12:2.12"><div class="vi-line"><span class="seg-id">sn45.12:2.12</span> do duyên sự tịnh chỉ ước muốn cũng có cảm thọ;</div><div class="pali-line">chandavūpasamapaccayāpi vedayitaṁ;</div></div><div class="seg seg-para" id="seg-sn45.12:2.13"><div class="vi-line"><span class="seg-id">sn45.12:2.13</span> do duyên tầm cũng có cảm thọ;</div><div class="pali-line">vitakkapaccayāpi vedayitaṁ;</div></div><div class="seg seg-para" id="seg-sn45.12:2.14"><div class="vi-line"><span class="seg-id">sn45.12:2.14</span> do duyên sự tịnh chỉ tầm cũng có cảm thọ;</div><div class="pali-line">vitakkavūpasamapaccayāpi vedayitaṁ;</div></div><div class="seg seg-para" id="seg-sn45.12:2.15"><div class="vi-line"><span class="seg-id">sn45.12:2.15</span> do duyên tưởng cũng có cảm thọ;</div><div class="pali-line">saññāpaccayāpi vedayitaṁ;</div></div><div class="seg seg-para" id="seg-sn45.12:2.16"><div class="vi-line"><span class="seg-id">sn45.12:2.16</span> do duyên sự tịnh chỉ tưởng cũng có cảm thọ;</div><div class="pali-line">saññāvūpasamapaccayāpi vedayitaṁ;</div></div><div class="seg seg-para" id="seg-sn45.12:2.17"><div class="vi-line"><span class="seg-id">sn45.12:2.17</span> khi ước muốn không tịnh chỉ, tầm không tịnh chỉ, tưởng không tịnh chỉ, do duyên ấy cũng có cảm thọ;</div><div class="pali-line">chando ca avūpasanto hoti, vitakko ca avūpasanto hoti, saññā ca avūpasantā hoti, tappaccayāpi vedayitaṁ;</div></div><div class="seg seg-para" id="seg-sn45.12:2.18"><div class="vi-line"><span class="seg-id">sn45.12:2.18</span> khi ước muốn tịnh chỉ, tầm tịnh chỉ, tưởng tịnh chỉ, do duyên ấy cũng có cảm thọ;</div><div class="pali-line">chando ca vūpasanto hoti, vitakko ca vūpasanto hoti, saññā ca vūpasantā hoti, tappaccayāpi vedayitaṁ;</div></div><div class="seg seg-para" id="seg-sn45.12:2.19"><div class="vi-line"><span class="seg-id">sn45.12:2.19</span> để chứng đạt điều chưa chứng đạt thì có sự nỗ lực, và khi trạng thái ấy đã được chứng đạt thì do duyên ấy cũng có cảm thọ.’”</div><div class="pali-line">appattassa pattiyā atthi āyāmaṁ, tasmimpi ṭhāne anuppatte tappaccayāpi vedayitan’”ti.</div></div><div class="seg seg-para" id="seg-sn45.12:2.20"><div class="vi-line"><span class="seg-id">sn45.12:2.20</span> Thứ hai.</div><div class="pali-line">Dutiyaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn45.11_Song_Ngu_Pali_Viet.html">&larr; SN 45.11</a> · <a class="nav-link" href="sn45.13_Song_Ngu_Pali_Viet.html">SN 45.13 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>45.12. Trú (2)</h2><p>- **Mã kinh:** `SN 45.12` (*Dutiyavihārasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 45 — Maggasaṁyutta<br>- **Phẩm / Chương:** II: Phẩm Trú<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 45.12 — *Dutiyavihārasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN45/sn45.12_Dutiyaviharasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn45.12/vi/minh_chau](https://suttacentral.net/sn45.12/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1-2.]` Ở *Sāvatthi* …</p><p>—Này các Tỷ-kheo, Ta muốn sống Thiền tịnh trong ba tháng …</p><p>`[Vi-n 3]` Sau ba tháng, Thế Tôn từ Thiền tịnh đứng dậy, gọi các Tỷ-kheo:</p><p>—Với sự an trú, Ta đã trú khi Ta mới chứng Chánh đẳng Chánh giác. Nhưng Ta chỉ trú một phần thôi.</p><p>`[Vi-n 4]` Như vậy, Ta rõ biết (pajànàmi) những gì được cảm thọ do duyên tà kiến, những gì được cảm thọ do duyên tà kiến được tịnh chỉ, những gì được cảm thọ do duyên chánh kiến, những gì được cảm thọ do duyên chánh kiến được tịnh chỉ, những gì được cảm thọ do duyên tà định, những gì được cảm thọ do duyên tà định được tịnh chỉ, những gì được cảm thọ do duyên chánh định, những gì được cảm thọ do duyên chánh định được tịnh chỉ, những gì được cảm thọ do duyên ước muốn (chanda), những gì được cảm thọ do duyên ước muốn được tịnh chỉ, những gì được cảm thọ do duyên tầm, những gì được cảm thọ do duyên tầm được tịnh chỉ, những gì được cảm thọ do duyên tưởng, những gì được cảm thọ do duyên tưởng được tịnh chỉ.</p><p>`[Vi-n 5]` Khi ước muốn không tịnh chỉ, tầm không tịnh chỉ, tưởng không tịnh chỉ; do duyên như vậy, có được những cảm thọ. Và khi ước muốn được tịnh chỉ, nhưng tầm chưa được tịnh chỉ, tưởng chưa được tịnh chỉ; do duyên như vậy, có được những cảm thọ. Và khi ước muốn được tịnh chỉ, tầm được tịnh chỉ, nhưng tưởng chưa được tịnh chỉ; do duyên như vậy, có được những cảm thọ. Và khi ước muốn được tịnh chỉ, tầm được tịnh chỉ, tưởng được tịnh chỉ; do duyên như vậy, có được những cảm thọ.</p><p>`[Vi-n 6]` Ðối với người chưa chứng đạt, cần phải tinh tấn để chứng đạt. Trong trường hợp đã được chứng đạt; do duyên như vậy, có được những cảm thọ.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

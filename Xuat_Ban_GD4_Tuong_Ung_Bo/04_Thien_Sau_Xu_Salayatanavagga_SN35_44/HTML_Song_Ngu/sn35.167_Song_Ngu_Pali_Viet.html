@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 35.167 — Kinh Đoạn Tận Ngã Kiến (Attānudiṭṭhipahānasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 35.167 · Kinh Đoạn Tận Ngã Kiến (Attānudiṭṭhipahānasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn35.166_Song_Ngu_Pali_Viet.html">&larr; SN 35.166</a> · <a class="nav-link" href="sn35.168_Song_Ngu_Pali_Viet.html">SN 35.168 &rarr;</a></div>
+    <h1 class="doc-title">SN 35.167 — Kinh Đoạn Tận Ngã Kiến (Attānudiṭṭhipahānasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Attānudiṭṭhipahānasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Sáu Xứ (Saḷāyatanavagga) — Tương Ưng Sáu Xứ (Saḷāyatanasaṁyutta) — Phẩm 16: Phẩm Diệt Tận Dục Hỷ (Nandikkhayavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 24 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn35.167:0.1"><div class="vi-line"><span class="seg-id">sn35.167:0.1</span> Tương Ưng Bộ 35.167</div><div class="pali-line">Saṁyutta Nikāya 35.167</div></div><div class="seg seg-para" id="seg-sn35.167:0.2"><div class="vi-line"><span class="seg-id">sn35.167:0.2</span> 16. Phẩm Diệt Tận Dục Hỷ</div><div class="pali-line">16. Nandikkhayavagga</div></div><div class="seg seg-h1" id="seg-sn35.167:0.3"><div class="vi-line"><span class="seg-id">sn35.167:0.3</span> Kinh Đoạn Tận Ngã Kiến (Attānudiṭṭhipahānasutta)</div><div class="pali-line">Attānudiṭṭhipahānasutta</div></div><div class="seg seg-para" id="seg-sn35.167:1.1"><div class="vi-line"><span class="seg-id">sn35.167:1.1</span> Rồi một vị Tỷ-kheo …</div><div class="pali-line">Atha kho aññataro bhikkhu …pe…</div></div><div class="seg seg-para" id="seg-sn35.167:1.2"><div class="vi-line"><span class="seg-id">sn35.167:1.2</span> bạch rằng:</div><div class="pali-line">etadavoca:</div></div><div class="seg seg-para" id="seg-sn35.167:1.3"><div class="vi-line"><span class="seg-id">sn35.167:1.3</span> “Bạch Thế Tôn, biết như thế nào, thấy như thế nào thì ngã kiến được đoạn tận?”</div><div class="pali-line">“kathaṁ nu kho, bhante, jānato kathaṁ passato attānudiṭṭhi pahīyatī”ti?</div></div><div class="seg seg-para" id="seg-sn35.167:1.4"><div class="vi-line"><span class="seg-id">sn35.167:1.4</span> “Này Tỷ-kheo, do biết và thấy mắt là vô ngã thì ngã kiến được đoạn tận.</div><div class="pali-line">“Cakkhuṁ kho, bhikkhu, anattato jānato passato attānudiṭṭhi pahīyati.</div><div class="diff-note"><strong>Đối chiếu (sn35.167:1.4):</strong> Đối chiếu HT. Thích Minh Châu: (Như kinh trên, chỉ thế vào “ngã kiến”). — Đính chính sai sót giáo lý nghiêm trọng của bản cũ: SN 35.167 quán chiếu theo &#x27;anattato&#x27; (là vô ngã), KHÔNG phải &#x27;aniccato&#x27; (là vô thường) như kinh SN 35.165; đồng thời khôi phục toàn văn các đoạn nhãn, lưỡi (1.9) và ý/các pháp (1.10–1.14).</div></div><div class="seg seg-para" id="seg-sn35.167:1.5"><div class="vi-line"><span class="seg-id">sn35.167:1.5</span> Do biết và thấy các sắc là vô ngã thì ngã kiến được đoạn tận.</div><div class="pali-line">Rūpe anattato jānato passato attānudiṭṭhi pahīyati.</div></div><div class="seg seg-para" id="seg-sn35.167:1.6"><div class="vi-line"><span class="seg-id">sn35.167:1.6</span> Do biết và thấy nhãn thức là vô ngã thì ngã kiến được đoạn tận.</div><div class="pali-line">Cakkhuviññāṇaṁ anattato jānato passato attānudiṭṭhi pahīyati.</div></div><div class="seg seg-para" id="seg-sn35.167:1.7"><div class="vi-line"><span class="seg-id">sn35.167:1.7</span> Do biết và thấy nhãn xúc là vô ngã thì ngã kiến được đoạn tận.</div><div class="pali-line">Cakkhusamphassaṁ anattato jānato passato attānudiṭṭhi pahīyati.</div></div><div class="seg seg-para" id="seg-sn35.167:1.8"><div class="vi-line"><span class="seg-id">sn35.167:1.8</span> Cảm thọ nào sinh khởi do duyên nhãn xúc, dù lạc, khổ hay bất khổ bất lạc, do biết và thấy cảm thọ ấy cũng là vô ngã thì ngã kiến được đoạn tận …</div><div class="pali-line">Yampidaṁ cakkhusamphassapaccayā uppajjati vedayitaṁ sukhaṁ vā dukkhaṁ vā adukkhamasukhaṁ vā tampi anattato jānato passato attānudiṭṭhi pahīyati …pe…</div></div><div class="seg seg-para" id="seg-sn35.167:1.9"><div class="vi-line"><span class="seg-id">sn35.167:1.9</span> Do biết và thấy lưỡi là vô ngã thì ngã kiến được đoạn tận …</div><div class="pali-line">jivhaṁ anattato jānato passato attānudiṭṭhi pahīyati …pe…</div><div class="diff-note"><strong>Đối chiếu (sn35.167:1.9):</strong> Đối chiếu HT. Thích Minh Châu: (bị lược thành chú thích) — F05 ACCEPTED: viết hoa &#x27;Do&#x27; đầu câu mới sau &#x27;…pe…&#x27; đồng nhất với sn35.167:1.10.</div></div><div class="seg seg-para" id="seg-sn35.167:1.10"><div class="vi-line"><span class="seg-id">sn35.167:1.10</span> Do biết và thấy ý là vô ngã thì ngã kiến được đoạn tận.</div><div class="pali-line">manaṁ anattato jānato passato attānudiṭṭhi pahīyati.</div></div><div class="seg seg-para" id="seg-sn35.167:1.11"><div class="vi-line"><span class="seg-id">sn35.167:1.11</span> Các pháp …</div><div class="pali-line">Dhamme …</div></div><div class="seg seg-para" id="seg-sn35.167:1.12"><div class="vi-line"><span class="seg-id">sn35.167:1.12</span> ý thức …</div><div class="pali-line">manoviññāṇaṁ …</div></div><div class="seg seg-para" id="seg-sn35.167:1.13"><div class="vi-line"><span class="seg-id">sn35.167:1.13</span> ý xúc …</div><div class="pali-line">manosamphassaṁ …</div></div><div class="seg seg-para" id="seg-sn35.167:1.14"><div class="vi-line"><span class="seg-id">sn35.167:1.14</span> cảm thọ nào sinh khởi do duyên ý xúc, dù lạc, khổ hay bất khổ bất lạc, do biết và thấy cảm thọ ấy cũng là vô ngã thì ngã kiến được đoạn tận.”</div><div class="pali-line">yampidaṁ manosamphassapaccayā uppajjati vedayitaṁ sukhaṁ vā dukkhaṁ vā adukkhamasukhaṁ vā tampi anattato jānato passato attānudiṭṭhi pahīyatī”ti.</div></div><div class="seg seg-para" id="seg-sn35.167:1.15"><div class="vi-line"><span class="seg-id">sn35.167:1.15</span> Bài thứ mười hai.</div><div class="pali-line">Dvādasamaṁ.</div></div><div class="seg seg-para" id="seg-sn35.167:1.16"><div class="vi-line"><span class="seg-id">sn35.167:1.16</span> Phẩm thứ nhất là Phẩm Diệt Tận Dục Hỷ.</div><div class="pali-line">Nandikkhayavaggo paṭhamo.</div><div class="diff-note"><strong>Đối chiếu (sn35.167:1.16):</strong> Đối chiếu HT. Thích Minh Châu: (bị lược bỏ) — Khôi phục dòng kết phẩm và toàn bộ kệ tóm tắt uddāna (sn35.167:2.0–2.4) bị lược bỏ hoàn toàn trong bản cũ và EN Sujato; kế thừa TM sn35.167:2.0 (&#x27;Kệ tóm tắt phẩm này:&#x27;).</div></div><div class="seg seg-para" id="seg-sn35.167:2.0"><div class="vi-line"><span class="seg-id">sn35.167:2.0</span> Kệ tóm tắt phẩm này:</div><div class="pali-line">Tassuddānaṁ</div></div><div class="seg seg-verse" id="seg-sn35.167:2.1"><div class="vi-line"><span class="seg-id">sn35.167:2.1</span> Bốn bài về diệt tận dục hỷ,</div><div class="pali-line">Nandikkhayena cattāro,</div></div><div class="seg seg-verse" id="seg-sn35.167:2.2"><div class="vi-line"><span class="seg-id">sn35.167:2.2</span> hai bài tại rừng xoài Jīvaka;</div><div class="pali-line">jīvakambavane duve;</div></div><div class="seg seg-verse" id="seg-sn35.167:2.3"><div class="vi-line"><span class="seg-id">sn35.167:2.3</span> ba bài đã thuyết cho Koṭṭhika,</div><div class="pali-line">Koṭṭhikena tayo vuttā,</div><div class="diff-note"><strong>Đối chiếu (sn35.167:2.3):</strong> Đối chiếu HT. Thích Minh Châu: (bị lược bỏ) — F01 ACCEPTED: sửa &#x27;đã thuyết về Koṭṭhika&#x27; sang &#x27;đã thuyết cho Koṭṭhika&#x27; theo đúng nghĩa cách công cụ &#x27;Koṭṭhikena&#x27; + &#x27;vuttā&#x27; (√vac) trong kệ uddāna.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn35.167:2.4"><div class="vi-line"><span class="seg-id">sn35.167:2.4</span> tà kiến, thân kiến và ngã kiến.</div><div class="pali-line">micchā sakkāya attanoti.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn35.166_Song_Ngu_Pali_Viet.html">&larr; SN 35.166</a> · <a class="nav-link" href="sn35.168_Song_Ngu_Pali_Viet.html">SN 35.168 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>35.167. Ngã Kiến</h2><p>- **Mã kinh:** `SN 35.167` (*Attānudiṭṭhipahānasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 35 — Saḷāyatanasaṁyutta<br>- **Phẩm / Chương:** I: Phẩm Duyệt Hỷ Tiêu Tận<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 35.167 — *Attānudiṭṭhipahānasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN35/sn35.167_Attanuditthipahanasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn35.167/vi/minh_chau](https://suttacentral.net/sn35.167/vi/minh_chau)</p><p>---</p><p>(Như kinh trên, chỉ thế vào “ngã kiến”).</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 3.17 — Kinh Không Phóng Dật (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 3.17 · Kinh Không Phóng Dật</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn3.16_Song_Ngu_Pali_Viet.html">&larr; SN 3.16</a> · <a class="nav-link" href="sn3.18_Song_Ngu_Pali_Viet.html">SN 3.18 &rarr;</a></div>
+    <h1 class="doc-title">SN 3.17 — Kinh Không Phóng Dật</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Appamādasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Có Kệ (Sagāthavagga) — Tương Ưng Kosala (Kosalasaṁyutta) — Phẩm 2: Phẩm Thứ Hai (Dutiyavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 30 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn3.17:0.1"><div class="vi-line"><span class="seg-id">sn3.17:0.1</span> Tương Ưng Bộ Kinh 3.17</div><div class="pali-line">Saṁyutta Nikāya 3.17</div></div><div class="seg seg-para" id="seg-sn3.17:0.2"><div class="vi-line"><span class="seg-id">sn3.17:0.2</span> 2. Phẩm Thứ Hai (Dutiyavagga)</div><div class="pali-line">2. Dutiyavagga</div></div><div class="seg seg-h1" id="seg-sn3.17:0.3"><div class="vi-line"><span class="seg-id">sn3.17:0.3</span> Kinh Không Phóng Dật (Appamādasutta)</div><div class="pali-line">Appamādasutta</div></div><div class="seg seg-para" id="seg-sn3.17:1.1"><div class="vi-line"><span class="seg-id">sn3.17:1.1</span> Nhân duyên tại Xá-vệ.</div><div class="pali-line">Sāvatthinidānaṁ.</div></div><div class="seg seg-para" id="seg-sn3.17:1.2"><div class="vi-line"><span class="seg-id">sn3.17:1.2</span> Ngồi xuống một bên.</div><div class="pali-line">Ekamantaṁ nisīdi.</div><div class="diff-note"><strong>Đối chiếu (sn3.17:1.2):</strong> Ghi chú đối chiếu: Giữ sát nguyên văn Bilara MS (không chèn thêm dấu lược vì MS không ghi …pe…); đây là câu nối tiếp mạch vua Pasenadi đến đảnh lễ từ sn3.16:1.2. Đồng bộ ‘ngồi xuống một bên’ cho sn3.16:1.2 (chỉnh nhẹ từ [TM] ‘ngồi sang một bên’).</div></div><div class="seg seg-para" id="seg-sn3.17:1.3"><div class="vi-line"><span class="seg-id">sn3.17:1.3</span> Ngồi xuống một bên, vua Pasenadi xứ Kiều-tát-la bạch Thế Tôn:</div><div class="pali-line">Ekamantaṁ nisinno kho rājā pasenadi kosalo bhagavantaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-sn3.17:1.4"><div class="vi-line"><span class="seg-id">sn3.17:1.4</span> “Bạch Thế Tôn, có chăng một pháp nào thành tựu và giữ vững cả hai lợi ích—</div><div class="pali-line">“atthi nu kho, bhante, eko dhammo yo ubho atthe samadhiggayha tiṭṭhati—</div></div><div class="seg seg-para" id="seg-sn3.17:1.5"><div class="vi-line"><span class="seg-id">sn3.17:1.5</span> lợi ích ngay trong hiện tại và lợi ích cho đời sau?”</div><div class="pali-line">diṭṭhadhammikañceva atthaṁ samparāyikañcā”ti?</div></div><div class="seg seg-para" id="seg-sn3.17:2.1"><div class="vi-line"><span class="seg-id">sn3.17:2.1</span> “Có, thưa Đại vương, có một pháp thành tựu và giữ vững cả hai lợi ích—</div><div class="pali-line">“Atthi kho, mahārāja, eko dhammo yo ubho atthe samadhiggayha tiṭṭhati—</div></div><div class="seg seg-para" id="seg-sn3.17:2.2"><div class="vi-line"><span class="seg-id">sn3.17:2.2</span> lợi ích ngay trong hiện tại và lợi ích cho đời sau.”</div><div class="pali-line">diṭṭhadhammikañceva atthaṁ samparāyikañcā”ti.</div></div><div class="seg seg-para" id="seg-sn3.17:3.1"><div class="vi-line"><span class="seg-id">sn3.17:3.1</span> “Bạch Thế Tôn, vậy đâu là một pháp thành tựu và giữ vững cả hai lợi ích—</div><div class="pali-line">“Katamo pana, bhante, eko dhammo, yo ubho atthe samadhiggayha tiṭṭhati—</div></div><div class="seg seg-para" id="seg-sn3.17:3.2"><div class="vi-line"><span class="seg-id">sn3.17:3.2</span> lợi ích ngay trong hiện tại và lợi ích cho đời sau?”</div><div class="pali-line">diṭṭhadhammikañceva atthaṁ samparāyikañcā”ti?</div></div><div class="seg seg-para" id="seg-sn3.17:4.1"><div class="vi-line"><span class="seg-id">sn3.17:4.1</span> “Không phóng dật, thưa Đại vương, là một pháp thành tựu và giữ vững cả hai lợi ích—</div><div class="pali-line">“Appamādo kho, mahārāja, eko dhammo, yo ubho atthe samadhiggayha tiṭṭhati—</div></div><div class="seg seg-para" id="seg-sn3.17:4.2"><div class="vi-line"><span class="seg-id">sn3.17:4.2</span> lợi ích ngay trong hiện tại và lợi ích cho đời sau.</div><div class="pali-line">diṭṭhadhammikañceva atthaṁ samparāyikañcāti.</div></div><div class="seg seg-para" id="seg-sn3.17:4.3"><div class="vi-line"><span class="seg-id">sn3.17:4.3</span> Ví như, thưa Đại vương, phàm có những dấu chân nào của các loài sinh vật sống trên đất liền, tất cả những dấu chân ấy đều lọt gọn vào trong dấu chân voi, dấu chân voi được xưng tụng là tối thắng trong các dấu chân ấy—tức là về mặt to lớn;</div><div class="pali-line">Seyyathāpi, mahārāja, yāni kānici jaṅgalānaṁ pāṇānaṁ padajātāni, sabbāni tāni hatthipade samodhānaṁ gacchanti, hatthipadaṁ tesaṁ aggamakkhāyati—yadidaṁ mahantattena;</div></div><div class="seg seg-para" id="seg-sn3.17:4.4"><div class="vi-line"><span class="seg-id">sn3.17:4.4</span> cũng vậy, thưa Đại vương, không phóng dật là một pháp thành tựu và giữ vững cả hai lợi ích—</div><div class="pali-line">evameva kho, mahārāja, appamādo eko dhammo, yo ubho atthe samadhiggayha tiṭṭhati—</div></div><div class="seg seg-para" id="seg-sn3.17:4.5"><div class="vi-line"><span class="seg-id">sn3.17:4.5</span> lợi ích ngay trong hiện tại và lợi ích cho đời sau.”</div><div class="pali-line">diṭṭhadhammikañceva atthaṁ samparāyikañcā”ti.</div></div><div class="seg seg-para" id="seg-sn3.17:4.6"><div class="vi-line"><span class="seg-id">sn3.17:4.6</span> Thế Tôn đã thuyết như vậy. Sau khi nói như vậy, bậc Thiện Thệ, bậc Đạo Sư lại nói thêm rằng:</div><div class="pali-line">Idamavoca …pe…</div></div><div class="seg seg-verse" id="seg-sn3.17:5.1"><div class="vi-line"><span class="seg-id">sn3.17:5.1</span> “Tuổi thọ, không bệnh tật, sắc đẹp,</div><div class="pali-line">“Āyuṁ arogiyaṁ vaṇṇaṁ,</div></div><div class="seg seg-verse" id="seg-sn3.17:5.2"><div class="vi-line"><span class="seg-id">sn3.17:5.2</span> cõi trời, dòng dõi cao quý;</div><div class="pali-line">saggaṁ uccākulīnataṁ;</div></div><div class="seg seg-verse" id="seg-sn3.17:5.3"><div class="vi-line"><span class="seg-id">sn3.17:5.3</span> với người mong cầu những niềm vui</div><div class="pali-line">Ratiyo patthayantena,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn3.17:5.4"><div class="vi-line"><span class="seg-id">sn3.17:5.4</span> cao thượng, hết niềm này đến niềm khác,</div><div class="pali-line">uḷārā aparāparā.</div></div><div class="seg seg-verse" id="seg-sn3.17:6.1"><div class="vi-line"><span class="seg-id">sn3.17:6.1</span> các bậc trí khen không phóng dật</div><div class="pali-line">Appamādaṁ pasaṁsanti,</div></div><div class="seg seg-verse" id="seg-sn3.17:6.2"><div class="vi-line"><span class="seg-id">sn3.17:6.2</span> trong các việc làm phước;</div><div class="pali-line">puññakiriyāsu paṇḍitā;</div></div><div class="seg seg-verse" id="seg-sn3.17:6.3"><div class="vi-line"><span class="seg-id">sn3.17:6.3</span> không phóng dật, cả hai lợi ích,</div><div class="pali-line">Appamatto ubho atthe,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn3.17:6.4"><div class="vi-line"><span class="seg-id">sn3.17:6.4</span> bậc hiền trí đều đạt được:</div><div class="pali-line">adhiggaṇhāti paṇḍito.</div></div><div class="seg seg-verse" id="seg-sn3.17:7.1"><div class="vi-line"><span class="seg-id">sn3.17:7.1</span> Lợi ích ngay trong đời này,</div><div class="pali-line">Diṭṭhe dhamme ca yo attho,</div></div><div class="seg seg-verse" id="seg-sn3.17:7.2"><div class="vi-line"><span class="seg-id">sn3.17:7.2</span> và lợi ích ở đời sau;</div><div class="pali-line">yo cattho samparāyiko;</div></div><div class="seg seg-verse" id="seg-sn3.17:7.3"><div class="vi-line"><span class="seg-id">sn3.17:7.3</span> bậc trí nhờ thấu lợi ích,</div><div class="pali-line">Atthābhisamayā dhīro,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn3.17:7.4"><div class="vi-line"><span class="seg-id">sn3.17:7.4</span> nên được gọi là bậc hiền trí.”</div><div class="pali-line">paṇḍitoti pavuccatī”ti.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn3.16_Song_Ngu_Pali_Viet.html">&larr; SN 3.16</a> · <a class="nav-link" href="sn3.18_Song_Ngu_Pali_Viet.html">SN 3.18 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>3.17. Không Phóng Dật</h2><p>- **Mã kinh:** `SN 3.17` (*Appamādasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 3 — Kosalasaṁyutta<br>- **Phẩm / Chương:** II: Phẩm Thứ Hai<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 3.17 — *Appamādasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN03/sn3.17_Appamadasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn3.17/vi/minh_chau](https://suttacentral.net/sn3.17/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Ở tại *Sāvatthi*.</p><p>`[Vi-n 2]` … Ngồi xuống một bên. Ngồi xuống một bên, vua *Pasenadi* nước *Kosala* bạch Thế Tôn:</p><p>—Bạch Thế Tôn, có một pháp nào có thể đưa đến chứng đắc và tồn tại cả hai hạnh phúc: hạnh phúc đời này và hạnh phúc đời sau?</p><p>`[Vi-n 3]` —Thưa Ðại vương, có một pháp có thể đưa đến chứng đắc và tồn tại cả hai hạnh phúc: hạnh phúc đời này và hạnh phúc đời sau.</p><p>`[Vi-n 4]` —Bạch Thế Tôn, pháp ấy là gì, có thể đưa đến chứng đắc và tồn tại cả hai hạnh phúc: hạnh phúc đời này và hạnh phúc đời sau?</p><p>`[Vi-n 5]` —Bất phóng dật, thưa Ðại vương, là một pháp có thể đưa đến chứng đắc và tồn tại cả hai hạnh phúc: hạnh phúc đời này và hạnh phúc đời sau. Thưa Ðại vương, cũng như con voi, trong tất cả loài hữu tình có chân, tóm thâu tất cả đặc tướng của chân trong bàn chân của nó; và bàn chân của voi được xem là đệ nhất về phương diện to lớn trong tất cả loại chân. Cũng vậy, thưa Ðại vương, bất phóng dật là một pháp có thể đưa đến chứng đắc và tồn tại cả hai hạnh phúc: hạnh phúc đời này và hạnh phúc đời sau.</p><p>`[Vi-n 6]`</p><p>&gt; Ai ước nguyện tuổi thọ,<br>&gt; Không bệnh, có diệu sắc,<br>&gt; Ðược sanh lên Thiên giới,<br>&gt; Sanh các nhà quý tộc,<br>&gt; Phải liên tục tăng thượng,<br>&gt; Tinh tấn, không dừng nghĩ.<br>&gt; Người hiền triết tán thán,<br>&gt; Hạnh lành không phóng dật,<br>&gt; Ðối với những người lành,<br>&gt; Làm các hạnh công đức,<br>&gt; Người hiền không phóng dật,<br>&gt; Ðược cả hai lợi ích,<br>&gt; Lợi ích trong đời này,<br>&gt; Lợi ích cả đời sau.<br>&gt; Kẻ anh hùng được gọi,<br>&gt; Là bậc chơn hiền trí,<br>&gt; Nếu biết nắm chụp lấy,<br>&gt; Hạnh phúc cho chính mình.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

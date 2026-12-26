@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 36.12 — Kinh Hư Không Thứ Nhất (Paṭhamaākāsasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 36.12 · Kinh Hư Không Thứ Nhất (Paṭhamaākāsasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn36.11_Song_Ngu_Pali_Viet.html">&larr; SN 36.11</a> · <a class="nav-link" href="sn36.13_Song_Ngu_Pali_Viet.html">SN 36.13 &rarr;</a></div>
+    <h1 class="doc-title">SN 36.12 — Kinh Hư Không Thứ Nhất (Paṭhamaākāsasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Paṭhamaākāsasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Sáu Xứ (Saḷāyatanavagga) — Tương Ưng Thọ (Vedanāsaṁyutta) — Phẩm 2: Phẩm Độc Cư (Rahogatavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 27 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn36.12:0.1"><div class="vi-line"><span class="seg-id">sn36.12:0.1</span> Tương Ưng Bộ 36.12</div><div class="pali-line">Saṁyutta Nikāya 36.12</div></div><div class="seg seg-para" id="seg-sn36.12:0.2"><div class="vi-line"><span class="seg-id">sn36.12:0.2</span> 2. Phẩm Độc Cư</div><div class="pali-line">2. Rahogatavagga</div></div><div class="seg seg-h1" id="seg-sn36.12:0.3"><div class="vi-line"><span class="seg-id">sn36.12:0.3</span> Kinh Hư Không Thứ Nhất (Paṭhamaākāsasutta)</div><div class="pali-line">Paṭhamaākāsasutta</div></div><div class="seg seg-para" id="seg-sn36.12:1.1"><div class="vi-line"><span class="seg-id">sn36.12:1.1</span> “Ví như, này các Tỷ-kheo, giữa hư không có nhiều thứ gió thổi.</div><div class="pali-line">“Seyyathāpi, bhikkhave, ākāse vividhā vātā vāyanti.</div></div><div class="seg seg-para" id="seg-sn36.12:1.2"><div class="vi-line"><span class="seg-id">sn36.12:1.2</span> Có gió từ phương Đông thổi, có gió từ phương Tây thổi, có gió từ phương Bắc thổi, có gió từ phương Nam thổi, có gió lẫn bụi thổi, có gió không bụi thổi, có gió lạnh thổi, có gió nóng thổi, có gió nhẹ thổi, có gió mạnh thổi.</div><div class="pali-line">Puratthimāpi vātā vāyanti, pacchimāpi vātā vāyanti, uttarāpi vātā vāyanti, dakkhiṇāpi vātā vāyanti, sarajāpi vātā vāyanti, arajāpi vātā vāyanti, sītāpi vātā vāyanti, uṇhāpi vātā vāyanti, parittāpi vātā vāyanti, adhimattāpi vātā vāyanti.</div></div><div class="seg seg-para" id="seg-sn36.12:1.3"><div class="vi-line"><span class="seg-id">sn36.12:1.3</span> Cũng vậy, này các Tỷ-kheo, trong thân này nhiều cảm thọ sinh khởi: lạc thọ sinh khởi, khổ thọ sinh khởi, bất khổ bất lạc thọ sinh khởi.</div><div class="pali-line">Evameva kho, bhikkhave, imasmiṁ kāyasmiṁ vividhā vedanā uppajjanti, sukhāpi vedanā uppajjati, dukkhāpi vedanā uppajjati, adukkhamasukhāpi vedanā uppajjatīti.</div><div class="diff-note"><strong>Đối chiếu (sn36.12:1.3):</strong> Ghi chú đối chiếu: Giữ nguyên mạch thoại mở từ 1.1 xuyên suốt phần kệ 2.1–6.4 và chỉ đóng &#x27;”&#x27; tại 6.4 theo đúng cấu trúc raw MS (dq=0/0); chuẩn hóa chính tả &#x27;sinh khởi&#x27; và bỏ ký tự Đ cũ.</div></div><div class="seg seg-verse" id="seg-sn36.12:2.1"><div class="vi-line"><span class="seg-id">sn36.12:2.1</span> Ví như giữa hư không,</div><div class="pali-line">Yathāpi vātā ākāse,</div></div><div class="seg seg-verse" id="seg-sn36.12:2.2"><div class="vi-line"><span class="seg-id">sn36.12:2.2</span> Nhiều thứ gió thổi qua;</div><div class="pali-line">vāyanti vividhā puthū;</div></div><div class="seg seg-verse" id="seg-sn36.12:2.3"><div class="vi-line"><span class="seg-id">sn36.12:2.3</span> Từ phương Đông, phương Tây,</div><div class="pali-line">Puratthimā pacchimā cāpi,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn36.12:2.4"><div class="vi-line"><span class="seg-id">sn36.12:2.4</span> Từ phương Bắc, phương Nam.</div><div class="pali-line">uttarā atha dakkhiṇā.</div></div><div class="seg seg-verse" id="seg-sn36.12:3.1"><div class="vi-line"><span class="seg-id">sn36.12:3.1</span> Có gió bụi, không bụi,</div><div class="pali-line">Sarajā arajā capi,</div></div><div class="seg seg-verse" id="seg-sn36.12:3.2"><div class="vi-line"><span class="seg-id">sn36.12:3.2</span> Có khi lạnh, khi nóng;</div><div class="pali-line">sītā uṇhā ca ekadā;</div></div><div class="seg seg-verse" id="seg-sn36.12:3.3"><div class="vi-line"><span class="seg-id">sn36.12:3.3</span> Có gió mạnh, gió nhẹ,</div><div class="pali-line">Adhimattā parittā ca,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn36.12:3.4"><div class="vi-line"><span class="seg-id">sn36.12:3.4</span> Nhiều luồng gió thổi khắp.</div><div class="pali-line">puthū vāyanti mālutā.</div></div><div class="seg seg-verse" id="seg-sn36.12:4.1"><div class="vi-line"><span class="seg-id">sn36.12:4.1</span> Cũng vậy, trong thân này,</div><div class="pali-line">Tathevimasmiṁ kāyasmiṁ,</div></div><div class="seg seg-verse" id="seg-sn36.12:4.2"><div class="vi-line"><span class="seg-id">sn36.12:4.2</span> Các cảm thọ sinh khởi;</div><div class="pali-line">samuppajjanti vedanā;</div></div><div class="seg seg-verse" id="seg-sn36.12:4.3"><div class="vi-line"><span class="seg-id">sn36.12:4.3</span> Lạc, khổ đều khởi lên,</div><div class="pali-line">Sukhadukkhasamuppatti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn36.12:4.4"><div class="vi-line"><span class="seg-id">sn36.12:4.4</span> Và bất khổ bất lạc.</div><div class="pali-line">adukkhamasukhā ca yā.</div></div><div class="seg seg-verse" id="seg-sn36.12:5.1"><div class="vi-line"><span class="seg-id">sn36.12:5.1</span> Khi Tỷ-kheo nhiệt tâm,</div><div class="pali-line">Yato ca bhikkhu ātāpī,</div></div><div class="seg seg-verse" id="seg-sn36.12:5.2"><div class="vi-line"><span class="seg-id">sn36.12:5.2</span> Không rời bỏ tỉnh giác;</div><div class="pali-line">sampajaññaṁ na riñcati;</div><div class="diff-note"><strong>Đối chiếu (sn36.12:5.2):</strong> Ghi chú đối chiếu: Hiệu đính nghiêm trọng: Pāli &#x27;na riñcati&#x27; (√ric) nghĩa là &#x27;không rời bỏ / không xao lãng&#x27;, bản HT. Minh Châu dịch nhầm thành &#x27;không sinh y&#x27; (và dính từ cấm dạng cũ của &#x27;sinh&#x27;).</div></div><div class="seg seg-verse" id="seg-sn36.12:5.3"><div class="vi-line"><span class="seg-id">sn36.12:5.3</span> Từ đó, tất cả thọ,</div><div class="pali-line">Tato so vedanā sabbā,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn36.12:5.4"><div class="vi-line"><span class="seg-id">sn36.12:5.4</span> Bậc trí đều liễu tri.</div><div class="pali-line">parijānāti paṇḍito.</div></div><div class="seg seg-verse" id="seg-sn36.12:6.1"><div class="vi-line"><span class="seg-id">sn36.12:6.1</span> Vị ấy liễu tri thọ,</div><div class="pali-line">So vedanā pariññāya,</div></div><div class="seg seg-verse" id="seg-sn36.12:6.2"><div class="vi-line"><span class="seg-id">sn36.12:6.2</span> Ngay hiện tại vô lậu;</div><div class="pali-line">diṭṭhe dhamme anāsavo;</div></div><div class="seg seg-verse" id="seg-sn36.12:6.3"><div class="vi-line"><span class="seg-id">sn36.12:6.3</span> Thân hoại, bậc Pháp trú,</div><div class="pali-line">Kāyassa bhedā dhammaṭṭho,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn36.12:6.4"><div class="vi-line"><span class="seg-id">sn36.12:6.4</span> Minh trí, vượt định danh.”</div><div class="pali-line">saṅkhyaṁ nopeti vedagū”ti.</div><div class="diff-note"><strong>Đối chiếu (sn36.12:6.4):</strong> Ghi chú đối chiếu: Giữ nguyên văn câu đối chiếu canonical TM khóa cứng (tm_matches.json) cho saṅkhyaṁ nopeti vedagū; bỏ ký tự Đ (U+00D0) trong bản MC.</div></div><div class="seg seg-para" id="seg-sn36.12:6.5"><div class="vi-line"><span class="seg-id">sn36.12:6.5</span> Thứ hai.</div><div class="pali-line">Dutiyaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn36.11_Song_Ngu_Pali_Viet.html">&larr; SN 36.11</a> · <a class="nav-link" href="sn36.13_Song_Ngu_Pali_Viet.html">SN 36.13 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>36.12. Hư Không (1)</h2><p>- **Mã kinh:** `SN 36.12` (*Paṭhamaākāsasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 36 — Vedanāsaṁyutta<br>- **Phẩm / Chương:** Phần Hai—Phẩm<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 36.12 — *Paṭhamaākāsasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN36/sn36.12_Pathamaakasasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn36.12/vi/minh_chau](https://suttacentral.net/sn36.12/vi/minh_chau)</p><p>---</p><p>S.iv,218`[Vi-n 1-2~1]` …</p><p>`[Vi-n 3~2]` —Ví như ở trên hư không có nhiều loại gió thổi. Có gió từ phương Ðông thổi. Có gió từ phương Tây thổi. Có gió từ phương Bắc thổi. Có gió từ phương Nam thổi. Có gió có bụi thổi. Có gió không bụi thổi. Có gió lạnh thổi. Có gió nóng thổi. Có gió lượng nhỏ thổi, có gió lượng lớn thổi. Cũng vậy, này các Tỷ-kheo, trong cái thân này, có nhiều loại thọ sai biệt khởi lên. Lạc thọ khởi lên. Khổ thọ khởi lên. Bất khổ bất lạc thọ khởi lên.</p><p>&gt; `[Vi-n 1~3]` Giống như giữa hư không,<br>&gt; Gió nhiều loại thổi lên,<br>&gt; Từ phương Ðông, phương Tây,<br>&gt; Từ phương Bắc, phương Nam.<br>&gt;<br>&gt; `[Vi-n 2~4]` Gió có bụi, không bụi,<br>&gt; Có gió lạnh, gió nóng,<br>&gt; Có gió lớn, gió nhỏ,<br>&gt; Gió nhiều loại, thổi lên.<br>&gt;<br>&gt; `[Vi-n 3~5]` Cũng vậy, trong thân này,<br>&gt; Khởi lên nhiều cảm thọ,<br>&gt; Lạc thọ và khổ thọ,<br>&gt; Bất khổ bất lạc thọ.<br>&gt;<br>&gt; `[Vi-n 4~6]` Khi Tỷ-kheo nhiệt tâm,<br>&gt; Tỉnh giác, không sanh y,<br>&gt; Do vậy, bậc Hiền giả,<br>&gt; Liễu tri tất cả thọ.<br>&gt;<br>&gt; `[Vi-n 5~7]` Vị ấy liễu tri thọ,<br>&gt; Ngay hiện tại, vô lậu,<br>&gt; Thân hoại, bậc Pháp trú,<br>&gt; Ðại trí, vượt ước lường.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

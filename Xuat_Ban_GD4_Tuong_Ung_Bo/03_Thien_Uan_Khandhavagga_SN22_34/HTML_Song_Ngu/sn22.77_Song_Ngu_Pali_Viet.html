@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 22.77 — Kinh Các Bậc A-la-hán (2) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 22.77 · Kinh Các Bậc A-la-hán (2)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP3_THIEN_UAN.html">Mục lục</a> · <a class="nav-link" href="sn22.76_Song_Ngu_Pali_Viet.html">&larr; SN 22.76</a> · <a class="nav-link" href="sn22.78_Song_Ngu_Pali_Viet.html">SN 22.78 &rarr;</a></div>
+    <h1 class="doc-title">SN 22.77 — Kinh Các Bậc A-la-hán (2)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Dutiyaarahantasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Uẩn (Khandhavagga) — Tương Ưng Uẩn (Khandhasaṁyutta) — Phẩm 8: Phẩm Đáng Bị Ăn Ngấu Nghiến (Khajjanīyavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 13 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn22.77:0.1"><div class="vi-line"><span class="seg-id">sn22.77:0.1</span> Tương Ưng Bộ 22.77</div><div class="pali-line">Saṁyutta Nikāya 22.77</div></div><div class="seg seg-para" id="seg-sn22.77:0.2"><div class="vi-line"><span class="seg-id">sn22.77:0.2</span> 8. Phẩm Đáng Bị Ăn Ngấu Nghiến</div><div class="pali-line">8. Khajjanīyavagga</div></div><div class="seg seg-h1" id="seg-sn22.77:0.3"><div class="vi-line"><span class="seg-id">sn22.77:0.3</span> Kinh Các Bậc A-la-hán (2)</div><div class="pali-line">Dutiyaarahantasutta</div></div><div class="seg seg-para" id="seg-sn22.77:1.1"><div class="vi-line"><span class="seg-id">sn22.77:1.1</span> Nhân duyên tại Xá-vệ.</div><div class="pali-line">Sāvatthinidānaṁ.</div></div><div class="seg seg-para" id="seg-sn22.77:1.2"><div class="vi-line"><span class="seg-id">sn22.77:1.2</span> “Này các Tỷ-kheo, sắc là vô thường.</div><div class="pali-line">“Rūpaṁ, bhikkhave, aniccaṁ.</div></div><div class="seg seg-para" id="seg-sn22.77:1.3"><div class="vi-line"><span class="seg-id">sn22.77:1.3</span> Cái gì vô thường, cái ấy là khổ;</div><div class="pali-line">Yadaniccaṁ taṁ dukkhaṁ;</div></div><div class="seg seg-para" id="seg-sn22.77:1.4"><div class="vi-line"><span class="seg-id">sn22.77:1.4</span> cái gì khổ, cái ấy là vô ngã;</div><div class="pali-line">yaṁ dukkhaṁ tadanattā;</div></div><div class="seg seg-para" id="seg-sn22.77:1.5"><div class="vi-line"><span class="seg-id">sn22.77:1.5</span> cái gì vô ngã, đối với cái ấy: ‘Cái này không phải của tôi, tôi không phải là cái này, cái này không phải tự ngã của tôi’ … điều ấy cần phải được thấy đúng như thật bằng chánh trí tuệ như vậy.</div><div class="pali-line">yadanattā taṁ ‘netaṁ mama, nesohamasmi, na meso attā’ti …pe… evametaṁ yathābhūtaṁ sammappaññāya daṭṭhabbaṁ.</div><div class="diff-note"><strong>Đối chiếu (sn22.77:1.5):</strong> Đối chiếu HT. Thích Minh Châu: cái gì vô ngã cần phải như thật thấy với chánh trí tuệ là: ... — T2 chấp thuận F32 (LOW): bổ sung chủ ngữ ‘điều ấy’ (etaṁ) trước động từ bị động ‘cần phải được thấy’.</div></div><div class="seg seg-para" id="seg-sn22.77:2.1"><div class="vi-line"><span class="seg-id">sn22.77:2.1</span> Thấy vậy, này các Tỷ-kheo, vị Thánh đệ tử đa văn yếm ly đối với sắc, đối với thọ … đối với tưởng … đối với các hành … yếm ly đối với thức.</div><div class="pali-line">Evaṁ passaṁ, bhikkhave, sutavā ariyasāvako rūpasmimpi nibbindati, vedanāyapi … saññāyapi … saṅkhāresupi … viññāṇasmimpi nibbindati.</div></div><div class="seg seg-para" id="seg-sn22.77:2.2"><div class="vi-line"><span class="seg-id">sn22.77:2.2</span> Do yếm ly, vị ấy ly tham; do ly tham, vị ấy giải thoát. Khi đã giải thoát, khởi lên trí biết rằng: ‘Đã giải thoát’.</div><div class="pali-line">Nibbindaṁ virajjati; virāgā vimuccati. Vimuttasmiṁ vimuttamiti ñāṇaṁ hoti.</div></div><div class="seg seg-para" id="seg-sn22.77:2.3"><div class="vi-line"><span class="seg-id">sn22.77:2.3</span> Vị ấy tuệ tri: ‘Sinh đã tận, Phạm hạnh đã thành, việc cần làm đã làm xong, không còn trở lui trạng thái này nữa’.</div><div class="pali-line">‘Khīṇā jāti, vusitaṁ brahmacariyaṁ, kataṁ karaṇīyaṁ, nāparaṁ itthattāyā’ti pajānāti.</div></div><div class="seg seg-para" id="seg-sn22.77:2.4"><div class="vi-line"><span class="seg-id">sn22.77:2.4</span> Này các Tỷ-kheo, cho đến mọi cõi trú của chúng sinh, cho đến tột đỉnh của hữu, những bậc này là tối thượng, những bậc này là tối thắng ở đời, tức là các bậc A-la-hán.”</div><div class="pali-line">Yāvatā, bhikkhave, sattāvāsā, yāvatā bhavaggaṁ, ete aggā, ete seṭṭhā lokasmiṁ yadidaṁ arahanto”ti.</div></div><div class="seg seg-para" id="seg-sn22.77:2.5"><div class="vi-line"><span class="seg-id">sn22.77:2.5</span> Thứ năm.</div><div class="pali-line">Pañcamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP3_THIEN_UAN.html">Mục lục</a> · <a class="nav-link" href="sn22.76_Song_Ngu_Pali_Viet.html">&larr; SN 22.76</a> · <a class="nav-link" href="sn22.78_Song_Ngu_Pali_Viet.html">SN 22.78 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>22.77. Các Vị A-La-Hán</h2><p>- **Mã kinh:** `SN 22.77` (*Dutiyaarahantasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 22 — Khandhasaṁyutta<br>- **Phẩm / Chương:** III: Phẩm Những Gì Ðược Ăn<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 22.77 — *Dutiyaarahantasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN22/sn22.77_Dutiyaarahantasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn22.77/vi/minh_chau](https://suttacentral.net/sn22.77/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1-2.]` Nhân duyên ở *Sāvatthi* …</p><p>`[Vi-n 3]` —Sắc, này các Tỷ-kheo, là vô thường. Cái gì vô thường là khổ. Cái gì khổ là vô ngã. Cái gì vô ngã cần phải như thật thấy với chánh trí tuệ là: “Cái này không phải của tôi, cái này không phải là tôi, cái này không phải tự ngã của tôi”.</p><p>`[Vi-n 4-7.]` Thọ … Tưởng … Các hành … Thức là vô thường …</p><p>`[Vi-n 8]` Này các Tỷ-kheo, do thấy vậy, bậc Ða văn Thánh đệ tử nhàm chán đối với sắc … đối với thọ … đối với tưởng … đối với các hành … đối với thức.</p><p>`[Vi-n 9]` Do nhàm chán nên ly tham. Do ly tham nên được giải thoát. Trong sự giải thoát, trí khởi lên: “Ta đã được giải thoát”. Vị ấy biết rõ: “Sanh đã tận, Phạm hạnh đã thành, những việc nên làm đã làm, không còn trở lui trạng thái này nữa”.</p><p>`[Vi-n 10]` Này các Tỷ-kheo, cho đến hữu tình cư, cho đến tột đảnh của hữu, những bậc ấy là tối thượng, những bậc ấy là tối thắng ở trong đời, tức là các bậc A-la-hán.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

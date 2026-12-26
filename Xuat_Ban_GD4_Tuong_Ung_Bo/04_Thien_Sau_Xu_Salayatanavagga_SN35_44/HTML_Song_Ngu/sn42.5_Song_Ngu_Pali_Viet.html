@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 42.5 — Kinh Người Cưỡi Ngựa (Assārohasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 42.5 · Kinh Người Cưỡi Ngựa (Assārohasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn42.4_Song_Ngu_Pali_Viet.html">&larr; SN 42.4</a> · <a class="nav-link" href="sn42.6_Song_Ngu_Pali_Viet.html">SN 42.6 &rarr;</a></div>
+    <h1 class="doc-title">SN 42.5 — Kinh Người Cưỡi Ngựa (Assārohasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Assārohasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Sáu Xứ (Saḷāyatanavagga) — Tương Ưng Thôn Trưởng (Gāmaṇisaṁyutta) — Phẩm 1: Phẩm Thôn Trưởng (Gāmaṇivagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 32 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn42.5:0.1"><div class="vi-line"><span class="seg-id">sn42.5:0.1</span> Tương Ưng Bộ 42.5</div><div class="pali-line">Saṁyutta Nikāya 42.5</div></div><div class="seg seg-para" id="seg-sn42.5:0.2"><div class="vi-line"><span class="seg-id">sn42.5:0.2</span> 1. Phẩm Thôn Trưởng</div><div class="pali-line">1. Gāmaṇivagga</div></div><div class="seg seg-h1" id="seg-sn42.5:0.3"><div class="vi-line"><span class="seg-id">sn42.5:0.3</span> Kinh Người Cưỡi Ngựa (Assārohasutta)</div><div class="pali-line">Assārohasutta</div></div><div class="seg seg-para" id="seg-sn42.5:1.1"><div class="vi-line"><span class="seg-id">sn42.5:1.1</span> Rồi thôn trưởng người cưỡi ngựa đi đến chỗ Thế Tôn; sau khi đến, ngồi xuống một bên. Ngồi xuống một bên, thôn trưởng người cưỡi ngựa bạch Thế Tôn:</div><div class="pali-line">Atha kho assāroho gāmaṇi yena bhagavā tenupasaṅkami; upasaṅkamitvā ekamantaṁ nisīdi. Ekamantaṁ nisinno kho assāroho gāmaṇi bhagavantaṁ etadavoca:</div><div class="diff-note"><strong>Đối chiếu (sn42.5:1.1):</strong> Đối chiếu HT. Thích Minh Châu: (Giống như kinh trước, chỉ khác đấy là vị mã sư hay người huấn luyện ngựa) — HTMC gộp tóm tắt toàn bài trong khi MS chép đầy đủ toàn văn sn42.5:1.1–4.9; lưu ý MS sn42.5:1.1 không có cụm &#x27;bhagavantaṁ abhivādetvā&#x27; (đảnh lễ Thế Tôn).</div></div><div class="seg seg-para" id="seg-sn42.5:1.2"><div class="vi-line"><span class="seg-id">sn42.5:1.2</span> “Bạch Thế Tôn, con nghe các vị đạo sư, tổ sư của những người cưỡi ngựa thuở trước nói rằng:</div><div class="pali-line">“sutaṁ metaṁ, bhante, pubbakānaṁ ācariyapācariyānaṁ assārohānaṁ bhāsamānānaṁ:</div></div><div class="seg seg-para" id="seg-sn42.5:1.3"><div class="vi-line"><span class="seg-id">sn42.5:1.3</span> ‘Người cưỡi ngựa nào ra sức, nỗ lực nơi chiến trường, rồi trong lúc đang ra sức, nỗ lực như thế lại bị đối phương giết chết, kết liễu; người ấy sau khi thân hoại mạng chung sẽ sinh vào cộng trú với chư Thiên Bại Trận (Parajita).’</div><div class="pali-line">‘yo so assāroho saṅgāme ussahati vāyamati, tamenaṁ ussahantaṁ vāyamantaṁ pare hananti pariyāpādenti, so kāyassa bhedā paraṁ maraṇā parajitānaṁ devānaṁ sahabyataṁ upapajjatī’ti.</div></div><div class="seg seg-para" id="seg-sn42.5:1.4"><div class="vi-line"><span class="seg-id">sn42.5:1.4</span> Ở đây, Thế Tôn nói như thế nào?”</div><div class="pali-line">Idha bhagavā kimāhā”ti?</div></div><div class="seg seg-para" id="seg-sn42.5:1.5"><div class="vi-line"><span class="seg-id">sn42.5:1.5</span> “Thôi đi, này thôn trưởng, hãy gác điều ấy lại; đừng hỏi Ta điều đó.”</div><div class="pali-line">“Alaṁ, gāmaṇi, tiṭṭhatetaṁ; mā maṁ etaṁ pucchī”ti.</div></div><div class="seg seg-para" id="seg-sn42.5:2.1"><div class="vi-line"><span class="seg-id">sn42.5:2.1</span> Lần thứ hai … (như trên) …</div><div class="pali-line">Dutiyampi kho …pe…</div></div><div class="seg seg-para" id="seg-sn42.5:2.2"><div class="vi-line"><span class="seg-id">sn42.5:2.2</span> Lần thứ ba, thôn trưởng người cưỡi ngựa lại bạch Thế Tôn:</div><div class="pali-line">tatiyampi kho assāroho gāmaṇi bhagavantaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-sn42.5:2.3"><div class="vi-line"><span class="seg-id">sn42.5:2.3</span> “Bạch Thế Tôn, con nghe các vị đạo sư, tổ sư của những người cưỡi ngựa thuở trước nói rằng:</div><div class="pali-line">“sutaṁ metaṁ, bhante, pubbakānaṁ ācariyapācariyānaṁ assārohānaṁ bhāsamānānaṁ:</div></div><div class="seg seg-para" id="seg-sn42.5:2.4"><div class="vi-line"><span class="seg-id">sn42.5:2.4</span> ‘Người cưỡi ngựa nào ra sức, nỗ lực nơi chiến trường, rồi trong lúc đang ra sức, nỗ lực như thế lại bị đối phương giết chết, kết liễu; người ấy sau khi thân hoại mạng chung sẽ sinh vào cộng trú với chư Thiên Bại Trận (Parajita).’</div><div class="pali-line">‘yo so assāroho saṅgāme ussahati vāyamati, tamenaṁ ussahantaṁ vāyamantaṁ pare hananti pariyāpādenti, so kāyassa bhedā paraṁ maraṇā parajitānaṁ devānaṁ sahabyataṁ upapajjatī’ti.</div></div><div class="seg seg-para" id="seg-sn42.5:2.5"><div class="vi-line"><span class="seg-id">sn42.5:2.5</span> Ở đây, Thế Tôn nói như thế nào?”</div><div class="pali-line">Idha bhagavā kimāhā”ti?</div></div><div class="seg seg-para" id="seg-sn42.5:3.1"><div class="vi-line"><span class="seg-id">sn42.5:3.1</span> “Quả thật, này thôn trưởng, Ta không thể khiến ông nghe theo khi Ta nói:</div><div class="pali-line">“Addhā kho tyāhaṁ, gāmaṇi, na labhāmi:</div></div><div class="seg seg-para" id="seg-sn42.5:3.2"><div class="vi-line"><span class="seg-id">sn42.5:3.2</span> ‘Thôi đi, này thôn trưởng, hãy gác điều ấy lại; đừng hỏi Ta điều đó.’</div><div class="pali-line">‘alaṁ, gāmaṇi, tiṭṭhatetaṁ; mā maṁ etaṁ pucchī’ti.</div></div><div class="seg seg-para" id="seg-sn42.5:3.3"><div class="vi-line"><span class="seg-id">sn42.5:3.3</span> Tuy nhiên, Ta sẽ trả lời cho ông.</div><div class="pali-line">Api ca kho tyāhaṁ byākarissāmi.</div></div><div class="seg seg-para" id="seg-sn42.5:3.4"><div class="vi-line"><span class="seg-id">sn42.5:3.4</span> Này thôn trưởng, người cưỡi ngựa nào ra sức, nỗ lực nơi chiến trường thì tâm của người ấy từ trước đã nắm giữ điều xấu ác, đặt sai hướng:</div><div class="pali-line">Yo so, gāmaṇi, assāroho saṅgāme ussahati vāyamati tassa taṁ cittaṁ pubbe gahitaṁ dukkaṭaṁ duppaṇihitaṁ:</div></div><div class="seg seg-para" id="seg-sn42.5:3.5"><div class="vi-line"><span class="seg-id">sn42.5:3.5</span> ‘Mong cho những chúng sinh này bị giết, hoặc bị trói buộc, hoặc bị tiêu diệt, hoặc bị hủy hoại, hoặc đừng tồn tại nữa!’</div><div class="pali-line">‘ime sattā haññantu vā bajjhantu vā ucchijjantu vā vinassantu vā mā ahesuṁ iti vā’ti.</div></div><div class="seg seg-para" id="seg-sn42.5:3.6"><div class="vi-line"><span class="seg-id">sn42.5:3.6</span> Trong lúc người ấy đang ra sức, nỗ lực như thế, đối phương giết chết và kết liễu người ấy; sau khi thân hoại mạng chung, người ấy sinh vào địa ngục tên là Bại Trận (Parajita).</div><div class="pali-line">Tamenaṁ ussahantaṁ vāyamantaṁ pare hananti pariyāpādenti, so kāyassa bhedā paraṁ maraṇā parajito nāma nirayo tattha upapajjati.</div></div><div class="seg seg-para" id="seg-sn42.5:3.7"><div class="vi-line"><span class="seg-id">sn42.5:3.7</span> Còn nếu người ấy có quan điểm như sau:</div><div class="pali-line">Sace kho panassa evaṁ diṭṭhi hoti:</div></div><div class="seg seg-para" id="seg-sn42.5:3.8"><div class="vi-line"><span class="seg-id">sn42.5:3.8</span> ‘Người cưỡi ngựa nào ra sức, nỗ lực nơi chiến trường, rồi trong lúc đang ra sức, nỗ lực như thế lại bị đối phương giết chết, kết liễu; người ấy sau khi thân hoại mạng chung sẽ sinh vào cộng trú với chư Thiên Bại Trận (Parajita)’, thì đó chính là tà kiến của người ấy.</div><div class="pali-line">‘yo so assāroho saṅgāme ussahati vāyamati, tamenaṁ ussahantaṁ vāyamantaṁ pare hananti pariyāpādenti, so kāyassa bhedā paraṁ maraṇā parajitānaṁ devānaṁ sahabyataṁ upapajjatī’ti, sāssa hoti micchādiṭṭhi.</div></div><div class="seg seg-para" id="seg-sn42.5:3.9"><div class="vi-line"><span class="seg-id">sn42.5:3.9</span> Và đối với kẻ có tà kiến, này thôn trưởng, Ta nói rằng người ấy sẽ đi về một trong hai cõi tái sinh:</div><div class="pali-line">Micchādiṭṭhikassa kho panāhaṁ, gāmaṇi, purisapuggalassa dvinnaṁ gatīnaṁ aññataraṁ gatiṁ vadāmi—</div></div><div class="seg seg-para" id="seg-sn42.5:3.10"><div class="vi-line"><span class="seg-id">sn42.5:3.10</span> địa ngục hoặc cõi súc sinh.”</div><div class="pali-line">nirayaṁ vā tiracchānayoniṁ vā”ti.</div></div><div class="seg seg-para" id="seg-sn42.5:4.1"><div class="vi-line"><span class="seg-id">sn42.5:4.1</span> Khi nghe nói vậy, thôn trưởng người cưỡi ngựa bật khóc, tuôn trào nước mắt.</div><div class="pali-line">Evaṁ vutte, assāroho gāmaṇi parodi, assūni pavattesi.</div></div><div class="seg seg-para" id="seg-sn42.5:4.2"><div class="vi-line"><span class="seg-id">sn42.5:4.2</span> “Chính vì điều này, này thôn trưởng, mà Ta đã không thể khiến ông nghe theo khi Ta nói:</div><div class="pali-line">“Etaṁ kho tyāhaṁ, gāmaṇi, nālatthaṁ:</div></div><div class="seg seg-para" id="seg-sn42.5:4.3"><div class="vi-line"><span class="seg-id">sn42.5:4.3</span> ‘Thôi đi, này thôn trưởng, hãy gác điều ấy lại; đừng hỏi Ta điều đó.’”</div><div class="pali-line">‘alaṁ, gāmaṇi, tiṭṭhatetaṁ; mā maṁ etaṁ pucchī’”ti.</div></div><div class="seg seg-para" id="seg-sn42.5:4.4"><div class="vi-line"><span class="seg-id">sn42.5:4.4</span> “Bạch Thế Tôn, con không khóc vì điều Thế Tôn đã nói với con như vậy.</div><div class="pali-line">“Nāhaṁ, bhante, etaṁ rodāmi yaṁ maṁ bhagavā evamāha.</div></div><div class="seg seg-para" id="seg-sn42.5:4.5"><div class="vi-line"><span class="seg-id">sn42.5:4.5</span> Nhưng vì, bạch Thế Tôn, con đã bị các vị đạo sư, tổ sư của những người cưỡi ngựa thuở trước lừa gạt, phỉnh dối và dẫn dụ suốt thời gian dài:</div><div class="pali-line">Api cāhaṁ, bhante, pubbakehi ācariyapācariyehi assārohehi dīgharattaṁ nikato vañcito paluddho:</div></div><div class="seg seg-para" id="seg-sn42.5:4.6"><div class="vi-line"><span class="seg-id">sn42.5:4.6</span> ‘Người cưỡi ngựa nào ra sức, nỗ lực nơi chiến trường, rồi trong lúc đang ra sức, nỗ lực như thế lại bị đối phương giết chết, kết liễu; người ấy sau khi thân hoại mạng chung sẽ sinh vào cộng trú với chư Thiên Bại Trận (Parajita).’”</div><div class="pali-line">‘yo so assāroho saṅgāme ussahati vāyamati, tamenaṁ ussahantaṁ vāyamantaṁ pare hananti pariyāpādenti, so kāyassa bhedā paraṁ maraṇā parajitānaṁ devānaṁ sahabyataṁ upapajjatī’”ti.</div></div><div class="seg seg-para" id="seg-sn42.5:4.7"><div class="vi-line"><span class="seg-id">sn42.5:4.7</span> “Thật vi diệu thay, bạch Thế Tôn! … (như trên) …</div><div class="pali-line">“Abhikkantaṁ, bhante …pe…</div></div><div class="seg seg-para" id="seg-sn42.5:4.8"><div class="vi-line"><span class="seg-id">sn42.5:4.8</span> từ hôm nay trở đi, trọn đời quy y.”</div><div class="pali-line">ajjatagge pāṇupetaṁ saraṇaṁ gatan”ti.</div></div><div class="seg seg-para" id="seg-sn42.5:4.9"><div class="vi-line"><span class="seg-id">sn42.5:4.9</span> Thứ năm.</div><div class="pali-line">Pañcamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn42.4_Song_Ngu_Pali_Viet.html">&larr; SN 42.4</a> · <a class="nav-link" href="sn42.6_Song_Ngu_Pali_Viet.html">SN 42.6 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>42.5. Ngựa</h2><p>- **Mã kinh:** `SN 42.5` (*Assārohasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 42 — Gāmaṇisaṁyutta<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 42.5 — *Assārohasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN42/sn42.5_Assarohasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn42.5/vi/minh_chau](https://suttacentral.net/sn42.5/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1-8.]` (Giống như kinh trước, chỉ khác đấy là vị mã sư hay người huấn luyện ngựa).</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

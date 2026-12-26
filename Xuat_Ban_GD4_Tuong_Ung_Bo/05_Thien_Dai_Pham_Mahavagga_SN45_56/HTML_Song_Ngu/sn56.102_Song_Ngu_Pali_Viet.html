@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 56.102 — Kinh Từ Người Mạng Chung Sinh Địa Ngục (Manussacutinirayasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 56.102 · Kinh Từ Người Mạng Chung Sinh Địa Ngục (Manussacutinirayasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn56.96-101_Song_Ngu_Pali_Viet.html">&larr; SN 56.96–101</a> · <a class="nav-link" href="sn56.103_Song_Ngu_Pali_Viet.html">SN 56.103 &rarr;</a></div>
+    <h1 class="doc-title">SN 56.102 — Kinh Từ Người Mạng Chung Sinh Địa Ngục (Manussacutinirayasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Manussacutinirayasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Đại Phẩm (Mahāvagga) — Tương Ưng Sự Thật (Saccasaṁyutta) — Phẩm 11: Phẩm Lược Thuyết Năm Sinh Thú (Pañcagatipeyyālavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 12 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn56.102:0.1"><div class="vi-line"><span class="seg-id">sn56.102:0.1</span> Tương Ưng Bộ 56.102</div><div class="pali-line">Saṁyutta Nikāya 56.102</div></div><div class="seg seg-para" id="seg-sn56.102:0.2"><div class="vi-line"><span class="seg-id">sn56.102:0.2</span> 11. Phẩm Lược Thuyết Năm Sinh Thú</div><div class="pali-line">11. Pañcagatipeyyālavagga</div><div class="diff-note"><strong>Đối chiếu (sn56.102:0.2):</strong> Đối chiếu HT. Thích Minh Châu: XI: Phẩm Năm (chữ sinh viết theo phương ngữ cũ) Thú — Chuẩn hóa tên Phẩm 11 theo config.py và nguyên bản Pāli Pañcagatipeyyālavagga (bảo toàn nghĩa &#x27;peyyāla&#x27; = lược thuyết và dùng chính tả toàn dân &#x27;Sinh&#x27;). Áp dụng thống nhất cho toàn bộ 13 bài sn56.102–56.131.</div></div><div class="seg seg-h1" id="seg-sn56.102:0.3"><div class="vi-line"><span class="seg-id">sn56.102:0.3</span> Kinh Từ Người Mạng Chung Sinh Địa Ngục (Manussacutinirayasutta)</div><div class="pali-line">Manussacutinirayasutta</div><div class="diff-note"><strong>Đối chiếu (sn56.102:0.3):</strong> Đối chiếu HT. Thích Minh Châu: 56.102. Năm (phương ngữ cũ của sinh) Thú (và chèn chữ thừa &#x27;thú&#x27; ở đầu nội dung) — Khớp tuyệt đối nhan đề từng bài kinh trong config.py kèm tên Pāli chuẩn dấu phụ, phân biệt rõ từng cặp chuyển sinh (từ cõi nào mạng chung, tái sinh vào cõi nào) thay vì gộp chung một tên lặp lại cho cả 13 bài, đồng thời loại bỏ chữ thừa ở đầu bản tham khảo.</div></div><div class="seg seg-para" id="seg-sn56.102:1.1"><div class="vi-line"><span class="seg-id">sn56.102:1.1</span> Rồi Thế Tôn đặt một chút bụi đất nhỏ lên đầu móng tay và gọi các Tỷ-kheo:</div><div class="pali-line">Atha kho bhagavā parittaṁ nakhasikhāyaṁ paṁsuṁ āropetvā bhikkhū āmantesi:</div><div class="diff-note"><strong>Đối chiếu (sn56.102:1.1):</strong> Đối chiếu HT. Thích Minh Châu: Rồi Thế Tôn lấy lên một ít đất trên đầu móng tay và bảo các Tỷ-kheo: — Kế thừa 100% TM chuẩn đã khóa từ sn56.51:1.1 / sn56.61:1.1, sát động từ Pāli āropetvā (&#x27;đặt lên&#x27;) và parittaṁ paṁsuṁ (&#x27;một chút bụi đất nhỏ&#x27;).</div></div><div class="seg seg-para" id="seg-sn56.102:1.2"><div class="vi-line"><span class="seg-id">sn56.102:1.2</span> “Này các Tỷ-kheo, các ông nghĩ thế nào, cái nào nhiều hơn—</div><div class="pali-line">“taṁ kiṁ maññatha, bhikkhave, katamaṁ nu kho bahutaraṁ—</div></div><div class="seg seg-para" id="seg-sn56.102:1.3"><div class="vi-line"><span class="seg-id">sn56.102:1.3</span> chút bụi đất nhỏ này do Ta đặt lên đầu móng tay, hay là quả đất lớn này?”</div><div class="pali-line">yo vāyaṁ mayā paritto nakhasikhāyaṁ paṁsu āropito, ayaṁ vā mahāpathavī”ti?</div></div><div class="seg seg-para" id="seg-sn56.102:1.4"><div class="vi-line"><span class="seg-id">sn56.102:1.4</span> “Bạch Thế Tôn, chính cái này nhiều hơn, tức là—</div><div class="pali-line">“Etadeva, bhante, bahutaraṁ, yadidaṁ—</div></div><div class="seg seg-para" id="seg-sn56.102:1.5"><div class="vi-line"><span class="seg-id">sn56.102:1.5</span> quả đất lớn;</div><div class="pali-line">mahāpathavī;</div></div><div class="seg seg-para" id="seg-sn56.102:1.6"><div class="vi-line"><span class="seg-id">sn56.102:1.6</span> chút bụi đất nhỏ này do Thế Tôn đặt lên đầu móng tay thật hết sức ít ỏi.</div><div class="pali-line">appamattakāyaṁ bhagavatā paritto nakhasikhāyaṁ paṁsu āropito.</div><div class="diff-note"><strong>Đối chiếu (sn56.102:1.6):</strong> Đối chiếu HT. Thích Minh Châu: Và ít hơn là một ít đất mà Thế Tôn lấy trên đầu móng tay, — Dịch đúng nghĩa tính từ appamattakāyaṁ (= appamattako ayaṁ: thật hết sức ít ỏi), đồng bộ sn56.51:1.4 (không phải so sánh hơn).</div></div><div class="seg seg-para" id="seg-sn56.102:1.7"><div class="vi-line"><span class="seg-id">sn56.102:1.7</span> Đem so với quả đất lớn, chút bụi đất nhỏ do Thế Tôn đặt lên đầu móng tay không đạt đến sự tính đếm, không đạt đến sự so sánh, không đạt đến một phần nhỏ.”</div><div class="pali-line">Saṅkhampi na upeti, upanidhampi na upeti, kalabhāgampi na upeti mahāpathaviṁ upanidhāya bhagavatā paritto nakhasikhāyaṁ paṁsu āropito”ti.</div><div class="diff-note"><strong>Đối chiếu (sn56.102:1.7):</strong> Đối chiếu HT. Thích Minh Châu: không thể ước tính được, không thể so sánh được, không thể thành một phần nhỏ được, nếu đem so sánh quả đất lớn với một ít đất mà Thế Tôn lấy trên đầu móng tay. — Kế thừa 100% TM chuẩn; sửa đúng chiều đối chiếu của mahāpathaviṁ upanidhāya (đem chút bụi đất nhỏ so với quả đất lớn) thay vì đảo chiều như bản tham khảo cũ.</div></div><div class="seg seg-para" id="seg-sn56.102:1.8"><div class="vi-line"><span class="seg-id">sn56.102:1.8</span> “Cũng vậy, này các Tỷ-kheo, ít ỏi là những chúng sinh sau khi mạng chung từ loài người, tái sinh làm người; còn nhiều hơn là những chúng sinh sau khi mạng chung từ loài người, tái sinh vào địa ngục …”</div><div class="pali-line">“Evameva kho, bhikkhave, appakā te sattā ye manussā cutā manussesu paccājāyanti; atha kho eteva bahutarā sattā ye manussā cutā niraye paccājāyanti …pe….</div><div class="phil-note"><strong>Ngữ văn học (sn56.102:1.8):</strong> Ghi nhận sắc thái cú pháp của &#x27;atha kho eteva bahutarā sattā&#x27;: hợp âm &#x27;eteva&#x27; (= ete + eva) mang lực nhấn mạnh (&#x27;chính những chúng sinh ấy&#x27;), đối lập với &#x27;te&#x27; (&#x27;những chúng sinh ấy&#x27;) ở vế trước. Dù sn56.102:1.4 có dịch &#x27;etadeva&#x27; là &#x27;chính cái này&#x27; trong hội thoại, ở công thức lược thuyết lặp lại 13 lần bản cuối giữ &#x27;còn nhiều hơn là những chúng sinh&#x27; nhằm thống nhất tuyệt đối với sn56_b08_final.json (Phẩm 7-8) và giữ nhịp tụng súc tích.</div><div class="diff-note"><strong>Đối chiếu (sn56.102:1.8):</strong> Đối chiếu HT. Thích Minh Châu: ít hơn là các chúng (phương ngữ cũ) sau khi chết từ thân người, được tái (phương ngữ cũ) làm người lại. Và nhiều hơn là các chúng (phương ngữ cũ) sau khi chết từ thân người, phải tái (phương ngữ cũ) trong địa ngục. — Chuẩn hóa chính tả toàn dân &#x27;sinh&#x27;, dịch sát appakā (&#x27;ít ỏi&#x27;), cutā (&#x27;sau khi mạng chung&#x27;), paccājāyanti (&#x27;tái sinh&#x27;, không thêm sắc thái &#x27;được/phải&#x27; hay danh từ &#x27;thân&#x27; không có trong Pāli). Đồng thời đóng đủ dấu ngoặc kép cong ” cho đoạn lược thuyết MS để hở và chuẩn hóa &#x27;…”&#x27; (không đặt dấu chấm thừa trước ngoặc đóng).</div></div><div class="seg seg-para" id="seg-sn56.102:1.9"><div class="vi-line"><span class="seg-id">sn56.102:1.9</span> Kinh thứ nhất.</div><div class="pali-line">Paṭhamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn56.96-101_Song_Ngu_Pali_Viet.html">&larr; SN 56.96–101</a> · <a class="nav-link" href="sn56.103_Song_Ngu_Pali_Viet.html">SN 56.103 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>56.102. Năm Sanh Thú</h2><p>- **Mã kinh:** `SN 56.102` (*Manussacutinirayasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 56 — Saccasaṁyutta<br>- **Phẩm / Chương:** XI: Phẩm Năm Sanh Thú<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 56.102 — *Manussacutinirayasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN56/sn56.102_Manussacutinirayasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn56.102/vi/minh_chau](https://suttacentral.net/sn56.102/vi/minh_chau)</p><p>---</p><p>Sanh Thú</p><p>`[Vi-n 1]` …</p><p>`[Vi-n 2]` Rồi Thế Tôn lấy lên một ít đất trên đầu móng tay và bảo các Tỷ-kheo:</p><p>`[Vi-n 3]` —Các Ông nghĩ thế nào, này các Tỷ-kheo, cái nào là nhiều hơn, một ít đất Ta lấy trên đầu móng tay, hay quả đất lớn này?</p><p>—Cái này là nhiều hơn, bạch Thế Tôn, tức là quả đất. Và ít hơn là một ít đất mà Thế Tôn lấy trên đầu móng tay, không thể ước tính được, không thể so sánh được, không thể thành một phần nhỏ được, nếu đem so sánh quả đất lớn với một ít đất mà Thế Tôn lấy trên đầu móng tay.</p><p>`[Vi-n 4]` —Cũng vậy, này các Tỷ-kheo, ít hơn là các chúng sanh sau khi chết từ thân người, được tái sanh làm người lại. Và nhiều hơn là các chúng sanh sau khi chết từ thân người, phải tái sanh trong địa ngục.</p><p>…</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

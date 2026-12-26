@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 35.29 — Kinh Bị Áp Đảo (Addhabhūtasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 35.29 · Kinh Bị Áp Đảo (Addhabhūtasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn35.28_Song_Ngu_Pali_Viet.html">&larr; SN 35.28</a> · <a class="nav-link" href="sn35.30_Song_Ngu_Pali_Viet.html">SN 35.30 &rarr;</a></div>
+    <h1 class="doc-title">SN 35.29 — Kinh Bị Áp Đảo (Addhabhūtasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Addhabhūtasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Sáu Xứ (Saḷāyatanavagga) — Tương Ưng Sáu Xứ (Saḷāyatanasaṁyutta) — Phẩm 3: Phẩm Tất Cả (Sabbavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 23 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn35.29:0.1"><div class="vi-line"><span class="seg-id">sn35.29:0.1</span> Tương Ưng Bộ 35.29</div><div class="pali-line">Saṁyutta Nikāya 35.29</div></div><div class="seg seg-para" id="seg-sn35.29:0.2"><div class="vi-line"><span class="seg-id">sn35.29:0.2</span> 3. Phẩm Tất Cả</div><div class="pali-line">3. Sabbavagga</div></div><div class="seg seg-h1" id="seg-sn35.29:0.3"><div class="vi-line"><span class="seg-id">sn35.29:0.3</span> Kinh Bị Áp Đảo (Addhabhūtasutta)</div><div class="pali-line">Addhabhūtasutta</div></div><div class="seg seg-para" id="seg-sn35.29:1.1"><div class="vi-line"><span class="seg-id">sn35.29:1.1</span> Tôi đã nghe như vầy:</div><div class="pali-line">Evaṁ me sutaṁ—</div></div><div class="seg seg-para" id="seg-sn35.29:1.2"><div class="vi-line"><span class="seg-id">sn35.29:1.2</span> Một thời, Thế Tôn trú tại thành Vương Xá, trong Trúc Lâm, tại chỗ nuôi dưỡng loài sóc.</div><div class="pali-line">ekaṁ samayaṁ bhagavā rājagahe viharati veḷuvane kalandakanivāpe.</div></div><div class="seg seg-para" id="seg-sn35.29:1.3"><div class="vi-line"><span class="seg-id">sn35.29:1.3</span> Tại đó, Thế Tôn gọi các Tỷ-kheo:</div><div class="pali-line">Tatra kho bhagavā bhikkhū āmantesi:</div></div><div class="seg seg-para" id="seg-sn35.29:1.4"><div class="vi-line"><span class="seg-id">sn35.29:1.4</span> “Tất cả, này các Tỷ-kheo, đều bị áp đảo.</div><div class="pali-line">“sabbaṁ, bhikkhave, addhabhūtaṁ.</div><div class="diff-note"><strong>Đối chiếu (sn35.29:1.4):</strong> Đối chiếu HT. Thích Minh Châu: Tất cả, này các Tỷ-kheo, là mù lòa. (lặp suốt sn35.29:1.4–1.15) — Hiệu đính lỗi dịch sai nghĩa gốc nghiêm trọng: &#x27;addhabhūta&#x27; (ngữ căn adhi + √bhū: bị áp đảo, bị chế ngự, bị đè nặng) bị bản Minh Châu nhầm với &#x27;andha&#x27; (mù lòa). Đổi toàn bộ sn35.29 thành &#x27;bị áp đảo&#x27; khớp MS và nghĩa chuẩn kinh điển.</div></div><div class="seg seg-para" id="seg-sn35.29:1.5"><div class="vi-line"><span class="seg-id">sn35.29:1.5</span> Và này các Tỷ-kheo, tất cả những gì bị áp đảo?</div><div class="pali-line">Kiñca, bhikkhave, sabbaṁ addhabhūtaṁ?</div></div><div class="seg seg-para" id="seg-sn35.29:1.6"><div class="vi-line"><span class="seg-id">sn35.29:1.6</span> Mắt, này các Tỷ-kheo, bị áp đảo, các sắc bị áp đảo, nhãn thức bị áp đảo, nhãn xúc bị áp đảo; do duyên nhãn xúc sinh khởi cảm thọ gì, lạc, khổ hay bất khổ bất lạc, cảm thọ ấy cũng bị áp đảo.</div><div class="pali-line">Cakkhu, bhikkhave, addhabhūtaṁ, rūpā addhabhūtā, cakkhuviññāṇaṁ addhabhūtaṁ, cakkhusamphasso addhabhūto, yampidaṁ cakkhusamphassapaccayā uppajjati vedayitaṁ sukhaṁ vā dukkhaṁ vā adukkhamasukhaṁ vā tampi addhabhūtaṁ.</div></div><div class="seg seg-para" id="seg-sn35.29:1.7"><div class="vi-line"><span class="seg-id">sn35.29:1.7</span> Bị áp đảo bởi cái gì?</div><div class="pali-line">Kena addhabhūtaṁ?</div></div><div class="seg seg-para" id="seg-sn35.29:1.8"><div class="vi-line"><span class="seg-id">sn35.29:1.8</span> Ta nói: ‘Bị áp đảo bởi sinh, già, chết, sầu, bi, khổ, ưu, não’. …v.v…</div><div class="pali-line">‘Jātiyā jarāya maraṇena sokehi paridevehi dukkhehi domanassehi upāyāsehi addhabhūtan’ti vadāmi …pe…</div><div class="diff-note"><strong>Đối chiếu (sn35.29:1.8):</strong> Đối chiếu HT. Thích Minh Châu: Ta nói rằng mù lòa bởi sinh, già, chết, sầu, bi, khổ, ưu, não. — Sửa dạng phương ngữ cũ bằng &#x27;sinh&#x27; và giữ &#x27;bị áp đảo&#x27;; lưu ý bản EN Sujato tham chiếu ở sn35.29:1.8 và 1.15 chèn nhầm &#x27;greed, hate, and delusion&#x27; (tham, sân, si) từ sn35.28, trong khi MS sn35.29 hoàn toàn không có ba lửa tham–sân–si — bản dịch bám tuyệt đối MS.</div></div><div class="seg seg-para" id="seg-sn35.29:1.9"><div class="vi-line"><span class="seg-id">sn35.29:1.9</span> lưỡi bị áp đảo, các vị bị áp đảo, thiệt thức bị áp đảo, thiệt xúc bị áp đảo; do duyên thiệt xúc sinh khởi cảm thọ gì, lạc, khổ hay bất khổ bất lạc, cảm thọ ấy cũng bị áp đảo.</div><div class="pali-line">jivhā addhabhūtā, rasā addhabhūtā, jivhāviññāṇaṁ addhabhūtaṁ, jivhāsamphasso addhabhūto, yampidaṁ jivhāsamphassapaccayā uppajjati vedayitaṁ sukhaṁ vā dukkhaṁ vā adukkhamasukhaṁ vā tampi addhabhūtaṁ.</div></div><div class="seg seg-para" id="seg-sn35.29:1.10"><div class="vi-line"><span class="seg-id">sn35.29:1.10</span> Bị áp đảo bởi cái gì?</div><div class="pali-line">Kena addhabhūtaṁ?</div></div><div class="seg seg-para" id="seg-sn35.29:1.11"><div class="vi-line"><span class="seg-id">sn35.29:1.11</span> Ta nói: ‘Bị áp đảo bởi sinh, già, chết, sầu, bi, khổ, ưu, não’.</div><div class="pali-line">‘Jātiyā jarāya maraṇena sokehi paridevehi dukkhehi domanassehi upāyāsehi addhabhūtan’ti vadāmi.</div></div><div class="seg seg-para" id="seg-sn35.29:1.12"><div class="vi-line"><span class="seg-id">sn35.29:1.12</span> Thân bị áp đảo …v.v…</div><div class="pali-line">Kāyo addhabhūto …pe…</div></div><div class="seg seg-para" id="seg-sn35.29:1.13"><div class="vi-line"><span class="seg-id">sn35.29:1.13</span> ý bị áp đảo, các pháp bị áp đảo, ý thức bị áp đảo, ý xúc bị áp đảo; do duyên ý xúc sinh khởi cảm thọ gì, lạc, khổ hay bất khổ bất lạc, cảm thọ ấy cũng bị áp đảo.</div><div class="pali-line">mano addhabhūto, dhammā addhabhūtā, manoviññāṇaṁ addhabhūtaṁ, manosamphasso addhabhūto, yampidaṁ manosamphassapaccayā uppajjati vedayitaṁ sukhaṁ vā dukkhaṁ vā adukkhamasukhaṁ vā tampi addhabhūtaṁ.</div></div><div class="seg seg-para" id="seg-sn35.29:1.14"><div class="vi-line"><span class="seg-id">sn35.29:1.14</span> Bị áp đảo bởi cái gì?</div><div class="pali-line">Kena addhabhūtaṁ?</div></div><div class="seg seg-para" id="seg-sn35.29:1.15"><div class="vi-line"><span class="seg-id">sn35.29:1.15</span> Ta nói: ‘Bị áp đảo bởi sinh, già, chết, sầu, bi, khổ, ưu, não’.</div><div class="pali-line">‘Jātiyā jarāya maraṇena sokehi paridevehi dukkhehi domanassehi upāyāsehi addhabhūtan’ti vadāmi.</div></div><div class="seg seg-para" id="seg-sn35.29:1.16"><div class="vi-line"><span class="seg-id">sn35.29:1.16</span> Thấy vậy, này các Tỷ-kheo, vị đa văn Thánh đệ tử cũng nhàm chán đối với mắt, cũng nhàm chán đối với các sắc, cũng nhàm chán đối với nhãn thức, cũng nhàm chán đối với nhãn xúc …v.v…</div><div class="pali-line">Evaṁ passaṁ, bhikkhave, sutavā ariyasāvako cakkhusmimpi nibbindati, rūpesupi nibbindati, cakkhuviññāṇepi nibbindati, cakkhusamphassepi nibbindati …pe…</div><div class="diff-note"><strong>Đối chiếu (sn35.29:1.16):</strong> Đối chiếu HT. Thích Minh Châu: (lược mất phần ý–pháp–ý thức–ý xúc ở Vi-n 9) — Bám sát MS sn35.29:1.16–1.17: giữ đầy đủ dấu lược &#x27;…v.v…&#x27; và vế cảm thọ do duyên ý xúc sinh khởi trước khi chuyển sang &#x27;Do nhàm chán nên ly tham…&#x27;; kế thừa TM ở 1.1–1.3 và 1.19.</div></div><div class="seg seg-para" id="seg-sn35.29:1.17"><div class="vi-line"><span class="seg-id">sn35.29:1.17</span> do duyên ý xúc sinh khởi cảm thọ gì, lạc, khổ hay bất khổ bất lạc, vị ấy cũng nhàm chán đối với cảm thọ ấy.</div><div class="pali-line">yampidaṁ manosamphassapaccayā uppajjati vedayitaṁ sukhaṁ vā dukkhaṁ vā adukkhamasukhaṁ vā tasmimpi nibbindati.</div></div><div class="seg seg-para" id="seg-sn35.29:1.18"><div class="vi-line"><span class="seg-id">sn35.29:1.18</span> Do nhàm chán nên ly tham, do ly tham nên giải thoát; khi đã giải thoát, khởi lên trí biết rằng: ‘Đã giải thoát’,</div><div class="pali-line">Nibbindaṁ virajjati, virāgā vimuccati, vimuttasmiṁ ‘vimuttam’iti ñāṇaṁ hoti,</div></div><div class="seg seg-para" id="seg-sn35.29:1.19"><div class="vi-line"><span class="seg-id">sn35.29:1.19</span> ‘Sinh đã tận, phạm hạnh đã thành, việc cần làm đã làm, không còn trở lui trạng thái này nữa’, vị ấy tuệ tri như vậy.”</div><div class="pali-line">‘khīṇā jāti, vusitaṁ brahmacariyaṁ, kataṁ karaṇīyaṁ, nāparaṁ itthattāyā’ti pajānātī”ti.</div></div><div class="seg seg-para" id="seg-sn35.29:1.20"><div class="vi-line"><span class="seg-id">sn35.29:1.20</span> Bài thứ bảy.</div><div class="pali-line">Sattamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn35.28_Song_Ngu_Pali_Viet.html">&larr; SN 35.28</a> · <a class="nav-link" href="sn35.30_Song_Ngu_Pali_Viet.html">SN 35.30 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>35.29. Mù Lòa</h2><p>- **Mã kinh:** `SN 35.29` (*Addhabhūtasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 35 — Saḷāyatanasaṁyutta<br>- **Phẩm / Chương:** III: Phẩm Tất Cả<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 35.29 — *Addhabhūtasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN35/sn35.29_Addhabhutasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn35.29/vi/minh_chau](https://suttacentral.net/sn35.29/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Như vầy tôi nghe.</p><p>Một thời Thế Tôn trú ở Vương Xá, tại Trúc Lâm, chỗ nuôi dưỡng các con sóc.</p><p>`[Vi-n 2]` Tại đấy, Thế Tôn gọi các Tỷ-kheo:</p><p>—Tất cả, này các Tỷ-kheo, là mù lòa. Và này các Tỷ-kheo, cái gì mù lòa?</p><p>`[Vi-n 3-5.]` Mắt, này các Tỷ-kheo, là mù lòa. Các sắc là mù lòa. Nhãn thức là mù lòa. Nhãn xúc là mù lòa. Do duyên nhãn xúc khởi lên cảm thọ gì, lạc, khổ, hay bất khổ bất lạc; cảm thọ ấy là mù lòa. Mù lòa bởi cái gì? Ta nói rằng mù lòa bởi sanh, già, chết, sầu, bi, khổ, ưu, não … Tai … Mũi …</p><p>`[Vi-n 6]` Lưỡi là mù lòa. Các vị là mù lòa. Thiệt thức là mù lòa. Thiệt xúc là mù lòa. Do duyên thiệt xúc khởi lên cảm thọ gì, lạc, khổ, hay bất khổ bất lạc; cảm thọ ấy mù lòa. Mù lòa bởi cái gì? Ta nói rằng mù lòa bởi sanh, già, chết, sầu, bi, khổ, ưu, não.</p><p>`[Vi-n 7]` Thân là mù lòa …</p><p>`[Vi-n 8]` Ý là mù lòa. Các pháp là mù lòa. Ý thức là mù lòa. Ý xúc là mù lòa. Do duyên ý xúc khởi lên cảm thọ gì, lạc, khổ hay bất khổ bất lạc; cảm thọ ấy là mù lòa. Mù lòa bởi cái gì? Ta nói rằng mù lòa bởi sanh, già, chết, sầu, bi, khổ, ưu, não.</p><p>`[Vi-n 9]` Thấy vậy, này các Tỷ-kheo, vị Ða văn Thánh đệ tử nhàm chán đối với mắt, nhàm chán đối với các sắc, nhàm chán đối với nhãn thức, nhàm chán đối với nhãn xúc. Do duyên nhãn xúc khởi lên cảm thọ gì, lạc, khổ, hay bất khổ bất lạc; vị ấy nhàm chán cảm thọ ấy. Do nhàm chán, vị ấy ly tham. Do ly tham, vị ấy được giải thoát. Trong sự giải thoát, trí khởi lên biết rằng: “Ta đã được giải thoát”. Vị ấy biết rõ rằng: “Sanh đã tận, Phạm hạnh đã thành, những việc nên làm đã làm, không còn trở lui trạng thái này nữa”.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

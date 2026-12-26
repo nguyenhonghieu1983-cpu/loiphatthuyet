@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 22.44 — Kinh Con Đường (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 22.44 · Kinh Con Đường</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP3_THIEN_UAN.html">Mục lục</a> · <a class="nav-link" href="sn22.43_Song_Ngu_Pali_Viet.html">&larr; SN 22.43</a> · <a class="nav-link" href="sn22.45_Song_Ngu_Pali_Viet.html">SN 22.45 &rarr;</a></div>
+    <h1 class="doc-title">SN 22.44 — Kinh Con Đường</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Paṭipadāsutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Uẩn (Khandhavagga) — Tương Ưng Uẩn (Khandhasaṁyutta) — Phẩm 5: Phẩm Tự Làm Hòn Đảo (Attadīpavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 27 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn22.44:0.1"><div class="vi-line"><span class="seg-id">sn22.44:0.1</span> Tương Ưng Bộ 22.44</div><div class="pali-line">Saṁyutta Nikāya 22.44</div></div><div class="seg seg-para" id="seg-sn22.44:0.2"><div class="vi-line"><span class="seg-id">sn22.44:0.2</span> Phẩm 5: Phẩm Tự Làm Hòn Đảo (Attadīpavagga)</div><div class="pali-line">5. Attadīpavagga</div></div><div class="seg seg-h1" id="seg-sn22.44:0.3"><div class="vi-line"><span class="seg-id">sn22.44:0.3</span> Kinh Con Đường</div><div class="pali-line">Paṭipadāsutta</div></div><div class="seg seg-para" id="seg-sn22.44:1.1"><div class="vi-line"><span class="seg-id">sn22.44:1.1</span> Nhân duyên ở Xá-vệ.</div><div class="pali-line">Sāvatthinidānaṁ.</div></div><div class="seg seg-para" id="seg-sn22.44:1.2"><div class="vi-line"><span class="seg-id">sn22.44:1.2</span> “Này các Tỷ-kheo, Ta sẽ thuyết cho các ông con đường đưa đến hữu thân tập khởi và con đường đưa đến hữu thân đoạn diệt.</div><div class="pali-line">“Sakkāyasamudayagāminiñca vo, bhikkhave, paṭipadaṁ desessāmi, sakkāyanirodhagāminiñca paṭipadaṁ.</div><div class="diff-note"><strong>Đối chiếu (sn22.44:1.2):</strong> Ghi chú đối chiếu: Phân biệt chuẩn giáo lý giữa &#x27;sakkāya&#x27; (hữu thân / năm thủ uẩn) và &#x27;sakkāyadiṭṭhi&#x27; (thân kiến). MC dịch nhầm &#x27;sakkāya&#x27; thành &#x27;thân kiến&#x27; xuyên suốt sn22.44 (1.2, 1.4, 1.11, 2.1, 2.8).</div></div><div class="seg seg-para" id="seg-sn22.44:1.3"><div class="vi-line"><span class="seg-id">sn22.44:1.3</span> Hãy lắng nghe điều ấy.</div><div class="pali-line">Taṁ suṇātha.</div></div><div class="seg seg-para" id="seg-sn22.44:1.4"><div class="vi-line"><span class="seg-id">sn22.44:1.4</span> Và này các Tỷ-kheo, thế nào là con đường đưa đến hữu thân tập khởi?</div><div class="pali-line">Katamā ca, bhikkhave, sakkāyasamudayagāminī paṭipadā?</div></div><div class="seg seg-para" id="seg-sn22.44:1.5"><div class="vi-line"><span class="seg-id">sn22.44:1.5</span> Ở đây, này các Tỷ-kheo, kẻ phàm phu ít nghe, không thấy các bậc Thánh, không thông hiểu pháp của các bậc Thánh, không được huấn luyện trong pháp của các bậc Thánh; không thấy các bậc chân nhân, không thông hiểu pháp của các bậc chân nhân, không được huấn luyện trong pháp của các bậc chân nhân,</div><div class="pali-line">Idha, bhikkhave, assutavā puthujjano ariyānaṁ adassāvī ariyadhammassa akovido ariyadhamme avinīto, sappurisānaṁ adassāvī sappurisadhammassa akovido sappurisadhamme avinīto,</div></div><div class="seg seg-para" id="seg-sn22.44:1.6"><div class="vi-line"><span class="seg-id">sn22.44:1.6</span> quán sắc là tự ngã, hoặc tự ngã có sắc, hoặc sắc ở trong tự ngã, hoặc tự ngã ở trong sắc.</div><div class="pali-line">rūpaṁ attato samanupassati, rūpavantaṁ vā attānaṁ; attani vā rūpaṁ, rūpasmiṁ vā attānaṁ.</div></div><div class="seg seg-para" id="seg-sn22.44:1.7"><div class="vi-line"><span class="seg-id">sn22.44:1.7</span> Quán thọ là tự ngã …</div><div class="pali-line">Vedanaṁ attato …</div></div><div class="seg seg-para" id="seg-sn22.44:1.8"><div class="vi-line"><span class="seg-id">sn22.44:1.8</span> tưởng …</div><div class="pali-line">saññaṁ …</div></div><div class="seg seg-para" id="seg-sn22.44:1.9"><div class="vi-line"><span class="seg-id">sn22.44:1.9</span> các hành …</div><div class="pali-line">saṅkhāre …</div></div><div class="seg seg-para" id="seg-sn22.44:1.10"><div class="vi-line"><span class="seg-id">sn22.44:1.10</span> thức là tự ngã, hoặc tự ngã có thức, hoặc thức ở trong tự ngã, hoặc tự ngã ở trong thức.</div><div class="pali-line">viññāṇaṁ attato samanupassati, viññāṇavantaṁ vā attānaṁ; attani vā viññāṇaṁ, viññāṇasmiṁ vā attānaṁ.</div></div><div class="seg seg-para" id="seg-sn22.44:1.11"><div class="vi-line"><span class="seg-id">sn22.44:1.11</span> Này các Tỷ-kheo, đây gọi là ‘con đường đưa đến hữu thân tập khởi, con đường đưa đến hữu thân tập khởi’.</div><div class="pali-line">Ayaṁ vuccati, bhikkhave, ‘sakkāyasamudayagāminī paṭipadā, sakkāyasamudayagāminī paṭipadā’ti.</div></div><div class="seg seg-para" id="seg-sn22.44:1.12"><div class="vi-line"><span class="seg-id">sn22.44:1.12</span> Như vậy, này các Tỷ-kheo, điều này gọi là ‘sự quán thấy đưa đến khổ tập khởi’.</div><div class="pali-line">Iti hidaṁ, bhikkhave, vuccati ‘dukkhasamudayagāminī samanupassanā’ti.</div></div><div class="seg seg-para" id="seg-sn22.44:1.13"><div class="vi-line"><span class="seg-id">sn22.44:1.13</span> Đây chính là ý nghĩa ở đây.</div><div class="pali-line">Ayamevettha attho.</div></div><div class="seg seg-para" id="seg-sn22.44:2.1"><div class="vi-line"><span class="seg-id">sn22.44:2.1</span> Và này các Tỷ-kheo, thế nào là con đường đưa đến hữu thân đoạn diệt?</div><div class="pali-line">Katamā ca, bhikkhave, sakkāyanirodhagāminī paṭipadā?</div></div><div class="seg seg-para" id="seg-sn22.44:2.2"><div class="vi-line"><span class="seg-id">sn22.44:2.2</span> Ở đây, này các Tỷ-kheo, vị Thánh đệ tử nghe nhiều, thấy các bậc Thánh, thông hiểu pháp của các bậc Thánh, được khéo huấn luyện trong pháp của các bậc Thánh; thấy các bậc chân nhân, thông hiểu pháp của các bậc chân nhân, được khéo huấn luyện trong pháp của các bậc chân nhân,</div><div class="pali-line">Idha, bhikkhave, sutavā ariyasāvako ariyānaṁ dassāvī ariyadhammassa kovido ariyadhamme suvinīto, sappurisānaṁ dassāvī sappurisadhammassa kovido sappurisadhamme suvinīto,</div><div class="diff-note"><strong>Đối chiếu (sn22.44:2.2):</strong> Ghi chú đối chiếu: Sửa ký tự lỗi &#x27;Đ&#x27; của MC, dùng &#x27;nghe nhiều&#x27; đối xứng với &#x27;ít nghe&#x27; (TM 1.5), giữ tiền tố &#x27;su-&#x27; trong &#x27;suvinīto&#x27; (&#x27;được khéo huấn luyện&#x27;) và thống nhất &#x27;bậc chân nhân&#x27; với 1.5.</div></div><div class="seg seg-para" id="seg-sn22.44:2.3"><div class="vi-line"><span class="seg-id">sn22.44:2.3</span> không quán sắc là tự ngã, không quán tự ngã có sắc, không quán sắc ở trong tự ngã, không quán tự ngã ở trong sắc.</div><div class="pali-line">na rūpaṁ attato samanupassati, na rūpavantaṁ vā attānaṁ; na attani vā rūpaṁ, na rūpasmiṁ vā attānaṁ.</div></div><div class="seg seg-para" id="seg-sn22.44:2.4"><div class="vi-line"><span class="seg-id">sn22.44:2.4</span> Không quán thọ là tự ngã …</div><div class="pali-line">Na vedanaṁ attato …</div></div><div class="seg seg-para" id="seg-sn22.44:2.5"><div class="vi-line"><span class="seg-id">sn22.44:2.5</span> không quán tưởng …</div><div class="pali-line">na saññaṁ …</div></div><div class="seg seg-para" id="seg-sn22.44:2.6"><div class="vi-line"><span class="seg-id">sn22.44:2.6</span> không quán các hành …</div><div class="pali-line">na saṅkhāre …</div></div><div class="seg seg-para" id="seg-sn22.44:2.7"><div class="vi-line"><span class="seg-id">sn22.44:2.7</span> không quán thức là tự ngã, không quán tự ngã có thức, không quán thức ở trong tự ngã, không quán tự ngã ở trong thức.</div><div class="pali-line">na viññāṇaṁ attato samanupassati, na viññāṇavantaṁ vā attānaṁ; na attani vā viññāṇaṁ, na viññāṇasmiṁ vā attānaṁ.</div></div><div class="seg seg-para" id="seg-sn22.44:2.8"><div class="vi-line"><span class="seg-id">sn22.44:2.8</span> Này các Tỷ-kheo, đây gọi là ‘con đường đưa đến hữu thân đoạn diệt, con đường đưa đến hữu thân đoạn diệt’.</div><div class="pali-line">Ayaṁ vuccati, bhikkhave, ‘sakkāyanirodhagāminī paṭipadā, sakkāyanirodhagāminī paṭipadā’ti.</div></div><div class="seg seg-para" id="seg-sn22.44:2.9"><div class="vi-line"><span class="seg-id">sn22.44:2.9</span> Như vậy, này các Tỷ-kheo, điều này gọi là ‘sự quán thấy đưa đến khổ đoạn diệt’.</div><div class="pali-line">Iti hidaṁ, bhikkhave, vuccati ‘dukkhanirodhagāminī samanupassanā’ti.</div></div><div class="seg seg-para" id="seg-sn22.44:2.10"><div class="vi-line"><span class="seg-id">sn22.44:2.10</span> Đây chính là ý nghĩa ở đây.”</div><div class="pali-line">Ayamevettha attho”ti.</div></div><div class="seg seg-para" id="seg-sn22.44:2.11"><div class="vi-line"><span class="seg-id">sn22.44:2.11</span> Kinh thứ hai.</div><div class="pali-line">Dutiyaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP3_THIEN_UAN.html">Mục lục</a> · <a class="nav-link" href="sn22.43_Song_Ngu_Pali_Viet.html">&larr; SN 22.43</a> · <a class="nav-link" href="sn22.45_Song_Ngu_Pali_Viet.html">SN 22.45 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>22.44. Con Ðường</h2><p>- **Mã kinh:** `SN 22.44` (*Paṭipadāsutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 22 — Khandhasaṁyutta<br>- **Phẩm / Chương:** V: Phẩm Tự Mình Làm Hòn Ðảo.<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 22.44 — *Paṭipadāsutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN22/sn22.44_Patipadasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn22.44/vi/minh_chau](https://suttacentral.net/sn22.44/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1-2.]` Nhân duyên ở *Sāvatthi* …</p><p>`[Vi-n 3]` —Này các Tỷ-kheo, Ta sẽ giảng cho các Ông con đường đưa đến thân kiến tập khởi và con đường đưa đến thân kiến đoạn diệt. Hãy lắng nghe.</p><p>`[Vi-n 4]` Và này các Tỷ-kheo, thế nào là con đường đưa đến thân kiến tập khởi?</p><p>`[Vi-n 5]` Ở đây, này các Tỷ-kheo, kẻ vô văn phàm phu không thấy rõ các bậc Thánh, không thuần thục pháp các bậc Thánh, không tu tập pháp các bậc Thánh, không thấy rõ các bậc Chân nhân, không thuần thục pháp các bậc Chân nhân, không tu tập pháp các bậc Chân nhân; quán sắc như là tự ngã, hay tự ngã như là có sắc, hay sắc ở trong tự ngã, hay tự ngã ở trong sắc.</p><p>`[Vi-n 6-8.]` … quán thọ … quán tưởng … quán các hành …</p><p>`[Vi-n 9]` … quán thức như là tự ngã, hay tự ngã như là có thức, hay thức ở trong tự ngã, hay tự ngã ở trong thức.</p><p>`[Vi-n 10]` Này các Tỷ-kheo, đây gọi là con đường đưa đến thân kiến tập khởi. Con đường đưa đến thân kiến tập khởi có nghĩa là: Sự quán sát đưa đến khổ tập khởi.</p><p>`[Vi-n 11]` Và này các Tỷ-kheo, thế nào là con đường đưa đến thân kiến đoạn diệt?</p><p>`[Vi-n 12]` Ở đây, này các Tỷ-kheo, vị Ða văn Thánh đệ tử thấy rõ các bậc Thánh, thuần thục pháp các bậc Thánh, tu tập pháp các bậc Thánh, thấy rõ các bậc Chân nhân, thuần thục pháp các bậc Chân nhân, tu tập pháp các bậc Chân nhân; không quán sắc như là tự ngã, hay không quán tự ngã như là có sắc, hay không quán sắc ở trong tự ngã, hay không quán tự ngã ở trong sắc.</p><p>`[Vi-n 13-15.]` … không quán thọ … không quán tưởng … không quán các hành …</p><p>`[Vi-n 16]` … không quán thức như là tự ngã, hay không quán tự ngã như là có thức, hay không quán thức ở trong tự ngã, hay không quán tự ngã ở trong thức.</p><p>`[Vi-n 17]` Này các Tỷ-kheo, đây gọi là con đường đưa đến thân kiến đoạn diệt. Con đường đưa đến thân kiến đoạn diệt có nghĩa là: Sự quán sát đưa đến sự khổ đoạn diệt.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

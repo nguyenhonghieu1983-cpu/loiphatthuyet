@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 35.156 — Kinh Nội Xứ Diệt Tận Dục Hỷ (Ajjhattanandikkhayasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 35.156 · Kinh Nội Xứ Diệt Tận Dục Hỷ (Ajjhattanandikkhayasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn35.155_Song_Ngu_Pali_Viet.html">&larr; SN 35.155</a> · <a class="nav-link" href="sn35.157_Song_Ngu_Pali_Viet.html">SN 35.157 &rarr;</a></div>
+    <h1 class="doc-title">SN 35.156 — Kinh Nội Xứ Diệt Tận Dục Hỷ (Ajjhattanandikkhayasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Ajjhattanandikkhayasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Sáu Xứ (Saḷāyatanavagga) — Tương Ưng Sáu Xứ (Saḷāyatanasaṁyutta) — Phẩm 16: Phẩm Diệt Tận Dục Hỷ (Nandikkhayavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 19 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn35.156:0.1"><div class="vi-line"><span class="seg-id">sn35.156:0.1</span> Tương Ưng Bộ 35.156</div><div class="pali-line">Saṁyutta Nikāya 35.156</div></div><div class="seg seg-para" id="seg-sn35.156:0.2"><div class="vi-line"><span class="seg-id">sn35.156:0.2</span> 16. Phẩm Diệt Tận Dục Hỷ</div><div class="pali-line">16. Nandikkhayavagga</div><div class="diff-note"><strong>Đối chiếu (sn35.156:0.2):</strong> Đối chiếu HT. Thích Minh Châu: I: Phẩm Duyệt Hỷ Tiêu Tận — Khóa cứng tên phẩm theo nguyên bản Bilara MS &#x27;16. Nandikkhayavagga&#x27; thành &#x27;16. Phẩm Diệt Tận Dục Hỷ&#x27; (áp dụng đồng bộ từ sn35.156 đến sn35.161).</div></div><div class="seg seg-h1" id="seg-sn35.156:0.3"><div class="vi-line"><span class="seg-id">sn35.156:0.3</span> Kinh Nội Xứ Diệt Tận Dục Hỷ (Ajjhattanandikkhayasutta)</div><div class="pali-line">Ajjhattanandikkhayasutta</div><div class="diff-note"><strong>Đối chiếu (sn35.156:0.3):</strong> Đối chiếu HT. Thích Minh Châu: # 35.156. Duyệt Hỷ Tiêu Tận — Chuẩn hóa tiêu đề theo config.py: &#x27;Kinh Nội Xứ Diệt Tận Dục Hỷ (Ajjhattanandikkhayasutta)&#x27;.</div></div><div class="seg seg-para" id="seg-sn35.156:1.1"><div class="vi-line"><span class="seg-id">sn35.156:1.1</span> “Này các Tỷ-kheo, mắt vốn là vô thường, vị Tỷ-kheo thấy là vô thường; đó là chánh kiến của vị ấy.</div><div class="pali-line">“Aniccaṁyeva, bhikkhave, bhikkhu cakkhuṁ aniccanti passati, sāssa hoti sammādiṭṭhi.</div><div class="diff-note"><strong>Đối chiếu (sn35.156:1.1):</strong> Đối chiếu HT. Thích Minh Châu: thấy vậy là chánh tri kiến. Do thấy chơn chánh, vị ấy nhàm chán. Do duyệt hỷ tiêu tận (nandi) nên tham tiêu tận. — Hiệu đính &#x27;chánh tri kiến&#x27; thành &#x27;chánh kiến&#x27; (sammādiṭṭhi), &#x27;chơn chánh&#x27; phương ngữ thành &#x27;chân chánh&#x27; và &#x27;nhàm chán&#x27; thành &#x27;yếm ly&#x27; theo TM (1.2, 1.7, 1.12) và SN 22.51; thống nhất &#x27;dục hỷ diệt tận&#x27; (nandikkhaya) đồng bộ 0.2/0.3, bỏ ngoặc tròn chú giải &#x27;(nandi)&#x27;.</div></div><div class="seg seg-para" id="seg-sn35.156:1.2"><div class="vi-line"><span class="seg-id">sn35.156:1.2</span> Thấy chân chánh, vị ấy yếm ly.</div><div class="pali-line">Sammā passaṁ nibbindati.</div></div><div class="seg seg-para" id="seg-sn35.156:1.3"><div class="vi-line"><span class="seg-id">sn35.156:1.3</span> Do dục hỷ diệt tận nên tham diệt tận;</div><div class="pali-line">Nandikkhayā rāgakkhayo;</div></div><div class="seg seg-para" id="seg-sn35.156:1.4"><div class="vi-line"><span class="seg-id">sn35.156:1.4</span> do tham diệt tận nên dục hỷ diệt tận.</div><div class="pali-line">rāgakkhayā nandikkhayo.</div></div><div class="seg seg-para" id="seg-sn35.156:1.5"><div class="vi-line"><span class="seg-id">sn35.156:1.5</span> Do dục hỷ và tham diệt tận, tâm được gọi là khéo giải thoát …v.v…</div><div class="pali-line">Nandirāgakkhayā cittaṁ suvimuttanti vuccati …pe…</div></div><div class="seg seg-para" id="seg-sn35.156:1.6"><div class="vi-line"><span class="seg-id">sn35.156:1.6</span> này các Tỷ-kheo, lưỡi vốn là vô thường, vị Tỷ-kheo thấy là vô thường; đó là chánh kiến của vị ấy.</div><div class="pali-line">aniccaṁyeva, bhikkhave, bhikkhu jivhaṁ aniccanti passati, sāssa hoti sammādiṭṭhi.</div><div class="diff-note"><strong>Đối chiếu (sn35.156:1.6):</strong> Đối chiếu HT. Thích Minh Châu: thấy tai vô thường là vô thường … thấy mũi vô thường là vô thường … thấy lưỡi vô thường là vô thường … thấy thân vô thường là vô thường … — Bám sát nguyên bản MS chỉ giữ &#x27;lưỡi&#x27; (jivhaṁ), không chêm tai/mũi/thân theo HTMC hay EN Sujato; bảo toàn đúng vị trí lược &#x27;…v.v…&#x27; ở 1.5, 1.9, 1.10 và khôi phục dòng kết &#x27;Thứ nhất.&#x27; (Paṭhamaṁ., 1.16).</div></div><div class="seg seg-para" id="seg-sn35.156:1.7"><div class="vi-line"><span class="seg-id">sn35.156:1.7</span> Thấy chân chánh, vị ấy yếm ly.</div><div class="pali-line">Sammā passaṁ nibbindati.</div></div><div class="seg seg-para" id="seg-sn35.156:1.8"><div class="vi-line"><span class="seg-id">sn35.156:1.8</span> Do dục hỷ diệt tận nên tham diệt tận;</div><div class="pali-line">Nandikkhayā rāgakkhayo;</div></div><div class="seg seg-para" id="seg-sn35.156:1.9"><div class="vi-line"><span class="seg-id">sn35.156:1.9</span> do tham diệt tận …v.v…</div><div class="pali-line">rāgakkhayā …pe…</div></div><div class="seg seg-para" id="seg-sn35.156:1.10"><div class="vi-line"><span class="seg-id">sn35.156:1.10</span> tâm được gọi là khéo giải thoát …v.v…</div><div class="pali-line">cittaṁ suvimuttanti vuccati …pe…</div></div><div class="seg seg-para" id="seg-sn35.156:1.11"><div class="vi-line"><span class="seg-id">sn35.156:1.11</span> này các Tỷ-kheo, ý vốn là vô thường, vị Tỷ-kheo thấy là vô thường; đó là chánh kiến của vị ấy.</div><div class="pali-line">aniccaṁyeva, bhikkhave, bhikkhu manaṁ aniccanti passati, sāssa hoti sammādiṭṭhi.</div></div><div class="seg seg-para" id="seg-sn35.156:1.12"><div class="vi-line"><span class="seg-id">sn35.156:1.12</span> Thấy chân chánh, vị ấy yếm ly.</div><div class="pali-line">Sammā passaṁ nibbindati.</div></div><div class="seg seg-para" id="seg-sn35.156:1.13"><div class="vi-line"><span class="seg-id">sn35.156:1.13</span> Do dục hỷ diệt tận nên tham diệt tận;</div><div class="pali-line">Nandikkhayā rāgakkhayo;</div></div><div class="seg seg-para" id="seg-sn35.156:1.14"><div class="vi-line"><span class="seg-id">sn35.156:1.14</span> do tham diệt tận nên dục hỷ diệt tận.</div><div class="pali-line">rāgakkhayā nandikkhayo.</div></div><div class="seg seg-para" id="seg-sn35.156:1.15"><div class="vi-line"><span class="seg-id">sn35.156:1.15</span> Do dục hỷ và tham diệt tận, tâm được gọi là khéo giải thoát.”</div><div class="pali-line">Nandirāgakkhayā cittaṁ suvimuttanti vuccatī”ti.</div></div><div class="seg seg-para" id="seg-sn35.156:1.16"><div class="vi-line"><span class="seg-id">sn35.156:1.16</span> Thứ nhất.</div><div class="pali-line">Paṭhamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn35.155_Song_Ngu_Pali_Viet.html">&larr; SN 35.155</a> · <a class="nav-link" href="sn35.157_Song_Ngu_Pali_Viet.html">SN 35.157 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>35.156. Duyệt Hỷ Tiêu Tận</h2><p>- **Mã kinh:** `SN 35.156` (*Ajjhattanandikkhayasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 35 — Saḷāyatanasaṁyutta<br>- **Phẩm / Chương:** I: Phẩm Duyệt Hỷ Tiêu Tận<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 35.156 — *Ajjhattanandikkhayasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN35/sn35.156_Ajjhattanandikkhayasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn35.156/vi/minh_chau](https://suttacentral.net/sn35.156/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` …</p><p>`[Vi-n 3]` —Này các Tỷ-kheo, khi Tỷ-kheo thấy mắt vô thường là vô thường, thấy vậy là chánh tri kiến. Do thấy chơn chánh, vị ấy nhàm chán. Do duyệt hỷ tiêu tận (nandi) nên tham tiêu tận. Do tham tiêu tận nên duyệt hỷ tiêu tận. Do duyệt hỷ, tham tiêu tận nên tâm được gọi là khéo giải thoát.</p><p>`[Vi-n 4-7.]` Này các Tỷ-kheo, khi Tỷ-kheo thấy tai vô thường là vô thường … thấy mũi vô thường là vô thường … thấy lưỡi vô thường là vô thường … thấy thân vô thường là vô thường …</p><p>`[Vi-n 8]` Này các Tỷ-kheo, khi Tỷ-kheo thấy ý vô thường là vô thường, thấy vậy là chánh tri kiến. Do thấy chơn chánh, vị ấy nhàm chán. Do duyệt hỷ tiêu tận nên tham tiêu tận. Do tham tiêu tận nên duyệt hỷ tiêu tận. Do duyệt hỷ, tham tiêu tận nên tâm được gọi là khéo giải thoát.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

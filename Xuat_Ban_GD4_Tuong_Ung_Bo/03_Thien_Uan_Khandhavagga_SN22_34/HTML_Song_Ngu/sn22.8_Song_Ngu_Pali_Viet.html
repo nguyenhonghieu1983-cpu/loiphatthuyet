@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 22.8 — Kinh Xao Động Do Chấp Thủ (2) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 22.8 · Kinh Xao Động Do Chấp Thủ (2)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP3_THIEN_UAN.html">Mục lục</a> · <a class="nav-link" href="sn22.7_Song_Ngu_Pali_Viet.html">&larr; SN 22.7</a> · <a class="nav-link" href="sn22.9_Song_Ngu_Pali_Viet.html">SN 22.9 &rarr;</a></div>
+    <h1 class="doc-title">SN 22.8 — Kinh Xao Động Do Chấp Thủ (2)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Dutiyaupādāparitassanāsutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Uẩn (Khandhavagga) — Tương Ưng Uẩn (Khandhasaṁyutta) — Phẩm 1: Phẩm Nakulapitā (Nakulapituvagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 29 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn22.8:0.1"><div class="vi-line"><span class="seg-id">sn22.8:0.1</span> Tương Ưng Bộ 22.8</div><div class="pali-line">Saṁyutta Nikāya 22.8</div></div><div class="seg seg-para" id="seg-sn22.8:0.2"><div class="vi-line"><span class="seg-id">sn22.8:0.2</span> Phẩm 1: Phẩm Nakulapitā (Nakulapituvagga)</div><div class="pali-line">1. Nakulapituvagga</div></div><div class="seg seg-h1" id="seg-sn22.8:0.3"><div class="vi-line"><span class="seg-id">sn22.8:0.3</span> Kinh Xao Động Do Chấp Thủ (2)</div><div class="pali-line">Dutiyaupādāparitassanāsutta</div><div class="diff-note"><strong>Đối chiếu (sn22.8:0.3):</strong> Đối chiếu HT. Thích Minh Châu: (đối chiếu từ T1: Kinh Chấp Thủ Và Xao Động (2)) — T2 chấp thuận F02: đổi ‘Kinh Chấp Thủ Và Xao Động (2)’ -&gt; ‘Kinh Xao Động Do Chấp Thủ (2)’; đề nghị đồng bộ config.py dòng 4342.</div></div><div class="seg seg-para" id="seg-sn22.8:1.1"><div class="vi-line"><span class="seg-id">sn22.8:1.1</span> Nhân duyên tại Xá-vệ.</div><div class="pali-line">Sāvatthinidānaṁ.</div></div><div class="seg seg-para" id="seg-sn22.8:1.2"><div class="vi-line"><span class="seg-id">sn22.8:1.2</span> “Này các Tỷ-kheo, Ta sẽ giảng cho các ông về sự xao động do chấp thủ, cũng như sự không xao động do không chấp thủ.</div><div class="pali-line">“Upādāparitassanañca vo, bhikkhave, desessāmi anupādāaparitassanañca.</div><div class="diff-note"><strong>Đối chiếu (sn22.8:1.2):</strong> Đối chiếu HT. Thích Minh Châu: (đối chiếu từ T1: “Này các Tỷ-kheo, Ta sẽ giảng cho các ông về sự chấp thủ và xao động, cũng như sự không chấp thủ và không xao động.) — T2 chấp thuận F02: đồng bộ ‘upādāparitassanañca … anupādāaparitassanañca’.</div></div><div class="seg seg-para" id="seg-sn22.8:1.3"><div class="vi-line"><span class="seg-id">sn22.8:1.3</span> Hãy lắng nghe điều ấy …</div><div class="pali-line">Taṁ suṇātha …pe…</div><div class="diff-note"><strong>Đối chiếu (sn22.8:1.3):</strong> Đối chiếu HT. Thích Minh Châu: … Thế Tôn nói như sau: — Sát nguyên bản Mahāsaṅgīti: sn22.8 không có câu &#x27;Bhagavā etadavoca:&#x27; (bản HT. Minh Châu tự bổ sung).</div></div><div class="seg seg-para" id="seg-sn22.8:1.4"><div class="vi-line"><span class="seg-id">sn22.8:1.4</span> và này các Tỷ-kheo, thế nào là xao động do chấp thủ?</div><div class="pali-line">kathañca, bhikkhave, upādāparitassanā hoti?</div><div class="diff-note"><strong>Đối chiếu (sn22.8:1.4):</strong> Đối chiếu HT. Thích Minh Châu: (đối chiếu từ T1: này các Tỷ-kheo, thế nào là chấp thủ và xao động?) — T2 chấp thuận F02 và F09: khôi phục liên từ ‘ca’ (‘và’, giữ viết thường sau ‘…pe…’ MS) và sửa ‘upādāparitassanā’ -&gt; ‘xao động do chấp thủ’.</div></div><div class="seg seg-para" id="seg-sn22.8:1.5"><div class="vi-line"><span class="seg-id">sn22.8:1.5</span> Ở đây, này các Tỷ-kheo, kẻ phàm phu vô văn quán sắc như sau: ‘Đây là của tôi, đây là tôi, đây là tự ngã của tôi.’</div><div class="pali-line">Idha, bhikkhave, assutavā puthujjano rūpaṁ ‘etaṁ mama, esohamasmi, eso me attā’ti samanupassati.</div></div><div class="seg seg-para" id="seg-sn22.8:1.6"><div class="vi-line"><span class="seg-id">sn22.8:1.6</span> Sắc ấy của vị ấy biến hoại và đổi khác.</div><div class="pali-line">Tassa taṁ rūpaṁ vipariṇamati aññathā hoti.</div></div><div class="seg seg-para" id="seg-sn22.8:1.7"><div class="vi-line"><span class="seg-id">sn22.8:1.7</span> Do sắc ấy biến hoại và đổi khác, sầu, bi, khổ, ưu, não sinh khởi nơi vị ấy.</div><div class="pali-line">Tassa rūpavipariṇāmaññathābhāvā uppajjanti sokaparidevadukkhadomanassupāyāsā.</div><div class="diff-note"><strong>Đối chiếu (sn22.8:1.7):</strong> Đối chiếu HT. Thích Minh Châu: Vị này khi sắc ấy biến hoại, đổi khác, khởi lên sầu, bi, khổ, ưu, não. — Chuẩn hóa chính tả &#x27;sinh khởi&#x27; theo Hiến pháp v1.1.0-LOCKED và dịch sát quan hệ nguyên nhân &#x27;tassa rūpavipariṇāmaññathābhāvā&#x27;. Áp dụng đồng bộ cho sn22.8:1.13, 2.4, 2.10.</div></div><div class="seg seg-para" id="seg-sn22.8:1.8"><div class="vi-line"><span class="seg-id">sn22.8:1.8</span> Quán thọ ‘đây là của tôi’ …</div><div class="pali-line">Vedanaṁ etaṁ mama …pe…</div></div><div class="seg seg-para" id="seg-sn22.8:1.9"><div class="vi-line"><span class="seg-id">sn22.8:1.9</span> quán tưởng ‘đây là của tôi’ …</div><div class="pali-line">saññaṁ etaṁ mama …</div></div><div class="seg seg-para" id="seg-sn22.8:1.10"><div class="vi-line"><span class="seg-id">sn22.8:1.10</span> quán các hành ‘đây là của tôi’ …</div><div class="pali-line">saṅkhāre etaṁ mama …</div></div><div class="seg seg-para" id="seg-sn22.8:1.11"><div class="vi-line"><span class="seg-id">sn22.8:1.11</span> quán thức như sau: ‘Đây là của tôi, đây là tôi, đây là tự ngã của tôi.’</div><div class="pali-line">viññāṇaṁ ‘etaṁ mama, esohamasmi, eso me attā’ti samanupassati.</div></div><div class="seg seg-para" id="seg-sn22.8:1.12"><div class="vi-line"><span class="seg-id">sn22.8:1.12</span> Thức ấy của vị ấy biến hoại và đổi khác.</div><div class="pali-line">Tassa taṁ viññāṇaṁ vipariṇamati aññathā hoti.</div></div><div class="seg seg-para" id="seg-sn22.8:1.13"><div class="vi-line"><span class="seg-id">sn22.8:1.13</span> Do thức ấy biến hoại và đổi khác, sầu, bi, khổ, ưu, não sinh khởi nơi vị ấy.</div><div class="pali-line">Tassa viññāṇavipariṇāmaññathābhāvā uppajjanti sokaparidevadukkhadomanassupāyāsā.</div></div><div class="seg seg-para" id="seg-sn22.8:1.14"><div class="vi-line"><span class="seg-id">sn22.8:1.14</span> Như vậy, này các Tỷ-kheo, là xao động do chấp thủ.</div><div class="pali-line">Evaṁ kho, bhikkhave, upādāparitassanā hoti.</div><div class="diff-note"><strong>Đối chiếu (sn22.8:1.14):</strong> Đối chiếu HT. Thích Minh Châu: (đối chiếu từ T1: Như vậy, này các Tỷ-kheo, là chấp thủ và xao động.) — T2 chấp thuận F02: đồng bộ ‘upādāparitassanā’ -&gt; ‘xao động do chấp thủ’.</div></div><div class="seg seg-para" id="seg-sn22.8:2.1"><div class="vi-line"><span class="seg-id">sn22.8:2.1</span> Và này các Tỷ-kheo, thế nào là không xao động do không chấp thủ?</div><div class="pali-line">Kathañca, bhikkhave, anupādāaparitassanā hoti?</div><div class="diff-note"><strong>Đối chiếu (sn22.8:2.1):</strong> Đối chiếu HT. Thích Minh Châu: (đối chiếu từ T1: Và này các Tỷ-kheo, thế nào là không chấp thủ và không xao động?) — T2 chấp thuận F02: đồng bộ ‘anupādāaparitassanā’ -&gt; ‘không xao động do không chấp thủ’.</div></div><div class="seg seg-para" id="seg-sn22.8:2.2"><div class="vi-line"><span class="seg-id">sn22.8:2.2</span> Ở đây, này các Tỷ-kheo, vị Thánh đệ tử đa văn quán sắc như sau: ‘Đây không phải của tôi, đây không phải là tôi, đây không phải tự ngã của tôi.’</div><div class="pali-line">Idha, bhikkhave, sutavā ariyasāvako rūpaṁ ‘netaṁ mama, nesohamasmi, na meso attā’ti samanupassati.</div></div><div class="seg seg-para" id="seg-sn22.8:2.3"><div class="vi-line"><span class="seg-id">sn22.8:2.3</span> Sắc ấy của vị ấy biến hoại và đổi khác.</div><div class="pali-line">Tassa taṁ rūpaṁ vipariṇamati aññathā hoti.</div></div><div class="seg seg-para" id="seg-sn22.8:2.4"><div class="vi-line"><span class="seg-id">sn22.8:2.4</span> Do sắc ấy biến hoại và đổi khác, sầu, bi, khổ, ưu, não không sinh khởi nơi vị ấy.</div><div class="pali-line">Tassa rūpavipariṇāmaññathābhāvā nuppajjanti sokaparidevadukkhadomanassupāyāsā.</div></div><div class="seg seg-para" id="seg-sn22.8:2.5"><div class="vi-line"><span class="seg-id">sn22.8:2.5</span> Quán thọ ‘đây không phải của tôi’ …</div><div class="pali-line">Vedanaṁ netaṁ mama …</div><div class="diff-note"><strong>Đối chiếu (sn22.8:2.5):</strong> Đối chiếu HT. Thích Minh Châu: … quán thọ: “Đây không phải của tôi.”. — Sửa lỗi đánh máy thừa dấu chấm (.”.), loại bỏ ký tự lỗi &#x27;Đ&#x27; (U+00D0), chuẩn hóa ngoặc đơn uốn cong cân bằng và đồng bộ giữa các đoạn 1.8–1.10 và 2.5–2.7.</div></div><div class="seg seg-para" id="seg-sn22.8:2.6"><div class="vi-line"><span class="seg-id">sn22.8:2.6</span> quán tưởng ‘đây không phải của tôi’ …</div><div class="pali-line">saññaṁ netaṁ mama …</div></div><div class="seg seg-para" id="seg-sn22.8:2.7"><div class="vi-line"><span class="seg-id">sn22.8:2.7</span> quán các hành ‘đây không phải của tôi’ …</div><div class="pali-line">saṅkhāre netaṁ mama …</div></div><div class="seg seg-para" id="seg-sn22.8:2.8"><div class="vi-line"><span class="seg-id">sn22.8:2.8</span> quán thức như sau: ‘Đây không phải của tôi, đây không phải là tôi, đây không phải tự ngã của tôi.’</div><div class="pali-line">viññāṇaṁ ‘netaṁ mama, nesohamasmi, na meso attā’ti samanupassati.</div></div><div class="seg seg-para" id="seg-sn22.8:2.9"><div class="vi-line"><span class="seg-id">sn22.8:2.9</span> Thức ấy của vị ấy biến hoại và đổi khác.</div><div class="pali-line">Tassa taṁ viññāṇaṁ vipariṇamati aññathā hoti.</div></div><div class="seg seg-para" id="seg-sn22.8:2.10"><div class="vi-line"><span class="seg-id">sn22.8:2.10</span> Do thức ấy biến hoại và đổi khác, sầu, bi, khổ, ưu, não không sinh khởi nơi vị ấy.</div><div class="pali-line">Tassa viññāṇavipariṇāmaññathābhāvā nuppajjanti sokaparidevadukkhadomanassupāyāsā.</div></div><div class="seg seg-para" id="seg-sn22.8:2.11"><div class="vi-line"><span class="seg-id">sn22.8:2.11</span> Như vậy, này các Tỷ-kheo, là không xao động do không chấp thủ.”</div><div class="pali-line">Evaṁ kho, bhikkhave, anupādāaparitassanā hotī”ti.</div><div class="diff-note"><strong>Đối chiếu (sn22.8:2.11):</strong> Đối chiếu HT. Thích Minh Châu: (đối chiếu từ T1: Như vậy, này các Tỷ-kheo, là không chấp thủ và không xao động.”) — T2 chấp thuận F02: đồng bộ ‘anupādāaparitassanā’ -&gt; ‘không xao động do không chấp thủ’.</div></div><div class="seg seg-para" id="seg-sn22.8:2.12"><div class="vi-line"><span class="seg-id">sn22.8:2.12</span> Thứ tám.</div><div class="pali-line">Aṭṭhamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP3_THIEN_UAN.html">Mục lục</a> · <a class="nav-link" href="sn22.7_Song_Ngu_Pali_Viet.html">&larr; SN 22.7</a> · <a class="nav-link" href="sn22.9_Song_Ngu_Pali_Viet.html">SN 22.9 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>22.8. Chấp Thủ Và Ưu Não</h2><p>- **Mã kinh:** `SN 22.8` (*Dutiyaupādāparitassanāsutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 22 — Khandhasaṁyutta<br>- **Phẩm / Chương:** I: Phẩm Nakulapitā<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 22.8 — *Dutiyaupādāparitassanāsutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN22/sn22.8_Dutiyaupadaparitassanasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn22.8/vi/minh_chau](https://suttacentral.net/sn22.8/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Nhân duyên ở *Sāvatthi* …</p><p>`[Vi-n 2]` —Này các Tỷ-kheo, Ta sẽ giảng cho các Ông về sự chấp thủ và ưu não, sự không chấp thủ và không ưu não …</p><p>Thế Tôn nói như sau:</p><p>`[Vi-n 3]` —Này các Tỷ-kheo, thế nào là chấp thủ và ưu não?</p><p>`[Vi-n 4]` Ở đây, này các Tỷ-kheo, kẻ vô văn phàm phu quán sắc: “Ðây là của tôi, đây là tôi, đây là tự ngã của tôi”. Sắc ấy của vị này biến hoại, đổi khác. Vị này khi sắc ấy biến hoại, đổi khác, khởi lên sầu, bi, khổ, ưu, não.</p><p>`[Vi-n 5]` … quán thọ …</p><p>`[Vi-n 6]` … quán tưởng …</p><p>`[Vi-n 7]` … quán các hành …</p><p>`[Vi-n 8]` … quán thức: “Ðây là của tôi, đây là tôi, đây là tự ngã của tôi”. Thức ấy của vị này biến hoại, đổi khác. Vị này khi thức ấy biến hoại, đổi khác, khởi lên sầu, bi, khổ, ưu, não.</p><p>`[Vi-n 9]` Như vậy, này các Tỷ-kheo, là chấp thủ và ưu não.</p><p>`[Vi-n 10]` Này các Tỷ-kheo, như thế nào là không chấp thủ và không ưu não?</p><p>`[Vi-n 11]` Ở đây, này các Tỷ-kheo, vị Ða văn Thánh đệ tử quán sắc: “Ðây không phải của tôi, đây không phải là tôi, đây không phải là tự ngã của tôi”. Sắc ấy của vị này biến hoại, đổi khác. Vị này, khi sắc biến hoại, đổi khác, không khởi lên sầu, bi, khổ, ưu, não.</p><p>`[Vi-n 12]` … quán thọ: “Ðây không phải của tôi.”.</p><p>`[Vi-n 13]` … quán tưởng: “Ðây không phải của tôi.”.</p><p>`[Vi-n 14]` … quán các hành: “Ðây không phải của tôi.”.</p><p>`[Vi-n 15]` … quán thức: “Ðây không phải của tôi, đây không phải là tôi, đây không phải tự ngã của tôi”. Thức ấy của vị này biến hoại, đổi khác. Vị này, khi thức ấy biến hoại, đổi khác, không khởi lên sầu, bi, khổ, ưu, não.</p><p>`[Vi-n 16]` Như vậy, này các Tỷ-kheo, là không chấp thủ, không ưu não.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

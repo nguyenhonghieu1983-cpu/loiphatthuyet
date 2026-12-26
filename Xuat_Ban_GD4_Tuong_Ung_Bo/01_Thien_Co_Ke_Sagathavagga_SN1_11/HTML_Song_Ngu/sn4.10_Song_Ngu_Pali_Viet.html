@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 4.10 — Kinh Tuổi Thọ Thứ Hai (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 4.10 · Kinh Tuổi Thọ Thứ Hai</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn4.9_Song_Ngu_Pali_Viet.html">&larr; SN 4.9</a> · <a class="nav-link" href="sn4.11_Song_Ngu_Pali_Viet.html">SN 4.11 &rarr;</a></div>
+    <h1 class="doc-title">SN 4.10 — Kinh Tuổi Thọ Thứ Hai</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Dutiyaāyusutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Có Kệ (Sagāthavagga) — Tương Ưng Ác Ma (Mārasaṁyutta) — Phẩm 1: Phẩm Thứ Nhất (Paṭhamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 26 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn4.10:0.1"><div class="vi-line"><span class="seg-id">sn4.10:0.1</span> Tương Ưng Bộ Kinh 4.10</div><div class="pali-line">Saṁyutta Nikāya 4.10</div></div><div class="seg seg-para" id="seg-sn4.10:0.2"><div class="vi-line"><span class="seg-id">sn4.10:0.2</span> 1. Phẩm Thứ Nhất (Paṭhamavagga)</div><div class="pali-line">1. Paṭhamavagga</div></div><div class="seg seg-h1" id="seg-sn4.10:0.3"><div class="vi-line"><span class="seg-id">sn4.10:0.3</span> Kinh Tuổi Thọ Thứ Hai (Dutiyaāyusutta)</div><div class="pali-line">Dutiyaāyusutta</div></div><div class="seg seg-para" id="seg-sn4.10:1.1"><div class="vi-line"><span class="seg-id">sn4.10:1.1</span> Tôi đã nghe như vầy:</div><div class="pali-line">Evaṁ me sutaṁ—</div><div class="diff-note"><strong>Đối chiếu (sn4.10:1.1):</strong> Đối chiếu HT. Thích Minh Châu: Tại Rājagaha (Vương Xá). Tại đây, Thế Tôn nói như sau: — Phục hồi đầy đủ sn4.10:1.1–1.2 và bung lược ký &#x27;…pe…&#x27; tại sn4.10:1.3 dựa theo sn4.9:1.3–1.6.</div></div><div class="seg seg-para" id="seg-sn4.10:1.2"><div class="vi-line"><span class="seg-id">sn4.10:1.2</span> Một thời, Thế Tôn trú tại thành Vương Xá, trong Trúc Lâm, tại chỗ nuôi dưỡng loài sóc.</div><div class="pali-line">ekaṁ samayaṁ bhagavā rājagahe viharati veḷuvane kalandakanivāpe.</div></div><div class="seg seg-para" id="seg-sn4.10:1.3"><div class="vi-line"><span class="seg-id">sn4.10:1.3</span> Tại đó, Thế Tôn gọi các Tỷ-kheo: “Này các Tỷ-kheo.” “Bạch Thế Tôn”, các Tỷ-kheo ấy vâng đáp Thế Tôn. Thế Tôn thuyết giảng như sau:</div><div class="pali-line">Tatra kho bhagavā …pe… etadavoca:</div></div><div class="seg seg-para" id="seg-sn4.10:2.1"><div class="vi-line"><span class="seg-id">sn4.10:2.1</span> “Này các Tỷ-kheo, ngắn ngủi thay là tuổi thọ của loài người.</div><div class="pali-line">“Appamidaṁ, bhikkhave, manussānaṁ āyu.</div></div><div class="seg seg-para" id="seg-sn4.10:2.2"><div class="vi-line"><span class="seg-id">sn4.10:2.2</span> Đời sau là nơi phải đi đến; điều thiện lành cần phải làm; đời sống Phạm hạnh cần phải thực hành.</div><div class="pali-line">Gamanīyo samparāyo, kattabbaṁ kusalaṁ, caritabbaṁ brahmacariyaṁ.</div></div><div class="seg seg-para" id="seg-sn4.10:2.3"><div class="vi-line"><span class="seg-id">sn4.10:2.3</span> Đối với ai đã sinh ra, không có sự bất tử.</div><div class="pali-line">Natthi jātassa amaraṇaṁ.</div></div><div class="seg seg-para" id="seg-sn4.10:2.4"><div class="vi-line"><span class="seg-id">sn4.10:2.4</span> Này các Tỷ-kheo, ai sống lâu thì chỉ được một trăm năm, hoặc hơn một chút.”</div><div class="pali-line">Yo, bhikkhave, ciraṁ jīvati, so vassasataṁ appaṁ vā bhiyyo”ti.</div></div><div class="seg seg-para" id="seg-sn4.10:3.1"><div class="vi-line"><span class="seg-id">sn4.10:3.1</span> Rồi Ác ma đi đến chỗ Thế Tôn; sau khi đến, liền nói với Thế Tôn bằng bài kệ:</div><div class="pali-line">Atha kho māro pāpimā yena bhagavā tenupasaṅkami; upasaṅkamitvā bhagavantaṁ gāthāya ajjhabhāsi:</div></div><div class="seg seg-verse" id="seg-sn4.10:4.1"><div class="vi-line"><span class="seg-id">sn4.10:4.1</span> “Ngày và đêm không trôi qua,</div><div class="pali-line">“Nāccayanti ahorattā,</div></div><div class="seg seg-verse" id="seg-sn4.10:4.2"><div class="vi-line"><span class="seg-id">sn4.10:4.2</span> mạng sống chẳng chấm dứt;</div><div class="pali-line">Jīvitaṁ nūparujjhati;</div></div><div class="seg seg-verse" id="seg-sn4.10:4.3"><div class="vi-line"><span class="seg-id">sn4.10:4.3</span> tuổi thọ của người đời cứ xoay vần,</div><div class="pali-line">Āyu anupariyāyati maccānaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn4.10:4.4"><div class="vi-line"><span class="seg-id">sn4.10:4.4</span> như vành xe theo càng xe.”</div><div class="pali-line">Nemīva rathakubbaran”ti.</div></div><div class="seg seg-verse" id="seg-sn4.10:5.1"><div class="vi-line"><span class="seg-id">sn4.10:5.1</span> “Ngày và đêm vẫn trôi qua,</div><div class="pali-line">“Accayanti ahorattā,</div></div><div class="seg seg-verse" id="seg-sn4.10:5.2"><div class="vi-line"><span class="seg-id">sn4.10:5.2</span> mạng sống đang chấm dứt;</div><div class="pali-line">jīvitaṁ uparujjhati;</div></div><div class="seg seg-verse" id="seg-sn4.10:5.3"><div class="vi-line"><span class="seg-id">sn4.10:5.3</span> tuổi thọ của người đời dần cạn kiệt,</div><div class="pali-line">Āyu khīyati maccānaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn4.10:5.4"><div class="vi-line"><span class="seg-id">sn4.10:5.4</span> như nước trong các dòng suối nhỏ.”</div><div class="pali-line">kunnadīnaṁva odakan”ti.</div><div class="diff-note"><strong>Đối chiếu (sn4.10:5.4):</strong> Đối chiếu HT. Thích Minh Châu: Như suối nhỏ đầu non. — Dịch sát &#x27;odakaṁ&#x27; (nước) và &#x27;kunnadīnaṁ&#x27; (các dòng suối nhỏ), loại bỏ chi tiết thêm thắt &#x27;đầu non&#x27; không có trong Pāli MS.</div></div><div class="seg seg-para" id="seg-sn4.10:6.1"><div class="vi-line"><span class="seg-id">sn4.10:6.1</span> Rồi Ác ma biết rằng: “Thế Tôn biết ta, bậc Thiện Thệ biết ta”, buồn khổ, u sầu, liền biến mất ngay tại chỗ ấy.</div><div class="pali-line">Atha kho māro pāpimā “jānāti maṁ bhagavā, jānāti maṁ sugato”ti dukkhī dummano tatthevantaradhāyīti.</div></div><div class="seg seg-para" id="seg-sn4.10:6.2"><div class="vi-line"><span class="seg-id">sn4.10:6.2</span> Hết phẩm thứ nhất.</div><div class="pali-line">Paṭhamo vaggo.</div><div class="diff-note"><strong>Đối chiếu (sn4.10:6.2):</strong> Đối chiếu HT. Thích Minh Châu: (không dịch) — Phục hồi đầy đủ dòng kết Phẩm 1 (&#x27;Paṭhamo vaggo.&#x27;) và bài kệ tóm tắt (&#x27;Tassuddānaṁ&#x27;, sn4.10:7.0–7.4) bị bản HTMC tỉnh lược hoàn toàn.</div></div><div class="seg seg-para" id="seg-sn4.10:7.0"><div class="vi-line"><span class="seg-id">sn4.10:7.0</span> Kệ tóm tắt phẩm này:</div><div class="pali-line">Tassuddānaṁ</div></div><div class="seg seg-verse" id="seg-sn4.10:7.1"><div class="vi-line"><span class="seg-id">sn4.10:7.1</span> Khổ Hạnh và Voi Chúa,</div><div class="pali-line">Tapokammañca nāgo ca,</div></div><div class="seg seg-verse" id="seg-sn4.10:7.2"><div class="vi-line"><span class="seg-id">sn4.10:7.2</span> Đẹp và hai kinh Lưới,</div><div class="pali-line">subhaṁ pāsena te duve;</div></div><div class="seg seg-verse" id="seg-sn4.10:7.3"><div class="vi-line"><span class="seg-id">sn4.10:7.3</span> Con Rắn, Ngủ, Hoan Hỷ,</div><div class="pali-line">Sappo supati nandanaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn4.10:7.4"><div class="vi-line"><span class="seg-id">sn4.10:7.4</span> cùng hai kinh Tuổi Thọ nữa.</div><div class="pali-line">āyunā apare duveti.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn4.9_Song_Ngu_Pali_Viet.html">&larr; SN 4.9</a> · <a class="nav-link" href="sn4.11_Song_Ngu_Pali_Viet.html">SN 4.11 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>4.10. Tuổi Thọ</h2><p>- **Mã kinh:** `SN 4.10` (*Dutiyaāyusutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 4 — Mārasaṁyutta<br>- **Phẩm / Chương:** I: Phẩm Thứ Nhất<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 4.10 — *Dutiyaāyusutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN04/sn4.10_Dutiyaayusutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn4.10/vi/minh_chau](https://suttacentral.net/sn4.10/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Tại *Rājagaha* (Vương Xá).</p><p>Tại đây, Thế Tôn nói như sau:</p><p>—Này các Tỷ-kheo, ngắn ngủi thay là tuổi thọ loài Người ở đời này, rồi phải ra đi trong tương lai! Hãy làm điều lành. Hãy sống Phạm hạnh. Không có gì sanh ra lại không bị tử vong. Này các Tỷ-kheo, người sống lâu chỉ có một trăm năm, hoặc ít hơn, hoặc nhiều hơn.</p><p>`[Vi-n 2]` Rồi Ác ma đi đến Thế Tôn; sau khi đến, nói lên bài kệ này với Thế Tôn:</p><p>&gt; Ngày đêm không trôi qua,<br>&gt; Thọ mạng không chấm dứt,<br>&gt; Thọ mạng người xoay vần,<br>&gt; Như vành theo trục xe.<br>&gt;<br>&gt; Ngày đêm có trôi qua,<br>&gt; Thọ mạng có chấm dứt,<br>&gt; Mạng người phải khô cạn,<br>&gt; Như suối nhỏ đầu non.</p><p>`[Vi-n 4]` Rồi Ác ma biết được: “Thế Tôn đã biết ta, Thiện Thệ đã biết ta”, buồn khổ, thất vọng, liền biến mất tại chỗ ấy.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

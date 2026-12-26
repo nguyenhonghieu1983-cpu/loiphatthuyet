@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 1.48 — Kinh Kỳ Viên (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 1.48 · Kinh Kỳ Viên</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn1.47_Song_Ngu_Pali_Viet.html">&larr; SN 1.47</a> · <a class="nav-link" href="sn1.49_Song_Ngu_Pali_Viet.html">SN 1.49 &rarr;</a></div>
+    <h1 class="doc-title">SN 1.48 — Kinh Kỳ Viên</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Jetavanasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Có Kệ (Sagāthavagga) — Tương Ưng Chư Thiên (Devatāsaṁyutta) — Phẩm 5: Phẩm Bốc Cháy (Ādittavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 19 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn1.48:0.1"><div class="vi-line"><span class="seg-id">sn1.48:0.1</span> Tương Ưng Bộ Kinh 1.48</div><div class="pali-line">Saṁyutta Nikāya 1.48</div></div><div class="seg seg-para" id="seg-sn1.48:0.2"><div class="vi-line"><span class="seg-id">sn1.48:0.2</span> 5. Phẩm Bốc Cháy (Ādittavagga)</div><div class="pali-line">5. Ādittavagga</div></div><div class="seg seg-h1" id="seg-sn1.48:0.3"><div class="vi-line"><span class="seg-id">sn1.48:0.3</span> Kinh Kỳ Viên (Jetavanasutta)</div><div class="pali-line">Jetavanasutta</div></div><div class="seg seg-verse" id="seg-sn1.48:1.1"><div class="vi-line"><span class="seg-id">sn1.48:1.1</span> “Quả thật đây chính là Kỳ Viên ấy,</div><div class="pali-line">“Idañhi taṁ jetavanaṁ,</div></div><div class="seg seg-verse" id="seg-sn1.48:1.2"><div class="vi-line"><span class="seg-id">sn1.48:1.2</span> nơi Tăng đoàn các bậc ẩn sĩ lui tới,</div><div class="pali-line">isisaṅghanisevitaṁ;</div><div class="diff-note"><strong>Đối chiếu (sn1.48:1.2):</strong> Ghi chú đối chiếu: Isisaṅgha = &#x27;Tăng đoàn các bậc ẩn sĩ&#x27; (đồng nhất với isī ở sn1.44:1.4 và mahesiṁ ở sn1.45:1.4); nisevitaṁ = &#x27;lui tới / thường trú ngụ&#x27;.</div></div><div class="seg seg-verse" id="seg-sn1.48:1.3"><div class="vi-line"><span class="seg-id">sn1.48:1.3</span> nơi bậc Pháp Vương trú ngụ,</div><div class="pali-line">Āvutthaṁ dhammarājena,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn1.48:1.4"><div class="vi-line"><span class="seg-id">sn1.48:1.4</span> làm sinh khởi niềm hoan hỷ cho con.</div><div class="pali-line">pītisañjananaṁ mama.</div></div><div class="seg seg-verse" id="seg-sn1.48:2.1"><div class="vi-line"><span class="seg-id">sn1.48:2.1</span> Nghiệp, minh và Pháp,</div><div class="pali-line">Kammaṁ vijjā ca dhammo ca,</div><div class="diff-note"><strong>Đối chiếu (sn1.48:2.1):</strong> Ghi chú đối chiếu: Bảo toàn trọn vẹn TM, sửa hai lỗi của HTMC: tách rõ ba danh từ kammaṁ, vijjā, dhammo (HTMC nhập &#x27;Nghiệp minh&#x27; và tự thêm &#x27;tâm&#x27; vào &#x27;tâm pháp&#x27;, cũng lặp lại lỗi &#x27;tâm pháp&#x27; ở 3.3); dịch maccā là &#x27;loài hữu tử&#x27; (mortals) chính xác hơn &#x27;chúng sinh&#x27;.</div></div><div class="seg seg-verse" id="seg-sn1.48:2.2"><div class="vi-line"><span class="seg-id">sn1.48:2.2</span> giới và nếp sống tối thượng;</div><div class="pali-line">sīlaṁ jīvitamuttamaṁ;</div></div><div class="seg seg-verse" id="seg-sn1.48:2.3"><div class="vi-line"><span class="seg-id">sn1.48:2.3</span> nhờ đó loài hữu tử được thanh tịnh,</div><div class="pali-line">Etena maccā sujjhanti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn1.48:2.4"><div class="vi-line"><span class="seg-id">sn1.48:2.4</span> chứ không phải do dòng tộc hay tài sản.</div><div class="pali-line">na gottena dhanena vā.</div></div><div class="seg seg-verse" id="seg-sn1.48:3.1"><div class="vi-line"><span class="seg-id">sn1.48:3.1</span> Bởi vậy, người có trí,</div><div class="pali-line">Tasmā hi paṇḍito poso,</div></div><div class="seg seg-verse" id="seg-sn1.48:3.2"><div class="vi-line"><span class="seg-id">sn1.48:3.2</span> khi thấy rõ lợi ích của chính mình,</div><div class="pali-line">sampassaṁ atthamattano;</div></div><div class="seg seg-verse" id="seg-sn1.48:3.3"><div class="vi-line"><span class="seg-id">sn1.48:3.3</span> nên như lý quán xét Pháp,</div><div class="pali-line">Yoniso vicine dhammaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn1.48:3.4"><div class="vi-line"><span class="seg-id">sn1.48:3.4</span> như vậy sẽ được thanh tịnh trong đó.</div><div class="pali-line">evaṁ tattha visujjhati.</div></div><div class="seg seg-verse" id="seg-sn1.48:4.1"><div class="vi-line"><span class="seg-id">sn1.48:4.1</span> Như Xá-lợi-phất về trí tuệ,</div><div class="pali-line">Sāriputtova paññāya,</div></div><div class="seg seg-verse" id="seg-sn1.48:4.2"><div class="vi-line"><span class="seg-id">sn1.48:4.2</span> về giới và về sự tịch tịnh;</div><div class="pali-line">sīlena upasamena ca;</div></div><div class="seg seg-verse" id="seg-sn1.48:4.3"><div class="vi-line"><span class="seg-id">sn1.48:4.3</span> dẫu vị Tỷ-kheo nào đã sang đến bờ bên kia,</div><div class="pali-line">Yopi pāraṅgato bhikkhu,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn1.48:4.4"><div class="vi-line"><span class="seg-id">sn1.48:4.4</span> cũng chỉ có thể đạt đến chừng ấy là cùng.”</div><div class="pali-line">etāvaparamo siyā”ti.</div><div class="diff-note"><strong>Đối chiếu (sn1.48:4.4):</strong> Ghi chú đối chiếu: Hiệu đính giáo lý trọng yếu (giữ nguyên TM): etāvaparamo siyā nghĩa là &#x27;tối đa cũng chỉ đạt đến chừng ấy (ngang bằng Tôn giả Xá-lợi-phất)&#x27;. HTMC dịch &#x27;Ở đây là tối thượng&#x27; bỏ mất cấu trúc so sánh lấy Xá-lợi-phất làm đỉnh chuẩn về trí tuệ, giới và tịch tịnh.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn1.47_Song_Ngu_Pali_Viet.html">&larr; SN 1.47</a> · <a class="nav-link" href="sn1.49_Song_Ngu_Pali_Viet.html">SN 1.49 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>1.48. Kỳ Viên</h2><p>- **Mã kinh:** `SN 1.48` (*Jetavanasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 1 — Devatāsaṁyutta<br>- **Phẩm / Chương:** V: Phẩm Thiêu Cháy<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 1.48 — *Jetavanasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN01/sn1.48_Jetavanasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn1.48/vi/minh_chau](https://suttacentral.net/sn1.48/vi/minh_chau)</p><p>---</p><p>&gt; Ðây là rừng Kỳ Viên.<br>&gt; Chỗ trú xứ Thánh chúng,<br>&gt; Chỗ ở đấng Pháp Vương,<br>&gt; Khiến tâm con hoan hỷ.<br>&gt; Nghiệp minh và tâm pháp,<br>&gt; Giới và tối thắng mạng,<br>&gt; Chính những diệu pháp ấy,<br>&gt; Khiến chúng sanh thanh tịnh,<br>&gt; Không phải vì dòng họ,<br>&gt; Không phải vì tài sản.<br>&gt; Do vậy bậc Hiền trí,<br>&gt; Thấy lợi ích chính mình,<br>&gt; Chánh giác sát tâm pháp,<br>&gt; Như vậy được thanh tịnh.<br>&gt; Như ngài Xá-lợi-phất,<br>&gt; Tuệ giới và tịch tịnh,<br>&gt; Tỷ-kheo đến bờ giác,<br>&gt; Ở đây là tối thượng.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

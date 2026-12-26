@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 56.31 — Kinh Rừng Sīsapā (Sīsapāvanasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 56.31 · Kinh Rừng Sīsapā (Sīsapāvanasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn56.30_Song_Ngu_Pali_Viet.html">&larr; SN 56.30</a> · <a class="nav-link" href="sn56.32_Song_Ngu_Pali_Viet.html">SN 56.32 &rarr;</a></div>
+    <h1 class="doc-title">SN 56.31 — Kinh Rừng Sīsapā (Sīsapāvanasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Sīsapāvanasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Đại Phẩm (Mahāvagga) — Tương Ưng Sự Thật (Saccasaṁyutta) — Phẩm 4: Phẩm Rừng Sīsapā (Sīsapāvanavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 21 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn56.31:0.1"><div class="vi-line"><span class="seg-id">sn56.31:0.1</span> Tương Ưng Bộ 56.31</div><div class="pali-line">Saṁyutta Nikāya 56.31</div></div><div class="seg seg-para" id="seg-sn56.31:0.2"><div class="vi-line"><span class="seg-id">sn56.31:0.2</span> 4. Phẩm Rừng Sīsapā</div><div class="pali-line">4. Sīsapāvanavagga</div></div><div class="seg seg-h1" id="seg-sn56.31:0.3"><div class="vi-line"><span class="seg-id">sn56.31:0.3</span> Kinh Rừng Sīsapā (Sīsapāvanasutta)</div><div class="pali-line">Sīsapāvanasutta</div><div class="diff-note"><strong>Đối chiếu (sn56.31:0.3):</strong> Ghi chú đối chiếu: </div></div><div class="seg seg-para" id="seg-sn56.31:1.1"><div class="vi-line"><span class="seg-id">sn56.31:1.1</span> Một thời, Thế Tôn trú ở Kosambī, tại rừng Sīsapā.</div><div class="pali-line">Ekaṁ samayaṁ bhagavā kosambiyaṁ viharati sīsapāvane.</div></div><div class="seg seg-para" id="seg-sn56.31:1.2"><div class="vi-line"><span class="seg-id">sn56.31:1.2</span> Rồi Thế Tôn cầm một ít lá sīsapā trong tay, gọi bảo các Tỷ-kheo:</div><div class="pali-line">Atha kho bhagavā parittāni sīsapāpaṇṇāni pāṇinā gahetvā bhikkhū āmantesi:</div><div class="diff-note"><strong>Đối chiếu (sn56.31:1.2):</strong> Ghi chú đối chiếu: R1-09 ACCEPTED: thống nhất viết thường danh từ loài cây Pāli &#x27;lá sīsapā&#x27; (áp dụng cả 1.5, 1.6); giữ viết hoa địa danh &#x27;rừng Sīsapā&#x27; và tiêu đề.</div></div><div class="seg seg-para" id="seg-sn56.31:1.3"><div class="vi-line"><span class="seg-id">sn56.31:1.3</span> “Này các Tỷ-kheo, các ông nghĩ thế nào,</div><div class="pali-line">“Taṁ kiṁ maññatha, bhikkhave,</div></div><div class="seg seg-para" id="seg-sn56.31:1.4"><div class="vi-line"><span class="seg-id">sn56.31:1.4</span> số nào nhiều hơn—</div><div class="pali-line">katamaṁ nu kho bahutaraṁ—</div></div><div class="seg seg-para" id="seg-sn56.31:1.5"><div class="vi-line"><span class="seg-id">sn56.31:1.5</span> một ít lá sīsapā mà Ta đang cầm trong tay hay là những lá ở phía trên trong rừng Sīsapā?”</div><div class="pali-line">yāni vā mayā parittāni sīsapāpaṇṇāni pāṇinā gahitāni yadidaṁ upari sīsapāvane”ti?</div><div class="diff-note"><strong>Đối chiếu (sn56.31:1.5):</strong> Ghi chú đối chiếu: R1-08 MODIFIED &amp; R1-09 ACCEPTED: diễn đạt tự nhiên &#x27;ở phía trên trong rừng Sīsapā&#x27; (áp dụng cả 1.7, không thêm &#x27;cây&#x27;) và viết thường &#x27;lá sīsapā&#x27;.</div></div><div class="seg seg-para" id="seg-sn56.31:1.6"><div class="vi-line"><span class="seg-id">sn56.31:1.6</span> “Bạch Thế Tôn, một ít lá sīsapā mà Thế Tôn đang cầm trong tay thật là ít ỏi;</div><div class="pali-line">“Appamattakāni, bhante, bhagavatā parittāni sīsapāpaṇṇāni pāṇinā gahitāni;</div></div><div class="seg seg-para" id="seg-sn56.31:1.7"><div class="vi-line"><span class="seg-id">sn56.31:1.7</span> còn nhiều hơn hẳn chính là những lá ở phía trên trong rừng Sīsapā.”</div><div class="pali-line">atha kho etāneva bahutarāni yadidaṁ upari sīsapāvane”ti.</div></div><div class="seg seg-para" id="seg-sn56.31:1.8"><div class="vi-line"><span class="seg-id">sn56.31:1.8</span> “Cũng vậy, này các Tỷ-kheo, những gì Ta đã thắng tri mà không tuyên thuyết cho các ông còn nhiều hơn hẳn.</div><div class="pali-line">“Evameva kho, bhikkhave, etadeva bahutaraṁ yaṁ vo mayā abhiññāya anakkhātaṁ.</div><div class="phil-note"><strong>Ngữ văn học (sn56.31:1.8):</strong> Khảo dị ấn bản giữa Mahāsaṅgīti (Bilara) và PTS/HTMC: nguyên bản MS chỉ có một vế &#x27;etadeva bahutaraṁ yaṁ vo mayā abhiññāya anakkhātaṁ&#x27; (những gì Ta đã thắng tri mà không tuyên thuyết còn nhiều hơn hẳn), không có vế thứ hai &#x27;appamattakaṁ ... akkhātaṁ&#x27; như bản PTS/EN Sujato hay bản HTMC (&#x27;Thật là quá ít những gì mà Ta đã nói ra!&#x27;). Bản dịch cuối giữ trung thành 1-1 theo MS Bilara.</div><div class="diff-note"><strong>Đối chiếu (sn56.31:1.8):</strong> Ghi chú đối chiếu: </div></div><div class="seg seg-para" id="seg-sn56.31:1.9"><div class="vi-line"><span class="seg-id">sn56.31:1.9</span> Và tại sao, này các Tỷ-kheo, Ta lại không tuyên thuyết điều ấy?</div><div class="pali-line">Kasmā cetaṁ, bhikkhave, mayā anakkhātaṁ?</div></div><div class="seg seg-para" id="seg-sn56.31:1.10"><div class="vi-line"><span class="seg-id">sn56.31:1.10</span> Bởi vì, này các Tỷ-kheo, điều ấy không liên hệ đến mục đích, không thuộc căn bản Phạm hạnh, không đưa đến yếm ly, ly tham, đoạn diệt, an tịnh, thắng trí, giác ngộ, Niết-bàn;</div><div class="pali-line">Na hetaṁ, bhikkhave, atthasaṁhitaṁ nādibrahmacariyakaṁ na nibbidāya na virāgāya na nirodhāya na upasamāya na abhiññāya na sambodhāya na nibbānāya saṁvattati;</div></div><div class="seg seg-para" id="seg-sn56.31:1.11"><div class="vi-line"><span class="seg-id">sn56.31:1.11</span> cho nên Ta không tuyên thuyết điều ấy.</div><div class="pali-line">tasmā taṁ mayā anakkhātaṁ.</div></div><div class="seg seg-para" id="seg-sn56.31:2.1"><div class="vi-line"><span class="seg-id">sn56.31:2.1</span> Và điều gì, này các Tỷ-kheo, Ta đã tuyên thuyết?</div><div class="pali-line">Kiñca, bhikkhave, mayā akkhātaṁ?</div></div><div class="seg seg-para" id="seg-sn56.31:2.2"><div class="vi-line"><span class="seg-id">sn56.31:2.2</span> ‘Đây là Khổ’, này các Tỷ-kheo, Ta đã tuyên thuyết; ‘Đây là Khổ tập’, Ta đã tuyên thuyết; ‘Đây là Khổ diệt’, Ta đã tuyên thuyết; ‘Đây là Con đường đưa đến Khổ diệt’, Ta đã tuyên thuyết.</div><div class="pali-line">‘Idaṁ dukkhan’ti, bhikkhave, mayā akkhātaṁ, ‘ayaṁ dukkhasamudayo’ti mayā akkhātaṁ, ‘ayaṁ dukkhanirodho’ti mayā akkhātaṁ, ‘ayaṁ dukkhanirodhagāminī paṭipadā’ti mayā akkhātaṁ.</div></div><div class="seg seg-para" id="seg-sn56.31:3.1"><div class="vi-line"><span class="seg-id">sn56.31:3.1</span> Và tại sao, này các Tỷ-kheo, Ta lại tuyên thuyết điều ấy?</div><div class="pali-line">Kasmā cetaṁ, bhikkhave, mayā akkhātaṁ?</div></div><div class="seg seg-para" id="seg-sn56.31:3.2"><div class="vi-line"><span class="seg-id">sn56.31:3.2</span> Bởi vì, này các Tỷ-kheo, điều ấy liên hệ đến mục đích, điều ấy thuộc căn bản Phạm hạnh, điều ấy đưa đến yếm ly, ly tham, đoạn diệt, an tịnh, thắng trí, giác ngộ, Niết-bàn;</div><div class="pali-line">Etañhi, bhikkhave, atthasaṁhitaṁ etaṁ ādibrahmacariyakaṁ etaṁ nibbidāya virāgāya nirodhāya upasamāya abhiññāya sambodhāya nibbānāya saṁvattati;</div></div><div class="seg seg-para" id="seg-sn56.31:3.3"><div class="vi-line"><span class="seg-id">sn56.31:3.3</span> cho nên Ta đã tuyên thuyết điều ấy.</div><div class="pali-line">tasmā taṁ mayā akkhātaṁ.</div></div><div class="seg seg-para" id="seg-sn56.31:4.1"><div class="vi-line"><span class="seg-id">sn56.31:4.1</span> Do vậy, này các Tỷ-kheo, cần phải nỗ lực chuyên tâm: ‘Đây là Khổ’ … cần phải nỗ lực chuyên tâm: ‘Đây là Con đường đưa đến Khổ diệt’.”</div><div class="pali-line">Tasmātiha, bhikkhave, ‘idaṁ dukkhan’ti yogo karaṇīyo …pe… ‘ayaṁ dukkhanirodhagāminī paṭipadā’ti yogo karaṇīyo”ti.</div></div><div class="seg seg-para" id="seg-sn56.31:4.2"><div class="vi-line"><span class="seg-id">sn56.31:4.2</span> Kinh thứ nhất.</div><div class="pali-line">Paṭhamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn56.30_Song_Ngu_Pali_Viet.html">&larr; SN 56.30</a> · <a class="nav-link" href="sn56.32_Song_Ngu_Pali_Viet.html">SN 56.32 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>56.31. Simsapà</h2><p>- **Mã kinh:** `SN 56.31` (*Sīsapāvanasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 56 — Saccasaṁyutta<br>- **Phẩm / Chương:** IV: Phẩm Rừng<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 56.31 — *Sīsapāvanasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN56/sn56.31_Sisapavanasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn56.31/vi/minh_chau](https://suttacentral.net/sn56.31/vi/minh_chau)</p><p>---</p><p>Simsapà</p><p>`[Vi-n 1]` Một thời, Thế Tôn trú ở *Kosambi*, tại rừng Simsapà.</p><p>`[Vi-n 2]` Rồi Thế Tôn lấy tay nhặt lên một ít lá Simsapà, rồi bảo các Tỷ-kheo:</p><p>—Các Ông nghĩ thế nào, này các Tỷ-kheo, cái gì là nhiều hơn, một số ít lá Simsapà mà Ta nắm lấy trong tay, hay lá trong rừng Simsapà?</p><p>—Thật là quá ít, bạch Thế Tôn, một ít lá Simsapà mà Thế Tôn nắm lấy trong tay, và thật là quá nhiều lá trong rừng Simsapà.</p><p>`[Vi-n 3]` —Cũng vậy, này các Tỷ-kheo, thật là quá nhiều, những gì Ta đã thắng tri mà không nói cho các Ông! Thật là quá ít những gì mà Ta đã nói ra!</p><p>`[Vi-n 4]` Nhưng tại sao, này các Tỷ-kheo, Ta lại không nói ra những điều ấy? Vì rằng, này các Tỷ-kheo, những điều ấy không liên hệ đến mục đích, không phải là căn bản cho Phạm hạnh, không đưa đến yếm ly, ly tham, đoạn diệt, an tịnh, thắng trí, giác ngộ, Niết-bàn. Do vậy, Ta không nói lên những điều ấy.</p><p>`[Vi-n 5]` Và này các Tỷ-kheo, điều gì mà Ta nói? “Ðây là Khổ”, này các Tỷ-kheo, là điều Ta nói. “Ðây là Khổ tập”, là điều Ta nói. “Ðây là Khổ diệt”, là điều Ta nói. “Ðây là Con Ðường đưa đến Khổ diệt”, là điều Ta nói.</p><p>`[Vi-n 6]` Nhưng tại sao, này các Tỷ-kheo, Ta lại nói ra những điều ấy? Vì rằng, này các Tỷ-kheo, những điều ấy liên hệ đến mục đích, là căn bản cho Phạm hạnh, đưa đến yếm ly, ly tham, đoạn diệt, an tịnh, thắng trí, giác ngộ, Niết-bàn. Do vậy, Ta nói lên những điều ấy.</p><p>`[Vi-n 7]` Do vậy, này các Tỷ-kheo, một cố gắng cần phải làm để rõ biết: “Ðây là Khổ” … một cố gắng cần phải làm để rõ biết: “Ðây là Con Ðường đưa đến Khổ diệt”.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

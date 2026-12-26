@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 12.26 — Kinh Upavāṇa (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 12.26 · Kinh Upavāṇa</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP2_THIEN_NHAN_DUYEN.html">Mục lục</a> · <a class="nav-link" href="sn12.25_Song_Ngu_Pali_Viet.html">&larr; SN 12.25</a> · <a class="nav-link" href="sn12.27_Song_Ngu_Pali_Viet.html">SN 12.27 &rarr;</a></div>
+    <h1 class="doc-title">SN 12.26 — Kinh Upavāṇa</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Upavāṇasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Nhân Duyên (Nidānavagga) — Tương Ưng Nhân Duyên (Nidānasaṁyutta) — Phẩm 3: Phẩm Mười Lực (Dasabalavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 23 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn12.26:0.1"><div class="vi-line"><span class="seg-id">sn12.26:0.1</span> Tương Ưng Bộ Kinh 12.26</div><div class="pali-line">Saṁyutta Nikāya 12.26</div></div><div class="seg seg-para" id="seg-sn12.26:0.2"><div class="vi-line"><span class="seg-id">sn12.26:0.2</span> 3. Phẩm Mười Lực (Dasabalavagga)</div><div class="pali-line">3. Dasabalavagga</div><div class="diff-note"><strong>Đối chiếu (sn12.26:0.2):</strong> Đối chiếu HT. Thích Minh Châu: III: Phẩm Mười Lực — Khóa cứng tiêu đề phẩm kèm tên Pāli chuẩn Mahāsaṅgīti (Dasabalavagga) cho toàn bộ 5 bài SN 12.26–12.30.</div></div><div class="seg seg-h1" id="seg-sn12.26:0.3"><div class="vi-line"><span class="seg-id">sn12.26:0.3</span> Kinh Upavāṇa</div><div class="pali-line">Upavāṇasutta</div><div class="diff-note"><strong>Đối chiếu (sn12.26:0.3):</strong> Đối chiếu HT. Thích Minh Châu: 12.26. Upavāna (Ưu-ba-ma-na) — Hiệu đính chính tả dấu phụ MS Upavāṇa (bản cũ mất dấu chấm dưới chữ ṇ và ghi phiên âm Hán-Việt lệch âm); đồng bộ 1.2, 3.1, 4.1, 5.1 và 30:3.3.</div></div><div class="seg seg-para" id="seg-sn12.26:1.1"><div class="vi-line"><span class="seg-id">sn12.26:1.1</span> Trú tại Xá-vệ.</div><div class="pali-line">Sāvatthiyaṁ viharati.</div></div><div class="seg seg-para" id="seg-sn12.26:1.2"><div class="vi-line"><span class="seg-id">sn12.26:1.2</span> Rồi Tôn giả Upavāṇa đi đến chỗ Thế Tôn; sau khi đến, đảnh lễ Thế Tôn rồi ngồi xuống một bên. Ngồi xuống một bên, Tôn giả Upavāṇa bạch Thế Tôn:</div><div class="pali-line">Atha kho āyasmā upavāṇo yena bhagavā tenupasaṅkami; upasaṅkamitvā bhagavantaṁ abhivādetvā ekamantaṁ nisīdi. Ekamantaṁ nisinno kho āyasmā upavāṇo bhagavantaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-sn12.26:2.1"><div class="vi-line"><span class="seg-id">sn12.26:2.1</span> “Bạch Thế Tôn, có một số Sa-môn và Bà-la-môn tuyên bố khổ do tự mình làm ra.</div><div class="pali-line">“Santi pana, bhante, eke samaṇabrāhmaṇā sayaṅkataṁ dukkhaṁ paññapenti.</div></div><div class="seg seg-para" id="seg-sn12.26:2.2"><div class="vi-line"><span class="seg-id">sn12.26:2.2</span> Bạch Thế Tôn, lại có một số Sa-môn và Bà-la-môn tuyên bố khổ do người khác làm ra.</div><div class="pali-line">Santi pana, bhante, eke samaṇabrāhmaṇā paraṅkataṁ dukkhaṁ paññapenti.</div></div><div class="seg seg-para" id="seg-sn12.26:2.3"><div class="vi-line"><span class="seg-id">sn12.26:2.3</span> Bạch Thế Tôn, lại có một số Sa-môn và Bà-la-môn tuyên bố khổ vừa do tự mình làm ra vừa do người khác làm ra.</div><div class="pali-line">Santi pana, bhante, eke samaṇabrāhmaṇā sayaṅkatañca paraṅkatañca dukkhaṁ paññapenti.</div></div><div class="seg seg-para" id="seg-sn12.26:2.4"><div class="vi-line"><span class="seg-id">sn12.26:2.4</span> Bạch Thế Tôn, lại có một số Sa-môn và Bà-la-môn tuyên bố khổ không do tự mình làm ra, không do người khác làm ra, mà ngẫu nhiên tự khởi.</div><div class="pali-line">Santi pana, bhante, eke samaṇabrāhmaṇā asayaṅkāraṁ aparaṅkāraṁ adhiccasamuppannaṁ dukkhaṁ paññapenti.</div><div class="diff-note"><strong>Đối chiếu (sn12.26:2.4):</strong> Đối chiếu HT. Thích Minh Châu: khổ do tự nhiên sinh. — Chuẩn hóa thuật ngữ khóa adhiccasamuppannaṁ (&#x27;ngẫu nhiên tự khởi&#x27;) theo v1.1.0-LOCKED, thay phương ngữ dạng phương ngữ cũ bằng &#x27;sinh&#x27;/&#x27;khởi&#x27;; đồng bộ 4.4 và 5.4.</div></div><div class="seg seg-para" id="seg-sn12.26:2.5"><div class="vi-line"><span class="seg-id">sn12.26:2.5</span> Ở đây, bạch Thế Tôn, đối với chúng con, Thế Tôn thuyết điều gì, tuyên giảng điều gì? Và chúng con trả lời như thế nào để nói đúng lời Thế Tôn đã dạy, không vu khống Thế Tôn bằng điều không có thật, giải thích đúng theo pháp, và không một lý lẽ phản bác hợp lý nào đi đến chỗ đáng bị khiển trách?”</div><div class="pali-line">Idha no, bhante, bhagavā kiṁvādī kimakkhāyī kathaṁ byākaramānā ca mayaṁ vuttavādino ceva bhagavato assāma, na ca bhagavantaṁ abhūtena abbhācikkheyyāma, dhammassa cānudhammaṁ byākareyyāma, na ca koci sahadhammiko vādānupāto gārayhaṁ ṭhānaṁ āgaccheyyā”ti?</div><div class="diff-note"><strong>Đối chiếu (sn12.26:2.5):</strong> Đối chiếu HT. Thích Minh Châu: Thế Tôn thuyết như thế nào, tuyên bố như thế nào? ... pháp chúng con trả lời là thuận pháp và một vị đồng pháp nào có muốn cật vấn cũng không tìm được lý do để chỉ trích? — T2 phản ánh &#x27;no&#x27; (&#x27;đối với chúng con&#x27;), tách rõ câu hỏi nội dung &#x27;kiṁvādī kimakkhāyī&#x27; (&#x27;thuyết điều gì, tuyên giảng điều gì&#x27;), sửa &#x27;dhammassa cānudhammaṁ&#x27; thành &#x27;giải thích đúng theo pháp&#x27;, và chỉnh &#x27;sahadhammiko vādānupāto ... āgaccheyya&#x27; thành &#x27;lý lẽ phản bác hợp lý nào đi đến chỗ đáng bị khiển trách&#x27;.</div></div><div class="seg seg-para" id="seg-sn12.26:3.1"><div class="vi-line"><span class="seg-id">sn12.26:3.1</span> “Này Upavāṇa, Ta đã nói khổ là do duyên sinh khởi.</div><div class="pali-line">“Paṭiccasamuppannaṁ kho, upavāṇa, dukkhaṁ vuttaṁ mayā.</div><div class="diff-note"><strong>Đối chiếu (sn12.26:3.1):</strong> Đối chiếu HT. Thích Minh Châu: —Này Upavāna, Ta đã nói khổ do duyên mà sinh. — Sửa dấu phụ MS Upavāṇa, đổi phương ngữ dạng cũ của &#x27;sinh&#x27; thành &#x27;sinh khởi&#x27; khớp phân từ paṭiccasamuppannaṁ.</div></div><div class="seg seg-para" id="seg-sn12.26:3.2"><div class="vi-line"><span class="seg-id">sn12.26:3.2</span> Do duyên gì?</div><div class="pali-line">Kiṁ paṭicca?</div></div><div class="seg seg-para" id="seg-sn12.26:3.3"><div class="vi-line"><span class="seg-id">sn12.26:3.3</span> Do duyên xúc.</div><div class="pali-line">Phassaṁ paṭicca.</div></div><div class="seg seg-para" id="seg-sn12.26:3.4"><div class="vi-line"><span class="seg-id">sn12.26:3.4</span> Nói như vậy thì người ấy nói đúng lời Ta đã dạy, không vu khống Ta bằng điều không có thật, giải thích đúng theo pháp, và không một lý lẽ phản bác hợp lý nào đi đến chỗ đáng bị khiển trách.</div><div class="pali-line">Iti vadaṁ vuttavādī ceva me assa, na ca maṁ abhūtena abbhācikkheyya, dhammassa cānudhammaṁ byākareyya, na ca koci sahadhammiko vādānupāto gārayhaṁ ṭhānaṁ āgaccheyya.</div><div class="diff-note"><strong>Đối chiếu (sn12.26:3.4):</strong> Đối chiếu HT. Thích Minh Châu: pháp được trả lời là thuận pháp và một vị đồng pháp nào có muốn cật vấn cũng không tìm được lý do để chỉ trích. — T2 đồng bộ hoàn toàn với sn12.26:2.5: sửa &#x27;đúng pháp và tùy pháp&#x27; thành &#x27;đúng theo pháp&#x27; và &#x27;đưa đến&#x27; thành &#x27;đi đến&#x27; cho nội động từ &#x27;āgaccheyya&#x27;, đổi &#x27;đúng pháp&#x27; lặp thành &#x27;hợp lý&#x27;.</div></div><div class="seg seg-para" id="seg-sn12.26:4.1"><div class="vi-line"><span class="seg-id">sn12.26:4.1</span> Trong đó, này Upavāṇa, những Sa-môn và Bà-la-môn nào tuyên bố khổ do tự mình làm ra, điều ấy cũng do duyên xúc.</div><div class="pali-line">Tatra, upavāṇa, ye te samaṇabrāhmaṇā sayaṅkataṁ dukkhaṁ paññapenti, tadapi phassapaccayā.</div></div><div class="seg seg-para" id="seg-sn12.26:4.2"><div class="vi-line"><span class="seg-id">sn12.26:4.2</span> Những vị nào …</div><div class="pali-line">Yepi te …pe…</div></div><div class="seg seg-para" id="seg-sn12.26:4.3"><div class="vi-line"><span class="seg-id">sn12.26:4.3</span> những vị nào …</div><div class="pali-line">yepi te …pe…</div></div><div class="seg seg-para" id="seg-sn12.26:4.4"><div class="vi-line"><span class="seg-id">sn12.26:4.4</span> những Sa-môn và Bà-la-môn nào tuyên bố khổ không do tự mình làm ra, không do người khác làm ra, mà ngẫu nhiên tự khởi, điều ấy cũng do duyên xúc.</div><div class="pali-line">yepi te samaṇabrāhmaṇā asayaṅkāraṁ aparaṅkāraṁ adhiccasamuppannaṁ dukkhaṁ paññapenti tadapi phassapaccayā.</div></div><div class="seg seg-para" id="seg-sn12.26:5.1"><div class="vi-line"><span class="seg-id">sn12.26:5.1</span> Trong đó, này Upavāṇa, đối với những Sa-môn và Bà-la-môn nào tuyên bố khổ do tự mình làm ra, thật không thể có trường hợp họ lại cảm thọ khi không có xúc.</div><div class="pali-line">Tatra, upavāṇa, ye te samaṇabrāhmaṇā sayaṅkataṁ dukkhaṁ paññapenti, te vata aññatra phassā paṭisaṁvedissantīti netaṁ ṭhānaṁ vijjati.</div><div class="diff-note"><strong>Đối chiếu (sn12.26:5.1):</strong> Đối chiếu HT. Thích Minh Châu: họ chắc chắn có thể tự cảm thọ không cần đến xúc; sự kiện như vậy không xảy ra. — T2 loại bỏ &#x27;nói rằng&#x27; làm sai vai trò tiểu từ &#x27;iti&#x27; + &#x27;vata&#x27; trong cấu trúc giả định bị phủ định; đồng bộ DN 1:3.58–3.71 (&#x27;đối với ... thật không thể có trường hợp họ lại cảm thọ khi không có xúc&#x27;) và nhân rộng &#x27;đối với&#x27; sang 5.2–5.4.</div></div><div class="seg seg-para" id="seg-sn12.26:5.2"><div class="vi-line"><span class="seg-id">sn12.26:5.2</span> Đối với những vị nào …</div><div class="pali-line">Yepi te …pe…</div></div><div class="seg seg-para" id="seg-sn12.26:5.3"><div class="vi-line"><span class="seg-id">sn12.26:5.3</span> đối với những vị nào …</div><div class="pali-line">yepi te …pe…</div></div><div class="seg seg-para" id="seg-sn12.26:5.4"><div class="vi-line"><span class="seg-id">sn12.26:5.4</span> đối với những Sa-môn và Bà-la-môn nào tuyên bố khổ không do tự mình làm ra, không do người khác làm ra, mà ngẫu nhiên tự khởi, thật không thể có trường hợp họ lại cảm thọ khi không có xúc.”</div><div class="pali-line">yepi te samaṇabrāhmaṇā asayaṅkāraṁ aparaṅkāraṁ adhiccasamuppannaṁ dukkhaṁ paññapenti, te vata aññatra phassā paṭisaṁvedissantīti netaṁ ṭhānaṁ vijjatī”ti.</div></div><div class="seg seg-para" id="seg-sn12.26:5.5"><div class="vi-line"><span class="seg-id">sn12.26:5.5</span> Kinh thứ sáu.</div><div class="pali-line">Chaṭṭhaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP2_THIEN_NHAN_DUYEN.html">Mục lục</a> · <a class="nav-link" href="sn12.25_Song_Ngu_Pali_Viet.html">&larr; SN 12.25</a> · <a class="nav-link" href="sn12.27_Song_Ngu_Pali_Viet.html">SN 12.27 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>12.26. Upavāna (Ưu-ba-ma-na)</h2><p>- **Mã kinh:** `SN 12.26` (*Upavāṇasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 12 — Nidānasaṁyutta<br>- **Phẩm / Chương:** III: Phẩm Mười Lực<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 12.26 — *Upavāṇasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN12/sn12.26_Upavanasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn12.26/vi/minh_chau](https://suttacentral.net/sn12.26/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` .. Trú ở *Sāvatthi*.</p><p>`[Vi-n 2]` Rồi Tôn giả *Upavāna* đi đến Thế Tôn; sau khi đến, đảnh lễ Thế Tôn rồi ngồi xuống một bên. Ngồi xuống một bên, Tôn giả *Upavāna* bạch Thế Tôn:</p><p>`[Vi-n 3]` —Bạch Thế Tôn, có những Sa-môn, Bà-la-môn tuyên bố khổ do tự mình làm. Bạch Thế Tôn lại có những Sa-môn, Bà-la-môn tuyên bố khổ do người khác làm. Bạch Thế Tôn, lại có những Sa-môn, Bà-la-môn tuyên bố khổ do tự mình làm và do người khác làm. Bạch Thế Tôn, lại có những Sa-môn, Bà-la-môn tuyên bố khổ không do tự mình làm, không do người khác làm, khổ do tự nhiên sanh.</p><p>`[Vi-n 4]` Ở đây, bạch Thế Tôn, Thế Tôn thuyết như thế nào, tuyên bố như thế nào? Và chúng con trả lời như thế nào để đáp đúng lời Thế Tôn tuyên bố; chúng con không xuyên tạc Thế Tôn không đúng sự thực; pháp chúng con trả lời là thuận pháp và một vị đồng pháp nào có muốn cật vấn cũng không tìm được lý do để chỉ trích?</p><p>`[Vi-n 5]` —Này *Upavāna*, Ta đã nói khổ do duyên mà sanh. Do duyên gì? Do duyên xúc. Nói như vậy là đáp đúng lời Ta tuyên bố, không xuyên tạc Ta không đúng sự thực; pháp được trả lời là thuận pháp và một vị đồng pháp nào có muốn cật vấn cũng không tìm được lý do để chỉ trích.</p><p>`[Vi-n 6]` Ở đây, này *Upavāna*, những Sa-môn, Bà-la-môn tuyên bố khổ do tự mình làm ra; khổ ấy chính do duyên xúc. Những Sa-môn, Bà-la-môn nào … (như trên) … Những Sa-môn, Bà-la-môn tuyên bố khổ không do mình làm ra, không do người khác làm ra, khổ do tự nhiên sanh; khổ ấy chính do duyên xúc.</p><p>`[Vi-n 7]` Ở đây, này *Upavāna*, những Sa-môn, Bà-la-môn tuyên bố khổ do tự mình làm, họ chắc chắn có thể tự cảm thọ không cần đến xúc; sự kiện như vậy không xảy ra. Những Sa-môn, Bà-la-môn … (như trên) … Những Sa-môn, Bà-la-môn tuyên bố khổ không do tự mình làm, không do người khác làm, khổ do tự nhiên sanh. Họ chắc chắn có thể tự cảm thọ không cần đến xúc; sự kiện như vậy không xảy ra.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

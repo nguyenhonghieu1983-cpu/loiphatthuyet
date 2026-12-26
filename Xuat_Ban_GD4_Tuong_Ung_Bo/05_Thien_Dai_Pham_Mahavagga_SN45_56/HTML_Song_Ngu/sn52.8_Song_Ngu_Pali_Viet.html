@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 52.8 — Kinh Nhà Gỗ Salaḷa (Salaḷāgārasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 52.8 · Kinh Nhà Gỗ Salaḷa (Salaḷāgārasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn52.7_Song_Ngu_Pali_Viet.html">&larr; SN 52.7</a> · <a class="nav-link" href="sn52.9_Song_Ngu_Pali_Viet.html">SN 52.9 &rarr;</a></div>
+    <h1 class="doc-title">SN 52.8 — Kinh Nhà Gỗ Salaḷa (Salaḷāgārasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Salaḷāgārasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Đại Phẩm (Mahāvagga) — Tương Ưng Anuruddha (Anuruddhasaṁyutta) — Phẩm 1: Phẩm Độc Cư (Rahogatavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 28 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn52.8:0.1"><div class="vi-line"><span class="seg-id">sn52.8:0.1</span> Tương Ưng Bộ 52.8</div><div class="pali-line">Saṁyutta Nikāya 52.8</div></div><div class="seg seg-para" id="seg-sn52.8:0.2"><div class="vi-line"><span class="seg-id">sn52.8:0.2</span> 1. Phẩm Độc Cư</div><div class="pali-line">1. Rahogatavagga</div></div><div class="seg seg-h1" id="seg-sn52.8:0.3"><div class="vi-line"><span class="seg-id">sn52.8:0.3</span> Kinh Nhà Gỗ Salaḷa (Salaḷāgārasutta)</div><div class="pali-line">Salaḷāgārasutta</div></div><div class="seg seg-para" id="seg-sn52.8:1.1"><div class="vi-line"><span class="seg-id">sn52.8:1.1</span> Một thời, Tôn giả Anuruddha trú tại Xá-vệ, ở nhà gỗ Salaḷa.</div><div class="pali-line">Ekaṁ samayaṁ āyasmā anuruddho sāvatthiyaṁ viharati salaḷāgāre.</div></div><div class="seg seg-para" id="seg-sn52.8:1.2"><div class="vi-line"><span class="seg-id">sn52.8:1.2</span> Tại đó, Tôn giả Anuruddha gọi các Tỷ-kheo … và nói như sau:</div><div class="pali-line">Tatra kho āyasmā anuruddho bhikkhū āmantesi …pe… etadavoca:</div></div><div class="seg seg-para" id="seg-sn52.8:1.3"><div class="vi-line"><span class="seg-id">sn52.8:1.3</span> “Ví như, này chư Hiền, sông Hằng nghiêng về hướng Đông, xuôi về hướng Đông, dốc về hướng Đông.</div><div class="pali-line">“seyyathāpi, āvuso, gaṅgā nadī pācīnaninnā pācīnapoṇā pācīnapabbhārā.</div></div><div class="seg seg-para" id="seg-sn52.8:1.4"><div class="vi-line"><span class="seg-id">sn52.8:1.4</span> Rồi có đám đông dân chúng mang theo cuốc và giỏ đi đến và nói:</div><div class="pali-line">Atha mahājanakāyo āgaccheyya kudālapiṭakaṁ ādāya:</div></div><div class="seg seg-para" id="seg-sn52.8:1.5"><div class="vi-line"><span class="seg-id">sn52.8:1.5</span> ‘Chúng ta sẽ làm cho con sông Hằng này nghiêng về hướng Tây, xuôi về hướng Tây, dốc về hướng Tây.’</div><div class="pali-line">‘mayaṁ imaṁ gaṅgānadiṁ pacchāninnaṁ karissāma pacchāpoṇaṁ pacchāpabbhāran’ti.</div></div><div class="seg seg-para" id="seg-sn52.8:1.6"><div class="vi-line"><span class="seg-id">sn52.8:1.6</span> Này chư Hiền, các vị nghĩ thế nào, liệu đám đông dân chúng ấy có thể làm cho con sông Hằng nghiêng về hướng Tây, xuôi về hướng Tây, dốc về hướng Tây được không?”</div><div class="pali-line">Taṁ kiṁ maññathāvuso, api nu so mahājanakāyo gaṅgānadiṁ pacchāninnaṁ kareyya pacchāpoṇaṁ pacchāpabbhāran”ti?</div></div><div class="seg seg-para" id="seg-sn52.8:1.7"><div class="vi-line"><span class="seg-id">sn52.8:1.7</span> “Không phải vậy, thưa Hiền giả.”</div><div class="pali-line">“No hetaṁ, āvuso”.</div></div><div class="seg seg-para" id="seg-sn52.8:1.8"><div class="vi-line"><span class="seg-id">sn52.8:1.8</span> “Vì sao vậy?”</div><div class="pali-line">“Taṁ kissa hetu”?</div></div><div class="seg seg-para" id="seg-sn52.8:1.9"><div class="vi-line"><span class="seg-id">sn52.8:1.9</span> “Thưa Hiền giả, sông Hằng nghiêng về hướng Đông, xuôi về hướng Đông, dốc về hướng Đông.</div><div class="pali-line">“Gaṅgā, āvuso, nadī pācīnaninnā pācīnapoṇā pācīnapabbhārā.</div></div><div class="seg seg-para" id="seg-sn52.8:1.10"><div class="vi-line"><span class="seg-id">sn52.8:1.10</span> Không dễ gì làm cho con sông ấy nghiêng về hướng Tây, xuôi về hướng Tây, dốc về hướng Tây.</div><div class="pali-line">Sā na sukarā pacchāninnaṁ kātuṁ pacchāpoṇaṁ pacchāpabbhāraṁ.</div></div><div class="seg seg-para" id="seg-sn52.8:1.11"><div class="vi-line"><span class="seg-id">sn52.8:1.11</span> Đám đông dân chúng ấy chỉ chuốc lấy mệt mỏi và phiền muộn mà thôi.”</div><div class="pali-line">Yāvadeva ca pana so mahājanakāyo kilamathassa vighātassa bhāgī assā”ti.</div></div><div class="seg seg-para" id="seg-sn52.8:2.1"><div class="vi-line"><span class="seg-id">sn52.8:2.1</span> “Cũng vậy, này chư Hiền, đối với vị Tỷ-kheo đang tu tập bốn niệm xứ, đang làm cho sung mãn bốn niệm xứ, giả sử các vị vua hay đại thần của vua, bạn bè hay thân hữu, bà con hay quyến thuộc có đem của cải đến mời gọi:</div><div class="pali-line">“Evameva kho, āvuso, bhikkhuṁ cattāro satipaṭṭhāne bhāventaṁ cattāro satipaṭṭhāne bahulīkarontaṁ rājāno vā rājamahāmattā vā mittā vā amaccā vā ñātī vā sālohitā vā bhogehi abhihaṭṭhuṁ pavāreyyuṁ:</div><div class="diff-note"><strong>Đối chiếu (sn52.8:2.1):</strong> Ghi chú đối chiếu: </div></div><div class="seg seg-para" id="seg-sn52.8:2.2"><div class="vi-line"><span class="seg-id">sn52.8:2.2</span> ‘Này anh, cớ sao để những tấm y ca-sa này thiêu đốt anh?</div><div class="pali-line">‘ehambho purisa, kiṁ te ime kāsāvā anudahanti?</div></div><div class="seg seg-para" id="seg-sn52.8:2.3"><div class="vi-line"><span class="seg-id">sn52.8:2.3</span> Cớ sao phải cạo đầu, ôm bình bát đi rong ruổi?</div><div class="pali-line">Kiṁ muṇḍo kapālamanusañcarasi?</div></div><div class="seg seg-para" id="seg-sn52.8:2.4"><div class="vi-line"><span class="seg-id">sn52.8:2.4</span> Hãy đến đây, quay về đời sống hạ liệt, vừa hưởng thụ của cải vừa làm các công đức!’</div><div class="pali-line">Ehi hīnāyāvattitvā bhoge ca bhuñjassu puññāni ca karohī’ti.</div></div><div class="seg seg-para" id="seg-sn52.8:3.1"><div class="vi-line"><span class="seg-id">sn52.8:3.1</span> Này chư Hiền, việc vị Tỷ-kheo ấy đang tu tập bốn niệm xứ, đang làm cho sung mãn bốn niệm xứ, lại từ bỏ học giới mà quay về đời sống hạ liệt—điều ấy không thể xảy ra.</div><div class="pali-line">So vata, āvuso, bhikkhu cattāro satipaṭṭhāne bhāvento cattāro satipaṭṭhāne bahulīkaronto sikkhaṁ paccakkhāya hīnāyāvattissatīti—netaṁ ṭhānaṁ vijjati.</div></div><div class="seg seg-para" id="seg-sn52.8:3.2"><div class="vi-line"><span class="seg-id">sn52.8:3.2</span> Vì sao vậy?</div><div class="pali-line">Taṁ kissa hetu?</div></div><div class="seg seg-para" id="seg-sn52.8:3.3"><div class="vi-line"><span class="seg-id">sn52.8:3.3</span> Bởi vì, này chư Hiền, tâm ấy từ lâu đã nghiêng về viễn ly, xuôi về viễn ly, hướng về viễn ly; việc tâm ấy quay về đời sống hạ liệt—điều ấy không thể xảy ra.</div><div class="pali-line">Yañhi taṁ, āvuso, cittaṁ dīgharattaṁ vivekaninnaṁ vivekapoṇaṁ vivekapabbhāraṁ taṁ vata hīnāyāvattissatīti—netaṁ ṭhānaṁ vijjati.</div></div><div class="seg seg-para" id="seg-sn52.8:3.4"><div class="vi-line"><span class="seg-id">sn52.8:3.4</span> Và này chư Hiền, vị Tỷ-kheo tu tập bốn niệm xứ, làm cho sung mãn bốn niệm xứ như thế nào?</div><div class="pali-line">Kathañcāvuso, bhikkhu cattāro satipaṭṭhāne bhāveti, cattāro satipaṭṭhāne bahulīkarotīti?</div><div class="diff-note"><strong>Đối chiếu (sn52.8:3.4):</strong> Ghi chú đối chiếu: </div></div><div class="seg seg-para" id="seg-sn52.8:3.5"><div class="vi-line"><span class="seg-id">sn52.8:3.5</span> Ở đây, này chư Hiền, vị Tỷ-kheo sống quán thân trên thân …</div><div class="pali-line">Idhāvuso, bhikkhu kāye kāyānupassī viharati …pe…</div></div><div class="seg seg-para" id="seg-sn52.8:3.6"><div class="vi-line"><span class="seg-id">sn52.8:3.6</span> trên các thọ …</div><div class="pali-line">vedanāsu …pe…</div></div><div class="seg seg-para" id="seg-sn52.8:3.7"><div class="vi-line"><span class="seg-id">sn52.8:3.7</span> trên tâm …</div><div class="pali-line">citte …pe…</div></div><div class="seg seg-para" id="seg-sn52.8:3.8"><div class="vi-line"><span class="seg-id">sn52.8:3.8</span> sống quán pháp trên các pháp, nhiệt tâm, tỉnh giác, chánh niệm, nhiếp phục tham lam và ưu phiền ở đời.</div><div class="pali-line">dhammesu dhammānupassī viharati ātāpī sampajāno satimā, vineyya loke abhijjhādomanassaṁ.</div></div><div class="seg seg-para" id="seg-sn52.8:3.9"><div class="vi-line"><span class="seg-id">sn52.8:3.9</span> Như vậy, này chư Hiền, vị Tỷ-kheo tu tập bốn niệm xứ, làm cho sung mãn bốn niệm xứ.”</div><div class="pali-line">Evaṁ kho, āvuso, bhikkhu cattāro satipaṭṭhāne bhāveti, cattāro satipaṭṭhāne bahulīkarotī”ti.</div></div><div class="seg seg-para" id="seg-sn52.8:3.10"><div class="vi-line"><span class="seg-id">sn52.8:3.10</span> Thứ tám.</div><div class="pali-line">Aṭṭhamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn52.7_Song_Ngu_Pali_Viet.html">&larr; SN 52.7</a> · <a class="nav-link" href="sn52.9_Song_Ngu_Pali_Viet.html">SN 52.9 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>52.8. Nhà Bằng Cây Sāla</h2><p>- **Mã kinh:** `SN 52.8` (*Salaḷāgārasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 52 — Anuruddhasaṁyutta<br>- **Phẩm / Chương:** I: Phẩm Ðộc Cư<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 52.8 — *Salaḷāgārasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN52/sn52.8_Salalagarasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn52.8/vi/minh_chau](https://suttacentral.net/sn52.8/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Một thời, Tôn giả *Anuruddha* trú ở *Sāvatthi*, tại nhà làm bằng cây *sāla*.</p><p>`[Vi-n 2]` Tại đây, Tôn giả *Anuruddha* gọi các Tỷ-kheo … nói như sau:</p><p>`[Vi-n 3]` —Ví như, này chư Hiền, sông Hằng thiên về phương Ðông, hướng về phương Ðông, xuôi về phương Ðông. Rồi một số đông quần chúng đến, cầm cuốc, thúng và nói: “Chúng ta sẽ làm cho sông Hằng này thiên về phương Tây, hướng về phương Tây, xuôi về phương Tây”. Thưa chư Hiền, chư Hiền nghĩ thế nào, số đông quần chúng này có thể làm cho sông Hằng thiên về phương Tây, hướng về phương Tây, xuôi về phương Tây không?</p><p>—Thưa không, Hiền giả. Vì sao? Thưa Hiền giả, vì sông Hằng thiên về phương Ðông, hướng về phương Ðông, xuôi về phương Ðông, không dễ gì khiến cho thiên về phương Tây, hướng về phương Tây, xuôi về phương Tây được. Và quần chúng ấy chỉ mệt nhọc và tổn não mà thôi.</p><p>`[Vi-n 4]` —Cũng vậy, này chư Hiền, Tỷ-kheo tu tập bốn niệm xứ, làm cho sung mãn bốn niệm xứ. Dầu cho vua chúa, hay đại thần, hay thân hữu, hay bạn bè, hay bà con huyết thống có thể đến dâng các tài vật và mời: “Hãy đến, này Người tốt kia, sao để các áo vàng này hành hạ Ông? Sao lại đi biểu diễn với đầu trọc và bình bát? Hãy hoàn tục, thọ hưởng các tài vật và làm các phước đức!”; Tỷ-kheo ấy, thưa chư Hiền, được tu tập bốn niệm xứ, được làm cho sung mãn bốn niệm xứ, có thể từ bỏ giới trở lui hoàn tục; sự kiện như vậy không xảy ra. Vì sao? Vì này chư Hiền, tâm người ấy đã lâu ngày thiên về viễn ly, hướng về viễn ly, xuôi về viễn ly, lại trở lại hoàn tục, sự kiện như vậy không xảy ra.</p><p>`[Vi-n 5]` Và này chư Hiền, Tỷ-kheo tu tập bốn niệm xứ như thế nào, làm cho sung mãn như thế nào? Ở đây, này chư Hiền, Tỷ-kheo trú, quán thân trên thân … quán thọ trên các cảm thọ … quán tâm trên tâm … trú, quán pháp trên các pháp, nhiệt tâm, tỉnh giác, chánh niệm, nhiếp phục tham ưu ở đời; như vậy, thưa chư Hiền, Tỷ-kheo tu tập bốn niệm xứ, làm cho sung mãn bốn niệm xứ.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 44.5 — Kinh Xá-lợi-phất Và Koṭṭhika Thứ Ba (Tatiyasāriputtakoṭṭhikasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 44.5 · Kinh Xá-lợi-phất Và Koṭṭhika Thứ Ba (Tatiyasāriputtakoṭṭhikasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn44.4_Song_Ngu_Pali_Viet.html">&larr; SN 44.4</a> · <a class="nav-link" href="sn44.6_Song_Ngu_Pali_Viet.html">SN 44.6 &rarr;</a></div>
+    <h1 class="doc-title">SN 44.5 — Kinh Xá-lợi-phất Và Koṭṭhika Thứ Ba (Tatiyasāriputtakoṭṭhikasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Tatiyasāriputtakoṭṭhikasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Sáu Xứ (Saḷāyatanavagga) — Tương Ưng Không Tuyên Thuyết (Abyākatasaṁyutta) — Phẩm 1: Phẩm Không Tuyên Thuyết (Abyākatavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 21 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn44.5:0.1"><div class="vi-line"><span class="seg-id">sn44.5:0.1</span> Tương Ưng Bộ 44.5</div><div class="pali-line">Saṁyutta Nikāya 44.5</div></div><div class="seg seg-para" id="seg-sn44.5:0.2"><div class="vi-line"><span class="seg-id">sn44.5:0.2</span> 1. Phẩm Không Tuyên Thuyết</div><div class="pali-line">1. Abyākatavagga</div></div><div class="seg seg-h1" id="seg-sn44.5:0.3"><div class="vi-line"><span class="seg-id">sn44.5:0.3</span> Kinh Xá-lợi-phất Và Koṭṭhika Thứ Ba (Tatiyasāriputtakoṭṭhikasutta)</div><div class="pali-line">Tatiyasāriputtakoṭṭhikasutta</div><div class="diff-note"><strong>Đối chiếu (sn44.5:0.3):</strong> Đối chiếu HT. Thích Minh Châu: 44.5. Sāriputta—Kotthika (3) (hay Ái) — Chuẩn hóa nhan đề theo nguyên bản Mahāsaṅgīti (bỏ phụ chú &#x27;(hay Ái)&#x27; của bản HTMC), dùng tên quen thuộc &#x27;Xá-lợi-phất&#x27; và giữ chính tả Pāli đủ dấu phụ &#x27;Koṭṭhika&#x27; (bản HTMC ghi thiếu dấu thành &#x27;Kotthika&#x27;).</div></div><div class="seg seg-para" id="seg-sn44.5:1.1"><div class="vi-line"><span class="seg-id">sn44.5:1.1</span> Một thời, Tôn giả Xá-lợi-phất và Tôn giả Mahākoṭṭhika trú ở Ba-la-nại, tại Isipatana, trong Vườn Nai …</div><div class="pali-line">Ekaṁ samayaṁ āyasmā ca sāriputto, āyasmā ca mahākoṭṭhiko bārāṇasiyaṁ viharanti isipatane migadāye …pe…</div><div class="diff-note"><strong>Đối chiếu (sn44.5:1.1):</strong> Đối chiếu HT. Thích Minh Châu: Một thời, Tôn giả Sāriputta và Tôn giả Mahà Kotthika trú ở Bàranasi (Ba-la-nại), tại Isipatana, chỗ vườn Nai … — Thống nhất tên &#x27;Xá-lợi-phất&#x27;, &#x27;Mahākoṭṭhika&#x27; (sửa lỗi &#x27;Mahà Kotthika&#x27;), &#x27;Ba-la-nại&#x27; (bỏ chú lặp &#x27;Bàranasi&#x27;), &#x27;Isipatana&#x27;, &#x27;Vườn Nai&#x27;. Dọn sạch dấu lược Pāli &#x27;…pe…&#x27; thành &#x27;…&#x27; (áp dụng xuyên suốt cả ba bài trong lô).</div></div><div class="seg seg-para" id="seg-sn44.5:1.2"><div class="vi-line"><span class="seg-id">sn44.5:1.2</span> (Câu hỏi cũng giống như trên.)</div><div class="pali-line">(sāyeva pucchā.)</div><div class="diff-note"><strong>Đối chiếu (sn44.5:1.2):</strong> Đối chiếu HT. Thích Minh Châu: (không dịch riêng, ghép thành &#x27;[Vi-n 2-7.]&#x27;) — Khôi phục dòng chỉ dẫn lược văn của Mahāsaṅgīti theo khóa cứng 1-1 Bilara.</div></div><div class="seg seg-para" id="seg-sn44.5:1.3"><div class="vi-line"><span class="seg-id">sn44.5:1.3</span> “Này Hiền giả, do nhân gì, do duyên gì khiến điều này không được Thế Tôn tuyên thuyết?”</div><div class="pali-line">“Ko nu kho, āvuso, hetu ko paccayo, yenetaṁ abyākataṁ bhagavatā”ti?</div></div><div class="seg seg-para" id="seg-sn44.5:1.4"><div class="vi-line"><span class="seg-id">sn44.5:1.4</span> “Đối với sắc, này Hiền giả, nơi người chưa lìa tham, chưa lìa dục, chưa lìa ái luyến, chưa lìa cơn khát, chưa lìa nhiệt não, chưa lìa khát ái, cũng khởi lên ý nghĩ ‘Như Lai tồn tại sau khi chết’ …</div><div class="pali-line">“Rūpe kho, āvuso, avigatarāgassa avigatacchandassa avigatapemassa avigatapipāsassa avigatapariḷāhassa avigatataṇhassa ‘hoti tathāgato paraṁ maraṇā’tipissa hoti …pe…</div><div class="diff-note"><strong>Đối chiếu (sn44.5:1.4):</strong> Đối chiếu HT. Thích Minh Châu: Thưa Hiền giả, đối với ai chưa đoạn trừ tham đối với sắc, chưa đoạn trừ dục, chưa đoạn trừ ái, chưa đoạn trừ khát, chưa đoạn trừ nhiệt tâm, chưa đoạn trừ khát ái, thời người ấy có quan điểm: “Như Lai có tồn tại sau khi chết... — Bốn hiệu đính cốt lõi: (1) Sửa lỗi nghiêm trọng của bản HTMC dịch &#x27;pariḷāha&#x27; (sự thiêu đốt, cơn sốt phiền não; pari + √dah) thành &#x27;nhiệt tâm&#x27; (nghĩa tích cực, nhầm với ātāpa/vīriya) -&gt; đổi thành &#x27;nhiệt não&#x27;. (2) Phân biệt &#x27;pema&#x27; (ái luyến) với &#x27;taṇhā&#x27; (khát ái) thay vì đều dùng &#x27;ái&#x27;. (3) Dịch sát &#x27;avigata-&#x27; / &#x27;vigata-&#x27; là &#x27;chưa lìa&#x27; / &#x27;đã lìa&#x27; thay vì &#x27;đoạn trừ&#x27; (pahīna). (4) Khôi phục sắc thái &#x27;-pi&#x27; (&#x27;cũng&#x27;) trong &#x27;tipissa hoti&#x27; (&#x27;cũng khởi lên ý nghĩ&#x27;), chuẩn hóa &#x27;bốn mệnh đề&#x27; với sắc–thọ–tưởng–các hành–thức (khóa cứng &#x27;các hành&#x27; cho saṅkhāresu). Áp dụng đồng bộ cho sn44.5:1.9 và sn44.5:1.15.</div></div><div class="seg seg-para" id="seg-sn44.5:1.5"><div class="vi-line"><span class="seg-id">sn44.5:1.5</span> cũng khởi lên ý nghĩ ‘Như Lai không phải tồn tại, cũng không phải không tồn tại sau khi chết’.</div><div class="pali-line">‘neva hoti na na hoti tathāgato paraṁ maraṇā’tipissa hoti.</div></div><div class="seg seg-para" id="seg-sn44.5:1.6"><div class="vi-line"><span class="seg-id">sn44.5:1.6</span> Đối với thọ …</div><div class="pali-line">Vedanāya …pe…</div></div><div class="seg seg-para" id="seg-sn44.5:1.7"><div class="vi-line"><span class="seg-id">sn44.5:1.7</span> đối với tưởng …</div><div class="pali-line">saññāya …pe…</div></div><div class="seg seg-para" id="seg-sn44.5:1.8"><div class="vi-line"><span class="seg-id">sn44.5:1.8</span> đối với các hành …</div><div class="pali-line">saṅkhāresu …pe…</div></div><div class="seg seg-para" id="seg-sn44.5:1.9"><div class="vi-line"><span class="seg-id">sn44.5:1.9</span> đối với thức, nơi người chưa lìa tham, chưa lìa dục, chưa lìa ái luyến, chưa lìa cơn khát, chưa lìa nhiệt não, chưa lìa khát ái, cũng khởi lên ý nghĩ ‘Như Lai tồn tại sau khi chết’ …</div><div class="pali-line">viññāṇe avigatarāgassa avigatacchandassa avigatapemassa avigatapipāsassa avigatapariḷāhassa avigatataṇhassa ‘hoti tathāgato paraṁ maraṇā’tipissa hoti …pe…</div></div><div class="seg seg-para" id="seg-sn44.5:1.10"><div class="vi-line"><span class="seg-id">sn44.5:1.10</span> cũng khởi lên ý nghĩ ‘Như Lai không phải tồn tại, cũng không phải không tồn tại sau khi chết’.</div><div class="pali-line">‘neva hoti na na hoti tathāgato paraṁ maraṇā’tipissa hoti.</div></div><div class="seg seg-para" id="seg-sn44.5:1.11"><div class="vi-line"><span class="seg-id">sn44.5:1.11</span> Còn đối với sắc, này Hiền giả, nơi người đã lìa tham …</div><div class="pali-line">Rūpe ca kho, āvuso, vigatarāgassa …pe…</div></div><div class="seg seg-para" id="seg-sn44.5:1.12"><div class="vi-line"><span class="seg-id">sn44.5:1.12</span> đối với thọ …</div><div class="pali-line">vedanāya …pe…</div></div><div class="seg seg-para" id="seg-sn44.5:1.13"><div class="vi-line"><span class="seg-id">sn44.5:1.13</span> đối với tưởng …</div><div class="pali-line">saññāya …pe…</div></div><div class="seg seg-para" id="seg-sn44.5:1.14"><div class="vi-line"><span class="seg-id">sn44.5:1.14</span> đối với các hành …</div><div class="pali-line">saṅkhāresu …pe…</div></div><div class="seg seg-para" id="seg-sn44.5:1.15"><div class="vi-line"><span class="seg-id">sn44.5:1.15</span> đối với thức, nơi người đã lìa tham, đã lìa dục, đã lìa ái luyến, đã lìa cơn khát, đã lìa nhiệt não, đã lìa khát ái, cũng không khởi lên ý nghĩ ‘Như Lai tồn tại sau khi chết’ …</div><div class="pali-line">viññāṇe vigatarāgassa vigatacchandassa vigatapemassa vigatapipāsassa vigatapariḷāhassa vigatataṇhassa ‘hoti tathāgato paraṁ maraṇā’tipissa na hoti …pe…</div></div><div class="seg seg-para" id="seg-sn44.5:1.16"><div class="vi-line"><span class="seg-id">sn44.5:1.16</span> cũng không khởi lên ý nghĩ ‘Như Lai không phải tồn tại, cũng không phải không tồn tại sau khi chết’.</div><div class="pali-line">‘neva hoti na na hoti tathāgato paraṁ maraṇā’tipissa na hoti.</div></div><div class="seg seg-para" id="seg-sn44.5:1.17"><div class="vi-line"><span class="seg-id">sn44.5:1.17</span> Này Hiền giả, đây là nhân, đây là duyên khiến điều này không được Thế Tôn tuyên thuyết.”</div><div class="pali-line">Ayaṁ kho, āvuso, hetu, ayaṁ paccayo, yenetaṁ abyākataṁ bhagavatā”ti.</div></div><div class="seg seg-para" id="seg-sn44.5:1.18"><div class="vi-line"><span class="seg-id">sn44.5:1.18</span> Kinh thứ năm.</div><div class="pali-line">Pañcamaṁ.</div><div class="diff-note"><strong>Đối chiếu (sn44.5:1.18):</strong> Đối chiếu HT. Thích Minh Châu: (không dịch) — Dịch đầy đủ dòng chỉ mục cuối bài theo khóa cứng 1-1 Bilara (tương tự sn44.6:7.4 &#x27;Chaṭṭhaṁ.&#x27; -&gt; &#x27;Kinh thứ sáu.&#x27; và sn44.7:8.7 &#x27;Sattamaṁ.&#x27; -&gt; &#x27;Kinh thứ bảy.&#x27;).</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn44.4_Song_Ngu_Pali_Viet.html">&larr; SN 44.4</a> · <a class="nav-link" href="sn44.6_Song_Ngu_Pali_Viet.html">SN 44.6 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>44.5. Sāriputta—Kotthika (3) (hay Ái)</h2><p>- **Mã kinh:** `SN 44.5` (*Tatiyasāriputtakoṭṭhikasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 44 — Abyākatasaṁyutta<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 44.5 — *Tatiyasāriputtakoṭṭhikasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN44/sn44.5_Tatiyasariputtakotthikasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn44.5/vi/minh_chau](https://suttacentral.net/sn44.5/vi/minh_chau)</p><p>---</p><p>S.iv,368`[Vi-n 1]` Một thời, Tôn giả *Sāriputta* và Tôn giả Mahà Kotthika trú ở Bàranasi (Ba-la-nại), tại *Isipatana*, chỗ vườn Nai …</p><p>`[Vi-n 2-7.]` —Thưa Hiền giả, do nhân gì, do duyên gì, Thế Tôn không trả lời câu hỏi ấy?</p><p>`[Vi-n 8]` —Thưa Hiền giả, đối với ai chưa đoạn trừ tham đối với sắc, chưa đoạn trừ dục, chưa đoạn trừ ái, chưa đoạn trừ khát, chưa đoạn trừ nhiệt tâm, chưa đoạn trừ khát ái, thời người ấy có quan điểm: “Như Lai có tồn tại sau khi chết. Hay Như Lai không có tồn tại sau khi chết. Hay Như Lai có tồn tại và không tồn tại sau khi chết. Hay Như Lai không tồn tại và không không tồn tại sau khi chết”.</p><p>`[Vi-n 9-11.]` .. đối với thọ … đối với tưởng … đối với các hành …</p><p>`[Vi-n 12]` Thưa Hiền giả, đối với ai chưa đoạn trừ tham đối với thức, chưa đoạn trừ dục, chưa đoạn trừ ái chưa đoạn trừ khát, chưa đoạn trừ nhiệt tâm, chưa đoạn trừ khát ái, thời người ấy có quan điểm: “Như Lai có tồn tại sau khi chết. Hay Như Lai không có tồn tại sau khi chết. Hay Như Lai có tồn tại và không tồn tại sau khi chết. Hay Như Lai không tồn tại và không không tồn tại sau khi chết”.</p><p>`[Vi-n 13]` Này Hiền giả, đối với ai đã đoạn trừ tham đối với sắc, đã đoạn trừ dục, đã đoạn trừ ái, đã đoạn trừ khát, đã đoạn trừ nhiệt tâm, đã đoạn trừ khát ái, người ấy sẽ không có quan điểm: “Như Lai có tồn tại sau khi chết. Hay Như Lai không có tồn tại sau khi chết. Hay Như Lai có tồn tại và không tồn tại sau khi chết. Hay Như Lai không tồn tại và không không tồn tại sau khi chết”.</p><p>`[Vi-n 14-16.]` … đối với thọ … đối với tưởng … đối với các hành …</p><p>`[Vi-n 17]` Này Hiền giả, đối với ai đã đoạn trừ lòng tham đối với thức, đã đoạn trừ dục, đã đoạn trừ ái, đã đoạn trừ khát, đã đoạn trừ nhiệt tâm, đã đoạn trừ khát ái, thời người ấy không có quan điểm: “Như Lai có tồn tại sau chết. Hay Như Lai không có tồn tại sau khi chết. Hay Như Lai có tồn tại và không tồn tại sau khi chết. Hay Như Lai không tồn tại và không không tồn tại sau khi chết”.</p><p>`[Vi-n 18]` Này Hiền giả, đây là nhân, đây là duyên, đây là lý do mà Thế Tôn không trả lời vấn đề ấy.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

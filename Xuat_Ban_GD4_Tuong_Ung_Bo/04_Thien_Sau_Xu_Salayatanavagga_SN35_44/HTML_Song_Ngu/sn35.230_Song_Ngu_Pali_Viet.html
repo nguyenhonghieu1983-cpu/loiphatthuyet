@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 35.230 — Kinh Ví Dụ Người Câu Cá (Bāḷisikopamasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 35.230 · Kinh Ví Dụ Người Câu Cá (Bāḷisikopamasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn35.229_Song_Ngu_Pali_Viet.html">&larr; SN 35.229</a> · <a class="nav-link" href="sn35.231_Song_Ngu_Pali_Viet.html">SN 35.231 &rarr;</a></div>
+    <h1 class="doc-title">SN 35.230 — Kinh Ví Dụ Người Câu Cá (Bāḷisikopamasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Bāḷisikopamasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Sáu Xứ (Saḷāyatanavagga) — Tương Ưng Sáu Xứ (Saḷāyatanasaṁyutta) — Phẩm 18: Phẩm Biển (Samuddavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 21 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn35.230:0.1"><div class="vi-line"><span class="seg-id">sn35.230:0.1</span> Tương Ưng Bộ 35.230</div><div class="pali-line">Saṁyutta Nikāya 35.230</div></div><div class="seg seg-para" id="seg-sn35.230:0.2"><div class="vi-line"><span class="seg-id">sn35.230:0.2</span> 18. Phẩm Biển</div><div class="pali-line">18. Samuddavagga</div></div><div class="seg seg-h1" id="seg-sn35.230:0.3"><div class="vi-line"><span class="seg-id">sn35.230:0.3</span> Kinh Ví Dụ Người Câu Cá (Bāḷisikopamasutta)</div><div class="pali-line">Bāḷisikopamasutta</div></div><div class="seg seg-para" id="seg-sn35.230:1.1"><div class="vi-line"><span class="seg-id">sn35.230:1.1</span> “Này các Tỷ-kheo, ví như một người câu cá quăng xuống hồ nước sâu một lưỡi câu có mắc mồi.</div><div class="pali-line">“Seyyathāpi, bhikkhave, bāḷisiko āmisagatabaḷisaṁ gambhīre udakarahade pakkhipeyya.</div></div><div class="seg seg-para" id="seg-sn35.230:1.2"><div class="vi-line"><span class="seg-id">sn35.230:1.2</span> Rồi một con cá mắt hướng về mồi liền nuốt lấy lưỡi câu ấy.</div><div class="pali-line">Tamenaṁ aññataro āmisacakkhu maccho gileyya.</div></div><div class="seg seg-para" id="seg-sn35.230:1.3"><div class="vi-line"><span class="seg-id">sn35.230:1.3</span> Này các Tỷ-kheo, như vậy con cá ấy đã nuốt lưỡi câu của người câu cá liền lâm vào bất hạnh, lâm vào tai họa, bị người câu cá muốn làm gì thì làm.</div><div class="pali-line">Evañhi so, bhikkhave, maccho gilitabaḷiso bāḷisikassa anayaṁ āpanno byasanaṁ āpanno yathākāmakaraṇīyo bāḷisikassa.</div><div class="diff-note"><strong>Đối chiếu (sn35.230:1.3):</strong> Đối chiếu HT. Thích Minh Châu: con cá ấy vì nuốt lưỡi câu — R1-11 ACCEPTED: quy chiếu &#x27;ấy&#x27; chuẩn về so ... maccho.</div></div><div class="seg seg-para" id="seg-sn35.230:2.1"><div class="vi-line"><span class="seg-id">sn35.230:2.1</span> Cũng vậy, này các Tỷ-kheo, có sáu lưỡi câu này ở trong đời, đưa đến bất hạnh cho các loài hữu tình, đưa đến sự sát hại cho các loài sinh vật.</div><div class="pali-line">Evameva kho, bhikkhave, chayime baḷisā lokasmiṁ anayāya sattānaṁ vadhāya pāṇinaṁ.</div><div class="diff-note"><strong>Đối chiếu (sn35.230:2.1):</strong> Ghi chú đối chiếu: </div></div><div class="seg seg-para" id="seg-sn35.230:2.2"><div class="vi-line"><span class="seg-id">sn35.230:2.2</span> Thế nào là sáu?</div><div class="pali-line">Katame cha?</div></div><div class="seg seg-para" id="seg-sn35.230:2.3"><div class="vi-line"><span class="seg-id">sn35.230:2.3</span> Này các Tỷ-kheo, có các sắc do mắt nhận thức, khả lạc, khả hỷ, khả ý, khả ái, liên hệ đến dục, gây tham nhiễm.</div><div class="pali-line">Santi, bhikkhave, cakkhuviññeyyā rūpā iṭṭhā kantā manāpā piyarūpā kāmūpasaṁhitā rajanīyā.</div></div><div class="seg seg-para" id="seg-sn35.230:2.4"><div class="vi-line"><span class="seg-id">sn35.230:2.4</span> Nếu một Tỷ-kheo hoan hỷ đón nhận, tán dương và bám giữ chấp trước vào chúng,</div><div class="pali-line">Tañce bhikkhu abhinandati abhivadati ajjhosāya tiṭṭhati.</div></div><div class="seg seg-para" id="seg-sn35.230:2.5"><div class="vi-line"><span class="seg-id">sn35.230:2.5</span> này các Tỷ-kheo, vị này được gọi là Tỷ-kheo đã nuốt lưỡi câu của Ma vương, đã lâm vào bất hạnh, đã lâm vào tai họa, bị Ác ma muốn làm gì thì làm …</div><div class="pali-line">Ayaṁ vuccati, bhikkhave, bhikkhu gilitabaḷiso, mārassa anayaṁ āpanno byasanaṁ āpanno yathākāmakaraṇīyo pāpimato …pe…</div><div class="diff-note"><strong>Đối chiếu (sn35.230:2.5):</strong> Ghi chú đối chiếu: </div></div><div class="seg seg-para" id="seg-sn35.230:2.6"><div class="vi-line"><span class="seg-id">sn35.230:2.6</span> Này các Tỷ-kheo, có các vị do lưỡi nhận thức …</div><div class="pali-line">santi, bhikkhave, jivhāviññeyyā rasā …pe….</div></div><div class="seg seg-para" id="seg-sn35.230:3.1"><div class="vi-line"><span class="seg-id">sn35.230:3.1</span> Này các Tỷ-kheo, có các pháp do ý nhận thức, khả lạc, khả hỷ, khả ý, khả ái, liên hệ đến dục, gây tham nhiễm.</div><div class="pali-line">Santi, bhikkhave, manoviññeyyā dhammā iṭṭhā kantā manāpā piyarūpā kāmūpasaṁhitā rajanīyā.</div></div><div class="seg seg-para" id="seg-sn35.230:3.2"><div class="vi-line"><span class="seg-id">sn35.230:3.2</span> Nếu một Tỷ-kheo hoan hỷ đón nhận, tán dương và bám giữ chấp trước vào chúng,</div><div class="pali-line">Tañce bhikkhu abhinandati abhivadati ajjhosāya tiṭṭhati.</div></div><div class="seg seg-para" id="seg-sn35.230:3.3"><div class="vi-line"><span class="seg-id">sn35.230:3.3</span> này các Tỷ-kheo, vị này được gọi là Tỷ-kheo đã nuốt lưỡi câu của Ma vương, đã lâm vào bất hạnh, đã lâm vào tai họa, bị Ác ma muốn làm gì thì làm.</div><div class="pali-line">Ayaṁ vuccati, bhikkhave, bhikkhu gilitabaḷiso mārassa anayaṁ āpanno byasanaṁ āpanno yathākāmakaraṇīyo pāpimato.</div></div><div class="seg seg-para" id="seg-sn35.230:4.1"><div class="vi-line"><span class="seg-id">sn35.230:4.1</span> Và này các Tỷ-kheo, có các sắc do mắt nhận thức, khả lạc, khả hỷ, khả ý, khả ái, liên hệ đến dục, gây tham nhiễm.</div><div class="pali-line">Santi ca, bhikkhave, cakkhuviññeyyā rūpā iṭṭhā kantā manāpā piyarūpā kāmūpasaṁhitā rajanīyā.</div></div><div class="seg seg-para" id="seg-sn35.230:4.2"><div class="vi-line"><span class="seg-id">sn35.230:4.2</span> Nếu một Tỷ-kheo không hoan hỷ đón nhận, không tán dương và không bám giữ chấp trước vào chúng, này các Tỷ-kheo, vị này được gọi là Tỷ-kheo không nuốt lưỡi câu của Ma vương, đã bẻ gãy lưỡi câu, đã đập nát lưỡi câu, không lâm vào bất hạnh, không lâm vào tai họa, không bị Ác ma muốn làm gì thì làm …</div><div class="pali-line">Tañce, bhikkhu, nābhinandati nābhivadati nājjhosāya tiṭṭhati. Ayaṁ vuccati, bhikkhave, bhikkhu na gilitabaḷiso mārassa abhedi baḷisaṁ paribhedi baḷisaṁ na anayaṁ āpanno na byasanaṁ āpanno na yathākāmakaraṇīyo pāpimato …pe….</div></div><div class="seg seg-para" id="seg-sn35.230:5.1"><div class="vi-line"><span class="seg-id">sn35.230:5.1</span> Này các Tỷ-kheo, có các vị do lưỡi nhận thức …</div><div class="pali-line">Santi, bhikkhave, jivhāviññeyyā rasā …pe….</div></div><div class="seg seg-para" id="seg-sn35.230:5.2"><div class="vi-line"><span class="seg-id">sn35.230:5.2</span> Này các Tỷ-kheo, có các pháp do ý nhận thức, khả lạc, khả hỷ, khả ý, khả ái, liên hệ đến dục, gây tham nhiễm.</div><div class="pali-line">Santi, bhikkhave, manoviññeyyā dhammā iṭṭhā kantā manāpā piyarūpā kāmūpasaṁhitā rajanīyā.</div></div><div class="seg seg-para" id="seg-sn35.230:5.3"><div class="vi-line"><span class="seg-id">sn35.230:5.3</span> Nếu một Tỷ-kheo không hoan hỷ đón nhận, không tán dương và không bám giữ chấp trước vào chúng, này các Tỷ-kheo, vị này được gọi là Tỷ-kheo không nuốt lưỡi câu của Ma vương, đã bẻ gãy lưỡi câu, đã đập nát lưỡi câu, không lâm vào bất hạnh, không lâm vào tai họa, không bị Ác ma muốn làm gì thì làm.”</div><div class="pali-line">Tañce bhikkhu nābhinandati nābhivadati nājjhosāya tiṭṭhati, ayaṁ vuccati, bhikkhave, bhikkhu na gilitabaḷiso mārassa abhedi baḷisaṁ paribhedi baḷisaṁ na anayaṁ āpanno na byasanaṁ āpanno na yathākāmakaraṇīyo pāpimato”ti.</div></div><div class="seg seg-para" id="seg-sn35.230:5.4"><div class="vi-line"><span class="seg-id">sn35.230:5.4</span> Thứ ba.</div><div class="pali-line">Tatiyaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn35.229_Song_Ngu_Pali_Viet.html">&larr; SN 35.229</a> · <a class="nav-link" href="sn35.231_Song_Ngu_Pali_Viet.html">SN 35.231 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>35.230. Người Câu Cá</h2><p>- **Mã kinh:** `SN 35.230` (*Bāḷisikopamasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 35 — Saḷāyatanasaṁyutta<br>- **Phẩm / Chương:** III: Phẩm Biển<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 35.230 — *Bāḷisikopamasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN35/sn35.230_Balisikopamasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn35.230/vi/minh_chau](https://suttacentral.net/sn35.230/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` …</p><p>`[Vi-n 2]` —Ai đoạn trừ được tham, sân và vô minh, người ấy vượt qua biển khó vượt này, với các loài cá mập, các loài La-sát, với các làn sóng hãi hùng khó vượt này.</p><p>&gt; Vượt trói buộc, thoát chết,<br>&gt; Không còn có sanh y,<br>&gt; Ðoạn tận mọi khổ đau,<br>&gt; Không còn phải tái sanh.<br>&gt; Sanh tử được đoạn diệt,<br>&gt; Bậc không thể so sánh,<br>&gt; Ta nói, vị như vậy,<br>&gt; Ðã hóa mù Thần chết.</p><p>`[Vi-n 3]` Ví như, này các Tỷ-kheo, một người câu cá trong hồ nước sâu, quăng xuống một lưỡi câu có mắc mồi. Một con cá, với mắt nhìn vào mồi, nuốt lưỡi câu ấy. Như vậy, này các Tỷ-kheo, con cá ấy vì nuốt lưỡi câu, đi đến bất hạnh, đi đến ách nạn, bị người câu cá muốn làm gì thì làm. Cũng vậy, này các Tỷ-kheo, có sáu lưỡi câu này ở trong đời, đưa đến bất hạnh cho các loài hữu tình, đưa đến tai hại cho các loài chúng sanh. Thế nào là sáu?</p><p>`[Vi-n 4-8.]` Này các Tỷ-kheo, có những sắc do mắt nhận thức khả lạc, khả hỷ, khả ý, khả ái, liên hệ đến dục, hấp dẫn. Nếu Tỷ-kheo hoan hỷ sắc ấy, tán dương, tham luyến an trú, thời này các Tỷ-kheo, Tỷ-kheo ấy được gọi là đã nuốt lưỡi câu của Ác ma, đã đi đến bất hạnh, đã đi đến ách nạn, đã bị Ác ma muốn làm gì thì làm. Có những tiếng do tai nhận thức … Có những hương do mũi nhận thức … Có những vị do lưỡi nhận thức … Có những xúc do thân nhận thức …</p><p>`[Vi-n 9]` Này các Tỷ-kheo, có những pháp do ý nhận thức khả lạc, khả hỷ, khả ý, khả ái, liên hệ đến dục, hấp dẫn. Nếu Tỷ-kheo hoan hỷ pháp ấy, tán dương, tham luyến an trú, thời này các Tỷ-kheo, Tỷ-kheo ấy được gọi là đã nuốt lưỡi câu của Ác ma, đã đi đến bất hạnh, đã đi đến ách nạn, đã bị Ác ma muốn làm gì thì làm.</p><p>`[Vi-n 10-14.]` Này các Tỷ-kheo, có những sắc do mắt nhận thức khả lạc, khả hỷ, khả ái, liên hệ đến dục, hấp dẫn. Nếu Tỷ-kheo không hoan hỷ các sắc ấy, không tán dương, không tham luyến an trú, thời này các Tỷ-kheo, Tỷ-kheo ấy được gọi là không nuốt lưỡi câu của Ác ma, đã bẻ gãy lưỡi câu, đã bẻ nát lưỡi câu, không đi đến bất hạnh, không đi đến ách nạn, không bị Ác ma muốn làm gì thì làm. Này các Tỷ-kheo, có những tiếng do tai nhận thức … Có những hương do mũi nhận thức … Có những vị do lưỡi nhận thức … Có những xúc do thân nhận thức …</p><p>`[Vi-n 15]` Này các Tỷ-kheo, có những pháp do ý nhận thức khả lạc, khả hỷ, khả ý, khả ái, liên hệ đến dục, hấp dẫn. Nếu Tỷ-kheo không hoan hỷ pháp ấy, không tán dương, không tham luyến an trú, thời này các Tỷ-kheo, Tỷ-kheo ấy được gọi là vị không nuốt lưỡi câu của Ác ma, đã bẻ gãy lưỡi câu, đã bẻ nát lưỡi câu, không đi đến bất hạnh, không đi đến ách nạn, không bị Ác ma muốn làm gì thì làm.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

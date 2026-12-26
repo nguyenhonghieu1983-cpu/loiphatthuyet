@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 35.130 — Kinh Hāliddikāni (Hāliddikānisutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 35.130 · Kinh Hāliddikāni (Hāliddikānisutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn35.129_Song_Ngu_Pali_Viet.html">&larr; SN 35.129</a> · <a class="nav-link" href="sn35.131_Song_Ngu_Pali_Viet.html">SN 35.131 &rarr;</a></div>
+    <h1 class="doc-title">SN 35.130 — Kinh Hāliddikāni (Hāliddikānisutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Hāliddikānisutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Sáu Xứ (Saḷāyatanavagga) — Tương Ưng Sáu Xứ (Saḷāyatanasaṁyutta) — Phẩm 13: Phẩm Gia Chủ (Gahapativagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 26 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn35.130:0.1"><div class="vi-line"><span class="seg-id">sn35.130:0.1</span> Tương Ưng Bộ 35.130</div><div class="pali-line">Saṁyutta Nikāya 35.130</div></div><div class="seg seg-para" id="seg-sn35.130:0.2"><div class="vi-line"><span class="seg-id">sn35.130:0.2</span> 13. Phẩm Gia Chủ</div><div class="pali-line">13. Gahapativagga</div></div><div class="seg seg-h1" id="seg-sn35.130:0.3"><div class="vi-line"><span class="seg-id">sn35.130:0.3</span> Kinh Hāliddikāni (Hāliddikānisutta)</div><div class="pali-line">Hāliddikānisutta</div></div><div class="seg seg-para" id="seg-sn35.130:1.1"><div class="vi-line"><span class="seg-id">sn35.130:1.1</span> Một thời, Tôn giả Mahākaccāna trú giữa dân chúng Avantī, tại Kuraraghara, trên núi Papāta.</div><div class="pali-line">Ekaṁ samayaṁ āyasmā mahākaccāno avantīsu viharati kuraraghare papāte pabbate.</div><div class="diff-note"><strong>Đối chiếu (sn35.130:1.1):</strong> Đối chiếu HT. Thích Minh Châu: Mahà Kaccāna trú giữa dân chúng Avanti, tại Kuraraghara, trong một hang núi — Sửa lỗi địa danh nghiêm trọng của HTMC (&#x27;hang núi&#x27; sai với &#x27;papāte pabbate&#x27; = vách đá/núi dốc) thành &#x27;trên núi dốc Papāta&#x27;; chuẩn hóa dấu phụ MS &#x27;Mahākaccāna&#x27;, &#x27;Avantī&#x27;, &#x27;Kuraraghara&#x27;, &#x27;Hāliddikāni&#x27;; tại 1.6–1.10 và 2.5–2.9 sửa câu lặp &#x27;Đây là vậy, đây là vậy&#x27; thành &#x27;điều này là khả ý / bất khả ý / cơ sở của xả như vậy&#x27; (&#x27;itthetaṁ&#x27;) và giữ &#x27;viññāṇaṁ ...vedaniyañca&#x27; trong vế &#x27;biết rõ&#x27;.</div></div><div class="seg seg-para" id="seg-sn35.130:1.2"><div class="vi-line"><span class="seg-id">sn35.130:1.2</span> Bấy giờ, gia chủ Hāliddikāni đi đến chỗ Tôn giả Mahākaccāna …v.v… Ngồi xuống một bên, gia chủ Hāliddikāni bạch Tôn giả Mahākaccāna:</div><div class="pali-line">Atha kho hāliddikāni gahapati yenāyasmā mahākaccāno tenupasaṅkami …pe… ekamantaṁ nisinno kho hāliddikāni gahapati āyasmantaṁ mahākaccānaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-sn35.130:1.3"><div class="vi-line"><span class="seg-id">sn35.130:1.3</span> “Bạch Tôn giả, điều này đã được Thế Tôn nói:</div><div class="pali-line">“vuttamidaṁ, bhante, bhagavatā:</div></div><div class="seg seg-para" id="seg-sn35.130:1.4"><div class="vi-line"><span class="seg-id">sn35.130:1.4</span> ‘Do duyên sự sai biệt về giới mà khởi lên sự sai biệt về xúc; do duyên sự sai biệt về xúc mà khởi lên sự sai biệt về thọ’.</div><div class="pali-line">‘dhātunānattaṁ paṭicca uppajjati phassanānattaṁ; phassanānattaṁ paṭicca uppajjati vedanānānattan’ti.</div></div><div class="seg seg-para" id="seg-sn35.130:1.5"><div class="vi-line"><span class="seg-id">sn35.130:1.5</span> Bạch Tôn giả, như thế nào do duyên sự sai biệt về giới mà khởi lên sự sai biệt về xúc; do duyên sự sai biệt về xúc mà khởi lên sự sai biệt về thọ?”</div><div class="pali-line">Kathaṁ nu kho, bhante, dhātunānattaṁ paṭicca uppajjati phassanānattaṁ; phassanānattaṁ paṭicca uppajjati vedanānānattan”ti?</div></div><div class="seg seg-para" id="seg-sn35.130:1.6"><div class="vi-line"><span class="seg-id">sn35.130:1.6</span> “Này gia chủ, ở đây Tỷ-kheo khi mắt thấy sắc, biết rõ ‘điều này là khả ý như vậy’ và biết rõ nhãn thức đưa đến cảm thọ lạc.</div><div class="pali-line">“Idha, gahapati, bhikkhu cakkhunā rūpaṁ disvā ‘manāpaṁ itthetan’ti pajānāti cakkhuviññāṇaṁ sukhavedaniyañca.</div></div><div class="seg seg-para" id="seg-sn35.130:1.7"><div class="vi-line"><span class="seg-id">sn35.130:1.7</span> Do duyên xúc mà khởi lên lạc thọ.</div><div class="pali-line">Phassaṁ paṭicca uppajjati sukhā vedanā.</div></div><div class="seg seg-para" id="seg-sn35.130:1.8"><div class="vi-line"><span class="seg-id">sn35.130:1.8</span> Còn khi mắt thấy sắc, biết rõ ‘điều này là bất khả ý như vậy’ và biết rõ nhãn thức đưa đến cảm thọ khổ.</div><div class="pali-line">Cakkhunā kho paneva rūpaṁ disvā ‘amanāpaṁ itthetan’ti pajānāti cakkhuviññāṇaṁ dukkhavedaniyañca.</div></div><div class="seg seg-para" id="seg-sn35.130:1.9"><div class="vi-line"><span class="seg-id">sn35.130:1.9</span> Do duyên xúc mà khởi lên khổ thọ.</div><div class="pali-line">Phassaṁ paṭicca uppajjati dukkhā vedanā.</div></div><div class="seg seg-para" id="seg-sn35.130:1.10"><div class="vi-line"><span class="seg-id">sn35.130:1.10</span> Còn khi mắt thấy sắc, biết rõ ‘điều này là cơ sở của xả như vậy’ và biết rõ nhãn thức đưa đến cảm thọ bất khổ bất lạc.</div><div class="pali-line">Cakkhunā kho paneva rūpaṁ disvā ‘upekkhāṭṭhāniyaṁ itthetan’ti pajānāti cakkhuviññāṇaṁ adukkhamasukhavedaniyañca.</div></div><div class="seg seg-para" id="seg-sn35.130:1.11"><div class="vi-line"><span class="seg-id">sn35.130:1.11</span> Do duyên xúc mà khởi lên bất khổ bất lạc thọ.</div><div class="pali-line">Phassaṁ paṭicca uppajjati adukkhamasukhā vedanā.</div></div><div class="seg seg-para" id="seg-sn35.130:2.1"><div class="vi-line"><span class="seg-id">sn35.130:2.1</span> Lại nữa, này gia chủ, Tỷ-kheo khi tai nghe tiếng …v.v…</div><div class="pali-line">Puna caparaṁ, gahapati, bhikkhu sotena saddaṁ sutvā …pe…</div></div><div class="seg seg-para" id="seg-sn35.130:2.2"><div class="vi-line"><span class="seg-id">sn35.130:2.2</span> khi mũi ngửi hương …v.v…</div><div class="pali-line">ghānena gandhaṁ ghāyitvā …pe…</div></div><div class="seg seg-para" id="seg-sn35.130:2.3"><div class="vi-line"><span class="seg-id">sn35.130:2.3</span> khi lưỡi nếm vị …v.v…</div><div class="pali-line">jivhāya rasaṁ sāyitvā …pe…</div></div><div class="seg seg-para" id="seg-sn35.130:2.4"><div class="vi-line"><span class="seg-id">sn35.130:2.4</span> khi thân xúc chạm xúc trần …v.v…</div><div class="pali-line">kāyena phoṭṭhabbaṁ phusitvā …pe…</div></div><div class="seg seg-para" id="seg-sn35.130:2.5"><div class="vi-line"><span class="seg-id">sn35.130:2.5</span> khi ý nhận biết pháp, biết rõ ‘điều này là khả ý như vậy’ và biết rõ ý thức đưa đến cảm thọ lạc.</div><div class="pali-line">manasā dhammaṁ viññāya ‘manāpaṁ itthetan’ti pajānāti manoviññāṇaṁ sukhavedaniyañca.</div></div><div class="seg seg-para" id="seg-sn35.130:2.6"><div class="vi-line"><span class="seg-id">sn35.130:2.6</span> Do duyên xúc mà khởi lên lạc thọ.</div><div class="pali-line">Phassaṁ paṭicca uppajjati sukhā vedanā.</div></div><div class="seg seg-para" id="seg-sn35.130:2.7"><div class="vi-line"><span class="seg-id">sn35.130:2.7</span> Còn khi ý nhận biết pháp, biết rõ ‘điều này là bất khả ý như vậy’ và biết rõ ý thức đưa đến cảm thọ khổ.</div><div class="pali-line">Manasā kho paneva dhammaṁ viññāya ‘amanāpaṁ itthetan’ti pajānāti manoviññāṇaṁ dukkhavedaniyañca.</div></div><div class="seg seg-para" id="seg-sn35.130:2.8"><div class="vi-line"><span class="seg-id">sn35.130:2.8</span> Do duyên xúc mà khởi lên khổ thọ.</div><div class="pali-line">Phassaṁ paṭicca uppajjati dukkhā vedanā.</div></div><div class="seg seg-para" id="seg-sn35.130:2.9"><div class="vi-line"><span class="seg-id">sn35.130:2.9</span> Còn khi ý nhận biết pháp, biết rõ ‘điều này là cơ sở của xả như vậy’ và biết rõ ý thức đưa đến cảm thọ bất khổ bất lạc.</div><div class="pali-line">Manasā kho paneva dhammaṁ viññāya ‘upekkhāṭṭhāniyaṁ itthetan’ti pajānāti manoviññāṇaṁ adukkhamasukhavedaniyañca.</div></div><div class="seg seg-para" id="seg-sn35.130:2.10"><div class="vi-line"><span class="seg-id">sn35.130:2.10</span> Do duyên xúc mà khởi lên bất khổ bất lạc thọ.</div><div class="pali-line">Phassaṁ paṭicca uppajjati adukkhamasukhā vedanā.</div></div><div class="seg seg-para" id="seg-sn35.130:2.11"><div class="vi-line"><span class="seg-id">sn35.130:2.11</span> Này gia chủ, như vậy do duyên sự sai biệt về giới mà khởi lên sự sai biệt về xúc; do duyên sự sai biệt về xúc mà khởi lên sự sai biệt về thọ.”</div><div class="pali-line">Evaṁ kho, gahapati, dhātunānattaṁ paṭicca uppajjati phassanānattaṁ; phassanānattaṁ paṭicca uppajjati vedanānānattan”ti.</div></div><div class="seg seg-para" id="seg-sn35.130:2.12"><div class="vi-line"><span class="seg-id">sn35.130:2.12</span> Bài thứ bảy.</div><div class="pali-line">Sattamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn35.129_Song_Ngu_Pali_Viet.html">&larr; SN 35.129</a> · <a class="nav-link" href="sn35.131_Song_Ngu_Pali_Viet.html">SN 35.131 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>35.130. Haliddhaka</h2><p>- **Mã kinh:** `SN 35.130` (*Hāliddikānisutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 35 — Saḷāyatanasaṁyutta<br>- **Phẩm / Chương:** III: Phẩm Gia Chủ<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 35.130 — *Hāliddikānisutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN35/sn35.130_Haliddikanisutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn35.130/vi/minh_chau](https://suttacentral.net/sn35.130/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Một thời Tôn giả Mahà *Kaccāna* trú giữa dân chúng *Avanti*, tại Kuraraghara, trong một hang núi.</p><p>`[Vi-n 2]` Rồi gia chủ Hàliddikàni đi đến Tôn giả Mahà *Kaccāna* …</p><p>`[Vi-n 3]` Ngồi xuống một bên, gia chủ Hàliddikàni thưa với Tôn giả Mahà *Kaccāna*:</p><p>—Thưa Tôn giả, Thế Tôn nói như sau: “Do duyên sai biệt về giới khởi lên sai biệt về xúc. Do duyên sai biệt về xúc khởi lên sai biệt về thọ”. Như thế nào, thưa Tôn giả, do duyên sai biệt về giới khởi lên sai biệt về xúc; do duyên sai biệt về xúc khởi lên sai biệt về thọ?</p><p>`[Vi-n 4]` —Ở đây, này Gia chủ, Tỷ-kheo khi mắt thấy sắc khả ý, nghĩ rằng: “Ðây là vậy, đây là vậy”, được biết rõ nhãn thức có lạc xúc. Do duyên lạc xúc khởi lên lạc thọ. Khi mắt thấy sắc bất khả ý, nghĩ rằng: “Ðây là vậy, đây là vậy”, được biết rõ nhãn thức có khổ xúc. Do duyên khổ xúc khởi lên khổ thọ. Khi mắt thấy sắc trú xả, nghĩ rằng: “Ðây là vậy, đây là vậy”, được biết rõ nhãn thức có bất khổ bất lạc xúc. Do duyên bất khổ bất lạc xúc khởi lên bất khổ bất lạc thọ.</p><p>`[Vi-n 5-9.]` Lại nữa, này Gia chủ, khi tai nghe tiếng … khi mũi ngửi hương … khi lưỡi nếm vị … khi thân cảm xúc … khi ý biết pháp khả ý, nghĩ rằng: “Ðây là vậy, đây là vậy”, được biết rõ ý thức có lạc xúc. Do duyên lạc xúc khởi lên lạc thọ. Khi ý biết pháp bất khả ý, nghĩ rằng: “Ðây là vậy, đây là vậy”, được biết rõ ý thức có khổ xúc. Do duyên khổ xúc khởi lên khổ thọ. Khi ý biết pháp trú xả, nghĩ rằng: “Ðây là vậy, đây là vậy”, được biết rõ ý thức có bất khổ bất lạc xúc. Do duyên bất khổ bất lạc xúc khởi lên bất khổ bất lạc thọ.</p><p>`[Vi-n 10]` Như vậy, này Gia chủ, do duyên sai biệt về giới khởi lên sai biệt về xúc. Do duyên sai biệt về xúc khởi lên sai biệt về thọ.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

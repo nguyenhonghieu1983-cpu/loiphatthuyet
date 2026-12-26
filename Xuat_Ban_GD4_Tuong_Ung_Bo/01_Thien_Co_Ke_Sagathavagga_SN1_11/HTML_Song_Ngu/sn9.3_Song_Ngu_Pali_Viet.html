@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 9.3 — Kinh Kassapagotta (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 9.3 · Kinh Kassapagotta</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn9.2_Song_Ngu_Pali_Viet.html">&larr; SN 9.2</a> · <a class="nav-link" href="sn9.4_Song_Ngu_Pali_Viet.html">SN 9.4 &rarr;</a></div>
+    <h1 class="doc-title">SN 9.3 — Kinh Kassapagotta</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Kassapagottasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Có Kệ (Sagāthavagga) — Tương Ưng Rừng (Vanasaṁyutta) — Phẩm 1: Phẩm Rừng (Vanavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 19 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn9.3:0.1"><div class="vi-line"><span class="seg-id">sn9.3:0.1</span> Tương Ưng Bộ Kinh 9.3</div><div class="pali-line">Saṁyutta Nikāya 9.3</div></div><div class="seg seg-para" id="seg-sn9.3:0.2"><div class="vi-line"><span class="seg-id">sn9.3:0.2</span> 1. Phẩm Rừng (Vanavagga)</div><div class="pali-line">1. Vanavagga</div></div><div class="seg seg-h1" id="seg-sn9.3:0.3"><div class="vi-line"><span class="seg-id">sn9.3:0.3</span> Kinh Kassapagotta (Kassapagottasutta)</div><div class="pali-line">Kassapagottasutta</div></div><div class="seg seg-para" id="seg-sn9.3:1.1"><div class="vi-line"><span class="seg-id">sn9.3:1.1</span> Một thời, Tôn giả Kassapagotta trú tại xứ Kiều-tát-la, trong một khu rừng rậm nọ.</div><div class="pali-line">Ekaṁ samayaṁ āyasmā kassapagotto kosalesu viharati aññatarasmiṁ vanasaṇḍe.</div><div class="diff-note"><strong>Đối chiếu (sn9.3:1.1):</strong> Ghi chú đối chiếu: R1-05 (ACCEPTED)</div></div><div class="seg seg-para" id="seg-sn9.3:1.2"><div class="vi-line"><span class="seg-id">sn9.3:1.2</span> Lúc bấy giờ, Tôn giả Kassapagotta trong lúc trú nghỉ ban ngày đang khuyên dạy một người thợ săn.</div><div class="pali-line">Tena kho pana samayena āyasmā kassapagotto divāvihāragato aññataraṁ chetaṁ ovadati.</div></div><div class="seg seg-para" id="seg-sn9.3:1.3"><div class="vi-line"><span class="seg-id">sn9.3:1.3</span> Bấy giờ, vị Thiên trú ngụ trong khu rừng rậm ấy, muốn cảnh tỉnh Tôn giả Kassapagotta, liền đi đến chỗ Tôn giả Kassapagotta đang ở; sau khi đến, vị Thiên nói với Tôn giả Kassapagotta bằng những bài kệ:</div><div class="pali-line">Atha kho yā tasmiṁ vanasaṇḍe adhivatthā devatā āyasmantaṁ kassapagottaṁ saṁvejetukāmā yenāyasmā kassapagotto tenupasaṅkami; upasaṅkamitvā āyasmantaṁ kassapagottaṁ gāthāhi ajjhabhāsi:</div><div class="diff-note"><strong>Đối chiếu (sn9.3:1.3):</strong> Ghi chú đối chiếu: R1-05 (ACCEPTED)</div></div><div class="seg seg-verse" id="seg-sn9.3:2.1"><div class="vi-line"><span class="seg-id">sn9.3:2.1</span> “Người thợ săn đi nơi núi hiểm,</div><div class="pali-line">“Giriduggacaraṁ chetaṁ,</div></div><div class="seg seg-verse" id="seg-sn9.3:2.2"><div class="vi-line"><span class="seg-id">sn9.3:2.2</span> Kém trí tuệ, lại thiếu suy tư;</div><div class="pali-line">appapaññaṁ acetasaṁ;</div></div><div class="seg seg-verse" id="seg-sn9.3:2.3"><div class="vi-line"><span class="seg-id">sn9.3:2.3</span> Khuyên dạy phi thời, này Tỷ-kheo,</div><div class="pali-line">Akāle ovadaṁ bhikkhu,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn9.3:2.4"><div class="vi-line"><span class="seg-id">sn9.3:2.4</span> Ta thấy ông dường kẻ dại khờ.</div><div class="pali-line">mandova paṭibhāti maṁ.</div><div class="diff-note"><strong>Đối chiếu (sn9.3:2.4):</strong> Ghi chú đối chiếu: Bám sát biến cách danh từ Pāli: ovadaṁ (phân từ hiện tại danh cách số ít, bổ nghĩa bhikkhu) tương ứng với mandova (danh cách số ít), khác với chetaṁ appapaññaṁ acetasaṁ ở đối cách số ít; ghi nhận EN Sujato quy chiếu &#x27;dullard&#x27; về người thợ săn.</div></div><div class="seg seg-verse" id="seg-sn9.3:3.1"><div class="vi-line"><span class="seg-id">sn9.3:3.1</span> Có nghe nhưng chẳng hiểu rõ ràng,</div><div class="pali-line">Suṇāti na vijānāti,</div></div><div class="seg seg-verse" id="seg-sn9.3:3.2"><div class="vi-line"><span class="seg-id">sn9.3:3.2</span> Có nhìn mà chẳng thấy được chi;</div><div class="pali-line">Āloketi na passati;</div></div><div class="seg seg-verse" id="seg-sn9.3:3.3"><div class="vi-line"><span class="seg-id">sn9.3:3.3</span> Dù cho Pháp đang được thuyết giảng,</div><div class="pali-line">Dhammasmiṁ bhaññamānasmiṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn9.3:3.4"><div class="vi-line"><span class="seg-id">sn9.3:3.4</span> Kẻ ngu không hiểu rõ nghĩa lý.</div><div class="pali-line">Atthaṁ bālo na bujjhati.</div></div><div class="seg seg-verse" id="seg-sn9.3:4.1"><div class="vi-line"><span class="seg-id">sn9.3:4.1</span> Dù cho đến mười ngọn đèn sáng,</div><div class="pali-line">Sacepi dasa pajjote,</div></div><div class="seg seg-verse" id="seg-sn9.3:4.2"><div class="vi-line"><span class="seg-id">sn9.3:4.2</span> Ông có cầm giữ, này Kassapa,</div><div class="pali-line">dhārayissasi kassapa;</div></div><div class="seg seg-verse" id="seg-sn9.3:4.3"><div class="vi-line"><span class="seg-id">sn9.3:4.3</span> Hắn vẫn chẳng thấy được các sắc,</div><div class="pali-line">Neva dakkhati rūpāni,</div><div class="diff-note"><strong>Đối chiếu (sn9.3:4.3):</strong> Ghi chú đối chiếu: Bỏ từ bình giải &#x27;pháp đối diện&#x27; không có trong rūpāni; giữ pajjote ở sn9.3:4.1 là &#x27;ngọn đèn&#x27;.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn9.3:4.4"><div class="vi-line"><span class="seg-id">sn9.3:4.4</span> Vì hắn vốn không có con mắt.”</div><div class="pali-line">cakkhu hissa na vijjatī”ti.</div></div><div class="seg seg-para" id="seg-sn9.3:5.1"><div class="vi-line"><span class="seg-id">sn9.3:5.1</span> Bấy giờ, Tôn giả Kassapagotta được vị Thiên ấy cảnh tỉnh, liền khởi tâm tỉnh thức mãnh liệt.</div><div class="pali-line">Atha kho āyasmā kassapagotto tāya devatāya saṁvejito saṁvegamāpādīti.</div><div class="diff-note"><strong>Đối chiếu (sn9.3:5.1):</strong> Ghi chú đối chiếu: R1-09 (ACCEPTED)</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn9.2_Song_Ngu_Pali_Viet.html">&larr; SN 9.2</a> · <a class="nav-link" href="sn9.4_Song_Ngu_Pali_Viet.html">SN 9.4 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>9.3. Kassapagotta: Thợ Săn:</h2><p>- **Mã kinh:** `SN 9.3` (*Kassapagottasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 9 — Vanasaṁyutta<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 9.3 — *Kassapagottasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN09/sn9.3_Kassapagottasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn9.3/vi/minh_chau](https://suttacentral.net/sn9.3/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Một thời, Tôn giả Kassapagotta trú giữa dân chúng *Kosala*, tại một khu rừng.</p><p>`[Vi-n 2]` Lúc bấy giờ, Tôn giả Kassapagotta, trong khi nghỉ ban ngày, khuyên dạy một người thợ săn.</p><p>`[Vi-n 3]` Một vị Thiên trú ở khu rừng ấy, thương xót Tỷ-kheo ấy, muốn hạnh phúc, muốn cảnh giác, liền đi đến Tỷ-kheo ấy.</p><p>`[Vi-n 4]` Sau khi đến, vị ấy nói lên những bài kệ với Tôn giả Kassapagotta:</p><p>&gt; Trên sườn núi cheo leo,<br>&gt; Người thợ săn đang trèo,<br>&gt; Là hạng người thiếu trí,<br>&gt; Không sáng suốt, ngu si,<br>&gt; Tỷ-kheo có khuyên dạy,<br>&gt; Thật uổng phí thời gian.<br>&gt; Ta nghĩ làm như vậy,<br>&gt; Tự tỏ thiếu trí tuệ.<br>&gt; Có nghe cũng không hiểu,<br>&gt; Có nhìn cũng không thấy,<br>&gt; Dầu cho có thuyết pháp,<br>&gt; Kẻ ngu không thấy đích.<br>&gt; Tôn giả *Kassapa*,<br>&gt; Nếu Ông có cầm tay<br>&gt; Cho đến mười bó đuốc,<br>&gt; Người ấy không thấy được,<br>&gt; Các sắc pháp đối diện,<br>&gt; Vì người ấy không mắt.</p><p>`[Vi-n 5]` Tôn giả Kassapagotta được vị Thiên ấy cảnh giác, tâm hết sức xúc động.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

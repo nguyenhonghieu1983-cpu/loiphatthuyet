@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 14.11 — Kinh Bảy Giới (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 14.11 · Kinh Bảy Giới</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP2_THIEN_NHAN_DUYEN.html">Mục lục</a> · <a class="nav-link" href="sn14.10_Song_Ngu_Pali_Viet.html">&larr; SN 14.10</a> · <a class="nav-link" href="sn14.12_Song_Ngu_Pali_Viet.html">SN 14.12 &rarr;</a></div>
+    <h1 class="doc-title">SN 14.11 — Kinh Bảy Giới</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Sattadhātusutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Nhân Duyên (Nidānavagga) — Tương Ưng Giới (Dhātusaṁyutta) — Phẩm 2: Phẩm Thứ Hai (Dutiyavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 22 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn14.11:0.1"><div class="vi-line"><span class="seg-id">sn14.11:0.1</span> Tương Ưng Bộ 14.11</div><div class="pali-line">Saṁyutta Nikāya 14.11</div></div><div class="seg seg-para" id="seg-sn14.11:0.2"><div class="vi-line"><span class="seg-id">sn14.11:0.2</span> Phẩm 2: Phẩm Thứ Hai (Dutiyavagga)</div><div class="pali-line">2. Dutiyavagga</div><div class="diff-note"><strong>Đối chiếu (sn14.11:0.2):</strong> Đối chiếu HT. Thích Minh Châu: II: Phẩm Thứ Hai — Khóa cứng nhan đề phẩm cho cả 5 kinh SN 14.11–14.15 theo quy chuẩn dự án.</div></div><div class="seg seg-h1" id="seg-sn14.11:0.3"><div class="vi-line"><span class="seg-id">sn14.11:0.3</span> Kinh Bảy Giới</div><div class="pali-line">Sattadhātusutta</div><div class="diff-note"><strong>Đối chiếu (sn14.11:0.3):</strong> Đối chiếu HT. Thích Minh Châu: 14.11 Bảy (Pháp) Này; 14.12 Có Nhân; 14.13 Căn Nhà Bằng Gạch; 14.14 Liệt Ý Chí; 14.15 Nghiệp — Chuẩn hóa toàn bộ 5 nhan đề theo Mahāsaṅgīti Bilara; đặc biệt sửa lỗi nghiêm trọng ở bản HTMC ghi nhầm tựa SN 14.15 Caṅkamasutta (caṅkama = đi kinh hành) thành &#x27;Nghiệp&#x27; (kamma).</div></div><div class="seg seg-para" id="seg-sn14.11:1.1"><div class="vi-line"><span class="seg-id">sn14.11:1.1</span> Trú tại Xá-vệ.</div><div class="pali-line">Sāvatthiyaṁ viharati.</div></div><div class="seg seg-para" id="seg-sn14.11:1.2"><div class="vi-line"><span class="seg-id">sn14.11:1.2</span> “Này các Tỷ-kheo, có bảy giới này.</div><div class="pali-line">“Sattimā, bhikkhave, dhātuyo.</div><div class="diff-note"><strong>Đối chiếu (sn14.11:1.2):</strong> Đối chiếu HT. Thích Minh Châu: —Này các Tỷ-kheo, có bảy giới này. — Bảo toàn chính xác pháp số sattadhātu = bảy giới (khớp danh sách 7 giới ở sn14.11:1.4), đổi gạch ngang đầu dòng sang cặp ngoặc kép cong “…” cân bằng.</div></div><div class="seg seg-para" id="seg-sn14.11:1.3"><div class="vi-line"><span class="seg-id">sn14.11:1.3</span> Thế nào là bảy?</div><div class="pali-line">Katamā satta?</div></div><div class="seg seg-para" id="seg-sn14.11:1.4"><div class="vi-line"><span class="seg-id">sn14.11:1.4</span> Quang giới, Tịnh giới, Không vô biên xứ giới, Thức vô biên xứ giới, Vô sở hữu xứ giới, Phi tưởng phi phi tưởng xứ giới, Diệt thọ tưởng giới—</div><div class="pali-line">Ābhādhātu, subhadhātu, ākāsānañcāyatanadhātu, viññāṇañcāyatanadhātu, ākiñcaññāyatanadhātu, nevasaññānāsaññāyatanadhātu, saññāvedayitanirodhadhātu—</div></div><div class="seg seg-para" id="seg-sn14.11:1.5"><div class="vi-line"><span class="seg-id">sn14.11:1.5</span> này các Tỷ-kheo, đây là bảy giới.”</div><div class="pali-line">imā kho, bhikkhave, satta dhātuyo”ti.</div></div><div class="seg seg-para" id="seg-sn14.11:2.1"><div class="vi-line"><span class="seg-id">sn14.11:2.1</span> Khi được nói như vậy, một vị Tỷ-kheo bạch Thế Tôn:</div><div class="pali-line">Evaṁ vutte, aññataro bhikkhu bhagavantaṁ etadavoca:</div><div class="diff-note"><strong>Đối chiếu (sn14.11:2.1):</strong> Đối chiếu HT. Thích Minh Châu: Khi được nói vậy, một Tỷ-kheo bạch Thế Tôn: — T2 chấp nhận R1-01: bỏ ‘Thế Tôn’ tự thêm ở đầu câu để khớp phân từ thụ động ‘Evaṁ vutte’ và tránh lặp danh xưng.</div></div><div class="seg seg-para" id="seg-sn14.11:2.2"><div class="vi-line"><span class="seg-id">sn14.11:2.2</span> “Bạch Thế Tôn, Quang giới này, Tịnh giới này, Không vô biên xứ giới này, Thức vô biên xứ giới này, Vô sở hữu xứ giới này, Phi tưởng phi phi tưởng xứ giới này, và Diệt thọ tưởng giới này—bạch Thế Tôn, những giới này do duyên gì mà được hiển lộ?”</div><div class="pali-line">“yā cāyaṁ, bhante, ābhādhātu yā ca subhadhātu yā ca ākāsānañcāyatanadhātu yā ca viññāṇañcāyatanadhātu yā ca ākiñcaññāyatanadhātu yā ca nevasaññānāsaññāyatanadhātu yā ca saññāvedayitanirodhadhātu—imā nu kho, bhante, dhātuyo kiṁ paṭicca paññāyantī”ti?</div></div><div class="seg seg-para" id="seg-sn14.11:3.1"><div class="vi-line"><span class="seg-id">sn14.11:3.1</span> “Này Tỷ-kheo, Quang giới này—giới này do duyên bóng tối mà được hiển lộ.</div><div class="pali-line">“Yāyaṁ, bhikkhu, ābhādhātu—ayaṁ dhātu andhakāraṁ paṭicca paññāyati.</div><div class="diff-note"><strong>Đối chiếu (sn14.11:3.1):</strong> Đối chiếu HT. Thích Minh Châu: —Này các Tỷ-kheo, Quang giới này do duyên u ám, giới này được hiển lộ. (dùng số nhiều xuyên suốt [Vi-n 4–10, 12–14]) — Khắc phục lỗi hô ngữ số nhiều trong bản HTMC: nguyên bản Mahāsaṅgīti dùng số ít bhikkhu ở toàn bộ 3.1–3.7 và 5.1–5.3 vì Thế Tôn đang trực tiếp trả lời một vị Tỷ-kheo hỏi (aññataro bhikkhu ở 2.1). Đồng thời dịch andhakāraṁ là bóng tối (không tự ý thêm &#x27;giới&#x27; như bản EN) và khôi phục &#x27;giới&#x27; ở 3.6 nevasaññānāsaññāyatanadhātu (HTMC bị sót).</div></div><div class="seg seg-para" id="seg-sn14.11:3.2"><div class="vi-line"><span class="seg-id">sn14.11:3.2</span> Này Tỷ-kheo, Tịnh giới này—giới này do duyên bất tịnh mà được hiển lộ.</div><div class="pali-line">Yāyaṁ, bhikkhu, subhadhātu—ayaṁ dhātu asubhaṁ paṭicca paññāyati.</div></div><div class="seg seg-para" id="seg-sn14.11:3.3"><div class="vi-line"><span class="seg-id">sn14.11:3.3</span> Này Tỷ-kheo, Không vô biên xứ giới này—giới này do duyên sắc mà được hiển lộ.</div><div class="pali-line">Yāyaṁ, bhikkhu, ākāsānañcāyatanadhātu—ayaṁ dhātu rūpaṁ paṭicca paññāyati.</div></div><div class="seg seg-para" id="seg-sn14.11:3.4"><div class="vi-line"><span class="seg-id">sn14.11:3.4</span> Này Tỷ-kheo, Thức vô biên xứ giới này—giới này do duyên Không vô biên xứ mà được hiển lộ.</div><div class="pali-line">Yāyaṁ, bhikkhu, viññāṇañcāyatanadhātu—ayaṁ dhātu ākāsānañcāyatanaṁ paṭicca paññāyati.</div></div><div class="seg seg-para" id="seg-sn14.11:3.5"><div class="vi-line"><span class="seg-id">sn14.11:3.5</span> Này Tỷ-kheo, Vô sở hữu xứ giới này—giới này do duyên Thức vô biên xứ mà được hiển lộ.</div><div class="pali-line">Yāyaṁ, bhikkhu, ākiñcaññāyatanadhātu—ayaṁ dhātu viññāṇañcāyatanaṁ paṭicca paññāyati.</div></div><div class="seg seg-para" id="seg-sn14.11:3.6"><div class="vi-line"><span class="seg-id">sn14.11:3.6</span> Này Tỷ-kheo, Phi tưởng phi phi tưởng xứ giới này—giới này do duyên Vô sở hữu xứ mà được hiển lộ.</div><div class="pali-line">Yāyaṁ, bhikkhu, nevasaññānāsaññāyatanadhātu—ayaṁ dhātu ākiñcaññāyatanaṁ paṭicca paññāyati.</div></div><div class="seg seg-para" id="seg-sn14.11:3.7"><div class="vi-line"><span class="seg-id">sn14.11:3.7</span> Này Tỷ-kheo, Diệt thọ tưởng giới này—giới này do duyên diệt mà được hiển lộ.”</div><div class="pali-line">Yāyaṁ, bhikkhu, saññāvedayitanirodhadhātu—ayaṁ dhātu nirodhaṁ paṭicca paññāyatī”ti.</div></div><div class="seg seg-para" id="seg-sn14.11:4.1"><div class="vi-line"><span class="seg-id">sn14.11:4.1</span> “Bạch Thế Tôn, Quang giới này, Tịnh giới này, Không vô biên xứ giới này, Thức vô biên xứ giới này, Vô sở hữu xứ giới này, Phi tưởng phi phi tưởng xứ giới này, và Diệt thọ tưởng giới này—bạch Thế Tôn, những giới này có thể được chứng đắc bằng thiền chứng nào?”</div><div class="pali-line">“Yā cāyaṁ, bhante, ābhādhātu yā ca subhadhātu yā ca ākāsānañcāyatanadhātu yā ca viññāṇañcāyatanadhātu yā ca ākiñcaññāyatanadhātu yā ca nevasaññānāsaññāyatanadhātu yā ca saññāvedayitanirodhadhātu—imā nu kho, bhante, dhātuyo kathaṁ samāpatti pattabbā”ti?</div><div class="diff-note"><strong>Đối chiếu (sn14.11:4.1):</strong> Đối chiếu HT. Thích Minh Châu: bảy giới này Thiền chứng (Samàpatti) như thế nào? — T2 chấp nhận R1-02: thống nhất giới từ ‘bằng’ với 5.1–5.3 và làm rõ ‘pattabbā’ cùng nghĩa ngữ cảnh ‘kathaṁ samāpatti’.</div></div><div class="seg seg-para" id="seg-sn14.11:5.1"><div class="vi-line"><span class="seg-id">sn14.11:5.1</span> “Này Tỷ-kheo, Quang giới này, Tịnh giới này, Không vô biên xứ giới này, Thức vô biên xứ giới này, và Vô sở hữu xứ giới này—những giới này có thể được chứng đắc bằng thiền chứng có tưởng.</div><div class="pali-line">“Yā cāyaṁ, bhikkhu, ābhādhātu yā ca subhadhātu yā ca ākāsānañcāyatanadhātu yā ca viññāṇañcāyatanadhātu yā ca ākiñcaññāyatanadhātu—imā dhātuyo saññāsamāpatti pattabbā.</div></div><div class="seg seg-para" id="seg-sn14.11:5.2"><div class="vi-line"><span class="seg-id">sn14.11:5.2</span> Này Tỷ-kheo, Phi tưởng phi phi tưởng xứ giới này—giới này có thể được chứng đắc bằng thiền chứng còn dư hành.</div><div class="pali-line">Yāyaṁ, bhikkhu, nevasaññānāsaññāyatanadhātu—ayaṁ dhātu saṅkhārāvasesasamāpatti pattabbā.</div></div><div class="seg seg-para" id="seg-sn14.11:5.3"><div class="vi-line"><span class="seg-id">sn14.11:5.3</span> Này Tỷ-kheo, Diệt thọ tưởng giới này—giới này có thể được chứng đắc bằng thiền chứng diệt.”</div><div class="pali-line">Yāyaṁ, bhikkhu, saññāvedayitanirodhadhātu—ayaṁ dhātu nirodhasamāpatti pattabbā”ti.</div><div class="diff-note"><strong>Đối chiếu (sn14.11:5.3):</strong> Đối chiếu HT. Thích Minh Châu: Diệt thọ tưởng giới này lấy diệt đẳng nhập được chứng đắc. — Thống nhất samāpatti = thiền chứng xuyên suốt cả 4.1, 5.1 (tưởng thiền chứng), 5.2 (hành hữu dư thiền chứng) và 5.3 (diệt thiền chứng), tránh đổi sang &#x27;đẳng nhập&#x27; ở 5.3.</div></div><div class="seg seg-para" id="seg-sn14.11:5.4"><div class="vi-line"><span class="seg-id">sn14.11:5.4</span> Kinh thứ nhất.</div><div class="pali-line">Paṭhamaṁ.</div><div class="diff-note"><strong>Đối chiếu (sn14.11:5.4):</strong> Đối chiếu HT. Thích Minh Châu: (không dịch chỉ mục cuối kinh) — Dịch đủ chỉ mục cuối cho cả 5 kinh SN 14.11–14.15 theo mẫu sn14_b01 và Hiến pháp v1.1.0-LOCKED (dùng &#x27;nhất&#x27;, cấm dạng cũ của &#x27;nhất&#x27;).</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP2_THIEN_NHAN_DUYEN.html">Mục lục</a> · <a class="nav-link" href="sn14.10_Song_Ngu_Pali_Viet.html">&larr; SN 14.10</a> · <a class="nav-link" href="sn14.12_Song_Ngu_Pali_Viet.html">SN 14.12 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>14.11. Bảy (Pháp) Này</h2><p>- **Mã kinh:** `SN 14.11` (*Sattadhātusutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 14 — Dhātusaṁyutta<br>- **Phẩm / Chương:** II: Phẩm Thứ Hai<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 14.11 — *Sattadhātusutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN14/sn14.11_Sattadhatusutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn14.11/vi/minh_chau](https://suttacentral.net/sn14.11/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` … Trú ở *Sāvatthi*.</p><p>`[Vi-n 2]` —Này các Tỷ-kheo, có bảy giới này.</p><p>Thế nào là bảy? Quang giới, Tịnh giới, Không vô biên xứ giới, Thức vô biên xứ giới, Vô sở hữu xứ giới, Phi tưởng phi phi tưởng xứ giới, Diệt thọ tưởng giới.</p><p>Này các Tỷ-kheo, có bảy giới này.</p><p>`[Vi-n 3]` Khi được nói vậy, một Tỷ-kheo bạch Thế Tôn:</p><p>—Bạch Thế Tôn, Quang giới này với Tịnh giới, Không vô biên xứ giới, Thức vô biên xứ giới, Vô sở hữu xứ giới, Phi tưởng phi phi tưởng xứ giới, và Diệt thọ tưởng giới. Bạch Thế Tôn, những giới này do duyên cái gì được hiển lộ?</p><p>`[Vi-n 4]` —Này các Tỷ-kheo, Quang giới này do duyên u ám, giới này được hiển lộ.</p><p>`[Vi-n 5]` Này các Tỷ-kheo, Tịnh giới này do duyên bất tịnh, giới này được hiển lộ.</p><p>`[Vi-n 6]` Này các Tỷ-kheo, Không vô biên xứ giới này, do duyên sắc, giới này được hiển lộ.</p><p>`[Vi-n 7]` Này các Tỷ-kheo, Thức vô biên xứ giới này do duyên Không vô biên xứ giới này được hiển lộ.</p><p>`[Vi-n 8]` Này các Tỷ-kheo, Vô sở hữu xứ giới này do duyên Thức vô biên xứ giới này được hiển lộ.</p><p>`[Vi-n 9]` Này các Tỷ-kheo, Phi tưởng phi phi tưởng xứ này do duyên Vô sở hữu xứ giới này được hiển lộ.</p><p>`[Vi-n 10]` Này các Tỷ-kheo, Diệt thọ tưởng giới này do duyên diệt này được hiển lộ.</p><p>`[Vi-n 11]` —Bạch Thế Tôn, Quang giới này với Tịnh giới, Không vô biên xứ giới, Thức vô biên xứ giới, Vô sở hữu xứ giới, Phi tưởng phi phi tưởng xứ giới, với Diệt thọ tưởng giới; bạch Thế Tôn, bảy giới này Thiền chứng (Samàpatti) như thế nào?</p><p>`[Vi-n 12]` —Này các Tỷ-kheo, Quang giới này với Tịnh giới, Không vô biên xứ giới, Thức vô biên xứ giới, Vô sở hữu xứ giới, những giới này lấy tưởng Thiền chứng (Sannàsamàpatti) được chứng đắc.</p><p>`[Vi-n 13]` Này các Tỷ-kheo, Phi tưởng phi phi tưởng xứ giới này lấy hành hữu dư Thiền chứng được chứng đắc.</p><p>`[Vi-n 14]` Này các Tỷ-kheo, Diệt thọ tưởng giới này lấy diệt đẳng nhập được chứng đắc.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

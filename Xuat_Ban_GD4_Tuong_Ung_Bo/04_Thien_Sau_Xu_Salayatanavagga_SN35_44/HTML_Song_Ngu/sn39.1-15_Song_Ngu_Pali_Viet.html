@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 39.1–15 — Kinh Sāmaṇḍaka (Sāmaṇḍakasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 39.1–15 · Kinh Sāmaṇḍaka (Sāmaṇḍakasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn38.16_Song_Ngu_Pali_Viet.html">&larr; SN 38.16</a> · <a class="nav-link" href="sn39.16_Song_Ngu_Pali_Viet.html">SN 39.16 &rarr;</a></div>
+    <h1 class="doc-title">SN 39.1–15 — Kinh Sāmaṇḍaka (Sāmaṇḍakasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Sāmaṇḍakasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Sáu Xứ (Saḷāyatanavagga) — Tương Ưng Sāmaṇḍaka (Sāmaṇḍakasaṁyutta) — Phẩm 1: Phẩm Sāmaṇḍaka (Sāmaṇḍakavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 20 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn39.1-15:0.1"><div class="vi-line"><span class="seg-id">sn39.1-15:0.1</span> Tương Ưng Bộ 39.1</div><div class="pali-line">Saṁyutta Nikāya 39.1</div><div class="diff-note"><strong>Đối chiếu (sn39.1-15:0.1):</strong> Đối chiếu HT. Thích Minh Châu: # 39.1–15. Niết Bàn (và các kinh tiếp) — Khóa tiêu đề bộ theo nguyên bản MS (Saṁyutta Nikāya 39.1) thành Tương Ưng Bộ 39.1.</div></div><div class="seg seg-para" id="seg-sn39.1-15:0.2"><div class="vi-line"><span class="seg-id">sn39.1-15:0.2</span> 1. Phẩm Sāmaṇḍaka</div><div class="pali-line">1. Sāmaṇḍakavagga</div></div><div class="seg seg-h1" id="seg-sn39.1-15:0.3"><div class="vi-line"><span class="seg-id">sn39.1-15:0.3</span> Kinh Sāmaṇḍaka (Sāmaṇḍakasutta)</div><div class="pali-line">Sāmaṇḍakasutta</div><div class="diff-note"><strong>Đối chiếu (sn39.1-15:0.3):</strong> Đối chiếu HT. Thích Minh Châu: ## 39.1. Niết Bàn — HTMC đặt tên theo chủ đề kinh 1; T1 khóa tên kinh sát nguyên bản MS Sāmaṇḍakasutta.</div></div><div class="seg seg-para" id="seg-sn39.1-15:1.1"><div class="vi-line"><span class="seg-id">sn39.1-15:1.1</span> Một thời, Tôn giả Xá-lợi-phất trú giữa dân chúng Vajjī, tại Ukkacelā, trên bờ sông Hằng.</div><div class="pali-line">Ekaṁ samayaṁ āyasmā sāriputto vajjīsu viharati ukkacelāyaṁ gaṅgāya nadiyā tīre.</div><div class="phil-note"><strong>Ngữ văn học (sn39.1-15:1.1):</strong> Hiệu đính địa danh bị sai dấu/phụ âm trong bản số hóa HTMC từ ‘Ukkavelà’ sang ‘Ukkacelā’ theo nguyên bản MS ‘ukkacelāyaṁ’ (bảo toàn dấu phụ ā). Chuẩn hóa *Sāriputta* thành ‘Xá-lợi-phất’ theo proper_noun_canonical_map, giữ ‘giữa dân chúng Vajjī’ (số nhiều định vị cách ‘vajjīsu’, đủ dấu ī), và giữ đúng trật tự địa danh sát Pāli ‘tại Ukkacelā, trên bờ sông Hằng’.</div><div class="diff-note"><strong>Đối chiếu (sn39.1-15:1.1):</strong> Đối chiếu HT. Thích Minh Châu: Một thời Tôn giả Sāriputta ở giữa dân chúng Vajjī, trên bờ sông Hằng, tại Ukkavelà. — Sửa địa danh Ukkavelà theo nguyên bản MS ukkacelāyaṁ thành Ukkacelā, chuẩn hóa Xá-lợi-phất theo từ điển khóa cứng và giữ trật tự địa danh sát Pāli.</div></div><div class="seg seg-para" id="seg-sn39.1-15:1.2"><div class="vi-line"><span class="seg-id">sn39.1-15:1.2</span> Rồi du sĩ Sāmaṇḍaka đi đến chỗ Tôn giả Xá-lợi-phất; sau khi đến, vị ấy nói lời chào hỏi thân hữu với Tôn giả Xá-lợi-phất.</div><div class="pali-line">Atha kho sāmaṇḍako paribbājako yenāyasmā sāriputto tenupasaṅkami; upasaṅkamitvā āyasmatā sāriputtena saddhiṁ sammodi.</div><div class="diff-note"><strong>Đối chiếu (sn39.1-15:1.2):</strong> Đối chiếu HT. Thích Minh Châu: Rồi du sĩ Sàmandaka đi đến Tôn giả Sāriputta; sau khi đến, nói lên với Tôn giả Sāriputta những lời chào đón hỏi thăm, sau khi nói lên những lời chào đón hỏi thăm thân hữu rồi ngồi xuống một bên. — Chuẩn hóa dấu phụ Sāmaṇḍaka (thay vì Sàmandaka), dùng Xá-lợi-phất và ngắt câu đúng ranh giới MS (sammodi ở 1.2, phần tiếp theo sang 1.3).</div></div><div class="seg seg-para" id="seg-sn39.1-15:1.3"><div class="vi-line"><span class="seg-id">sn39.1-15:1.3</span> Sau khi trao đổi những lời chào hỏi thân hữu và đáng ghi nhớ, vị ấy ngồi xuống một bên. Ngồi xuống một bên, du sĩ Sāmaṇḍaka nói với Tôn giả Xá-lợi-phất:</div><div class="pali-line">Sammodanīyaṁ kathaṁ sāraṇīyaṁ vītisāretvā ekamantaṁ nisīdi. Ekamantaṁ nisinno kho sāmaṇḍako paribbājako āyasmantaṁ sāriputtaṁ etadavoca:</div><div class="diff-note"><strong>Đối chiếu (sn39.1-15:1.3):</strong> Đối chiếu HT. Thích Minh Châu: Ngồi một bên, du sĩ Sàmandaka thưa với Tôn giả Sāriputta: — Đưa mệnh đề sammodanīyaṁ kathaṁ sāraṇīyaṁ vītisāretvā ekamantaṁ nisīdi từ [Vi-n 2] về đúng 1.3, chuẩn hóa Sāmaṇḍaka, Xá-lợi-phất và dùng nói với sát etadavoca.</div></div><div class="seg seg-para" id="seg-sn39.1-15:2.1"><div class="vi-line"><span class="seg-id">sn39.1-15:2.1</span> “‘Niết-bàn, Niết-bàn’, này Hiền giả Xá-lợi-phất, người ta nói như vậy.</div><div class="pali-line">“‘Nibbānaṁ, nibbānan’ti, āvuso sāriputta, vuccati.</div><div class="diff-note"><strong>Đối chiếu (sn39.1-15:2.1):</strong> Đối chiếu HT. Thích Minh Châu: “Niết-bàn, Niết-bàn”, này Hiền giả Sāriputta, được nói đến như vậy. — Kế thừa TM liên lô SN 38 (người ta nói như vậy, Xá-lợi-phất) và bảo toàn dấu ngoặc đơn kép lồng nhau sát MS (“‘Nibbānaṁ, nibbānan’ti).</div></div><div class="seg seg-para" id="seg-sn39.1-15:2.2"><div class="vi-line"><span class="seg-id">sn39.1-15:2.2</span> Này Hiền giả, thế nào là Niết-bàn?”</div><div class="pali-line">Katamaṁ nu kho, āvuso, nibbānan”ti?</div></div><div class="seg seg-para" id="seg-sn39.1-15:2.3"><div class="vi-line"><span class="seg-id">sn39.1-15:2.3</span> “Này Hiền giả, sự đoạn tận tham, sự đoạn tận sân, sự đoạn tận si,</div><div class="pali-line">“Yo kho, āvuso, rāgakkhayo dosakkhayo mohakkhayo—</div><div class="diff-note"><strong>Đối chiếu (sn39.1-15:2.3):</strong> Đối chiếu HT. Thích Minh Châu: (Giống như kinh trước, Chương Bốn I, từ số 3 đến số 6.) — HTMC lược các đoạn 2.3–3.7; T1 phục hồi đầy đủ theo nguyên bản MS và kế thừa TM từ SN 38.</div></div><div class="seg seg-para" id="seg-sn39.1-15:2.4"><div class="vi-line"><span class="seg-id">sn39.1-15:2.4</span> đây được gọi là Niết-bàn.”</div><div class="pali-line">idaṁ vuccati nibbānan”ti.</div></div><div class="seg seg-para" id="seg-sn39.1-15:2.5"><div class="vi-line"><span class="seg-id">sn39.1-15:2.5</span> “Nhưng này Hiền giả, có con đường nào, có đạo lộ nào đưa đến chứng ngộ Niết-bàn ấy không?”</div><div class="pali-line">“Atthi panāvuso, maggo atthi paṭipadā, etassa nibbānassa sacchikiriyāyā”ti?</div></div><div class="seg seg-para" id="seg-sn39.1-15:2.6"><div class="vi-line"><span class="seg-id">sn39.1-15:2.6</span> “Này Hiền giả, có con đường, có đạo lộ đưa đến chứng ngộ Niết-bàn ấy.”</div><div class="pali-line">“Atthi kho, āvuso, maggo atthi paṭipadā, etassa nibbānassa sacchikiriyāyā”ti.</div></div><div class="seg seg-para" id="seg-sn39.1-15:3.1"><div class="vi-line"><span class="seg-id">sn39.1-15:3.1</span> “Nhưng này Hiền giả, thế nào là con đường, thế nào là đạo lộ đưa đến chứng ngộ Niết-bàn ấy?”</div><div class="pali-line">“Katamo panāvuso, maggo katamā paṭipadā etassa nibbānassa sacchikiriyāyā”ti?</div></div><div class="seg seg-para" id="seg-sn39.1-15:3.2"><div class="vi-line"><span class="seg-id">sn39.1-15:3.2</span> “Này Hiền giả, chính là Thánh đạo Tám ngành này đưa đến chứng ngộ Niết-bàn ấy, tức là:</div><div class="pali-line">“Ayameva kho, āvuso, ariyo aṭṭhaṅgiko maggo, etassa nibbānassa sacchikiriyāya, seyyathidaṁ—</div></div><div class="seg seg-para" id="seg-sn39.1-15:3.3"><div class="vi-line"><span class="seg-id">sn39.1-15:3.3</span> chánh kiến … chánh định.</div><div class="pali-line">sammādiṭṭhi …pe… sammāsamādhi.</div></div><div class="seg seg-para" id="seg-sn39.1-15:3.4"><div class="vi-line"><span class="seg-id">sn39.1-15:3.4</span> Này Hiền giả, đây là con đường, đây là đạo lộ đưa đến chứng ngộ Niết-bàn ấy.”</div><div class="pali-line">Ayaṁ kho, āvuso, maggo ayaṁ paṭipadā, etassa nibbānassa sacchikiriyāyā”ti.</div></div><div class="seg seg-para" id="seg-sn39.1-15:3.5"><div class="vi-line"><span class="seg-id">sn39.1-15:3.5</span> “Này Hiền giả, thật tốt đẹp là con đường, thật tốt đẹp là đạo lộ đưa đến chứng ngộ Niết-bàn ấy.</div><div class="pali-line">“Bhaddako, āvuso, maggo bhaddikā paṭipadā, etassa nibbānassa sacchikiriyāya.</div></div><div class="seg seg-para" id="seg-sn39.1-15:3.6"><div class="vi-line"><span class="seg-id">sn39.1-15:3.6</span> Và thật xứng đáng, này Hiền giả Xá-lợi-phất, để không phóng dật.”</div><div class="pali-line">Alañca panāvuso sāriputta, appamādāyā”ti.</div></div><div class="seg seg-para" id="seg-sn39.1-15:3.7"><div class="vi-line"><span class="seg-id">sn39.1-15:3.7</span> Thứ nhất.</div><div class="pali-line">Paṭhamaṁ.</div></div><div class="seg seg-para" id="seg-sn39.1-15:4.1"><div class="vi-line"><span class="seg-id">sn39.1-15:4.1</span> (Như Tương Ưng Jambukhādaka, cần được trình bày đầy đủ như vậy.)</div><div class="pali-line">(Yathā jambukhādakasaṁyuttaṁ, tathā vitthāretabbaṁ.)</div><div class="diff-note"><strong>Đối chiếu (sn39.1-15:4.1):</strong> Đối chiếu HT. Thích Minh Châu: (Giống như trong Chương Bốn, số 2–15, với những thay đổi cần thiết). — Dịch sát chỉ dẫn gốc MS ‘(Yathā jambukhādakasaṁyuttaṁ, tathā vitthāretabbaṁ.)’.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn38.16_Song_Ngu_Pali_Viet.html">&larr; SN 38.16</a> · <a class="nav-link" href="sn39.16_Song_Ngu_Pali_Viet.html">SN 39.16 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>39.1–15. Niết Bàn (và các kinh tiếp)</h2><p>- **Mã kinh:** `SN 39.1-15` (*Sāmaṇḍakasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 39 — Sāmaṇḍakasaṁyutta<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 39.1-15 — *Sāmaṇḍakasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN39/sn39.1-15_Samandakasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn39.1-15/vi/minh_chau](https://suttacentral.net/sn39.1-15/vi/minh_chau)</p><p>---</p><h3>39.1. Niết Bàn</h3><p>`[Vi-n 1]` Một thời Tôn giả *Sāriputta* ở giữa dân chúng *Vajjī*, trên bờ sông Hằng, tại Ukkavelà.</p><p>`[Vi-n 2]` Rồi du sĩ Sàmandaka đi đến Tôn giả *Sāriputta*; sau khi đến, nói lên với Tôn giả *Sāriputta* những lời chào đón hỏi thăm, sau khi nói lên những lời chào đón hỏi thăm thân hữu rồi ngồi xuống một bên.</p><p>`[Vi-n 3]` Ngồi một bên, du sĩ Sàmandaka thưa với Tôn giả *Sāriputta*:</p><p>: “Niết-bàn, Niết-bàn”, này Hiền giả *Sāriputta*, được nói đến như vậy. Này Hiền giả, thế nào là Niết-bàn? (Giống như kinh trước, Chương Bốn I, từ số 3 đến số 6.)</p><h3>39.2–15</h3><p>(Giống như trong Chương Bốn, số 2–15, với những thay đổi cần thiết).</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

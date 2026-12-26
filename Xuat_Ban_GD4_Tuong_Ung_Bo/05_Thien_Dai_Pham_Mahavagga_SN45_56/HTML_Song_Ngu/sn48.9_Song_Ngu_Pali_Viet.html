@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 48.9 — Kinh Phân Tích Thứ Nhất (Paṭhamavibhaṅgasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 48.9 · Kinh Phân Tích Thứ Nhất (Paṭhamavibhaṅgasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn48.8_Song_Ngu_Pali_Viet.html">&larr; SN 48.8</a> · <a class="nav-link" href="sn48.10_Song_Ngu_Pali_Viet.html">SN 48.10 &rarr;</a></div>
+    <h1 class="doc-title">SN 48.9 — Kinh Phân Tích Thứ Nhất (Paṭhamavibhaṅgasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Paṭhamavibhaṅgasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Đại Phẩm (Mahāvagga) — Tương Ưng Căn (Indriyasaṁyutta) — Phẩm 1: Phẩm Thanh Tịnh (Suddhikavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 24 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn48.9:0.1"><div class="vi-line"><span class="seg-id">sn48.9:0.1</span> Tương Ưng Bộ 48.9</div><div class="pali-line">Saṁyutta Nikāya 48.9</div></div><div class="seg seg-para" id="seg-sn48.9:0.2"><div class="vi-line"><span class="seg-id">sn48.9:0.2</span> 1. Phẩm Thanh Tịnh</div><div class="pali-line">1. Suddhikavagga</div></div><div class="seg seg-h1" id="seg-sn48.9:0.3"><div class="vi-line"><span class="seg-id">sn48.9:0.3</span> Kinh Phân Tích Thứ Nhất (Paṭhamavibhaṅgasutta)</div><div class="pali-line">Paṭhamavibhaṅgasutta</div></div><div class="seg seg-para" id="seg-sn48.9:1.1"><div class="vi-line"><span class="seg-id">sn48.9:1.1</span> “Này các Tỷ-kheo, có năm căn này.</div><div class="pali-line">“Pañcimāni, bhikkhave, indriyāni.</div></div><div class="seg seg-para" id="seg-sn48.9:1.2"><div class="vi-line"><span class="seg-id">sn48.9:1.2</span> Thế nào là năm?</div><div class="pali-line">Katamāni pañca?</div></div><div class="seg seg-para" id="seg-sn48.9:1.3"><div class="vi-line"><span class="seg-id">sn48.9:1.3</span> Tín căn … tuệ căn.</div><div class="pali-line">Saddhindriyaṁ …pe… paññindriyaṁ.</div></div><div class="seg seg-para" id="seg-sn48.9:1.4"><div class="vi-line"><span class="seg-id">sn48.9:1.4</span> Và này các Tỷ-kheo, thế nào là tín căn?</div><div class="pali-line">Katamañca, bhikkhave, saddhindriyaṁ?</div></div><div class="seg seg-para" id="seg-sn48.9:1.5"><div class="vi-line"><span class="seg-id">sn48.9:1.5</span> Ở đây, này các Tỷ-kheo, bậc Thánh đệ tử có lòng tin, tin vào sự giác ngộ của Như Lai:</div><div class="pali-line">Idha, bhikkhave, ariyasāvako saddho hoti, saddahati tathāgatassa bodhiṁ:</div></div><div class="seg seg-para" id="seg-sn48.9:1.6"><div class="vi-line"><span class="seg-id">sn48.9:1.6</span> ‘Quả thật như vậy, Thế Tôn ấy là bậc A-la-hán, bậc Chánh Đẳng Giác, Minh Hạnh Túc, Thiện Thệ, Thế Gian Giải, Vô Thượng Điều Ngự Trượng Phu, Thiên Nhân Sư, Phật, Thế Tôn’—</div><div class="pali-line">‘itipi so bhagavā arahaṁ sammāsambuddho vijjācaraṇasampanno sugato lokavidū anuttaro purisadammasārathi satthā devamanussānaṁ buddho bhagavā’ti—</div><div class="diff-note"><strong>Đối chiếu (sn48.9:1.6):</strong> Ghi chú đối chiếu: Bổ sung điểm (5) theo T2 (R1-12): đổi ‘Chính vì thế,’ → ‘Quả thật như vậy,’ cho ‘itipi’ (áp dụng cả sn48.10:1.6).</div></div><div class="seg seg-para" id="seg-sn48.9:1.7"><div class="vi-line"><span class="seg-id">sn48.9:1.7</span> này các Tỷ-kheo, đây gọi là tín căn.</div><div class="pali-line">idaṁ vuccati, bhikkhave, saddhindriyaṁ.</div></div><div class="seg seg-para" id="seg-sn48.9:2.1"><div class="vi-line"><span class="seg-id">sn48.9:2.1</span> Và này các Tỷ-kheo, thế nào là tấn căn?</div><div class="pali-line">Katamañca, bhikkhave, vīriyindriyaṁ?</div></div><div class="seg seg-para" id="seg-sn48.9:2.2"><div class="vi-line"><span class="seg-id">sn48.9:2.2</span> Ở đây, này các Tỷ-kheo, bậc Thánh đệ tử sống tinh tấn phát khởi để đoạn trừ các pháp bất thiện và thành tựu các pháp thiện, vững mạnh, nỗ lực kiên cường, không buông bỏ gánh nặng đối với các pháp thiện—</div><div class="pali-line">Idha, bhikkhave, ariyasāvako āraddhavīriyo viharati akusalānaṁ dhammānaṁ pahānāya, kusalānaṁ dhammānaṁ upasampadāya, thāmavā daḷhaparakkamo anikkhittadhuro kusalesu dhammesu—</div><div class="diff-note"><strong>Đối chiếu (sn48.9:2.2):</strong> Ghi chú đối chiếu: Bản dịch tách rõ đủ 3 phẩm chất &#x27;vững mạnh (thāmavā), nỗ lực kiên cường (daḷhaparakkamo), không buông bỏ gánh nặng (anikkhittadhuro)&#x27; thay vì gộp chung như HTMC. Áp dụng thống nhất tại sn48.10:2.2.</div></div><div class="seg seg-para" id="seg-sn48.9:2.3"><div class="vi-line"><span class="seg-id">sn48.9:2.3</span> này các Tỷ-kheo, đây gọi là tấn căn.</div><div class="pali-line">idaṁ vuccati, bhikkhave, vīriyindriyaṁ.</div></div><div class="seg seg-para" id="seg-sn48.9:3.1"><div class="vi-line"><span class="seg-id">sn48.9:3.1</span> Và này các Tỷ-kheo, thế nào là niệm căn?</div><div class="pali-line">Katamañca, bhikkhave, satindriyaṁ?</div></div><div class="seg seg-para" id="seg-sn48.9:3.2"><div class="vi-line"><span class="seg-id">sn48.9:3.2</span> Ở đây, này các Tỷ-kheo, bậc Thánh đệ tử có chánh niệm, thành tựu niệm tuệ tối thượng, nhớ lại và tùy niệm được điều đã làm từ lâu cũng như điều đã nói từ lâu—</div><div class="pali-line">Idha, bhikkhave, ariyasāvako satimā hoti paramena satinepakkena samannāgato cirakatampi cirabhāsitampi saritā anussaritā—</div><div class="phil-note"><strong>Ngữ văn học (sn48.9:3.2):</strong> Cảnh báo bẫy từ điển tự động: dict_lookup.json gán nhầm ‘saritā’ là danh từ giống cái ‘a river’ (dòng sông). Trong ngữ cảnh niệm căn (satindriya), ‘saritā’ và ‘anussaritā’ là danh từ tác nhân số ít chủ cách (mẫu -tar: saritar / anussaritar, từ căn √sar) nghĩa là ‘người nhớ lại và tùy niệm được’.</div><div class="diff-note"><strong>Đối chiếu (sn48.9:3.2):</strong> Ghi chú đối chiếu: Sửa dấu phẩy lệch trong HTMC (&#x27;niệm tuệ, tối thắng&#x27;) thành &#x27;niệm tuệ tối thượng&#x27; đúng cú pháp paramena satinepakkena; đồng thời lưu ý saritā ở đây là danh từ tác nhân từ căn √sar (nhớ lại), không phải &#x27;dòng sông&#x27;. Kết hợp &#x27;nhớ lại và tùy niệm&#x27; khớp thuật ngữ khóa anussati. Áp dụng thống nhất tại sn48.10:3.2.</div></div><div class="seg seg-para" id="seg-sn48.9:3.3"><div class="vi-line"><span class="seg-id">sn48.9:3.3</span> này các Tỷ-kheo, đây gọi là niệm căn.</div><div class="pali-line">idaṁ vuccati, bhikkhave, satindriyaṁ.</div></div><div class="seg seg-para" id="seg-sn48.9:4.1"><div class="vi-line"><span class="seg-id">sn48.9:4.1</span> Và này các Tỷ-kheo, thế nào là định căn?</div><div class="pali-line">Katamañca, bhikkhave, samādhindriyaṁ?</div></div><div class="seg seg-para" id="seg-sn48.9:4.2"><div class="vi-line"><span class="seg-id">sn48.9:4.2</span> Ở đây, này các Tỷ-kheo, bậc Thánh đệ tử lấy sự buông bỏ làm đối tượng, đạt được định, đạt được nhất tâm—</div><div class="pali-line">Idha, bhikkhave, ariyasāvako vossaggārammaṇaṁ karitvā labhati samādhiṁ, labhati cittassa ekaggataṁ—</div><div class="phil-note"><strong>Ngữ văn học (sn48.9:4.2):</strong> Hiệu đính sai lệch ngữ nghĩa nghiêm trọng của bản HTMC (‘sau khi từ bỏ pháp sở duyên’): hợp từ ‘vossagga-ārammaṇaṁ’ kết hợp với ‘karitvā’ mang nghĩa ‘lấy sự buông bỏ (xả ly) làm đối tượng [của tâm]’, qua đó chứng được định và nhất tâm.</div><div class="diff-note"><strong>Đối chiếu (sn48.9:4.2):</strong> Ghi chú đối chiếu: Hiệu đính sai lệch ngữ nghĩa lớn của HTMC: HTMC dịch &#x27;sau khi từ bỏ pháp sở duyên&#x27; (nhầm thành buông bỏ đối tượng), trong khi hợp từ Pāli vossagga-ārammaṇaṁ karitvā nghĩa là &#x27;lấy sự buông bỏ (xả ly) làm đối tượng [của tâm]&#x27;. Đồng thời sửa &#x27;nhứt tâm&#x27; thành &#x27;nhất tâm&#x27;. Áp dụng thống nhất tại sn48.10:4.2.</div></div><div class="seg seg-para" id="seg-sn48.9:4.3"><div class="vi-line"><span class="seg-id">sn48.9:4.3</span> này các Tỷ-kheo, đây gọi là định căn.</div><div class="pali-line">idaṁ vuccati, bhikkhave, samādhindriyaṁ.</div></div><div class="seg seg-para" id="seg-sn48.9:5.1"><div class="vi-line"><span class="seg-id">sn48.9:5.1</span> Và này các Tỷ-kheo, thế nào là tuệ căn?</div><div class="pali-line">Katamañca, bhikkhave, paññindriyaṁ?</div></div><div class="seg seg-para" id="seg-sn48.9:5.2"><div class="vi-line"><span class="seg-id">sn48.9:5.2</span> Ở đây, này các Tỷ-kheo, bậc Thánh đệ tử có trí tuệ, thành tựu trí tuệ thấy rõ sự sinh diệt, là trí tuệ thuộc bậc Thánh, có khả năng xuyên thấu, đưa đến sự đoạn tận khổ đau một cách chân chánh—</div><div class="pali-line">Idha, bhikkhave, ariyasāvako paññavā hoti udayatthagāminiyā paññāya samannāgato ariyāya nibbedhikāya, sammā dukkhakkhayagāminiyā—</div><div class="phil-note"><strong>Ngữ văn học (sn48.9:5.2):</strong> Ở tuệ căn, ‘nibbedhikāya’ (nir + vyadh: xuyên thủng) được khôi phục sắc thái mạnh thành ‘có khả năng xuyên thấu’ thay vì ‘thể nhập’ mềm hơn. Ở tín căn (sn48.9:1.6, sn48.10:1.6), ‘itipi’ (iti + api) dịch ‘Quả thật như vậy,’ để tránh gượng về logic nguyên nhân ngay sau dấu hai chấm.</div><div class="diff-note"><strong>Đối chiếu (sn48.9:5.2):</strong> Ghi chú đối chiếu: Cập nhật theo T2 (R1-06): ‘nibbedhikāya’ đổi từ ‘có khả năng thể nhập’ → ‘có khả năng xuyên thấu’ (áp dụng cả sn48.10:5.2).</div></div><div class="seg seg-para" id="seg-sn48.9:5.3"><div class="vi-line"><span class="seg-id">sn48.9:5.3</span> này các Tỷ-kheo, đây gọi là tuệ căn.</div><div class="pali-line">idaṁ vuccati, bhikkhave, paññindriyaṁ.</div></div><div class="seg seg-para" id="seg-sn48.9:5.4"><div class="vi-line"><span class="seg-id">sn48.9:5.4</span> Này các Tỷ-kheo, đây là năm căn.”</div><div class="pali-line">Imāni kho, bhikkhave, pañcindriyānī”ti.</div></div><div class="seg seg-para" id="seg-sn48.9:5.5"><div class="vi-line"><span class="seg-id">sn48.9:5.5</span> Kinh thứ chín.</div><div class="pali-line">Navamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn48.8_Song_Ngu_Pali_Viet.html">&larr; SN 48.8</a> · <a class="nav-link" href="sn48.10_Song_Ngu_Pali_Viet.html">SN 48.10 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>48.9. Phân Biệt</h2><p>- **Mã kinh:** `SN 48.9` (*Paṭhamavibhaṅgasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 48 — Indriyasaṁyutta<br>- **Phẩm / Chương:** I: Phẩm Thanh Tịnh<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 48.9 — *Paṭhamavibhaṅgasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN48/sn48.9_Pathamavibhangasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn48.9/vi/minh_chau](https://suttacentral.net/sn48.9/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` …</p><p>`[Vi-n 2]` —Này các Tỷ-kheo, có năm căn này. Thế nào là năm? Tín căn … tuệ căn.</p><p>`[Vi-n 3]` Và này các Tỷ-kheo, thế nào là tín căn? Ở đây, này các Tỷ-kheo, vị Thánh đệ tử có lòng tin, đặt lòng tin ở sự giác ngộ của Như Lai: “Ðây là Như Lai, bậc Ứng Cúng, Chánh Biến Tri, Minh Hạnh Túc, Thiện Thệ, Thế Gian Giải, Vô Thượng Sĩ, Ðiều Ngự Trượng Phu, Thiên Nhơn Sư, Phật, Thế Tôn”. Này các Tỷ-kheo, đây gọi là tín căn.</p><p>`[Vi-n 4]` Và này các Tỷ-kheo, thế nào là tấn căn? Ở đây, này các Tỷ-kheo, vị Thánh đệ tử sống tinh cần, tinh tấn đoạn trừ các pháp bất thiện, làm cho đầy đủ các thiện pháp, với nỗ lực kiên trì, tinh tấn, không có từ bỏ gánh nặng các thiện pháp (anikkhittadhuro). Này các Tỷ-kheo, đây gọi là tấn căn.</p><p>`[Vi-n 5]` Và này các Tỷ-kheo, thế nào là niệm căn? Ở đây, này các Tỷ-kheo, vị Thánh đệ tử chánh niệm, thành tựu niệm tuệ, tối thắng (satinepakkena), ức niệm, tùy niệm các việc làm từ lâu, các lời nói từ lâu. Này các Tỷ-kheo, đây gọi là niệm căn.</p><p>`[Vi-n 6]` Và này các Tỷ-kheo, thế nào là định căn? Ở đây, này các Tỷ-kheo, vị Thánh đệ tử sau khi từ bỏ pháp sở duyên, được định, được nhứt tâm. Này các Tỷ-kheo, đây gọi là định căn.</p><p>`[Vi-n 7]` Và này các Tỷ-kheo, thế nào là tuệ căn? Ở đây, này các Tỷ-kheo, vị Thánh đệ tử có trí tuệ, thành tựu trí tuệ về sự sanh diệt các pháp, trí tuệ các bậc Thánh thể nhập (các pháp), đưa đến chơn chánh đoạn tận khổ đau. Này các Tỷ-kheo, đây gọi là tuệ căn.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 28.1 — Kinh Sinh Từ Viễn Ly (Vivekajasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 28.1 · Kinh Sinh Từ Viễn Ly (Vivekajasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP3_THIEN_UAN.html">Mục lục</a> · <a class="nav-link" href="sn27.10_Song_Ngu_Pali_Viet.html">&larr; SN 27.10</a> · <a class="nav-link" href="sn28.2_Song_Ngu_Pali_Viet.html">SN 28.2 &rarr;</a></div>
+    <h1 class="doc-title">SN 28.1 — Kinh Sinh Từ Viễn Ly (Vivekajasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Vivekajasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Uẩn (Khandhavagga) — Tương Ưng Xá-lợi-phất (Sāriputtasaṁyutta) — Phẩm 1: Phẩm Xá-lợi-phất (Sāriputtavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 19 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn28.1:0.1"><div class="vi-line"><span class="seg-id">sn28.1:0.1</span> Tương Ưng Bộ 28.1</div><div class="pali-line">Saṁyutta Nikāya 28.1</div></div><div class="seg seg-para" id="seg-sn28.1:0.2"><div class="vi-line"><span class="seg-id">sn28.1:0.2</span> 1. Phẩm Xá-lợi-phất</div><div class="pali-line">1. Sāriputtavagga</div></div><div class="seg seg-h1" id="seg-sn28.1:0.3"><div class="vi-line"><span class="seg-id">sn28.1:0.3</span> Kinh Sinh Từ Viễn Ly (Vivekajasutta)</div><div class="pali-line">Vivekajasutta</div><div class="diff-note"><strong>Đối chiếu (sn28.1:0.3):</strong> Đối chiếu HT. Thích Minh Châu: 28.1. Lý — Bản số hóa Minh Châu bị rụng chữ thành &#x27;Lý&#x27;. Khóa đúng nhan đề theo Pāli Vivekajasutta và config.py: &#x27;Kinh Sinh Từ Viễn Ly (Vivekajasutta)&#x27;.</div></div><div class="seg seg-para" id="seg-sn28.1:1.1"><div class="vi-line"><span class="seg-id">sn28.1:1.1</span> Một thời, Tôn giả Xá-lợi-phất trú tại Xá-vệ, ở Kỳ Viên, trong khu vườn của ông Cấp Cô Độc.</div><div class="pali-line">Ekaṁ samayaṁ āyasmā sāriputto sāvatthiyaṁ viharati jetavane anāthapiṇḍikassa ārāme.</div><div class="diff-note"><strong>Đối chiếu (sn28.1:1.1):</strong> Đối chiếu HT. Thích Minh Châu: trú ở Sāvatthi (Xá-vệ), tại Jetavana (Kỳ-đà Lâm), vườn ông Anāthapiṇḍika (Cấp Cô Độc) — Chuẩn hóa tên riêng theo Hiến pháp v1.1.0-LOCKED và TM (Xá-lợi-phất, Xá-vệ, Kỳ Viên, Cấp Cô Độc), bỏ ký tự Đ (Eth) và chú thích ngoặc tròn trong chánh kinh.</div></div><div class="seg seg-para" id="seg-sn28.1:1.2"><div class="vi-line"><span class="seg-id">sn28.1:1.2</span> Rồi vào buổi sáng, Tôn giả Xá-lợi-phất đắp y, cầm bát và y, đi vào Xá-vệ khất thực.</div><div class="pali-line">Atha kho āyasmā sāriputto pubbaṇhasamayaṁ nivāsetvā pattacīvaramādāya sāvatthiṁ piṇḍāya pāvisi.</div></div><div class="seg seg-para" id="seg-sn28.1:1.3"><div class="vi-line"><span class="seg-id">sn28.1:1.3</span> Sau khi đi khất thực ở Xá-vệ, sau bữa ăn trở về từ chuyến khất thực, vị ấy đi đến rừng Andhavana để an trú ban ngày.</div><div class="pali-line">Sāvatthiyaṁ piṇḍāya caritvā pacchābhattaṁ piṇḍapātapaṭikkanto yena andhavanaṁ tenupasaṅkami divāvihārāya.</div></div><div class="seg seg-para" id="seg-sn28.1:1.4"><div class="vi-line"><span class="seg-id">sn28.1:1.4</span> Sau khi đi sâu vào rừng Andhavana, vị ấy ngồi dưới một gốc cây để an trú ban ngày.</div><div class="pali-line">Andhavanaṁ ajjhogāhetvā aññatarasmiṁ rukkhamūle divāvihāraṁ nisīdi.</div></div><div class="seg seg-para" id="seg-sn28.1:2.1"><div class="vi-line"><span class="seg-id">sn28.1:2.1</span> Rồi vào buổi chiều, sau khi xuất khỏi chỗ tĩnh cư, Tôn giả Xá-lợi-phất đi đến Kỳ Viên, khu vườn của ông Cấp Cô Độc.</div><div class="pali-line">Atha kho āyasmā sāriputto sāyanhasamayaṁ paṭisallānā vuṭṭhito yena jetavanaṁ anāthapiṇḍikassa ārāmo tenupasaṅkami.</div></div><div class="seg seg-para" id="seg-sn28.1:2.2"><div class="vi-line"><span class="seg-id">sn28.1:2.2</span> Tôn giả Ānanda trông thấy Tôn giả Xá-lợi-phất từ xa đi đến.</div><div class="pali-line">Addasā kho āyasmā ānando āyasmantaṁ sāriputtaṁ dūratova āgacchantaṁ.</div><div class="diff-note"><strong>Đối chiếu (sn28.1:2.2):</strong> Đối chiếu HT. Thích Minh Châu: Tôn giả Ānanda thấy Tôn giả Sàariputta từ xa đi đến — Sửa lỗi đánh máy &#x27;Sàariputta&#x27; của bản Minh Châu; chuẩn hóa Sāriputta → Xá-lợi-phất và giữ dấu phụ Ānanda.</div></div><div class="seg seg-para" id="seg-sn28.1:2.3"><div class="vi-line"><span class="seg-id">sn28.1:2.3</span> Thấy vậy, vị ấy nói với Tôn giả Xá-lợi-phất:</div><div class="pali-line">Disvāna āyasmantaṁ sāriputtaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-sn28.1:2.4"><div class="vi-line"><span class="seg-id">sn28.1:2.4</span> “Này Hiền giả Xá-lợi-phất, các căn của Hiền giả thật trong sáng; sắc mặt thanh tịnh và sáng ngời.</div><div class="pali-line">“vippasannāni kho te, āvuso sāriputta, indriyāni; parisuddho mukhavaṇṇo pariyodāto.</div><div class="diff-note"><strong>Đối chiếu (sn28.1:2.4):</strong> Đối chiếu HT. Thích Minh Châu: các căn của Hiền giả lắng dịu, sắc mặt được thanh tịnh, trong sáng — Vippasannāni indriyāni mang nghĩa &#x27;thật trong sáng / thanh tịnh sáng rỡ&#x27;, không phải &#x27;lắng dịu&#x27; (saddha/santa); parisuddho mukhavaṇṇo pariyodāto = &#x27;sắc mặt thanh tịnh và sáng ngời&#x27;.</div></div><div class="seg seg-para" id="seg-sn28.1:2.5"><div class="vi-line"><span class="seg-id">sn28.1:2.5</span> Hôm nay Tôn giả Xá-lợi-phất đã an trú với sự an trú nào?”</div><div class="pali-line">Katamenāyasmā sāriputto ajja vihārena vihāsī”ti?</div></div><div class="seg seg-para" id="seg-sn28.1:3.1"><div class="vi-line"><span class="seg-id">sn28.1:3.1</span> “Ở đây, này Hiền giả, hoàn toàn ly dục, ly các pháp bất thiện, tôi chứng đạt và an trú thiền thứ nhất, có tầm, có tứ, hỷ lạc do viễn ly sinh.</div><div class="pali-line">“Idhāhaṁ, āvuso, vivicceva kāmehi vivicca akusalehi dhammehi savitakkaṁ savicāraṁ vivekajaṁ pītisukhaṁ paṭhamaṁ jhānaṁ upasampajja viharāmi.</div><div class="diff-note"><strong>Đối chiếu (sn28.1:3.1):</strong> Đối chiếu HT. Thích Minh Châu: một trạng thái hỷ lạc do ly dục sinh, có tầm, có tứ — Dùng &#x27;sinh&#x27; thay phương ngữ dạng cũ của &#x27;sinh&#x27;; dịch vivekajaṁ là &#x27;do viễn ly sinh&#x27; để giữ mối liên hệ từ nguyên với nhan đề Vivekajasutta (Kinh Sinh Từ Viễn Ly) và tách bạch với vivicceva kāmehi.</div></div><div class="seg seg-para" id="seg-sn28.1:3.2"><div class="vi-line"><span class="seg-id">sn28.1:3.2</span> Và này Hiền giả, nơi tôi không khởi lên ý nghĩ như sau:</div><div class="pali-line">Tassa mayhaṁ, āvuso, na evaṁ hoti:</div></div><div class="seg seg-para" id="seg-sn28.1:3.3"><div class="vi-line"><span class="seg-id">sn28.1:3.3</span> ‘Tôi đang chứng nhập thiền thứ nhất’, hay ‘Tôi đã chứng nhập thiền thứ nhất’, hay ‘Tôi đã xuất khỏi thiền thứ nhất’.”</div><div class="pali-line">‘ahaṁ paṭhamaṁ jhānaṁ samāpajjāmī’ti vā ‘ahaṁ paṭhamaṁ jhānaṁ samāpanno’ti vā ‘ahaṁ paṭhamā jhānā vuṭṭhito’ti vā”ti.</div><div class="diff-note"><strong>Đối chiếu (sn28.1:3.3):</strong> Đối chiếu HT. Thích Minh Châu: Tôi đã ra khỏi Thiền thứ nhất — Bám sát dạng phân từ quá khứ vuṭṭhito trong Pāli Mahāsaṅgīti (&#x27;đã xuất khỏi&#x27;), phân biệt với cách dịch hiện tại diễn tiến &#x27;am emerging&#x27; của Sujato.</div></div><div class="seg seg-para" id="seg-sn28.1:3.4"><div class="vi-line"><span class="seg-id">sn28.1:3.4</span> Thật vậy, Tôn giả Xá-lợi-phất từ lâu đã khéo nhổ tận gốc ngã chấp, ngã sở chấp và mạn tùy miên.</div><div class="pali-line">Tathā hi panāyasmato sāriputtassa dīgharattaṁ ahaṅkāramamaṅkāramānānusayā susamūhatā.</div><div class="diff-note"><strong>Đối chiếu (sn28.1:3.4):</strong> Đối chiếu HT. Thích Minh Châu: đã khéo nhổ tận gốc các tùy miên ngã kiến, ngã sở kiến, ngã mạn — Hiệu đính từ nguyên hợp từ ahaṅkāra-mamaṅkāra-mānānusayā: dùng &#x27;ngã chấp, ngã sở chấp và mạn tùy miên&#x27; (khớp TM) sát với yếu tố -kāra (&#x27;tạo tác/chấp ngã, chấp của ta&#x27;) hơn &#x27;ngã kiến, ngã sở kiến&#x27; (-diṭṭhi). Đồng thời mở ngoặc cong đầu lời đáp của Tôn giả Ānanda tại 3.4 và đóng tại 3.6 (bản MS chỉ in dấu “ ở 3.6 rồi đóng ”ti ở cuối 3.6), áp dụng thống nhất cho sn28.1–28.4 và sn28.9.</div></div><div class="seg seg-para" id="seg-sn28.1:3.5"><div class="vi-line"><span class="seg-id">sn28.1:3.5</span> Do đó, nơi Tôn giả Xá-lợi-phất không khởi lên ý nghĩ như sau:</div><div class="pali-line">Tasmā āyasmato sāriputtassa na evaṁ hoti:</div></div><div class="seg seg-para" id="seg-sn28.1:3.6"><div class="vi-line"><span class="seg-id">sn28.1:3.6</span> “‘Tôi đang chứng nhập thiền thứ nhất’, hay ‘Tôi đã chứng nhập thiền thứ nhất’, hay ‘Tôi đã xuất khỏi thiền thứ nhất’.”</div><div class="pali-line">“‘ahaṁ paṭhamaṁ jhānaṁ samāpajjāmī’ti vā ‘ahaṁ paṭhamaṁ jhānaṁ samāpanno’ti vā ‘ahaṁ paṭhamā jhānā vuṭṭhito’ti vā”ti.</div></div><div class="seg seg-para" id="seg-sn28.1:3.7"><div class="vi-line"><span class="seg-id">sn28.1:3.7</span> Thứ nhất.</div><div class="pali-line">Paṭhamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP3_THIEN_UAN.html">Mục lục</a> · <a class="nav-link" href="sn27.10_Song_Ngu_Pali_Viet.html">&larr; SN 27.10</a> · <a class="nav-link" href="sn28.2_Song_Ngu_Pali_Viet.html">SN 28.2 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>28.1. Lý</h2><p>- **Mã kinh:** `SN 28.1` (*Vivekajasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 28 — Sāriputtasaṁyutta<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 28.1 — *Vivekajasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN28/sn28.1_Vivekajasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn28.1/vi/minh_chau](https://suttacentral.net/sn28.1/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Một thời Tôn giả *Sāriputta* trú ở *Sāvatthi* (Xá-vệ), tại *Jetavana* (Kỳ-đà Lâm), vườn ông *Anāthapiṇḍika* (Cấp Cô Ðộc).</p><p>`[Vi-n 2]` Rồi Tôn giả *Sāriputta*, vào buổi sáng, đắp y, cầm y bát, đi vào *Sāvatthi* để khất thực.</p><p>`[Vi-n 3-4.]` Ði khất thực xong, sau buổi ăn, trên con đường đi khất thực về, Tôn giả đi đến Andhavana để nghỉ trưa. Sau khi đi vào rừng *Andha*, Tôn giả đến ngồi nghỉ trưa dưới một gốc cây.</p><p>`[Vi-n 5]` Rồi Tôn giả *Sāriputta*, vào buổi chiều, từ chỗ tịnh cư đứng dậy, đi đến *Jetavana*, vườn ông *Anāthapiṇḍika*.</p><p>`[Vi-n 6]` Tôn giả *Ānanda* thấy Tôn giả Sàariputta từ xa đi đến; sau khi thấy, liền nói với Tôn giả *Sāriputta*:</p><p>—Hiền giả *Sāriputta*, các căn của Hiền giả lắng dịu, sắc mặt được thanh tịnh, trong sáng. Hôm nay, Hiền giả an trú với sự an trú nào?</p><p>`[Vi-n 7]` —Ở đây, này Hiền giả, ly dục, ly pháp bất thiện, tôi chứng đạt và an trú Thiền thứ nhất, một trạng thái hỷ lạc do ly dục sanh, có tầm, có tứ. Này Hiền giả, tôi không khởi lên ý nghĩ: “Tôi đang chứng nhập Thiền thứ nhất”, hay “Tôi đã chứng nhập Thiền thứ nhất”, hay “Tôi đã ra khỏi Thiền thứ nhất”.</p><p>`[Vi-n 8]` —Như vậy chắc chắn Hiền giả trong một thời gian dài, đã khéo nhổ tận gốc các tùy miên ngã kiến, ngã sở kiến, ngã mạn. Do vậy, Tôn giả *Sāriputta* không khởi lên ý nghĩ: “Tôi đang chứng nhập Thiền thứ nhất”, hay “Tôi đã chứng nhập Thiền thứ nhất”, hay “Tôi đã ra khỏi Thiền thứ nhất”.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 17.3 — Kinh Con Rùa (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 17.3 · Kinh Con Rùa</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP2_THIEN_NHAN_DUYEN.html">Mục lục</a> · <a class="nav-link" href="sn17.2_Song_Ngu_Pali_Viet.html">&larr; SN 17.2</a> · <a class="nav-link" href="sn17.4_Song_Ngu_Pali_Viet.html">SN 17.4 &rarr;</a></div>
+    <h1 class="doc-title">SN 17.3 — Kinh Con Rùa</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Kummasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Nhân Duyên (Nidānavagga) — Tương Ưng Lợi Đắc Cung Kính (Lābhasakkārasaṁyutta) — Phẩm 1: Phẩm Thứ Nhất (Paṭhamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 28 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn17.3:0.1"><div class="vi-line"><span class="seg-id">sn17.3:0.1</span> Tương Ưng Bộ 17.3</div><div class="pali-line">Saṁyutta Nikāya 17.3</div></div><div class="seg seg-para" id="seg-sn17.3:0.2"><div class="vi-line"><span class="seg-id">sn17.3:0.2</span> Phẩm 1: Phẩm Thứ Nhất (Paṭhamavagga)</div><div class="pali-line">1. Paṭhamavagga</div></div><div class="seg seg-h1" id="seg-sn17.3:0.3"><div class="vi-line"><span class="seg-id">sn17.3:0.3</span> Kinh Con Rùa</div><div class="pali-line">Kummasutta</div></div><div class="seg seg-para" id="seg-sn17.3:1.1"><div class="vi-line"><span class="seg-id">sn17.3:1.1</span> Trú tại Xá-vệ.</div><div class="pali-line">Sāvatthiyaṁ viharati.</div></div><div class="seg seg-para" id="seg-sn17.3:1.2"><div class="vi-line"><span class="seg-id">sn17.3:1.2</span> “Này các Tỷ-kheo, lợi đắc, cung kính và danh vọng thật khắc nghiệt … cho sự chứng đạt [an ổn vô thượng khỏi các ách phược].</div><div class="pali-line">“Dāruṇo, bhikkhave, lābhasakkārasiloko …pe… adhigamāya.</div><div class="diff-note"><strong>Đối chiếu (sn17.3:1.2):</strong> Đối chiếu HT. Thích Minh Châu: —Khổ lụy, này các Tỷ-kheo, là lợi đắc, cung kính, danh vọng … — T2 hoàn chỉnh bổ ngữ peyyāla bằng ‘[an ổn vô thượng khỏi các ách phược]’, đồng bộ toàn bộ 8 kinh SN 17.3–17.10.</div></div><div class="seg seg-para" id="seg-sn17.3:1.3"><div class="vi-line"><span class="seg-id">sn17.3:1.3</span> Thuở xưa, này các Tỷ-kheo, trong một hồ nước nọ có một gia đình rùa lớn sinh sống từ lâu.</div><div class="pali-line">Bhūtapubbaṁ, bhikkhave, aññatarasmiṁ udakarahade mahākummakulaṁ ciranivāsi ahosi.</div></div><div class="seg seg-para" id="seg-sn17.3:1.4"><div class="vi-line"><span class="seg-id">sn17.3:1.4</span> Rồi này các Tỷ-kheo, một con rùa nói với một con rùa khác:</div><div class="pali-line">Atha kho, bhikkhave, aññataro kummo aññataraṁ kummaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-sn17.3:1.5"><div class="vi-line"><span class="seg-id">sn17.3:1.5</span> ‘Này rùa thân mến, bạn chớ đi đến nơi ấy.’</div><div class="pali-line">‘mā kho tvaṁ, tāta kumma, etaṁ padesaṁ agamāsī’ti.</div></div><div class="seg seg-para" id="seg-sn17.3:1.6"><div class="vi-line"><span class="seg-id">sn17.3:1.6</span> Này các Tỷ-kheo, con rùa ấy vẫn đi đến nơi ấy.</div><div class="pali-line">Agamāsi kho, bhikkhave, so kummo taṁ padesaṁ.</div></div><div class="seg seg-para" id="seg-sn17.3:1.7"><div class="vi-line"><span class="seg-id">sn17.3:1.7</span> Một người thợ săn liền phóng cây lao đâm trúng nó.</div><div class="pali-line">Tamenaṁ luddo papatāya vijjhi.</div></div><div class="seg seg-para" id="seg-sn17.3:1.8"><div class="vi-line"><span class="seg-id">sn17.3:1.8</span> Rồi này các Tỷ-kheo, con rùa ấy đi đến chỗ con rùa kia.</div><div class="pali-line">Atha kho, bhikkhave, so kummo yena so kummo tenupasaṅkami.</div></div><div class="seg seg-para" id="seg-sn17.3:1.9"><div class="vi-line"><span class="seg-id">sn17.3:1.9</span> Này các Tỷ-kheo, con rùa kia trông thấy con rùa ấy từ xa đi tới.</div><div class="pali-line">Addasā kho, bhikkhave, so kummo taṁ kummaṁ dūratova āgacchantaṁ.</div></div><div class="seg seg-para" id="seg-sn17.3:1.10"><div class="vi-line"><span class="seg-id">sn17.3:1.10</span> Thấy vậy, nó liền nói với con rùa ấy:</div><div class="pali-line">Disvāna taṁ kummaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-sn17.3:1.11"><div class="vi-line"><span class="seg-id">sn17.3:1.11</span> ‘Này rùa thân mến, chắc là bạn đã không đi đến nơi ấy chứ?’</div><div class="pali-line">‘kacci tvaṁ, tāta kumma, na taṁ padesaṁ agamāsī’ti?</div><div class="diff-note"><strong>Đối chiếu (sn17.3:1.11):</strong> Đối chiếu HT. Thích Minh Châu: “—Này Rùa thân mến, có phải Bạn đi đến chỗ kia?” — Khôi phục phủ định từ na bị HTMC bỏ sót trong cấu trúc nghi vấn kacci ... na (diễn đạt hy vọng con rùa đã không đi đến nơi nguy hiểm).</div></div><div class="seg seg-para" id="seg-sn17.3:1.12"><div class="vi-line"><span class="seg-id">sn17.3:1.12</span> ‘Này rùa thân mến, tôi đã đi đến nơi ấy.’</div><div class="pali-line">‘Agamāsiṁ khvāhaṁ, tāta kumma, taṁ padesan’ti.</div></div><div class="seg seg-para" id="seg-sn17.3:1.13"><div class="vi-line"><span class="seg-id">sn17.3:1.13</span> ‘Này rùa thân mến, nhưng chắc là bạn không bị thương, không bị tổn hại chứ?’</div><div class="pali-line">‘Kacci panāsi, tāta kumma, akkhato anupahato’ti?</div></div><div class="seg seg-para" id="seg-sn17.3:1.14"><div class="vi-line"><span class="seg-id">sn17.3:1.14</span> ‘Này rùa thân mến, tôi không bị thương, không bị tổn hại, nhưng có sợi dây này cứ kéo lê theo sau lưng tôi.’</div><div class="pali-line">‘Akkhato khomhi, tāta kumma, anupahato, atthi ca me idaṁ suttakaṁ piṭṭhito piṭṭhito anubandhan’ti.</div></div><div class="seg seg-para" id="seg-sn17.3:1.15"><div class="vi-line"><span class="seg-id">sn17.3:1.15</span> ‘Quả thật, này rùa thân mến, bạn đã bị thương rồi; quả thật bạn đã bị tổn hại rồi!</div><div class="pali-line">‘Tagghasi, tāta kumma, khato, taggha upahato.</div></div><div class="seg seg-para" id="seg-sn17.3:1.16"><div class="vi-line"><span class="seg-id">sn17.3:1.16</span> Này rùa thân mến, chính do sợi dây này mà cha và ông của bạn đã rơi vào bất hạnh, rơi vào tai họa.</div><div class="pali-line">Etena hi te, tāta kumma, suttakena pitaro ca pitāmahā ca anayaṁ āpannā byasanaṁ āpannā.</div><div class="diff-note"><strong>Đối chiếu (sn17.3:1.16):</strong> Đối chiếu HT. Thích Minh Châu: Này Rùa thân mến, chính do vật dụng của người thợ săn này, mà cha Bạn và Ông Bạn rơi vào bất hạnh, rơi vào tai họa. — Dịch sát nguyên từ suttakena (&#x27;sợi dây&#x27;) thay vì diễn giải thành &#x27;vật dụng của người thợ săn&#x27;; đồng bộ với câu ẩn dụ 2.3 (suttaka = hỷ tham).</div></div><div class="seg seg-para" id="seg-sn17.3:1.17"><div class="vi-line"><span class="seg-id">sn17.3:1.17</span> Này rùa thân mến, nay bạn hãy đi đi; nay bạn không còn thuộc về chúng tôi nữa.’</div><div class="pali-line">Gaccha dāni tvaṁ, tāta kumma, na dāni tvaṁ amhākan’ti.</div></div><div class="seg seg-para" id="seg-sn17.3:2.1"><div class="vi-line"><span class="seg-id">sn17.3:2.1</span> ‘Người thợ săn,’ này các Tỷ-kheo, là tên gọi chỉ cho Ma vương Ác ma.</div><div class="pali-line">Luddoti kho, bhikkhave, mārassetaṁ pāpimato adhivacanaṁ.</div></div><div class="seg seg-para" id="seg-sn17.3:2.2"><div class="vi-line"><span class="seg-id">sn17.3:2.2</span> ‘Cây lao,’ này các Tỷ-kheo, là tên gọi chỉ cho lợi đắc, cung kính và danh vọng.</div><div class="pali-line">Papatāti kho, bhikkhave, lābhasakkārasilokassetaṁ adhivacanaṁ.</div></div><div class="seg seg-para" id="seg-sn17.3:2.3"><div class="vi-line"><span class="seg-id">sn17.3:2.3</span> ‘Sợi dây,’ này các Tỷ-kheo, là tên gọi chỉ cho hỷ tham.</div><div class="pali-line">Suttakanti kho, bhikkhave, nandīrāgassetaṁ adhivacanaṁ.</div></div><div class="seg seg-para" id="seg-sn17.3:2.4"><div class="vi-line"><span class="seg-id">sn17.3:2.4</span> Này các Tỷ-kheo, bất cứ vị Tỷ-kheo nào nếm hưởng và ưa thích lợi đắc, cung kính và danh vọng đã sinh khởi—</div><div class="pali-line">Yo hi koci, bhikkhave, bhikkhu uppannaṁ lābhasakkārasilokaṁ assādeti nikāmeti—</div></div><div class="seg seg-para" id="seg-sn17.3:2.5"><div class="vi-line"><span class="seg-id">sn17.3:2.5</span> thì này các Tỷ-kheo, vị Tỷ-kheo ấy được gọi là người tham đắm nơi cây lao, đã rơi vào bất hạnh, rơi vào tai họa, phải mặc cho Ác ma muốn làm gì thì làm.</div><div class="pali-line">ayaṁ vuccati, bhikkhave, bhikkhu giddho papatāya anayaṁ āpanno byasanaṁ āpanno yathākāmakaraṇīyo pāpimato.</div><div class="diff-note"><strong>Đối chiếu (sn17.3:2.5):</strong> Đối chiếu HT. Thích Minh Châu: được gọi là Tỷ-kheo bị lao đâm phải, đã rơi vào bất hạnh, đã rơi vào tai họa, bị ác ma muốn làm gì thì làm. — Bám sát dị bản Mahāsaṅgīti Bilara giddho (&#x27;tham đắm&#x27;) thay cho viddho (&#x27;bị đâm phải&#x27;) ở HTMC và bản dịch tiếng Anh Sujato; bảo toàn dấu gạch ngang dài — ở cuối 2.4 khớp Bilara.</div></div><div class="seg seg-para" id="seg-sn17.3:2.6"><div class="vi-line"><span class="seg-id">sn17.3:2.6</span> Như vậy, này các Tỷ-kheo, lợi đắc, cung kính và danh vọng thật khắc nghiệt …</div><div class="pali-line">Evaṁ dāruṇo kho, bhikkhave, lābhasakkārasiloko …pe…</div></div><div class="seg seg-para" id="seg-sn17.3:2.7"><div class="vi-line"><span class="seg-id">sn17.3:2.7</span> này các Tỷ-kheo, các ông cần phải học tập như vậy.”</div><div class="pali-line">evañhi vo, bhikkhave, sikkhitabban”ti.</div></div><div class="seg seg-para" id="seg-sn17.3:2.8"><div class="vi-line"><span class="seg-id">sn17.3:2.8</span> Kinh thứ ba.</div><div class="pali-line">Tatiyaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP2_THIEN_NHAN_DUYEN.html">Mục lục</a> · <a class="nav-link" href="sn17.2_Song_Ngu_Pali_Viet.html">&larr; SN 17.2</a> · <a class="nav-link" href="sn17.4_Song_Ngu_Pali_Viet.html">SN 17.4 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>17.3. Con Rùa</h2><p>- **Mã kinh:** `SN 17.3` (*Kummasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 17 — Lābhasakkārasaṁyutta<br>- **Phẩm / Chương:** I: Phẩm Thứ Nhất<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 17.3 — *Kummasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN17/sn17.3_Kummasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn17.3/vi/minh_chau](https://suttacentral.net/sn17.3/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` … Tại *Sāvatthi*.</p><p>`[Vi-n 2]` —Khổ lụy, này các Tỷ-kheo, là lợi đắc, cung kính, danh vọng; thật là đắng cay, ác độc, là chướng ngại pháp để chứng đắc vô thượng an ổn, khỏi các khổ ách.</p><p>`[Vi-n 3]` Thuở xưa, này các Tỷ-kheo, trong một hồ nước có một gia đình con rùa sống tại đấy đã lâu ngày.</p><p>`[Vi-n 4]` Rồi này các Tỷ-kheo, một con rùa nói với một con rùa khác:</p><p>“ —Này Rùa thân mến, chớ có đi đến chỗ ấy”.</p><p>`[Vi-n 5]` Con rùa này, này các Tỷ-kheo, đi đến chỗ ấy và một thợ săn phóng trúng nó với cây lao có dây.</p><p>`[Vi-n 6]` Rồi con rùa ấy đi đến con rùa kia.</p><p>`[Vi-n 7]` Này các Tỷ-kheo, con rùa kia, thấy con rùa này từ xa đi đến, thấy vậy liền nói với con rùa này:</p><p>“ —Này Rùa thân mến, có phải Bạn đi đến chỗ kia?”</p><p>“ —Này Rùa thân mến, tôi đi đến chỗ kia”.</p><p>`[Vi-n 8]` “ —Này Rùa thân mến, bạn có bị thương, bị bắn trúng không?”</p><p>“ —Này Rùa thân mến, tôi không bị thương, không bị bắn trúng. Nhưng có sợi dây này dính theo trên lưng tôi”.</p><p>`[Vi-n 9]` “ —Này Rùa thân mến, Bạn thật bị thương rồi, Bạn thật bị bắn trúng rồi. Này Rùa thân mến, chính do vật dụng của người thợ săn này, mà cha Bạn và Ông Bạn rơi vào bất hạnh, rơi vào tai họa. Nay Bạn hãy đi, Rùa thân mến. Nay Bạn không còn thuộc chúng ta nữa!”</p><p>`[Vi-n 10]` Người thợ săn, này các Tỷ-kheo, chỉ cho ác ma. Cái lao, này các Tỷ-kheo, chỉ cho lợi đắc, cung kính, danh vọng. Sợi dây, này các Tỷ-kheo, chỉ cho hỷ tham.</p><p>`[Vi-n 11]` Tỷ-kheo nào, này các Tỷ-kheo, đối với lợi đắc, cung kính, danh vọng, hưởng thọ và ái luyến; vị ấy, này các Tỷ-kheo, được gọi là Tỷ-kheo bị lao đâm phải, đã rơi vào bất hạnh, đã rơi vào tai họa, bị ác ma muốn làm gì thì làm.</p><p>`[Vi-n 12]` Như vậy, khổ lụy, này các Tỷ-kheo, là lợi đắc, cung kính, danh vọng …</p><p>`[Vi-n 13]` Như vậy, này các Tỷ-kheo, các Ông cần phải tu học.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

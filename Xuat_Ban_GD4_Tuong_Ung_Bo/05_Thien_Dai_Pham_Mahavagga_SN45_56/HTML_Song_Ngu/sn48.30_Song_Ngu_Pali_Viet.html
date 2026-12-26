@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 48.30 — Kinh Sa-môn, Bà-la-môn Thứ Hai (Dutiyasamaṇabrāhmaṇasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 48.30 · Kinh Sa-môn, Bà-la-môn Thứ Hai (Dutiyasamaṇabrāhmaṇasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn48.29_Song_Ngu_Pali_Viet.html">&larr; SN 48.29</a> · <a class="nav-link" href="sn48.31_Song_Ngu_Pali_Viet.html">SN 48.31 &rarr;</a></div>
+    <h1 class="doc-title">SN 48.30 — Kinh Sa-môn, Bà-la-môn Thứ Hai (Dutiyasamaṇabrāhmaṇasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Dutiyasamaṇabrāhmaṇasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Đại Phẩm (Mahāvagga) — Tương Ưng Căn (Indriyasaṁyutta) — Phẩm 3: Phẩm Sáu Căn (Chaḷindriyavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 24 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn48.30:0.1"><div class="vi-line"><span class="seg-id">sn48.30:0.1</span> Tương Ưng Bộ 48.30</div><div class="pali-line">Saṁyutta Nikāya 48.30</div></div><div class="seg seg-para" id="seg-sn48.30:0.2"><div class="vi-line"><span class="seg-id">sn48.30:0.2</span> 3. Phẩm Sáu Căn</div><div class="pali-line">3. Chaḷindriyavagga</div></div><div class="seg seg-h1" id="seg-sn48.30:0.3"><div class="vi-line"><span class="seg-id">sn48.30:0.3</span> Kinh Sa-môn, Bà-la-môn Thứ Hai (Dutiyasamaṇabrāhmaṇasutta)</div><div class="pali-line">Dutiyasamaṇabrāhmaṇasutta</div><div class="diff-note"><strong>Đối chiếu (sn48.30:0.3):</strong> Ghi chú đối chiếu: Khóa tiêu đề ‘Kinh Sa-môn, Bà-la-môn Thứ Hai (Dutiyasamaṇabrāhmaṇasutta)’ (TM ghi ‘Kinh Sa-môn và Bà-la-môn (2)’), thống nhất với sn48.7 và sn48.29.</div></div><div class="seg seg-para" id="seg-sn48.30:1.1"><div class="vi-line"><span class="seg-id">sn48.30:1.1</span> “Này các Tỷ-kheo, phàm những Sa-môn hay Bà-la-môn nào không rõ biết nhãn căn, không rõ biết sự tập khởi của nhãn căn, không rõ biết sự đoạn diệt của nhãn căn, không rõ biết con đường đưa đến sự đoạn diệt của nhãn căn;</div><div class="pali-line">“Ye hi keci, bhikkhave, samaṇā vā brāhmaṇā vā cakkhundriyaṁ nappajānanti, cakkhundriyasamudayaṁ nappajānanti, cakkhundriyanirodhaṁ nappajānanti, cakkhundriyanirodhagāminiṁ paṭipadaṁ nappajānanti;</div><div class="diff-note"><strong>Đối chiếu (sn48.30:1.1):</strong> Ghi chú đối chiếu: Bản HTMC thêm chữ ‘như thật’ (yathābhūtaṁ) xuyên suốt SN 48.30 trong khi nguyên bản MS Pāli chỉ có nappajānanti / pajānanti (không có yathābhūtaṁ), tương tự trường hợp SN 48.7. Bản dịch bám sát MS Pāli (‘không rõ biết’ / ‘rõ biết’), giữ đúng các dấu lược …pe… ở 1.2–1.5, 1.7 và 2.2–2.5.</div></div><div class="seg seg-para" id="seg-sn48.30:1.2"><div class="vi-line"><span class="seg-id">sn48.30:1.2</span> không rõ biết nhĩ căn …;</div><div class="pali-line">sotindriyaṁ …pe…</div></div><div class="seg seg-para" id="seg-sn48.30:1.3"><div class="vi-line"><span class="seg-id">sn48.30:1.3</span> không rõ biết tỷ căn …;</div><div class="pali-line">ghānindriyaṁ …pe…</div></div><div class="seg seg-para" id="seg-sn48.30:1.4"><div class="vi-line"><span class="seg-id">sn48.30:1.4</span> không rõ biết thiệt căn …;</div><div class="pali-line">jivhindriyaṁ …pe…</div></div><div class="seg seg-para" id="seg-sn48.30:1.5"><div class="vi-line"><span class="seg-id">sn48.30:1.5</span> không rõ biết thân căn …;</div><div class="pali-line">kāyindriyaṁ …pe…</div></div><div class="seg seg-para" id="seg-sn48.30:1.6"><div class="vi-line"><span class="seg-id">sn48.30:1.6</span> không rõ biết ý căn, không rõ biết sự tập khởi của ý căn, không rõ biết sự đoạn diệt của ý căn, không rõ biết con đường đưa đến sự đoạn diệt của ý căn.</div><div class="pali-line">manindriyaṁ nappajānanti, manindriyasamudayaṁ nappajānanti, manindriyanirodhaṁ nappajānanti, manindriyanirodhagāminiṁ paṭipadaṁ nappajānanti.</div></div><div class="seg seg-para" id="seg-sn48.30:1.7"><div class="vi-line"><span class="seg-id">sn48.30:1.7</span> Này các Tỷ-kheo, những vị ấy không được Ta … [cũng không] tự mình với thắng trí chứng ngộ, chứng đạt và an trú.</div><div class="pali-line">Na me te, bhikkhave …pe… sayaṁ abhiññā sacchikatvā upasampajja viharanti.</div><div class="diff-note"><strong>Đối chiếu (sn48.30:1.7):</strong> Đối chiếu HT. Thích Minh Châu: tự mình chứng ngộ ... (HTMC bung đủ, nhưng thêm ‘như thật’ xuyên suốt 48.30 và sót ‘me’) — R1-01 ACCEPTED.</div></div><div class="seg seg-para" id="seg-sn48.30:2.1"><div class="vi-line"><span class="seg-id">sn48.30:2.1</span> Còn, này các Tỷ-kheo, phàm những Sa-môn hay Bà-la-môn nào rõ biết nhãn căn, rõ biết sự tập khởi của nhãn căn, rõ biết sự đoạn diệt của nhãn căn, rõ biết con đường đưa đến sự đoạn diệt của nhãn căn;</div><div class="pali-line">Ye ca kho keci, bhikkhave, samaṇā vā brāhmaṇā vā cakkhundriyaṁ pajānanti, cakkhundriyasamudayaṁ pajānanti, cakkhundriyanirodhaṁ pajānanti, cakkhundriyanirodhagāminiṁ paṭipadaṁ pajānanti,</div></div><div class="seg seg-para" id="seg-sn48.30:2.2"><div class="vi-line"><span class="seg-id">sn48.30:2.2</span> rõ biết nhĩ căn …;</div><div class="pali-line">sotindriyaṁ …pe…</div></div><div class="seg seg-para" id="seg-sn48.30:2.3"><div class="vi-line"><span class="seg-id">sn48.30:2.3</span> rõ biết tỷ căn …;</div><div class="pali-line">ghānindriyaṁ …pe…</div></div><div class="seg seg-para" id="seg-sn48.30:2.4"><div class="vi-line"><span class="seg-id">sn48.30:2.4</span> rõ biết thiệt căn …;</div><div class="pali-line">jivhindriyaṁ …pe…</div></div><div class="seg seg-para" id="seg-sn48.30:2.5"><div class="vi-line"><span class="seg-id">sn48.30:2.5</span> rõ biết thân căn …;</div><div class="pali-line">kāyindriyaṁ …pe…</div></div><div class="seg seg-para" id="seg-sn48.30:2.6"><div class="vi-line"><span class="seg-id">sn48.30:2.6</span> rõ biết ý căn, rõ biết sự tập khởi của ý căn, rõ biết sự đoạn diệt của ý căn, rõ biết con đường đưa đến sự đoạn diệt của ý căn,</div><div class="pali-line">manindriyaṁ pajānanti, manindriyasamudayaṁ pajānanti, manindriyanirodhaṁ pajānanti, manindriyanirodhagāminiṁ paṭipadaṁ pajānanti,</div></div><div class="seg seg-para" id="seg-sn48.30:2.7"><div class="vi-line"><span class="seg-id">sn48.30:2.7</span> này các Tỷ-kheo, những Sa-môn hay Bà-la-môn ấy được Ta công nhận là Sa-môn trong hàng Sa-môn và là Bà-la-môn trong hàng Bà-la-môn; và các vị tôn giả ấy ngay trong hiện tại tự mình với thắng trí chứng ngộ, chứng đạt và an trú mục đích của Sa-môn hạnh và mục đích của Bà-la-môn hạnh.”</div><div class="pali-line">te kho me, bhikkhave, samaṇā vā brāhmaṇā vā samaṇesu ceva samaṇasammatā brāhmaṇesu ca brāhmaṇasammatā, te ca panāyasmanto sāmaññatthañca brahmaññatthañca diṭṭheva dhamme sayaṁ abhiññā sacchikatvā upasampajja viharantī”ti.</div></div><div class="seg seg-para" id="seg-sn48.30:2.8"><div class="vi-line"><span class="seg-id">sn48.30:2.8</span> Kinh thứ mười.</div><div class="pali-line">Dasamaṁ.</div></div><div class="seg seg-para" id="seg-sn48.30:2.9"><div class="vi-line"><span class="seg-id">sn48.30:2.9</span> Phẩm Sáu Căn là phẩm thứ ba.</div><div class="pali-line">Chaḷindriyavaggo tatiyo.</div></div><div class="seg seg-para" id="seg-sn48.30:3.0"><div class="vi-line"><span class="seg-id">sn48.30:3.0</span> Kệ tóm tắt phẩm này:</div><div class="pali-line">Tassuddānaṁ</div><div class="diff-note"><strong>Đối chiếu (sn48.30:3.0):</strong> Ghi chú đối chiếu: Bản HTMC lược bỏ phần kết phẩm (2.9) và trọn bài kệ tóm tắt phẩm uddāna (3.0–3.4); bản dịch khôi phục đầy đủ 1–1 theo nguyên bản MS Pāli, khớp đúng 10 tựa kinh trong Phẩm 3 Chaḷindriyavagga.</div></div><div class="seg seg-verse" id="seg-sn48.30:3.1"><div class="vi-line"><span class="seg-id">sn48.30:3.1</span> Tái Sinh, Mạng Căn cùng Chánh Trí,</div><div class="pali-line">Punabbhavo jīvitaññāya,</div></div><div class="seg seg-verse" id="seg-sn48.30:3.2"><div class="vi-line"><span class="seg-id">sn48.30:3.2</span> Nhất Chủng tiếp đến kinh Đơn Thuần;</div><div class="pali-line">ekabījī ca suddhakaṁ;</div><div class="diff-note"><strong>Đối chiếu (sn48.30:3.2):</strong> Đối chiếu HT. Thích Minh Châu: (HTMC lược bỏ trọn kệ uddāna) — R1-09 REJECTED.</div></div><div class="seg seg-verse" id="seg-sn48.30:3.3"><div class="vi-line"><span class="seg-id">sn48.30:3.3</span> Dự Lưu, A-la-hán, Chánh Đẳng Giác,</div><div class="pali-line">Soto arahasambuddho,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn48.30:3.4"><div class="vi-line"><span class="seg-id">sn48.30:3.4</span> cùng hai kinh Sa-môn, Bà-la-môn.</div><div class="pali-line">dve ca samaṇabrāhmaṇāti.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn48.29_Song_Ngu_Pali_Viet.html">&larr; SN 48.29</a> · <a class="nav-link" href="sn48.31_Song_Ngu_Pali_Viet.html">SN 48.31 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>48.30. Sa-Môn, Bà-La-Môn (2)</h2><p>- **Mã kinh:** `SN 48.30` (*Dutiyasamaṇabrāhmaṇasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 48 — Indriyasaṁyutta<br>- **Phẩm / Chương:** III: Phẩm Sáu Căn<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 48.30 — *Dutiyasamaṇabrāhmaṇasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN48/sn48.30_Dutiyasamanabrahmanasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn48.30/vi/minh_chau](https://suttacentral.net/sn48.30/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1-2.]` …</p><p>`[Vi-n 3]` —Những vị Sa-môn hay Bà-la-môn nào, này các Tỷ-kheo, không như thật rõ biết nhãn căn, không như thật rõ biết nhãn căn tập khởi, không như thật rõ biết nhãn căn đoạn diệt, không như thật rõ biết con đường đưa đến nhãn căn đoạn diệt … nhĩ căn … tỷ căn … thiệt căn … thân căn … không như thật rõ biết ý căn, không như thật rõ biết ý căn tập khởi, không như thật rõ biết ý căn đoạn diệt, không như thật rõ biết con đường đưa đến ý căn đoạn diệt; những vị Sa-môn hay Bà-la-môn ấy, này các Tỷ-kheo, không được chấp nhận là Sa-môn giữa các hàng Sa-môn, hay không được chấp nhận là Bà-la-môn giữa các hàng Bà-la-môn; và những bậc Tôn giả ấy, này các Tỷ-kheo, ngay trong hiện tại, không tự mình chứng ngộ với thắng trí, chứng đạt và an trú mục đích của Sa-môn hạnh, hay mục đích của Bà-la-môn hạnh.</p><p>`[Vi-n 4]` Nhưng những vị Sa-môn hay Bà-la-môn nào, này các Tỷ-kheo, như thật rõ biết nhãn căn, như thật rõ biết nhãn căn tập khởi, như thật rõ biết nhãn căn đoạn diệt, như thật rõ biết con đường đưa đến nhãn căn đoạn diệt … nhĩ căn … tỷ căn … thiệt căn … thân căn … như thật rõ biết ý căn, như thật rõ biết ý căn tập khởi, như thật rõ biết ý căn đoạn diệt, như thật rõ biết con đường đưa đến ý căn đoạn diệt; những vị Sa-môn hay Bà-la-môn ấy, này các Tỷ-kheo, được chấp nhận là Sa-môn giữa các hàng Sa-môn, hay được chấp nhận là Bà-la-môn giữa các hàng Bà-la-môn; và những bậc Tôn giả ấy, này các Tỷ-kheo, ngay trong hiện tại, tự mình chứng ngộ với thắng trí, chứng đạt và an trú mục đích của Sa-môn hạnh, hay mục đích của Bà-la-môn hạnh.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

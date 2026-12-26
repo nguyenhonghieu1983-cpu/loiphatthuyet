@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 15.6 — Kinh Hạt Cải (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 15.6 · Kinh Hạt Cải</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP2_THIEN_NHAN_DUYEN.html">Mục lục</a> · <a class="nav-link" href="sn15.5_Song_Ngu_Pali_Viet.html">&larr; SN 15.5</a> · <a class="nav-link" href="sn15.7_Song_Ngu_Pali_Viet.html">SN 15.7 &rarr;</a></div>
+    <h1 class="doc-title">SN 15.6 — Kinh Hạt Cải</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Sāsapasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Nhân Duyên (Nidānavagga) — Tương Ưng Vô Thỉ (Anamataggasaṁyutta) — Phẩm 1: Phẩm Thứ Nhất (Paṭhamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 19 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn15.6:0.1"><div class="vi-line"><span class="seg-id">sn15.6:0.1</span> Tương Ưng Bộ 15.6</div><div class="pali-line">Saṁyutta Nikāya 15.6</div></div><div class="seg seg-para" id="seg-sn15.6:0.2"><div class="vi-line"><span class="seg-id">sn15.6:0.2</span> Phẩm 1: Phẩm Thứ Nhất (Paṭhamavagga)</div><div class="pali-line">1. Paṭhamavagga</div></div><div class="seg seg-h1" id="seg-sn15.6:0.3"><div class="vi-line"><span class="seg-id">sn15.6:0.3</span> Kinh Hạt Cải</div><div class="pali-line">Sāsapasutta</div><div class="diff-note"><strong>Đối chiếu (sn15.6:0.3):</strong> Đối chiếu HT. Thích Minh Châu: 15.6. Hột Cải — Chuẩn hóa chính tả toàn dân &#x27;hạt cải&#x27; thay cho phương ngữ &#x27;hột cải&#x27;.</div></div><div class="seg seg-para" id="seg-sn15.6:1.1"><div class="vi-line"><span class="seg-id">sn15.6:1.1</span> Trú tại Xá-vệ.</div><div class="pali-line">Sāvatthiyaṁ viharati.</div></div><div class="seg seg-para" id="seg-sn15.6:1.2"><div class="vi-line"><span class="seg-id">sn15.6:1.2</span> Rồi có một vị Tỷ-kheo đi đến chỗ Thế Tôn … Ngồi xuống một bên, vị Tỷ-kheo ấy bạch Thế Tôn:</div><div class="pali-line">Atha kho aññataro bhikkhu yena bhagavā …pe… ekamantaṁ nisinno kho so bhikkhu bhagavantaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-sn15.6:1.3"><div class="vi-line"><span class="seg-id">sn15.6:1.3</span> “Bạch Thế Tôn, một kiếp dài bao lâu?”</div><div class="pali-line">“kīvadīgho nu kho, bhante, kappo”ti?</div></div><div class="seg seg-para" id="seg-sn15.6:1.4"><div class="vi-line"><span class="seg-id">sn15.6:1.4</span> “Này Tỷ-kheo, một kiếp rất dài.</div><div class="pali-line">“Dīgho kho, bhikkhu, kappo.</div></div><div class="seg seg-para" id="seg-sn15.6:1.5"><div class="vi-line"><span class="seg-id">sn15.6:1.5</span> Không dễ gì tính đếm được kiếp ấy là bấy nhiêu năm … hay bấy nhiêu trăm ngàn năm.”</div><div class="pali-line">So na sukaro saṅkhātuṁ ettakāni vassāni iti vā …pe… ettakāni vassasatasahassāni iti vā”ti.</div></div><div class="seg seg-para" id="seg-sn15.6:2.1"><div class="vi-line"><span class="seg-id">sn15.6:2.1</span> “Nhưng bạch Thế Tôn, có thể nêu một ví dụ được chăng?”</div><div class="pali-line">“Sakkā pana, bhante, upamaṁ kātun”ti?</div></div><div class="seg seg-para" id="seg-sn15.6:2.2"><div class="vi-line"><span class="seg-id">sn15.6:2.2</span> “Có thể được, này Tỷ-kheo,” Thế Tôn đáp.</div><div class="pali-line">“Sakkā, bhikkhū”ti bhagavā avoca.</div></div><div class="seg seg-para" id="seg-sn15.6:2.3"><div class="vi-line"><span class="seg-id">sn15.6:2.3</span> “Ví như, này Tỷ-kheo, có một tòa thành bằng sắt, dài một do tuần, rộng một do tuần, cao một do tuần, chứa đầy ắp hạt cải chất chặt thành khối.</div><div class="pali-line">“Seyyathāpi, bhikkhu, āyasaṁ nagaraṁ yojanaṁ āyāmena yojanaṁ vitthārena yojanaṁ ubbedhena, puṇṇaṁ sāsapānaṁ guḷikābaddhaṁ.</div><div class="diff-note"><strong>Đối chiếu (sn15.6:2.3):</strong> Đối chiếu HT. Thích Minh Châu: chứa đầy hột cải cao như chóp khăn đầu. — T2 đổi ‘nén chặt thành khối’ thành ‘chất chặt thành khối’ sát sắc thái ‘guḷikābaddhaṁ’.</div></div><div class="seg seg-para" id="seg-sn15.6:2.4"><div class="vi-line"><span class="seg-id">sn15.6:2.4</span> Từ đó, cứ sau mỗi một trăm năm, có một người lấy ra một hạt cải.</div><div class="pali-line">Tato puriso vassasatassa vassasatassa accayena ekamekaṁ sāsapaṁ uddhareyya.</div></div><div class="seg seg-para" id="seg-sn15.6:2.5"><div class="vi-line"><span class="seg-id">sn15.6:2.5</span> Này Tỷ-kheo, bằng cách ấy, đống hạt cải lớn kia còn đi đến hao hụt, hết sạch mau hơn, chứ chưa đến hồi kết thúc của một kiếp.</div><div class="pali-line">Khippataraṁ kho so, bhikkhu, mahāsāsaparāsi iminā upakkamena parikkhayaṁ pariyādānaṁ gaccheyya, na tveva kappo.</div></div><div class="seg seg-para" id="seg-sn15.6:2.6"><div class="vi-line"><span class="seg-id">sn15.6:2.6</span> Một kiếp dài như vậy đấy, này Tỷ-kheo.</div><div class="pali-line">Evaṁ dīgho kho, bhikkhu, kappo.</div></div><div class="seg seg-para" id="seg-sn15.6:2.7"><div class="vi-line"><span class="seg-id">sn15.6:2.7</span> Trong số những kiếp dài như vậy, này Tỷ-kheo, không chỉ một kiếp đã trôi qua trong luân hồi, không chỉ một trăm kiếp đã trôi qua trong luân hồi, không chỉ một ngàn kiếp đã trôi qua trong luân hồi, mà không chỉ một trăm ngàn kiếp đã trôi qua trong luân hồi.</div><div class="pali-line">Evaṁ dīghānaṁ kho, bhikkhu, kappānaṁ neko kappo saṁsito, nekaṁ kappasataṁ saṁsitaṁ, nekaṁ kappasahassaṁ saṁsitaṁ, nekaṁ kappasatasahassaṁ saṁsitaṁ.</div><div class="diff-note"><strong>Đối chiếu (sn15.6:2.7):</strong> Đối chiếu HT. Thích Minh Châu: Như vậy dài, này Tỷ-kheo, là một kiếp. Với những kiếp dài như vậy, hơn một kiếp đã qua, hơn một trăm kiếp đã qua, hơn một ngàn kiếp đã qua, hơn một trăm ngàn kiếp đã qua. — T2 đồng bộ 1–1 với sn15.5:2.7 cho công thức song hành giữa SN 15.5 và SN 15.6.</div></div><div class="seg seg-para" id="seg-sn15.6:2.8"><div class="vi-line"><span class="seg-id">sn15.6:2.8</span> Vì sao vậy?</div><div class="pali-line">Taṁ kissa hetu?</div></div><div class="seg seg-para" id="seg-sn15.6:2.9"><div class="vi-line"><span class="seg-id">sn15.6:2.9</span> Vòng luân hồi này, này Tỷ-kheo, không thể biết được khởi đầu …</div><div class="pali-line">Anamataggoyaṁ, bhikkhu, saṁsāro …pe…</div></div><div class="seg seg-para" id="seg-sn15.6:2.10"><div class="vi-line"><span class="seg-id">sn15.6:2.10</span> vừa đủ để giải thoát.”</div><div class="pali-line">alaṁ vimuccitun”ti.</div></div><div class="seg seg-para" id="seg-sn15.6:2.11"><div class="vi-line"><span class="seg-id">sn15.6:2.11</span> Kinh thứ sáu.</div><div class="pali-line">Chaṭṭhaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP2_THIEN_NHAN_DUYEN.html">Mục lục</a> · <a class="nav-link" href="sn15.5_Song_Ngu_Pali_Viet.html">&larr; SN 15.5</a> · <a class="nav-link" href="sn15.7_Song_Ngu_Pali_Viet.html">SN 15.7 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>15.6. Hột Cải</h2><p>- **Mã kinh:** `SN 15.6` (*Sāsapasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 15 — Anamataggasaṁyutta<br>- **Phẩm / Chương:** I: Phẩm Thứ Nhất<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 15.6 — *Sāsapasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN15/sn15.6_Sasapasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn15.6/vi/minh_chau](https://suttacentral.net/sn15.6/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` … Trú ở *Sāvatthi*.</p><p>`[Vi-n 2]` Rồi một Tỷ-kheo đi đến Thế Tôn …</p><p>`[Vi-n 3]` Ngồi xuống một bên, Tỷ-kheo ấy bạch Thế Tôn:</p><p>—Một kiếp, bạch Thế Tôn, dài như thế nào?</p><p>`[Vi-n 4]` —Thật dài, này Tỷ-kheo, là một kiếp. Thật không dễ gì để có thể đếm là một vài năm, một vài trăm năm, một vài ngàn năm, hay một vài trăm ngàn năm.</p><p>`[Vi-n 5]` —Bạch Thế Tôn, Thế Tôn có thể cho một ví dụ được không?</p><p>`[Vi-n 6]` —Có thể được, này Tỷ-kheo. Ví như, này Tỷ-kheo, có một thành bằng sắt, dài một do tuần, rộng một do tuần, cao một do tuần, chứa đầy hột cải cao như chóp khăn đầu. Một người từ nơi chỗ ấy, sau mỗi trăm năm lấy ra một hột cải. Này Tỷ-kheo, đống hột cải ấy được làm như vậy, có thể đi đến đoạn tận, đoạn diệt mau hơn là một kiếp.</p><p>`[Vi-n 7]` Như vậy dài, này Tỷ-kheo, là một kiếp. Với những kiếp dài như vậy, hơn một kiếp đã qua, hơn một trăm kiếp đã qua, hơn một ngàn kiếp đã qua, hơn một trăm ngàn kiếp đã qua.</p><p>`[Vi-n 8]` Vì sao? Vô thỉ là luân hồi, này Tỷ-kheo … vừa đủ để giải thoát.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

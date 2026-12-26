@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 9.8 — Kinh Chủ Phụ (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 9.8 · Kinh Chủ Phụ</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn9.7_Song_Ngu_Pali_Viet.html">&larr; SN 9.7</a> · <a class="nav-link" href="sn9.9_Song_Ngu_Pali_Viet.html">SN 9.9 &rarr;</a></div>
+    <h1 class="doc-title">SN 9.8 — Kinh Chủ Phụ</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Kulagharaṇīsutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Có Kệ (Sagāthavagga) — Tương Ưng Rừng (Vanasaṁyutta) — Phẩm 1: Phẩm Rừng (Vanavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 18 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn9.8:0.1"><div class="vi-line"><span class="seg-id">sn9.8:0.1</span> Tương Ưng Bộ Kinh 9.8</div><div class="pali-line">Saṁyutta Nikāya 9.8</div></div><div class="seg seg-para" id="seg-sn9.8:0.2"><div class="vi-line"><span class="seg-id">sn9.8:0.2</span> 1. Phẩm Rừng (Vanavagga)</div><div class="pali-line">1. Vanavagga</div></div><div class="seg seg-h1" id="seg-sn9.8:0.3"><div class="vi-line"><span class="seg-id">sn9.8:0.3</span> Kinh Gia Phụ (Kulagharaṇīsutta)</div><div class="pali-line">Kulagharaṇīsutta</div><div class="diff-note"><strong>Đối chiếu (sn9.8:0.3):</strong> Đối chiếu HT. Thích Minh Châu: 9.8. Gia Phụ hay Say Đắm — Chuẩn hóa nhan đề theo đúng MS ‘Kulagharaṇīsutta’ (bỏ chữ ‘hay Say Đắm’ thừa và ký tự Eth ‘Đ’ U+00D0 lỗi mã hóa ở bản HTMC).</div></div><div class="seg seg-para" id="seg-sn9.8:1.1"><div class="vi-line"><span class="seg-id">sn9.8:1.1</span> Một thời, một Tỷ-kheo trú tại xứ Kiều-tát-la, trong một khu rừng.</div><div class="pali-line">Ekaṁ samayaṁ aññataro bhikkhu kosalesu viharati aññatarasmiṁ vanasaṇḍe.</div></div><div class="seg seg-para" id="seg-sn9.8:1.2"><div class="vi-line"><span class="seg-id">sn9.8:1.2</span> Lúc bấy giờ, vị Tỷ-kheo ấy sống thân mật quá mức với một gia đình nọ.</div><div class="pali-line">Tena kho pana samayena so bhikkhu aññatarasmiṁ kule ativelaṁ ajjhogāḷhappatto viharati.</div></div><div class="seg seg-para" id="seg-sn9.8:1.3"><div class="vi-line"><span class="seg-id">sn9.8:1.3</span> Rồi vị Thiên trú tại khu rừng ấy, vì thương xót vị Tỷ-kheo ấy, muốn điều lợi ích, muốn cảnh tỉnh vị Tỷ-kheo ấy, bèn hóa hiện hình dáng người gia phụ trong gia đình ấy, đi đến chỗ vị Tỷ-kheo ấy; sau khi đến, liền nói với vị Tỷ-kheo ấy bằng một bài kệ:</div><div class="pali-line">Atha kho yā tasmiṁ vanasaṇḍe adhivatthā devatā tassa bhikkhuno anukampikā atthakāmā taṁ bhikkhuṁ saṁvejetukāmā yā tasmiṁ kule kulagharaṇī, tassā vaṇṇaṁ abhinimminitvā yena so bhikkhu tenupasaṅkami; upasaṅkamitvā taṁ bhikkhuṁ gāthāya ajjhabhāsi:</div><div class="diff-note"><strong>Đối chiếu (sn9.8:1.3):</strong> Đối chiếu HT. Thích Minh Châu: Sau khi đến, vị ấy nói lên những bài kệ với Tỷ-kheo ấy: — ‘gāthāya’ là số ít (một bài kệ của vị Thiên; hai bài kế là lời đáp của Tỷ-kheo). Bản HTMC ghi sai thành số nhiều ‘những bài kệ’. Tương tự hiệu đính số ít cho sn9.9:1.3, sn9.9:3.1 và sn9.10:1.3.</div></div><div class="seg seg-verse" id="seg-sn9.8:2.1"><div class="vi-line"><span class="seg-id">sn9.8:2.1</span> “Tại các bờ sông, nơi nghỉ chân,</div><div class="pali-line">“Nadītīresu saṇṭhāne,</div></div><div class="seg seg-verse" id="seg-sn9.8:2.2"><div class="vi-line"><span class="seg-id">sn9.8:2.2</span> trong các hội trường và trên đường lớn,</div><div class="pali-line">sabhāsu rathiyāsu ca;</div><div class="diff-note"><strong>Đối chiếu (sn9.8:2.2):</strong> Ghi chú đối chiếu: R1-03 (ACCEPTED)</div></div><div class="seg seg-verse" id="seg-sn9.8:2.3"><div class="vi-line"><span class="seg-id">sn9.8:2.3</span> người ta tụ tập bàn tán</div><div class="pali-line">Janā saṅgamma mantenti,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn9.8:2.4"><div class="vi-line"><span class="seg-id">sn9.8:2.4</span> giữa tôi và ông có chuyện gì?”</div><div class="pali-line">mañca tañca kimantaran”ti.</div><div class="diff-note"><strong>Đối chiếu (sn9.8:2.4):</strong> Đối chiếu HT. Thích Minh Châu: Dân chúng thường tập hợp, Tranh luận liền khởi lên. Giữa ta và giữa Ông, Có gì là sai khác? — Sửa lỗi dịch nặng ở HTMC: ‘saṇṭhāne’ = nơi nghỉ chân/trạm dừng (không phải ‘cửa chợ’), ‘mantenti’ = bàn tán/thì thầm (không phải ‘tranh luận liền khởi lên’), và đặc biệt ‘mañca tañca kimantaraṁ’ (maṁ ca taṁ ca kiṁ antaraṁ) là lời đồn bóng gió về quan hệ thân mật giữa gia phụ và vị Tỷ-kheo (‘giữa tôi và ông có chuyện gì?’), hoàn toàn không phải ‘có gì là sai khác?’. Cũng lưu ý tránh lỗi tách từ của dict_lookup (‘mañca’ là liên từ sandhi maṁ+ca, không phải ‘cái giường’).</div></div><div class="seg seg-verse" id="seg-sn9.8:3.1"><div class="vi-line"><span class="seg-id">sn9.8:3.1</span> “Thật có nhiều tiếng lời chướng ngại,</div><div class="pali-line">“Bahūhi saddā paccūhā,</div><div class="diff-note"><strong>Đối chiếu (sn9.8:3.1):</strong> Đối chiếu HT. Thích Minh Châu: Nhiều tiếng qua tiếng lại, Bậc khổ hạnh kham nhẫn, Chớ cảm thấy bực phiền, Chớ phát sinh nhiễm trước. — Đọc đúng ‘bahūhi’ theo nghĩa ‘bahū hi’ (quả thật nhiều) và ‘paccūhā’ (chướng ngại, khác với Sujato ‘echoing’); hiệu đính câu 3.4 ‘na hi tena kilissati’ là mệnh đề giải thích (‘vì chẳng do đó mà bị nhiễm ô’), không phải câu mệnh lệnh ‘Chớ phát sinh nhiễm trước’ như HTMC.</div></div><div class="seg seg-verse" id="seg-sn9.8:3.2"><div class="vi-line"><span class="seg-id">sn9.8:3.2</span> bậc tu khổ hạnh phải kham nhẫn;</div><div class="pali-line">khamitabbā tapassinā;</div></div><div class="seg seg-verse" id="seg-sn9.8:3.3"><div class="vi-line"><span class="seg-id">sn9.8:3.3</span> chớ vì thế mà bối rối,</div><div class="pali-line">Na tena maṅku hotabbaṁ,</div><div class="diff-note"><strong>Đối chiếu (sn9.8:3.3):</strong> Ghi chú đối chiếu: R1-05 (ACCEPTED)</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn9.8:3.4"><div class="vi-line"><span class="seg-id">sn9.8:3.4</span> vì chẳng do đó mà bị nhiễm ô.</div><div class="pali-line">na hi tena kilissati.</div></div><div class="seg seg-verse" id="seg-sn9.8:4.1"><div class="vi-line"><span class="seg-id">sn9.8:4.1</span> Còn ai hốt hoảng vì tiếng động,</div><div class="pali-line">Yo ca saddaparittāsī,</div></div><div class="seg seg-verse" id="seg-sn9.8:4.2"><div class="vi-line"><span class="seg-id">sn9.8:4.2</span> như con nai gió trong khu rừng,</div><div class="pali-line">vane vātamigo yathā;</div><div class="diff-note"><strong>Đối chiếu (sn9.8:4.2):</strong> Đối chiếu HT. Thích Minh Châu: Ai bị tiếng rối loạn, Như nai trong rừng rú, Được gọi là khinh tâm, Khó tu hành thành tựu. — Khôi phục nghĩa đầy đủ của ‘vātamigo’ (nai gió — loài nai hoang nhạy bén dễ hoảng sợ) và dịch phủ định dứt khoát ‘nāssa sampajjate vataṁ’ (‘chẳng thành tựu được hạnh nguyện’) thay vì ‘Khó tu hành thành tựu’.</div></div><div class="seg seg-verse" id="seg-sn9.8:4.3"><div class="vi-line"><span class="seg-id">sn9.8:4.3</span> người ta gọi kẻ ấy là ‘tâm dễ dao động’,</div><div class="pali-line">Lahucittoti taṁ āhu,</div><div class="diff-note"><strong>Đối chiếu (sn9.8:4.3):</strong> Ghi chú đối chiếu: R1-06 (ACCEPTED)</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn9.8:4.4"><div class="vi-line"><span class="seg-id">sn9.8:4.4</span> người ấy chẳng thành tựu được hạnh nguyện.”</div><div class="pali-line">nāssa sampajjate vatan”ti.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn9.7_Song_Ngu_Pali_Viet.html">&larr; SN 9.7</a> · <a class="nav-link" href="sn9.9_Song_Ngu_Pali_Viet.html">SN 9.9 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>9.8. Gia Phụ hay Say Ðắm</h2><p>- **Mã kinh:** `SN 9.8` (*Kulagharaṇīsutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 9 — Vanasaṁyutta<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 9.8 — *Kulagharaṇīsutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN09/sn9.8_Kulagharanisutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn9.8/vi/minh_chau](https://suttacentral.net/sn9.8/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Một thời, một Tỷ-kheo trú ở giữa dân chúng *Kosala*, tại một khu rừng.</p><p>`[Vi-n 2]` Lúc bấy giờ, Tỷ-kheo ấy sống thân mật quá đáng đối với một gia đình.</p><p>`[Vi-n 3]` Rồi một vị Thiên trú ở khu rừng ấy, vì thương xót Tỷ-kheo ấy, muốn hạnh phúc, muốn cảnh giác vị ấy, biến hình thành gia phụ của gia đình ấy và đi đến Tỷ-kheo ấy.</p><p>`[Vi-n 4]` Sau khi đến, vị ấy nói lên những bài kệ với Tỷ-kheo ấy:</p><p>&gt; Trên bờ sông, cửa chợ,<br>&gt; Tại trạm nghỉ, lộ trình,<br>&gt; Dân chúng thường tập hợp,<br>&gt; Tranh luận liền khởi lên.<br>&gt; Giữa ta và giữa Ông,<br>&gt; Có gì là sai khác?<br>&gt;<br>&gt; Nhiều tiếng qua tiếng lại,<br>&gt; Bậc khổ hạnh kham nhẫn,<br>&gt; Chớ cảm thấy bực phiền,<br>&gt; Chớ phát sinh nhiễm trước.<br>&gt; Ai bị tiếng rối loạn,<br>&gt; Như nai trong rừng rú,<br>&gt; Ðược gọi là khinh tâm,<br>&gt; Khó tu hành thành tựu.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

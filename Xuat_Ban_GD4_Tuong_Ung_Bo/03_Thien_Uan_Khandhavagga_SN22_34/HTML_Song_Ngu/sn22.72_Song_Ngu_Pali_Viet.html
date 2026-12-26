@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 22.72 — Kinh Surādha (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 22.72 · Kinh Surādha</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP3_THIEN_UAN.html">Mục lục</a> · <a class="nav-link" href="sn22.71_Song_Ngu_Pali_Viet.html">&larr; SN 22.71</a> · <a class="nav-link" href="sn22.73_Song_Ngu_Pali_Viet.html">SN 22.73 &rarr;</a></div>
+    <h1 class="doc-title">SN 22.72 — Kinh Surādha</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Surādhasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Uẩn (Khandhavagga) — Tương Ưng Uẩn (Khandhasaṁyutta) — Phẩm 7: Phẩm A-la-hán (Arahantavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 24 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn22.72:0.1"><div class="vi-line"><span class="seg-id">sn22.72:0.1</span> Tương Ưng Bộ 22.72</div><div class="pali-line">Saṁyutta Nikāya 22.72</div></div><div class="seg seg-para" id="seg-sn22.72:0.2"><div class="vi-line"><span class="seg-id">sn22.72:0.2</span> Phẩm 7: Phẩm A-la-hán (Arahantavagga)</div><div class="pali-line">7. Arahantavagga</div></div><div class="seg seg-h1" id="seg-sn22.72:0.3"><div class="vi-line"><span class="seg-id">sn22.72:0.3</span> Kinh Surādha</div><div class="pali-line">Surādhasutta</div></div><div class="seg seg-para" id="seg-sn22.72:1.1"><div class="vi-line"><span class="seg-id">sn22.72:1.1</span> Nhân duyên tại Xá-vệ.</div><div class="pali-line">Sāvatthinidānaṁ.</div></div><div class="seg seg-para" id="seg-sn22.72:1.2"><div class="vi-line"><span class="seg-id">sn22.72:1.2</span> Rồi Tôn giả Surādha bạch Thế Tôn:</div><div class="pali-line">Atha kho āyasmā surādho bhagavantaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-sn22.72:1.3"><div class="vi-line"><span class="seg-id">sn22.72:1.3</span> “Bạch Thế Tôn, do biết như thế nào, do thấy như thế nào mà đối với thân có thức này và đối với tất cả tướng bên ngoài, tâm ý xa lìa ngã chấp, ngã sở chấp và mạn, vượt qua các phân biệt kiêu mạn, tịch tịnh và khéo giải thoát?”</div><div class="pali-line">“kathaṁ nu kho, bhante, jānato kathaṁ passato imasmiñca saviññāṇake kāye bahiddhā ca sabbanimittesu ahaṅkāramamaṅkāramānāpagataṁ mānasaṁ hoti, vidhā samatikkantaṁ santaṁ suvimuttan”ti?</div></div><div class="seg seg-para" id="seg-sn22.72:1.4"><div class="vi-line"><span class="seg-id">sn22.72:1.4</span> “Này Surādha, phàm có sắc nào thuộc quá khứ, vị lai, hiện tại … ở xa hay ở gần, đối với tất cả sắc ấy, sau khi thấy đúng như thật bằng chánh trí tuệ rằng: ‘Cái này không phải của tôi, tôi không phải là cái này, cái này không phải tự ngã của tôi’, vị ấy được giải thoát không còn chấp thủ.</div><div class="pali-line">“Yaṁ kiñci, surādha, rūpaṁ atītānāgatapaccuppannaṁ …pe… yaṁ dūre santike vā, sabbaṁ rūpaṁ: ‘netaṁ mama, nesohamasmi, na meso attā’ti evametaṁ yathābhūtaṁ sammappaññāya disvā anupādāvimutto hoti.</div><div class="diff-note"><strong>Đối chiếu (sn22.72:1.4):</strong> Đối chiếu HT. Thích Minh Châu: sau khi thấy với chánh trí tuệ như thật tất cả các sắc là: ... — T2 chấp thuận F08 (MEDIUM): sửa cụm treo ‘tất cả sắc ấy:’ và bỏ lặp ‘evametaṁ’.</div></div><div class="seg seg-para" id="seg-sn22.72:1.5"><div class="vi-line"><span class="seg-id">sn22.72:1.5</span> Phàm có thọ nào …</div><div class="pali-line">Yā kāci vedanā …</div></div><div class="seg seg-para" id="seg-sn22.72:1.6"><div class="vi-line"><span class="seg-id">sn22.72:1.6</span> phàm có tưởng nào …</div><div class="pali-line">yā kāci saññā …</div></div><div class="seg seg-para" id="seg-sn22.72:1.7"><div class="vi-line"><span class="seg-id">sn22.72:1.7</span> phàm có các hành nào …</div><div class="pali-line">ye keci saṅkhārā …</div></div><div class="seg seg-para" id="seg-sn22.72:1.8"><div class="vi-line"><span class="seg-id">sn22.72:1.8</span> phàm có thức nào thuộc quá khứ, vị lai, hiện tại, bên trong hay bên ngoài, thô hay tế, hạ liệt hay thù thắng, ở xa hay ở gần; đối với tất cả thọ …</div><div class="pali-line">yaṁ kiñci viññāṇaṁ atītānāgatapaccuppannaṁ ajjhattaṁ vā bahiddhā vā oḷārikaṁ vā sukhumaṁ vā hīnaṁ vā paṇītaṁ vā yaṁ dūre santike vā, sabbā vedanā …pe…</div></div><div class="seg seg-para" id="seg-sn22.72:1.9"><div class="vi-line"><span class="seg-id">sn22.72:1.9</span> đối với tất cả tưởng …</div><div class="pali-line">sabbā saññā …</div></div><div class="seg seg-para" id="seg-sn22.72:1.10"><div class="vi-line"><span class="seg-id">sn22.72:1.10</span> đối với tất cả các hành …</div><div class="pali-line">sabbe saṅkhārā …</div></div><div class="seg seg-para" id="seg-sn22.72:1.11"><div class="vi-line"><span class="seg-id">sn22.72:1.11</span> đối với tất cả thức, sau khi thấy đúng như thật bằng chánh trí tuệ rằng: ‘Cái này không phải của tôi, tôi không phải là cái này, cái này không phải tự ngã của tôi’, vị ấy được giải thoát không còn chấp thủ.</div><div class="pali-line">sabbaṁ viññāṇaṁ: ‘netaṁ mama, nesohamasmi, na meso attā’ti evametaṁ yathābhūtaṁ sammappaññāya disvā anupādāvimutto hoti.</div></div><div class="seg seg-para" id="seg-sn22.72:1.12"><div class="vi-line"><span class="seg-id">sn22.72:1.12</span> Này Surādha, do biết như vậy, do thấy như vậy mà đối với thân có thức này và đối với tất cả tướng bên ngoài, tâm ý xa lìa ngã chấp, ngã sở chấp và mạn, vượt qua các phân biệt kiêu mạn, tịch tịnh và khéo giải thoát.” …</div><div class="pali-line">Evaṁ kho, surādha, jānato evaṁ passato imasmiñca saviññāṇake kāye, bahiddhā ca sabbanimittesu ahaṅkāramamaṅkāramānāpagataṁ mānasaṁ hoti vidhā samatikkantaṁ santaṁ suvimuttan”ti …pe…</div></div><div class="seg seg-para" id="seg-sn22.72:1.13"><div class="vi-line"><span class="seg-id">sn22.72:1.13</span> Và Tôn giả Surādha trở thành một trong các bậc A-la-hán.</div><div class="pali-line">aññataro ca panāyasmā surādho arahataṁ ahosīti.</div></div><div class="seg seg-para" id="seg-sn22.72:1.14"><div class="vi-line"><span class="seg-id">sn22.72:1.14</span> Thứ mười.</div><div class="pali-line">Dasamaṁ.</div></div><div class="seg seg-para" id="seg-sn22.72:1.15"><div class="vi-line"><span class="seg-id">sn22.72:1.15</span> Phẩm A-la-hán (Arahantavagga) là phẩm thứ hai.</div><div class="pali-line">Arahantavaggo dutiyo.</div></div><div class="seg seg-para" id="seg-sn22.72:2.0"><div class="vi-line"><span class="seg-id">sn22.72:2.0</span> Kệ tóm tắt phẩm này:</div><div class="pali-line">Tassuddānaṁ</div></div><div class="seg seg-verse" id="seg-sn22.72:2.1"><div class="vi-line"><span class="seg-id">sn22.72:2.1</span> Kinh Đang Chấp Thủ, Đang Chấp Tưởng,</div><div class="pali-line">Upādiyamaññamānā,</div><div class="diff-note"><strong>Đối chiếu (sn22.72:2.1):</strong> Đối chiếu HT. Thích Minh Châu: (HTMC lược bỏ toàn bộ kệ uddāna) — T2 đồng bộ liên lô với sn22_b14_final.json (sn22.64:0.3 Maññamānasutta đã chốt ‘Kinh Đang Chấp Tưởng’).</div></div><div class="seg seg-verse" id="seg-sn22.72:2.2"><div class="vi-line"><span class="seg-id">sn22.72:2.2</span> kế đến là Kinh Đang Hoan Hỷ;</div><div class="pali-line">Athābhinandamāno ca;</div></div><div class="seg seg-verse" id="seg-sn22.72:2.3"><div class="vi-line"><span class="seg-id">sn22.72:2.3</span> Kinh Vô Thường, Khổ và Vô Ngã,</div><div class="pali-line">Aniccaṁ dukkhaṁ anattā ca,</div><div class="diff-note"><strong>Đối chiếu (sn22.72:2.3):</strong> Đối chiếu HT. Thích Minh Châu: (HTMC lược bỏ toàn bộ kệ uddāna) — T2 chấp thuận F25 (LOW): bỏ dấu phẩy Oxford trước ‘và’ (‘Khổ, và Vô Ngã’ -&gt; ‘Khổ và Vô Ngã’).</div></div><div class="seg seg-verse" id="seg-sn22.72:2.4"><div class="vi-line"><span class="seg-id">sn22.72:2.4</span> Không Thuộc Về Ngã, Bản Chất Dễ Gây Tham Nhiễm;</div><div class="pali-line">Anattaniyaṁ rajanīyasaṇṭhitaṁ;</div><div class="diff-note"><strong>Đối chiếu (sn22.72:2.4):</strong> Đối chiếu HT. Thích Minh Châu: (HTMC lược bỏ toàn bộ kệ uddāna) — T2 chấp thuận F10 (MEDIUM): đồng bộ tựa đề sn22.70 trong uddāna thành ‘Bản Chất Dễ Gây Tham Nhiễm’.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn22.72:2.5"><div class="vi-line"><span class="seg-id">sn22.72:2.5</span> cùng Rādha, Surādha là đủ mười bài.</div><div class="pali-line">Rādhasurādhena te dasāti.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP3_THIEN_UAN.html">Mục lục</a> · <a class="nav-link" href="sn22.71_Song_Ngu_Pali_Viet.html">&larr; SN 22.71</a> · <a class="nav-link" href="sn22.73_Song_Ngu_Pali_Viet.html">SN 22.73 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>22.72. Surādha</h2><p>- **Mã kinh:** `SN 22.72` (*Surādhasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 22 — Khandhasaṁyutta<br>- **Phẩm / Chương:** II: Phẩm A-La-Hán<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 22.72 — *Surādhasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN22/sn22.72_Suradhasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn22.72/vi/minh_chau](https://suttacentral.net/sn22.72/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Nhân duyên ở *Sāvatthi*.</p><p>`[Vi-n 2-3.]` .. Rồi Tôn giả *Surādha* bạch Thế Tôn:</p><p>—Biết như thế nào, bạch Thế Tôn, thấy như thế nào đối với thân thể có thức này, và đối với tất cả tướng ở ngoài, không có tư tưởng: “Ngã kiến, ngã sở kiến, ngã mạn”, vượt ngoài mọi phân biệt, thuần tịnh, khéo giải thoát?</p><p>`[Vi-n 4]` —Này *Surādha*, phàm sắc gì quá khứ, vị lai, hiện tại … xa hay gần; sau khi thấy với chánh trí tuệ như thật tất cả các sắc là: “Cái này không phải của tôi, cái này không phải là tôi, cái này không phải tự ngã của tôi”, (vị ấy) được giải thoát, không có chấp thủ.</p><p>`[Vi-n 5-7.]` Phàm có thọ gì … có tưởng gì … có hành gì …</p><p>`[Vi-n 8]` Phàm có thức gì quá khứ, vị lai, hiện tại, thuộc nội hay ngoại, thô hay tế, liệt hay thắng, xa hay gần; sau khi như thật thấy với chánh trí tuệ tất cả các thức là: “Cái này không phải của tôi, cái này không phải là tôi, cái này không phải tự ngã của tôi”, (vị ấy) được giải thoát, không có chấp thủ.</p><p>`[Vi-n 9]` Này *Surādha*, do biết vậy, do thấy vậy, đối với thân có thức này, và đối với tất cả tướng ở ngoài, không có tư tưởng: “Ngã kiến, ngã sở kiến, ngã mạn”, vượt ngoài mọi phân biệt, thuần tịnh, khéo giải thoát.</p><p>`[Vi-n 10]` Rồi Tôn giả *Surādha* … trở thành một vị A-la-hán nữa.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

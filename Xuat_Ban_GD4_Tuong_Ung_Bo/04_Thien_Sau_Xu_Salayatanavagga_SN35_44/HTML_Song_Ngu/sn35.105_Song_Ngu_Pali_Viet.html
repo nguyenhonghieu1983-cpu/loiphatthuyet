@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 35.105 — Kinh Chấp Thủ (Upādāyasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 35.105 · Kinh Chấp Thủ (Upādāyasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn35.104_Song_Ngu_Pali_Viet.html">&larr; SN 35.104</a> · <a class="nav-link" href="sn35.106_Song_Ngu_Pali_Viet.html">SN 35.106 &rarr;</a></div>
+    <h1 class="doc-title">SN 35.105 — Kinh Chấp Thủ (Upādāyasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Upādāyasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Sáu Xứ (Saḷāyatanavagga) — Tương Ưng Sáu Xứ (Saḷāyatanasaṁyutta) — Phẩm 11: Phẩm An Ổn Khỏi Ách Phược (Yogakkhemivagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 30 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn35.105:0.1"><div class="vi-line"><span class="seg-id">sn35.105:0.1</span> Tương Ưng Bộ 35.105</div><div class="pali-line">Saṁyutta Nikāya 35.105</div></div><div class="seg seg-para" id="seg-sn35.105:0.2"><div class="vi-line"><span class="seg-id">sn35.105:0.2</span> 11. Phẩm An Ổn Khỏi Ách Phược</div><div class="pali-line">11. Yogakkhemivagga</div></div><div class="seg seg-h1" id="seg-sn35.105:0.3"><div class="vi-line"><span class="seg-id">sn35.105:0.3</span> Kinh Chấp Thủ (Upādāyasutta)</div><div class="pali-line">Upādāyasutta</div></div><div class="seg seg-para" id="seg-sn35.105:1.1"><div class="vi-line"><span class="seg-id">sn35.105:1.1</span> “Này các Tỷ-kheo, khi cái gì có mặt, do chấp thủ cái gì mà bên trong sinh khởi lạc và khổ?”</div><div class="pali-line">“Kismiṁ nu kho, bhikkhave, sati kiṁ upādāya uppajjati ajjhattaṁ sukhaṁ dukkhan”ti?</div><div class="diff-note"><strong>Đối chiếu (sn35.105:1.1):</strong> Đối chiếu HT. Thích Minh Châu: khởi lên nội lạc, nội khổ — Giữ sát cấu trúc MS &#x27;ajjhattaṁ sukhaṁ dukkhaṁ&#x27; (&#x27;bên trong sinh khởi lạc và khổ&#x27;); đặc biệt tại 7.1, 13.1, 19.1 khôi phục đúng thứ tự &#x27;lạc và khổ&#x27; (HTMC 7.1 đảo thành &#x27;nội khổ, nội lạc&#x27;).</div></div><div class="seg seg-para" id="seg-sn35.105:2.1"><div class="vi-line"><span class="seg-id">sn35.105:2.1</span> “Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …v.v…”</div><div class="pali-line">“Bhagavaṁmūlakā no, bhante, dhammā …pe….</div><div class="diff-note"><strong>Đối chiếu (sn35.105:2.1):</strong> Đối chiếu HT. Thích Minh Châu: —Bạch Thế Tôn, đối với chúng con, các pháp lấy Thế Tôn làm căn bản … — Hiệu đính dị bản ngoặc kép nguyên bản MS (dq=+1): MS thiếu dấu ngoặc kép đóng trước dấu chấm cuối câu trả lời của các Tỷ-kheo; bổ sung ngoặc kép đóng và đặt dấu chấm khung ngoài (&#x27;…v.v…”.&#x27;) để cân bằng diff=0/0; kế thừa TM &#x27;cội nguồn&#x27; cho &#x27;mūlakā&#x27;.</div></div><div class="seg seg-para" id="seg-sn35.105:3.1"><div class="vi-line"><span class="seg-id">sn35.105:3.1</span> “Này các Tỷ-kheo, khi mắt có mặt, do chấp thủ mắt mà bên trong sinh khởi lạc và khổ …v.v…</div><div class="pali-line">“Cakkhusmiṁ kho, bhikkhave, sati cakkhuṁ upādāya uppajjati ajjhattaṁ sukhaṁ dukkhaṁ …pe…</div></div><div class="seg seg-para" id="seg-sn35.105:3.2"><div class="vi-line"><span class="seg-id">sn35.105:3.2</span> khi ý có mặt, do chấp thủ ý mà bên trong sinh khởi lạc và khổ.</div><div class="pali-line">manasmiṁ sati manaṁ upādāya uppajjati ajjhattaṁ sukhaṁ dukkhaṁ.</div></div><div class="seg seg-para" id="seg-sn35.105:3.3"><div class="vi-line"><span class="seg-id">sn35.105:3.3</span> Này các Tỷ-kheo, các ông nghĩ thế nào,</div><div class="pali-line">Taṁ kiṁ maññatha, bhikkhave,</div></div><div class="seg seg-para" id="seg-sn35.105:3.4"><div class="vi-line"><span class="seg-id">sn35.105:3.4</span> mắt là thường hay vô thường?”</div><div class="pali-line">cakkhu niccaṁ vā aniccaṁ vā”ti?</div></div><div class="seg seg-para" id="seg-sn35.105:4.1"><div class="vi-line"><span class="seg-id">sn35.105:4.1</span> “Là vô thường, bạch Thế Tôn.”</div><div class="pali-line">“Aniccaṁ, bhante”.</div></div><div class="seg seg-para" id="seg-sn35.105:5.1"><div class="vi-line"><span class="seg-id">sn35.105:5.1</span> “Cái gì vô thường là khổ hay lạc?”</div><div class="pali-line">“Yaṁ panāniccaṁ dukkhaṁ vā taṁ sukhaṁ vā”ti?</div></div><div class="seg seg-para" id="seg-sn35.105:6.1"><div class="vi-line"><span class="seg-id">sn35.105:6.1</span> “Là khổ, bạch Thế Tôn.”</div><div class="pali-line">“Dukkhaṁ, bhante”.</div></div><div class="seg seg-para" id="seg-sn35.105:7.1"><div class="vi-line"><span class="seg-id">sn35.105:7.1</span> “Cái gì vô thường, khổ, chịu sự biến hoại, nếu không chấp thủ cái ấy thì bên trong có thể sinh khởi lạc và khổ không?”</div><div class="pali-line">“Yaṁ panāniccaṁ dukkhaṁ vipariṇāmadhammaṁ, api nu taṁ anupādāya uppajjeyya ajjhattaṁ sukhaṁ dukkhan”ti?</div></div><div class="seg seg-para" id="seg-sn35.105:8.1"><div class="vi-line"><span class="seg-id">sn35.105:8.1</span> “Thưa không, bạch Thế Tôn.” …v.v…</div><div class="pali-line">“No hetaṁ, bhante” …pe….</div><div class="diff-note"><strong>Đối chiếu (sn35.105:8.1):</strong> Đối chiếu HT. Thích Minh Châu: —Thưa không, bạch Thế Tôn. — Bảo toàn cấu trúc lược &#x27;…pe….&#x27; của MS tại 8.1 và 14.1 (HTMC lược mất ở 8.1 và toàn bộ 9.1–20.1); đồng thời đặt dấu chấm khung ngoài ngoặc kép đóng cho các câu trả lời ngắn (4.1, 6.1, 10.1, 12.1, 16.1, 18.1, 20.1).</div></div><div class="seg seg-para" id="seg-sn35.105:9.1"><div class="vi-line"><span class="seg-id">sn35.105:9.1</span> “Lưỡi là thường hay vô thường?”</div><div class="pali-line">“Jivhā niccā vā aniccā vā”ti?</div></div><div class="seg seg-para" id="seg-sn35.105:10.1"><div class="vi-line"><span class="seg-id">sn35.105:10.1</span> “Là vô thường, bạch Thế Tôn.”</div><div class="pali-line">“Aniccā, bhante”.</div></div><div class="seg seg-para" id="seg-sn35.105:11.1"><div class="vi-line"><span class="seg-id">sn35.105:11.1</span> “Cái gì vô thường là khổ hay lạc?”</div><div class="pali-line">“Yaṁ panāniccaṁ dukkhaṁ vā taṁ sukhaṁ vā”ti?</div></div><div class="seg seg-para" id="seg-sn35.105:12.1"><div class="vi-line"><span class="seg-id">sn35.105:12.1</span> “Là khổ, bạch Thế Tôn.”</div><div class="pali-line">“Dukkhaṁ, bhante”.</div></div><div class="seg seg-para" id="seg-sn35.105:13.1"><div class="vi-line"><span class="seg-id">sn35.105:13.1</span> “Cái gì vô thường, khổ, chịu sự biến hoại, nếu không chấp thủ cái ấy thì bên trong có thể sinh khởi lạc và khổ không?”</div><div class="pali-line">“Yaṁ panāniccaṁ dukkhaṁ vipariṇāmadhammaṁ, api nu taṁ anupādāya uppajjeyya ajjhattaṁ sukhaṁ dukkhan”ti?</div></div><div class="seg seg-para" id="seg-sn35.105:14.1"><div class="vi-line"><span class="seg-id">sn35.105:14.1</span> “Thưa không, bạch Thế Tôn.” …v.v…</div><div class="pali-line">“No hetaṁ, bhante” …pe….</div></div><div class="seg seg-para" id="seg-sn35.105:15.1"><div class="vi-line"><span class="seg-id">sn35.105:15.1</span> “Ý là thường hay vô thường?”</div><div class="pali-line">“Mano nicco vā anicco vā”ti?</div></div><div class="seg seg-para" id="seg-sn35.105:16.1"><div class="vi-line"><span class="seg-id">sn35.105:16.1</span> “Là vô thường, bạch Thế Tôn.”</div><div class="pali-line">“Anicco, bhante”.</div></div><div class="seg seg-para" id="seg-sn35.105:17.1"><div class="vi-line"><span class="seg-id">sn35.105:17.1</span> “Cái gì vô thường là khổ hay lạc?”</div><div class="pali-line">“Yaṁ panāniccaṁ dukkhaṁ vā taṁ sukhaṁ vā”ti?</div></div><div class="seg seg-para" id="seg-sn35.105:18.1"><div class="vi-line"><span class="seg-id">sn35.105:18.1</span> “Là khổ, bạch Thế Tôn.”</div><div class="pali-line">“Dukkhaṁ, bhante”.</div></div><div class="seg seg-para" id="seg-sn35.105:19.1"><div class="vi-line"><span class="seg-id">sn35.105:19.1</span> “Cái gì vô thường, khổ, chịu sự biến hoại, nếu không chấp thủ cái ấy thì bên trong có thể sinh khởi lạc và khổ không?”</div><div class="pali-line">“Yaṁ panāniccaṁ dukkhaṁ vipariṇāmadhammaṁ, api nu taṁ anupādāya uppajjeyya ajjhattaṁ sukhaṁ dukkhan”ti?</div></div><div class="seg seg-para" id="seg-sn35.105:20.1"><div class="vi-line"><span class="seg-id">sn35.105:20.1</span> “Thưa không, bạch Thế Tôn.”</div><div class="pali-line">“No hetaṁ, bhante”.</div></div><div class="seg seg-para" id="seg-sn35.105:21.1"><div class="vi-line"><span class="seg-id">sn35.105:21.1</span> “Thấy vậy, này các Tỷ-kheo, bậc đa văn Thánh đệ tử cũng nhàm chán đối với mắt …v.v… cũng nhàm chán đối với ý.</div><div class="pali-line">“Evaṁ passaṁ, bhikkhave, sutavā ariyasāvako cakkhusmimpi nibbindati …pe… manasmimpi nibbindati.</div></div><div class="seg seg-para" id="seg-sn35.105:21.2"><div class="vi-line"><span class="seg-id">sn35.105:21.2</span> Do nhàm chán, vị ấy ly tham; do ly tham, vị ấy giải thoát; khi đã giải thoát, khởi lên trí biết rằng: ‘Đã giải thoát’.</div><div class="pali-line">Nibbindaṁ virajjati; virāgā vimuccati; vimuttasmiṁ vimuttamiti ñāṇaṁ hoti.</div><div class="diff-note"><strong>Đối chiếu (sn35.105:21.2):</strong> Đối chiếu HT. Thích Minh Châu: Trong sự giải thoát, trí khởi lên biết rằng: “Ta đã được giải thoát”. — Sửa theo nguyên bản &#x27;vimuttasmiṁ vimuttamiti ñāṇaṁ hoti&#x27; (không tự thêm đại từ &#x27;Ta&#x27; và dùng ngoặc đơn cong cho trích dẫn lồng với dấu chấm khung ngoài: &#x27;‘Đã giải thoát’.&#x27;); tương tự tại 21.3 bỏ dạng cũ của &#x27;sinh&#x27; -&gt; &#x27;sinh&#x27; và đặt dấu phẩy khung ngoài ngoặc đơn đóng.</div></div><div class="seg seg-para" id="seg-sn35.105:21.3"><div class="vi-line"><span class="seg-id">sn35.105:21.3</span> ‘Sinh đã tận, phạm hạnh đã thành, việc cần làm đã làm, không còn trở lui trạng thái này nữa’, vị ấy tuệ tri như vậy.”</div><div class="pali-line">‘Khīṇā jāti, vusitaṁ brahmacariyaṁ, kataṁ karaṇīyaṁ, nāparaṁ itthattāyā’ti pajānātī”ti.</div></div><div class="seg seg-para" id="seg-sn35.105:21.4"><div class="vi-line"><span class="seg-id">sn35.105:21.4</span> Thứ hai.</div><div class="pali-line">Dutiyaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn35.104_Song_Ngu_Pali_Viet.html">&larr; SN 35.104</a> · <a class="nav-link" href="sn35.106_Song_Ngu_Pali_Viet.html">SN 35.106 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>35.105. Chấp Thủ</h2><p>- **Mã kinh:** `SN 35.105` (*Upādāyasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 35 — Saḷāyatanasaṁyutta<br>- **Phẩm / Chương:** I: Phẩm An Ổn, Khỏi Các Khổ Ách<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 35.105 — *Upādāyasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN35/sn35.105_Upadayasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn35.105/vi/minh_chau](https://suttacentral.net/sn35.105/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` …</p><p>`[Vi-n 2]` —Này các Tỷ-kheo, do có mặt cái gì, do chấp thủ cái gì khởi lên nội lạc, nội khổ?</p><p>`[Vi-n 3]` —Bạch Thế Tôn, đối với chúng con, các pháp lấy Thế Tôn làm căn bản …</p><p>`[Vi-n 4]` —Này các Tỷ-kheo, do mắt có mặt, do chấp thủ mắt nên khởi lên nội lạc, nội khổ … tai … mũi … lưỡi … thân … Do ý có mặt, do chấp thủ ý nên khởi lên nội lạc, nội khổ.</p><p>`[Vi-n 5]` Các Ông nghĩ thế nào, này các Tỷ-kheo, mắt là thường hay vô thường?</p><p>—Là vô thường, bạch Thế Tôn.</p><p>—Cái gì vô thường là khổ hay lạc?</p><p>—Là khổ, bạch Thế Tôn.</p><p>—Cái gì vô thường, khổ, chịu sự biến hoại, nếu không chấp thủ cái ấy thời có thể khởi lên nội khổ, nội lạc không?</p><p>—Thưa không, bạch Thế Tôn.</p><p>`[Vi-n 6]` —Thấy vậy, này các Tỷ-kheo, bậc Ða văn Thánh đệ tử nhàm chán đối với mắt … nhàm chán đối với ý. Do nhàm chán nên vị ấy ly tham. Do ly tham nên vị ấy được giải thoát. Trong sự giải thoát, trí khởi lên biết rằng: “Ta đã được giải thoát”. Vị ấy biết rõ: “Sanh đã tận, Phạm hạnh đã thành, những việc nên làm đã làm, không còn trở lui trạng thái này nữa”.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

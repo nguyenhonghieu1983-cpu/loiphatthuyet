@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 2.18 — Kinh Kakudha (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 2.18 · Kinh Kakudha</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn2.17_Song_Ngu_Pali_Viet.html">&larr; SN 2.17</a> · <a class="nav-link" href="sn2.19_Song_Ngu_Pali_Viet.html">SN 2.19 &rarr;</a></div>
+    <h1 class="doc-title">SN 2.18 — Kinh Kakudha</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Kakudhasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Có Kệ (Sagāthavagga) — Tương Ưng Thiên Tử (Devaputtasaṁyutta) — Phẩm 2: Phẩm Cấp Cô Độc (Anāthapiṇḍikavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 32 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn2.18:0.1"><div class="vi-line"><span class="seg-id">sn2.18:0.1</span> Tương Ưng Bộ Kinh 2.18</div><div class="pali-line">Saṁyutta Nikāya 2.18</div></div><div class="seg seg-para" id="seg-sn2.18:0.2"><div class="vi-line"><span class="seg-id">sn2.18:0.2</span> 2. Phẩm Anāthapiṇḍika (Anāthapiṇḍikavagga)</div><div class="pali-line">2. Anāthapiṇḍikavagga</div></div><div class="seg seg-h1" id="seg-sn2.18:0.3"><div class="vi-line"><span class="seg-id">sn2.18:0.3</span> Kinh Kakudha (Kakudhasutta)</div><div class="pali-line">Kakudhasutta</div></div><div class="seg seg-para" id="seg-sn2.18:1.1"><div class="vi-line"><span class="seg-id">sn2.18:1.1</span> Tôi đã nghe như vầy:</div><div class="pali-line">Evaṁ me sutaṁ—</div></div><div class="seg seg-para" id="seg-sn2.18:1.2"><div class="vi-line"><span class="seg-id">sn2.18:1.2</span> Một thời, Thế Tôn trú tại Sāketa, ở rừng Añjana, tại Vườn Nai.</div><div class="pali-line">ekaṁ samayaṁ bhagavā sākete viharati añjanavane migadāye.</div></div><div class="seg seg-para" id="seg-sn2.18:1.3"><div class="vi-line"><span class="seg-id">sn2.18:1.3</span> Rồi khi đêm đã về khuya, Thiên tử Kakudha với dung sắc thù thắng, chiếu sáng toàn bộ rừng Añjana, đi đến chỗ Thế Tôn; sau khi đến, đảnh lễ Thế Tôn rồi đứng sang một bên. Đứng sang một bên, Thiên tử Kakudha bạch Thế Tôn:</div><div class="pali-line">Atha kho kakudho devaputto abhikkantāya rattiyā abhikkantavaṇṇo kevalakappaṁ añjanavanaṁ obhāsetvā yena bhagavā tenupasaṅkami; upasaṅkamitvā bhagavantaṁ abhivādetvā ekamantaṁ aṭṭhāsi. Ekamantaṁ ṭhito kho kakudho devaputto bhagavantaṁ etadavoca:</div><div class="diff-note"><strong>Đối chiếu (sn2.18:1.3):</strong> Ghi chú đối chiếu: Sửa lỗi chính tả HTMC &#x27;Kokudha&#x27; thành Kakudha và bổ sung dấu phụ Añjana (ở 1.2 và 1.3); lưu ý Kakudha ở sn2.18 là tên Thiên tử nam tính (kakudho devaputto), khác dòng sông Kakudhā trong DN 16.</div></div><div class="seg seg-para" id="seg-sn2.18:1.4"><div class="vi-line"><span class="seg-id">sn2.18:1.4</span> “Thưa Sa-môn, Ngài có hoan hỷ không?”</div><div class="pali-line">“nandasi, samaṇā”ti?</div></div><div class="seg seg-para" id="seg-sn2.18:1.5"><div class="vi-line"><span class="seg-id">sn2.18:1.5</span> “Ta đã được gì, này Hiền giả?”</div><div class="pali-line">“Kiṁ laddhā, āvuso”ti?</div></div><div class="seg seg-para" id="seg-sn2.18:1.6"><div class="vi-line"><span class="seg-id">sn2.18:1.6</span> “Nếu vậy, thưa Sa-môn, Ngài có sầu muộn không?”</div><div class="pali-line">“Tena hi, samaṇa, socasī”ti?</div></div><div class="seg seg-para" id="seg-sn2.18:1.7"><div class="vi-line"><span class="seg-id">sn2.18:1.7</span> “Ta đã mất gì, này Hiền giả?”</div><div class="pali-line">“Kiṁ jīyittha, āvuso”ti?</div></div><div class="seg seg-para" id="seg-sn2.18:1.8"><div class="vi-line"><span class="seg-id">sn2.18:1.8</span> “Nếu vậy, thưa Sa-môn, Ngài không hoan hỷ và cũng không sầu muộn?”</div><div class="pali-line">“Tena hi, samaṇa, neva nandasi na ca socasī”ti?</div></div><div class="seg seg-para" id="seg-sn2.18:1.9"><div class="vi-line"><span class="seg-id">sn2.18:1.9</span> “Đúng vậy, này Hiền giả.”</div><div class="pali-line">“Evamāvuso”ti.</div></div><div class="seg seg-verse" id="seg-sn2.18:2.1"><div class="vi-line"><span class="seg-id">sn2.18:2.1</span> “Phải chăng Ngài không sầu muộn, này Tỷ-kheo,</div><div class="pali-line">“Kacci tvaṁ anagho bhikkhu,</div><div class="diff-note"><strong>Đối chiếu (sn2.18:2.1):</strong> Ghi chú đối chiếu: R1-06 &amp; R1-16 (ACCEPTED): phục hồi câu hỏi &#x27;Phải chăng...?&#x27; và đồng bộ &#x27;aratī&#x27; = &#x27;sự bất mãn&#x27; tại 2.4, 3.4, 4.4.</div></div><div class="seg seg-verse" id="seg-sn2.18:2.2"><div class="vi-line"><span class="seg-id">sn2.18:2.2</span> phải chăng sự hoan hỷ cũng không có;</div><div class="pali-line">kacci nandī na vijjati;</div></div><div class="seg seg-verse" id="seg-sn2.18:2.3"><div class="vi-line"><span class="seg-id">sn2.18:2.3</span> phải chăng khi Ngài ngồi một mình,</div><div class="pali-line">Kacci taṁ ekamāsīnaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn2.18:2.4"><div class="vi-line"><span class="seg-id">sn2.18:2.4</span> sự bất mãn không áp đảo Ngài?”</div><div class="pali-line">aratī nābhikīratī”ti.</div></div><div class="seg seg-verse" id="seg-sn2.18:3.1"><div class="vi-line"><span class="seg-id">sn2.18:3.1</span> “Thật sự Ta không sầu muộn, này Dạ-xoa,</div><div class="pali-line">“Anagho ve ahaṁ yakkha,</div></div><div class="seg seg-verse" id="seg-sn2.18:3.2"><div class="vi-line"><span class="seg-id">sn2.18:3.2</span> và sự hoan hỷ cũng không có;</div><div class="pali-line">atho nandī na vijjati;</div></div><div class="seg seg-verse" id="seg-sn2.18:3.3"><div class="vi-line"><span class="seg-id">sn2.18:3.3</span> và khi Ta ngồi một mình,</div><div class="pali-line">Atho maṁ ekamāsīnaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn2.18:3.4"><div class="vi-line"><span class="seg-id">sn2.18:3.4</span> sự bất mãn không áp đảo Ta.”</div><div class="pali-line">aratī nābhikīratī”ti.</div></div><div class="seg seg-verse" id="seg-sn2.18:4.1"><div class="vi-line"><span class="seg-id">sn2.18:4.1</span> “Làm sao Ngài không sầu muộn, này Tỷ-kheo,</div><div class="pali-line">“Kathaṁ tvaṁ anagho bhikkhu,</div></div><div class="seg seg-verse" id="seg-sn2.18:4.2"><div class="vi-line"><span class="seg-id">sn2.18:4.2</span> làm sao sự hoan hỷ cũng không có;</div><div class="pali-line">kathaṁ nandī na vijjati;</div></div><div class="seg seg-verse" id="seg-sn2.18:4.3"><div class="vi-line"><span class="seg-id">sn2.18:4.3</span> làm sao khi Ngài ngồi một mình,</div><div class="pali-line">Kathaṁ taṁ ekamāsīnaṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn2.18:4.4"><div class="vi-line"><span class="seg-id">sn2.18:4.4</span> sự bất mãn không áp đảo Ngài?”</div><div class="pali-line">aratī nābhikīratī”ti.</div></div><div class="seg seg-verse" id="seg-sn2.18:5.1"><div class="vi-line"><span class="seg-id">sn2.18:5.1</span> “Nơi người đã phát sinh sầu muộn quả thật có hoan hỷ,</div><div class="pali-line">“Aghajātassa ve nandī,</div><div class="diff-note"><strong>Đối chiếu (sn2.18:5.1):</strong> Ghi chú đối chiếu: R1-07 &amp; R1-08 (ACCEPTED): chuyển &#x27;aghajātassa/nandījātassa&#x27; sang nội động &#x27;Nơi người đã phát sinh...&#x27; và sửa &#x27;là Tỷ-kheo...&#x27; -&gt; &#x27;vị Tỷ-kheo...;&#x27;.</div></div><div class="seg seg-verse" id="seg-sn2.18:5.2"><div class="vi-line"><span class="seg-id">sn2.18:5.2</span> nơi người đã phát sinh hoan hỷ quả thật có sầu muộn;</div><div class="pali-line">nandījātassa ve aghaṁ;</div></div><div class="seg seg-verse" id="seg-sn2.18:5.3"><div class="vi-line"><span class="seg-id">sn2.18:5.3</span> vị Tỷ-kheo không hoan hỷ, không sầu muộn;</div><div class="pali-line">Anandī anagho bhikkhu,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn2.18:5.4"><div class="vi-line"><span class="seg-id">sn2.18:5.4</span> này Hiền giả, hãy biết như vậy.”</div><div class="pali-line">evaṁ jānāhi āvuso”ti.</div></div><div class="seg seg-verse" id="seg-sn2.18:6.1"><div class="vi-line"><span class="seg-id">sn2.18:6.1</span> “Thật lâu rồi ta mới thấy</div><div class="pali-line">“Cirassaṁ vata passāmi,</div></div><div class="seg seg-verse" id="seg-sn2.18:6.2"><div class="vi-line"><span class="seg-id">sn2.18:6.2</span> vị Bà-la-môn hoàn toàn tịch tịnh,</div><div class="pali-line">brāhmaṇaṁ parinibbutaṁ;</div></div><div class="seg seg-verse" id="seg-sn2.18:6.3"><div class="vi-line"><span class="seg-id">sn2.18:6.3</span> vị Tỷ-kheo không hoan hỷ, không sầu muộn,</div><div class="pali-line">Anandiṁ anaghaṁ bhikkhuṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn2.18:6.4"><div class="vi-line"><span class="seg-id">sn2.18:6.4</span> đã vượt qua ái nhiễm ở đời.”</div><div class="pali-line">tiṇṇaṁ loke visattikan”ti.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn2.17_Song_Ngu_Pali_Viet.html">&larr; SN 2.17</a> · <a class="nav-link" href="sn2.19_Song_Ngu_Pali_Viet.html">SN 2.19 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>2.18. Kakudha</h2><p>- **Mã kinh:** `SN 2.18` (*Kakudhasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 2 — Devaputtasaṁyutta<br>- **Phẩm / Chương:** II: Phẩm Cấp Cô Ðộc<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 2.18 — *Kakudhasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN02/sn2.18_Kakudhasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn2.18/vi/minh_chau](https://suttacentral.net/sn2.18/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Như vầy tôi nghe.</p><p>Một thời Thế Tôn ở *Sāketa*, rừng Anjana, tại vườn Nai. Rồi Thiên tử Kokudha, sau khi đêm đã gần mãn, với nhan sắc thù thắng chói sáng toàn khu rừng Anjana, đi đến Thế Tôn, sau khi đến, đảnh lễ Thế Tôn rồi đứng một bên.</p><p>`[Vi-n 2]` Ðứng một bên, Thiên tử Kakudha bạch Thế Tôn:</p><p>—Thưa Sa-môn, Ngài có hoan hỷ không?</p><p>—Ta được cái gì, này Hiền giả, mà Ta hoan hỷ?</p><p>—Nếu vậy, thưa Sa-môn, có phải Ngài sầu muộn?</p><p>—Ta mòn mỏi cái gì, này Hiền giả, mà Ta sầu muộn?</p><p>—Vậy thời thưa Sa-môn, Ngài không hoan hỷ và không sầu muộn?</p><p>—Thật như vậy, này Hiền giả.</p><p>`[Vi-n 3]`</p><p>&gt; Làm sao, này Tỷ-kheo,<br>&gt; Ngài không có sầu muộn,<br>&gt; Tuy vậy, Ngài cũng không<br>&gt; Có được sự hoan hỷ?<br>&gt; Làm sao nay Ngài lại,<br>&gt; Ngồi cô độc một mình,<br>&gt; Không có được hoan hỷ,<br>&gt; Cũng không bị dao động?<br>&gt;<br>&gt; Thật sự, này Dạ-xoa,<br>&gt; Ta không có sầu muộn,<br>&gt; Tuy vậy ở nơi Ta,<br>&gt; Hoan hỷ không khởi lên,<br>&gt; Dầu nay Ta có ngồi,<br>&gt; Riêng một mình cô độc,<br>&gt; Ta không có hoan hỷ,<br>&gt; Cũng không bị dao động.<br>&gt;<br>&gt; Làm sao, này Tỷ-kheo,<br>&gt; Ngài không có sầu muộn,<br>&gt; Làm sao ở nơi Ngài,<br>&gt; Hoan hỷ không khởi lên?<br>&gt; Làm sao nay Ngài lại,<br>&gt; Ngồi cô độc một mình,<br>&gt; Không có được hoan hỷ,<br>&gt; Cũng không bị dao động?<br>&gt;<br>&gt; Hoan hỷ chỉ có đến,<br>&gt; Với người tâm sầu muộn,<br>&gt; Sầu muộn chỉ có đến,<br>&gt; Với người tâm hoan hỷ.<br>&gt; Do vậy, vị Tỷ-kheo,<br>&gt; Không hoan hỷ, sầu muộn.<br>&gt; Vậy nên, này Hiền giả,<br>&gt; Ông phải biết như vậy.<br>&gt;<br>&gt; Ðã lâu, con mới thấy,<br>&gt; Bà-la-môn tịch tịnh,<br>&gt; Vị Tỷ-kheo không sầu,<br>&gt; Cũng không có hoan hỷ,<br>&gt; Ðã an toàn vượt khỏi,<br>&gt; Chỗ người đời đắm say.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

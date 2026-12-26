@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 24.2 — Kinh Cái Này Là Của Tôi (Etaṁmamasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 24.2 · Kinh Cái Này Là Của Tôi (Etaṁmamasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP3_THIEN_UAN.html">Mục lục</a> · <a class="nav-link" href="sn24.1_Song_Ngu_Pali_Viet.html">&larr; SN 24.1</a> · <a class="nav-link" href="sn24.3_Song_Ngu_Pali_Viet.html">SN 24.3 &rarr;</a></div>
+    <h1 class="doc-title">SN 24.2 — Kinh Cái Này Là Của Tôi (Etaṁmamasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Etaṁmamasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Uẩn (Khandhavagga) — Tương Ưng Kiến (Diṭṭhisaṁyutta) — Phẩm 1: Phẩm Dự Lưu (Sotāpattivagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 35 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn24.2:0.1"><div class="vi-line"><span class="seg-id">sn24.2:0.1</span> Tương Ưng Bộ 24.2</div><div class="pali-line">Saṁyutta Nikāya 24.2</div></div><div class="seg seg-para" id="seg-sn24.2:0.2"><div class="vi-line"><span class="seg-id">sn24.2:0.2</span> 1. Phẩm Dự Lưu</div><div class="pali-line">1. Sotāpattivagga</div></div><div class="seg seg-h1" id="seg-sn24.2:0.3"><div class="vi-line"><span class="seg-id">sn24.2:0.3</span> Kinh Cái Này Là Của Tôi (Etaṁmamasutta)</div><div class="pali-line">Etaṁmamasutta</div></div><div class="seg seg-para" id="seg-sn24.2:1.1"><div class="vi-line"><span class="seg-id">sn24.2:1.1</span> Nhân duyên tại Xá-vệ.</div><div class="pali-line">Sāvatthinidānaṁ.</div></div><div class="seg seg-para" id="seg-sn24.2:1.2"><div class="vi-line"><span class="seg-id">sn24.2:1.2</span> “Này các Tỷ-kheo, khi có cái gì, do chấp thủ cái gì, do thiên chấp cái gì mà khởi lên kiến chấp như sau:</div><div class="pali-line">“Kismiṁ nu kho, bhikkhave, sati, kiṁ upādāya, kiṁ abhinivissa evaṁ diṭṭhi uppajjati:</div><div class="diff-note"><strong>Đối chiếu (sn24.2:1.2):</strong> Đối chiếu HT. Thích Minh Châu: (tà) kiến này được khởi lên: — Dịch diṭṭhi là &#x27;kiến chấp&#x27; (không thêm ngoặc &#x27;(tà)&#x27; ngoài nguyên bản Pāli), kế thừa TM nhất quán cả 4 bài.</div></div><div class="seg seg-para" id="seg-sn24.2:1.3"><div class="vi-line"><span class="seg-id">sn24.2:1.3</span> ‘Cái này là của tôi, cái này là tôi, cái này là tự ngã của tôi’?”</div><div class="pali-line">‘etaṁ mama, esohamasmi, eso me attā’”ti?</div></div><div class="seg seg-para" id="seg-sn24.2:1.4"><div class="vi-line"><span class="seg-id">sn24.2:1.4</span> “Bạch Thế Tôn, các pháp của chúng con lấy Thế Tôn làm cội nguồn …”</div><div class="pali-line">“Bhagavaṁmūlakā no, bhante, dhammā …pe…</div></div><div class="seg seg-para" id="seg-sn24.2:1.5"><div class="vi-line"><span class="seg-id">sn24.2:1.5</span> “Này các Tỷ-kheo, khi có sắc, do chấp thủ sắc, do thiên chấp sắc mà khởi lên kiến chấp như sau:</div><div class="pali-line">“rūpe kho, bhikkhave, sati, rūpaṁ upādāya, rūpaṁ abhinivissa evaṁ diṭṭhi uppajjati:</div></div><div class="seg seg-para" id="seg-sn24.2:1.6"><div class="vi-line"><span class="seg-id">sn24.2:1.6</span> ‘Cái này là của tôi, cái này là tôi, cái này là tự ngã của tôi’.</div><div class="pali-line">‘etaṁ mama, esohamasmi, eso me attā’ti.</div></div><div class="seg seg-para" id="seg-sn24.2:1.7"><div class="vi-line"><span class="seg-id">sn24.2:1.7</span> Khi có thọ …</div><div class="pali-line">Vedanāya sati …pe…</div></div><div class="seg seg-para" id="seg-sn24.2:1.8"><div class="vi-line"><span class="seg-id">sn24.2:1.8</span> khi có tưởng …</div><div class="pali-line">saññāya sati …</div></div><div class="seg seg-para" id="seg-sn24.2:1.9"><div class="vi-line"><span class="seg-id">sn24.2:1.9</span> khi có các hành …</div><div class="pali-line">saṅkhāresu sati …</div></div><div class="seg seg-para" id="seg-sn24.2:1.10"><div class="vi-line"><span class="seg-id">sn24.2:1.10</span> khi có thức, do chấp thủ thức, do thiên chấp thức mà khởi lên kiến chấp như sau:</div><div class="pali-line">viññāṇe sati, viññāṇaṁ upādāya, viññāṇaṁ abhinivissa evaṁ diṭṭhi uppajjati:</div></div><div class="seg seg-para" id="seg-sn24.2:1.11"><div class="vi-line"><span class="seg-id">sn24.2:1.11</span> ‘Cái này là của tôi, cái này là tôi, cái này là tự ngã của tôi’.</div><div class="pali-line">‘etaṁ mama, esohamasmi, eso me attā’ti.</div></div><div class="seg seg-para" id="seg-sn24.2:2.1"><div class="vi-line"><span class="seg-id">sn24.2:2.1</span> Này các Tỷ-kheo, các ông nghĩ thế nào?</div><div class="pali-line">Taṁ kiṁ maññatha, bhikkhave,</div></div><div class="seg seg-para" id="seg-sn24.2:2.2"><div class="vi-line"><span class="seg-id">sn24.2:2.2</span> Sắc là thường hay vô thường?”</div><div class="pali-line">rūpaṁ niccaṁ vā aniccaṁ vā”ti?</div></div><div class="seg seg-para" id="seg-sn24.2:2.3"><div class="vi-line"><span class="seg-id">sn24.2:2.3</span> “Là vô thường, bạch Thế Tôn.” …</div><div class="pali-line">“Aniccaṁ, bhante” …pe…</div></div><div class="seg seg-para" id="seg-sn24.2:2.4"><div class="vi-line"><span class="seg-id">sn24.2:2.4</span> “Thọ …</div><div class="pali-line">“vedanā …</div></div><div class="seg seg-para" id="seg-sn24.2:2.5"><div class="vi-line"><span class="seg-id">sn24.2:2.5</span> tưởng …</div><div class="pali-line">saññā …</div></div><div class="seg seg-para" id="seg-sn24.2:2.6"><div class="vi-line"><span class="seg-id">sn24.2:2.6</span> các hành …</div><div class="pali-line">saṅkhārā …</div></div><div class="seg seg-para" id="seg-sn24.2:2.7"><div class="vi-line"><span class="seg-id">sn24.2:2.7</span> thức là thường hay vô thường?”</div><div class="pali-line">viññāṇaṁ niccaṁ vā aniccaṁ vā”ti?</div></div><div class="seg seg-para" id="seg-sn24.2:2.8"><div class="vi-line"><span class="seg-id">sn24.2:2.8</span> “Là vô thường, bạch Thế Tôn.” …</div><div class="pali-line">“Aniccaṁ, bhante” …pe…</div></div><div class="seg seg-para" id="seg-sn24.2:2.9"><div class="vi-line"><span class="seg-id">sn24.2:2.9</span> “… nếu không chấp thủ cái ấy, liệu có khởi lên kiến chấp như sau:</div><div class="pali-line">api nu taṁ anupādāya evaṁ diṭṭhi uppajjeyya:</div><div class="diff-note"><strong>Đối chiếu (sn24.2:2.9):</strong> Đối chiếu HT. Thích Minh Châu: thời có thể khởi lên (tà) kiến này: … — Mở ngoặc kép ‘“’ và dấu lược ‘…’ biểu thị chính xác câu hỏi tiếp nối sau …pe… ở 2.8, đóng ngoặc tại 2.10 để cân bằng ngoặc kép nội tại từng bài. Áp dụng tương tự tại sn24.3:3.4, 3.13, 3.19 và sn24.4:3.4, 3.12, 3.17.</div></div><div class="seg seg-para" id="seg-sn24.2:2.10"><div class="vi-line"><span class="seg-id">sn24.2:2.10</span> ‘Cái này là của tôi, cái này là tôi, cái này là tự ngã của tôi’?”</div><div class="pali-line">‘etaṁ mama, esohamasmi, eso me attā’”ti?</div></div><div class="seg seg-para" id="seg-sn24.2:2.11"><div class="vi-line"><span class="seg-id">sn24.2:2.11</span> “Thưa không, bạch Thế Tôn.”</div><div class="pali-line">“No hetaṁ, bhante”.</div></div><div class="seg seg-para" id="seg-sn24.2:2.12"><div class="vi-line"><span class="seg-id">sn24.2:2.12</span> “Ngay cả cái gì được thấy, được nghe, được cảm nhận, được thức tri, được đạt đến, được tìm cầu, được khảo sát bằng ý, cái ấy cũng là thường hay vô thường?”</div><div class="pali-line">“Yampidaṁ diṭṭhaṁ sutaṁ mutaṁ viññātaṁ pattaṁ pariyesitaṁ anuvicaritaṁ manasā tampi niccaṁ vā aniccaṁ vā”ti?</div></div><div class="seg seg-para" id="seg-sn24.2:2.13"><div class="vi-line"><span class="seg-id">sn24.2:2.13</span> “Là vô thường, bạch Thế Tôn.”</div><div class="pali-line">“Aniccaṁ, bhante”.</div></div><div class="seg seg-para" id="seg-sn24.2:2.14"><div class="vi-line"><span class="seg-id">sn24.2:2.14</span> “Cái gì vô thường là khổ hay lạc?”</div><div class="pali-line">“Yaṁ panāniccaṁ dukkhaṁ vā taṁ sukhaṁ vā”ti?</div></div><div class="seg seg-para" id="seg-sn24.2:2.15"><div class="vi-line"><span class="seg-id">sn24.2:2.15</span> “Là khổ, bạch Thế Tôn.”</div><div class="pali-line">“Dukkhaṁ, bhante”.</div></div><div class="seg seg-para" id="seg-sn24.2:2.16"><div class="vi-line"><span class="seg-id">sn24.2:2.16</span> “Cái gì vô thường, khổ, chịu sự biến hoại, nếu không chấp thủ cái ấy, liệu có khởi lên kiến chấp như sau:</div><div class="pali-line">“Yaṁ panāniccaṁ dukkhaṁ vipariṇāmadhammaṁ, api nu taṁ anupādāya evaṁ diṭṭhi uppajjeyya:</div></div><div class="seg seg-para" id="seg-sn24.2:2.17"><div class="vi-line"><span class="seg-id">sn24.2:2.17</span> ‘Cái này là của tôi, cái này là tôi, cái này là tự ngã của tôi’?”</div><div class="pali-line">‘etaṁ mama, esohamasmi, eso me attā’”ti?</div></div><div class="seg seg-para" id="seg-sn24.2:2.18"><div class="vi-line"><span class="seg-id">sn24.2:2.18</span> “Thưa không, bạch Thế Tôn.”</div><div class="pali-line">“No hetaṁ, bhante”.</div></div><div class="seg seg-para" id="seg-sn24.2:3.1"><div class="vi-line"><span class="seg-id">sn24.2:3.1</span> “Này các Tỷ-kheo, khi nào vị Thánh đệ tử đã đoạn trừ nghi hoặc đối với những cơ sở này, cũng đã đoạn trừ nghi hoặc đối với khổ … cũng đã đoạn trừ nghi hoặc đối với con đường đưa đến sự diệt khổ—</div><div class="pali-line">“Yato kho, bhikkhave, ariyasāvakassa imesu ca ṭhānesu kaṅkhā pahīnā hoti, dukkhepissa kaṅkhā pahīnā hoti …pe… dukkhanirodhagāminiyā paṭipadāyapissa kaṅkhā pahīnā hoti—</div></div><div class="seg seg-para" id="seg-sn24.2:3.2"><div class="vi-line"><span class="seg-id">sn24.2:3.2</span> này các Tỷ-kheo, vị Thánh đệ tử ấy được gọi là bậc Dự lưu, không còn bị đọa vào ác thú, chắc chắn có đích đến là giác ngộ.”</div><div class="pali-line">ayaṁ vuccati, bhikkhave, ariyasāvako sotāpanno avinipātadhammo niyato sambodhiparāyano”ti.</div></div><div class="seg seg-para" id="seg-sn24.2:3.3"><div class="vi-line"><span class="seg-id">sn24.2:3.3</span> Bài thứ hai.</div><div class="pali-line">Dutiyaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP3_THIEN_UAN.html">Mục lục</a> · <a class="nav-link" href="sn24.1_Song_Ngu_Pali_Viet.html">&larr; SN 24.1</a> · <a class="nav-link" href="sn24.3_Song_Ngu_Pali_Viet.html">SN 24.3 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>24.2. Cái Này Là Của Tôi</h2><p>- **Mã kinh:** `SN 24.2` (*Etaṁmamasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 24 — Diṭṭhisaṁyutta<br>- **Phẩm / Chương:** I: Phẩm Dự Lưu<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 24.2 — *Etaṁmamasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN24/sn24.2_Etammamasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn24.2/vi/minh_chau](https://suttacentral.net/sn24.2/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1-2.]` Nhân duyên ở *Sāvatthi* …</p><p>—Do có cái gì, này các Tỷ-kheo, do chấp thủ cái gì, do thiên chấp cái gì, (tà) kiến này được khởi lên: “Cái này là của tôi, cái này là tôi, cái này là tự ngã của tôi”?</p><p>`[Vi-n 3]` —Ðối với chúng con, bạch Thế Tôn, các pháp lấy Thế Tôn làm căn bản …</p><p>`[Vi-n 4]` —Do có sắc, này các Tỷ-kheo, do chấp thủ sắc, do thiên chấp sắc, (tà) kiến này được khởi lên: “Cái này là của tôi, cái này là tôi, cái này là tự ngã của tôi”.</p><p>`[Vi-n 5-7.]` Do có thọ … tưởng … các hành …</p><p>`[Vi-n 8]` Do có thức, này các Tỷ-kheo, do chấp thủ thức, do thiên chấp thức, (tà) kiến này được khởi lên: “Cái này là của tôi, cái này là tôi, cái này là tự ngã của tôi”.</p><p>`[Vi-n 9]` Các Ông nghĩ thế nào, này các Tỷ-kheo, sắc là thường hay vô thường?</p><p>—Là vô thường, bạch Thế Tôn.</p><p>—Cái gì vô thường là khổ hay lạc?</p><p>—Là khổ, bạch Thế Tôn.</p><p>—Cái gì vô thường, khổ, chịu sự biến hoại, nếu không chấp thủ cái ấy, thời có thể khởi lên (tà) kiến này: “Cái này là của tôi, cái này là tôi, cái này là tự ngã của tôi?”</p><p>—Thưa không, bạch Thế Tôn.</p><p>`[Vi-n 10-12.]` —.. Thọ … Tưởng … Các hành …</p><p>`[Vi-n 13]` Thức là thường hay vô thường?</p><p>—Là vô thường, bạch Thế Tôn.</p><p>—Cái gì vô thường là khổ hay lạc?</p><p>—Là khổ, bạch Thế Tôn.</p><p>—Cái gì vô thường, khổ, chịu sự biến hoại, nếu không chấp thủ cái ấy, thời có thể khởi lên (tà) kiến này: “Cái này là của tôi, cái này là tôi, cái này là tự ngã của tôi”?</p><p>—Thưa không, bạch Thế Tôn.</p><p>`[Vi-n 14]` —Cái gì được thấy, được nghe, được nghĩ đến, được biết, được tìm cầu, được ý tư duy, cái ấy là thường hay vô thường?</p><p>—Là vô thường, bạch Thế Tôn.</p><p>—Cái gì vô thường là khổ hay lạc?</p><p>—Là khổ, bạch Thế Tôn.</p><p>—Cái gì vô thường, khổ, chịu sự biến hoại, nếu không chấp thủ cái ấy, thời có thể khởi lên (tà) kiến này: “Cái này là của tôi, cái này là tôi, cái này là tự ngã của tôi”?</p><p>—Thưa không, bạch Thế Tôn.</p><p>`[Vi-n 15]` —Khi nào vị Thánh đệ tử, này các Tỷ-kheo, đối với sáu xứ này, nghi hoặc được đoạn trừ; đối với khổ, nghi hoặc được đoạn trừ; … đối với con đường đưa đến khổ đoạn diệt, nghi hoặc được đoạn trừ; như vậy, này các Tỷ-kheo, gọi là bậc Thánh đệ tử đã chứng được Dự lưu, không còn bị thối đọa, quyết chắc hướng đến giác ngộ.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

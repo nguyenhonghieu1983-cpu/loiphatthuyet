@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 6.13 — Kinh Andhakavinda (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 6.13 · Kinh Andhakavinda</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn6.12_Song_Ngu_Pali_Viet.html">&larr; SN 6.12</a> · <a class="nav-link" href="sn6.14_Song_Ngu_Pali_Viet.html">SN 6.14 &rarr;</a></div>
+    <h1 class="doc-title">SN 6.13 — Kinh Andhakavinda</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Andhakavindasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Có Kệ (Sagāthavagga) — Tương Ưng Phạm Thiên (Brahmasaṁyutta) — Phẩm 2: Phẩm Thứ Hai (Dutiyavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 31 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn6.13:0.1"><div class="vi-line"><span class="seg-id">sn6.13:0.1</span> Tương Ưng Bộ Kinh 6.13</div><div class="pali-line">Saṁyutta Nikāya 6.13</div></div><div class="seg seg-para" id="seg-sn6.13:0.2"><div class="vi-line"><span class="seg-id">sn6.13:0.2</span> 2. Phẩm Thứ Hai (Dutiyavagga)</div><div class="pali-line">2. Dutiyavagga</div></div><div class="seg seg-h1" id="seg-sn6.13:0.3"><div class="vi-line"><span class="seg-id">sn6.13:0.3</span> Kinh Andhakavinda (Andhakavindasutta)</div><div class="pali-line">Andhakavindasutta</div></div><div class="seg seg-para" id="seg-sn6.13:1.1"><div class="vi-line"><span class="seg-id">sn6.13:1.1</span> Một thời, Thế Tôn trú giữa dân chúng Ma-kiệt-đà, tại Andhakavinda.</div><div class="pali-line">Ekaṁ samayaṁ bhagavā māgadhesu viharati andhakavinde.</div><div class="diff-note"><strong>Đối chiếu (sn6.13:1.1):</strong> Ghi chú đối chiếu: Áp dụng bản đồ danh từ riêng v1.1.0-LOCKED: ‘Magadha’ -&gt; ‘Ma-kiệt-đà’, giữ nguyên ‘Andhakavinda’.</div></div><div class="seg seg-para" id="seg-sn6.13:1.2"><div class="vi-line"><span class="seg-id">sn6.13:1.2</span> Lúc bấy giờ, Thế Tôn đang ngồi ngoài trời trong đêm tối mịt mù, và trời mưa lất phất từng giọt.</div><div class="pali-line">Tena kho pana samayena bhagavā rattandhakāratimisāyaṁ abbhokāse nisinno hoti, devo ca ekamekaṁ phusāyati.</div></div><div class="seg seg-para" id="seg-sn6.13:1.3"><div class="vi-line"><span class="seg-id">sn6.13:1.3</span> Rồi Phạm thiên Sahampati, khi đêm đã về khuya, với dung sắc thù thắng chói sáng toàn bộ Andhakavinda, đi đến chỗ Thế Tôn; sau khi đến, đảnh lễ Thế Tôn rồi đứng sang một bên.</div><div class="pali-line">Atha kho brahmā sahampati abhikkantāya rattiyā abhikkantavaṇṇo kevalakappaṁ andhakavindaṁ obhāsetvā yena bhagavā tenupasaṅkami; upasaṅkamitvā bhagavantaṁ abhivādetvā ekamantaṁ aṭṭhāsi.</div></div><div class="seg seg-para" id="seg-sn6.13:1.4"><div class="vi-line"><span class="seg-id">sn6.13:1.4</span> Đứng một bên, Phạm thiên Sahampati nói những bài kệ này trước mặt Thế Tôn:</div><div class="pali-line">Ekamantaṁ ṭhito kho brahmā sahampati bhagavato santike imā gāthāyo abhāsi:</div><div class="diff-note"><strong>Đối chiếu (sn6.13:1.4):</strong> Ghi chú đối chiếu: Khôi phục số nhiều ‘imā gāthāyo’ -&gt; ‘những bài kệ này’ (HTMC dịch số ít ‘bài kệ này’).</div></div><div class="seg seg-verse" id="seg-sn6.13:2.1"><div class="vi-line"><span class="seg-id">sn6.13:2.1</span> “Hãy sống nơi những trú xứ thật xa vắng,</div><div class="pali-line">“Sevetha pantāni senāsanāni,</div></div><div class="seg seg-verse" id="seg-sn6.13:2.2"><div class="vi-line"><span class="seg-id">sn6.13:2.2</span> hãy thực hành để giải thoát khỏi các kiết sử;</div><div class="pali-line">Careyya saṁyojanavippamokkhā;</div></div><div class="seg seg-verse" id="seg-sn6.13:2.3"><div class="vi-line"><span class="seg-id">sn6.13:2.3</span> Nếu ở đó không tìm thấy niềm hân lạc,</div><div class="pali-line">Sace ratiṁ nādhigaccheyya tattha,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn6.13:2.4"><div class="vi-line"><span class="seg-id">sn6.13:2.4</span> hãy sống trong Tăng đoàn, tự hộ trì và chánh niệm.</div><div class="pali-line">Saṅghe vase rakkhitatto satīmā.</div></div><div class="seg seg-verse" id="seg-sn6.13:3.1"><div class="vi-line"><span class="seg-id">sn6.13:3.1</span> Khi đi khất thực từ nhà này sang nhà khác,</div><div class="pali-line">Kulākulaṁ piṇḍikāya caranto,</div></div><div class="seg seg-verse" id="seg-sn6.13:3.2"><div class="vi-line"><span class="seg-id">sn6.13:3.2</span> các căn được phòng hộ, thận trọng và chánh niệm;</div><div class="pali-line">Indriyagutto nipako satimā;</div></div><div class="seg seg-verse" id="seg-sn6.13:3.3"><div class="vi-line"><span class="seg-id">sn6.13:3.3</span> Hãy sống nơi những trú xứ thật xa vắng,</div><div class="pali-line">Sevetha pantāni senāsanāni,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn6.13:3.4"><div class="vi-line"><span class="seg-id">sn6.13:3.4</span> thoát khỏi sợ hãi, giải thoát nơi chốn không sợ hãi.</div><div class="pali-line">Bhayā pamutto abhaye vimutto.</div></div><div class="seg seg-verse" id="seg-sn6.13:4.1"><div class="vi-line"><span class="seg-id">sn6.13:4.1</span> Nơi những loài bò sát đáng kinh hãi,</div><div class="pali-line">Yattha bheravā sarīsapā,</div><div class="diff-note"><strong>Đối chiếu (sn6.13:4.1):</strong> Ghi chú đối chiếu: Dịch sát ‘sarīsapā’ là ‘loài bò sát’ thay vì thu hẹp thành ‘rắn độc’ như HTMC; đồng thời tách đúng 1–1 bốn pāda của khổ 4 (HTMC kéo thành 6 dòng).</div></div><div class="seg seg-verse" id="seg-sn6.13:4.2"><div class="vi-line"><span class="seg-id">sn6.13:4.2</span> tia chớp lóe sáng và sấm trời vang rền,</div><div class="pali-line">Vijju sañcarati thanayati devo;</div></div><div class="seg seg-verse" id="seg-sn6.13:4.3"><div class="vi-line"><span class="seg-id">sn6.13:4.3</span> Giữa màn đêm đen tối mịt mù;</div><div class="pali-line">Andhakāratimisāya rattiyā,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn6.13:4.4"><div class="vi-line"><span class="seg-id">sn6.13:4.4</span> nơi ấy vị Tỷ-kheo đã an tọa, chẳng hề dựng tóc gáy.</div><div class="pali-line">Nisīdi tattha bhikkhu vigatalomahaṁso.</div><div class="diff-note"><strong>Đối chiếu (sn6.13:4.4):</strong> Ghi chú đối chiếu: F06 (ACCEPTED): bảo toàn thì quá khứ bất định (aorist) của &#x27;nisīdi&#x27;.</div></div><div class="seg seg-verse" id="seg-sn6.13:5.1"><div class="vi-line"><span class="seg-id">sn6.13:5.1</span> Điều này thật sự chính mắt tôi từng thấy,</div><div class="pali-line">Idañhi jātu me diṭṭhaṁ,</div><div class="diff-note"><strong>Đối chiếu (sn6.13:5.1):</strong> Ghi chú đối chiếu: Thống nhất đại từ ngôi thứ nhất ‘tôi’ xuyên suốt lời Phạm thiên Sahampati (5.1, 7.2, 7.3) để khớp tuyệt đối với TM khóa cứng tại sn6.13:7.3.</div></div><div class="seg seg-verse" id="seg-sn6.13:5.2"><div class="vi-line"><span class="seg-id">sn6.13:5.2</span> đây chẳng phải chuyện truyền tai nghe đồn;</div><div class="pali-line">nayidaṁ itihītihaṁ;</div></div><div class="seg seg-verse" id="seg-sn6.13:5.3"><div class="vi-line"><span class="seg-id">sn6.13:5.3</span> Trong một nền Phạm hạnh,</div><div class="pali-line">Ekasmiṁ brahmacariyasmiṁ,</div><div class="phil-note"><strong>Ngữ văn học (sn6.13:5.3):</strong> Với số lượng đệ tử chứng quả đồ sộ nêu ngay sau đó (1.000 vị A-la-hán, hơn 500 vị hữu học, 1.000 vị Dự lưu), &#x27;ekasmiṁ brahmacariyasmiṁ&#x27; không thể chỉ một đời sống tu tập đơn lẻ của một cá nhân mà chỉ trọn vẹn một nền/truyền thống Phạm hạnh dưới một thời Phật (Sujato: &#x27;single spiritual dispensation&#x27;). Bản final chỉnh thành &#x27;Trong một nền Phạm hạnh,&#x27; (F01, F05), loại bỏ các chữ thêm &#x27;ngay&#x27;, &#x27;duy nhất&#x27;, &#x27;chỉ&#x27; và chữ &#x27;đời&#x27; dễ gây hiểu nhầm.</div><div class="diff-note"><strong>Đối chiếu (sn6.13:5.3):</strong> Ghi chú đối chiếu: F01 MEDIUM (MODIFIED) + F05: sửa hiểu nhầm kiếp cá nhân, bỏ &#x27;ngay/duy nhất/chỉ/đời&#x27;, viết hoa đầu pāda 3.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn6.13:5.4"><div class="vi-line"><span class="seg-id">sn6.13:5.4</span> có một ngàn bậc đã vượt bỏ Thần chết.</div><div class="pali-line">sahassaṁ maccuhāyinaṁ.</div></div><div class="seg seg-verse" id="seg-sn6.13:6.1"><div class="vi-line"><span class="seg-id">sn6.13:6.1</span> Lại hơn năm trăm vị hữu học,</div><div class="pali-line">Bhiyyo pañcasatā sekkhā,</div></div><div class="seg seg-verse" id="seg-sn6.13:6.2"><div class="vi-line"><span class="seg-id">sn6.13:6.2</span> và mười lần, mười nhóm mười,</div><div class="pali-line">dasā ca dasadhā dasa;</div><div class="diff-note"><strong>Đối chiếu (sn6.13:6.2):</strong> Ghi chú đối chiếu: F07 (MODIFIED): ngắt nhịp tách rõ ba thừa số mười (10×10×10 = 1.000), không chèn chú thích vào chính văn.</div></div><div class="seg seg-verse" id="seg-sn6.13:6.3"><div class="vi-line"><span class="seg-id">sn6.13:6.3</span> Tất cả đều đã chứng Dự lưu,</div><div class="pali-line">Sabbe sotasamāpannā,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn6.13:6.4"><div class="vi-line"><span class="seg-id">sn6.13:6.4</span> không còn sinh vào loài súc sinh.</div><div class="pali-line">atiracchānagāmino.</div></div><div class="seg seg-verse" id="seg-sn6.13:7.1"><div class="vi-line"><span class="seg-id">sn6.13:7.1</span> Riêng phần chúng sinh còn lại này,</div><div class="pali-line">Athāyaṁ itarā pajā,</div><div class="diff-note"><strong>Đối chiếu (sn6.13:7.1):</strong> Ghi chú đối chiếu: F08 (ACCEPTED): khử lặp từ &#x27;còn... còn lại&#x27;.</div></div><div class="seg seg-verse" id="seg-sn6.13:7.2"><div class="vi-line"><span class="seg-id">sn6.13:7.2</span> tâm tôi nghĩ đều có phần phước đức;</div><div class="pali-line">puññabhāgāti me mano;</div></div><div class="seg seg-verse" id="seg-sn6.13:7.3"><div class="vi-line"><span class="seg-id">sn6.13:7.3</span> Tôi chẳng thể nào đếm xuể,</div><div class="pali-line">Saṅkhātuṁ nopi sakkomi,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn6.13:7.4"><div class="vi-line"><span class="seg-id">sn6.13:7.4</span> vì e sợ phạm vào lời nói dối.”</div><div class="pali-line">musāvādassa ottapan”ti.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn6.12_Song_Ngu_Pali_Viet.html">&larr; SN 6.12</a> · <a class="nav-link" href="sn6.14_Song_Ngu_Pali_Viet.html">SN 6.14 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>6.13. Andhakavinda</h2><p>- **Mã kinh:** `SN 6.13` (*Andhakavindasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 6 — Brahmasaṁyutta<br>- **Phẩm / Chương:** II: Phẩm Thứ Hai<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 6.13 — *Andhakavindasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN06/sn6.13_Andhakavindasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn6.13/vi/minh_chau](https://suttacentral.net/sn6.13/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Một thời Thế Tôn trú ở giữa dân chúng *Magadha*, tại Andhakavinda.</p><p>`[Vi-n 2]` Lúc bấy giờ Thế Tôn ngồi ở ngoài trời, trong bóng đêm, trong khi trời mưa từng hột một.</p><p>`[Vi-n 3]` Rồi Phạm thiên Sahampati, trong khi đêm đã gần mãn, với dung sắc thù thắng, chói sáng toàn vùng Andhakavinda, đi đến Thế Tôn; sau khi đến, đảnh lễ Thế Tôn rồi đứng một bên.</p><p>`[Vi-n 4]` Ðứng một bên, Phạm thiên Sahampati nói lên bài kệ này trước mặt Thế Tôn:</p><p>&gt; Hãy ở chỗ núi non,<br>&gt; Xa vắng các xóm làng,<br>&gt; Hãy sống đời giải thoát,<br>&gt; Từ bỏ các kiết sử!<br>&gt; Nếu tại đấy không đạt<br>&gt; Ðiều Ông ưa, Ông thích,<br>&gt; Hãy sống giữa chúng Tăng,<br>&gt; Hộ trì, giữ chánh niệm,<br>&gt; Và bộ hành khất thực,<br>&gt; Nhà này đến nhà khác,<br>&gt; Các căn được hộ trì,<br>&gt; Thận trọng, giữ chánh niệm.<br>&gt; Hãy ở chỗ núi non,<br>&gt; Xa vắng các xóm làng,<br>&gt; Thoát ly mọi sợ hãi,<br>&gt; Vô úy, sống giải thoát.<br>&gt; Những chỗ có rắn độc,<br>&gt; Có đêm chớp, sấm vang,<br>&gt; Trong đêm đen tối mịt,<br>&gt; Vị Tỷ-kheo lặng ngồi,<br>&gt; Không run, không hoảng sợ,<br>&gt; Lông tóc không dựng ngược,<br>&gt; Chính mắt con thấy vậy,<br>&gt; Không phải chỉ nghe đồn.<br>&gt; Chính trong một Phạm hạnh,<br>&gt; Ngàn người thoát tử thần.<br>&gt; Hơn năm trăm hữu học,<br>&gt; Mười, mười lần một trăm,<br>&gt; Tất cả chúng Dự lưu,<br>&gt; Khỏi sanh loại bàng sanh.<br>&gt; Còn các vị còn lại,<br>&gt; Theo con đều hưởng phước,<br>&gt; Con đếm không kể xiết,<br>&gt; Sợ rơi vào vọng ngữ.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

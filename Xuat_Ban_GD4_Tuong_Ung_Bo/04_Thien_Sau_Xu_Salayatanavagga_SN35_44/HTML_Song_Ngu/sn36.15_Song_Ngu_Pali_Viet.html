@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 36.15 — Kinh Ānanda Thứ Nhất (Paṭhamaānandasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 36.15 · Kinh Ānanda Thứ Nhất (Paṭhamaānandasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn36.14_Song_Ngu_Pali_Viet.html">&larr; SN 36.14</a> · <a class="nav-link" href="sn36.16_Song_Ngu_Pali_Viet.html">SN 36.16 &rarr;</a></div>
+    <h1 class="doc-title">SN 36.15 — Kinh Ānanda Thứ Nhất (Paṭhamaānandasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Paṭhamaānandasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Sáu Xứ (Saḷāyatanavagga) — Tương Ưng Thọ (Vedanāsaṁyutta) — Phẩm 2: Phẩm Độc Cư (Rahogatavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 33 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn36.15:0.1"><div class="vi-line"><span class="seg-id">sn36.15:0.1</span> Tương Ưng Bộ 36.15</div><div class="pali-line">Saṁyutta Nikāya 36.15</div></div><div class="seg seg-para" id="seg-sn36.15:0.2"><div class="vi-line"><span class="seg-id">sn36.15:0.2</span> 2. Phẩm Độc Cư</div><div class="pali-line">2. Rahogatavagga</div></div><div class="seg seg-h1" id="seg-sn36.15:0.3"><div class="vi-line"><span class="seg-id">sn36.15:0.3</span> Kinh Ānanda Thứ Nhất (Paṭhamaānandasutta)</div><div class="pali-line">Paṭhamaānandasutta</div><div class="diff-note"><strong>Đối chiếu (sn36.15:0.3):</strong> Ghi chú đối chiếu: Khớp vi_title_canon trong config.PHASE4_SUTTAS và bảo toàn tên riêng Ānanda đủ dấu phụ theo v1.1.0-LOCKED; hiệu đính tiêu đề bị lệch sang &#x27;Thuộc Sở Hữu (Santakam)&#x27; của bản MC.</div></div><div class="seg seg-para" id="seg-sn36.15:1.1"><div class="vi-line"><span class="seg-id">sn36.15:1.1</span> Rồi Tôn giả Ānanda đi đến chỗ Thế Tôn; sau khi đến, ngồi xuống một bên. Ngồi xuống một bên, Tôn giả Ānanda bạch Thế Tôn:</div><div class="pali-line">Atha kho āyasmā ānando yena bhagavā tenupasaṅkami; upasaṅkamitvā ekamantaṁ nisīdi, ekamantaṁ nisinno kho āyasmā ānando bhagavantaṁ etadavoca:</div><div class="diff-note"><strong>Đối chiếu (sn36.15:1.1):</strong> Ghi chú đối chiếu: Raw MS không có cụm &#x27;bhagavantaṁ abhivādetvā&#x27; tại sn36.15:1.1 (khác với sn36.16:1.1), nên dịch sát nguyên văn không tự chèn thêm &#x27;đảnh lễ Thế Tôn&#x27;.</div></div><div class="seg seg-para" id="seg-sn36.15:1.2"><div class="vi-line"><span class="seg-id">sn36.15:1.2</span> “Bạch Thế Tôn, thế nào là thọ, thế nào là sự tập khởi của thọ, thế nào là sự đoạn diệt của thọ, thế nào là con đường đưa đến sự đoạn diệt của thọ?</div><div class="pali-line">“katamā nu kho, bhante, vedanā, katamo vedanāsamudayo, katamo vedanānirodho, katamā vedanānirodhagāminī paṭipadā?</div></div><div class="seg seg-para" id="seg-sn36.15:1.3"><div class="vi-line"><span class="seg-id">sn36.15:1.3</span> Thế nào là vị ngọt của thọ, thế nào là sự nguy hại của thọ, thế nào là sự xuất ly của thọ?”</div><div class="pali-line">Ko vedanāya assādo, ko ādīnavo, kiṁ nissaraṇan”ti?</div></div><div class="seg seg-para" id="seg-sn36.15:1.4"><div class="vi-line"><span class="seg-id">sn36.15:1.4</span> “Này Ānanda, có ba thọ này:</div><div class="pali-line">“Tisso imā, ānanda, vedanā—</div></div><div class="seg seg-para" id="seg-sn36.15:1.5"><div class="vi-line"><span class="seg-id">sn36.15:1.5</span> lạc thọ, khổ thọ, bất khổ bất lạc thọ.</div><div class="pali-line">sukhā vedanā, dukkhā vedanā, adukkhamasukhā vedanā—</div></div><div class="seg seg-para" id="seg-sn36.15:1.6"><div class="vi-line"><span class="seg-id">sn36.15:1.6</span> Này Ānanda, đây gọi là thọ.</div><div class="pali-line">imā vuccanti, ānanda, vedanā.</div></div><div class="seg seg-para" id="seg-sn36.15:1.7"><div class="vi-line"><span class="seg-id">sn36.15:1.7</span> Do sự tập khởi của xúc nên có sự tập khởi của thọ;</div><div class="pali-line">Phassasamudayā vedanāsamudayo;</div></div><div class="seg seg-para" id="seg-sn36.15:1.8"><div class="vi-line"><span class="seg-id">sn36.15:1.8</span> do sự đoạn diệt của xúc nên có sự đoạn diệt của thọ.</div><div class="pali-line">phassanirodhā vedanānirodho.</div></div><div class="seg seg-para" id="seg-sn36.15:1.9"><div class="vi-line"><span class="seg-id">sn36.15:1.9</span> Con đường đưa đến sự đoạn diệt của thọ chính là Thánh đạo Tám ngành này, tức là:</div><div class="pali-line">Ayameva ariyo aṭṭhaṅgiko maggo vedanānirodhagāminī paṭipadā, seyyathidaṁ—</div></div><div class="seg seg-para" id="seg-sn36.15:1.10"><div class="vi-line"><span class="seg-id">sn36.15:1.10</span> chánh kiến… chánh định.</div><div class="pali-line">sammādiṭṭhi …pe… sammāsamādhi.</div></div><div class="seg seg-para" id="seg-sn36.15:1.11"><div class="vi-line"><span class="seg-id">sn36.15:1.11</span> Lạc và hỷ sinh khởi do duyên thọ, đây là vị ngọt của thọ.</div><div class="pali-line">Yaṁ vedanaṁ paṭicca uppajjati sukhaṁ somanassaṁ, ayaṁ vedanāya assādo.</div></div><div class="seg seg-para" id="seg-sn36.15:1.12"><div class="vi-line"><span class="seg-id">sn36.15:1.12</span> Thọ vô thường, khổ, chịu sự biến hoại, đây là sự nguy hại của thọ.</div><div class="pali-line">Yaṁ vedanā aniccā dukkhā vipariṇāmadhammā, ayaṁ vedanāya ādīnavo.</div></div><div class="seg seg-para" id="seg-sn36.15:1.13"><div class="vi-line"><span class="seg-id">sn36.15:1.13</span> Sự nhiếp phục dục và tham, sự từ bỏ dục và tham đối với thọ, đây là sự xuất ly của thọ.</div><div class="pali-line">Yo vedanāya chandarāgavinayo chandarāgappahānaṁ, idaṁ vedanāya nissaraṇaṁ.</div></div><div class="seg seg-para" id="seg-sn36.15:1.14"><div class="vi-line"><span class="seg-id">sn36.15:1.14</span> Nhưng này Ānanda, Ta đã tuyên thuyết sự đoạn diệt tuần tự của các hành.</div><div class="pali-line">Atha kho panānanda, mayā anupubbasaṅkhārānaṁ nirodho akkhāto.</div></div><div class="seg seg-para" id="seg-sn36.15:1.15"><div class="vi-line"><span class="seg-id">sn36.15:1.15</span> Với vị đã nhập Thiền thứ nhất, lời nói chấm dứt…</div><div class="pali-line">Paṭhamaṁ jhānaṁ samāpannassa vācā niruddhā hoti …pe…</div></div><div class="seg seg-para" id="seg-sn36.15:1.16"><div class="vi-line"><span class="seg-id">sn36.15:1.16</span> với vị đã nhập Diệt thọ tưởng, tưởng và thọ chấm dứt.</div><div class="pali-line">saññāvedayitanirodhaṁ samāpannassa saññā ca vedanā ca niruddhā honti.</div></div><div class="seg seg-para" id="seg-sn36.15:1.17"><div class="vi-line"><span class="seg-id">sn36.15:1.17</span> Với vị Tỷ-kheo đã đoạn tận các lậu hoặc, tham chấm dứt, sân chấm dứt, si chấm dứt.</div><div class="pali-line">Khīṇāsavassa bhikkhuno rāgo niruddho hoti, doso niruddho hoti, moho niruddho hoti.</div></div><div class="seg seg-para" id="seg-sn36.15:1.18"><div class="vi-line"><span class="seg-id">sn36.15:1.18</span> Và này Ānanda, Ta đã tuyên thuyết sự tịnh chỉ tuần tự của các hành.</div><div class="pali-line">Atha kho panānanda, mayā anupubbasaṅkhārānaṁ vūpasamo akkhāto.</div></div><div class="seg seg-para" id="seg-sn36.15:1.19"><div class="vi-line"><span class="seg-id">sn36.15:1.19</span> Với vị đã nhập Thiền thứ nhất, lời nói đã tịnh chỉ…</div><div class="pali-line">Paṭhamaṁ jhānaṁ samāpannassa vācā vūpasantā hoti …pe…</div></div><div class="seg seg-para" id="seg-sn36.15:1.20"><div class="vi-line"><span class="seg-id">sn36.15:1.20</span> với vị đã nhập Diệt thọ tưởng, tưởng và thọ đã tịnh chỉ.</div><div class="pali-line">saññāvedayitanirodhaṁ samāpannassa saññā ca vedanā ca vūpasantā honti.</div></div><div class="seg seg-para" id="seg-sn36.15:1.21"><div class="vi-line"><span class="seg-id">sn36.15:1.21</span> Với vị Tỷ-kheo đã đoạn tận các lậu hoặc, tham đã tịnh chỉ, sân đã tịnh chỉ, si đã tịnh chỉ.</div><div class="pali-line">Khīṇāsavassa bhikkhuno rāgo vūpasanto hoti, doso vūpasanto hoti, moho vūpasanto hoti.</div></div><div class="seg seg-para" id="seg-sn36.15:1.22"><div class="vi-line"><span class="seg-id">sn36.15:1.22</span> Và này Ānanda, Ta đã tuyên thuyết sự lắng dịu tuần tự của các hành.</div><div class="pali-line">Atha kho panānanda, mayā anupubbasaṅkhārānaṁ paṭippassaddhi akkhātā.</div><div class="diff-note"><strong>Đối chiếu (sn36.15:1.22):</strong> Ghi chú đối chiếu: Khác với sn36.11:2.31–2.37 và sn36.17:2.7–2.13 (chỉ có 6 cấp), raw MS sn36.15:1.22–1.29 ghi tường minh cả 4 tầng thiền vô sắc; bảo toàn trung thực 1–1 từng đoạn.</div></div><div class="seg seg-para" id="seg-sn36.15:1.23"><div class="vi-line"><span class="seg-id">sn36.15:1.23</span> Với vị đã nhập Thiền thứ nhất, lời nói đã lắng dịu…</div><div class="pali-line">Paṭhamaṁ jhānaṁ samāpannassa vācā paṭippassaddhā hoti …pe…</div></div><div class="seg seg-para" id="seg-sn36.15:1.24"><div class="vi-line"><span class="seg-id">sn36.15:1.24</span> với vị đã nhập Không vô biên xứ, sắc tưởng đã lắng dịu.</div><div class="pali-line">ākāsānañcāyatanaṁ samāpannassa rūpasaññā paṭippassaddhā hoti.</div></div><div class="seg seg-para" id="seg-sn36.15:1.25"><div class="vi-line"><span class="seg-id">sn36.15:1.25</span> Với vị đã nhập Thức vô biên xứ, Không vô biên xứ tưởng đã lắng dịu.</div><div class="pali-line">Viññāṇañcāyatanaṁ samāpannassa ākāsānañcāyatanasaññā paṭippassaddhā hoti.</div></div><div class="seg seg-para" id="seg-sn36.15:1.26"><div class="vi-line"><span class="seg-id">sn36.15:1.26</span> Với vị đã nhập Vô sở hữu xứ, Thức vô biên xứ tưởng đã lắng dịu.</div><div class="pali-line">Ākiñcaññāyatanaṁ samāpannassa viññāṇañcāyatanasaññā paṭippassaddhā hoti.</div></div><div class="seg seg-para" id="seg-sn36.15:1.27"><div class="vi-line"><span class="seg-id">sn36.15:1.27</span> Với vị đã nhập Phi tưởng phi phi tưởng xứ, Vô sở hữu xứ tưởng đã lắng dịu.</div><div class="pali-line">Nevasaññānāsaññāyatanaṁ samāpannassa ākiñcaññāyatanasaññā paṭippassaddhā hoti.</div></div><div class="seg seg-para" id="seg-sn36.15:1.28"><div class="vi-line"><span class="seg-id">sn36.15:1.28</span> Với vị đã nhập Diệt thọ tưởng, tưởng và thọ đã lắng dịu.</div><div class="pali-line">Saññāvedayitanirodhaṁ samāpannassa saññā ca vedanā ca paṭippassaddhā honti.</div></div><div class="seg seg-para" id="seg-sn36.15:1.29"><div class="vi-line"><span class="seg-id">sn36.15:1.29</span> Với vị Tỷ-kheo đã đoạn tận các lậu hoặc, tham đã lắng dịu, sân đã lắng dịu, si đã lắng dịu.”</div><div class="pali-line">Khīṇāsavassa bhikkhuno rāgo paṭippassaddho hoti, doso paṭippassaddho hoti, moho paṭippassaddho hotī”ti.</div></div><div class="seg seg-para" id="seg-sn36.15:1.30"><div class="vi-line"><span class="seg-id">sn36.15:1.30</span> Thứ năm.</div><div class="pali-line">Pañcamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn36.14_Song_Ngu_Pali_Viet.html">&larr; SN 36.14</a> · <a class="nav-link" href="sn36.16_Song_Ngu_Pali_Viet.html">SN 36.16 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>36.15. Thuộc Sở Hữu (1)</h2><p>- **Mã kinh:** `SN 36.15` (*Paṭhamaānandasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 36 — Vedanāsaṁyutta<br>- **Phẩm / Chương:** Phần Hai—Phẩm<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 36.15 — *Paṭhamaānandasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN36/sn36.15_Pathamaanandasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn36.15/vi/minh_chau](https://suttacentral.net/sn36.15/vi/minh_chau)</p><p>---</p><p>S.iv,219`[Vi-n 1]` …</p><p>`[Vi-n 2]` Rồi Tôn giả *Ānanda* đi đến Thế Tôn; sau khi đến …</p><p>`[Vi-n 3]` Ngồi xuống một bên, Tôn giả *Ānanda* bạch Thế Tôn:</p><p>—Bạch Thế Tôn, thế nào là các thọ? Thế nào là thọ tập khởi? Thế nào là thọ đoạn diệt? Thế nào là con đường đưa đến thọ đoạn diệt? Thế nào là vị ngọt của thọ? Thế nào là sự nguy hiểm của thọ? Thế nào là sự xuất ly của thọ?</p><p>`[Vi-n 4]` —Có ba thọ này, này *Ānanda*, lạc thọ, khổ thọ, bất khổ bất lạc thọ. Này *Ānanda*, đây gọi là các thọ. Do xúc tập khởi nên thọ tập khởi. Do xúc đoạn diệt nên thọ đoạn diệt. Con đường Thánh đạo Tám ngành là con đường đưa đến thọ đoạn diệt, tức là chánh tri kiến … chánh định. Do duyên thọ khởi lên lạc hỷ nào, đấy là vị ngọt của thọ. Sự vô thường, khổ, biến hoại của thọ là sự nguy hiểm của thọ. Sự nhiếp phục dục và tham (chandaràga) đối với thọ, sự đoạn tận dục và tham là sự xuất ly của thọ.</p><p>`[Vi-n 5]` Này *Ānanda*, Ta tuyên bố rằng đoạn diệt (nirodho) các hành là tuần tự. Khi chứng Thiền thứ nhất, lời nói được đoạn diệt. Khi chứng Thiền thứ hai, tầm tứ được đoạn diệt … Khi chứng Diệt thọ tưởng định, tưởng và thọ được đoạn diệt. Ðối với Tỷ-kheo đã đoạn tận các lậu hoặc, tham được đoạn diệt, sân được đoạn diệt, si được đoạn diệt.</p><p>`[Vi-n 6]` Này *Ānanda*, Ta tuyên bố rằng tịnh chỉ (vùpasamo) các hành là tuần tự. Khi chứng Thiền thứ nhất, lời nói được tịnh chỉ. Khi chứng Thiền thứ hai, tầm tứ được tịnh chỉ … Khi chứng Diệt thọ tưởng định, tưởng và thọ được tịnh chỉ. Ðối với Tỷ-kheo đã đoạn tận các lậu hoặc, tham được tịnh chỉ, sân được tịnh chỉ, si được tịnh chỉ.</p><p>`[Vi-n 7]` Này *Ānanda*, Ta tuyên bố rằng khinh an (passadhi) các hành là tuần tự. Khi chứng Thiền thứ nhất, lời nói được khinh an. Khi chứng Thiền thứ hai, tầm tứ được khinh an … Khi chứng Diệt thọ tưởng định, tưởng và thọ được khinh an. Ðối với Tỷ-kheo đã đoạn tận các lậu hoặc, tham được khinh an, sân được khinh an, si được khinh an.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

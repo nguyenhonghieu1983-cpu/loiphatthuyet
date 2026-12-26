@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 35.16 — Kinh Tìm Kiếm Vị Ngọt Thứ Hai (Dutiyaassādapariyesanasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 35.16 · Kinh Tìm Kiếm Vị Ngọt Thứ Hai (Dutiyaassādapariyesanasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn35.15_Song_Ngu_Pali_Viet.html">&larr; SN 35.15</a> · <a class="nav-link" href="sn35.17_Song_Ngu_Pali_Viet.html">SN 35.17 &rarr;</a></div>
+    <h1 class="doc-title">SN 35.16 — Kinh Tìm Kiếm Vị Ngọt Thứ Hai (Dutiyaassādapariyesanasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Dutiyaassādapariyesanasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Sáu Xứ (Saḷāyatanavagga) — Tương Ưng Sáu Xứ (Saḷāyatanasaṁyutta) — Phẩm 2: Phẩm Song Đôi (Yamakavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 29 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn35.16:0.1"><div class="vi-line"><span class="seg-id">sn35.16:0.1</span> Tương Ưng Bộ 35.16</div><div class="pali-line">Saṁyutta Nikāya 35.16</div></div><div class="seg seg-para" id="seg-sn35.16:0.2"><div class="vi-line"><span class="seg-id">sn35.16:0.2</span> 2. Phẩm Song Đôi</div><div class="pali-line">2. Yamakavagga</div></div><div class="seg seg-h1" id="seg-sn35.16:0.3"><div class="vi-line"><span class="seg-id">sn35.16:0.3</span> Kinh Tìm Kiếm Vị Ngọt Thứ Hai (Dutiyaassādapariyesanasutta)</div><div class="pali-line">Dutiyaassādapariyesanasutta</div></div><div class="seg seg-para" id="seg-sn35.16:1.1"><div class="vi-line"><span class="seg-id">sn35.16:1.1</span> “Này các Tỷ-kheo, Ta đã đi tìm cầu vị ngọt của các sắc.</div><div class="pali-line">“Rūpānāhaṁ, bhikkhave, assādapariyesanaṁ acariṁ.</div></div><div class="seg seg-para" id="seg-sn35.16:1.2"><div class="vi-line"><span class="seg-id">sn35.16:1.2</span> Có vị ngọt nào của các sắc, Ta đều đã tìm thấy.</div><div class="pali-line">Yo rūpānaṁ assādo tadajjhagamaṁ.</div></div><div class="seg seg-para" id="seg-sn35.16:1.3"><div class="vi-line"><span class="seg-id">sn35.16:1.3</span> Vị ngọt của các sắc có đến mức nào, Ta đã khéo thấy rõ với trí tuệ.</div><div class="pali-line">Yāvatā rūpānaṁ assādo paññāya me so sudiṭṭho.</div></div><div class="seg seg-para" id="seg-sn35.16:1.4"><div class="vi-line"><span class="seg-id">sn35.16:1.4</span> Này các Tỷ-kheo, Ta đã đi tìm cầu sự nguy hại của các sắc.</div><div class="pali-line">Rūpānāhaṁ, bhikkhave, ādīnavapariyesanaṁ acariṁ.</div></div><div class="seg seg-para" id="seg-sn35.16:1.5"><div class="vi-line"><span class="seg-id">sn35.16:1.5</span> Có sự nguy hại nào của các sắc, Ta đều đã tìm thấy.</div><div class="pali-line">Yo rūpānaṁ ādīnavo tadajjhagamaṁ.</div></div><div class="seg seg-para" id="seg-sn35.16:1.6"><div class="vi-line"><span class="seg-id">sn35.16:1.6</span> Sự nguy hại của các sắc có đến mức nào, Ta đã khéo thấy rõ với trí tuệ.</div><div class="pali-line">Yāvatā rūpānaṁ ādīnavo paññāya me so sudiṭṭho.</div><div class="diff-note"><strong>Đối chiếu (sn35.16:1.6):</strong> Đối chiếu HT. Thích Minh Châu: (bị bỏ sót hoàn toàn) — Lỗi bỏ sót nghiêm trọng ở bản số hóa HT. Thích Minh Châu: nhảy thẳng từ &#x27;Có nguy hiểm nào của các sắc, Ta đều thực nghiệm&#x27; sang &#x27;Xuất ly của các sắc như thế nào...&#x27;; phục hồi trọn vẹn 1.6, 1.7 và 1.8.</div></div><div class="seg seg-para" id="seg-sn35.16:1.7"><div class="vi-line"><span class="seg-id">sn35.16:1.7</span> Này các Tỷ-kheo, Ta đã đi tìm cầu sự xuất ly của các sắc.</div><div class="pali-line">Rūpānāhaṁ, bhikkhave, nissaraṇapariyesanaṁ acariṁ.</div><div class="diff-note"><strong>Đối chiếu (sn35.16:1.7):</strong> Đối chiếu HT. Thích Minh Châu: (bị bỏ sót hoàn toàn) — Phục hồi câu bị bỏ sót trong bản HT. Thích Minh Châu [Vi-n 2].</div></div><div class="seg seg-para" id="seg-sn35.16:1.8"><div class="vi-line"><span class="seg-id">sn35.16:1.8</span> Có sự xuất ly nào của các sắc, Ta đều đã tìm thấy.</div><div class="pali-line">Yaṁ rūpānaṁ nissaraṇaṁ tadajjhagamaṁ.</div><div class="diff-note"><strong>Đối chiếu (sn35.16:1.8):</strong> Đối chiếu HT. Thích Minh Châu: (bị bỏ sót hoàn toàn) — Phục hồi câu bị bỏ sót trong bản HT. Thích Minh Châu [Vi-n 2].</div></div><div class="seg seg-para" id="seg-sn35.16:1.9"><div class="vi-line"><span class="seg-id">sn35.16:1.9</span> Sự xuất ly của các sắc có đến mức nào, Ta đã khéo thấy rõ với trí tuệ.</div><div class="pali-line">Yāvatā rūpānaṁ nissaraṇaṁ, paññāya me taṁ sudiṭṭhaṁ.</div></div><div class="seg seg-para" id="seg-sn35.16:1.10"><div class="vi-line"><span class="seg-id">sn35.16:1.10</span> Này các Tỷ-kheo, đối với các tiếng, Ta …</div><div class="pali-line">Saddānāhaṁ, bhikkhave …</div></div><div class="seg seg-para" id="seg-sn35.16:1.11"><div class="vi-line"><span class="seg-id">sn35.16:1.11</span> này các Tỷ-kheo, đối với các hương, Ta …</div><div class="pali-line">gandhānāhaṁ, bhikkhave …</div></div><div class="seg seg-para" id="seg-sn35.16:1.12"><div class="vi-line"><span class="seg-id">sn35.16:1.12</span> này các Tỷ-kheo, đối với các vị, Ta …</div><div class="pali-line">rasānāhaṁ, bhikkhave …</div></div><div class="seg seg-para" id="seg-sn35.16:1.13"><div class="vi-line"><span class="seg-id">sn35.16:1.13</span> này các Tỷ-kheo, đối với các xúc trần, Ta …</div><div class="pali-line">phoṭṭhabbānāhaṁ, bhikkhave …</div></div><div class="seg seg-para" id="seg-sn35.16:1.14"><div class="vi-line"><span class="seg-id">sn35.16:1.14</span> này các Tỷ-kheo, Ta đã đi tìm cầu vị ngọt của các pháp.</div><div class="pali-line">dhammānāhaṁ, bhikkhave, assādapariyesanaṁ acariṁ.</div></div><div class="seg seg-para" id="seg-sn35.16:1.15"><div class="vi-line"><span class="seg-id">sn35.16:1.15</span> Có vị ngọt nào của các pháp, Ta đều đã tìm thấy.</div><div class="pali-line">Yo dhammānaṁ assādo tadajjhagamaṁ.</div></div><div class="seg seg-para" id="seg-sn35.16:1.16"><div class="vi-line"><span class="seg-id">sn35.16:1.16</span> Vị ngọt của các pháp có đến mức nào, Ta đã khéo thấy rõ với trí tuệ.</div><div class="pali-line">Yāvatā dhammānaṁ assādo paññāya me so sudiṭṭho.</div></div><div class="seg seg-para" id="seg-sn35.16:1.17"><div class="vi-line"><span class="seg-id">sn35.16:1.17</span> Này các Tỷ-kheo, Ta đã đi tìm cầu sự nguy hại của các pháp.</div><div class="pali-line">Dhammānāhaṁ, bhikkhave, ādīnavapariyesanaṁ acariṁ.</div></div><div class="seg seg-para" id="seg-sn35.16:1.18"><div class="vi-line"><span class="seg-id">sn35.16:1.18</span> Có sự nguy hại nào của các pháp, Ta đều đã tìm thấy.</div><div class="pali-line">Yo dhammānaṁ ādīnavo tadajjhagamaṁ.</div></div><div class="seg seg-para" id="seg-sn35.16:1.19"><div class="vi-line"><span class="seg-id">sn35.16:1.19</span> Sự nguy hại của các pháp có đến mức nào, Ta đã khéo thấy rõ với trí tuệ.</div><div class="pali-line">Yāvatā dhammānaṁ ādīnavo paññāya me so sudiṭṭho.</div><div class="diff-note"><strong>Đối chiếu (sn35.16:1.19):</strong> Đối chiếu HT. Thích Minh Châu: (bị bỏ sót hoàn toàn) — Lỗi bỏ sót lặp lại ở [Vi-n 7] bản HT. Thích Minh Châu: nhảy từ nguy hại sang xuất ly của pháp; phục hồi đầy đủ 1.19, 1.20 và 1.21.</div></div><div class="seg seg-para" id="seg-sn35.16:1.20"><div class="vi-line"><span class="seg-id">sn35.16:1.20</span> Này các Tỷ-kheo, Ta đã đi tìm cầu sự xuất ly của các pháp.</div><div class="pali-line">Dhammānāhaṁ, bhikkhave, nissaraṇapariyesanaṁ acariṁ.</div><div class="diff-note"><strong>Đối chiếu (sn35.16:1.20):</strong> Đối chiếu HT. Thích Minh Châu: (bị bỏ sót hoàn toàn) — Phục hồi câu bị bỏ sót trong bản HT. Thích Minh Châu [Vi-n 7].</div></div><div class="seg seg-para" id="seg-sn35.16:1.21"><div class="vi-line"><span class="seg-id">sn35.16:1.21</span> Có sự xuất ly nào của các pháp, Ta đều đã tìm thấy.</div><div class="pali-line">Yaṁ dhammānaṁ nissaraṇaṁ tadajjhagamaṁ.</div><div class="diff-note"><strong>Đối chiếu (sn35.16:1.21):</strong> Đối chiếu HT. Thích Minh Châu: (bị bỏ sót hoàn toàn) — Phục hồi câu bị bỏ sót trong bản HT. Thích Minh Châu [Vi-n 7].</div></div><div class="seg seg-para" id="seg-sn35.16:1.22"><div class="vi-line"><span class="seg-id">sn35.16:1.22</span> Sự xuất ly của các pháp có đến mức nào, Ta đã khéo thấy rõ với trí tuệ.</div><div class="pali-line">Yāvatā dhammānaṁ nissaraṇaṁ, paññāya me taṁ sudiṭṭhaṁ.</div></div><div class="seg seg-para" id="seg-sn35.16:2.1"><div class="vi-line"><span class="seg-id">sn35.16:2.1</span> Cho đến khi nào, này các Tỷ-kheo, đối với sáu ngoại xứ này, Ta chưa như thật thắng tri vị ngọt là vị ngọt, sự nguy hại là sự nguy hại, sự xuất ly là sự xuất ly …v.v… Ta mới xác nhận.</div><div class="pali-line">Yāvakīvañcāhaṁ, bhikkhave, imesaṁ channaṁ bāhirānaṁ āyatanānaṁ assādañca assādato, ādīnavañca ādīnavato, nissaraṇañca nissaraṇato yathābhūtaṁ nābbhaññāsiṁ …pe… paccaññāsiṁ.</div></div><div class="seg seg-para" id="seg-sn35.16:2.2"><div class="vi-line"><span class="seg-id">sn35.16:2.2</span> Và tri kiến đã sinh khởi nơi Ta:</div><div class="pali-line">Ñāṇañca pana me dassanaṁ udapādi:</div></div><div class="seg seg-para" id="seg-sn35.16:2.3"><div class="vi-line"><span class="seg-id">sn35.16:2.3</span> ‘Bất động là sự giải thoát của Ta; đây là đời sống cuối cùng; nay không còn tái sinh nữa.’”</div><div class="pali-line">‘akuppā me vimutti, ayamantimā jāti, natthi dāni punabbhavo’”ti.</div></div><div class="seg seg-para" id="seg-sn35.16:2.4"><div class="vi-line"><span class="seg-id">sn35.16:2.4</span> Bài thứ tư.</div><div class="pali-line">Catutthaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP4_THIEN_SAU_XU.html">Mục lục</a> · <a class="nav-link" href="sn35.15_Song_Ngu_Pali_Viet.html">&larr; SN 35.15</a> · <a class="nav-link" href="sn35.17_Song_Ngu_Pali_Viet.html">SN 35.17 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>35.16. Vị Ngọt (2)</h2><p>- **Mã kinh:** `SN 35.16` (*Dutiyaassādapariyesanasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 35 — Saḷāyatanasaṁyutta<br>- **Phẩm / Chương:** II: Phẩm Song Ðôi<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 35.16 — *Dutiyaassādapariyesanasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN35/sn35.16_Dutiyaassadapariyesanasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn35.16/vi/minh_chau](https://suttacentral.net/sn35.16/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` …</p><p>`[Vi-n 2]` —Này các Tỷ-kheo, Ta đã sống tìm cầu vị ngọt của các sắc. Có vị ngọt nào của các sắc, Ta đều thực nghiệm. Vị ngọt của các sắc như thế nào, Ta đã khéo thấy với trí tuệ. Này các Tỷ-kheo, Ta đã sống tìm cầu nguy hiểm của các sắc. Có nguy hiểm nào của các sắc, Ta đều thực nghiệm. Xuất ly của các sắc như thế nào, Ta đã khéo thấy với trí tuệ.</p><p>`[Vi-n 3-6.]` … các tiếng … các hương … các vị … các xúc …</p><p>`[Vi-n 7]` Này các Tỷ-kheo, Ta đã sống tìm cầu vị ngọt của các pháp. Có vị ngọt nào của các pháp, Ta đều thực nghiệm. Vị ngọt của các pháp như thế nào, Ta đã khéo thấy với trí tuệ. Này các Tỷ-kheo, Ta đã sống tìm cầu nguy hiểm của các pháp. Có nguy hiểm nào của các pháp, Ta đều thực nghiệm. Xuất ly của pháp như thế nào, Ta đã khéo thấy với trí tuệ.</p><p>`[Vi-n 8-9.]` Cho đến khi nào, này các Tỷ-kheo, đối với sáu ngoại xứ này, Ta chưa như thật liễu tri vị ngọt là vị ngọt, nguy hiểm là nguy hiểm, xuất ly là xuất ly …</p><p>`[Vi-n 10]` Và tri kiến này khởi lên nơi Ta: “Bất động là tâm giải thoát của Ta. Ðời này là đời sống cuối cùng, nay không còn tái sanh nữa”.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

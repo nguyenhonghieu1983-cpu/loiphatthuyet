@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 11.8 — Kinh Vua A-tu-la Verocana (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 11.8 · Kinh Vua A-tu-la Verocana</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn11.7_Song_Ngu_Pali_Viet.html">&larr; SN 11.7</a> · <a class="nav-link" href="sn11.9_Song_Ngu_Pali_Viet.html">SN 11.9 &rarr;</a></div>
+    <h1 class="doc-title">SN 11.8 — Kinh Vua A-tu-la Verocana</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Verocanaasurindasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Có Kệ (Sagāthavagga) — Tương Ưng Thiên Chủ Đế-thích (Sakkasaṁyutta) — Phẩm 1: Phẩm Thứ Nhất (Paṭhamavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 27 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn11.8:0.1"><div class="vi-line"><span class="seg-id">sn11.8:0.1</span> Tương Ưng Bộ Kinh 11.8</div><div class="pali-line">Saṁyutta Nikāya 11.8</div></div><div class="seg seg-para" id="seg-sn11.8:0.2"><div class="vi-line"><span class="seg-id">sn11.8:0.2</span> 1. Phẩm Thứ Nhất</div><div class="pali-line">1. Paṭhamavagga</div></div><div class="seg seg-h1" id="seg-sn11.8:0.3"><div class="vi-line"><span class="seg-id">sn11.8:0.3</span> Kinh Vua A-tu-la Verocana</div><div class="pali-line">Verocanaasurindasutta</div></div><div class="seg seg-para" id="seg-sn11.8:1.1"><div class="vi-line"><span class="seg-id">sn11.8:1.1</span> Tại Xá-vệ, ở Kỳ Viên.</div><div class="pali-line">Sāvatthiyaṁ jetavane.</div><div class="diff-note"><strong>Đối chiếu (sn11.8:1.1):</strong> Đối chiếu HT. Thích Minh Châu: Nhân duyên ở Sàtthi. — Phục hồi lỗi chính tả số hóa (`Sàtthi`) và bổ sung địa danh `jetavane` (“ở Kỳ Viên”) bị rớt trong bản HT. Minh Châu.</div></div><div class="seg seg-para" id="seg-sn11.8:1.2"><div class="vi-line"><span class="seg-id">sn11.8:1.2</span> Lúc bấy giờ, Thế Tôn đang an trú ban ngày, sống độc cư thiền tịnh.</div><div class="pali-line">Tena kho pana samayena bhagavā divāvihāragato hoti paṭisallīno.</div></div><div class="seg seg-para" id="seg-sn11.8:1.3"><div class="vi-line"><span class="seg-id">sn11.8:1.3</span> Rồi Thiên chủ Đế-thích và Verocana, vua các A-tu-la, đi đến chỗ Thế Tôn; đến nơi, mỗi vị đứng dựa vào một trụ cửa.</div><div class="pali-line">Atha kho sakko ca devānamindo verocano ca asurindo yena bhagavā tenupasaṅkamiṁsu; upasaṅkamitvā paccekaṁ dvārabāhaṁ nissāya aṭṭhaṁsu.</div></div><div class="seg seg-para" id="seg-sn11.8:1.4"><div class="vi-line"><span class="seg-id">sn11.8:1.4</span> Rồi Verocana, vua các A-tu-la, nói lên bài kệ này trước mặt Thế Tôn:</div><div class="pali-line">Atha kho verocano asurindo bhagavato santike imaṁ gāthaṁ abhāsi:</div></div><div class="seg seg-verse" id="seg-sn11.8:2.1"><div class="vi-line"><span class="seg-id">sn11.8:2.1</span> “Con người hãy cứ nỗ lực,</div><div class="pali-line">“Vāyametheva puriso,</div></div><div class="seg seg-verse" id="seg-sn11.8:2.2"><div class="vi-line"><span class="seg-id">sn11.8:2.2</span> cho đến khi mục đích được thành tựu;</div><div class="pali-line">yāva atthassa nipphadā;</div></div><div class="seg seg-verse" id="seg-sn11.8:2.3"><div class="vi-line"><span class="seg-id">sn11.8:2.3</span> mục đích rạng ngời khi thành tựu,</div><div class="pali-line">Nipphannasobhano attho,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn11.8:2.4"><div class="vi-line"><span class="seg-id">sn11.8:2.4</span> đây là lời của Verocana.”</div><div class="pali-line">verocanavaco idan”ti.</div></div><div class="seg seg-verse" id="seg-sn11.8:3.1"><div class="vi-line"><span class="seg-id">sn11.8:3.1</span> “Con người hãy cứ nỗ lực,</div><div class="pali-line">“Vāyametheva puriso,</div></div><div class="seg seg-verse" id="seg-sn11.8:3.2"><div class="vi-line"><span class="seg-id">sn11.8:3.2</span> cho đến khi mục đích được thành tựu;</div><div class="pali-line">yāva atthassa nipphadā;</div></div><div class="seg seg-verse" id="seg-sn11.8:3.3"><div class="vi-line"><span class="seg-id">sn11.8:3.3</span> mục đích rạng ngời khi thành tựu,</div><div class="pali-line">Nipphannasobhano attho,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn11.8:3.4"><div class="vi-line"><span class="seg-id">sn11.8:3.4</span> không có gì hơn được đức kham nhẫn.”</div><div class="pali-line">khantyā bhiyyo na vijjatī”ti.</div></div><div class="seg seg-verse" id="seg-sn11.8:4.1"><div class="vi-line"><span class="seg-id">sn11.8:4.1</span> “Hết thảy chúng sinh đều có nhu cầu,</div><div class="pali-line">“Sabbe sattā atthajātā,</div></div><div class="seg seg-verse" id="seg-sn11.8:4.2"><div class="vi-line"><span class="seg-id">sn11.8:4.2</span> tùy từng nơi cho thích hợp;</div><div class="pali-line">tattha tattha yathārahaṁ;</div><div class="diff-note"><strong>Đối chiếu (sn11.8:4.2):</strong> Đối chiếu HT. Thích Minh Châu: Tùy nơi chốn thích nghi; — T2 sửa từ vựng sai nghĩa `thích nghi` thành `thích hợp` đúng `yathārahaṁ` (đồng bộ cả `sn11.8:5.2`).</div></div><div class="seg seg-verse" id="seg-sn11.8:4.3"><div class="vi-line"><span class="seg-id">sn11.8:4.3</span> nhưng sự gắn kết quả thật là tối thượng,</div><div class="pali-line">Saṁyogaparamā tveva,</div><div class="diff-note"><strong>Đối chiếu (sn11.8:4.3):</strong> Đối chiếu HT. Thích Minh Châu: Món ăn khéo chế biến, / Làm thỏa mãn mọi loài, — Hiệu đính dị nghĩa lớn của bản cũ và ở T2 tinh chỉnh `sự kết hợp` / `sự hưởng thụ` thành `sự gắn kết` / `sự chung hưởng` (đồng bộ cả `sn11.8:5.3–5.4`).</div></div><div class="seg seg-verse" id="seg-sn11.8:4.4"><div class="vi-line"><span class="seg-id">sn11.8:4.4</span> trong mọi sự chung hưởng của tất cả sinh linh;</div><div class="pali-line">sambhogā sabbapāṇinaṁ;</div></div><div class="seg seg-verse" id="seg-sn11.8:4.5"><div class="vi-line"><span class="seg-id">sn11.8:4.5</span> mục đích rạng ngời khi thành tựu,</div><div class="pali-line">Nipphannasobhano attho,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn11.8:4.6"><div class="vi-line"><span class="seg-id">sn11.8:4.6</span> đây là lời của Verocana.”</div><div class="pali-line">verocanavaco idan”ti.</div></div><div class="seg seg-verse" id="seg-sn11.8:5.1"><div class="vi-line"><span class="seg-id">sn11.8:5.1</span> “Hết thảy chúng sinh đều có nhu cầu,</div><div class="pali-line">“Sabbe sattā atthajātā,</div></div><div class="seg seg-verse" id="seg-sn11.8:5.2"><div class="vi-line"><span class="seg-id">sn11.8:5.2</span> tùy từng nơi cho thích hợp;</div><div class="pali-line">tattha tattha yathārahaṁ;</div></div><div class="seg seg-verse" id="seg-sn11.8:5.3"><div class="vi-line"><span class="seg-id">sn11.8:5.3</span> nhưng sự gắn kết quả thật là tối thượng,</div><div class="pali-line">Saṁyogaparamā tveva,</div></div><div class="seg seg-verse" id="seg-sn11.8:5.4"><div class="vi-line"><span class="seg-id">sn11.8:5.4</span> trong mọi sự chung hưởng của tất cả sinh linh;</div><div class="pali-line">sambhogā sabbapāṇinaṁ;</div></div><div class="seg seg-verse" id="seg-sn11.8:5.5"><div class="vi-line"><span class="seg-id">sn11.8:5.5</span> mục đích rạng ngời khi thành tựu,</div><div class="pali-line">Nipphannasobhano attho,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn11.8:5.6"><div class="vi-line"><span class="seg-id">sn11.8:5.6</span> không có gì hơn được đức kham nhẫn.”</div><div class="pali-line">khantyā bhiyyo na vijjatī”ti.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn11.7_Song_Ngu_Pali_Viet.html">&larr; SN 11.7</a> · <a class="nav-link" href="sn11.9_Song_Ngu_Pali_Viet.html">SN 11.9 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>11.8. Vua A-Tu-La Verocana hay Mục Ðích</h2><p>- **Mã kinh:** `SN 11.8` (*Verocanaasurindasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 11 — Sakkasaṁyutta<br>- **Phẩm / Chương:** I: Phẩm Thứ Nhất<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 11.8 — *Verocanaasurindasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN11/sn11.8_Verocanaasurindasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn11.8/vi/minh_chau](https://suttacentral.net/sn11.8/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Nhân duyên ở Sàtthi.</p><p>`[Vi-n 2]` Lúc bấy giờ, Thế Tôn đang nghỉ trưa và ngồi Thiền tịnh.</p><p>`[Vi-n 3]` Rồi Thiên chủ Sakka và A-tu-la vương Verocana, vua các A-tu-la, đi đến Thế Tôn; sau khi đến liền đứng, mỗi người dựa vào một cột cửa.</p><p>`[Vi-n 4]` Rồi A-tu-la Verocana, vua các A-tu-la, nói lên bài kệ này trước mặt Thế Tôn:</p><p>&gt; Mọi người phải tinh tấn,<br>&gt; Cho đến đích thành tựu.<br>&gt; Khi mục đích thành tựu,<br>&gt; Thời chiếu diệu chói sáng,<br>&gt; Chính Verocana,<br>&gt; Ðã nói lời như vậy.<br>&gt;<br>&gt; Mọi người phải tinh tấn,<br>&gt; Cho đến đích thành tựu.<br>&gt; Khi mục đích thành tựu,<br>&gt; Thời chiếu diệu chói sáng,<br>&gt; Không gì tốt đẹp hơn,<br>&gt; So sánh với kham nhẫn.<br>&gt;<br>&gt; Tất cả loại chúng sanh,<br>&gt; Tự có mục đích mình,<br>&gt; Tại chỗ này, chỗ kia,<br>&gt; Tùy theo sự thích ứng.<br>&gt; Món ăn khéo chế biến,<br>&gt; Làm thỏa mãn mọi loài,<br>&gt; Khi mục đích thành tựu,<br>&gt; Thời chiếu diệu chói sáng,<br>&gt; Chính Verocana<br>&gt; Ðã nói lời như vậy.<br>&gt;<br>&gt; Tất cả loại chúng sanh,<br>&gt; Tự có mục đích mình,<br>&gt; Tại chỗ này, chỗ kia,<br>&gt; Tùy theo sự thích ứng.<br>&gt; Món ăn khéo chế biến,<br>&gt; Làm thỏa mãn mọi loài,<br>&gt; Khi mục đích thành tựu,<br>&gt; Thời chiếu diệu chói sáng,<br>&gt; Không gì tốt đẹp hơn,<br>&gt; So sánh với kham nhẫn.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

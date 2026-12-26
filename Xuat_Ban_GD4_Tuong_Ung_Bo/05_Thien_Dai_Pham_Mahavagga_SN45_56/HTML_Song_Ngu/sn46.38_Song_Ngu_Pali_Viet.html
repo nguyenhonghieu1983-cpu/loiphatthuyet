@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 46.38 — Kinh Không Triền Cái (Anīvaraṇasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 46.38 · Kinh Không Triền Cái (Anīvaraṇasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn46.37_Song_Ngu_Pali_Viet.html">&larr; SN 46.37</a> · <a class="nav-link" href="sn46.39_Song_Ngu_Pali_Viet.html">SN 46.39 &rarr;</a></div>
+    <h1 class="doc-title">SN 46.38 — Kinh Không Triền Cái (Anīvaraṇasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Anīvaraṇasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Đại Phẩm (Mahāvagga) — Tương Ưng Giác Chi (Bojjhaṅgasaṁyutta) — Phẩm 4: Phẩm Triền Cái (Nīvaraṇavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 12 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn46.38:0.1"><div class="vi-line"><span class="seg-id">sn46.38:0.1</span> Tương Ưng Bộ 46.38</div><div class="pali-line">Saṁyutta Nikāya 46.38</div></div><div class="seg seg-para" id="seg-sn46.38:0.2"><div class="vi-line"><span class="seg-id">sn46.38:0.2</span> 4. Phẩm Triền Cái</div><div class="pali-line">4. Nīvaraṇavagga</div></div><div class="seg seg-h1" id="seg-sn46.38:0.3"><div class="vi-line"><span class="seg-id">sn46.38:0.3</span> Kinh Không Triền Cái (Anīvaraṇasutta)</div><div class="pali-line">Anīvaraṇasutta</div></div><div class="seg seg-para" id="seg-sn46.38:1.1"><div class="vi-line"><span class="seg-id">sn46.38:1.1</span> “Này các Tỷ-kheo, vào thời nào vị Thánh đệ tử coi trọng, tác ý, tập trung toàn bộ tâm ý, lắng tai nghe Pháp, vào thời ấy nơi vị ấy không có năm triền cái, và vào thời ấy bảy giác chi đi đến tu tập viên mãn.</div><div class="pali-line">Yasmiṁ, bhikkhave, samaye ariyasāvako aṭṭhiṁ katvā manasi katvā sabbaṁ cetaso samannāharitvā ohitasoto dhammaṁ suṇāti, imassa pañca nīvaraṇā tasmiṁ samaye na honti. Satta bojjhaṅgā tasmiṁ samaye bhāvanāpāripūriṁ gacchanti.</div><div class="diff-note"><strong>Đối chiếu (sn46.38:1.1):</strong> Ghi chú đối chiếu: </div></div><div class="seg seg-para" id="seg-sn46.38:2.1"><div class="vi-line"><span class="seg-id">sn46.38:2.1</span> Năm triền cái nào vào thời ấy không có?</div><div class="pali-line">Katame pañca nīvaraṇā tasmiṁ samaye na honti?</div></div><div class="seg seg-para" id="seg-sn46.38:2.2"><div class="vi-line"><span class="seg-id">sn46.38:2.2</span> Dục tham triền cái vào thời ấy không có, sân triền cái vào thời ấy không có, hôn trầm thụy miên triền cái vào thời ấy không có, trạo hối triền cái vào thời ấy không có, nghi hoặc triền cái vào thời ấy không có.</div><div class="pali-line">Kāmacchandanīvaraṇaṁ tasmiṁ samaye na hoti, byāpādanīvaraṇaṁ tasmiṁ samaye na hoti, thinamiddhanīvaraṇaṁ tasmiṁ samaye na hoti, uddhaccakukkuccanīvaraṇaṁ tasmiṁ samaye na hoti, vicikicchānīvaraṇaṁ tasmiṁ samaye na hoti.</div></div><div class="seg seg-para" id="seg-sn46.38:2.3"><div class="vi-line"><span class="seg-id">sn46.38:2.3</span> Vào thời ấy, nơi vị ấy không có năm triền cái.</div><div class="pali-line">Imassa pañca nīvaraṇā tasmiṁ samaye na honti.</div></div><div class="seg seg-para" id="seg-sn46.38:3.1"><div class="vi-line"><span class="seg-id">sn46.38:3.1</span> Bảy giác chi nào vào thời ấy đi đến tu tập viên mãn?</div><div class="pali-line">Katame satta bojjhaṅgā tasmiṁ samaye bhāvanāpāripūriṁ gacchanti?</div></div><div class="seg seg-para" id="seg-sn46.38:3.2"><div class="vi-line"><span class="seg-id">sn46.38:3.2</span> Niệm giác chi vào thời ấy đi đến tu tập viên mãn … Xả giác chi vào thời ấy đi đến tu tập viên mãn.</div><div class="pali-line">Satisambojjhaṅgo tasmiṁ samaye bhāvanāpāripūriṁ gacchati …pe… upekkhāsambojjhaṅgo tasmiṁ samaye bhāvanāpāripūriṁ gacchati.</div></div><div class="seg seg-para" id="seg-sn46.38:3.3"><div class="vi-line"><span class="seg-id">sn46.38:3.3</span> Bảy giác chi này vào thời ấy đi đến tu tập viên mãn.</div><div class="pali-line">Ime satta bojjhaṅgā tasmiṁ samaye bhāvanāpāripūriṁ gacchanti.</div></div><div class="seg seg-para" id="seg-sn46.38:3.4"><div class="vi-line"><span class="seg-id">sn46.38:3.4</span> Này các Tỷ-kheo, vào thời nào vị Thánh đệ tử coi trọng, tác ý, tập trung toàn bộ tâm ý, lắng tai nghe Pháp, vào thời ấy nơi vị ấy không có năm triền cái, và vào thời ấy bảy giác chi này đi đến tu tập viên mãn.”</div><div class="pali-line">Yasmiṁ, bhikkhave, samaye ariyasāvako aṭṭhiṁ katvā manasi katvā sabbaṁ cetaso samannāharitvā ohitasoto dhammaṁ suṇāti, imassa pañca nīvaraṇā tasmiṁ samaye na honti. Ime satta bojjhaṅgā tasmiṁ samaye bhāvanāpāripūriṁ gacchantī”ti.</div></div><div class="seg seg-para" id="seg-sn46.38:3.5"><div class="vi-line"><span class="seg-id">sn46.38:3.5</span> Thứ tám.</div><div class="pali-line">Aṭṭhamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn46.37_Song_Ngu_Pali_Viet.html">&larr; SN 46.37</a> · <a class="nav-link" href="sn46.39_Song_Ngu_Pali_Viet.html">SN 46.39 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>46.38. Chướng Ngại, Triền Cái</h2><p>- **Mã kinh:** `SN 46.38` (*Anīvaraṇasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 46 — Bojjhaṅgasaṁyutta<br>- **Phẩm / Chương:** IV: Phẩm Triền Cái<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 46.38 — *Anīvaraṇasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN46/sn46.38_Anivaranasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn46.38/vi/minh_chau](https://suttacentral.net/sn46.38/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` …</p><p>`[Vi-n 2]` —Có năm chướng ngại, triền cái, này các Tỷ-kheo, làm uế nhiễm tâm, làm yếu ớt trí tuệ. Thế nào là năm?</p><p>`[Vi-n 3]` Dục tham, này các Tỷ-kheo, là chướng ngại, triền cái, làm uế nhiễm tâm, làm yếu ớt trí tuệ. Sân, này các Tỷ-kheo, là chướng ngại, triền cái … Hôn trầm thụy miên, này các Tỷ-kheo, là chướng ngại, triền cái … Trạo hối, này các Tỷ-kheo, là chướng ngại, triền cái … Nghi hoặc, này các Tỷ-kheo, là chướng ngại, triền cái, làm uế nhiễm tâm, làm yếu ớt trí tuệ.</p><p>`[Vi-n 4]` Năm chướng ngại, triền cái này, này các Tỷ-kheo, làm uế nhiễm tâm và làm yếu ớt trí tuệ.</p><p>`[Vi-n 5]` Bảy giác chi này, này các Tỷ-kheo, không phải là chướng ngại, triền cái, không làm uế nhiễm tâm, được tu tập, được làm cho sung mãn, đưa đến chứng ngộ quả minh và giải thoát. Thế nào là bảy?</p><p>`[Vi-n 6]` Niệm giác chi, này các Tỷ-kheo, không phải là chướng ngại, triền cái, không làm uế nhiễm tâm, được tu tập, được làm cho sung mãn, đưa đến chứng ngộ quả minh và giải thoát … Xả giác chi, này các Tỷ-kheo, không phải là chướng ngại, triền cái, không làm uế nhiễm tâm, được tu tập, được làm cho sung mãn, đưa đến chứng ngộ quả minh và giải thoát.</p><p>`[Vi-n 7]` Bảy giác chi này, này các Tỷ-kheo, không phải là chướng ngại, triền cái, không làm uế nhiễm tâm, được tu tập, được làm cho sung mãn, đưa đến chứng ngộ quả minh và giải thoát.</p><p>`[Vi-n 8]` Trong khi, này các Tỷ-kheo, vị Thánh đệ tử lấy pháp làm đối tượng (atthim katvà) tác ý, tập trung tất cả tâm ý (sabbacetaso sammannàharitvà), lắng tai nghe pháp; trong khi ấy, năm triền cái không có hiện hữu trong vị ấy. Và bảy giác chi, trong khi ấy, nhờ tu tập, đi đến viên mãn.</p><p>`[Vi-n 9]` Năm triền cái nào, trong khi ấy, không có hiện hữu? Dục tham triền cái, trong khi ấy, không có hiện hữu. Sân triền cái … Hôn trầm thụy miên triền cái … Trạo hối triền cái … Nghi hoặc triền cái, trong khi ấy, không có hiện hữu. Năm triền cái, trong khi ấy, không có hiện hữu trong vị ấy.</p><p>`[Vi-n 10]` Bảy giác chi nào, trong khi ấy, nhờ tu tập, đi đến viên mãn? Niệm giác chi, trong khi ấy, nhờ tu tập, đi đến viên mãn … Xả giác chi, trong khi ấy, nhờ tu tập, đi đến viên mãn.</p><p>`[Vi-n 11]` Trong khi, này các Tỷ-kheo, vị Thánh đệ tử lấy pháp làm đối tượng tác ý, tập trung tất cả tâm ý, lắng tai nghe pháp; trong khi ấy, năm triền cái không có hiện hữu trong vị ấy. Bảy giác chi này, trong khi ấy, nhờ tu tập, đi đến viên mãn.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

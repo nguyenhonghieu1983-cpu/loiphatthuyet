@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 55.13 — Kinh Trưởng Lão Ānanda (Ānandattherasutta) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 55.13 · Kinh Trưởng Lão Ānanda (Ānandattherasutta)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn55.12_Song_Ngu_Pali_Viet.html">&larr; SN 55.12</a> · <a class="nav-link" href="sn55.14_Song_Ngu_Pali_Viet.html">SN 55.14 &rarr;</a></div>
+    <h1 class="doc-title">SN 55.13 — Kinh Trưởng Lão Ānanda (Ānandattherasutta)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Ānandattherasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Đại Phẩm (Mahāvagga) — Tương Ưng Dự Lưu (Sotāpattisaṁyutta) — Phẩm 2: Phẩm Vườn Vua (Rājakārāmavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 23 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn55.13:0.1"><div class="vi-line"><span class="seg-id">sn55.13:0.1</span> Tương Ưng Bộ 55.13</div><div class="pali-line">Saṁyutta Nikāya 55.13</div></div><div class="seg seg-para" id="seg-sn55.13:0.2"><div class="vi-line"><span class="seg-id">sn55.13:0.2</span> 2. Phẩm Vườn Vua</div><div class="pali-line">2. Rājakārāmavagga</div></div><div class="seg seg-h1" id="seg-sn55.13:0.3"><div class="vi-line"><span class="seg-id">sn55.13:0.3</span> Kinh Trưởng Lão Ānanda (Ānandattherasutta)</div><div class="pali-line">Ānandattherasutta</div></div><div class="seg seg-para" id="seg-sn55.13:1.1"><div class="vi-line"><span class="seg-id">sn55.13:1.1</span> Một thời, Tôn giả Ānanda và Tôn giả Xá-lợi-phất trú tại Xá-vệ, trong rừng Kỳ Viên, khu vườn của ông Anāthapiṇḍika.</div><div class="pali-line">Ekaṁ samayaṁ āyasmā ca ānando āyasmā ca sāriputto sāvatthiyaṁ viharanti jetavane anāthapiṇḍikassa ārāme.</div><div class="diff-note"><strong>Đối chiếu (sn55.13:1.1):</strong> Ghi chú đối chiếu: </div></div><div class="seg seg-para" id="seg-sn55.13:1.2"><div class="vi-line"><span class="seg-id">sn55.13:1.2</span> Rồi vào buổi chiều, Tôn giả Xá-lợi-phất từ chỗ độc cư đứng dậy, đi đến chỗ Tôn giả Ānanda; sau khi đến, nói lên những lời chào hỏi thân hữu với Tôn giả Ānanda.</div><div class="pali-line">Atha kho āyasmā sāriputto sāyanhasamayaṁ paṭisallānā vuṭṭhito yenāyasmā ānando tenupasaṅkami; upasaṅkamitvā āyasmatā ānandena saddhiṁ sammodi.</div></div><div class="seg seg-para" id="seg-sn55.13:1.3"><div class="vi-line"><span class="seg-id">sn55.13:1.3</span> Sau khi trao đổi những lời chào hỏi thân mật đáng ghi nhớ, Tôn giả ngồi xuống một bên. Ngồi xuống một bên, Tôn giả Xá-lợi-phất nói với Tôn giả Ānanda:</div><div class="pali-line">Sammodanīyaṁ kathaṁ sāraṇīyaṁ vītisāretvā ekamantaṁ nisīdi. Ekamantaṁ nisinno kho āyasmā sāriputto āyasmantaṁ ānandaṁ etadavoca:</div><div class="diff-note"><strong>Đối chiếu (sn55.13:1.3):</strong> Ghi chú đối chiếu: </div></div><div class="seg seg-para" id="seg-sn55.13:1.4"><div class="vi-line"><span class="seg-id">sn55.13:1.4</span> “Này Hiền giả Ānanda, do đoạn trừ bao nhiêu pháp, do nhân duyên thành tựu bao nhiêu pháp mà quần chúng này được Thế Tôn thọ ký là bậc Dự Lưu, không còn rơi vào đọa xứ, tất định, hướng đến giác ngộ?”</div><div class="pali-line">“katinaṁ kho, āvuso ānanda, dhammānaṁ pahānā, katinaṁ dhammānaṁ samannāgamanahetu, evamayaṁ pajā bhagavatā byākatā sotāpannā avinipātadhammā niyatā sambodhiparāyaṇā”ti?</div></div><div class="seg seg-para" id="seg-sn55.13:1.5"><div class="vi-line"><span class="seg-id">sn55.13:1.5</span> “Này Hiền giả, do đoạn trừ bốn pháp, do nhân duyên thành tựu bốn pháp mà quần chúng này được Thế Tôn thọ ký là bậc Dự Lưu, không còn rơi vào đọa xứ, tất định, hướng đến giác ngộ.</div><div class="pali-line">“Catunnaṁ kho, āvuso, dhammānaṁ pahānā, catunnaṁ dhammānaṁ samannāgamanahetu, evamayaṁ pajā bhagavatā byākatā sotāpannā avinipātadhammā niyatā sambodhiparāyaṇāti.</div></div><div class="seg seg-para" id="seg-sn55.13:2.1"><div class="vi-line"><span class="seg-id">sn55.13:2.1</span> Thế nào là bốn?</div><div class="pali-line">Katamesaṁ catunnaṁ?</div></div><div class="seg seg-para" id="seg-sn55.13:2.2"><div class="vi-line"><span class="seg-id">sn55.13:2.2</span> Này Hiền giả, do thành tựu sự bất tín đối với Đức Phật như thế nào mà kẻ phàm phu không nghe học, sau khi thân hoại mạng chung, phải tái sinh vào cõi khổ, ác thú, đọa xứ, địa ngục, thì nơi vị ấy không có sự bất tín đối với Đức Phật như thế.</div><div class="pali-line">Yathārūpena kho, āvuso, buddhe appasādena samannāgato assutavā puthujjano kāyassa bhedā paraṁ maraṇā apāyaṁ duggatiṁ vinipātaṁ nirayaṁ upapajjati tathārūpassa buddhe appasādo na hoti.</div></div><div class="seg seg-para" id="seg-sn55.13:2.3"><div class="vi-line"><span class="seg-id">sn55.13:2.3</span> Và này Hiền giả, do thành tựu lòng tịnh tín bất động đối với Đức Phật như thế nào mà vị Thánh đệ tử có nghe học, sau khi thân hoại mạng chung, được tái sinh vào thiện thú, cõi trời, thì nơi vị ấy có lòng tịnh tín bất động đối với Đức Phật như thế:</div><div class="pali-line">Yathārūpena ca kho, āvuso, buddhe aveccappasādena samannāgato sutavā ariyasāvako kāyassa bhedā paraṁ maraṇā sugatiṁ saggaṁ lokaṁ upapajjati tathārūpassa buddhe aveccappasādo hoti—</div></div><div class="seg seg-para" id="seg-sn55.13:2.4"><div class="vi-line"><span class="seg-id">sn55.13:2.4</span> Thật vậy, Thế Tôn ấy … Thiên Nhân Sư, Phật, Thế Tôn.</div><div class="pali-line">itipi so bhagavā …pe… satthā devamanussānaṁ buddho bhagavāti.</div></div><div class="seg seg-para" id="seg-sn55.13:3.1"><div class="vi-line"><span class="seg-id">sn55.13:3.1</span> Và này Hiền giả, do thành tựu sự bất tín đối với Chánh pháp như thế nào mà kẻ phàm phu không nghe học, sau khi thân hoại mạng chung, phải tái sinh vào cõi khổ, ác thú, đọa xứ, địa ngục, thì nơi vị ấy không có sự bất tín đối với Chánh pháp như thế.</div><div class="pali-line">Yathārūpena ca kho, āvuso, dhamme appasādena samannāgato assutavā puthujjano kāyassa bhedā paraṁ maraṇā apāyaṁ duggatiṁ vinipātaṁ nirayaṁ upapajjati tathārūpassa dhamme appasādo na hoti.</div></div><div class="seg seg-para" id="seg-sn55.13:3.2"><div class="vi-line"><span class="seg-id">sn55.13:3.2</span> Và này Hiền giả, do thành tựu lòng tịnh tín bất động đối với Chánh pháp như thế nào mà vị Thánh đệ tử có nghe học, sau khi thân hoại mạng chung, được tái sinh vào thiện thú, cõi trời, thì nơi vị ấy có lòng tịnh tín bất động đối với Chánh pháp như thế:</div><div class="pali-line">Yathārūpena ca kho, āvuso, dhamme aveccappasādena samannāgato sutavā ariyasāvako kāyassa bhedā paraṁ maraṇā sugatiṁ saggaṁ lokaṁ upapajjati tathārūpassa dhamme aveccappasādo hoti—</div></div><div class="seg seg-para" id="seg-sn55.13:3.3"><div class="vi-line"><span class="seg-id">sn55.13:3.3</span> Chánh pháp được Thế Tôn khéo thuyết giảng … được người trí tự mình giác hiểu.</div><div class="pali-line">svākkhāto bhagavatā dhammo …pe… viññūhīti.</div><div class="diff-note"><strong>Đối chiếu (sn55.13:3.3):</strong> Ghi chú đối chiếu: </div></div><div class="seg seg-para" id="seg-sn55.13:4.1"><div class="vi-line"><span class="seg-id">sn55.13:4.1</span> Và này Hiền giả, do thành tựu sự bất tín đối với chúng Tăng như thế nào mà kẻ phàm phu không nghe học, sau khi thân hoại mạng chung, phải tái sinh vào cõi khổ, ác thú, đọa xứ, địa ngục, thì nơi vị ấy không có sự bất tín đối với chúng Tăng như thế.</div><div class="pali-line">Yathārūpena ca kho, āvuso, saṅghe appasādena samannāgato assutavā puthujjano kāyassa bhedā paraṁ maraṇā apāyaṁ duggatiṁ vinipātaṁ nirayaṁ upapajjati tathārūpassa saṅghe appasādo na hoti.</div></div><div class="seg seg-para" id="seg-sn55.13:4.2"><div class="vi-line"><span class="seg-id">sn55.13:4.2</span> Và này Hiền giả, do thành tựu lòng tịnh tín bất động đối với chúng Tăng như thế nào mà vị Thánh đệ tử có nghe học, sau khi thân hoại mạng chung, được tái sinh vào thiện thú, cõi trời, thì nơi vị ấy có lòng tịnh tín bất động đối với chúng Tăng như thế:</div><div class="pali-line">Yathārūpena ca kho, āvuso, saṅghe aveccappasādena samannāgato sutavā ariyasāvako kāyassa bhedā paraṁ maraṇā sugatiṁ saggaṁ lokaṁ upapajjati tathārūpassa saṅghe aveccappasādo hoti—</div></div><div class="seg seg-para" id="seg-sn55.13:4.3"><div class="vi-line"><span class="seg-id">sn55.13:4.3</span> Chúng Tăng đệ tử của Thế Tôn khéo thực hành … là ruộng phước vô thượng ở đời.</div><div class="pali-line">suppaṭipanno bhagavato sāvakasaṅgho …pe… anuttaraṁ puññakkhettaṁ lokassāti.</div><div class="diff-note"><strong>Đối chiếu (sn55.13:4.3):</strong> Ghi chú đối chiếu: </div></div><div class="seg seg-para" id="seg-sn55.13:5.1"><div class="vi-line"><span class="seg-id">sn55.13:5.1</span> Và này Hiền giả, do thành tựu ác giới như thế nào mà kẻ phàm phu không nghe học, sau khi thân hoại mạng chung, phải tái sinh vào cõi khổ, ác thú, đọa xứ, địa ngục, thì nơi vị ấy không có ác giới như thế.</div><div class="pali-line">Yathārūpena ca kho, āvuso, dussīlyena samannāgato assutavā puthujjano kāyassa bhedā paraṁ maraṇā apāyaṁ duggatiṁ vinipātaṁ nirayaṁ upapajjati tathārūpassa dussīlyaṁ na hoti.</div></div><div class="seg seg-para" id="seg-sn55.13:5.2"><div class="vi-line"><span class="seg-id">sn55.13:5.2</span> Và này Hiền giả, do thành tựu các giới hạnh được các bậc Thánh ái kính như thế nào mà vị Thánh đệ tử có nghe học, sau khi thân hoại mạng chung, được tái sinh vào thiện thú, cõi trời, thì nơi vị ấy có các giới hạnh được các bậc Thánh ái kính như thế, không bị sứt mẻ …</div><div class="pali-line">Yathārūpehi ca kho, āvuso, ariyakantehi sīlehi samannāgato sutavā ariyasāvako kāyassa bhedā paraṁ maraṇā sugatiṁ saggaṁ lokaṁ upapajjati tathārūpāni ariyakantāni sīlāni honti akhaṇḍāni …pe…</div></div><div class="seg seg-para" id="seg-sn55.13:5.3"><div class="vi-line"><span class="seg-id">sn55.13:5.3</span> đưa đến định.</div><div class="pali-line">samādhisaṁvattanikāni.</div></div><div class="seg seg-para" id="seg-sn55.13:5.4"><div class="vi-line"><span class="seg-id">sn55.13:5.4</span> Này Hiền giả, chính do đoạn trừ bốn pháp này, chính do nhân duyên thành tựu bốn pháp này mà quần chúng này được Thế Tôn thọ ký là bậc Dự Lưu, không còn rơi vào đọa xứ, tất định, hướng đến giác ngộ.”</div><div class="pali-line">Imesaṁ kho, āvuso, catunnaṁ dhammānaṁ pahānā imesaṁ catunnaṁ dhammānaṁ samannāgamanahetu evamayaṁ pajā bhagavatā byākatā sotāpannā avinipātadhammā niyatā sambodhiparāyaṇā”ti.</div></div><div class="seg seg-para" id="seg-sn55.13:5.5"><div class="vi-line"><span class="seg-id">sn55.13:5.5</span> Thứ ba.</div><div class="pali-line">Tatiyaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP5_THIEN_DAI_PHAM.html">Mục lục</a> · <a class="nav-link" href="sn55.12_Song_Ngu_Pali_Viet.html">&larr; SN 55.12</a> · <a class="nav-link" href="sn55.14_Song_Ngu_Pali_Viet.html">SN 55.14 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>55.13. Ānanda</h2><p>- **Mã kinh:** `SN 55.13` (*Ānandattherasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 55 — Sotāpattisaṁyutta<br>- **Phẩm / Chương:** II: Phẩm Một Ngàn, hay Vườn Vua<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 55.13 — *Ānandattherasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN55/sn55.13_Anandattherasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn55.13/vi/minh_chau](https://suttacentral.net/sn55.13/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Một thời, Tôn giả *Ānanda* và Tôn giả *Sāriputta* trú ở *Sāvatthi*, tại *Jetavana*, khu vườn ông *Anāthapiṇḍika*.</p><p>`[Vi-n 2]` Rồi Tôn giả *Sāriputta*, vào buổi chiều, từ chỗ Thiền tịnh đứng dậy, đi đến Tôn giả *Ānanda*; sau khi đến, nói lên với Tôn giả *Ānanda* những lời chào đón hỏi thăm. Sau khi nói lên những lời chào đón hỏi thăm thân hữu, Tôn giả ngồi xuống một bên. Tôn giả *Sāriputta* nói với Tôn giả *Ānanda*:</p><p>`[Vi-n 3]` —Do đoạn tận những pháp nào, này Hiền giả *Ānanda*, do nhân thành tựu những pháp nào, quần chúng ở đời này được Thế Tôn tuyên bố là bậc Dự lưu, không còn bị thối đọa, quyết chắc chứng quả giác ngộ?</p><p>`[Vi-n 4]` —Do đoạn tận bốn pháp, thưa Hiền giả, do nhân thành tựu bốn pháp, quần chúng ở đời này được Thế Tôn tuyên bố là bậc Dự lưu, không còn bị thối đọa, quyết chắc chứng quả giác ngộ. Thế nào là bốn?</p><p>`[Vi-n 5]` Kẻ vô văn phàm phu, này Hiền giả, không thành tựu tịnh tín đối với đức Phật, khi thân hoại mạng chung, sanh vào ác sanh, ác thú, đọa xứ, địa ngục. Như vậy là không có tịnh tín đối với đức Phật. Và vị Ða văn Thánh đệ tử, thưa Hiền giả, thành tựu tịnh tín bất động đối với đức Phật, sau khi thân hoại mạng chung, được sanh lên thiện thú, thiên giới, cõi đời này. Như vậy là tịnh tín bất động đối với đức Phật: “Ðây là bậc Ứng Cúng, … Phật, Thế Tôn”.</p><p>`[Vi-n 6]` Kẻ vô văn phàm phu, này Hiền giả, không thành tựu tịnh tín đối với Pháp, khi thân hoại mạng chung, sanh vào ác sanh, ác thú, đọa xứ, địa ngục. Như vậy là không có tịnh tín đối với Pháp. Và vị Ða văn Thánh đệ tử thành tựu tịnh tín bất động đối với Pháp … Như vậy là tịnh tín bất động đối với Pháp: “Pháp được Thế Tôn khéo thuyết … chỉ người có trí mới giác hiểu”.</p><p>`[Vi-n 7]` Kẻ vô văn phàm phu, này Hiền giả, không thành tựu tịnh tín đối với chúng Tăng … Như vậy là tịnh tín bất động đối với chúng Tăng: “Diệu hạnh là chúng đệ tử của Thế Tôn … vô thượng phước điền ở đời”.</p><p>`[Vi-n 8]` Kẻ vô văn phàm phu, này Hiền giả, thành tựu ác giới … Như vậy là không có tịnh tín bất động … Như vậy tịnh tín bất động đối với các giới: “Các giới được các bậc Thánh ái kính … đưa đến Thiền định”.</p><p>`[Vi-n 9]` Do đoạn tận bốn pháp này, này Hiền giả, do nhân thành tựu bốn pháp này, quần chúng ở đời này được Thế Tôn tuyên bố là bậc Dự lưu, không còn bị thối đọa, quyết chắc chứng quả giác ngộ.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

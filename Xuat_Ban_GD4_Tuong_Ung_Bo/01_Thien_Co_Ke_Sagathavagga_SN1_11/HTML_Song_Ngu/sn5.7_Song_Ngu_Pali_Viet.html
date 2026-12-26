@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 5.7 — Kinh Upacālā (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 5.7 · Kinh Upacālā</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn5.6_Song_Ngu_Pali_Viet.html">&larr; SN 5.6</a> · <a class="nav-link" href="sn5.8_Song_Ngu_Pali_Viet.html">SN 5.8 &rarr;</a></div>
+    <h1 class="doc-title">SN 5.7 — Kinh Upacālā</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Upacālāsutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Có Kệ (Sagāthavagga) — Tương Ưng Tỷ-kheo-ni (Bhikkhunīsaṁyutta) — Phẩm 1: Phẩm Tỷ-kheo-ni (Bhikkhunīvagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 30 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn5.7:0.1"><div class="vi-line"><span class="seg-id">sn5.7:0.1</span> Tương Ưng Bộ Kinh 5.7</div><div class="pali-line">Saṁyutta Nikāya 5.7</div></div><div class="seg seg-para" id="seg-sn5.7:0.2"><div class="vi-line"><span class="seg-id">sn5.7:0.2</span> 1. Phẩm Tỷ-kheo-ni (Bhikkhunīvagga)</div><div class="pali-line">1. Bhikkhunīvagga</div></div><div class="seg seg-h1" id="seg-sn5.7:0.3"><div class="vi-line"><span class="seg-id">sn5.7:0.3</span> Kinh Upacālā (Upacālāsutta)</div><div class="pali-line">Upacālāsutta</div><div class="diff-note"><strong>Đối chiếu (sn5.7:0.3):</strong> Ghi chú đối chiếu: Hiệu đính dấu huyền số hóa lỗi trong HTMC ‘Upacàlà’ thành trường âm Pāli chuẩn ‘Upacālā’.</div></div><div class="seg seg-para" id="seg-sn5.7:1.1"><div class="vi-line"><span class="seg-id">sn5.7:1.1</span> Nhân duyên tại Xá-vệ.</div><div class="pali-line">Sāvatthinidānaṁ.</div></div><div class="seg seg-para" id="seg-sn5.7:1.2"><div class="vi-line"><span class="seg-id">sn5.7:1.2</span> Rồi Tỷ-kheo-ni Upacālā vào buổi sáng đắp y …</div><div class="pali-line">Atha kho upacālā bhikkhunī pubbaṇhasamayaṁ nivāsetvā …pe…</div></div><div class="seg seg-para" id="seg-sn5.7:1.3"><div class="vi-line"><span class="seg-id">sn5.7:1.3</span> ngồi dưới một gốc cây để an trú ban ngày.</div><div class="pali-line">aññatarasmiṁ rukkhamūle divāvihāraṁ nisīdi.</div><div class="diff-note"><strong>Đối chiếu (sn5.7:1.3):</strong> Ghi chú đối chiếu: R1-02 LOW (ACCEPTED): bỏ ‘và’ không có trong MS, không che khuất phần khất thực bị lược bởi ‘…pe…’.</div></div><div class="seg seg-para" id="seg-sn5.7:1.4"><div class="vi-line"><span class="seg-id">sn5.7:1.4</span> Rồi Ma vương Ác ma đi đến chỗ Tỷ-kheo-ni Upacālā; sau khi đến, nói với Tỷ-kheo-ni Upacālā rằng:</div><div class="pali-line">Atha kho māro pāpimā yena upacālā bhikkhunī tenupasaṅkami; upasaṅkamitvā upacālaṁ bhikkhuniṁ etadavoca:</div><div class="diff-note"><strong>Đối chiếu (sn5.7:1.4):</strong> Ghi chú đối chiếu: R1-05 LOW (REJECTED): giữ khóa TM toàn kho SN 4 &amp; SN 5 (‘Ma vương Ác ma’ tại 12 đoạn trong lô).</div></div><div class="seg seg-para" id="seg-sn5.7:1.5"><div class="vi-line"><span class="seg-id">sn5.7:1.5</span> “Này Tỷ-kheo-ni, nàng muốn tái sinh ở đâu?”</div><div class="pali-line">“kattha nu tvaṁ, bhikkhuni, uppajjitukāmā”ti?</div><div class="diff-note"><strong>Đối chiếu (sn5.7:1.5):</strong> Ghi chú đối chiếu: Chuẩn hóa chính tả toàn dân ‘tái sinh’ (thay ‘tái sinh’), đổi dấu gạch ngang thoại sang ngoặc kép cong “...” khớp nguyên bản MS.</div></div><div class="seg seg-para" id="seg-sn5.7:1.6"><div class="vi-line"><span class="seg-id">sn5.7:1.6</span> “Này Hiền giả, ta không muốn tái sinh ở bất cứ nơi nào cả.”</div><div class="pali-line">“Na khvāhaṁ, āvuso, katthaci uppajjitukāmā”ti.</div></div><div class="seg seg-verse" id="seg-sn5.7:2.1"><div class="vi-line"><span class="seg-id">sn5.7:2.1</span> “Chư Thiên cõi Đao Lợi và cõi Dạ-ma,</div><div class="pali-line">“Tāvatiṁsā ca yāmā ca,</div></div><div class="seg seg-verse" id="seg-sn5.7:2.2"><div class="vi-line"><span class="seg-id">sn5.7:2.2</span> cả chư Thiên cõi Đâu-suất nữa,</div><div class="pali-line">tusitā cāpi devatā;</div></div><div class="seg seg-verse" id="seg-sn5.7:2.3"><div class="vi-line"><span class="seg-id">sn5.7:2.3</span> chư Thiên cõi Hóa Lạc,</div><div class="pali-line">Nimmānaratino devā,</div></div><div class="seg seg-verse" id="seg-sn5.7:2.4"><div class="vi-line"><span class="seg-id">sn5.7:2.4</span> và chư Thiên cõi Tha Hóa Tự Tại;</div><div class="pali-line">ye devā vasavattino;</div><div class="diff-note"><strong>Đối chiếu (sn5.7:2.4):</strong> Ghi chú đối chiếu: Kế thừa TM và bản đồ danh từ riêng v1.1.0-LOCKED (chuyển chữ hoa đầu dòng sang chữ thường để nối tiếp câu kệ); lưu ý ‘vasavattino’ là cách nói rút gọn của Paranimmitavasavattī.</div></div><div class="seg seg-verse" id="seg-sn5.7:2.5"><div class="vi-line"><span class="seg-id">sn5.7:2.5</span> hãy hướng tâm về nơi ấy,</div><div class="pali-line">Tattha cittaṁ paṇidhehi,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn5.7:2.6"><div class="vi-line"><span class="seg-id">sn5.7:2.6</span> nàng sẽ được hưởng niềm vui thích.”</div><div class="pali-line">ratiṁ paccanubhossasī”ti.</div><div class="diff-note"><strong>Đối chiếu (sn5.7:2.6):</strong> Ghi chú đối chiếu: Dịch sát ‘ratiṁ’ là ‘niềm vui thích’ (không đồng nhất với ‘sukha’ = an lạc) và bỏ dòng thêm ‘Rồi Nàng được tái sinh’ không có trong MS.</div></div><div class="seg seg-verse" id="seg-sn5.7:3.1"><div class="vi-line"><span class="seg-id">sn5.7:3.1</span> “Chư Thiên cõi Đao Lợi và cõi Dạ-ma,</div><div class="pali-line">“Tāvatiṁsā ca yāmā ca,</div></div><div class="seg seg-verse" id="seg-sn5.7:3.2"><div class="vi-line"><span class="seg-id">sn5.7:3.2</span> cả chư Thiên cõi Đâu-suất nữa,</div><div class="pali-line">tusitā cāpi devatā;</div></div><div class="seg seg-verse" id="seg-sn5.7:3.3"><div class="vi-line"><span class="seg-id">sn5.7:3.3</span> chư Thiên cõi Hóa Lạc,</div><div class="pali-line">Nimmānaratino devā,</div></div><div class="seg seg-verse" id="seg-sn5.7:3.4"><div class="vi-line"><span class="seg-id">sn5.7:3.4</span> và chư Thiên cõi Tha Hóa Tự Tại;</div><div class="pali-line">ye devā vasavattino;</div></div><div class="seg seg-verse" id="seg-sn5.7:3.5"><div class="vi-line"><span class="seg-id">sn5.7:3.5</span> họ bị dây dục trói buộc,</div><div class="pali-line">Kāmabandhanabaddhā te,</div><div class="diff-note"><strong>Đối chiếu (sn5.7:3.5):</strong> Ghi chú đối chiếu: R1-06 LOW (ACCEPTED): bỏ lặp từ ‘trói’, giữ đủ nghĩa kāmabandhanabaddhā, gọn nhịp kệ.</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn5.7:3.6"><div class="vi-line"><span class="seg-id">sn5.7:3.6</span> lại đi vào quyền lực của Ma vương.</div><div class="pali-line">enti māravasaṁ puna.</div><div class="diff-note"><strong>Đối chiếu (sn5.7:3.6):</strong> Ghi chú đối chiếu: Giữ đúng ngôi thứ ba ‘māravasaṁ’ (quyền lực của Ma vương) theo MS Pāli, không đổi sang ngôi thứ hai như bản Anh của Sujato.</div></div><div class="seg seg-verse" id="seg-sn5.7:4.1"><div class="vi-line"><span class="seg-id">sn5.7:4.1</span> Toàn thể thế giới đều bốc cháy,</div><div class="pali-line">Sabbo ādīpito loko,</div></div><div class="seg seg-verse" id="seg-sn5.7:4.2"><div class="vi-line"><span class="seg-id">sn5.7:4.2</span> toàn thể thế giới đều nghi ngút khói;</div><div class="pali-line">sabbo loko padhūpito;</div><div class="diff-note"><strong>Đối chiếu (sn5.7:4.2):</strong> Ghi chú đối chiếu: Dịch sát ‘padhūpito’ (phủ khói, nghi ngút khói; ngữ căn dhūp) thay vì ‘hỏa thiêu’ làm trùng nghĩa lửa cháy ở câu 4.1 và 4.3.</div></div><div class="seg seg-verse" id="seg-sn5.7:4.3"><div class="vi-line"><span class="seg-id">sn5.7:4.3</span> toàn thể thế giới đều cháy bùng,</div><div class="pali-line">Sabbo pajjālito loko,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn5.7:4.4"><div class="vi-line"><span class="seg-id">sn5.7:4.4</span> toàn thể thế giới đều rung động.</div><div class="pali-line">sabbo loko pakampito.</div></div><div class="seg seg-verse" id="seg-sn5.7:5.1"><div class="vi-line"><span class="seg-id">sn5.7:5.1</span> Không rung động, không cháy bùng,</div><div class="pali-line">Akampitaṁ apajjalitaṁ,</div><div class="diff-note"><strong>Đối chiếu (sn5.7:5.1):</strong> Ghi chú đối chiếu: Phục hồi ‘apajjalitaṁ’ (không cháy bùng, đối xứng với ‘pajjālito’ ở 4.3); HTMC lặp ý ‘không rung, không dao động’. Giữ đúng trật tự 4 dòng kệ MS (không đảo thứ tự như Sujato).</div></div><div class="seg seg-verse" id="seg-sn5.7:5.2"><div class="vi-line"><span class="seg-id">sn5.7:5.2</span> không phải nơi kẻ phàm phu lui tới;</div><div class="pali-line">aputhujjanasevitaṁ;</div><div class="diff-note"><strong>Đối chiếu (sn5.7:5.2):</strong> Ghi chú đối chiếu: Dịch đúng từ ghép ‘a-puthujjana-sevitaṁ’ (không do kẻ phàm phu lui tới/thân cận), bỏ chữ ‘hệ lụy’ diễn giải thêm trong HTMC và khóa thuật ngữ ‘kẻ phàm phu’.</div></div><div class="seg seg-verse" id="seg-sn5.7:5.3"><div class="vi-line"><span class="seg-id">sn5.7:5.3</span> nơi Ma vương không thể đi tới,</div><div class="pali-line">Agati yattha mārassa,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn5.7:5.4"><div class="vi-line"><span class="seg-id">sn5.7:5.4</span> nơi ấy tâm ta vui thích.”</div><div class="pali-line">tattha me nirato mano”ti.</div></div><div class="seg seg-para" id="seg-sn5.7:6.1"><div class="vi-line"><span class="seg-id">sn5.7:6.1</span> Rồi Ma vương Ác ma nghĩ rằng: “Tỷ-kheo-ni Upacālā biết ta”, đau khổ, ưu sầu, liền biến mất ngay tại chỗ ấy.</div><div class="pali-line">Atha kho māro pāpimā “jānāti maṁ upacālā bhikkhunī”ti dukkhī dummano tatthevantaradhāyīti.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn5.6_Song_Ngu_Pali_Viet.html">&larr; SN 5.6</a> · <a class="nav-link" href="sn5.8_Song_Ngu_Pali_Viet.html">SN 5.8 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>5.7. Upacàlà</h2><p>- **Mã kinh:** `SN 5.7` (*Upacālāsutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 5 — Bhikkhunīsaṁyutta<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 5.7 — *Upacālāsutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN05/sn5.7_Upacalasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn5.7/vi/minh_chau](https://suttacentral.net/sn5.7/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Ở tại *Sāvatthi*.</p><p>`[Vi-n 2]` Rồi Tỷ-kheo-ni Upacàlà, vào buổi sáng, đắp y … và ngồi xuống một gốc cây để nghỉ ban ngày … nói với Tỷ-kheo-ni Upacàlà:</p><p>—Này Tỷ-kheo-ni, Nàng muốn tái sanh tại chỗ nào?</p><p>`[Vi-n 3]` —Ta không muốn tái sanh tại một chỗ nào cả, này Hiền giả.</p><p>`[Vi-n 4]`</p><p>&gt; Chư Thiên Ba mươi ba,<br>&gt; Dạ-ma, Ðâu-suất thiên,<br>&gt; Chư vị Hóa lạc thiên,<br>&gt; Tha hóa Tự tại thiên,<br>&gt; Nàng hãy hướng tâm này,<br>&gt; Ðến cảnh giới chư Thiên,<br>&gt; Rồi Nàng được tái sanh,<br>&gt; Hưởng an lạc cảnh ấy.<br>&gt;<br>&gt; Chư Thiên Ba mươi ba,<br>&gt; Dạ-ma, Ðâu-suất thiên,<br>&gt; Chư vị Hóa Lạc thiên,<br>&gt; Tha hóa, Tự tại thiên,<br>&gt; Vì ái dục trói buộc,<br>&gt; Lại bị ma chinh phục.<br>&gt; Toàn thế giới cháy đỏ,<br>&gt; Toàn thế giới hỏa thiêu,<br>&gt; Toàn thế giới bùng cháy,<br>&gt; Toàn thế giới rung động.<br>&gt; Không rung, không dao động,<br>&gt; Không hệ lụy, phàm phu,<br>&gt; Chỗ nào ma không đến,<br>&gt; Chỗ ấy ta vui thích.</p><p>`[Vi-n 6]` Rồi Ác ma biết được … biến mất tại chỗ ấy.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

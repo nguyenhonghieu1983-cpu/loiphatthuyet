@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 11.23 — Kinh Huyễn Thuật Sambara (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 11.23 · Kinh Huyễn Thuật Sambara</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn11.22_Song_Ngu_Pali_Viet.html">&larr; SN 11.22</a> · <a class="nav-link" href="sn11.24_Song_Ngu_Pali_Viet.html">SN 11.24 &rarr;</a></div>
+    <h1 class="doc-title">SN 11.23 — Kinh Huyễn Thuật Sambara</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Sambarimāyāsutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Có Kệ (Sagāthavagga) — Tương Ưng Thiên Chủ Đế-thích (Sakkasaṁyutta) — Phẩm 3: Phẩm Thứ Ba (Tatiyavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 20 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn11.23:0.1"><div class="vi-line"><span class="seg-id">sn11.23:0.1</span> Tương Ưng Bộ Kinh 11.23</div><div class="pali-line">Saṁyutta Nikāya 11.23</div></div><div class="seg seg-para" id="seg-sn11.23:0.2"><div class="vi-line"><span class="seg-id">sn11.23:0.2</span> 3. Phẩm Thứ Ba</div><div class="pali-line">3. Tatiyavagga</div></div><div class="seg seg-h1" id="seg-sn11.23:0.3"><div class="vi-line"><span class="seg-id">sn11.23:0.3</span> Kinh Huyễn Thuật Sambara (Sambarimāyā)</div><div class="pali-line">Sambarimāyāsutta</div></div><div class="seg seg-para" id="seg-sn11.23:1.1"><div class="vi-line"><span class="seg-id">sn11.23:1.1</span> Tại Xá-vệ …</div><div class="pali-line">Sāvatthiyaṁ …pe…</div></div><div class="seg seg-para" id="seg-sn11.23:1.2"><div class="vi-line"><span class="seg-id">sn11.23:1.2</span> Thế Tôn thuyết giảng như sau:</div><div class="pali-line">bhagavā etadavoca:</div></div><div class="seg seg-para" id="seg-sn11.23:1.3"><div class="vi-line"><span class="seg-id">sn11.23:1.3</span> “Thuở xưa, này các Tỷ-kheo, A-tu-la vương Vepacitti bị bệnh, đau đớn, lâm trọng bệnh.</div><div class="pali-line">“bhūtapubbaṁ, bhikkhave, vepacitti asurindo ābādhiko ahosi dukkhito bāḷhagilāno.</div></div><div class="seg seg-para" id="seg-sn11.23:1.4"><div class="vi-line"><span class="seg-id">sn11.23:1.4</span> Rồi, này các Tỷ-kheo, Thiên chủ Đế-thích đi đến chỗ A-tu-la vương Vepacitti để thăm bệnh.</div><div class="pali-line">Atha kho, bhikkhave, sakko devānamindo yena vepacitti asurindo tenupasaṅkami gilānapucchako.</div></div><div class="seg seg-para" id="seg-sn11.23:1.5"><div class="vi-line"><span class="seg-id">sn11.23:1.5</span> Này các Tỷ-kheo, A-tu-la vương Vepacitti trông thấy Thiên chủ Đế-thích từ xa đi tới.</div><div class="pali-line">Addasā kho, bhikkhave, vepacitti asurindo sakkaṁ devānamindaṁ dūratova āgacchantaṁ.</div></div><div class="seg seg-para" id="seg-sn11.23:1.6"><div class="vi-line"><span class="seg-id">sn11.23:1.6</span> Trông thấy rồi, Vepacitti nói với Thiên chủ Đế-thích:</div><div class="pali-line">Disvāna sakkaṁ devānamindaṁ etadavoca:</div></div><div class="seg seg-para" id="seg-sn11.23:1.7"><div class="vi-line"><span class="seg-id">sn11.23:1.7</span> ‘Thưa Thiên chủ, hãy chữa bệnh cho tôi.’</div><div class="pali-line">‘tikiccha maṁ, devānamindā’ti.</div></div><div class="seg seg-para" id="seg-sn11.23:1.8"><div class="vi-line"><span class="seg-id">sn11.23:1.8</span> ‘Này Vepacitti, hãy truyền dạy cho ta huyễn thuật của Sambara.’</div><div class="pali-line">‘Vācehi maṁ, vepacitti, sambarimāyan’ti.</div><div class="diff-note"><strong>Đối chiếu (sn11.23:1.8):</strong> Đối chiếu HT. Thích Minh Châu: ảo thuật của Sambhara — Hiệu đính chính tả MS Sambara (không phải Sambhara) và thống nhất thuật ngữ huyễn thuật.</div></div><div class="seg seg-para" id="seg-sn11.23:1.9"><div class="vi-line"><span class="seg-id">sn11.23:1.9</span> ‘Tôi chưa truyền dạy được đâu, thưa Ngài, cho đến khi tôi hỏi ý kiến các A-tu-la đã.’</div><div class="pali-line">‘Na tāvāhaṁ vācemi, yāvāhaṁ, mārisa, asure paṭipucchāmī’ti.</div></div><div class="seg seg-para" id="seg-sn11.23:1.10"><div class="vi-line"><span class="seg-id">sn11.23:1.10</span> Rồi, này các Tỷ-kheo, A-tu-la vương Vepacitti hỏi ý kiến các A-tu-la:</div><div class="pali-line">Atha kho, bhikkhave, vepacitti asurindo asure paṭipucchi:</div></div><div class="seg seg-para" id="seg-sn11.23:1.11"><div class="vi-line"><span class="seg-id">sn11.23:1.11</span> ‘Thưa chư vị, tôi có nên truyền dạy huyễn thuật của Sambara cho Thiên chủ Đế-thích không?’</div><div class="pali-line">‘vācemahaṁ, mārisā, sakkaṁ devānamindaṁ sambarimāyan’ti?</div></div><div class="seg seg-para" id="seg-sn11.23:1.12"><div class="vi-line"><span class="seg-id">sn11.23:1.12</span> ‘Thưa Ngài, xin Ngài chớ truyền dạy huyễn thuật của Sambara cho Thiên chủ Đế-thích.’</div><div class="pali-line">‘Mā kho tvaṁ, mārisa, vācesi sakkaṁ devānamindaṁ sambarimāyan’ti.</div></div><div class="seg seg-para" id="seg-sn11.23:1.13"><div class="vi-line"><span class="seg-id">sn11.23:1.13</span> Rồi, này các Tỷ-kheo, A-tu-la vương Vepacitti dùng bài kệ nói với Thiên chủ Đế-thích:</div><div class="pali-line">Atha kho, bhikkhave, vepacitti asurindo sakkaṁ devānamindaṁ gāthāya ajjhabhāsi:</div></div><div class="seg seg-verse" id="seg-sn11.23:2.1"><div class="vi-line"><span class="seg-id">sn11.23:2.1</span> ‘Kẻ hành huyễn thuật — này Maghavā, Đế-thích,</div><div class="pali-line">‘Māyāvī maghavā sakka,</div><div class="diff-note"><strong>Đối chiếu (sn11.23:2.1):</strong> Đối chiếu HT. Thích Minh Châu: Ông thuộc dòng Magha, Là Sakka, Thiên chủ, Là chồng của Sujà, — Khôi phục từ māyāvī (kẻ hành huyễn thuật) bị lược bỏ trong bản HT. Minh Châu; sửa lỗi dấu huyền Sujà thành Sujā ở 2.2.</div></div><div class="seg seg-verse" id="seg-sn11.23:2.2"><div class="vi-line"><span class="seg-id">sn11.23:2.2</span> vua của chư Thiên, chồng của Sujā —</div><div class="pali-line">devarāja sujampati;</div></div><div class="seg seg-verse" id="seg-sn11.23:2.3"><div class="vi-line"><span class="seg-id">sn11.23:2.3</span> phải rơi vào địa ngục kinh hoàng,</div><div class="pali-line">Upeti nirayaṁ ghoraṁ,</div></div><div class="seg seg-verse seg-stanza-end" id="seg-sn11.23:2.4"><div class="vi-line"><span class="seg-id">sn11.23:2.4</span> như Sambara suốt một trăm năm.’”</div><div class="pali-line">sambarova sataṁ saman’”ti.</div><div class="phil-note"><strong>Ngữ văn học (sn11.23:2.4):</strong> Bảo toàn cấu trúc so sánh &#x27;sambarova&#x27; (&#x27;sambaro + iva&#x27; = &#x27;như Sambara&#x27;) và số học khóa cứng &#x27;sataṁ saman&#x27; = &#x27;suốt một trăm năm&#x27; (100 năm chịu khổ trong địa ngục kinh hoàng, khớp luật kiểm toán số học audit_gate.py dòng 1662). Thống nhất chính tả MS &#x27;Sambara&#x27; thay vì &#x27;Sambhara&#x27; ở bản cũ.</div><div class="diff-note"><strong>Đối chiếu (sn11.23:2.4):</strong> Đối chiếu HT. Thích Minh Châu: Tại đấy Sambhara, Đã sống một trăm năm. — Hiệu đính cấu trúc so sánh sambarova (sambaro + iva = như Sambara) và thời gian sataṁ saman (suốt một trăm năm trong địa ngục kinh hoàng), đồng thời sửa Sambhara → Sambara và bỏ ký tự Đ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP1_THIEN_CO_KE.html">Mục lục</a> · <a class="nav-link" href="sn11.22_Song_Ngu_Pali_Viet.html">&larr; SN 11.22</a> · <a class="nav-link" href="sn11.24_Song_Ngu_Pali_Viet.html">SN 11.24 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>11.23. Huyễn Thuật</h2><p>- **Mã kinh:** `SN 11.23` (*Sambarimāyāsutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 11 — Sakkasaṁyutta<br>- **Phẩm / Chương:** III: Phẩm Thứ Ba (hay Sakka Năm Kinh).<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 11.23 — *Sambarimāyāsutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN11/sn11.23_Sambarimayasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn11.23/vi/minh_chau](https://suttacentral.net/sn11.23/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` Tại *Sāvatthi* …</p><p>`[Vi-n 2]` Thế Tôn nói như sau:</p><p>`[Vi-n 3]` —Này các Tỷ-kheo, thuở xưa A-tu-la Vepacitti, vua các A-tu-la, bị bệnh, đau đớn, bị trọng bệnh.</p><p>`[Vi-n 4]` Rồi này các Tỷ-kheo, Thiên chủ Sakka đi đến A-tu-la để hỏi thăm tình trạng bịnh hoạn.</p><p>`[Vi-n 5]` Này các Tỷ-kheo, Vepacitti từ đàng xa trông thấy Thiên chủ Sakka đi đến, thấy vậy liền nói với Thiên chủ Sakka:</p><p>“—Này Thiên chủ, hãy chữa bệnh cho tôi”.</p><p>`[Vi-n 6]` “—Này Vepacitti, hãy nói tôi biết ảo thuật của Sambhara”.</p><p>`[Vi-n 7]` “—Này Tôn giả, hãy chờ tôi hỏi ý kiến các A-tu-la.”</p><p>`[Vi-n 8]` Rồi này các Tỷ-kheo, Vepacitti, vua các A-tu-la, hỏi ý kiến các A-tu-la:</p><p>“ —Chư Tôn giả, tôi có nên nói cho Thiên chủ Sakka, ảo thuật của Sambhara không?”</p><p>`[Vi-n 9]` “ —Thưa Tôn giả, Ngài không nên nói cho Thiên chủ Sakka ảo thuật của Sambhara”.</p><p>`[Vi-n 10]` Rồi này các Tỷ-kheo, Vepacitti, vua các A-tu-la, nói lên bài kệ này với Thiên chủ Sakka:</p><p>&gt; Ông thuộc dòng Magha,<br>&gt; Là Sakka, Thiên chủ,<br>&gt; Là chồng của Sujà,<br>&gt; Ảo thuật dắt dẫn đến,<br>&gt; Vực sâu của địa ngục,<br>&gt; Tại đấy Sambhara,<br>&gt; Ðã sống một trăm năm.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>

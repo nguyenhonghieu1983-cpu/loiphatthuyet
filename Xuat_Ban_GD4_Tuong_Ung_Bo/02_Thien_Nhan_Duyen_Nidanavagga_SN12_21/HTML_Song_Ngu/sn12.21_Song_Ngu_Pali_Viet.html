@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN 12.21 — Kinh Mười Lực (1) (Song ngữ Pāli–Việt)</title>
+<style>
+:root {
+  --bg: #f9f5eb; --surface: #fffdf7; --text: #221d16; --muted: #6c6255;
+  --accent: #8b4513; --border: #e5dcc8; --pali: #4a5568; --note-bg: #f3ece0; --diff-bg: #eef4fa;
+}
+body.light { --bg: #ffffff; --surface: #fafafa; --text: #1a1a1a; --muted: #666; --accent: #7a3e0e; --border: #e2e2e2; --pali: #445; --note-bg: #f5f5f5; --diff-bg: #eef5ff; }
+body.dark { --bg: #181715; --surface: #22201d; --text: #e6dfd5; --muted: #a09588; --accent: #d99b52; --border: #36322c; --pali: #9db0c4; --note-bg: #2a2621; --diff-bg: #1f2833; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-bar { font-family: system-ui, sans-serif; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.nav-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-link:hover { text-decoration: underline; }
+.container { max-width: 1220px; margin: 22px auto; padding: 0 18px 60px; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.container.split { grid-template-columns: 1.35fr 1fr; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 34px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.mc-panel { display: none; font-size: 0.94em; }
+.container.split .mc-panel { display: block; }
+h1.doc-title { margin: 0 0 6px; font-size: 1.75em; color: var(--accent); }
+.meta-bar { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.seg { margin-bottom: 10px; padding: 4px 6px; border-radius: 6px; }
+.seg:hover { background: rgba(139,69,19,0.04); }
+.seg-id { font-family: Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; opacity: 0.8; }
+body.hide-ids .seg-id { display: none; }
+.seg-h1 .vi-line { font-size: 1.45em; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.seg-h2 .vi-line { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-top: 18px; border-bottom: 1px dashed var(--border); padding-bottom: 4px; }
+.seg-h3 .vi-line { font-size: 1.1em; font-weight: 700; margin-top: 14px; }
+.seg-verse { padding-left: 24px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+.seg-stanza-end { margin-bottom: 18px; }
+.pali-line { font-size: 0.92em; color: var(--pali); font-style: italic; margin-top: 2px; padding-left: 4px; }
+body.hide-pali .pali-line { display: none; }
+.phil-note, .diff-note { font-family: system-ui, sans-serif; font-size: 12.5px; padding: 7px 11px; border-radius: 6px; margin-top: 6px; line-height: 1.5; }
+.phil-note { background: var(--note-bg); border-left: 3px solid var(--accent); }
+.diff-note { background: var(--diff-bg); border-left: 3px solid #3b6ea5; }
+body.hide-notes .phil-note, body.hide-notes .diff-note { display: none; }
+@media (max-width: 900px) { .container.split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="sepia">
+<div class="toolbar">
+  <div class="toolbar-group">
+    <strong>SN 12.21 · Kinh Mười Lực (1)</strong>
+  </div>
+  <div class="toolbar-group">
+    <button id="btnPali" class="active" onclick="toggleCls('hide-pali','btnPali')">Pāli gốc 1–1</button>
+    <button id="btnNotes" class="active" onclick="toggleCls('hide-notes','btnNotes')">Chú thích &amp; Đối chiếu</button>
+    <button id="btnIds" class="active" onclick="toggleCls('hide-ids','btnIds')">Mã đoạn Bilara</button>
+    <button id="btnMC" onclick="toggleMC()">So sánh HT. Thích Minh Châu</button>
+    <button onclick="setTheme('sepia')">Sepia</button>
+    <button onclick="setTheme('light')">Sáng</button>
+    <button onclick="setTheme('dark')">Tối</button>
+  </div>
+</div>
+<div class="container" id="mainGrid">
+  <main class="panel">
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP2_THIEN_NHAN_DUYEN.html">Mục lục</a> · <a class="nav-link" href="sn12.20_Song_Ngu_Pali_Viet.html">&larr; SN 12.20</a> · <a class="nav-link" href="sn12.22_Song_Ngu_Pali_Viet.html">SN 12.22 &rarr;</a></div>
+    <h1 class="doc-title">SN 12.21 — Kinh Mười Lực (1)</h1>
+    <div class="meta-bar">
+      <strong>Pāli gốc:</strong> <em>Dasabalasutta</em> (Mahāsaṅgīti Tipiṭaka Buddhavasse 2500) ·
+      <strong>Bộ kinh:</strong> Tương Ưng Bộ Kinh (Saṁyuttanikāya) — Thiên Nhân Duyên (Nidānavagga) — Tương Ưng Nhân Duyên (Nidānasaṁyutta) — Phẩm 3: Phẩm Mười Lực (Dasabalavagga) ·
+      <strong>Số đoạn khóa cứng:</strong> 19 phân đoạn Bilara ·
+      <strong>Kiểm định:</strong> Hội đồng 3 Tác tử (T1–R1 mù–T2) + 2 Cổng kiểm toán cơ học
+    </div>
+    <div class="seg seg-para" id="seg-sn12.21:0.1"><div class="vi-line"><span class="seg-id">sn12.21:0.1</span> Tương Ưng Bộ Kinh 12.21</div><div class="pali-line">Saṁyutta Nikāya 12.21</div></div><div class="seg seg-para" id="seg-sn12.21:0.2"><div class="vi-line"><span class="seg-id">sn12.21:0.2</span> 3. Phẩm Mười Lực (Dasabalavagga)</div><div class="pali-line">3. Dasabalavagga</div><div class="diff-note"><strong>Đối chiếu (sn12.21:0.2):</strong> Đối chiếu HT. Thích Minh Châu: III: Phẩm Mười Lực — Thống nhất tiêu đề phẩm khóa cứng kèm nguyên ngữ Dasabalavagga chuẩn dấu phụ Mahāsaṅgīti.</div></div><div class="seg seg-h1" id="seg-sn12.21:0.3"><div class="vi-line"><span class="seg-id">sn12.21:0.3</span> Kinh Mười Lực (1)</div><div class="pali-line">Dasabalasutta</div></div><div class="seg seg-para" id="seg-sn12.21:1.1"><div class="vi-line"><span class="seg-id">sn12.21:1.1</span> Trú tại Xá-vệ.</div><div class="pali-line">Sāvatthiyaṁ viharati.</div></div><div class="seg seg-para" id="seg-sn12.21:1.2"><div class="vi-line"><span class="seg-id">sn12.21:1.2</span> “Này các Tỷ-kheo, Như Lai thành tựu mười lực và thành tựu bốn sự vô úy, tự nhận địa vị Ngưu vương, rống tiếng rống sư tử giữa các hội chúng, chuyển Phạm luân—</div><div class="pali-line">“Dasabalasamannāgato, bhikkhave, tathāgato catūhi ca vesārajjehi samannāgato āsabhaṁ ṭhānaṁ paṭijānāti, parisāsu sīhanādaṁ nadati, brahmacakkaṁ pavatteti—</div><div class="diff-note"><strong>Đối chiếu (sn12.21:1.2):</strong> Đối chiếu HT. Thích Minh Châu: đầy đủ bốn vô sở úy, tự nhận vị trí Ngưu vương, rống tiếng rống con sư tử giữa hội chúng, chuyển Pháp luân và nói rằng: “Đây là sắc... — Hiệu đính brahmacakkaṁ thành &#x27;Phạm luân&#x27; (không phải dhammacakkaṁ = Pháp luân), dùng &#x27;bốn sự vô úy&#x27; (catūhi ca vesārajjehi), bỏ cụm &#x27;và nói rằng:&#x27; không có trong Pāli, và sửa lỗi mã hóa &#x27;Đ&#x27; (U+00D0 → U+0110).</div></div><div class="seg seg-para" id="seg-sn12.21:1.3"><div class="vi-line"><span class="seg-id">sn12.21:1.3</span> đây là sắc, đây là sự tập khởi của sắc, đây là sự chấm dứt của sắc;</div><div class="pali-line">iti rūpaṁ iti rūpassa samudayo iti rūpassa atthaṅgamo,</div><div class="diff-note"><strong>Đối chiếu (sn12.21:1.3):</strong> Đối chiếu HT. Thích Minh Châu: Đây là sắc, đây là sắc tập khởi, đây là sắc đoạn diệt. — Phân biệt rõ atthaṅgamo (sự chấm dứt/lặn mất) với nirodha (đoạn diệt), sửa lỗi ETH &#x27;Đ&#x27;, thống nhất theo TM chuẩn.</div></div><div class="seg seg-para" id="seg-sn12.21:1.4"><div class="vi-line"><span class="seg-id">sn12.21:1.4</span> đây là thọ, đây là sự tập khởi của thọ, đây là sự chấm dứt của thọ;</div><div class="pali-line">iti vedanā iti vedanāya samudayo iti vedanāya atthaṅgamo,</div></div><div class="seg seg-para" id="seg-sn12.21:1.5"><div class="vi-line"><span class="seg-id">sn12.21:1.5</span> đây là tưởng, đây là sự tập khởi của tưởng, đây là sự chấm dứt của tưởng;</div><div class="pali-line">iti saññā iti saññāya samudayo iti saññāya atthaṅgamo,</div></div><div class="seg seg-para" id="seg-sn12.21:1.6"><div class="vi-line"><span class="seg-id">sn12.21:1.6</span> đây là các hành, đây là sự tập khởi của các hành, đây là sự chấm dứt của các hành;</div><div class="pali-line">iti saṅkhārā iti saṅkhārānaṁ samudayo iti saṅkhārānaṁ atthaṅgamo,</div></div><div class="seg seg-para" id="seg-sn12.21:1.7"><div class="vi-line"><span class="seg-id">sn12.21:1.7</span> đây là thức, đây là sự tập khởi của thức, đây là sự chấm dứt của thức.</div><div class="pali-line">iti viññāṇaṁ iti viññāṇassa samudayo iti viññāṇassa atthaṅgamo.</div></div><div class="seg seg-para" id="seg-sn12.21:1.8"><div class="vi-line"><span class="seg-id">sn12.21:1.8</span> Như vậy, khi cái này có mặt thì cái kia có mặt; do cái này sinh khởi nên cái kia sinh khởi.</div><div class="pali-line">Iti imasmiṁ sati idaṁ hoti, imassuppādā idaṁ uppajjati.</div><div class="diff-note"><strong>Đối chiếu (sn12.21:1.8):</strong> Đối chiếu HT. Thích Minh Châu: Do cái này sinh, cái kia sinh. — Chuẩn hóa chính tả toàn dân (sinh → sinh) theo Hiến pháp v1.1.0-LOCKED.</div></div><div class="seg seg-para" id="seg-sn12.21:1.9"><div class="vi-line"><span class="seg-id">sn12.21:1.9</span> Khi cái này không có mặt thì cái kia không có mặt; do cái này đoạn diệt nên cái kia đoạn diệt.</div><div class="pali-line">Imasmiṁ asati idaṁ na hoti, imassa nirodhā idaṁ nirujjhati.</div></div><div class="seg seg-para" id="seg-sn12.21:1.10"><div class="vi-line"><span class="seg-id">sn12.21:1.10</span> Tức là: do duyên vô minh mà có các hành;</div><div class="pali-line">Yadidaṁ avijjāpaccayā saṅkhārā;</div></div><div class="seg seg-para" id="seg-sn12.21:1.11"><div class="vi-line"><span class="seg-id">sn12.21:1.11</span> do duyên các hành mà có thức …</div><div class="pali-line">saṅkhārapaccayā viññāṇaṁ …pe…</div></div><div class="seg seg-para" id="seg-sn12.21:1.12"><div class="vi-line"><span class="seg-id">sn12.21:1.12</span> như vậy là sự tập khởi của toàn bộ khổ uẩn này.</div><div class="pali-line">evametassa kevalassa dukkhakkhandhassa samudayo hoti.</div></div><div class="seg seg-para" id="seg-sn12.21:1.13"><div class="vi-line"><span class="seg-id">sn12.21:1.13</span> Nhưng chính do sự ly tham và đoạn diệt không dư tàn của vô minh mà các hành đoạn diệt;</div><div class="pali-line">Avijjāya tveva asesavirāganirodhā saṅkhāranirodho;</div></div><div class="seg seg-para" id="seg-sn12.21:1.14"><div class="vi-line"><span class="seg-id">sn12.21:1.14</span> do các hành đoạn diệt mà thức đoạn diệt …</div><div class="pali-line">saṅkhāranirodhā viññāṇanirodho …pe…</div></div><div class="seg seg-para" id="seg-sn12.21:1.15"><div class="vi-line"><span class="seg-id">sn12.21:1.15</span> như vậy là sự đoạn diệt của toàn bộ khổ uẩn này.”</div><div class="pali-line">evametassa kevalassa dukkhakkhandhassa nirodho hotī”ti.</div><div class="diff-note"><strong>Đối chiếu (sn12.21:1.15):</strong> Đối chiếu HT. Thích Minh Châu: Như vậy là toàn bộ khổ uẩn này đoạn diệt. — Loại bỏ dấu ngoặc đơn đóng thừa &#x27;’&#x27; trong gợi ý TM để đảm bảo dq=0, sq=0 và giữ đối xứng &#x27;khổ uẩn&#x27; (dukkhakkhandhassa) với câu 1.12.</div></div><div class="seg seg-para" id="seg-sn12.21:1.16"><div class="vi-line"><span class="seg-id">sn12.21:1.16</span> Kinh thứ nhất.</div><div class="pali-line">Paṭhamaṁ.</div></div>
+    <div class="nav-bar"><a class="nav-link" href="../00_MUC_LUC_SN_TAP2_THIEN_NHAN_DUYEN.html">Mục lục</a> · <a class="nav-link" href="sn12.20_Song_Ngu_Pali_Viet.html">&larr; SN 12.20</a> · <a class="nav-link" href="sn12.22_Song_Ngu_Pali_Viet.html">SN 12.22 &rarr;</a></div>
+  </main>
+  <aside class="panel mc-panel">
+    <h2 style="margin-top:0;color:var(--accent);">Bản đối chiếu: HT. Thích Minh Châu</h2>
+    <div class="meta-bar">Văn bản hiện lưu trong kho <em>Lời Phật thuyết</em> (để đối chiếu trực tiếp).</div>
+    <h2>12.21. Mười Lực</h2><p>- **Mã kinh:** `SN 12.21` (*Dasabalasutta*)<br>- **Bộ kinh:** Tương Ưng Bộ Kinh (*Saṁyuttanikāya*) — Kinh tạng Pāli (Nikāya)<br>- **Phân mục:** SN 12 — Nidānasaṁyutta<br>- **Phẩm / Chương:** III: Phẩm Mười Lực<br>- **Dịch giả:** Thích Minh Châu<br>- **Bản gốc tiếng Pāli (Mahāsaṅgīti):** [SN 12.21 — *Dasabalasutta*](../../../Pali_Goc/Markdown_AI/03_Tuong_Ung_Bo_SN/SN12/sn12.21_Dasabalasutta.md)<br>- **Nguồn gốc:** [https://suttacentral.net/sn12.21/vi/minh_chau](https://suttacentral.net/sn12.21/vi/minh_chau)</p><p>---</p><p>`[Vi-n 1]` .. Trú ở *Sāvatthi*.</p><p>`[Vi-n 2]` —Này các Tỷ-kheo, Như Lai đầy đủ mười lực, đầy đủ bốn vô sở úy, tự nhận vị trí Ngưu vương, rống tiếng rống con sư tử giữa hội chúng, chuyển Pháp luân và nói rằng: “Ðây là sắc, đây là sắc tập khởi, đây là sắc đoạn diệt. Ðây là thọ, đây là thọ tập khởi, đây là thọ đoạn diệt. Ðây là tưởng, đây là tưởng tập khởi, đây là tưởng đoạn diệt. Ðây là hành, đây là hành tập khởi, đây là hành đoạn diệt. Ðây là thức, đây là thức tập khởi, đây là thức đoạn diệt”.</p><p>Như vậy do cái này có mặt, cái kia có mặt. Do cái này sanh, cái kia sanh. Do cái này không có mặt, cái kia không có mặt. Do cái này diệt, cái kia diệt.</p><p>`[Vi-n 3]` Nghĩa là vô minh duyên hành, hành duyên thức … (như trên) … Như vậy là toàn bộ khổ uẩn này tập khởi.</p><p>`[Vi-n 4]` Do ly tham, đoạn diệt hoàn toàn vô minh nên hành diệt. Do hành diệt nên thức diệt … (như trên) … Như vậy là toàn bộ khổ uẩn này đoạn diệt.</p><p>---</p><p>&gt; Bộ kinh đã được Hòa thượng Thích Minh Châu dịch sang Việt ngữ và Thiền viện Vạn Hạnh phát hành trong đầu thập niên 1980. Sau đó, trong chương trình phiên dịch và ấn hành Ðại tạng kinh Việt Nam, bộ kinh được tái bản năm 1993 và có số thứ tự từ 12 đến 16.</p><p>&gt; Prepared for SuttaCentral by Blake Walsh.</p><p>---</p>
+  </aside>
+</div>
+<script>
+function toggleCls(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('active');
+}
+function toggleMC() {
+  document.getElementById('mainGrid').classList.toggle('split');
+  document.getElementById('btnMC').classList.toggle('active');
+}
+function setTheme(t) {
+  document.body.classList.remove('sepia','light','dark');
+  document.body.classList.add(t);
+}
+</script>
+</body>
+</html>
